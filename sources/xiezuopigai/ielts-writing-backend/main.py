@@ -57,10 +57,26 @@ def init_db():
         "teacher_updated_at": "ALTER TABLE practice_records ADD COLUMN teacher_updated_at TIMESTAMP",
         "student_feedback_seen_at": "ALTER TABLE practice_records ADD COLUMN student_feedback_seen_at TIMESTAMP",
         "topic": "ALTER TABLE practice_records ADD COLUMN topic TEXT DEFAULT ''",
+        # 显式「已完成批改」标记：暂存修正稿时仍为 0，列表继续显示待批改
+        "teacher_reviewed": "ALTER TABLE practice_records ADD COLUMN teacher_reviewed INTEGER NOT NULL DEFAULT 0",
     }
+    added_reviewed = "teacher_reviewed" not in cols
     for col, sql in migrations.items():
         if col not in cols:
             c.execute(sql)
+    if added_reviewed:
+        # 历史数据：已有修正/评语的视为已完成批改，避免全部变回待批改
+        c.execute(
+            """
+            UPDATE practice_records
+            SET teacher_reviewed = 1
+            WHERE COALESCE(teacher_reviewed, 0) = 0
+              AND (
+                TRIM(COALESCE(teacher_revision, '')) != ''
+                OR TRIM(COALESCE(teacher_comment, '')) != ''
+              )
+            """
+        )
     c.execute("""
         CREATE TABLE IF NOT EXISTS practice_drafts (
             student_id TEXT PRIMARY KEY,
@@ -113,7 +129,18 @@ def normalize_topic_key(topic: str) -> str:
     return re.sub(r"\s+", " ", (topic or "").strip()).lower()
 
 
-def is_teacher_reviewed(revision: str, comment: str) -> bool:
+def is_teacher_reviewed_flag(flag) -> bool:
+    """是否已对学生可见地完成批改（与是否暂存过修正稿无关）。"""
+    try:
+        return int(flag or 0) == 1
+    except (TypeError, ValueError):
+        return bool(flag)
+
+
+def is_teacher_reviewed(revision: str, comment: str, reviewed_flag=None) -> bool:
+    """兼容旧调用：优先看显式标记；无标记时回退到「修正/评语非空」。"""
+    if reviewed_flag is not None:
+        return is_teacher_reviewed_flag(reviewed_flag)
     return bool(str(revision or "").strip() or str(comment or "").strip())
 
 
@@ -931,7 +958,8 @@ class PracticeDraftRequest(BaseModel):
 
 RECORD_SELECT_SQL = """
     SELECT id, student_name, student_id, essay, topic, checkpoints, total_stats, created_at,
-           teacher_revision, teacher_comment, teacher_updated_at, student_feedback_seen_at
+           teacher_revision, teacher_comment, teacher_updated_at, student_feedback_seen_at,
+           teacher_reviewed
     FROM practice_records
 """
 
@@ -941,14 +969,16 @@ def serialize_practice_row(row: sqlite3.Row) -> dict:
     comment = row["teacher_comment"] or ""
     teacher_updated = row["teacher_updated_at"] or ""
     seen_at = row["student_feedback_seen_at"] or ""
-    teacher_reviewed = is_teacher_reviewed(revision, comment)
+    keys = set(row.keys())
+    reviewed_flag = row["teacher_reviewed"] if "teacher_reviewed" in keys else None
+    teacher_reviewed = is_teacher_reviewed(revision, comment, reviewed_flag)
+    has_draft = bool(str(revision).strip() or str(comment).strip())
     has_unseen = False
     if teacher_reviewed:
         if not seen_at:
             has_unseen = True
         elif teacher_updated and str(seen_at) < str(teacher_updated):
             has_unseen = True
-    keys = set(row.keys())
     topic = (row["topic"] if "topic" in keys else "") or ""
     topic_key = normalize_topic_key(topic)
     checkpoints = json.loads(row["checkpoints"])
@@ -967,6 +997,7 @@ def serialize_practice_row(row: sqlite3.Row) -> dict:
         "teacherComment": comment,
         "teacherUpdatedAt": teacher_updated,
         "teacherReviewed": teacher_reviewed,
+        "hasTeacherDraft": has_draft and not teacher_reviewed,
         "studentFeedbackSeenAt": seen_at,
         "hasUnseenFeedback": has_unseen,
         "attempt": 1,
@@ -976,6 +1007,20 @@ def serialize_practice_row(row: sqlite3.Row) -> dict:
         "topicCompleted": is_topic_completed_by_errors(error_count),
         "canRewrite": False,
     }
+
+
+def redact_unpublished_feedback(record: dict) -> dict:
+    """学生端：未完成批改的修正稿不外露。"""
+    if record.get("teacherReviewed"):
+        out = dict(record)
+        out["hasTeacherDraft"] = False
+        return out
+    out = dict(record)
+    out["teacherRevision"] = ""
+    out["teacherComment"] = ""
+    out["hasTeacherDraft"] = False
+    out["hasUnseenFeedback"] = False
+    return out
 
 
 def attach_attempt_meta(records: List[dict]) -> List[dict]:
@@ -1021,7 +1066,8 @@ def fetch_topic_attempts(conn: sqlite3.Connection, student_id: str, topic_key: s
     c = conn.cursor()
     c.execute(
         """
-        SELECT id, topic, teacher_revision, teacher_comment, checkpoints, created_at
+        SELECT id, topic, teacher_revision, teacher_comment, teacher_reviewed,
+               checkpoints, created_at
         FROM practice_records
         WHERE student_id = ?
         ORDER BY created_at ASC, id ASC
@@ -1176,9 +1222,14 @@ async def save_practice(record: PracticeRecord):
                             "attemptCount": len(same_topic),
                         },
                     )
+                latest_keys = set(latest.keys())
+                latest_flag = (
+                    latest["teacher_reviewed"] if "teacher_reviewed" in latest_keys else None
+                )
                 if not is_teacher_reviewed(
                     latest["teacher_revision"] or "",
                     latest["teacher_comment"] or "",
+                    latest_flag,
                 ):
                     conn.close()
                     return JSONResponse(
@@ -1285,7 +1336,12 @@ async def get_student_records(student_id: str):
         )
         rows = c.fetchall()
         conn.close()
-        records = attach_attempt_meta([serialize_practice_row(row) for row in rows])
+        records = attach_attempt_meta(
+            [
+                redact_unpublished_feedback(serialize_practice_row(row))
+                for row in rows
+            ]
+        )
         unseen_count = sum(1 for r in records if r.get("hasUnseenFeedback"))
         return {
             "success": True,
@@ -1358,42 +1414,75 @@ async def ack_student_feedback(record_id: int, payload: StudentAckFeedback):
 class TeacherFeedback(BaseModel):
     teacherRevision: str = ""
     teacherComment: str = ""
+    # False=暂存（列表仍待批改，学生不可见）；True=完成批改（对学生可见）
+    publish: bool = False
 
 
 @app.post("/api/teacher/records/{record_id}/feedback")
 async def save_teacher_feedback(record_id: int, payload: TeacherFeedback):
-    """保存老师对学生作文的修正稿与评语（可反复修改）"""
+    """保存老师修正稿。publish=false 仅暂存；publish=true 标记已完成批改。"""
     try:
         conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
         c = conn.cursor()
-        c.execute("SELECT id FROM practice_records WHERE id = ?", (record_id,))
-        if not c.fetchone():
+        c.execute(
+            "SELECT id, teacher_reviewed FROM practice_records WHERE id = ?",
+            (record_id,),
+        )
+        row = c.fetchone()
+        if not row:
             conn.close()
             return JSONResponse(
                 status_code=404,
                 content={"success": False, "message": "记录不存在"},
             )
         updated_at = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+        already = is_teacher_reviewed_flag(row["teacher_reviewed"])
+        # 已发布过的记录再次保存仍保持已批改；暂存不会把已批改打回待批改
+        reviewed = 1 if (payload.publish or already) else 0
+        if payload.publish:
+            # 完成批改要求至少有修正稿或评语
+            if not (
+                str(payload.teacherRevision or "").strip()
+                or str(payload.teacherComment or "").strip()
+            ):
+                conn.close()
+                return JSONResponse(
+                    status_code=400,
+                    content={
+                        "success": False,
+                        "message": "完成批改前请先填写修正稿",
+                    },
+                )
         c.execute(
             """
             UPDATE practice_records
-            SET teacher_revision = ?, teacher_comment = ?, teacher_updated_at = ?
+            SET teacher_revision = ?, teacher_comment = ?, teacher_updated_at = ?,
+                teacher_reviewed = ?
             WHERE id = ?
             """,
             (
                 payload.teacherRevision or "",
                 payload.teacherComment or "",
                 updated_at,
+                reviewed,
                 record_id,
             ),
         )
         conn.commit()
         conn.close()
-        logger.info("老师评语已保存: record_id=%s", record_id)
+        logger.info(
+            "老师评语已保存: record_id=%s publish=%s reviewed=%s",
+            record_id,
+            payload.publish,
+            reviewed,
+        )
         return {
             "success": True,
             "recordId": record_id,
             "teacherUpdatedAt": updated_at,
+            "teacherReviewed": bool(reviewed),
+            "published": bool(reviewed),
         }
     except Exception as exc:
         logger.error("保存老师评语失败: %s", exc)

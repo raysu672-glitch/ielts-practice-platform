@@ -308,7 +308,8 @@
       margin-top: 4px;
       flex-shrink: 0;
     }
-    .save-hint { font-size: 12px; color: #95a5a6; }
+    .save-hint { font-size: 12px; color: #95a5a6; flex: 1; min-width: 160px; }
+    .badge.draft { background: #fff4e5; color: #c47b00; }
     .badge.new { background: #fdecea; color: #c0392b; margin-left: 6px; }
     .teacher-readonly {
       white-space: pre-wrap;
@@ -821,6 +822,12 @@
             ${records.map(record => {
               const cpCount = Array.isArray(record.checkpoints) ? record.checkpoints.length : 0;
               const reviewed = !!record.teacherReviewed;
+              const hasDraft = !reviewed && !!record.hasTeacherDraft;
+              const statusBadge = reviewed
+                ? '<span class="badge done">已批改</span>'
+                : (hasDraft
+                  ? '<span class="badge draft" title="已暂存修正，尚未完成批改">待批改·已暂存</span>'
+                  : '<span class="badge pending">待批改</span>');
               const topic = topicLabel(record.topic, 52);
               const topicCell = `<td class="topic-cell" title="${escapeHtml(topic.full || topic.text)}"><span class="${topic.empty ? 'topic-empty' : ''}">${escapeHtml(topic.text)}</span></td>`;
               const attempt = Number(record.attempt) || 1;
@@ -837,9 +844,7 @@
                   <td><span class="attempt-badge" title="语法/词汇错误（≤${passMax} 结束）">${escapeHtml(errText)}${doneMark}</span></td>
                   <td class="date-cell">${escapeHtml(formatDate(record.createdAt))}</td>
                   <td><span class="badge">${cpCount}</span></td>
-                  <td>
-                    <span class="badge ${reviewed ? 'done' : 'pending'}">${reviewed ? '已批改' : '待批改'}</span>
-                  </td>
+                  <td>${statusBadge}</td>
                 </tr>
               `;
             }).join('')}
@@ -1047,16 +1052,23 @@
           <section class="pane pane-teacher">
             <div class="pane-head">
               <span>老师修正</span>
-              <span class="meta" id="teacherSaveMeta">${updatedAt ? '上次保存 ' + escapeHtml(updatedAt) : '尚未保存'}</span>
+              <span class="meta" id="teacherSaveMeta">${
+                reviewed
+                  ? (updatedAt ? '已完成批改 · ' + escapeHtml(updatedAt) : '已完成批改')
+                  : (updatedAt
+                    ? '已暂存 ' + escapeHtml(updatedAt) + ' · 仍为待批改'
+                    : '尚未暂存')
+              }</span>
             </div>
             <div class="pane-body">
               <div class="teacher-form edit-mode">
                 <label for="teacherRevision">进一步修正（可直接改写学生作文）</label>
                 <textarea id="teacherRevision" placeholder="在此粘贴或编写老师修正后的作文...">${escapeHtml(revision)}</textarea>
                 <div class="teacher-actions">
-                  <button class="btn success" id="saveTeacherFeedbackBtn" onclick="saveTeacherFeedback(${Number(record.id)})">保存</button>
+                  <button class="btn secondary" id="draftTeacherFeedbackBtn" type="button" onclick="saveTeacherFeedback(${Number(record.id)}, false)">暂存</button>
+                  <button class="btn success" id="saveTeacherFeedbackBtn" type="button" onclick="saveTeacherFeedback(${Number(record.id)}, true)">完成批改</button>
                   <button class="btn secondary" type="button" onclick="fillRevisionFromEssay(${Number(record.id)})">用原文填充修正区</button>
-                  <span class="save-hint">保存后可再次打开继续修改</span>
+                  <span class="save-hint">暂存可中途离开，状态仍为待批改；点「完成批改」后学生才可见</span>
                 </div>
               </div>
             </div>
@@ -1182,49 +1194,71 @@
       box.value = record.essay || '';
     }
 
-    async function saveTeacherFeedback(recordId) {
+    async function saveTeacherFeedback(recordId, publish) {
       if (isStudentMode) {
         showToast('学生端仅可查看，不能批改', 'err');
         return;
       }
       const revisionEl = document.getElementById('teacherRevision');
-      const btn = document.getElementById('saveTeacherFeedbackBtn');
+      const publishBtn = document.getElementById('saveTeacherFeedbackBtn');
+      const draftBtn = document.getElementById('draftTeacherFeedbackBtn');
       if (!revisionEl) return;
 
       const teacherRevision = revisionEl.value;
       // 评语入口已去掉：保存时保留原有评语，避免误清空
       const existing = allRecords.find(r => String(r.id) === String(recordId));
       const teacherComment = existing && existing.teacherComment ? String(existing.teacherComment) : '';
-      if (btn) btn.disabled = true;
+      const doPublish = !!publish;
+      if (doPublish && !teacherRevision.trim() && !String(teacherComment).trim()) {
+        showToast('完成批改前请先填写修正稿', 'err');
+        return;
+      }
+      if (publishBtn) publishBtn.disabled = true;
+      if (draftBtn) draftBtn.disabled = true;
 
       try {
         const resp = await fetch(writingApi('teacher/records/' + recordId + '/feedback'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ teacherRevision, teacherComment })
+          body: JSON.stringify({ teacherRevision, teacherComment, publish: doPublish })
         });
         const result = await resp.json();
         if (!resp.ok || !result.success) {
           throw new Error(result.message || ('保存失败: ' + resp.status));
         }
 
+        const reviewed = result.teacherReviewed != null
+          ? !!result.teacherReviewed
+          : doPublish;
         const idx = allRecords.findIndex(r => String(r.id) === String(recordId));
         if (idx >= 0) {
           allRecords[idx].teacherRevision = teacherRevision;
           allRecords[idx].teacherComment = teacherComment;
           allRecords[idx].teacherUpdatedAt = result.teacherUpdatedAt || '';
-          allRecords[idx].teacherReviewed = !!(teacherRevision.trim() || teacherComment.trim());
+          allRecords[idx].teacherReviewed = reviewed;
+          allRecords[idx].hasTeacherDraft = !reviewed && !!(teacherRevision.trim() || String(teacherComment).trim());
         }
 
         const meta = document.getElementById('teacherSaveMeta');
         if (meta) {
-          meta.textContent = '上次保存 ' + formatDate(result.teacherUpdatedAt || new Date().toISOString());
+          const when = formatDate(result.teacherUpdatedAt || new Date().toISOString());
+          meta.textContent = reviewed
+            ? ('已完成批改 · ' + when)
+            : ('已暂存 ' + when + ' · 仍为待批改');
         }
-        showToast('已保存老师修正', 'ok');
+        if (doPublish) {
+          showToast('已完成批改，学生可见', 'ok');
+          showList();
+        } else if (reviewed) {
+          showToast('已更新修正稿', 'ok');
+        } else {
+          showToast('已暂存，状态仍为待批改', 'ok');
+        }
       } catch (e) {
         showToast(e.message || '保存失败', 'err');
       } finally {
-        if (btn) btn.disabled = false;
+        if (publishBtn) publishBtn.disabled = false;
+        if (draftBtn) draftBtn.disabled = false;
       }
     }
 

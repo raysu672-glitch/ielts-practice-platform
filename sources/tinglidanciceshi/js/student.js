@@ -824,7 +824,7 @@ function openWritingCorrectionHistory() {
     openGenericIframe(
         'writing_correction',
         '作文批改历史',
-        '../xiezuopigai/ielts-writing-backend/teacher.html?role=student&v=15',
+        '../xiezuopigai/ielts-writing-backend/teacher.html?role=student&v=16',
         'history'
     );
 }

@@ -116,6 +116,87 @@ class PracticeDraftApiTests(unittest.TestCase):
         bad = self.client.post("/api/save-draft", json={"studentId": "", "payload": {"a": 1}})
         self.assertEqual(bad.status_code, 400)
 
+    def _insert_record(self, student_id: str = "2025001") -> int:
+        conn = sqlite3.connect(self._db)
+        c = conn.cursor()
+        c.execute(
+            """
+            INSERT INTO practice_records
+              (student_name, student_id, essay, topic, checkpoints, total_stats)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                "测试生",
+                student_id,
+                "This is a essay with error.",
+                "Test topic",
+                "[]",
+                "{}",
+            ),
+        )
+        conn.commit()
+        rid = int(c.lastrowid)
+        conn.close()
+        return rid
+
+    def test_teacher_draft_keeps_pending_until_publish(self) -> None:
+        rid = self._insert_record("2025111")
+        draft = self.client.post(
+            f"/api/teacher/records/{rid}/feedback",
+            json={
+                "teacherRevision": "This is an essay with an error.",
+                "teacherComment": "",
+                "publish": False,
+            },
+        )
+        self.assertEqual(draft.status_code, 200, draft.text)
+        body = draft.json()
+        self.assertTrue(body.get("success"))
+        self.assertFalse(body.get("teacherReviewed"))
+
+        teacher_list = self.client.get("/api/teacher/records", params={"student_id": "2025111"})
+        self.assertEqual(teacher_list.status_code, 200)
+        trow = next(r for r in teacher_list.json()["data"] if r["id"] == rid)
+        self.assertFalse(trow["teacherReviewed"])
+        self.assertTrue(trow["hasTeacherDraft"])
+        self.assertIn("essay with an error", trow["teacherRevision"])
+
+        student_list = self.client.get(
+            "/api/student/records", params={"student_id": "2025111"}
+        )
+        self.assertEqual(student_list.status_code, 200)
+        srow = next(r for r in student_list.json()["data"] if r["id"] == rid)
+        self.assertFalse(srow["teacherReviewed"])
+        self.assertEqual(srow["teacherRevision"], "")
+        self.assertFalse(srow.get("hasUnseenFeedback"))
+
+        published = self.client.post(
+            f"/api/teacher/records/{rid}/feedback",
+            json={
+                "teacherRevision": "This is an essay with an error.",
+                "teacherComment": "",
+                "publish": True,
+            },
+        )
+        self.assertEqual(published.status_code, 200, published.text)
+        self.assertTrue(published.json().get("teacherReviewed"))
+
+        student_list2 = self.client.get(
+            "/api/student/records", params={"student_id": "2025111"}
+        )
+        srow2 = next(r for r in student_list2.json()["data"] if r["id"] == rid)
+        self.assertTrue(srow2["teacherReviewed"])
+        self.assertIn("essay with an error", srow2["teacherRevision"])
+        self.assertTrue(srow2.get("hasUnseenFeedback"))
+
+    def test_publish_requires_revision(self) -> None:
+        rid = self._insert_record("2025112")
+        bad = self.client.post(
+            f"/api/teacher/records/{rid}/feedback",
+            json={"teacherRevision": "  ", "publish": True},
+        )
+        self.assertEqual(bad.status_code, 400)
+
 
 if __name__ == "__main__":
     unittest.main()
