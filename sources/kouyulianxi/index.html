@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261127z9">
+    <link rel="stylesheet" href="style.css?v=20261127p2ah">
 </head>
 <body><script src="/shared/debug_trace.js?v=20260924trace"></script>
     <!-- 顶部导航 -->
@@ -154,14 +154,14 @@
             <!-- 背素材 -->
             <div class="p2-pane" id="p2MemorizePane">
                 <aside class="sidebar p2-sidebar">
-                    <div class="p2-side-label">6 大素材</div>
+                    <div class="p2-side-label">按题背素材</div>
                     <div class="category-list" id="p2MaterialList"></div>
                 </aside>
                 <section class="practice-area">
                     <div class="empty-state" id="p2MemEmpty">
                         <div class="empty-icon">📖</div>
-                        <h2>先背熟素材，再去套题</h2>
-                        <p>左侧选一篇，按三步听读；可遮挡英文自测</p>
+                        <h2>按题卡小问背本题素材</h2>
+                        <p>左侧选题；每段对应一个小问，说白了→比如；可遮挡英文自测</p>
                     </div>
                     <div class="practice-card p2-card" id="p2MemCard" style="display: none;">
                         <div class="question-header">
@@ -205,6 +205,10 @@
                                 </button>
                             </div>
                             <p class="p2-q-en" id="p2ApplyQ"></p>
+                            <div class="p2-cue-box" id="p2ApplyCueBox" hidden>
+                                <div class="p2-cue-label">题卡小问（You should say）</div>
+                                <ul class="p2-cue-list" id="p2ApplyCues"></ul>
+                            </div>
                         </div>
 
                         <div class="p2-apply-blocks" id="p2ApplyBlocks"></div>
@@ -335,13 +339,13 @@
 
     <script src="config.js?v=20260825p1d"></script>
     <script src="p1-kits-data.js?v=20261127z9"></script>
-    <script src="p1-data.js?v=20261127z9"></script>
-    <script src="p2-data.js?v=20260904apply"></script>
+    <script src="p1-data.js?v=20261130p1g"></script>
+    <script src="p2-data.js?v=20261127p2ah"></script>
     <script src="p3-data.js?v=20260908p3b"></script>
     <script src="audio/p2/manifest.js?v=20260824b"></script>
     <script src="audio/manifest.js?v=20260825p1audio"></script>
     <script src="app.js?v=20261127z9"></script>
-    <script src="p2-app.js?v=20261011complex"></script>
+    <script src="p2-app.js?v=20261127p2ah"></script>
     <script src="p3-app.js?v=20260908p3b"></script>
 </body>
 </html>

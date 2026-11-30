@@ -115,7 +115,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I'm a student. I don't have a job yet. I go to classes in the day and study in the library with friends in the evening. I do that most weekdays, from Monday to Friday. I feel busy, and sometimes a bit tired.",
+          "sample": "I'm a student. I don't have a job yet. I go to classes in the day and study in the library with friends in the evening, which takes up most of my study time. I do that most weekdays, from Monday to Friday. I feel busy, and sometimes a bit tired.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -429,7 +429,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I chose business because there are more job choices later. I also liked the classes, and seniors said it was a good path. I decided that before I applied, and I still feel the same. I'm happy with it and I have no regret.",
+          "sample": "I chose business because there are more job choices later. I also liked the classes, and seniors said it was a good path. I decided that before I applied, and I still feel the same. I find this choice solid — I'm happy with it and I have no regret.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -743,7 +743,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Heavy reading is the hardest part for me. The books are thick, so I stay in the library for a long time and take notes. It is worse before exams and in essay weeks. I feel tired and stressed, but it is worth it when I understand.",
+          "sample": "Heavy reading is the hardest part for me. The books are thick, so I stay in the library for a long time and take notes. It is worse before exams and in essay weeks. To be honest, I feel tired and stressed, but it is worth it when I understand.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -1056,7 +1056,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I wear comfortable sneakers most often — simple trainers with soft soles for walking. My parents bought me a reliable pair before a busy school term. I put them on every weekday on campus and when I commute. They feel loose and comfortable, and my feet don't get sore.",
+          "sample": "I wear comfortable sneakers most often — simple trainers with soft soles for walking. My parents bought me a reliable pair before a busy school term, which I still use a lot. I put them on every weekday on campus and when I commute. They feel loose and comfortable, and my feet don't get sore.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -1367,7 +1367,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "As a child I mostly wore sturdy school shoes on weekdays and simple sneakers for PE. My parents usually chose them — they cared more about fit than fashion. I wore those almost every school day. They felt safe for running and comfortable enough, even if they weren't trendy.",
+          "sample": "As a child I mostly wore sturdy school shoes on weekdays and simple sneakers for PE. My parents usually chose them — they cared more about fit than fashion. I still remember that I wore those almost every school day. They felt safe for running and comfortable enough, even if they weren't trendy.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -1680,7 +1680,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I visit search engines and a few study websites most often for coursework. I use Baidu or the library portal to find articles, and sometimes open MOOC pages for extra examples. That happens almost every weekday before I start an assignment. I find those websites really convenient and they save me time if links are reliable.",
+          "sample": "I visit search engines and a few study websites most often for coursework. I use Baidu or the library portal to find articles, and sometimes open MOOC pages for extra examples. That happens almost every weekday before I start an assignment. I find it really convenient to use those websites, and they save me time if links are reliable.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -1997,7 +1997,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "For study sites an obvious search bar and tidy categories matter most to me. Our library website puts journal links and PDFs in clear menus without flashy pop-ups. I use that almost every assignment week and again before exams. I find trustworthy structure saves time and lowers stress when deadlines are close.",
+          "sample": "For study sites an obvious search bar and tidy categories matter most to me. Our library website puts journal links and PDFs in clear menus without flashy pop-ups. I use that almost every assignment week and again before exams to study more efficiently. I find trustworthy structure saves time and lowers stress when deadlines are close.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -2312,7 +2312,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I got my first proper headphones in senior high, just before an important exam term. My mum bought a simple wired pair so I could listen to English drills in the library without disturbing others. I used them almost every study night and often at weekends too. They were cheap but reliable, and they really helped me concentrate.",
+          "sample": "I got my first proper headphones in senior high, just before an important exam term. My mum bought a simple wired pair so I could listen to English drills in the library without disturbing others. Whenever I can manage it, I use them almost every study night and often at weekends too. They were cheap but reliable, and they really helped me concentrate.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -2623,7 +2623,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, I use headphones quite often, especially when I study in the library. I put on a wired pair to follow online lectures or soft background sounds at low volume. That happens most evenings and more often before exams. They block other people's chatter and make it easier to focus.",
+          "sample": "Yes, I use headphones quite often, especially when I study in the library. I put on a wired pair to follow online lectures or soft background sounds at low volume. That happens most evenings and more often before exams. I find this helpful, because they block other people's chatter and make it easier to focus.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -2935,7 +2935,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Most of the time, yes — especially about my desk. I use small storage boxes and put things away before I study. I do that every evening and sometimes on weekend mornings. A clear desk feels practical and less stressful.",
+          "sample": "Most of the time, yes — especially about my desk. I use small storage boxes and put things away before I study, which keeps my space clearer. I do that every evening and sometimes on weekend mornings. That still feels natural to me.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -3249,7 +3249,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "My mum mostly kept my room tidy when I was a child. She asked me to put toys away after school and did a deeper clean every weekend. That happened almost every week. It made our home calmer, and I learnt small habits from her.",
+          "sample": "I still remember that my mum mostly kept my room tidy when I was a child. She asked me to put toys away after school and did a deeper clean every weekend. That happened almost every week. It made our home calmer, and I learnt small habits from her.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -3563,7 +3563,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Mostly classroom songs and simple children's songs from music lessons. Our teacher picked easy tunes, and the whole class sang together. Before school shows we also rehearsed festival songs, maybe weekly in term time. It felt warm, and even shy classmates would join in.",
+          "sample": "Mostly classroom songs and simple children's songs from music lessons. Our teacher picked easy tunes, and the whole class sang together. Before school shows we also rehearsed festival songs, maybe weekly in term time. I find it warming — even shy classmates would join in.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -3877,7 +3877,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, in a basic way at school — we had music class and choir-style practice. The teacher showed us how to breathe and stay in tune for simple songs. That was every week in primary school, with extra rehearsals before performances. It was encouraging and built a bit of confidence, even though the songs were simple.",
+          "sample": "I still remember that yes, in a basic way at school — we had music class and choir-style practice. The teacher showed us how to breathe and stay in tune for simple songs. That was every week in primary school, with extra rehearsals before performances. It was encouraging and built a bit of confidence, even though the songs were simple.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -4191,7 +4191,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Space science interests me the most. I watch short documentaries about planets and stars when I want a calm break. I usually do this a few nights a week before sleep. I find it exciting and it keeps me curious.",
+          "sample": "Space science interests me the most. I watch short documentaries about planets and stars when I want a calm break. Whenever I can manage it, I usually do this a few nights a week before sleep. I find it exciting and it keeps me curious.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -4506,7 +4506,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "It affects me every day through my phone and the subway. I use maps and weather apps before I go out, and trains also need modern systems. I notice this every weekday on campus. I find it really convenient in ordinary life.",
+          "sample": "It affects me every day through my phone and the subway. I use maps and weather apps before I go out, and trains also need modern systems. I notice this every weekday on campus. I find this convenient: I find it really convenient in ordinary life.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -4824,7 +4824,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I started to learn about science in primary school. Later in secondary school we did simple biology experiments, which made the subject feel real. We had science lessons every week. I find those classes still keep me curious.",
+          "sample": "I started to learn about science in primary school. Later in secondary school we did simple biology experiments, which made the subject feel real. We had science lessons every week. I find those classes still keep me curious to study more efficiently.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -5138,7 +5138,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "My parents chose my name when I was born. They picked it for a simple positive meaning and because relatives could say it easily. People have called me that every day since I was a child. I find their choice natural and I feel connected to my family.",
+          "sample": "My parents chose my name when I was born. They picked it for a simple positive meaning and because relatives could say it easily. Whenever I can manage it, people have called me that every day since I was a child. I find their choice natural and I feel connected to my family.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -5452,7 +5452,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, it does. My parents chose characters with a positive meaning about study and health. They told me the story when I was old enough to understand family wishes. I mention it sometimes when relatives ask during festivals. I feel appreciated and it is part of how I see my identity.",
+          "sample": "Yes, it does. My parents chose characters with a positive meaning about study and health. They told me the story when I was old enough to understand family wishes. I mention it sometimes when relatives ask during festivals. I find this helpful: I feel appreciated and it is part of how I see my identity.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -5767,7 +5767,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I feel quite positive about my name. My parents chose it carefully and it is easy for teachers and friends to remember. I use it every day on forms and when I meet new people. I find it comfortable and natural, and it connects me to my family.",
+          "sample": "I feel quite positive about my name. My parents chose it carefully and it is easy for teachers and friends to remember, which is a normal part of my week. I use it every day on forms and when I meet new people. I find it comfortable and natural, and it connects me to my family.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -6083,7 +6083,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "My friends mostly called me a short nickname when I was a child at school. Classmates shortened my name because it was quicker to shout across the playground after class. They used it every school day at breaks, not something fancy. I find those memories warm and they remind me of close friends.",
+          "sample": "My friends mostly called me a short nickname when I was a child at school. Classmates shortened my name because it was quicker to shout across the playground after class. After that, they used it every school day at breaks, not something fancy. I find those memories warm and they remind me of close friends.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -6400,7 +6400,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, sometimes I forget people's names when a class uses many nicknames. After a reshuffle I mix up who owns which short name in group chats. That happens most in the first weeks of a new term or club. I find it awkward but normal, and I politely ask which name they prefer.",
+          "sample": "Yes, sometimes I forget people's names when a class uses many nicknames. After a reshuffle I mix up who owns which short name in group chats. That happens most in the first weeks of a new term or club. I find this helpful: I find it awkward but normal, and I politely ask which name they prefer.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -6716,7 +6716,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Yes, I recycle at the dorm — we have labelled bins on each floor. I separate paper, bottles, and other rubbish before I take the bag downstairs. I do that almost every day when I go out. It feels normal now and pretty quick.",
+          "sample": "Yes, I recycle at the dorm — we have labelled bins on each floor. I separate paper, bottles, and other rubbish before I take the bag downstairs, which is why normal now and pretty quick. I do that almost every day when I go out. It feels normal now and pretty quick.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -7029,7 +7029,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I throw away takeaway boxes, plastic bottles, and delivery packaging most often. Canteen meals and milk tea cups pile up during busy weeks, plus cardboard from online orders. That is several times a week, especially after dinners. I wish there were less waste, but sorting at least helps.",
+          "sample": "I throw away takeaway boxes, plastic bottles, and delivery packaging most often. I find this works for me: canteen meals and milk tea cups pile up during busy weeks, plus cardboard from online orders. That is several times a week, especially after dinners. I wish there were less waste, but sorting at least helps.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -7342,7 +7342,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Near campus people sort rubbish into about four types with clear signs — paper, plastic, kitchen waste, and other. Dorm buildings put matching bins on each floor, and most students follow the labels. You see that daily when people take bags downstairs. It improved recently, though habits are still not perfect.",
+          "sample": "Near campus people sort rubbish into about four types with clear signs — paper, plastic, kitchen waste, and other. Dorm buildings put matching bins on each floor, and most students follow the labels. You see that daily when people take bags downstairs. To be honest, it improved recently, though habits are still not perfect.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -7657,7 +7657,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "As a child I dealt with boredom by riding my yellow bike. I cycled around the block or to the park near home. I did that after school and most weekends. I find that memory free and exciting.",
+          "sample": "As a child I dealt with boredom by riding my yellow bike. I cycled around the block or to the park near home to walk more comfortably. I did that after school and most weekends. I find that memory free and exciting.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -7971,7 +7971,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I think people get bored more easily because short videos give endless new clips. When nothing new appears, waiting feels longer than before. Many people scroll every evening. I find this habit makes us less patient.",
+          "sample": "I think people get bored more easily because short videos give endless new clips. When nothing new appears, waiting feels longer than before. Most days, many people scroll every evening. I find this habit makes us less patient.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -8284,7 +8284,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Not really, to be honest. After a long day I usually watch short videos or hang out with my friends, so I don't get bored easily. I do this most evenings, or at weekends if we have time. It helps me switch off and feel more relaxed.",
+          "sample": "Not really, to be honest. After a long day I usually watch short videos or hang out with my friends, so I don't get bored easily. I do this most evenings, or at weekends if we have time. To be honest, it helps me switch off and feel more relaxed.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -8695,7 +8695,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I live in a flat — well, campus dorms that work like a small flat with my roommate. It's in a residential area about 10 minutes' walk from the subway. I've been there since I started university, for about two years now. I find it practical and quite comfortable after classes.",
+          "sample": "I live in a flat — well, campus dorms that work like a small flat with my roommate. It's in a residential area about 10 minutes' walk from the subway. I've been there since I started university, for about two years now, which is why I find it practical and quite comfortable after classes. I find it practical and quite comfortable after classes.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -9009,7 +9009,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I live with my roommate Li Wei — he's from my major and we share one dorm. Sometimes we cook simple noodles together after evening classes. We're together most nights on campus during term time. It's easy to get along, and I don't feel lonely.",
+          "sample": "I live with my roommate Li Wei — he's from my major and we share one dorm. Most days, sometimes we cook simple noodles together after evening classes. We're together most nights on campus during term time. It's easy to get along, and I don't feel lonely.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -9324,7 +9324,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "As a child I really disliked bitter melon and celery on my dinner plate. The bitter taste and strong smell made me push them to the side. That happened most weeks until junior high. I can eat a little now, but it is still a funny memory.",
+          "sample": "As a child I really disliked bitter melon and celery on my dinner plate. The bitter taste and strong smell made me push them to the side. That happened most weeks until junior high. I find this helpful: I can eat a little now, but it is still a funny memory.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -9638,7 +9638,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Some people grow vegetables, especially older relatives with balcony pots for scallions or lettuce. In cities most students like me just buy fresh produce from markets every few days. Home planting is seasonal and takes time students rarely have. I respect home gardeners, but buying is more practical for my life.",
+          "sample": "Some people grow vegetables, especially older relatives with balcony pots for scallions or lettuce. In cities most students like me just buy fresh produce from markets every few days. Home planting is seasonal and takes time students rarely have. I respect home gardeners, but buying is more practical for my life to get what I need.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -9952,7 +9952,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Yes, I do wear a watch most days. My parents gave me a simple one at the start of term so I could check the time quickly. I put it on every school morning and keep it on until I get home. It is handy because I do not have to pull out my phone in class.",
+          "sample": "Yes, I do wear a watch most days. My parents gave me a simple one at the start of term so I could check the time quickly. Whenever I can manage it, I put it on every school morning and keep it on until I get home. It is handy because I do not have to pull out my phone in class.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -10264,7 +10264,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, I have. My parents bought me a watch at the start of the school year. They wanted me to be on time without always checking my phone. I still wear it on most weekdays. I thought it was a thoughtful gift, and I use it every day.",
+          "sample": "Yes, I have. My parents bought me a watch at the start of the school year. They wanted me to be on time without always checking my phone. I still wear it on most weekdays. I find this helpful: I thought it was a thoughtful gift, and I use it every day.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -10574,7 +10574,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I think some people wear expensive watches to show status or taste, not just to tell the time. A big brand on your wrist can make you look successful in meetings or photos. You see that more with adults at work than with students like me. I understand it, but my cheap watch is enough for my life.",
+          "sample": "I think some people wear expensive watches to show status or taste, not just to tell the time. A big brand on your wrist can make you look successful in meetings or photos. You see that more with adults at work than with students like me. To be honest, I understand it, but my cheap watch is enough for my life.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -10886,7 +10886,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Yes, there is a small park about a ten-minute walk from my home. I go there for fresh air after study, usually along the tree-lined paths. I visit most evenings when I am not too busy. I find that park convenient and calming.",
+          "sample": "Yes, there is a small park about a ten-minute walk from my home. Whenever I can manage it, I go there for fresh air after study, usually along the tree-lined paths. I visit most evenings when I am not too busy. I find that park convenient and calming.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -11200,7 +11200,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "As a child I mostly ran around on the grass and played tag with friends after school. Sometimes my parents walked me there to feed the fish in a small pond. I went quite often on weekdays and at weekends. I have happy, free memories of that park.",
+          "sample": "As a child I mostly ran around on the grass and played tag with friends after school. Sometimes my parents walked me there to feed the fish in a small pond. I went quite often on weekdays and at weekends. I find this works for me: I have happy, free memories of that park.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -11613,7 +11613,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "My parents chose most of my clothes, especially my mum. She picked simple t-shirts and a coat for cold mornings before school. That happened every new term, or when I grew taller and needed bigger sizes. It felt practical and warm enough, though I didn't have much say.",
+          "sample": "My parents chose most of my clothes, especially my mum. I still remember that she picked simple t-shirts and a coat for cold mornings before school. That happened every new term, or when I grew taller and needed bigger sizes. It felt practical and warm enough, though I didn't have much say.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -11927,7 +11927,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Not really — maybe a few minutes on weekdays. I usually grab a t-shirt and a coat, or a sweatshirt if it's chilly, and that's enough. Every morning before campus I do the same quick check. It feels practical, saves time, and still looks good enough for class.",
+          "sample": "Not really — maybe a few minutes on weekdays. Most days, I usually grab a t-shirt and a coat, or a sweatshirt if it's chilly, and that's enough. Every morning before campus I do the same quick check. It feels practical, saves time, and still looks good enough for class.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -12239,7 +12239,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "The last thing I bought was a bag of apples and a few bananas at a shop near campus. I wanted something fresh to snack on instead of only instant noodles. I picked them up just yesterday on a quick errand. I find that choice practical and worth the short walk.",
+          "sample": "The last thing I bought was a bag of apples and a few bananas at a shop near campus. I wanted something fresh to snack on instead of only instant noodles. I picked them up just yesterday on a quick errand. I find this practical: I find that choice practical and worth the short walk.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -12553,7 +12553,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "When I was a child I usually went shopping with my parents, especially my mum. We visited malls for clothes and sometimes a street market for snacks before festivals. That was most Saturdays or before spring festival. It felt warm and safe, though a bit boring when I just waited by the fitting room.",
+          "sample": "When I was a child I usually went shopping with my parents, especially my mum. We visited malls for clothes and sometimes a street market for snacks before festivals. After that, that was most Saturdays or before spring festival. It felt warm and safe, though a bit boring when I just waited by the fitting room.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -12868,7 +12868,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I learned basic ideas about planets, stars, and rockets, mostly from TV at home. My parents sometimes put on short space documentaries at night, and that made the topic feel real. I watched them a few nights a week after homework. I found it exciting and I am still curious about space.",
+          "sample": "I learned basic ideas about planets, stars, and rockets, mostly from TV at home. My parents sometimes put on short space documentaries at night, and that made the topic feel real. After that, I watched them a few nights a week after homework. I found it exciting and I am still curious about space.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -13183,7 +13183,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, I have learnt quite a bit about outer space and stars. I mainly watched short documentaries and clips about stars and space missions when I wanted a calm break. I do that a few nights a week after study. I find it interesting and quite relaxing.",
+          "sample": "Yes, I have learnt quite a bit about outer space and stars. I mainly watched short documentaries and clips about stars and space missions when I wanted a calm break. I do that a few nights a week after study. I find this helpful: I find it interesting and quite relaxing.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -13498,7 +13498,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I see adverts most often inside app feeds when I browse on my phone. On Xiaohongshu sponsored notes pop up between real posts, and short-video apps show ad cards before a clip plays. That happens almost every day while I scroll after class. Some offers look useful, but the sheer number feels noisy when I only wanted to relax.",
+          "sample": "I see adverts most often inside app feeds when I browse on my phone. On Xiaohongshu sponsored notes pop up between real posts, and short-video apps show ad cards before a clip plays, which takes up most of my study time. That happens almost every day while I scroll after class. Some offers look useful, but the sheer number feels noisy when I only wanted to relax.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -13815,7 +13815,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, a few times I bought small things because a feed advert pushed a discount I already wanted. Once a sponsored skincare note on Xiaohongshu matched my budget and I ordered after reading comments. That only happens a few times a year, usually when an exam ends and I browse more. It feels convenient, though I still check reviews so I do not waste money.",
+          "sample": "Yes, a few times I bought small things because a feed advert pushed a discount I already wanted. Once a sponsored skincare note on Xiaohongshu matched my budget and I ordered after reading comments. Most days, that only happens a few times a year, usually when an exam ends and I browse more. It feels convenient, though I still check reviews so I do not waste money.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -14132,7 +14132,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I remember a bright drink advert on a city subway screen when my parents took me downtown as a child. The slogan repeated while the train moved, and the colours looked huge to me. I only saw it on holiday trips, maybe once a month. I find that memory vivid because it mixed travel excitement with a loud advert.",
+          "sample": "I remember a bright drink advert on a city subway screen when my parents took me downtown as a child. The slogan repeated while the train moved, and the colours looked huge to me. I only saw it on holiday trips, maybe once a month. To be honest, I find that memory vivid because it mixed travel excitement with a loud advert.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -14448,7 +14448,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I think patience and clear explanations make a good teacher. In secondary school one teacher stayed after class to explain ideas step by step without rushing us. That happened often before exams when topics were hard. I felt less stressed and more motivated — I really respected that teacher.",
+          "sample": "I think patience and clear explanations make a good teacher. In secondary school one teacher stayed after class to explain ideas step by step without rushing us, which is a normal part of my week. That happened often before exams when topics were hard. I felt less stressed and more motivated — I really respected that teacher.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -14762,7 +14762,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Briefly, when I was younger — not seriously long term. A patient teacher who helped after class made me think teaching could be meaningful. I even tried explaining homework to classmates for a short phase in junior high. I admired the job, but I soon realised how tiring it is and chose another path.",
+          "sample": "Briefly, when I was younger — not seriously long term. A patient teacher who helped after class made me think teaching could be meaningful. I even tried explaining homework to classmates for a short phase in junior high. I find this helpful: I admired the job, but I soon realised how tiring it is and chose another path.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -15076,7 +15076,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I learn best from patient teachers who repeat ideas calmly and check if we understand. My maths teacher used simple examples and waited extra minutes after class for questions. That style ran through secondary school, especially in maths. I was less afraid to ask and caught up faster — I felt more confident.",
+          "sample": "I learn best from patient teachers who repeat ideas calmly and check if we understand. My maths teacher used simple examples and waited extra minutes after class for questions. That style ran through secondary school, especially in maths. To be honest, I was less afraid to ask and caught up faster — I felt more confident.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -15390,7 +15390,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I find out through school notices and chats with senior business majors. Our career office emails internship posts, and classmates forward useful links in the major group. I check that a few times a week, especially before holiday hiring season. It feels relevant and trustworthy enough to act on.",
+          "sample": "I find out through school notices and chats with senior business majors. Our career office emails internship posts, and classmates forward useful links in the major group, which is why relevant and trustworthy enough to act on. I check that a few times a week, especially before holiday hiring season. It feels relevant and trustworthy enough to act on.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -15803,7 +15803,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "A great opportunity was when my mum bought me a small yellow bike as a birthday gift in junior high. That was the first time I really cycled on my own to school and later to the park at weekends. I rode almost every day after that, about an hour at weekends. It felt exciting, convenient, and much more independent.",
+          "sample": "I still remember that a great opportunity was when my mum bought me a small yellow bike as a birthday gift in junior high. That was the first time I really cycled on my own to school and later to the park at weekends. I rode almost every day after that, about an hour at weekends. It felt exciting, convenient, and much more independent.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -16117,7 +16117,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Feeds move so fast that real opportunities get lost in jokes and ads. A useful WeChat notice sinks under hundreds of stickers, or a Xiaohongshu post looks like clickbait. That happens daily, especially at night when people scroll lazily. People feel overwhelmed and ignore the good ones unless they pin or verify.",
+          "sample": "Feeds move so fast that real opportunities get lost in jokes and ads. A useful WeChat notice sinks under hundreds of stickers, or a Xiaohongshu post looks like clickbait. That happens daily, especially at night when people scroll lazily. To be honest, people feel overwhelmed and ignore the good ones unless they pin or verify.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -16530,7 +16530,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "We often spent holidays at my grandparents' town or a lake area not too far away. My dad drove while I sat in the back with comics and snacks my mum packed. That happened every spring festival and maybe one longer summer trip. I felt safe and relaxed, and those slow road trips still feel cozy to me.",
+          "sample": "We often spent holidays at my grandparents' town or a lake area not too far away. My dad drove while I sat in the back with comics and snacks my mum packed. After that, that happened every spring festival and maybe one longer summer trip. I felt safe and relaxed, and those slow road trips still feel cozy to me.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -16943,7 +16943,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, I prefer the window when I travel by train or coach. By the window I can watch the scenery change, and the journey feels a bit shorter. An aisle seat is easier if I need to stand up, but it feels noisier and more cramped. Personally I feel more comfortable by the window on longer trips.",
+          "sample": "Yes, I prefer the window when I travel by train or coach. By the window I can watch the scenery change, and the journey feels a bit shorter. An aisle seat is easier if I need to stand up, but it feels noisier and more cramped. I'd rather keep it this way: personally I feel more comfortable by the window on longer trips.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -17257,7 +17257,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "About two years — since first year when I moved into campus dorms in this residential area. I kept the same block and roommate after that reshuffle. I'm there full term time, though some summers I stay elsewhere. I'm used to it and it feels like my practical base in the city.",
+          "sample": "About two years — since first year when I moved into campus dorms in this residential area. I kept the same block and roommate after that reshuffle. I'm there full term time, though some summers I stay elsewhere. I find this practical: I'm used to it and it feels like my practical base in the city.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -17572,7 +17572,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "There's a park about ten minutes' walk away, plus a convenience store and a subway entrance nearby. The park has a track, benches and plenty of trees. I use the park most evenings and weekends, especially before exams for fresh air. It's really convenient, healthy and free relaxation.",
+          "sample": "There's a park about ten minutes' walk away, plus a convenience store and a subway entrance nearby. The park has a track, benches and plenty of trees. I use the park most evenings and weekends, especially before exams for fresh air to study more efficiently. It's really convenient, healthy and free relaxation.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -17985,7 +17985,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I'd improve sound insulation — dorm walls are thin and late-night chatting wakes people during exam weeks. I'd also add bigger study rooms because parcel locker queues crowd the corridor every evening. That bothers me most days in term time. It's distracting but still manageable if neighbours cooperate.",
+          "sample": "I'd improve sound insulation — dorm walls are thin and late-night chatting wakes people during exam weeks. Whenever I can manage it, I'd also add bigger study rooms because parcel locker queues crowd the corridor every evening. That bothers me most days in term time. It's distracting but still manageable if neighbours cooperate.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -18399,7 +18399,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I use WeChat and Xiaohongshu the most in daily campus life. WeChat is for chatting, class group notices and family messages, while Xiaohongshu is for short tips and videos. I open both almost every day after class and sometimes on the subway. I find them practical for staying in touch, though I try not to scroll too late.",
+          "sample": "I use WeChat and Xiaohongshu the most in daily campus life. WeChat is for chatting, class group notices and family messages, while Xiaohongshu is for short tips and videos. I open both almost every day after class and sometimes on the subway. I find this practical: I find them practical for staying in touch, though I try not to scroll too late.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -18716,7 +18716,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I spend about an hour on social media on a normal study day, sometimes a bit more at weekends. Roughly half goes to WeChat for replies and notices, and the rest to Xiaohongshu browsing. Most of that happens after class blocks and before sleep. I find it acceptable for campus life, though I could cut the late-night part.",
+          "sample": "I spend about an hour on social media on a normal study day, sometimes a bit more at weekends to study more efficiently. Roughly half goes to WeChat for replies and notices, and the rest to Xiaohongshu browsing. Most of that happens after class blocks and before sleep. I find it acceptable for campus life, though I could cut the late-night part.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -19032,7 +19032,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Not really — I didn't learn a real instrument like the piano. In music class we mostly sang simple children's songs with the whole class, and sometimes practised a festival song together. That was every week when I was in primary school. It felt warm and made school days a bit lighter.",
+          "sample": "Not really — I didn't learn a real instrument like the piano. In music class we mostly sang simple children's songs with the whole class, and sometimes practised a festival song together. After that, that was every week when I was in primary school. It felt warm and made school days a bit lighter.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -19346,7 +19346,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, quite often. I usually listen to pop or light rock, and I wear wireless earbuds on the subway so the noise doesn't bother me. I do this almost every weekday, and sometimes when I'm tidying my room. It helps me relieve stress and stay in a calmer mood.",
+          "sample": "Yes, quite often. I usually listen to pop or light rock, and I wear wireless earbuds on the subway so the noise doesn't bother me. I do this almost every weekday, and sometimes when I'm tidying my room. I find this helpful, because it helps me relieve stress and stay in a calmer mood.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -19659,7 +19659,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "No, I do not have my own car — I am still a student. I usually take the subway and then a short bus ride to campus. I do that twice a day on weekdays, even when rush hour is crowded. It is cheap and reliable, though I would like to learn to drive in a few years.",
+          "sample": "No, I do not have my own car — I am still a student. I usually take the subway and then a short bus ride to campus. I do that twice a day on weekdays, even when rush hour is crowded, which is a normal part of my week. It is cheap and reliable, though I would like to learn to drive in a few years.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -19970,7 +19970,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "What sticks in my mind is sitting in the back while my dad drove us to nearby cities in summer. He played old songs on the radio, and I read comics or counted bridges out of the window. We might do one or two of those trips each holiday. I felt safe and happy, and I kind of miss how slow and relaxed those journeys were.",
+          "sample": "What sticks in my mind is sitting in the back while my dad drove us to nearby cities in summer. He played old songs on the radio, and I read comics or counted bridges out of the window. After that, we might do one or two of those trips each holiday. I felt safe and happy, and I kind of miss how slow and relaxed those journeys were.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -20282,7 +20282,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I used paper most for notes and homework at school. I kept notebooks for each subject and liked to flip through real textbooks after class. That was almost every lesson, and every evening for homework. Writing on paper helped me remember and still feels useful.",
+          "sample": "I used paper most for notes and homework at school. I kept notebooks for each subject and liked to flip through real textbooks after class. That was almost every lesson, and every evening for homework. I find this useful: writing on paper helped me remember and still feels useful.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -20595,7 +20595,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I keep useful notes and recycle paper I no longer need. At the end of each term I tear out loose drafts and put clean sheets in the recycle bin. I do that each term end, and again before moving dorm. It reduces clutter and feels like a responsible fresh start.",
+          "sample": "I keep useful notes and recycle paper I no longer need to study more efficiently. At the end of each term I tear out loose drafts and put clean sheets in the recycle bin. I do that each term end, and again before moving dorm. It reduces clutter and feels like a responsible fresh start.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -20910,7 +20910,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "People in my country usually show politeness with small words and gestures. They say thank you in shops, hold the door for the next person and queue patiently on the bus. You notice that every day in public and on campus. I find these habits respectful and they make ordinary interactions smoother.",
+          "sample": "People in my country usually show politeness with small words and gestures. They say thank you in shops, hold the door for the next person and queue patiently on the bus. Whenever I can manage it, you notice that every day in public and on campus. I find these habits respectful and they make ordinary interactions smoother.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -21227,7 +21227,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "My parents taught me to be polite when I was a child at home and in public. They reminded me to say thank you and please in shops and on the bus. They corrected me almost every day whenever I forgot those small words. I find those manners automatic now and still feel respectful in ordinary life.",
+          "sample": "My parents taught me to be polite when I was a child at home and in public. They reminded me to say thank you and please in shops and on the bus. They corrected me almost every day whenever I forgot those small words. I find this helpful: I find those manners automatic now and still feel respectful in ordinary life.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -21544,7 +21544,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I find not saying thank you and interrupting others quite rude in daily life. Pushing in lines or speaking loudly on the phone in quiet places also bothers me. You see that sometimes in rush hour on the bus or in the canteen. I feel those moments disrespectful and a bit awkward for everyone nearby.",
+          "sample": "I find not saying thank you and interrupting others quite rude in daily life. Pushing in lines or speaking loudly on the phone in quiet places also bothers me, which is a normal part of my week. You see that sometimes in rush hour on the bus or in the canteen. I feel those moments disrespectful and a bit awkward for everyone nearby.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -21860,7 +21860,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I still keep in touch with a few classmates from our school choir. We have a small WeChat group and sometimes meet for milk tea during long holidays. That is only a few times a year — campus life is busy now. It feels warm and brings back good memories of those festival songs.",
+          "sample": "I still keep in touch with a few classmates from our school choir. Whenever I can manage it, we have a small WeChat group and sometimes meet for milk tea during long holidays. That is only a few times a year — campus life is busy now. It feels warm and brings back good memories of those festival songs.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -22174,7 +22174,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I miss choir practice and the happy noise when classmates sang together. We rehearsed simple songs every week in the music room before festivals. That rhythm is gone at university where everyone is busier. I feel nostalgic — those afternoons had less pressure.",
+          "sample": "I miss choir practice and the happy noise when classmates sang together. We rehearsed simple songs every week in the music room before festivals. That rhythm is gone at university where everyone is busier. I find this helpful: I feel nostalgic — those afternoons had less pressure.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -22587,7 +22587,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Tiredness hurts my focus when I study in the library or finish assignments. I read more slowly and make more small mistakes in my notes. That shows up on busy weeks before deadlines. I find it frustrating, and I need proper rest instead of pushing for hours.",
+          "sample": "Tiredness hurts my focus when I study in the library or finish assignments. I read more slowly and make more small mistakes in my notes. That shows up on busy weeks before deadlines. I find it frustrating, and I need proper rest instead of pushing for hours, which is a normal part of my week.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -22901,7 +22901,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "As a child long school days and early mornings made me tired. Riding my yellow bike to school in cold rain also wore me out before class even started. That was common on weekdays, especially in winter. I felt sleepy in lessons, but it was normal kid tiredness.",
+          "sample": "As a child long school days and early mornings made me tired. I still remember that riding my yellow bike to school in cold rain also wore me out before class even started. That was common on weekdays, especially in winter. I felt sleepy in lessons, but it was normal kid tiredness.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -23314,7 +23314,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Fairly often, especially when I sit at a desk all day for study. Poor sleep nights make it worse, though a short evening park walk takes the edge off. That happens several nights a week in busy terms. I still feel drained sometimes and know I need an earlier bedtime.",
+          "sample": "Fairly often, especially when I sit at a desk all day for study. Poor sleep nights make it worse, though a short evening park walk takes the edge off. That happens several nights a week in busy terms. To be honest, I still feel drained sometimes and know I need an earlier bedtime.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -23629,7 +23629,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "My roommate is the funniest person I know. He watches light comedies with friends and turns small dorm stories into a good laugh. We do that most weekends when we hang out and eat together. I find his humour warm and easy to enjoy after a long week.",
+          "sample": "My roommate is the funniest person I know. He watches light comedies with friends and turns small dorm stories into a good laugh, which is a normal part of my week. We do that most weekends when we hang out and eat together. I find his humour warm and easy to enjoy after a long week.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -23946,7 +23946,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "As a child I laughed most when my family watched light comedies after dinner. My cousins also told small funny stories when we hung out on holidays. That was quite often during school breaks at home. I find those memories warm and still make me smile.",
+          "sample": "As a child I laughed most when my family watched light comedies after dinner. My cousins also told small funny stories when we hung out on holidays. I still remember that that was quite often during school breaks at home. I find those memories warm and still make me smile.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -24263,7 +24263,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Not really — I am not great at telling staged jokes. I am better at watching light comedies with friends and sharing funny daily stories in the dorm. That happens at weekends or after exams when everyone needs a break. I find that kind of humour more natural and relaxing for me.",
+          "sample": "Not really — I am not great at telling staged jokes. I am better at watching light comedies with friends and sharing funny daily stories in the dorm. That happens at weekends or after exams when everyone needs a break. To be honest, I find that kind of humour more natural and relaxing for me.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -24579,7 +24579,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "My hometown is a medium-sized city in Jiangsu, in eastern China. It's by the river, with an old breakfast street people know well — not far from where I live for university. I go back two or three times a year on long holidays. It always feels familiar and relaxed.",
+          "sample": "My hometown is a medium-sized city in Jiangsu, in eastern China. It's by the river, with an old breakfast street people know well — not far from where I live for university, which is why it always feels familiar and relaxed. I go back two or three times a year on long holidays. It always feels familiar and relaxed.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -24894,7 +24894,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "My hometown is best known for local street food, especially a famous rice noodle soup. On the old breakfast lane families queue on Sunday mornings, and tourists take photos of the steam. Locals eat there almost daily; I never miss it when I go back. I'm proud of that taste — it feels part of who we are.",
+          "sample": "My hometown is best known for local street food, especially a famous rice noodle soup. On the old breakfast lane families queue on Sunday mornings, and tourists take photos of the steam. Locals eat there almost daily; I never miss it when I go back. I find this helpful: I'm proud of that taste — it feels part of who we are.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -25208,7 +25208,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "The last time was last Saturday morning with my mum near our neighbourhood market. We bought breakfast pancakes and a few oranges, and I paid with my phone at the stall. I do not go weekly — maybe before holidays. It was lively and fun for a short visit, not for big weekly shopping.",
+          "sample": "The last time was last Saturday morning with my mum near our neighbourhood market. We bought breakfast pancakes and a few oranges, and I paid with my phone at the stall. I do not go weekly — maybe before holidays. I find this helpful, because it was lively and fun for a short visit, not for big weekly shopping.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -25621,7 +25621,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, there are still quite many street markets in my country, especially near residential areas. You see morning fairs for groceries and busier night bazaars on weekends. Some towns host them daily, others on fixed weekday slots. They are part of daily life and coexist with malls rather than disappear.",
+          "sample": "Yes, there are still quite many street markets in my country, especially near residential areas. You see morning fairs for groceries and busier night bazaars on weekends, which is a normal part of my week. Some towns host them daily, others on fixed weekday slots. They are part of daily life and coexist with malls rather than disappear.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -26034,7 +26034,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Yes, China still has many street markets in cities and towns, though they look more orderly now. Stalls have fixed pitch numbers and QR health signs, especially in big cities. Morning groceries and weekend night snacks keep them busy. They stay lively from megacities to smaller county seats.",
+          "sample": "Yes, China still has many street markets in cities and towns, though they look more orderly now. Stalls have fixed pitch numbers and QR health signs, especially in big cities. Whenever I can manage it, morning groceries and weekend night snacks keep them busy. They stay lively from megacities to smaller county seats.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -26448,7 +26448,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I think they use mirrors to make the place look bigger and brighter. Customers can also check their hair or clothes quickly, a bit like I do by the door before I leave home. You notice that in busy malls and cafés quite often. It makes sense to me because people like to look presentable.",
+          "sample": "I think they use mirrors to make the place look bigger and brighter. Customers can also check their hair or clothes quickly, a bit like I do by the door before I leave home. I find it busy — you notice that in malls and cafés quite often. It makes sense to me because people like to look presentable.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -26764,7 +26764,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "As a teenager I felt a bit self-conscious about how I looked. I often did a quick check in the hallway mirror before school, especially my hair and collar. That was most mornings, and again before meeting friends. It felt a bit awkward, but pretty normal for that age.",
+          "sample": "As a teenager I felt a bit self-conscious about how I looked. I often did a quick check in the hallway mirror before school, especially my hair and collar, which is why it felt a bit awkward, but pretty normal for that age. That was most mornings, and again before meeting friends. It felt a bit awkward, but pretty normal for that age.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -27078,7 +27078,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I live in a large eastern city where I study at university — I've been here about two years. I take Line 2 to campus most weekdays through rush-hour crowds, between old lanes and new towers. The commute is daily, so I know the city rhythm quickly. It's busy but exciting, convenient for students and I'm getting used to it.",
+          "sample": "I live in a large eastern city where I study at university — I've been here about two years. I take Line 2 to campus most weekdays through rush-hour crowds, between old lanes and new towers. The commute is daily, so I know the city rhythm quickly. I find it busy — it's but exciting, convenient for students and I'm getting used to it.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -27392,7 +27392,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "The subway is the best way, with buses and shared bikes for the last mile. I use Line 2 and 10 on weekdays and grab a bus in heavy rain. That's my routine every day to campus and downtown on weekends. It's really convenient, cheap for students and gives predictable travel time.",
+          "sample": "The subway is the best way, with buses and shared bikes for the last mile. I use Line 2 and 10 on weekdays and grab a bus in heavy rain. That's my routine every day to campus and downtown on weekends. I find this helpful, because it's really convenient, cheap for students and gives predictable travel time.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -27706,7 +27706,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I'd take them to the old town by the river — subway, a short walk and snacks at a night market. We could show campus in the afternoon and see lights in the evening. It's a simple one-day loop I could repeat with any visitor. It shows city culture, feels fun and is easy to plan on public transport.",
+          "sample": "I'd take them to the old town by the river — subway, a short walk and snacks at a night market. We could show campus in the afternoon and see lights in the evening, which is a normal part of my week. It's a simple one-day loop I could repeat with any visitor. It shows city culture, feels fun and is easy to plan on public transport.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -28032,7 +28032,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I like quiet time in the library the most. It is quieter than the dorm, so I can focus better. I go about twice a week, and more before exams. I find it peaceful and I feel happier there.",
+          "sample": "I like quiet time in the library the most to study more efficiently. It is quieter than the dorm, so I can focus better. I go about twice a week, and more before exams. I find it peaceful and I feel happier there.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -28346,7 +28346,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "A typical school day is morning classes and afternoon library time. I go after lunch and often stay until about nine. Most weekdays look like that; Friday is shorter. It feels busy and a bit tiring, but it's OK.",
+          "sample": "A typical school day is morning classes and afternoon library time. I go after lunch and often stay until about nine. Most weekdays look like that; Friday is shorter. It helps me unwind — it feels busy and a bit tiring, but it's OK.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -28660,7 +28660,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "In a few years I want to finish my business degree and find a job. I may do a summer internship first to get some experience. I plan one internship in summer, and look for jobs in my final year. I feel a bit nervous, but the plan is clear enough.",
+          "sample": "In a few years I want to finish my business degree and find a job. I may do a summer internship first to get some experience. I plan one internship in summer, and look for jobs in my final year. Overall, I feel a bit nervous, but the plan is clear enough.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -28973,7 +28973,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Not really — I only buy shoes when I really need a new pair. Good sneakers last a long time, and I'm usually busy with study anyway. I might shop once or twice a year, when the soles wear out. It feels practical, not stressful, and it saves money.",
+          "sample": "Not really — I only buy shoes when I really need a new pair. Good sneakers last a long time, and I'm usually busy with study anyway. I might shop once or twice a year, when the soles wear out to get what I need. It feels practical, not stressful, and it saves money.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -29283,7 +29283,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "My favourite type is sneakers — light trainers that are easy to walk in all day. I prefer them because campus involves long walks between classes. I wear them almost every day, even for light sports. They feel supportive, match most clothes, and stay reliable.",
+          "sample": "My favourite type is sneakers — light trainers that are easy to walk in all day. I prefer them because campus involves long walks between classes, which takes up most of my study time. I wear them almost every day, even for light sports. They feel supportive, match most clothes, and stay reliable.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -29595,7 +29595,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "My favourite website is our library portal because it gathers trusted study links in one place. A teacher recommended it when I struggled to find journal PDFs for an essay. I rely on it most weekdays and especially during revision weeks. I find it efficient and less distracting than opening random social feeds.",
+          "sample": "My favourite website is our library portal because it gathers trusted study links in one place. A teacher recommended it when I struggled to find journal PDFs for an essay. I rely on it most weekdays and especially during revision weeks. Overall, I find it efficient and less distracting than opening random social feeds.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -29912,7 +29912,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Maybe one day I would like a small website to organise study notes and project samples. It could help when I apply for internships, but building it properly takes time I do not have now. I think about it after each big project, maybe in my final year. I find the idea useful as a showcase, though still time-consuming.",
+          "sample": "Maybe one day I would like a small website to organise study notes and project samples. It could help when I apply for internships, but building it properly takes time I do not have now, which is a normal part of my week. I think about it after each big project, maybe in my final year. I find the idea useful as a showcase, though still time-consuming.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -30228,7 +30228,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Yes, I do, especially keeping my desk tidy. A clear surface makes homework easier, and my roommate and I agreed after one messy month. I tidy every evening, sometimes extra on Sunday. It feels practical, less anxious, and easier to start work.",
+          "sample": "Yes, I do, especially keeping my desk tidy. A clear surface makes homework easier, and my roommate and I agreed after one messy month. I tidy every evening, sometimes extra on Sunday. Overall, it feels practical, less anxious, and easier to start work.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -30541,7 +30541,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Yes, I do, especially with friends at KTV — I'm not amazing, but it's fun anyway. I got into it more in high school when classmates started weekend hangouts. I sing most weekends, sometimes after exams when everyone wants to relax. It makes me happy and we always share a good laugh.",
+          "sample": "Yes, I do, especially with friends at KTV — I'm not amazing, but it's fun anyway. Whenever I can manage it, I got into it more in high school when classmates started weekend hangouts. I sing most weekends, sometimes after exams when everyone wants to relax. It makes me happy and we always share a good laugh.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -30853,7 +30853,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Yes, I did. I liked science at school, especially when we did simple biology experiments. Those classes happened every week in secondary school. I find experiments clearer and more interesting than only reading the book.",
+          "sample": "Yes, I did. I liked science at school, especially when we did simple biology experiments. In my free time, those classes happened every week in secondary school. I find experiments clearer and more interesting than only reading the book.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -31167,7 +31167,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I enjoy short space documentaries and videos about planets. They are easy to watch after study and still teach me something new. I usually watch them a few nights a week before sleep. I find them calming and interesting.",
+          "sample": "I enjoy short space documentaries and videos about planets. They are easy to watch after study and still teach me something new. I usually watch them a few nights a week before sleep. It helps me unwind — I find them calming and interesting.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -31481,7 +31481,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I would like to see safer space travel and clearer discoveries about other planets. I already watch space documentaries, so this future feels exciting to me. I follow this kind of news a few times a month. I find it hopeful and curious.",
+          "sample": "I would like to see safer space travel and clearer discoveries about other planets. I already watch space documentaries, so this future feels exciting to me to check the time quickly. I follow this kind of news a few times a month. I find it hopeful and curious.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -31893,7 +31893,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I recycle paper and plastic by sorting them first. I flatten worksheets and cardboard, and rinse milk tea bottles before they go in the plastic side. I usually do that twice a week before I take rubbish downstairs. Once you learn the steps it is quick, and my room stays cleaner.",
+          "sample": "I recycle paper and plastic by sorting them first to walk more comfortably. I flatten worksheets and cardboard, and rinse milk tea bottles before they go in the plastic side. I usually do that twice a week before I take rubbish downstairs. Once you learn the steps it is quick, and my room stays cleaner.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -32206,7 +32206,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I like the desk corner by the window best — it's my own little space in the dorm. The light is good for reading after evening classes, so I can have some me time. I'm there most evenings when I don't go out. It feels loose and comfortable, and helps me unwind.",
+          "sample": "I like the desk corner by the window best — it's my own little space in the dorm. The light is good for reading after evening classes, so I can have some me time. I'm there most evenings when I don't go out. Overall, it feels loose and comfortable, and helps me unwind.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -32619,7 +32619,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I'd like a small rented flat near the subway in a quiet residential area. After graduation an easier commute matters, and I'd want a bit more space than a dorm. Maybe in a few years when I start working. It sounds independent, practical and comfortable.",
+          "sample": "I'd like a small rented flat near the subway in a quiet residential area to get what I need. After graduation an easier commute matters, and I'd want a bit more space than a dorm. Maybe in a few years when I start working. It sounds independent, practical and comfortable.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -32933,7 +32933,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "My favourite fruit is the apple — sweet, crunchy and not too heavy after class. Bananas are a close second when I need energy before sports. I buy apples almost daily or weekly at the campus shop. They are a reliable, cheap snack that I never get bored of.",
+          "sample": "My favourite fruit is the apple — sweet, crunchy and not too heavy after class. Bananas are a close second when I need energy before sports. I buy apples almost daily or weekly at the campus shop to get what I need. They are a reliable, cheap snack that I never get bored of.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -33247,7 +33247,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Yes, I like eating vegetables more than I did as a kid, especially leafy greens stir-fried lightly. They balance rice and feel healthier than only meat dishes. I eat them at most dinners when I cook in the dorm. I still skip bitter ones, but overall it feels practical and good for me.",
+          "sample": "Yes, I like eating vegetables more than I did as a kid, especially leafy greens stir-fried lightly. They balance rice and feel healthier than only meat dishes, which is a normal part of my week. I eat them at most dinners when I cook in the dorm. I still skip bitter ones, but overall it feels practical and good for me.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -33561,7 +33561,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I like taking a slow walk and listening to birds in the park after class. It is quiet, free, and only minutes from my dorm. I do it most evenings, sometimes longer on Sunday. I find it peaceful and it helps me reset.",
+          "sample": "I like taking a slow walk and listening to birds in the park after class. It is quiet, free, and only minutes from my dorm. Whenever I can manage it, I do it most evenings, sometimes longer on Sunday. I find it peaceful and it helps me reset.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -33974,7 +33974,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Yes, I really liked going to parks as a child. There was grass to run on and my parents sometimes walked with me after school. I went quite often on weekends. I still have warm memories, and I like parks now as well.",
+          "sample": "Yes, I really liked going to parks as a child. There was grass to run on and my parents sometimes walked with me after school. After that, I went quite often on weekends. I still have warm memories, and I like parks now as well.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -34287,7 +34287,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I like casual clothes — a simple t-shirt with a coat or sweatshirt when it's cold. Campus life means a lot of walking, so comfort and layers matter more than fancy brands. I dress like this almost every weekday. It feels loose, comfortable, and still neat enough for class.",
+          "sample": "I like casual clothes — a simple t-shirt with a coat or sweatshirt when it's cold. Campus life means a lot of walking, so comfort and layers matter more than fancy brands. I dress like this almost every weekday. Overall, it feels loose, comfortable, and still neat enough for class.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -34598,7 +34598,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Yes, I do — T-shirts are my default on campus for most of the year. Classrooms can get warm, and a T-shirt pairs easily with a coat when I go outside. I wear them almost every weekday, sometimes under a light jacket in spring. They feel breathable and simple, and they save me decision time in the morning.",
+          "sample": "Yes, I do — T-shirts are my default on campus for most of the year. Classrooms can get warm, and a T-shirt pairs easily with a coat when I go outside. Whenever I can manage it, I wear them almost every weekday, sometimes under a light jacket in spring. They feel breathable and simple, and they save me decision time in the morning.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -34910,7 +34910,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Sometimes I enjoy shopping if it is a short trip to a mall or street market with friends. I like the food smells and paying quickly with my phone without long queues. I do that about once or twice a month. In small doses it feels relaxed and social; too many hours feel tiring.",
+          "sample": "Sometimes I enjoy shopping if it is a short trip to a mall or street market with friends. I like the food smells and paying quickly with my phone without long queues. I do that about once or twice a month. Overall, in small doses it feels relaxed and social; too many hours feel tiring.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -35224,7 +35224,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Generally I like shopping in moderation, especially night markets where music and lights feel lively. I can hold products, chat with stall owners and pay with a quick scan. I go a few times a month, more before holidays. I stay careful with my wallet but leave happy enough.",
+          "sample": "Generally I like shopping in moderation, especially night markets where music and lights feel lively. I can hold products, chat with stall owners and pay with a quick scan, which is a normal part of my week. I go a few times a month, more before holidays. I stay careful with my wallet but leave happy enough.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -35538,7 +35538,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Yes, I do, especially when the sky is clear at night. Watching space programmes made me pay more attention to real stars when I go back home on holidays. I might look up a few times a month if the weather is good. It feels calming and a bit amazing — it makes me think big.",
+          "sample": "Yes, I do, especially when the sky is clear at night. Watching space programmes made me pay more attention to real stars when I go back home on holidays. I might look up a few times a month if the weather is good to check the time quickly. It feels calming and a bit amazing — it makes me think big.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -35852,7 +35852,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I would most like to know whether people can really live in space long term, not just visit. Documentaries about Mars missions and space stations made me think about food, gravity, and health. I follow that kind of news whenever it appears, maybe a few times a year. It feels exciting and hard to imagine, but worth following.",
+          "sample": "I would most like to know whether people can really live in space long term, not just visit. Documentaries about Mars missions and space stations made me think about food, gravity, and health. I follow that kind of news whenever it appears, maybe a few times a year to check the time quickly. It feels exciting and hard to imagine, but worth following.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -36167,7 +36167,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I enjoy short, funny adverts more than long hard-sell ones in my phone feeds. A fifteen-second story ad with a light joke is fine when it appears before a Xiaohongshu video. I might watch those a few times a week if I am browsing anyway. I find them enjoyable and quick, and I skip anything that shouts too much.",
+          "sample": "I enjoy short, funny adverts more than long hard-sell ones in my phone feeds. A fifteen-second story ad with a light joke is fine when it appears before a Xiaohongshu video, which is a normal part of my week. I might watch those a few times a week if I am browsing anyway. I find them enjoyable and quick, and I skip anything that shouts too much.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -36483,7 +36483,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "My favourite was a very patient maths teacher in secondary school. She stayed after class with simple explanations, and she was always fair when we made mistakes. I saw her extra help a few times a week near exams. I trusted her, my grades improved, and I still remember her tone.",
+          "sample": "My favourite was a very patient maths teacher in secondary school. She stayed after class with simple explanations, and she was always fair when we made mistakes. I saw her extra help a few times a week near exams to study more efficiently. I trusted her, my grades improved, and I still remember her tone.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -36797,7 +36797,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "My favourite teacher helped me stay patient and confident when topics were hard. Before exams, when I fell behind, she explained things again until I nodded. That support lasted a whole semester, almost weekly. I became less scared of maths and my study habits improved — I am still grateful.",
+          "sample": "My favourite teacher helped me stay patient and confident when topics were hard. Before exams, when I fell behind, she explained things again until I nodded. That support lasted a whole semester, almost weekly. I became less scared of maths and my study habits improved — I am still grateful to study more efficiently.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -37111,7 +37111,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I hope for an industry internship with real projects, not only classroom cases. As a business major I want to test marketing or operations after core courses, maybe each summer. One placement a year, two months each, would build my CV before graduation. I feel motivated to see if that career path fits.",
+          "sample": "I hope for an industry internship with real projects, not only classroom cases. As a business major I want to test marketing or operations after core courses, maybe each summer, which is why motivated to see if that career path fits. One placement a year, two months each, would build my CV before graduation. I feel motivated to see if that career path fits.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -37425,7 +37425,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I like historic districts and coastal cities where I can walk around after I arrive. They are easy to reach by subway and train, and I enjoy small food streets without driving. I try to visit places like that a few times a year on long weekends. I find those trips convenient and relaxing.",
+          "sample": "I like historic districts and coastal cities where I can walk around after I arrive. They are easy to reach by subway and train, and I enjoy small food streets without driving. Whenever I can manage it, I try to visit places like that a few times a year on long weekends. I find those trips convenient and relaxing.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -37838,7 +37838,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I would love a family road trip to a grassland or high lake in the west one day. My dad would drive while we stop for photos and simple hikes. I hope we can do it once after I start work and have a long holiday. I find that idea hopeful and relaxing as a shared memory.",
+          "sample": "I would love a family road trip to a grassland or high lake in the west one day. My dad would drive while we stop for photos and simple hikes. I hope we can do it once after I start work and have a long holiday, which is a normal part of my week. I find that idea hopeful and relaxing as a shared memory.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -38251,7 +38251,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "It's a quiet, student-heavy residential patch near campus — families and renters mix, with guards at the gate. Even late nights feel safe when I walk back from the library. I'm there every day and see familiar faces on the same paths. It feels loose, comfortable and good for studying.",
+          "sample": "It's a quiet, student-heavy residential patch near campus — families and renters mix, with guards at the gate. Even late nights feel safe when I walk back from the library, which I still use for walking every day. I'm there every day and see familiar faces on the same paths. It feels loose, comfortable and good for studying.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -38664,7 +38664,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I like the nearby park most — ten minutes away for easy evening walks after study. My roommate sometimes comes, and it's better than endless scrolling on my phone. I go most evenings, extra before exams. I feel calmer, a bit healthier and lucky to have it.",
+          "sample": "I like the nearby park most — ten minutes away for easy evening walks after study. Whenever I can manage it, my roommate sometimes comes, and it's better than endless scrolling on my phone. I go most evenings, extra before exams. I feel calmer, a bit healthier and lucky to have it.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -39076,7 +39076,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I like pop and light rock — nothing too heavy, mostly easy songs I can sing along to. I got into this more after I started university and took the subway every day. I listen almost daily, especially on commutes and sometimes before bed. It helps me chill out and feel a bit more upbeat.",
+          "sample": "It is easy for me to like pop and light rock — nothing too heavy, mostly easy songs I can sing along to. I got into this more after I started university and took the subway every day. I listen almost daily, especially on commutes and sometimes before bed. It helps me chill out and feel a bit more upbeat.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -39387,7 +39387,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I would like a small electric car that is easy to park in the city. After I graduate and start work, I am tired of squeezing onto the subway every rush hour. I would use it daily for commuting and maybe short weekend trips. It would give me more freedom, so I think it is worth saving up for.",
+          "sample": "I would like a small electric car that is easy to park in the city. After I graduate and start work, I am tired of squeezing onto the subway every rush hour. I would use it daily for commuting and maybe short weekend trips. Overall, it would give me more freedom, so I think it is worth saving up for.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -39699,7 +39699,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "As a child I liked making neat notes on coloured paper and practising handwriting. Sometimes I stuck small stickers on book covers or folded corner bookmarks after class. I did that a few afternoons a week before homework. It was fun and I felt proud when the pages looked tidy.",
+          "sample": "As a child I liked making neat notes on coloured paper and practising handwriting. Sometimes I stuck small stickers on book covers or folded corner bookmarks after class. After that, I did that a few afternoons a week before homework. It was fun and I felt proud when the pages looked tidy.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -40013,7 +40013,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "It was a medium-sized local school — not fancy, but friendly. Music class was lively; we learned children's songs and sometimes practised after lunch for shows. We had music once a week with a normal heavy timetable besides. Classmates were warm, and the place felt lively rather than stressful.",
+          "sample": "It was a medium-sized local school — not fancy, but friendly. In my free time, music class was lively; we learned children's songs and sometimes practised after lunch for shows. We had music once a week with a normal heavy timetable besides. Classmates were warm, and the place felt lively rather than stressful.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -40426,7 +40426,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Music was my favourite — singing with friends felt relaxed compared with heavy exam subjects. We prepared simple choir songs for festivals, which gave me confidence on stage. Lessons were weekly, with extra practice before shows. I felt happy there, not afraid of tests.",
+          "sample": "Music was my favourite — singing with friends felt relaxed compared with heavy exam subjects. We prepared simple choir songs for festivals, which gave me confidence on stage. Lessons were weekly, with extra practice before shows. It helps me unwind — I felt happy there, not afraid of tests.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -40741,7 +40741,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Sometimes I do, but only in a light way with close friends. After a long week I like turning small dorm stories into a laugh while we watch comedies. That is usually at weekends or on Friday nights. I find it cheers me up and keeps friendships easy.",
+          "sample": "Sometimes I do, but only in a light way with close friends. After a long week I like turning small dorm stories into a laugh while we watch comedies. Whenever I can manage it, that is usually at weekends or on Friday nights. I find it cheers me up and keeps friendships easy.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -41058,7 +41058,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I enjoy light comedies and gentle humour more than loud stand-up shows. After exams I like watching them with friends in the dorm because they are not too aggressive. That is most weekends when we have time to hang out. I find that style relaxed and easy to enjoy.",
+          "sample": "I enjoy light comedies and gentle humour more than loud stand-up shows. After exams I like watching them with friends in the dorm because they are not too aggressive. At weekends, that is most weekends when we have time to hang out. I find that style relaxed and easy to enjoy.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -41374,7 +41374,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I like the food in my hometown most — especially the breakfast stall my parents always took me to. That taste brings back growing up, and it's warm on cold winter mornings. It's the first thing I eat when I arrive, usually twice each trip. I feel happy, comforted and recharged for the term.",
+          "sample": "I like the food in my hometown most — especially the breakfast stall my parents always took me to. That taste brings back growing up, and it's warm on cold winter mornings. It's the first thing I eat when I arrive, usually twice each trip. Overall, I feel happy, comforted and recharged for the term.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -41688,7 +41688,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "Maybe later, not right after graduation — there are more jobs in my university city now. Still, I miss hometown breakfast and part of me wants to be nearer my parents when they retire. I'd visit often anyway and might move back in about ten years. I feel torn but practical, and I still love that taste.",
+          "sample": "Maybe later, not right after graduation — there are more jobs in my university city now. Still, I miss hometown breakfast and part of me wants to be nearer my parents when they retire, which is why torn but practical, and I still love that taste. I'd visit often anyway and might move back in about ten years. I feel torn but practical, and I still love that taste.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -42002,7 +42002,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Not really — I do not need lots of mirrors at home. One by the door for a quick check before I head out is enough for me. I use it once or twice a day, usually on busy mornings. I feel more comfortable with a simple setup and less clutter.",
+          "sample": "Not really — I do not need lots of mirrors at home. One by the door for a quick check before I head out is enough for me. It is busy for me to use it once or twice a day, usually on busy mornings. I feel more comfortable with a simple setup and less clutter.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -42316,7 +42316,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I do, but only for a short time — I am not staring at myself for ages. I usually take a quick look in the hallway mirror to fix my hair before leaving. That is most days, maybe twice if I go out again in the evening. It feels like a normal routine, nothing special.",
+          "sample": "I do, but only for a short time — I am not staring at myself for ages. I usually take a quick look in the hallway mirror to fix my hair before leaving, which is why like a normal routine, nothing special. That is most days, maybe twice if I go out again in the evening. It feels like a normal routine, nothing special.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -42630,7 +42630,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I like the transport most — the subway lets me get to campus, internships and downtown easily. I take it every weekday, and sometimes I visit a new place at weekends. After the library I can still catch a late bus home. That freedom feels really convenient for students.",
+          "sample": "I like the transport most — the subway lets me get to campus, internships and downtown easily. Whenever I can manage it, I take it every weekday, and sometimes I visit a new place at weekends. After the library I can still catch a late bus home. That freedom feels really convenient for students.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -42944,7 +42944,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Humid summers, mild winters and a rainy June — that's typical here. I check weather apps each morning because storms push me from bikes to the subway or buses. Station air-conditioning helps in heat; dry cold wind hits above ground in winter. It's manageable if I plan around rain, and the subway helps in summer.",
+          "sample": "Humid summers, mild winters and a rainy June — that's typical here. I check weather apps each morning because storms push me from bikes to the subway or buses to walk more comfortably. Station air-conditioning helps in heat; dry cold wind hits above ground in winter. It's manageable if I plan around rain, and the subway helps in summer.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -43270,7 +43270,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Not very often — maybe once or twice a year when my sneakers are clearly worn out. I don't chase fashion, and a decent pair can last a full term or more. After exams I usually check the soles, then buy online or at a nearby mall. It saves money and I don't waste time comparing styles every month.",
+          "sample": "Not very often — maybe once or twice a year when my sneakers are clearly worn out. I don't chase fashion, and a decent pair can last a full term or more. Most days, after exams I usually check the soles, then buy online or at a nearby mall. It saves money and I don't waste time comparing styles every month.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -43581,7 +43581,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I would say several times a week, and almost daily when exams are close. After dinner I use wired headphones at my desk to listen to pronunciation clips. At weekends I take the same pair to the library for a longer session. That steady rhythm helps me start work faster and waste less time online.",
+          "sample": "I would say several times a week, and almost daily when exams are close to study more efficiently. After dinner I use wired headphones at my desk to listen to pronunciation clips. At weekends I take the same pair to the library for a longer session. That steady rhythm helps me start work faster and waste less time online.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -43892,7 +43892,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "With my study headphones I mainly listen to English listening practice and short teacher recordings. I repeat sentences, pause, and write notes at my desk or in the library. Sometimes I add quiet rain sounds if the room is noisy. It helps me stay in the zone and remember phrases better.",
+          "sample": "With my study headphones I mainly listen to English listening practice and short teacher recordings. I repeat sentences, pause, and write notes at my desk or in the library to study more efficiently. Sometimes I add quiet rain sounds if the room is noisy. It helps me stay in the zone and remember phrases better.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -44205,7 +44205,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I tidy almost every evening, and a bit more on weekends. Clutter on our shared desk slows me down, so we agreed to clear it after dinner. I put books in boxes, wipe the surface on Sunday and take rubbish out. I start homework quicker and lose fewer papers.",
+          "sample": "I tidy almost every evening, and a bit more on weekends to keep my desk clear. Clutter on our shared desk slows me down, so we agreed to clear it after dinner. I put books in boxes, wipe the surface on Sunday and take rubbish out. I start homework quicker and lose fewer papers.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -44520,7 +44520,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I usually sing at weekends with friends, especially after a busy week. We book a small KTV room, order snacks, and take turns on the mic. That happens most Saturdays if everyone is free, sometimes on Sunday evenings too. It relieves stress, lightens my mood, and keeps us close.",
+          "sample": "It is busy for me to usually sing at weekends with friends, especially after a busy week. We book a small KTV room, order snacks, and take turns on the mic. That happens most Saturdays if everyone is free, sometimes on Sunday evenings too. It relieves stress, lightens my mood, and keeps us close.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -45149,7 +45149,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I usually feel bored on quiet Sunday evenings after I finish my tasks. Then I take a short walk in a nearby park to reset. I do this when the weather is fine. I find that walk calming and practical.",
+          "sample": "I usually feel bored on quiet Sunday evenings after I finish my tasks. Then I take a short walk in a nearby park to reset. I do this when the weather is fine. I find that walk calming and practical to walk more comfortably.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -45561,7 +45561,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "When I feel bored, I usually go for a short walk in a nearby park. Staying indoors with my phone makes the boredom worse, so fresh air helps. I do this most evenings after study when the weather is fine. It helps me reset and beats endless scrolling.",
+          "sample": "When I feel bored, I usually go for a short walk in a nearby park. Staying indoors with my phone makes the boredom worse, so fresh air helps. I do this most evenings after study when the weather is fine to study more efficiently. It helps me reset and beats endless scrolling.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -45978,7 +45978,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I usually stay in the dorm in the evenings. I'm often tired after classes, so I save money and enjoy quiet time instead of going out. I come back around six, shower, eat something simple, review notes and chat with my roommate. It keeps my day steady and leaves me ready for tomorrow.",
+          "sample": "I usually stay in the dorm in the evenings. I'm often tired after classes, so I save money and enjoy quiet time instead of going out to study more efficiently. I come back around six, shower, eat something simple, review notes and chat with my roommate. It keeps my day steady and leaves me ready for tomorrow.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -46295,7 +46295,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I eat vegetables almost daily because I keep greens in the fridge after grocery runs. I rinse, chop and stir-fry in about ten minutes before study. On days I cook twice I might have vegetables twice. I get steadier energy and less greasy takeaways.",
+          "sample": "The main reason is that I keep greens in the fridge after grocery runs, so I eat vegetables almost daily. I rinse, chop and stir-fry in about ten minutes before study. On days I cook twice I might have vegetables twice. I get steadier energy and less greasy takeaways.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -46612,7 +46612,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I go to a nearby park several times a week, usually after dinner. I take a short loop with my phone away to clear my head from study. It is close, so the habit is easy to keep. I sleep a bit better and feel less stressed.",
+          "sample": "I go to a nearby park several times a week, usually after dinner to check the time quickly. I take a short loop with my phone away to clear my head from study. It is close, so the habit is easy to keep. I sleep a bit better and feel less stressed.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -46927,7 +46927,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I usually wear casual campus clothes — a t-shirt with a coat or sweatshirt if it's chilly. After breakfast I get dressed quickly because classes start early. I grab my coat by the door and head out on foot or by subway. That routine helps me leave on time, stay comfortable all day, and avoid morning stress.",
+          "sample": "I usually wear casual campus clothes — a t-shirt with a coat or sweatshirt if it's chilly. The main reason is that classes start early, so after breakfast I get dressed quickly. I grab my coat by the door and head out on foot or by subway. That routine helps me leave on time, stay comfortable all day, and avoid morning stress.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -47338,7 +47338,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I go shopping about once or twice a week for small daily needs. I often detour after class to a mall or nearby street stalls, pay by phone, and leave within twenty minutes. That keeps spending affordable and gives me a short break from my desk. I try not to overspend on things I do not need.",
+          "sample": "I go shopping about once or twice a week for small daily needs to get what I need. I often detour after class to a mall or nearby street stalls, pay by phone, and leave within twenty minutes. That keeps spending affordable and gives me a short break from my desk. I try not to overspend on things I do not need.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -47655,7 +47655,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Honestly, not very often — light pollution near campus hides most stars. I care about a clear sky, so on holidays back home I walk to a darker street and look up for a minute. That might happen a few times a year when weather cooperates. I appreciate those nights, and otherwise I watch space docs instead.",
+          "sample": "Honestly, not very often — light pollution near campus hides most stars. I care about a clear sky, so on holidays back home I walk to a darker street and look up for a minute to walk more comfortably. That might happen a few times a year when weather cooperates. I appreciate those nights, and otherwise I watch space docs instead.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -47973,7 +47973,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Often yes — I usually take an opportunity if the campus notice fits my level and the deadline still allows. I trust official sources, read carefully, ask a teacher one question, then submit the form. Sometimes I prep a short interview the same week. It adds experiences and leaves less regret, though my schedule gets busier.",
+          "sample": "Often yes — I usually take an opportunity if the campus notice fits my level and the deadline still allows. I trust official sources, read carefully, ask a teacher one question, then submit the form. Whenever I can manage it, sometimes I prep a short interview the same week. It adds experiences and leaves less regret, though my schedule gets busier.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -48393,7 +48393,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Honestly I do not travel very often because campus life keeps me busy. I usually wait for winter or summer break, book trains on my phone, and take the subway to the station first. That might happen two or three times a year for short city breaks. Those trips recharge me without breaking my student budget too much.",
+          "sample": "The main reason is that campus life keeps me busy, so honestly I do not travel very often. I usually wait for winter or summer break, book trains on my phone, and take the subway to the station first. That might happen two or three times a year for short city breaks. Those trips recharge me without breaking my student budget too much.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -48710,7 +48710,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I do not post a lot, usually just photos after a walk or a simple campus moment. I share them because classmates sometimes ask where a café or view is, and a short post is enough. After dinner I might upload one picture to Xiaohongshu and skip WeChat moments if I am busy. It keeps a light connection without much pressure to perform online.",
+          "sample": "I do not post a lot, usually just photos after a walk or a simple campus moment to walk more comfortably. I share them because classmates sometimes ask where a café or view is, and a short post is enough. After dinner I might upload one picture to Xiaohongshu and skip WeChat moments if I am busy. It keeps a light connection without much pressure to perform online.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -49127,7 +49127,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "People often chat, browse short posts and share links on social media. Students use group chats for class notices while others scroll recommendation feeds to kill time. You see that every day after lessons and again late at night. It keeps friendships alive but also makes it easy to overuse phones.",
+          "sample": "People often chat, browse short posts and share links on social media. Students use group chats for class notices while others scroll recommendation feeds to kill time. Whenever I can manage it, you see that every day after lessons and again late at night. It keeps friendships alive but also makes it easy to overuse phones.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -49438,7 +49438,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I usually listen on my commute, especially on the subway to campus. The carriage is noisy, so music relaxes my mind and blocks the sound. I put on my earbuds, open a playlist, and listen the whole way. It helps me review vocabulary calmly and I arrive in a better mood.",
+          "sample": "I usually listen on my commute, especially on the subway to campus to walk more comfortably. The carriage is noisy, so music relaxes my mind and blocks the sound. I put on my earbuds, open a playlist, and listen the whole way. It helps me review vocabulary calmly and I arrive in a better mood.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -49748,7 +49748,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I usually discover new music through streaming apps and friends' shares. The daily mix knows I like pop, and classmates sometimes send me links on chat apps. On the subway I scroll recommended lists and save anything I like to a playlist. It keeps my commutes interesting without much effort.",
+          "sample": "I usually discover new music through streaming apps and friends' shares to focus better. The daily mix knows I like pop, and classmates sometimes send me links on chat apps. On the subway I scroll recommended lists and save anything I like to a playlist. It keeps my commutes interesting without much effort.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -50372,7 +50372,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I still use paper several times a week, though not every hour. Handwriting helps me remember for exams, so I carry a thin notebook. In the library I jot points from real books and rewrite summaries at night. It keeps my phone away and makes review clearer — worth the extra weight.",
+          "sample": "I still use paper several times a week, though not every hour to check the time quickly. Handwriting helps me remember for exams, so I carry a thin notebook. In the library I jot points from real books and rewrite summaries at night. It keeps my phone away and makes review clearer — worth the extra weight.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -50690,7 +50690,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I usually spent breaks humming songs or doing quick choir practice with close friends. A show was always coming, and singing woke me up more than sitting. We finished class, walked to the music room for ten minutes, then grabbed water before the bell. It bonded us and kept us ready for performances.",
+          "sample": "I usually spent breaks humming songs or doing quick choir practice with close friends to focus better. A show was always coming, and singing woke me up more than sitting. We finished class, walked to the music room for ten minutes, then grabbed water before the bell. It bonded us and kept us ready for performances.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -51008,7 +51008,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I usually feel tired late in the evening after long classes and library study till about nine. If I keep scrolling in bed, the tired feeling turns into a heavy head. On dry nights I walk in the park first, which calms me down. Without that walk I sleep later and feel worse next morning.",
+          "sample": "I usually feel tired late in the evening after long classes and library study till about nine to study more efficiently. If I keep scrolling in bed, the tired feeling turns into a heavy head. On dry nights I walk in the park first, which calms me down. Without that walk I sleep later and feel worse next morning.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -51325,7 +51325,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "When I feel tired I usually leave my desk and walk in the nearby park for about ten minutes. Fresh air beats scrolling when my eyes hurt from screens. I come back without music sometimes and restart the task. My head feels clearer and I finish faster with less crankiness.",
+          "sample": "When I feel tired I usually leave my desk and walk in the nearby park for about ten minutes. Fresh air beats scrolling when my eyes hurt from screens. I come back without music sometimes and restart the task to focus better. My head feels clearer and I finish faster with less crankiness.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -51742,7 +51742,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Most people eat out and stroll at weekends. Saturday nights go to the night market for snacks; Sunday mornings meet relatives for tea on the old street. Families often walk by the river after. It builds a strong community feel, and even tourists join — I always enjoy it when I'm home.",
+          "sample": "Most people eat out and stroll at weekends. Saturday nights go to the night market for snacks; Sunday mornings meet relatives for tea on the old street. Whenever I can manage it, families often walk by the river after. It builds a strong community feel, and even tourists join — I always enjoy it when I'm home.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -52577,7 +52577,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Usually once or twice a day. I want to look neat before people see me, so it became a quick habit. After I get dressed I check the hallway mirror, fix my hair, then grab my bag — and I might repeat that if I go out again at night. It only takes seconds and saves small embarrassment later.",
+          "sample": "Usually once or twice a day. I want to look neat before people see me, so it became a quick habit. Most days, after I get dressed I check the hallway mirror, fix my hair, then grab my bag — and I might repeat that if I go out again at night. It only takes seconds and saves small embarrassment later.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -52906,7 +52906,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "People should not wear headphones when they need to hear warnings, like crossing busy roads or cycling in traffic. They should also take them off when someone is talking to them directly, such as a teacher or a cashier. Even in a library, blasting music can break the quiet rules. I think it is common sense — I always lower or remove mine near streets.",
+          "sample": "People should not wear headphones when they need to hear warnings, like crossing busy roads or cycling in traffic. They should also take them off when someone is talking to them directly, such as a teacher or a cashier, which is a normal part of my week. Even in a library, blasting music can break the quiet rules. I think it is common sense — I always lower or remove mine near streets.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -53219,7 +53219,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, I think it's necessary to a degree — not obsessed, but useful. On a tidy desk I find textbooks quickly and think more clearly before exams. In a shared dorm it also saves time and cuts small arguments. Overall it feels practical and fair.",
+          "sample": "Yes, I think it's necessary to a degree — not obsessed, but useful. On a tidy desk I find textbooks quickly and think more clearly before exams, which keeps my space clearer. In a shared dorm it also saves time and cuts small arguments. Overall it feels practical and fair.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -53536,7 +53536,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, definitely — singing can bring happiness, especially when people do it together. At KTV we laugh at small mistakes and cheer when someone nails a favourite song. That releases stress and creates shared memories after tough study weeks. I always leave feeling happier and more connected to my friends.",
+          "sample": "Yes, definitely — singing can bring happiness, especially when people do it together. At KTV we laugh at small mistakes and cheer when someone nails a favourite song. Overall, that releases stress and creates shared memories after tough study weeks. I always leave feeling happier and more connected to my friends.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -53853,7 +53853,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Yes, sometimes it is good to feel a little bored. That empty feeling pushes me to leave the dorm and walk in a nearby park. From time to time it gives me a real reset outdoors. I find a bit of boredom quite useful.",
+          "sample": "Yes, sometimes it is good to feel a little bored. That empty feeling pushes me to leave the dorm and walk in a nearby park, which I still use for walking every day. From time to time it gives me a real reset outdoors. I find a bit of boredom quite useful.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -54168,7 +54168,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I think it depends — a watch can be helpful, but it is not essential for everyone. For me it is useful in school when teachers do not want phones out all the time. A quick look at my wrist helps me finish tasks on time and catch the bus. Still, many people manage perfectly well with a phone only.",
+          "sample": "I think it depends — a watch can be helpful, but it is not essential for everyone. For me it is useful in school when teachers do not want phones out all the time, which is a normal part of my week. A quick look at my wrist helps me finish tasks on time and catch the bus. Still, many people manage perfectly well with a phone only.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -54479,7 +54479,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, I think it can be important, especially if you are in places where phones are distracting or not allowed. My parents gave me a watch so I would be punctual without staring at a screen. During exams or tight schedules, one glance is faster and calmer. That is why I am glad I wear one — I would feel a bit lost without it on school days.",
+          "sample": "Yes, I think it can be important, especially if you are in places where phones are distracting or not allowed. My parents gave me a watch so I would be punctual without staring at a screen. During exams or tight schedules, one glance is faster and calmer. Overall, that is why I am glad I wear one — I would feel a bit lost without it on school days.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -54792,7 +54792,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I think space travel will become more normal, not only for a few astronauts. Documentaries about private rockets and tourism made me believe tickets could get cheaper one day. That could speed up science and create tech jobs that inspire students like me. I feel hopeful about the era, though costs still worry me a bit.",
+          "sample": "I think space travel will become more normal, not only for a few astronauts. Documentaries about private rockets and tourism made me believe tickets could get cheaper one day. That could speed up science and create tech jobs that inspire students like me. Overall, I feel hopeful about the era, though costs still worry me a bit.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -55109,7 +55109,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Yes — especially when you are still studying for a degree. Internship places and competition places close fast, and they help with later jobs. If you take them, you learn skills you cannot easily get later. It makes me motivated and a bit nervous, but it is worth it.",
+          "sample": "Yes — especially when you are still studying for a degree. Internship places and competition places close fast, and they help with later jobs, which is why it makes me motivated and a bit nervous, but it is worth it. If you take them, you learn skills you cannot easily get later. It makes me motivated and a bit nervous, but it is worth it.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -55526,7 +55526,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I think social media will become more personal and even harder to switch off. Apps like WeChat and Xiaohongshu may mix shopping and campus notices in one feed. That can bring faster information, but also more ads in private life. I find it convenient yet worrying unless I keep clear limits.",
+          "sample": "I think social media will become more personal and even harder to switch off. Apps like WeChat and Xiaohongshu may mix shopping and campus notices in one feed. That can bring faster information, but also more ads in private life. Overall, I find it convenient yet worrying unless I keep clear limits.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -55843,7 +55843,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Yes, I often think I spend too much time, and Douyin is the main reason. One clip after study becomes twenty, and the algorithm never feels finished before sleep. I still enjoy the mood boost, but next-day focus suffers when I sleep late. I feel guilty sometimes and use a timer to force myself to stop.",
+          "sample": "Yes, I often think I spend too much time, and Douyin is the main reason. One clip after study becomes twenty, and the algorithm never feels finished before sleep, which is why guilty sometimes and use a timer to force myself to stop. I still enjoy the mood boost, but next-day focus suffers when I sleep late. I feel guilty sometimes and use a timer to force myself to stop.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -56158,7 +56158,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I think cars will become more electric and connected, with software handling a lot of driving tasks. At the same time, cities like mine keep extending subway lines, so some trips may shift to rail. That could mean cleaner air downtown and less pressure to find parking. I feel hopeful, but good public transport still needs to grow with those changes.",
+          "sample": "I think cars will become more electric and connected, with software handling a lot of driving tasks. At the same time, cities like mine keep extending subway lines, so some trips may shift to rail. That could mean cleaner air downtown and less pressure to find parking. Overall, I feel hopeful, but good public transport still needs to grow with those changes.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -56471,7 +56471,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I think we will use less paper overall, but not zero. More classes may move to e-textbooks, yet many students still like handwriting for focus in exams. That should save trees while making sharing online faster. I feel mixed but practical — I will still choose paper sometimes.",
+          "sample": "I think we will use less paper overall, but not zero. More classes may move to e-textbooks, yet many students still like handwriting for focus in exams. That should save trees while making sharing online faster. Overall, I feel mixed but practical — I will still choose paper sometimes.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -56788,7 +56788,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I think being polite to strangers matters because it shows basic respect and reduces small conflicts. Saying thank you to shop staff or waiting calmly in a queue sets a calm tone. That makes everyday service smoother and public spaces feel safer. I find it an important habit that keeps ordinary life calmer.",
+          "sample": "I think being polite to strangers matters because it shows basic respect and reduces small conflicts. Saying thank you to shop staff or waiting calmly in a queue sets a calm tone, which is a normal part of my week. That makes everyday service smoother and public spaces feel safer. I find it an important habit that keeps ordinary life calmer.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -57105,7 +57105,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "We should be polite in shops, restaurants, public transport and other people's homes. Those are the places where saying thank you and waiting in line really matters. Small manners there keep service smooth and stop pointless arguments. I find that expected and comfortable in daily life.",
+          "sample": "We should be polite in shops, restaurants, public transport and other people's homes. Those are the places where saying thank you and waiting in line really matters, which is why I find that expected and comfortable in daily life. Small manners there keep service smooth and stop pointless arguments. I find that expected and comfortable in daily life.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -57422,7 +57422,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I think many people feel tired because they stay on phones late and watch short videos in bed. They tell themselves one more video, then sleep less and wake up heavy. That makes class and study slower the next day. It is common now, and earlier sleep would help more than coffee.",
+          "sample": "I think many people feel tired because they stay on phones late and watch short videos in bed. They tell themselves one more video, then sleep less and wake up heavy. That makes class and study slower the next day. Overall, it is common now, and earlier sleep would help more than coffee.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -57839,7 +57839,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I think comedy is popular because short funny clips spread fast on phones. After class many people watch quick sketches during a five-minute break. That lightens the mood and works as cheap stress relief they can share. I find it convenient, though it can be addictive if there is no limit.",
+          "sample": "I think comedy is popular because short funny clips spread fast on phones. After class many people watch quick sketches during a five-minute break, which is a normal part of my week. That lightens the mood and works as cheap stress relief they can share. I find it convenient, though it can be addictive if there is no limit.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -58165,7 +58165,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Comfort matters more to me, definitely. Soft soles and good support let me walk around campus without pain — that's essential. Stylish shoes can look sharper, but tight or hard ones ruin my day after an hour. I pick sneakers first, and I only accept style when the pair still feels OK on my feet.",
+          "sample": "Comfort matters more to me, definitely. Soft soles and good support let me walk around campus without pain — that's essential. Stylish shoes can look sharper, but tight or hard ones ruin my day after an hour. I pick sneakers first, and I only accept style when the pair still feels OK on my feet to walk more comfortably.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -58476,7 +58476,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Websites changed from slow desktop pages to fast mobile-friendly study platforms. Ten years ago I mostly read static text in campus libraries, while now I open MOOC videos on my phone. That makes revision more flexible but also floods me with unverified links. Personally I enjoy the speed yet still filter carefully before I trust a source.",
+          "sample": "Websites changed from slow desktop pages to fast mobile-friendly study platforms. Ten years ago I mostly read static text in campus libraries, while now I open MOOC videos on my phone. That makes revision more flexible but also floods me with unverified links. I'd rather keep it this way: personally I enjoy the speed yet still filter carefully before I trust a source.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -58793,7 +58793,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "For deadlines I prefer websites because search is fast and articles stay updated. Books help when I need fewer pop-ups and long chapters on one topic. Websites win on speed before essays, while books win on quiet focus at night. Personally I combine both instead of choosing only one source.",
+          "sample": "For deadlines I prefer websites because search is fast and articles stay updated. Books help when I need fewer pop-ups and long chapters on one topic. Websites win on speed before essays, while books win on quiet focus at night, which is a normal part of my week. Personally I combine both instead of choosing only one source.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -59107,7 +59107,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I prefer small earbuds for everyday life. Big headphones sound warm and comfy at home, but they are bulky in my bag and sweaty in summer. Earbuds fit in a pocket, connect fast, and are enough for my subway rides. I like light gear when I move around, though I might get big ones later just for desk study.",
+          "sample": "I prefer small earbuds for everyday life to get what I need. Big headphones sound warm and comfy at home, but they are bulky in my bag and sweaty in summer. Earbuds fit in a pocket, connect fast, and are enough for my subway rides. I like light gear when I move around, though I might get big ones later just for desk study.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -59418,7 +59418,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "They've changed a lot — I'm far more self-reliant now. As a kid Mum did most cleaning and I only put toys away before weekends. At university I tidy my desk nightly with my roommate, especially near exams. I feel more responsible, though occasionally lazy, and proud when I stay consistent.",
+          "sample": "They've changed a lot — I'm far more self-reliant now. As a kid Mum did most cleaning and I only put toys away before weekends. At university I tidy my desk nightly with my roommate, especially near exams, which keeps my space clearer. I feel more responsible, though occasionally lazy, and proud when I stay consistent.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -59732,7 +59732,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I'd say karaoke is more commercial now, but still a big part of social life. In the past I mostly sang simple songs at home or at school, with fewer choices but more daily habit. Now my friends book KTV most weekends — huge song lists and better sound systems. I go out to sing more than before, and it feels more like a proper event.",
+          "sample": "I'd say karaoke is more commercial now, but still a big part of social life. In the past I mostly sang simple songs at home or at school, with fewer choices but more daily habit, which is a normal part of my week. Now my friends book KTV most weekends — huge song lists and better sound systems. I go out to sing more than before, and it feels more like a proper event.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -60043,7 +60043,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I think baby names in my country show more variety than in the past. Older generations often reused traditional characters or family patterns that felt safe. Now parents pick more unique combinations, sometimes influenced by books or shows, but many still want a good meaning. Personally I find the trend interesting as long as the name is easy to use every day.",
+          "sample": "I think baby names in my country show more variety than in the past. Older generations often reused traditional characters or family patterns that felt safe. Now parents pick more unique combinations, sometimes influenced by books or shows, but many still want a good meaning, which is a normal part of my week. Personally I find the trend interesting as long as the name is easy to use every day.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -60358,7 +60358,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "People take rubbish more seriously now than a few years ago. Today we have floor bins, campus posters, and even apps reminding students to sort waste. In the past many rooms just mixed everything in one bag because facilities were poor. I see clear improvement, though some people are still lazy — the habit is worth keeping.",
+          "sample": "People take rubbish more seriously now than a few years ago. Today we have floor bins, campus posters, and even apps reminding students to sort waste, which is a normal part of my week. In the past many rooms just mixed everything in one bag because facilities were poor. I see clear improvement, though some people are still lazy — the habit is worth keeping.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -60675,7 +60675,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "It's quite different — I live in a campus dorm with a roommate now, but I grew up in my parents' house. The dorm is smaller and nearer class, so I feel freer and more independent day to day. Their house had more space and we always had family meals together. I still miss that warmth, but both homes suit their time in my life.",
+          "sample": "It's quite different — I live in a campus dorm with a roommate now, but I grew up in my parents' house. The dorm is smaller and nearer class, so I feel freer and more independent day to day. Their house had more space and we always had family meals together. I still miss that warmth, but both homes suit their time in my life to check the time quickly.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -60992,7 +60992,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "People now mix phone grocery orders with quick trips to community shops for fruit. Apps help busy weeks with cold-chain boxes, but many still touch apples before buying. Traditional wet markets survive for morning shoppers who want to chat and bargain. I like the convenient blend if freshness is honest online.",
+          "sample": "People now mix phone grocery orders with quick trips to community shops for fruit. Apps help busy weeks with cold-chain boxes, but many still touch apples before buying, which is why I like the convenient blend if freshness is honest online. Traditional wet markets survive for morning shoppers who want to chat and bargain. I like the convenient blend if freshness is honest online.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -61309,7 +61309,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I think parks in my city have become more user-friendly in recent years. Many now have new benches, clearer signs and better evening lighting, so evening walks feel safer. Before, some corners felt dusty and paths were uneven. I use parks more now, though a few old corners still need work.",
+          "sample": "I think parks in my city have become more user-friendly in recent years. Many now have new benches, clearer signs and better evening lighting, so evening walks feel safer, which is why before, some corners felt dusty and paths were uneven. Before, some corners felt dusty and paths were uneven. I use parks more now, though a few old corners still need work.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -61623,7 +61623,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I prefer comfortable clothes, especially for busy campus days. Soft fabrics and a loose fit help me sit through classes and walk between buildings without feeling squeezed. Fashionable outfits can look sharper for a short event, but tight styles tire me out quickly. So I relax in comfy clothes daily, and trends don't matter much to me.",
+          "sample": "I prefer comfortable clothes, especially for busy campus days. Soft fabrics and a loose fit help me sit through classes and walk between buildings without feeling squeezed, which I still use for walking every day. Fashionable outfits can look sharper for a short event, but tight styles tire me out quickly. So I relax in comfy clothes daily, and trends don't matter much to me.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -61934,7 +61934,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "For clothes and snacks I prefer shops and street markets where I can see colour and size. I still pay with my phone, but I like taking food home instantly. Online is fine for books or heavy items, though returns can be a hassle. Overall I trust my eyes in person, yet I mix both channels.",
+          "sample": "For clothes and snacks I prefer shops and street markets where I can see colour and size. I still pay with my phone, but I like taking food home instantly. Online is fine for books or heavy items, though returns can be a hassle, which is a normal part of my week. Overall I trust my eyes in person, yet I mix both channels.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -62251,7 +62251,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I think adverts changed from long TV clips the whole family watched to short targeted ones in phone feeds. Old adverts used one loud message on a single screen, while now Xiaohongshu and video apps push different offers to each person. That makes small purchases convenient but also feels more invasive when ads follow me online. Personally I find the new style harder to escape even if each clip is shorter.",
+          "sample": "I think adverts changed from long TV clips the whole family watched to short targeted ones in phone feeds. Old adverts used one loud message on a single screen, while now Xiaohongshu and video apps push different offers to each person. I'd rather keep it this way: that makes small purchases convenient but also feels more invasive when ads follow me online. Personally I find the new style harder to escape even if each clip is shorter.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -62568,7 +62568,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Teaching feels more interactive now — teachers slow down for weak students and chat after class. Today we get in-class quizzes and small groups, not only chalk and listen. When I was a child lessons were more one-way and fewer students dared to ask. Classes are less boring for me now, though quality is still uneven.",
+          "sample": "Teaching feels more interactive now — teachers slow down for weak students and chat after class. Today we get in-class quizzes and small groups, not only chalk and listen. When I was a child lessons were more one-way and fewer students dared to ask, which is a normal part of my week. Classes are less boring for me now, though quality is still uneven.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -62882,7 +62882,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "On long road trips I prefer travelling with my family because the car feels cozy and shared. We listen to the same playlists, stop for meals together, and nobody worries about tickets. Alone city breaks let me choose museums and cafes at my own pace, but I miss talking in the car. I like family trips most, yet a short solo visit now and then is fine too.",
+          "sample": "On long road trips I prefer travelling with my family because the car feels cozy and shared. We listen to the same playlists, stop for meals together, and nobody worries about tickets. Alone city breaks let me choose museums and cafes at my own pace, but I miss talking in the car, which is a normal part of my week. I like family trips most, yet a short solo visit now and then is fine too.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -63299,7 +63299,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "It has changed quite a bit. Today we have renovated dorms, parcel lockers and brighter corridors, while a few years ago buildings were older with a smaller canteen and cash only. Rent crept up slightly but daily life is more comfortable. I think the upgrade was worth it.",
+          "sample": "It has changed quite a bit. Today we have renovated dorms, parcel lockers and brighter corridors, while a few years ago buildings were older with a smaller canteen and cash only, which is why I think the upgrade was worth it. Rent crept up slightly but daily life is more comfortable. I think the upgrade was worth it.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -63713,7 +63713,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Yes, it has changed quite a bit. As a child I only heard simple children's songs and whatever was on the radio at home — easy and familiar. Now on daily commutes I go for pop and light rock with my earbuds, because it blocks noise and gives me more energy. I still avoid really heavy music, but my current taste fits my lifestyle better.",
+          "sample": "Yes, it has changed quite a bit. As a child I only heard simple children's songs and whatever was on the radio at home — easy and familiar. Now on daily commutes I go for pop and light rock with my earbuds, because it blocks noise and gives me more energy. I still avoid really heavy music, but my current taste fits my lifestyle better to focus better.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -64020,7 +64020,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "For now I prefer being a passenger, especially on family holidays. As a driver you must watch every lane and stay calm in traffic, which takes a lot of focus. As a passenger I can nap, enjoy the scenery, or help with navigation and snacks. That feels less stressful, so I am happy in the back seat until I am a confident driver.",
+          "sample": "For now I prefer being a passenger, especially on family holidays. As a driver you must watch every lane and stay calm in traffic, which takes a lot of focus. As a passenger I can nap, enjoy the scenery, or help with navigation and snacks. I'd rather keep it this way: that feels less stressful, so I am happy in the back seat until I am a confident driver.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -64329,7 +64329,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "For deep reading I prefer paper, but screens win for quick news. Real pages let me flip back easily and stay focused when exams are close. A tablet is lighter and good for searching keywords on the bus. Personally I choose paper for serious study and a screen when I only need a fast scan.",
+          "sample": "For deep reading I prefer paper, but screens win for quick news. Real pages let me flip back easily and stay focused when exams are close, which is a normal part of my week. A tablet is lighter and good for searching keywords on the bus. Personally I choose paper for serious study and a screen when I only need a fast scan.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -64646,7 +64646,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I think manners are mixed compared with the past. In the past neighbours knew each other and thanked people face to face more often. Now online chat is faster, so some people sound impatient in queues or messages. Personally I still value saying thank you and hope we keep those basics.",
+          "sample": "I think manners are mixed compared with the past. In the past neighbours knew each other and thanked people face to face more often, which is a normal part of my week. Now online chat is faster, so some people sound impatient in queues or messages. Personally I still value saying thank you and hope we keep those basics.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -64962,7 +64962,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Schools today offer more clubs and better gear for shows, but exams still dominate. Students stream performances online, while we only had a simple choir and a rusty piano. Parents pay heavily for tutors now; homework arrives on apps instead of paper. I feel mixed — music access improved, yet kids look just as stressed.",
+          "sample": "Schools today offer more clubs and better gear for shows, but exams still dominate. Students stream performances online, while we only had a simple choir and a rusty piano. Parents pay heavily for tutors now; homework arrives on apps instead of paper. I feel mixed — music access improved, yet kids look just as stressed to focus better.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -65278,7 +65278,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "It has changed quite a lot. Today the old breakfast street is renovated, brighter at night and packed with tourists, though the soup taste stayed similar. When I was small it was a quieter lane mainly for locals with cheaper bowls. I'm proud but nostalgic, glad the food survived though it's more crowded now.",
+          "sample": "It has changed quite a lot. Today the old breakfast street is renovated, brighter at night and packed with tourists, though the soup taste stayed similar, which is a normal part of my week. When I was small it was a quieter lane mainly for locals with cheaper bowls. I'm proud but nostalgic, glad the food survived though it's more crowded now.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -65695,7 +65695,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "For fruit and breakfast I prefer street markets — lively, cheap and honest in smell. Malls win for clothes, shoes and electronics with clear sizes and air conditioning. Sales crowds in malls tire me, while markets feel messy but human. I enjoy both when each plays its role.",
+          "sample": "For fruit and breakfast I prefer street markets — lively, cheap and honest in smell. Malls win for clothes, shoes and electronics with clear sizes and air conditioning. I'd rather keep it this way: sales crowds in malls tire me, while markets feel messy but human. I enjoy both when each plays its role.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -66113,7 +66113,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "I think people rely on phone cameras more, especially for selfies and filters. A phone lets you take a photo, edit it, and share it straight away. A real mirror still gives a true reflection in seconds when you rush out the door. Personally I still use a hallway mirror daily, and only use the phone camera when I want a photo.",
+          "sample": "I think people rely on phone cameras more, especially for selfies and filters. A phone lets you take a photo, edit it, and share it straight away. A real mirror still gives a true reflection in seconds when you rush out the door, which is a normal part of my week. Personally I still use a hallway mirror daily, and only use the phone camera when I want a photo.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -66431,7 +66431,7 @@ const P1_DATA = {
               "variantIndex": 2
             }
           },
-          "sample": "Transport upgraded the most over ten years. Today five subway lines cross the city with phone payment, whereas a decade ago we had two lines, paper tickets and longer bus rides. Mornings are still crowded, but daily life is easier. I'm proud of the progress even if rush hour hasn't vanished.",
+          "sample": "Transport upgraded the most over ten years. Today five subway lines cross the city with phone payment, whereas a decade ago we had two lines, paper tickets and longer bus rides, which is a normal part of my week. Mornings are still crowded, but daily life is easier. I'm proud of the progress even if rush hour hasn't vanished.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",

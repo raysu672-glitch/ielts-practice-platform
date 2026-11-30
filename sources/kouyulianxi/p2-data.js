@@ -1,4 +1,4 @@
-// P2 data - 6 大素材 + 56 道答题思路（2026年5-8月现行题库，含参考答案）
+// P2 data - cue-first materials (旧 materials 仅备份) + 56 题
 const P2_DATA = {
   materials: [
             {
@@ -270,7 +270,32 @@ const P2_DATA = {
           zh: "夺金之后，她一下子更红了。说白了，关注她的人变多了，不只是球迷，比如手机上、街上到处都能看到她。大家特别喜欢她的酒窝，还做成贴纸。说白了，大家喜欢她可爱、好亲近的一面，比如聊天软件里常有她的贴纸，气氛一下子轻松。我更佩服她抗压拿金的能力。说白了，贴纸很好玩，但我更看重她高压下还能打好，比如我考试或当众说话紧张时，也会想起要把该做的做好。",
           en: "After the gold medal, she became even more popular. In plain words, more people followed her, not only sports fans—for example, you could see her everywhere on phones and in the streets. People especially like her dimples and made stickers of her. In plain words, they like how cute and approachable she feels—for example, her stickers in chat apps lighten the mood fast. I admire more how she won gold under pressure. In plain words, stickers are fun, but what matters more is that she could still play well under pressure—for example, when I get nervous before an exam or speaking in public, I also remind myself to do what I need to do."
         }
-      ],
+      
+        ,
+        {
+          label: "贴纸聊天（App题用这个角度）",
+          zhOutline: [
+            "奥运后大家把她的酒窝做成聊天贴纸",
+            "压力群聊里丢一张，气氛就轻松一点"
+          ],
+          hooks: [
+            {
+              hook: "奥运后大家把她的酒窝做成聊天贴纸",
+              pattern: "explain",
+              s1: "地铁广告和短视频里都是她的笑",
+              s2: "同学拉我进贴纸群，一天能用好几次"
+            },
+            {
+              hook: "压力群聊里丢一张，气氛就轻松一点",
+              pattern: "explain",
+              s1: "不是谈战术，就是让对话没那么沉",
+              s2: "小功能也能把人从紧绷里拽出来"
+            }
+          ],
+          zh: "奥运后大家把她的酒窝做成聊天贴纸。说白了，地铁广告和短视频里都是她的笑，比如同学拉我进贴纸群，一天能用好几次。压力群聊里丢一张，气氛就轻松一点。说白了，不是谈战术，就是让对话没那么沉，比如小功能也能把人从紧绷里拽出来。",
+          en: "After the Olympics people turned her dimples into chat stickers. In plain words, her smile was everywhere on subway ads and short videos—for example, classmates pulled me into a sticker group I use several times a day. Drop one into a stressed group chat and the mood lightens. In plain words, it is not about tactics, just making talk less heavy—for example, a tiny feature can pull people out of tension."
+        }
+],
       endingTip: "夺金后更红；我更佩服她压力下还能打好"
     },
     {
@@ -436,7 +461,101 @@ const P2_DATA = {
           zh: "打球时我能暂时忘掉学习压力。说白了，那一会儿我只管眼前的球，比如申请和英语的烦心事先放一边。挥拍的时候脑子会清一点。说白了，耳朵里差不多只有球拍和风声，比如打完再回去学，状态会好一些。",
           en: "When I play, I can forget study pressure for a while. In plain words, for that moment I only watch the shuttle—for example, worries about applications and English are put aside. When I swing the racket, my mind feels clearer. In plain words, I mostly hear the racket and the wind—for example, when I go back to study after that, I feel better."
         }
-      ],
+      
+        ,
+        {
+          label: "图书馆闷坐（无聊地方题用这个角度）",
+          zhOutline: [
+            "周末我硬坐在图书馆最里侧角落",
+            "越坐越空，后来才去打球把自己拉回来"
+          ],
+          hooks: [
+            {
+              hook: "周末我硬坐在图书馆最里侧角落",
+              pattern: "explain",
+              s1: "以为闷坐十小时就能学进去",
+              s2: "其实只听见翻书声，题一个也看不进"
+            },
+            {
+              hook: "越坐越空，后来才去打球把自己拉回来",
+              pattern: "explain",
+              s1: "那种安静不是放松，是闷",
+              s2: "下场挥拍后才觉得人活过来了"
+            }
+          ],
+          zh: "周末我硬坐在图书馆最里侧角落。说白了，以为闷坐十小时就能学进去，比如其实只听见翻书声，题一个也看不进。越坐越空，后来才去打球把自己拉回来。说白了，那种安静不是放松，是闷，比如下场挥拍后才觉得人活过来了。",
+          en: "On weekends I forced myself into the farthest library corner. In plain words, I thought ten quiet hours would equal real study—for example, I only heard page turns and could not take in a single question. The longer I sat, the emptier I felt, so I finally went to play and pulled myself back. In plain words, that quiet was not rest, it was dull—for example, after swinging a racket I finally felt alive again."
+        },
+        {
+          label: "表弟坚持打球（为家人骄傲题用这个角度）",
+          zhOutline: [
+            "表弟申请季压力大，后来坚持打羽毛球",
+            "他跟陌生人组队，整个人开朗起来"
+          ],
+          hooks: [
+            {
+              hook: "表弟申请季压力大，后来坚持打羽毛球",
+              pattern: "explain",
+              s1: "全家都看他熬夜熬到眼神发直",
+              s2: "朋友劝他运动后，他一周能去两回"
+            },
+            {
+              hook: "他跟陌生人组队，整个人开朗起来",
+              pattern: "explain",
+              s1: "以前话少，现在会主动约球",
+              s2: "我为他没被压力压垮而骄傲"
+            }
+          ],
+          zh: "表弟申请季压力大，后来坚持打羽毛球。说白了，全家都看他熬夜熬到眼神发直，比如朋友劝他运动后，他一周能去两回。他跟陌生人组队，整个人开朗起来。说白了，以前话少，现在会主动约球，比如我为他没被压力压垮而骄傲。",
+          en: "My cousin was crushed by application season, then stuck with badminton. In plain words, the whole family saw him stay up until his eyes looked empty—for example, after a friend suggested exercise he managed two sessions a week. He teamed up with strangers and became much more open. In plain words, he used to be quiet and now books games himself—for example, I felt proud he was not crushed by the pressure."
+        },
+        {
+          label: "拉室友上场（鼓励别人题用这个角度）",
+          zhOutline: [
+            "我拉害羞室友去试羽毛球",
+            "他先抗拒，下场后慢慢敢笑、敢组队"
+          ],
+          hooks: [
+            {
+              hook: "我拉害羞室友去试羽毛球",
+              pattern: "explain",
+              s1: "他总说运动不适合自己",
+              s2: "我保证只打一小时，把他带出门"
+            },
+            {
+              hook: "他先抗拒，下场后慢慢敢笑、敢组队",
+              pattern: "explain",
+              s1: "开头找借口，后来分数之间会笑",
+              s2: "我鼓励他，是因为自己靠挥拍减压"
+            }
+          ],
+          zh: "我拉害羞室友去试羽毛球。说白了，他总说运动不适合自己，比如我保证只打一小时，把他带出门。他先抗拒，下场后慢慢敢笑、敢组队。说白了，开头找借口，后来分数之间会笑，比如我鼓励他，是因为自己靠挥拍减压。",
+          en: "I dragged my shy roommate to try badminton. In plain words, he kept saying sport was not for him—for example, I promised just one hour and got him out the door. He resisted first, then slowly laughed and teamed up. In plain words, excuses came first, then smiles between points—for example, I pushed him because swinging a racket had helped me reset."
+        },
+        {
+          label: "朋友自学打球（朋友自学题用这个角度）",
+          zhOutline: [
+            "有个同学靠视频和下场练习自学羽毛球",
+            "没请教练，却打得越来越敢上场"
+          ],
+          hooks: [
+            {
+              hook: "有个同学靠视频和下场练习自学羽毛球",
+              pattern: "explain",
+              s1: "申请压力大，想找便宜方式清空脑子",
+              s2: "先看脚步和发球短视频，再去公场练"
+            },
+            {
+              hook: "没请教练，却打得越来越敢上场",
+              pattern: "explain",
+              s1: "有老师或许更快，但自学逼他观察试错",
+              s2: "组队后人也外向了，挥拍能忘压"
+            }
+          ],
+          zh: "有个同学靠视频和下场练习自学羽毛球。说白了，申请压力大，想找便宜方式清空脑子，比如先看脚步和发球短视频，再去公场练。没请教练，却打得越来越敢上场。说白了，有老师或许更快，但自学逼他观察试错，比如组队后人也外向了，挥拍能忘压。",
+          en: "A classmate taught himself badminton with videos and court time. In plain words, application stress made him want a cheap way to clear his head—for example, he watched footwork clips then practised at the public court. No coach, yet he grew braver on court. In plain words, a teacher might be faster, but self-learning forced him to watch and adjust—for example, teaming up made him more outgoing and the swings helped him forget pressure."
+        }
+],
       endingTip: "打球时能暂时忘掉压力，脑子也会清一点"
     },
     {
@@ -444,7 +563,7 @@ const P2_DATA = {
       name: "物品·小熊玩偶（女生向）",
       type: "物品",
       audience: "girl",
-      summary: "好友送的小熊：软、可爱，高考压力时能让人平静。扩句=说白了→比如",
+      summary: "好友送的小熊：软、可爱，高考压力时能让人平静；另有「姨妈开店」角度挂商业成功题。扩句=说白了→比如",
 
   expandPatterns: {
     explain: { id: "explain", slogan: "说白了 → 比如", q1: "说白了？", q2: "比如？" }
@@ -519,6 +638,29 @@ const P2_DATA = {
           ],
           zh: "后来一紧张或难过，我还会抱一抱它。说白了，不一定解决问题，但能让我缓一下，比如考试前、心情差的时候我会拿出来。它像一个老朋友，陪我过了很多重要时刻。说白了，从小学到现在它一直在，比如所以它对我不只是玩具，更像陪伴。",
           en: "Later, whenever I feel nervous or upset, I still hug it for a while. In plain words, it may not fix the problem, but it helps me slow down—for example, before exams or on low days I take it out. It feels like an old friend that has been with me through many important moments. In plain words, it's been there since primary school—for example, so to me it isn't just a toy; it's company."
+        },
+        {
+          label: "姨妈的店（商业成功题用这个角度）",
+          zhOutline: [
+            "姨妈开了家精品礼品店，主打这种软软的小熊",
+            "她懂考试季的情绪，服务耐心，所以回头客多"
+          ],
+          hooks: [
+            {
+              hook: "姨妈开了家精品礼品店，主打这种软软的小熊",
+              pattern: "explain",
+              s1: "假期我常帮她拆货摆架",
+              s2: "货不在多，在选得准，Jellycat 这类最抢手"
+            },
+            {
+              hook: "她懂考试季的情绪，服务耐心，所以回头客多",
+              pattern: "explain",
+              s1: "会问场合和预算再推荐",
+              s2: "客人说抱着像老朋友，就会再来"
+            }
+          ],
+          zh: "姨妈开了家精品礼品店，主打这种软软的小熊。说白了，假期我常帮她拆货摆架，比如货不在多，在选得准，Jellycat 这类最抢手。她懂考试季的情绪，服务耐心，所以回头客多。说白了，会问场合和预算再推荐，比如客人说抱着像老朋友，就会再来。",
+          en: "My aunt runs a small gift boutique that features soft bears like this. In plain words, I often help unpack and display stock in the holidays—for example, success is careful choosing, and Jellycat-type bears sell fastest. She understands exam-season emotions and serves patiently, so regulars return. In plain words, she asks about occasion and budget before recommending—for example, customers who say it feels like an old friend come back."
         }
       ],
       endingTip: "它像老朋友，陪我过了很多重要时刻"
@@ -528,7 +670,7 @@ const P2_DATA = {
       name: "物品·篮球（男生向）",
       type: "物品",
       audience: "boy",
-      summary: "父亲送的篮球：高考压力时投篮能让人清醒。扩句=说白了→比如",
+      summary: "父亲送的篮球：高考压力时投篮能让人清醒；另有「叔叔开店」角度挂商业成功题。扩句=说白了→比如",
 
   expandPatterns: {
     explain: { id: "explain", slogan: "说白了 → 比如", q1: "说白了？", q2: "比如？" }
@@ -603,6 +745,29 @@ const P2_DATA = {
           ],
           zh: "后来一紧张或烦躁，我还会拿它去投一会儿。说白了，不一定马上解决问题，但能让我换口气，比如空地或球场投十几分钟，人会松一点。它像一个老朋友，陪我过了很多重要时刻。说白了，从初中到现在这个球一直在，比如所以它对我不只是器材，更像陪伴。",
           en: "Later, whenever I feel nervous or restless, I still take it out and shoot for a while. In plain words, it may not fix things at once, but it lets me breathe—for example, ten-odd minutes on an open court and I loosen up. It feels like an old friend that has been with me through many important moments. In plain words, the ball has been there since middle school—for example, so to me it isn't just gear; it's company."
+        },
+        {
+          label: "叔叔的店（商业成功题用这个角度）",
+          zhOutline: [
+            "叔叔开了家小体育店，主打手感好的篮球",
+            "他懂学生减压需求，介绍耐心，回头客多"
+          ],
+          hooks: [
+            {
+              hook: "叔叔开了家小体育店，主打手感好的篮球",
+              pattern: "explain",
+              s1: "放学后我常去帮他扫地摆货",
+              s2: "球按手感和价格分档，不是乱堆牌子"
+            },
+            {
+              hook: "他懂学生减压需求，介绍耐心，回头客多",
+              pattern: "explain",
+              s1: "会问是训练还是高考前发泄一下",
+              s2: "客人说投完更清醒，就会带同学再来"
+            }
+          ],
+          zh: "叔叔开了家小体育店，主打手感好的篮球。说白了，放学后我常去帮他扫地摆货，比如球按手感和价格分档，不是乱堆牌子。他懂学生减压需求，介绍耐心，回头客多。说白了，会问是训练还是高考前发泄一下，比如客人说投完更清醒，就会带同学再来。",
+          en: "My uncle runs a compact sports shop featuring basketballs with a good grip. In plain words, I often sweep and restock after school—for example, balls are sorted by feel and price, not piled by brand alone. He understands students need a healthy way to release pressure and explains patiently, so regulars return. In plain words, he asks whether it is for training or just blowing off steam before exams—for example, customers who feel clearer after shooting bring classmates back."
         }
       ],
       endingTip: "它像老朋友，陪我过了很多重要时刻"
@@ -687,7 +852,57 @@ const P2_DATA = {
           zh: "到山顶终于看到天池。说白了，那一刻前面的累突然有了回报，比如大家都会停下来盯着看一会儿。湖又大又干净，一看就觉得值了。说白了，阳光下亮得像一块大宝石，比如爬阶梯流的汗，我觉得都值了。",
           en: "At the top we finally saw Tianchi. In plain words, at that moment all the tiredness suddenly felt worth it—for example, everyone stops and stares for a while. The lake is huge and clean, and one look makes it feel worth the climb. In plain words, under the sun it shines like a big jewel—for example, I felt all the sweat from the stairs was worth it."
         }
-      ],
+      
+        ,
+        {
+          label: "志愿者向导（爱护自然之人题用这个角度）",
+          zhOutline: [
+            "去天池路上遇到一位志愿者向导",
+            "他捡垃圾、劝游客，几乎每周末都来"
+          ],
+          hooks: [
+            {
+              hook: "去天池路上遇到一位志愿者向导",
+              pattern: "explain",
+              s1: "穿着志愿马甲，走在长阶附近",
+              s2: "不是导游推销，是提醒保护规矩"
+            },
+            {
+              hook: "他捡垃圾、劝游客，几乎每周末都来",
+              pattern: "explain",
+              s1: "看见烟头就弯腰，劝人别抄近路踩植被",
+              s2: "我觉得爱护自然是具体行动，不是口号"
+            }
+          ],
+          zh: "去天池路上遇到一位志愿者向导。说白了，穿着志愿马甲，走在长阶附近，比如不是导游推销，是提醒保护规矩。他捡垃圾、劝游客，几乎每周末都来。说白了，看见烟头就弯腰，劝人别抄近路踩植被，比如我觉得爱护自然是具体行动，不是口号。",
+          en: "On the way to Tianchi I met a volunteer guide. In plain words, he wore a volunteer vest near the long stairs—for example, he was not selling tours, he was reminding people of the rules. He picks up litter and talks to visitors almost every weekend. In plain words, he bends for cigarette butts and stops shortcuts across plants—for example, caring for nature looks like concrete action, not a slogan."
+        }
+
+        ,
+        {
+          label: "叔叔阳台种菜（种植物题用这个角度）",
+          zhOutline: [
+            "叔叔把山野那股劲带回城里阳台",
+            "早晚浇水松土，像对待天池路边的植物一样认真"
+          ],
+          hooks: [
+            {
+              hook: "叔叔把山野那股劲带回城里阳台",
+              pattern: "explain",
+              s1: "去过天池后，他更想在家也碰碰土",
+              s2: "阳台不大，辣椒青菜排得整整齐齐"
+            },
+            {
+              hook: "早晚浇水松土，像对待天池路边的植物一样认真",
+              pattern: "explain",
+              s1: "不敷衍，记日照、不滥浇",
+              s2: "我觉得他爱的是照料本身，不只是收成"
+            }
+          ],
+          zh: "叔叔把山野那股劲带回城里阳台。说白了，去过天池后，他更想在家也碰碰土，比如阳台不大，辣椒青菜排得整整齐齐。早晚浇水松土，像对待天池路边的植物一样认真。说白了，不敷衍，记日照、不滥浇，比如我觉得他爱的是照料本身，不只是收成。",
+          en: "My uncle brought that mountain care back to a city balcony. In plain words, after Tianchi he wanted soil at home too—for example, the small balcony holds chili and greens in neat rows. Morning and evening he waters and loosens soil as carefully as plants by the trail. In plain words, he does not phone it in; he notes sunlight and never overwaters—for example, I think he loves the looking-after itself, not only the harvest."
+        }
+],
       endingTip: "一看到天池，爬阶梯的汗都值了"
     },
     {
@@ -860,8 +1075,7 @@ const P2_DATA = {
       endingTip: "我支持她：耐心、适合照顾人"
     }
   ],
-
-  questions:       [
+  questions: [
     {
       "id": 1,
       "title": "近期改变",
@@ -876,13 +1090,161 @@ const P2_DATA = {
       "recentCount": 7994,
       "heatRank": 1,
       "heatLevel": "star3",
-      "openingEn": "The change I want to talk about is something quite simple but meaningful: I started to play badminton regularly.",
-      "openingZh": "我想谈的改变很简单却很有意义：我开始经常打羽毛球。",
+      "openingEn": "I'd like to talk about a recent change that looks small but helped me a lot: I started playing badminton regularly.",
+      "openingZh": "我想说一个看起来很小、但对我帮助很大的近期改变：我开始固定打羽毛球。",
       "materialId": "badminton",
-      "materialHint": "把申请硕士与学英语的压力作为改变原因，引出开始打球、与陌生人组队、变得更外向，最后用挥拍忘压收尾。",
-      "endingTip": "全神贯注于身心，暂时忘却学业压力",
-      "sampleEn": "The change I want to talk about is something quite simple but meaningful: I started to play badminton regularly. About three months ago, I had been occupied with applying for master's programs and studying English, so I always got tired and sometimes couldn't focus on my studies. A friend noticed how stressed I looked and advised me to do some exercise, and that was what caused the change. What I did was book a court twice a week and force myself to show up even when I felt busy. At first I was awkward, but badminton is a sport that requires a partner, so I often team up with strangers at the court. Soon I made friends with people who shared the same passion for sports, and we started meeting up every weekend. I also found myself becoming more and more outgoing, which surprised me. Second, when I swing my racket, all I hear is its sound and the wind, allowing me to focus solely on my mind and body and forget the pressure from my studies for a while. Looking back, I feel genuinely positive about this change because it rebuilt both my energy and my social life.",
-      "sampleZh": "近期因申请硕士和学英语压力大，朋友建议锻炼，于是开始打羽毛球；常和陌生人组队、变得外向，挥拍时能暂时忘却学业压力，我对这个改变很满意。"
+      "materialHint": "本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。",
+      "endingTip": "挥拍那一会儿压力先放一边，打完脑子会清一点。",
+      "sampleEn": "I'd like to talk about a recent change that looks small but helped me a lot: I started playing badminton regularly. About three months ago I was busy with master's applications and English study. I always felt tired, and sometimes I sat at my desk but my mind would not work. A friend noticed and said I should go out and sweat a little, and that was what caused the change. What I did was book a court about twice a week and force myself to show up even when I felt busy. Badminton needs a partner, so I often team up with strangers; later we started meeting on weekends, and I became more outgoing. When I swing the racket, I mostly hear its sound and the wind, so I can forget study pressure for a while. Looking back, I feel genuinely happy about this change because it rebuilt both my energy and my social life.",
+      "sampleZh": "近期因申请和英语太累，朋友劝我运动，于是固定打羽毛球；约场、组队、变外向，挥拍时能把压力先放一边，我对这个改变很满意。",
+      "applyOutline": [
+        {
+          "label": "改变是什么",
+          "line": "我想说的改变很简单：我开始固定打羽毛球；一周大概两次，不再三天打鱼两天晒网"
+        },
+        {
+          "label": "为什么改",
+          "line": "那阵子申请硕士又学英语，人又累又难集中；朋友看我状态差，劝我出门出出汗"
+        },
+        {
+          "label": "我具体做了什么",
+          "line": "我先约好固定场地，逼自己到场；羽毛球常要找搭档，我就和不太熟的人一组"
+        },
+        {
+          "label": "我对这个改变的感受",
+          "line": "打的时候我只管眼前的球，压力会先放一边；我对这个改变很满意，人也更外向了一点"
+        }
+      ],
+      "cueSteps": [
+        {
+          "cue": "What the change was",
+          "label": "改变是什么",
+          "zhOutline": [
+            "我想说的改变很简单：我开始固定打羽毛球",
+            "一周大概两次，不再三天打鱼两天晒网"
+          ],
+          "hooks": [
+            {
+              "hook": "我想说的改变很简单：我开始固定打羽毛球",
+              "pattern": "explain",
+              "s1": "不是突然成为运动员",
+              "s2": "就是把运动写进周计划"
+            },
+            {
+              "hook": "一周大概两次，不再三天打鱼两天晒网",
+              "pattern": "explain",
+              "s1": "有课也尽量去",
+              "s2": "忙的时候至少去一小时"
+            }
+          ],
+          "zh": "我想说的改变很简单：我开始固定打羽毛球。说白了，不是突然成为运动员，比如就是把运动写进周计划。一周大概两次，不再三天打鱼两天晒网。说白了，有课也尽量去，比如忙的时候至少去一小时。",
+          "en": "The change I want to talk about is simple: I started playing badminton on a fixed schedule. In plain words, I did not suddenly become an athlete—for example, I just put sport into my weekly plan. About twice a week, not on and off. In plain words, I still go when I have classes—for example, even on busy days I try for at least one hour.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "What caused the change",
+          "label": "为什么改",
+          "zhOutline": [
+            "那阵子申请硕士又学英语，人又累又难集中",
+            "朋友看我状态差，劝我出门出出汗"
+          ],
+          "hooks": [
+            {
+              "hook": "那阵子申请硕士又学英语，人又累又难集中",
+              "pattern": "explain",
+              "s1": "事情堆在一起",
+              "s2": "有时坐在桌前脑子转不动"
+            },
+            {
+              "hook": "朋友看我状态差，劝我出门出出汗",
+              "pattern": "explain",
+              "s1": "他们说老闷着会更慌",
+              "s2": "我想试试便宜又好坚持的运动"
+            }
+          ],
+          "zh": "那阵子申请硕士又学英语，人又累又难集中。说白了，事情堆在一起，比如有时坐在桌前脑子转不动。朋友看我状态差，劝我出门出出汗。说白了，他们说老闷着会更慌，比如我想试试便宜又好坚持的运动。",
+          "en": "Around that time I was applying for a master's and studying English, so I was tired and could not focus. In plain words, everything piled up—for example, sometimes I sat at my desk and my mind would not work. Friends saw I looked bad and told me to go out and sweat. In plain words, they said staying inside would make me more anxious—for example, I wanted something cheap that I could keep doing.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "What you did for the change",
+          "label": "我具体做了什么",
+          "zhOutline": [
+            "我先约好固定场地，逼自己到场",
+            "羽毛球常要找搭档，我就和不太熟的人一组"
+          ],
+          "hooks": [
+            {
+              "hook": "我先约好固定场地，逼自己到场",
+              "pattern": "explain",
+              "s1": "不想去的日子也去",
+              "s2": "到了场地再想别的"
+            },
+            {
+              "hook": "羽毛球常要找搭档，我就和不太熟的人一组",
+              "pattern": "explain",
+              "s1": "周末也会约球",
+              "s2": "慢慢认识了一些爱运动的朋友"
+            }
+          ],
+          "zh": "我先约好固定场地，逼自己到场。说白了，不想去的日子也去，比如到了场地再想别的。羽毛球常要找搭档，我就和不太熟的人一组。说白了，周末也会约球，比如慢慢认识了一些爱运动的朋友。",
+          "en": "First I booked a regular court and forced myself to show up. In plain words, I went even on days I did not feel like it—for example, once I arrived I could think about the rest later. Badminton needs a partner, so I often teamed up with people I barely knew. In plain words, we also met on weekends—for example, I slowly made friends who like sport.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "And explain how you feel about the change",
+          "label": "我对这个改变的感受",
+          "zhOutline": [
+            "打的时候我只管眼前的球，压力会先放一边",
+            "我对这个改变很满意，人也更外向了一点"
+          ],
+          "hooks": [
+            {
+              "hook": "打的时候我只管眼前的球，压力会先放一边",
+              "pattern": "explain",
+              "s1": "耳朵里差不多只有球拍和风声",
+              "s2": "打完再学，脑子会清一点"
+            },
+            {
+              "hook": "我对这个改变很满意，人也更外向了一点",
+              "pattern": "explain",
+              "s1": "以前不太敢主动打招呼",
+              "s2": "现在约球、说话都自然多了"
+            }
+          ],
+          "zh": "打的时候我只管眼前的球，压力会先放一边。说白了，耳朵里差不多只有球拍和风声，比如打完再学，脑子会清一点。我对这个改变很满意，人也更外向了一点。说白了，以前不太敢主动打招呼，比如现在约球、说话都自然多了。",
+          "en": "When I play I only watch the shuttle, so pressure is put aside for a while. In plain words, I mostly hear the racket and the wind—for example, when I study afterwards my head feels clearer. I feel really positive about this change, and I became a bit more outgoing. In plain words, I used to be slow to say hi—for example, booking games and talking now feel much more natural.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        }
+      ]
     },
     {
       "id": 2,
@@ -898,29 +1260,159 @@ const P2_DATA = {
       "recentCount": 5222,
       "heatRank": 2,
       "heatLevel": "star3",
-      "openingEn": "I still remember how proud I felt when my cousin turned his stress into a healthier lifestyle last year.",
-      "openingZh": "我仍记得去年表弟把压力变成更健康生活方式时，我有多骄傲。",
+      "openingEn": "I still remember how proud I felt last spring when my cousin turned heavy stress into a healthier routine.",
+      "openingZh": "我仍记得去年春天，表弟把很大的压力变成更健康的习惯时，我有多骄傲。",
       "materialId": "badminton",
-      "materialHint": "主体换成表弟：压力大→开始打球→交友变外向。你的骄傲来自他的坚持，不要用「我忘却学业压力」收尾。",
-      "endingTip": "看到他用运动把自己拉出低谷，我真的为他骄傲。",
-      "sampleEn": "I still remember how proud I felt when my cousin turned his stress into a healthier lifestyle last year. He is two years younger than me, and around last spring he was occupied with applying for master's programs and studying English. He always got tired and sometimes couldn't focus, so the whole family was worried. What he did next really impressed me: following a friend's advice, he started to play badminton twice a week. Because badminton requires a partner, he often teams up with strangers at the court, and soon he made friends who shared the same passion for sports. They began meeting every weekend, and I found him becoming more and more outgoing. When he swings his racket, he says all he hears is its sound and the wind, which helps him forget the pressure from his studies for a while. I felt proud not only because his mood improved, but also because he chose a positive way to handle difficulty instead of complaining. Watching that change in a family member made me respect him even more.",
-      "sampleZh": "表弟去年因申请压力大，后来坚持打羽毛球、与陌生人组队、变得外向；我为他用积极方式面对困难而骄傲。",
+      "materialHint": "本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。",
+      "endingTip": "骄傲在于他没被压垮，还用行动把自己拉回来。",
+      "sampleEn": "I still remember how proud I felt last spring when my cousin turned heavy stress into a healthier routine. He is two years younger than me, quiet but serious, and during application season he looked exhausted from late nights. Family meals became quiet, and we were all worried because the pressure lasted for weeks, not just one bad day. What he did next impressed me: following a friend's advice, he started badminton twice a week, booked courts himself, and even teamed up with strangers. He went even on days he did not feel like it, and weekend by weekend he smiled more and talked more. I felt proud because he did not only complain—he chose a positive way to handle difficulty and pulled himself back. Watching a family member change like that made me respect him even more, and the whole home felt lighter.",
+      "sampleZh": "去年春天表弟申请压力很大；他坚持打球、约场组队，人开朗了。我骄傲的是他没被压垮，还用积极办法把自己拉回来。",
       "applyOutline": [
         {
           "label": "何时",
-          "line": "去年备考最难的阶段"
+          "line": "大概是去年春天，申请季最难熬的那几周；全家都看得出来他状态不好"
         },
         {
           "label": "是谁",
-          "line": "表弟，比我小几岁"
+          "line": "我想说的是我表弟；比我小两岁，平时话不多但很较真"
         },
         {
           "label": "他做了什么",
-          "line": "主动约球、跟陌生人组队，把羽毛球坚持下来"
+          "line": "朋友劝他运动后，他开始一周打两次羽毛球；主动约场，还跟不太熟的人组队"
         },
         {
           "label": "为何骄傲",
-          "line": "他没有被压力压垮，还变得更开朗，全家都松了口气"
+          "line": "我骄傲的不是他球技变好，而是他没被压力压垮；他选了积极的办法，整个人也开朗了"
+        }
+      ],
+      "cueSteps": [
+        {
+          "cue": "When it happened",
+          "label": "何时",
+          "zhOutline": [
+            "大概是去年春天，申请季最难熬的那几周",
+            "全家都看得出来他状态不好"
+          ],
+          "hooks": [
+            {
+              "hook": "大概是去年春天，申请季最难熬的那几周",
+              "pattern": "explain",
+              "s1": "他熬夜多，话也少",
+              "s2": "家里吃饭都有点安静"
+            },
+            {
+              "hook": "全家都看得出来他状态不好",
+              "pattern": "explain",
+              "s1": "不是一天两天",
+              "s2": "持续好一阵才让人担心"
+            }
+          ],
+          "zh": "大概是去年春天，申请季最难熬的那几周。说白了，他熬夜多，话也少，比如家里吃饭都有点安静。全家都看得出来他状态不好。说白了，不是一天两天，比如持续好一阵才让人担心。",
+          "en": "It was around last spring, during the hardest weeks of application season. In plain words, he stayed up late and talked less—for example, family meals felt quiet. The whole family could see he was not okay. In plain words, it was not just one or two days—for example, it went on long enough to worry us.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "Who the person is",
+          "label": "是谁",
+          "zhOutline": [
+            "我想说的是我表弟",
+            "比我小两岁，平时话不多但很较真"
+          ],
+          "hooks": [
+            {
+              "hook": "我想说的是我表弟",
+              "pattern": "explain",
+              "s1": "我们常一起吃饭",
+              "s2": "他一压力大，家里人最先发现"
+            },
+            {
+              "hook": "比我小两岁，平时话不多但很较真",
+              "pattern": "explain",
+              "s1": "学习上不肯糊弄",
+              "s2": "所以一卡住就容易跟自己较劲"
+            }
+          ],
+          "zh": "我想说的是我表弟。说白了，我们常一起吃饭，比如他一压力大，家里人最先发现。比我小两岁，平时话不多但很较真。说白了，学习上不肯糊弄，比如所以一卡住就容易跟自己较劲。",
+          "en": "The person is my cousin. In plain words, we often eat together—for example, when he is stressed the family notices first. He is two years younger, quiet but serious. In plain words, he will not half-do his study—for example, when he gets stuck he pushes himself hard.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "What the person did",
+          "label": "他做了什么",
+          "zhOutline": [
+            "朋友劝他运动后，他开始一周打两次羽毛球",
+            "主动约场，还跟不太熟的人组队"
+          ],
+          "hooks": [
+            {
+              "hook": "朋友劝他运动后，他开始一周打两次羽毛球",
+              "pattern": "explain",
+              "s1": "不想去的日子也去",
+              "s2": "把打球当成固定安排而不是心情好才去"
+            },
+            {
+              "hook": "主动约场，还跟不太熟的人组队",
+              "pattern": "explain",
+              "s1": "以前他很少主动约人",
+              "s2": "后来周末也能见到他在球馆笑"
+            }
+          ],
+          "zh": "朋友劝他运动后，他开始一周打两次羽毛球。说白了，不想去的日子也去，比如把打球当成固定安排而不是心情好才去。主动约场，还跟不太熟的人组队。说白了，以前他很少主动约人，比如后来周末也能见到他在球馆笑。",
+          "en": "After a friend suggested exercise, he started playing badminton twice a week. In plain words, he went even on low days—for example, he treated it as a fixed plan, not only when he felt good. He booked courts himself and teamed up with people he barely knew. In plain words, he rarely made plans before—for example, later I saw him laughing at the sports hall on weekends.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "And explain why you felt proud of him/her",
+          "label": "为何骄傲",
+          "zhOutline": [
+            "我骄傲的不是他球技变好，而是他没被压力压垮",
+            "他选了积极的办法，整个人也开朗了"
+          ],
+          "hooks": [
+            {
+              "hook": "我骄傲的不是他球技变好，而是他没被压力压垮",
+              "pattern": "explain",
+              "s1": "他没有只抱怨",
+              "s2": "而是找一件能坚持的小事把自己拉回来"
+            },
+            {
+              "hook": "他选了积极的办法，整个人也开朗了",
+              "pattern": "explain",
+              "s1": "家里气氛也松了",
+              "s2": "看着家人往好的方向走，我会真心替他高兴"
+            }
+          ],
+          "zh": "我骄傲的不是他球技变好，而是他没被压力压垮。说白了，他没有只抱怨，比如而是找一件能坚持的小事把自己拉回来。他选了积极的办法，整个人也开朗了。说白了，家里气氛也松了，比如看着家人往好的方向走，我会真心替他高兴。",
+          "en": "I felt proud not because his skills got better, but because he was not crushed by pressure. In plain words, he did not only complain—for example, he found one small habit that could pull him back. He chose a positive way, and he became more open. In plain words, the family atmosphere relaxed too—for example, watching a family member move in a better direction made me genuinely happy for him.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
         }
       ]
     },
@@ -938,29 +1430,159 @@ const P2_DATA = {
       "recentCount": 3178,
       "heatRank": 3,
       "heatLevel": "star2",
-      "openingEn": "The person I want to talk about is Yumeng — she picks up new languages really fast, especially English.",
+      "openingEn": "The person I want to talk about is Yumeng — she picks up languages really fast, especially English.",
       "openingZh": "我想说的人是雨萌：她学新语言特别快，尤其是英语。",
       "materialId": "yumeng",
-      "materialHint": "人用雨萌（发小、乐观肯听）。本题主线是她怎么学语言，不要整段讲考研建议。",
-      "endingTip": "我佩服她学语言的劲头，也喜欢她那种不慌不忙的耐心。",
-      "sampleEn": "There's a friend of mine who picks up languages faster than anyone I know, and her name is Yumeng. We grew up in the same neighbourhood and still talk often. When she prepared graduate applications she practised English every day — podcasts, shadowing, and forcing herself to explain ideas in English. Her mother tongue is Chinese, and her English is already smooth enough for study and daily life. What I admire is not magic talent but her patience: she keeps practising and she isn't afraid to open her mouth.",
-      "sampleZh": "雨萌从小一起长大；为读研每天练英语；佩服她敢开口、肯坚持。",
+      "materialHint": "本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。",
+      "endingTip": "佩服她敢开口、肯坚持；跟她聊我会更敢说。",
+      "sampleEn": "The person I want to talk about is Yumeng — she picks up languages really fast, especially English. We grew up in the same neighbourhood and went to the same school, so I have watched her learning style for years. She learns in a practical way: podcasts while walking, shadowing at night, and forcing herself to explain ideas out loud. She is not afraid of mistakes when she talks with international students; she corrects herself and tries again the next day. Her mother tongue is Chinese, her English is already smooth for study and daily life, and she is starting basic Japanese for fun. What I admire is not magic talent but patience: she keeps practising and she is not afraid to open her mouth. After talking with her I always feel a bit braver speaking English myself.",
+      "sampleZh": "雨萌从小一起长大；学英语靠听、跟读、敢说；中文母语，英语已能讨论学习和生活。佩服她肯练敢开口。",
       "applyOutline": [
         {
           "label": "怎么认识",
-          "line": "我们从小一起长大，现在仍常聊天"
+          "line": "她叫雨萌，是我从小一起长大的朋友；以前住得近，后来又上了同一所学校"
         },
         {
           "label": "怎么学语言",
-          "line": "为了读研申请，她每天练英语：听播客、跟读、逼自己用英语解释想法"
+          "line": "她学英语很实际：听、跟读、逼自己说出来；不是只背单词表，而是用起来"
         },
         {
           "label": "会说什么",
-          "line": "中文母语，英语已经能比较顺地讨论学习和生活"
+          "line": "中文是母语，英语已经能比较顺地讨论学习和生活；最近还出于兴趣碰一点日语入门"
         },
         {
           "label": "我的感受",
-          "line": "她学得快，是因为肯练、也敢开口；跟她聊天我会更敢说英语"
+          "line": "我佩服的不是天赋，而是她肯练也敢开口；跟她聊天，我会更敢说英语"
+        }
+      ],
+      "cueSteps": [
+        {
+          "cue": "How you got to know him/her",
+          "label": "怎么认识",
+          "zhOutline": [
+            "她叫雨萌，是我从小一起长大的朋友",
+            "以前住得近，后来又上了同一所学校"
+          ],
+          "hooks": [
+            {
+              "hook": "她叫雨萌，是我从小一起长大的朋友",
+              "pattern": "explain",
+              "s1": "不是普通同学那种关系",
+              "s2": "大事我常第一个找她"
+            },
+            {
+              "hook": "以前住得近，后来又上了同一所学校",
+              "pattern": "explain",
+              "s1": "一起放学、一起聊天",
+              "s2": "所以我很清楚她怎么学东西"
+            }
+          ],
+          "zh": "她叫雨萌，是我从小一起长大的朋友。说白了，不是普通同学那种关系，比如大事我常第一个找她。以前住得近，后来又上了同一所学校。说白了，一起放学、一起聊天，比如所以我很清楚她怎么学东西。",
+          "en": "Her name is Yumeng, a friend I grew up with. In plain words, we are closer than ordinary classmates—for example, I often go to her first when something big happens. We lived nearby and later went to the same school. In plain words, we walked home and talked a lot—for example, that is why I know how she learns.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "How he/she learns a new language",
+          "label": "怎么学语言",
+          "zhOutline": [
+            "她学英语很实际：听、跟读、逼自己说出来",
+            "不是只背单词表，而是用起来"
+          ],
+          "hooks": [
+            {
+              "hook": "她学英语很实际：听、跟读、逼自己说出来",
+              "pattern": "explain",
+              "s1": "走路听播客",
+              "s2": "晚上花固定时间口头复述今天学的"
+            },
+            {
+              "hook": "不是只背单词表，而是用起来",
+              "pattern": "explain",
+              "s1": "跟国际学生聊天也不怕错",
+              "s2": "错了就改，第二天再试"
+            }
+          ],
+          "zh": "她学英语很实际：听、跟读、逼自己说出来。说白了，走路听播客，比如晚上花固定时间口头复述今天学的。不是只背单词表，而是用起来。说白了，跟国际学生聊天也不怕错，比如错了就改，第二天再试。",
+          "en": "She learns English in a practical way: listen, shadow, and force herself to speak. In plain words, she plays podcasts while walking—for example, at night she spends fixed time retelling what she learned. She does not only memorize word lists; she uses the language. In plain words, she is not afraid of mistakes with international students—for example, she corrects them and tries again the next day.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "What languages he/she can speak",
+          "label": "会说什么",
+          "zhOutline": [
+            "中文是母语，英语已经能比较顺地讨论学习和生活",
+            "最近还出于兴趣碰一点日语入门"
+          ],
+          "hooks": [
+            {
+              "hook": "中文是母语，英语已经能比较顺地讨论学习和生活",
+              "pattern": "explain",
+              "s1": "申请相关的表达她练得最多",
+              "s2": "日常聊天也不用一句句翻译"
+            },
+            {
+              "hook": "最近还出于兴趣碰一点日语入门",
+              "pattern": "explain",
+              "s1": "不贪多",
+              "s2": "先把发音和常用句拿稳"
+            }
+          ],
+          "zh": "中文是母语，英语已经能比较顺地讨论学习和生活。说白了，申请相关的表达她练得最多，比如日常聊天也不用一句句翻译。最近还出于兴趣碰一点日语入门。说白了，不贪多，比如先把发音和常用句拿稳。",
+          "en": "Chinese is her mother tongue, and her English is smooth enough for study and daily life. In plain words, she practises application phrases most—for example, casual chat no longer needs word-by-word translation. Lately she also started basic Japanese for fun. In plain words, she does not rush—for example, she first steadies pronunciation and useful sentences.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "And explain how you feel about him/her",
+          "label": "我的感受",
+          "zhOutline": [
+            "我佩服的不是天赋，而是她肯练也敢开口",
+            "跟她聊天，我会更敢说英语"
+          ],
+          "hooks": [
+            {
+              "hook": "我佩服的不是天赋，而是她肯练也敢开口",
+              "pattern": "explain",
+              "s1": "她不装懂",
+              "s2": "进度慢也继续"
+            },
+            {
+              "hook": "跟她聊天，我会更敢说英语",
+              "pattern": "explain",
+              "s1": "她不急着打断",
+              "s2": "这种耐心很有感染力"
+            }
+          ],
+          "zh": "我佩服的不是天赋，而是她肯练也敢开口。说白了，她不装懂，比如进度慢也继续。跟她聊天，我会更敢说英语。说白了，她不急着打断，比如这种耐心很有感染力。",
+          "en": "What I admire is not talent, but that she keeps practising and dares to open her mouth. In plain words, she never pretends to know—for example, even when progress is slow she continues. When I talk with her I feel braver speaking English. In plain words, she does not cut me off—for example, that patience is contagious.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
         }
       ]
     },
@@ -978,13 +1600,161 @@ const P2_DATA = {
       "recentCount": 3122,
       "heatRank": 4,
       "heatLevel": "star2",
-      "openingEn": "A few years ago I changed an important opinion about what I should do after graduation, and a conversation with Yumeng was the turning point.",
-      "openingZh": "几年前我改变了毕业后该做什么的重要想法，和雨萌的一次谈话是转折点。",
+      "openingEn": "A few years ago I changed an important opinion about what I should do after graduation.",
+      "openingZh": "几年前，我改变了毕业后该做什么这个重要想法。",
       "materialId": "yumeng",
-      "materialHint": "原想法是赶紧工作；雨萌校园倾听后劝你想一生想做什么；你改成读硕，用她的话收尾。",
-      "endingTip": "她的话给了我巨大的力量，至今仍感激她睿智的建议",
-      "sampleEn": "A few years ago I changed an important opinion about what I should do after graduation, and a conversation with Yumeng was the turning point. My original opinion was simple: I should start working as soon as possible to reduce financial pressure on my family. When I was in my third year at university, I faced a crossroads between a master's degree and a job, and I felt quite at a loss every night. Yumeng is one of my most important friends. We grew up in the same neighborhood and went to the same school, so I trusted her honesty. That day we walked around the campus, and she listened very patiently before she suggested, \"Don't worry about the pressure of finding a job. Think about what you want to do for the rest of your life. If you are sure you want to further your studies, just go for it.\" Her calm logic made me realize I had been choosing from fear, not from passion. After that talk I changed my opinion, prepared applications carefully, and entered a master's program without regret. Looking back, the experience felt scary at first but freeing later. Her words gave me so much strength, and I still appreciate her wise advice to this day.",
-      "sampleZh": "大三时我原想赶紧工作，雨萌劝我想一生想做什么；我改成读硕，至今感激她的建议。"
+      "materialHint": "本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。",
+      "endingTip": "先怕后松：想清楚后再行动，至今感激那次谈话。",
+      "sampleEn": "A few years ago I changed an important opinion about what I should do after graduation. My original plan was to start working quickly to reduce pressure on my family, because a master's felt expensive and uncertain. In my third year I felt stuck between further study and a job, so I walked around campus with Yumeng, a friend I grew up with. She listened patiently and said I should first ask what kind of life I wanted, not only what felt safest in the short term. That talk made me realize I had been choosing from fear, not from interest. I changed my mind, prepared applications step by step, and felt scared at first but freer later. I still appreciate that conversation because it helped me take responsibility for my own path instead of being pushed around.",
+      "sampleZh": "大三时我原想赶紧工作；雨萌让我先问自己想过什么生活。我改成准备读硕，先怕后松，至今感激。",
+      "applyOutline": [
+        {
+          "label": "何时改变",
+          "line": "大三那年，毕业后到底读硕还是工作，我天天纠结；转折是和朋友雨萌的一次校园长谈"
+        },
+        {
+          "label": "原来怎么想",
+          "line": "我原来觉得应该赶紧工作；想先减轻家里的经济压力"
+        },
+        {
+          "label": "为何改变",
+          "line": "她让我先问自己想过什么样的生活；别先被找工作的焦虑带着走"
+        },
+        {
+          "label": "事后感受",
+          "line": "一开始改想法其实有点怕；后来觉得解脱，也更敢为自己的选择负责"
+        }
+      ],
+      "cueSteps": [
+        {
+          "cue": "When you changed your opinion",
+          "label": "何时改变",
+          "zhOutline": [
+            "大三那年，毕业后到底读硕还是工作，我天天纠结",
+            "转折是和朋友雨萌的一次校园长谈"
+          ],
+          "hooks": [
+            {
+              "hook": "大三那年，毕业后到底读硕还是工作，我天天纠结",
+              "pattern": "explain",
+              "s1": "两边都有人劝",
+              "s2": "我自己越想越乱"
+            },
+            {
+              "hook": "转折是和朋友雨萌的一次校园长谈",
+              "pattern": "explain",
+              "s1": "我们慢慢走",
+              "s2": "她先听完再说话"
+            }
+          ],
+          "zh": "大三那年，毕业后到底读硕还是工作，我天天纠结。说白了，两边都有人劝，比如我自己越想越乱。转折是和朋友雨萌的一次校园长谈。说白了，我们慢慢走，比如她先听完再说话。",
+          "en": "In my third year I kept worrying about a master's versus a job after graduation. In plain words, people pushed both sides—for example, the more I thought, the more mixed up I felt. The turning point was a long campus walk with my friend Yumeng. In plain words, we walked slowly—for example, she listened fully before she spoke.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "What the original opinion was",
+          "label": "原来怎么想",
+          "zhOutline": [
+            "我原来觉得应该赶紧工作",
+            "想先减轻家里的经济压力"
+          ],
+          "hooks": [
+            {
+              "hook": "我原来觉得应该赶紧工作",
+              "pattern": "explain",
+              "s1": "读硕又贵又不确定",
+              "s2": "工作好像更“稳”"
+            },
+            {
+              "hook": "想先减轻家里的经济压力",
+              "pattern": "explain",
+              "s1": "怕自己太理想化",
+              "s2": "所以优先想短线"
+            }
+          ],
+          "zh": "我原来觉得应该赶紧工作。说白了，读硕又贵又不确定，比如工作好像更“稳”。想先减轻家里的经济压力。说白了，怕自己太理想化，比如所以优先想短线。",
+          "en": "My original opinion was that I should start working as soon as possible. In plain words, a master's felt expensive and uncertain—for example, a job looked safer. I wanted to reduce financial pressure on my family. In plain words, I was afraid of being too idealistic—for example, I put the short term first.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "Why you changed it",
+          "label": "为何改变",
+          "zhOutline": [
+            "她让我先问自己想过什么样的生活",
+            "别先被找工作的焦虑带着走"
+          ],
+          "hooks": [
+            {
+              "hook": "她让我先问自己想过什么样的生活",
+              "pattern": "explain",
+              "s1": "不是给我标准答案",
+              "s2": "是帮我把恐惧和热情分开"
+            },
+            {
+              "hook": "别先被找工作的焦虑带着走",
+              "pattern": "explain",
+              "s1": "如果确定想继续读，就认真准备",
+              "s2": "听完我清楚多了"
+            }
+          ],
+          "zh": "她让我先问自己想过什么样的生活。说白了，不是给我标准答案，比如是帮我把恐惧和热情分开。别先被找工作的焦虑带着走。说白了，如果确定想继续读，就认真准备，比如听完我清楚多了。",
+          "en": "She told me to ask what kind of life I really wanted. In plain words, it was not a perfect answer—for example, she helped me separate fear from passion. Do not let job anxiety lead first. In plain words, if I was sure about further study, I should prepare seriously—for example, after that talk I felt much clearer.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "And explain how you felt about the experience",
+          "label": "事后感受",
+          "zhOutline": [
+            "一开始改想法其实有点怕",
+            "后来觉得解脱，也更敢为自己的选择负责"
+          ],
+          "hooks": [
+            {
+              "hook": "一开始改想法其实有点怕",
+              "pattern": "explain",
+              "s1": "等于否定自己原来的安全牌",
+              "s2": "家里也要再沟通"
+            },
+            {
+              "hook": "后来觉得解脱，也更敢为自己的选择负责",
+              "pattern": "explain",
+              "s1": "我开始按步骤准备申请",
+              "s2": "至今仍感激那次谈话"
+            }
+          ],
+          "zh": "一开始改想法其实有点怕。说白了，等于否定自己原来的安全牌，比如家里也要再沟通。后来觉得解脱，也更敢为自己的选择负责。说白了，我开始按步骤准备申请，比如至今仍感激那次谈话。",
+          "en": "At first, changing my opinion felt scary. In plain words, it meant dropping my safe card—for example, I also needed to talk with my family again. Later it felt freeing, and I became braver about owning my choice. In plain words, I started preparing applications step by step—for example, I am still grateful for that conversation.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        }
+      ]
     },
     {
       "id": 5,
@@ -1001,12 +1771,160 @@ const P2_DATA = {
       "heatRank": 5,
       "heatLevel": "star2",
       "openingEn": "The long-term ambition I keep coming back to is finishing a master's degree in a field I truly care about.",
-      "openingZh": "我反复想起的长期目标是完成自己真正热爱领域的硕士学位。",
+      "openingZh": "我反复想起的长期目标，是读完自己真正喜欢领域的硕士。",
       "materialId": "yumeng",
-      "materialHint": "目标源自雨萌建议：热情是最好的老师；用校园对话说明如何实现与为何设定。",
-      "endingTip": "她的话给了我巨大的力量，至今仍感激她睿智的建议",
-      "sampleEn": "The long-term ambition I keep coming back to is finishing a master's degree in a field I truly care about. I have had this goal for about three years, ever since my third year at university, when I faced a crossroads: whether to pursue further studies or start working after graduation. At that time I felt quite at a loss, so I talked with Yumeng, one of my most important friends. We grew up in the same neighborhood and went to the same school, and she has always been willing to listen and support me. We walked around the campus, and she listened very patiently, then said, \"Don't worry about the pressure of finding a job. Think about what you want to do for the rest of your life.\" She also told me, \"Your passion is your best teacher. Just go for it.\" That is why I set this ambition: I want a career built on interest, not only on short-term salary. To achieve it, I am improving my English every week, collecting research ideas, preparing proposals, and applying to programs step by step even when progress feels slow. Some days I still feel tired, but remembering her advice keeps me steady and optimistic. Her words gave me so much strength, and that encouragement is still pushing me forward today.",
-      "sampleZh": "长期目标是读完热爱领域的硕士；大三迷茫时雨萌鼓励我，我据此设定并逐步准备。"
+      "materialHint": "本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。",
+      "endingTip": "目标是为了日常有方向，不是为了听起来漂亮。",
+      "sampleEn": "The long-term ambition I keep coming back to is finishing a master's degree in a field I truly care about. I have had this goal for about three years, ever since my third year when I felt lost between further study and work. It is not only about a diploma; I want a base built on interest so my future job can grow from the same direction. To achieve it, I improve English every week, collect research ideas, prepare documents, and move applications step by step. I do not try to finish three years in one night; I only ask which small part moved this week. I set this goal because I do not want short-term salary anxiety to decide my whole path. On tired days I still feel unsteady, but remembering why I started keeps me moving.",
+      "sampleZh": "三年前大三迷茫时定下读完热爱领域硕士的目标；拆成每周英语与申请步骤；为的是不被短期焦虑推着走。",
+      "applyOutline": [
+        {
+          "label": "想了多久",
+          "line": "这个目标我想了大概三年；从大三卡住读硕还是工作时开始清晰起来"
+        },
+        {
+          "label": "目标是什么",
+          "line": "我想读完自己真正喜欢领域的硕士；不是只为了一张文凭好看"
+        },
+        {
+          "label": "怎么实现",
+          "line": "我把目标拆成每周能做的小事；英语、材料、研究想法，一步一步推"
+        },
+        {
+          "label": "为何设定",
+          "line": "我不想只被短期薪水推着走；想把热情当成长期老师"
+        }
+      ],
+      "cueSteps": [
+        {
+          "cue": "How long you have had this goal/ambition",
+          "label": "想了多久",
+          "zhOutline": [
+            "这个目标我想了大概三年",
+            "从大三卡住读硕还是工作时开始清晰起来"
+          ],
+          "hooks": [
+            {
+              "hook": "这个目标我想了大概三年",
+              "pattern": "explain",
+              "s1": "不是某一天突然立的 flag",
+              "s2": "是反复想、反复确认"
+            },
+            {
+              "hook": "从大三卡住读硕还是工作时开始清晰起来",
+              "pattern": "explain",
+              "s1": "那时候特别迷茫",
+              "s2": "后来才变成长期方向"
+            }
+          ],
+          "zh": "这个目标我想了大概三年。说白了，不是某一天突然立的 flag，比如是反复想、反复确认。从大三卡住读硕还是工作时开始清晰起来。说白了，那时候特别迷茫，比如后来才变成长期方向。",
+          "en": "I have had this goal for about three years. In plain words, it was not a sudden slogan—for example, I kept thinking and checking it. It became clear in my third year when I was stuck between a master's and a job. In plain words, I felt lost then—for example, later it turned into a long-term direction.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "What it is",
+          "label": "目标是什么",
+          "zhOutline": [
+            "我想读完自己真正喜欢领域的硕士",
+            "不是只为了一张文凭好看"
+          ],
+          "hooks": [
+            {
+              "hook": "我想读完自己真正喜欢领域的硕士",
+              "pattern": "explain",
+              "s1": "和兴趣相关",
+              "s2": "以后工作也想建在这个基础上"
+            },
+            {
+              "hook": "不是只为了一张文凭好看",
+              "pattern": "explain",
+              "s1": "我想要的是能沉下心学一阵",
+              "s2": "再决定更细的方向"
+            }
+          ],
+          "zh": "我想读完自己真正喜欢领域的硕士。说白了，和兴趣相关，比如以后工作也想建在这个基础上。不是只为了一张文凭好看。说白了，我想要的是能沉下心学一阵，比如再决定更细的方向。",
+          "en": "I want to finish a master's in a field I truly care about. In plain words, it should match my interest—for example, I also want my future work to grow from that base. It is not only about a nice diploma. In plain words, I want time to study properly—for example, then decide the finer direction.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "How you will achieve it",
+          "label": "怎么实现",
+          "zhOutline": [
+            "我把目标拆成每周能做的小事",
+            "英语、材料、研究想法，一步一步推"
+          ],
+          "hooks": [
+            {
+              "hook": "我把目标拆成每周能做的小事",
+              "pattern": "explain",
+              "s1": "不一次想完三年",
+              "s2": "只问这周推进了哪一块"
+            },
+            {
+              "hook": "英语、材料、研究想法，一步一步推",
+              "pattern": "explain",
+              "s1": "进度慢也记录",
+              "s2": "累的时候就回顾为什么开始"
+            }
+          ],
+          "zh": "我把目标拆成每周能做的小事。说白了，不一次想完三年，比如只问这周推进了哪一块。英语、材料、研究想法，一步一步推。说白了，进度慢也记录，比如累的时候就回顾为什么开始。",
+          "en": "I break the goal into small weekly tasks. In plain words, I do not try to finish three years in one night—for example, I only ask which part moved this week. English, documents, and research ideas go step by step. In plain words, I note progress even when it is slow—for example, when I am tired I recall why I started.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "And explain why you set it",
+          "label": "为何设定",
+          "zhOutline": [
+            "我不想只被短期薪水推着走",
+            "想把热情当成长期老师"
+          ],
+          "hooks": [
+            {
+              "hook": "我不想只被短期薪水推着走",
+              "pattern": "explain",
+              "s1": "那会很容易后悔",
+              "s2": "也容易被别人的焦虑带着跑"
+            },
+            {
+              "hook": "想把热情当成长期老师",
+              "pattern": "explain",
+              "s1": "朋友说过类似的话",
+              "s2": "我设定目标就是为了让日常选择有方向"
+            }
+          ],
+          "zh": "我不想只被短期薪水推着走。说白了，那会很容易后悔，比如也容易被别人的焦虑带着跑。想把热情当成长期老师。说白了，朋友说过类似的话，比如我设定目标就是为了让日常选择有方向。",
+          "en": "I do not want to be pushed only by short-term salary. In plain words, that often leads to regret—for example, it also makes you follow other people's anxiety. I want passion to be my long-term teacher. In plain words, a friend once said something similar—for example, I set this goal so daily choices have a direction.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        }
+      ]
     },
     {
       "id": 6,
@@ -1022,29 +1940,159 @@ const P2_DATA = {
       "recentCount": 2513,
       "heatRank": 6,
       "heatLevel": "star2",
-      "openingEn": "One environmental law I really support is the scenic-area protection rule that bans littering and unauthorized building inside national nature reserves, and I first understood why after visiting Changbai Mountain.",
-      "openingZh": "我很支持禁止在国家级自然保护区乱扔垃圾与私搭乱建的景区保护法，去长白山后才真正明白原因。",
+      "openingEn": "One environmental rule I really support is the protection law for nature reserves: no littering and no unauthorized building.",
+      "openingZh": "我很支持自然保护区那类规定：禁乱扔垃圾，也禁私搭乱建。",
       "materialId": "tianchi",
-      "materialHint": "法律是「保护区禁乱扔/禁私搭」。天池经历用来解释你为何在意，爬山细节点到为止。",
-      "endingTip": "有了这类规定，像天池这样的地方才更能留给后来的人。",
-      "sampleEn": "One environmental law I really support is the scenic-area protection rule that bans littering and unauthorized building inside national nature reserves, and I first understood why after visiting Changbai Mountain. In practice, visitors must carry trash out, stay on marked paths, and cannot open shops or hotels beside protected lakes. I learned about these rules when park guides explained them before we entered a remote area in the northeast part of China which is famous for its untouched nature and a lake called \"Tianchi\", the pond of heaven. First there was an extremely long staircase which leads to the hilltop; we had to go up it, but the scenery was truly breathtaking. You can overlook the entire mountain, see the clearest blue sky you've ever seen, and breathe extremely fresh air. When we finally reached the top, we saw the very Tianchi—huge and pure like jade, shining like a huge diamond under the sunlight. Locals, future visitors, and wildlife all benefit, because without the littering ban and construction limits the jade-blue water could be spoiled by plastic bottles and noisy hotels. As soon as I saw Tianchi, all the sweat from the climbing was worth it, and that feeling made me respect this concrete protection law even more.",
-      "sampleZh": "我支持景区禁扔垃圾与禁私搭乱建的保护法；在长白山听讲解后更理解天池之美，登顶时一切汗水都值得。",
+      "materialHint": "本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。",
+      "endingTip": "规矩能护住登顶时那份干净的震撼。",
+      "sampleEn": "One environmental rule I really support is the protection law for nature reserves: no littering and no unauthorized building. I first understood it clearly when I visited Tianchi on Changbai Mountain, not only from the news. At the entrance and along the long staircase, signs and guides kept reminding us to stay on the path, take trash out, and not drop even a cigarette butt. Visitors, wildlife, and future travellers all benefit, because a lake that looks like jade can be spoiled quickly by plastic and noisy buildings. Without these rules, convenience would slowly eat the view. When I finally saw the lake, all the sweat felt worth it, and that clean moment made me respect the concrete rules even more.",
+      "sampleZh": "保护区禁扔垃圾、禁私搭；去天池时在入口和步道反复看到。游客和后续来的人都受益，我很支持。",
       "applyOutline": [
         {
           "label": "什么法",
-          "line": "国家级自然保护区里禁乱扔垃圾、禁私搭乱建一类的景区保护规定"
+          "line": "我想说的是景区/自然保护区里的保护规定；核心很简单：禁乱扔垃圾，也禁私搭乱建"
         },
         {
           "label": "怎么知道",
-          "line": "去长白山天池时入口和步道反复看到警示与罚款提示"
+          "line": "我是去长白山天池时真正注意到的；入口和步道反复提醒，讲解员也会说"
         },
         {
           "label": "谁受益",
-          "line": "游客能看到更干净的湖景，生态也不被一点点啃坏"
+          "line": "游客能看到更干净的湖和天；当地生态和以后来的人也能受益"
         },
         {
-          "label": "我的感受",
-          "line": "爬那么久才看到湖，更觉得这些规矩不是扫兴，是在护住那份震撼"
+          "label": "我的看法",
+          "line": "我很支持这类规定；没有它，美景很容易被方便毁掉"
+        }
+      ],
+      "cueSteps": [
+        {
+          "cue": "What it is",
+          "label": "什么法",
+          "zhOutline": [
+            "我想说的是景区/自然保护区里的保护规定",
+            "核心很简单：禁乱扔垃圾，也禁私搭乱建"
+          ],
+          "hooks": [
+            {
+              "hook": "我想说的是景区/自然保护区里的保护规定",
+              "pattern": "explain",
+              "s1": "不是抽象口号",
+              "s2": "是进门就能看到的警示和罚款提示"
+            },
+            {
+              "hook": "核心很简单：禁乱扔垃圾，也禁私搭乱建",
+              "pattern": "explain",
+              "s1": "游客要带走垃圾",
+              "s2": "不能在湖边随便开店开旅馆"
+            }
+          ],
+          "zh": "我想说的是景区/自然保护区里的保护规定。说白了，不是抽象口号，比如是进门就能看到的警示和罚款提示。核心很简单：禁乱扔垃圾，也禁私搭乱建。说白了，游客要带走垃圾，比如不能在湖边随便开店开旅馆。",
+          "en": "I want to talk about protection rules in scenic areas and nature reserves. In plain words, they are not empty slogans—for example, you see warnings and fine notices at the entrance. The core is simple: no littering, and no unauthorized building. In plain words, visitors must take trash out—for example, people cannot open shops or hotels beside a protected lake.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "How you first learned about it",
+          "label": "怎么知道",
+          "zhOutline": [
+            "我是去长白山天池时真正注意到的",
+            "入口和步道反复提醒，讲解员也会说"
+          ],
+          "hooks": [
+            {
+              "hook": "我是去长白山天池时真正注意到的",
+              "pattern": "explain",
+              "s1": "以前只在新闻里听过",
+              "s2": "现场才觉得规定很具体"
+            },
+            {
+              "hook": "入口和步道反复提醒，讲解员也会说",
+              "pattern": "explain",
+              "s1": "为什么不能抄近路",
+              "s2": "为什么烟头也不能随手扔"
+            }
+          ],
+          "zh": "我是去长白山天池时真正注意到的。说白了，以前只在新闻里听过，比如现场才觉得规定很具体。入口和步道反复提醒，讲解员也会说。说白了，为什么不能抄近路，比如为什么烟头也不能随手扔。",
+          "en": "I first really noticed these rules when I visited Tianchi on Changbai Mountain. In plain words, I had only heard about them in the news—for example, on site they felt concrete. Entrances and trails repeated the reminders, and guides explained them too. In plain words, why you should not take shortcuts—for example, why even a cigarette butt cannot be dropped.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "Who benefits from it",
+          "label": "谁受益",
+          "zhOutline": [
+            "游客能看到更干净的湖和天",
+            "当地生态和以后来的人也能受益"
+          ],
+          "hooks": [
+            {
+              "hook": "游客能看到更干净的湖和天",
+              "pattern": "explain",
+              "s1": "爬那么长阶梯，值得看到未被糟蹋的景色",
+              "s2": "而不是瓶瓶罐罐"
+            },
+            {
+              "hook": "当地生态和以后来的人也能受益",
+              "pattern": "explain",
+              "s1": "湖水不被一点点啃坏",
+              "s2": "下一批人还能有同样的震撼"
+            }
+          ],
+          "zh": "游客能看到更干净的湖和天。说白了，爬那么长阶梯，值得看到未被糟蹋的景色，比如而不是瓶瓶罐罐。当地生态和以后来的人也能受益。说白了，湖水不被一点点啃坏，比如下一批人还能有同样的震撼。",
+          "en": "Visitors benefit because they can still see a clean lake and sky. In plain words, after such a long climb you deserve an unspoiled view—for example, not bottles everywhere. Local nature and future visitors benefit too. In plain words, the water is not nibbled away bit by bit—for example, the next group can feel the same wow moment.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "And explain how you feel about this law",
+          "label": "我的看法",
+          "zhOutline": [
+            "我很支持这类规定",
+            "没有它，美景很容易被方便毁掉"
+          ],
+          "hooks": [
+            {
+              "hook": "我很支持这类规定",
+              "pattern": "explain",
+              "s1": "规矩看起来烦",
+              "s2": "但能把短视行为拦住"
+            },
+            {
+              "hook": "没有它，美景很容易被方便毁掉",
+              "pattern": "explain",
+              "s1": "登顶那一刻的干净感",
+              "s2": "值得用规则护住"
+            }
+          ],
+          "zh": "我很支持这类规定。说白了，规矩看起来烦，比如但能把短视行为拦住。没有它，美景很容易被方便毁掉。说白了，登顶那一刻的干净感，比如值得用规则护住。",
+          "en": "I strongly support this kind of law. In plain words, rules can feel annoying—for example, but they stop short-sighted behaviour. Without them, beauty is easy to ruin for convenience. In plain words, that clean feeling at the top—for example, is worth protecting with clear rules.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
         }
       ]
     },
@@ -1062,29 +2110,159 @@ const P2_DATA = {
       "recentCount": 2324,
       "heatRank": 7,
       "heatLevel": "star2",
-      "openingEn": "I'd like to talk about a children's storybook about a little bear — a friend gave it to me together with a gift.",
-      "openingZh": "我想谈的是一本关于小熊的儿童故事书，朋友把书连同礼物一起送给我。",
+      "openingEn": "I'd like to talk about a children's storybook about a little bear that a friend gave me with a gift.",
+      "openingZh": "我想谈一本关于小熊的儿童故事书，朋友送礼时一起给的。",
       "materialId": "bear",
-      "materialHint": "主线是「书」：熊是主角。小熊玩偶只作送礼场景里的关联细节，不要把玩偶软毛当故事本身。",
-      "endingTip": "这本书现在仍会让我想起那份友情，也觉得故事很暖。",
-      "sampleEn": "I'd like to talk about a children's storybook about a little bear that a friend gave me together with a gift. The main animal is a talking teddy who helps a nervous child through a hard time by teaching slow breathing and saying fears out loud. I read it often before the college entrance exam because it came with a Jellycat bear from my best friend. The plot is simple but warm — it feels like someone gently tapping your shoulder and saying you'll be fine.",
-      "sampleZh": "谈熊主角童书；好友送礼时附上；高考前常翻，故事很暖。",
+      "materialHint": "本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。",
+      "endingTip": "简单但暖，像有人轻轻说没事的。",
+      "sampleEn": "I'd like to talk about a children's storybook about a little bear that a friend gave me with a gift. The main animal is a talking teddy who helps a nervous child by teaching slow breathing and saying fears out loud. The pictures are simple—brown, soft, almost with a red-ribbon feeling—but the emotions are accurate. I often read it before big exams because ten quiet minutes feel lighter than scrolling my phone, and the book also reminds me of that friendship. The plot is simple, but the feeling is clear: someone is with you when you panic. I think it is warm rather than childish, so I still keep it on my desk and sometimes recommend it to stressed friends.",
+      "sampleZh": "熊主角童书；陪紧张孩子呼吸、说出害怕；压力大时翻几页。简单但暖。",
       "applyOutline": [
         {
           "label": "什么动物",
-          "line": "主角是一只会说话的小熊"
+          "line": "主角是一只会说话的小熊；棕色，软软的，故事里常带着红丝带的感觉"
         },
         {
           "label": "故事讲什么",
-          "line": "小熊陪一个紧张的孩子度过难关，教他慢慢呼吸、把害怕说出来"
+          "line": "小熊陪一个紧张的孩子度过难关；教他慢慢呼吸，把害怕说出来"
         },
         {
           "label": "为什么读",
-          "line": "好友送Jellycat小熊时附上这本书，高考前我常翻几页"
+          "line": "好友送礼物时附上这本书；压力大的晚上我会翻几页"
         },
         {
           "label": "我觉得怎样",
-          "line": "情节简单但很暖，像有人轻轻拍拍你说没事的"
+          "line": "我觉得它简单但很暖；像有人轻轻拍拍你说没事的"
+        }
+      ],
+      "cueSteps": [
+        {
+          "cue": "What animals are in it",
+          "label": "什么动物",
+          "zhOutline": [
+            "主角是一只会说话的小熊",
+            "棕色，软软的，故事里常带着红丝带的感觉"
+          ],
+          "hooks": [
+            {
+              "hook": "主角是一只会说话的小熊",
+              "pattern": "explain",
+              "s1": "不是恐怖故事",
+              "s2": "是安慰小孩的温柔角色"
+            },
+            {
+              "hook": "棕色，软软的，故事里常带着红丝带的感觉",
+              "pattern": "explain",
+              "s1": "画面很简单",
+              "s2": "但一看就想抱一下"
+            }
+          ],
+          "zh": "主角是一只会说话的小熊。说白了，不是恐怖故事，比如是安慰小孩的温柔角色。棕色，软软的，故事里常带着红丝带的感觉。说白了，画面很简单，比如但一看就想抱一下。",
+          "en": "The main animal is a talking little bear. In plain words, it is not a scary story—for example, it is a gentle character that comforts a child. It is brown and soft, and in the pictures it often feels like it wears a red ribbon. In plain words, the art is simple—for example, but you immediately want to hug it.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "What the story/book is about",
+          "label": "故事讲什么",
+          "zhOutline": [
+            "小熊陪一个紧张的孩子度过难关",
+            "教他慢慢呼吸，把害怕说出来"
+          ],
+          "hooks": [
+            {
+              "hook": "小熊陪一个紧张的孩子度过难关",
+              "pattern": "explain",
+              "s1": "孩子睡不着、心里慌",
+              "s2": "小熊不讲大道理，就陪着"
+            },
+            {
+              "hook": "教他慢慢呼吸，把害怕说出来",
+              "pattern": "explain",
+              "s1": "情节不复杂",
+              "s2": "可是情绪写得很准"
+            }
+          ],
+          "zh": "小熊陪一个紧张的孩子度过难关。说白了，孩子睡不着、心里慌，比如小熊不讲大道理，就陪着。教他慢慢呼吸，把害怕说出来。说白了，情节不复杂，比如可是情绪写得很准。",
+          "en": "The story is about the bear helping a nervous child through a hard time. In plain words, the child cannot sleep and feels panicky—for example, the bear does not lecture, it just stays. It teaches slow breathing and saying fears out loud. In plain words, the plot is simple—for example, but the feelings are accurate.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "Why you read the story/book",
+          "label": "为什么读",
+          "zhOutline": [
+            "好友送礼物时附上这本书",
+            "压力大的晚上我会翻几页"
+          ],
+          "hooks": [
+            {
+              "hook": "好友送礼物时附上这本书",
+              "pattern": "explain",
+              "s1": "和一只小熊玩偶一起",
+              "s2": "所以书对我有纪念意义"
+            },
+            {
+              "hook": "压力大的晚上我会翻几页",
+              "pattern": "explain",
+              "s1": "比刷手机更安静",
+              "s2": "十分钟就能把心放慢"
+            }
+          ],
+          "zh": "好友送礼物时附上这本书。说白了，和一只小熊玩偶一起，比如所以书对我有纪念意义。压力大的晚上我会翻几页。说白了，比刷手机更安静，比如十分钟就能把心放慢。",
+          "en": "I read it because a friend gave it with a gift. In plain words, it came with a stuffed bear—for example, so the book also feels like a memory. On stressed nights I turn a few pages. In plain words, it is quieter than scrolling my phone—for example, ten minutes can slow my heart down.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "And explain what you think of this story/book",
+          "label": "我觉得怎样",
+          "zhOutline": [
+            "我觉得它简单但很暖",
+            "像有人轻轻拍拍你说没事的"
+          ],
+          "hooks": [
+            {
+              "hook": "我觉得它简单但很暖",
+              "pattern": "explain",
+              "s1": "不靠刺激情节",
+              "s2": "靠陪伴感"
+            },
+            {
+              "hook": "像有人轻轻拍拍你说没事的",
+              "pattern": "explain",
+              "s1": "所以我仍会重读",
+              "s2": "也愿意推荐给紧张的朋友"
+            }
+          ],
+          "zh": "我觉得它简单但很暖。说白了，不靠刺激情节，比如靠陪伴感。像有人轻轻拍拍你说没事的。说白了，所以我仍会重读，比如也愿意推荐给紧张的朋友。",
+          "en": "I think it is simple but warm. In plain words, it does not rely on exciting plot twists—for example, it relies on company. It feels like someone gently tapping your shoulder and saying you will be fine. In plain words, that is why I still reread it—for example, and why I recommend it to nervous friends.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
         }
       ]
     },
@@ -1102,29 +2280,159 @@ const P2_DATA = {
       "recentCount": 2093,
       "heatRank": 8,
       "heatLevel": "star2",
-      "openingEn": "A few months ago I sent Yumeng a long message, and then I waited much longer than I expected for her reply.",
-      "openingZh": "几个月前我给雨萌发了一条很长的消息，结果等她回复等了好久。",
+      "openingEn": "I once sent a long message to my friend Yumeng and then received no reply for a long time.",
+      "openingZh": "我曾给朋友雨萌发了一条很长的消息，却很久没收到回复。",
       "materialId": "yumeng",
-      "materialHint": "主线必须是「发消息→久等→终于回复→当下感受」。雨萌身份可借；校园长谈/考研建议最多一句带过，别喧宾夺主。",
-      "endingTip": "等回复的那几天我挺焦虑，但后来明白她不是冷落我，只是真的忙。",
-      "sampleEn": "A few months ago I sent Yumeng a long message, and then I waited much longer than I expected for her reply. Yumeng is my childhood friend, so I usually hear back quickly, which made the silence feel strange. The message was about whether I should do a master's after graduation or start working — I poured everything into that text. For several days there was no reply, and I started overthinking. Finally she messaged that she had been buried in her own applications and barely checked her phone; she suggested we talk at the weekend. When we met I felt relieved. The wait was uncomfortable, but I realised she wasn't ignoring me — she was simply busy, and I learned not to stare at 'read' receipts when something matters.",
-      "sampleZh": "给雨萌发长消息久等未回；她忙申请后解释并约见面；等待焦虑但后来释然。",
+      "materialHint": "本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。",
+      "endingTip": "先急后懂：她忙完后当面说透，更显认真。",
+      "sampleEn": "I once sent a long message to my friend Yumeng and then received no reply for a long time. It was about whether I should do a master's or start working, so every hour of silence felt heavy and I kept refreshing my phone. She normally replies fast, which made the wait worse and made me invent bad stories in my head. Finally she explained she had been buried in her own application documents, not ignoring me on purpose. She also asked me to walk and talk on campus so we could go through it properly. I felt hurt at first, then relieved, because she chose to respond carefully instead of sending a rushed line. That experience taught me not to read the worst story into a delay.",
+      "sampleZh": "给雨萌发读硕纠结长消息却久等；她因申请忙迟回，后约见面说透。先急后理解。",
       "applyOutline": [
         {
           "label": "发给谁",
-          "line": "发给雨萌——从小一起长大的朋友"
+          "line": "我发给雨萌，从小一起长大的朋友；平时她回消息通常很快"
         },
         {
-          "label": "消息说什么",
-          "line": "我纠结毕业后读研还是工作，把心里话写成一条很长的消息"
+          "label": "信息说什么",
+          "line": "内容是我卡在读硕还是工作；写得很长，把自己的担心都摊开了"
         },
         {
-          "label": "有没有回复",
-          "line": "她隔了好几天才回：正在赶申请材料，手机几乎没看；约我周末当面说"
+          "label": "后来有没有回",
+          "line": "后来她回了，解释那段时间申请材料特别忙；还约我见面把话说清楚"
         },
         {
-          "label": "我的感受",
-          "line": "等的时候会胡思乱想，见面后释然；也学到急事别只盯已读不回"
+          "label": "感受",
+          "line": "等待时又急又委屈；弄清原因后能理解，也更珍惜她认真回应的方式"
+        }
+      ],
+      "cueSteps": [
+        {
+          "cue": "Who you sent it to",
+          "label": "发给谁",
+          "zhOutline": [
+            "我发给雨萌，从小一起长大的朋友",
+            "平时她回消息通常很快"
+          ],
+          "hooks": [
+            {
+              "hook": "我发给雨萌，从小一起长大的朋友",
+              "pattern": "explain",
+              "s1": "大事我习惯先找她",
+              "s2": "所以那条信息对我很重要"
+            },
+            {
+              "hook": "平时她回消息通常很快",
+              "pattern": "explain",
+              "s1": "这次却迟了很久",
+              "s2": "反差让我更慌"
+            }
+          ],
+          "zh": "我发给雨萌，从小一起长大的朋友。说白了，大事我习惯先找她，比如所以那条信息对我很重要。平时她回消息通常很快。说白了，这次却迟了很久，比如反差让我更慌。",
+          "en": "I sent it to Yumeng, a friend I grew up with. In plain words, I usually go to her first when something big happens—for example, so that message mattered to me. She normally replies quickly. In plain words, this time she was much later—for example, the contrast made me more anxious.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "What the message/email was about",
+          "label": "信息说什么",
+          "zhOutline": [
+            "内容是我卡在读硕还是工作",
+            "写得很长，把自己的担心都摊开了"
+          ],
+          "hooks": [
+            {
+              "hook": "内容是我卡在读硕还是工作",
+              "pattern": "explain",
+              "s1": "不是闲聊",
+              "s2": "是想听一句靠谱的话"
+            },
+            {
+              "hook": "写得很长，把自己的担心都摊开了",
+              "pattern": "explain",
+              "s1": "发完就一直刷新",
+              "s2": "越等越觉得自己是不是太矫情"
+            }
+          ],
+          "zh": "内容是我卡在读硕还是工作。说白了，不是闲聊，比如是想听一句靠谱的话。写得很长，把自己的担心都摊开了。说白了，发完就一直刷新，比如越等越觉得自己是不是太矫情。",
+          "en": "The message was about being stuck between a master's and a job. In plain words, it was not casual chat—for example, I wanted one solid piece of advice. I wrote a long note and laid out all my worries. In plain words, after sending it I kept refreshing—for example, the longer I waited the more I doubted myself.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "Whether you finally received the reply",
+          "label": "后来有没有回",
+          "zhOutline": [
+            "后来她回了，解释那段时间申请材料特别忙",
+            "还约我见面把话说清楚"
+          ],
+          "hooks": [
+            {
+              "hook": "后来她回了，解释那段时间申请材料特别忙",
+              "pattern": "explain",
+              "s1": "不是故意已读不回",
+              "s2": "只是手头事堆满了"
+            },
+            {
+              "hook": "还约我见面把话说清楚",
+              "pattern": "explain",
+              "s1": "校园边走边听",
+              "s2": "比线上几句更安心"
+            }
+          ],
+          "zh": "后来她回了，解释那段时间申请材料特别忙。说白了，不是故意已读不回，比如只是手头事堆满了。还约我见面把话说清楚。说白了，校园边走边听，比如比线上几句更安心。",
+          "en": "She did reply later and explained she had been buried in application documents. In plain words, it was not intentional silence—for example, her hands were simply full. She also asked to meet and talk it through. In plain words, we walked on campus—for example, that felt safer than a few lines online.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "And explain how you felt about the experience",
+          "label": "感受",
+          "zhOutline": [
+            "等待时又急又委屈",
+            "弄清原因后能理解，也更珍惜她认真回应的方式"
+          ],
+          "hooks": [
+            {
+              "hook": "等待时又急又委屈",
+              "pattern": "explain",
+              "s1": "大事没回音特别空",
+              "s2": "会胡思乱想"
+            },
+            {
+              "hook": "弄清原因后能理解，也更珍惜她认真回应的方式",
+              "pattern": "explain",
+              "s1": "她宁可见面说透",
+              "s2": "也不敷衍两句"
+            }
+          ],
+          "zh": "等待时又急又委屈。说白了，大事没回音特别空，比如会胡思乱想。弄清原因后能理解，也更珍惜她认真回应的方式。说白了，她宁可见面说透，比如也不敷衍两句。",
+          "en": "While waiting I felt anxious and a bit hurt. In plain words, silence on a big topic feels empty—for example, your mind invents stories. After I understood why, I could accept it, and I valued how carefully she replied. In plain words, she would rather meet and talk it through—for example, than send two casual lines.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
         }
       ]
     },
@@ -1142,13 +2450,161 @@ const P2_DATA = {
       "recentCount": 1883,
       "heatRank": 9,
       "heatLevel": "star1",
-      "openingEn": "The advertisement that sticks in my mind stars the famous table tennis player Sun Yingsha promoting a sports drink.",
-      "openingZh": "我印象最深的广告是乒乓球运动员孙颖莎代言的运动饮料。",
+      "openingEn": "The advertisement that sticks in my mind stars table tennis player Sun Yingsha promoting a sports drink.",
+      "openingZh": "我印象最深的广告，是孙颖莎代言的运动饮料。",
       "materialId": "sun",
-      "materialHint": "孙颖莎巴黎奥运混双夺金后的热度；广告里酒窝笑容与贴纸风在社交媒体传播。",
-      "endingTip": "她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象",
-      "sampleEn": "The advertisement that sticks in my mind stars the famous table tennis player Sun Yingsha promoting a sports drink. I think she is probably the most popular one in China right now, especially after she played mixed doubles with Wang Chuqin at the Paris Olympic Games and won the gold medal under enormous pressure. You can see the ad on subway screens, short-video apps, and even on stickers people share. In the commercial she smiles with her adorable dimples and chubby cheeks, then finishes a training rally and drinks the product. What makes it clever is that fans have made lots of stickers out of her image, and people often use them on social media to lighten the mood in a conversation, so the brand spreads naturally. I like the advertisement because it feels energetic rather than fake, and it reminds me why she became extremely popular in China after the Olympics.",
-      "sampleZh": "孙颖莎运动饮料广告常见于地铁与短视频；巴黎奥运夺金后她极受欢迎，酒窝与贴纸在社交媒体活跃气氛。"
+      "materialHint": "本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。",
+      "endingTip": "自然有活力，看完更想动一动。",
+      "sampleEn": "The advertisement that sticks in my mind stars table tennis player Sun Yingsha promoting a sports drink. After the Olympics she became extremely familiar in China, so the brand borrows that warm recognition. You can see the ad on subway screens, short-video apps, and even chat sticker packs, not only once on TV. In the commercial she finishes a training rally, smiles with her dimples, and drinks the product to show energy and recovery. It does not oversell magic technology; it feels like a simple refill after you sweat. I like it because it feels natural rather than fake, and after watching it I want to exercise a little, not only to buy a bottle. That is why this celebrity ad stayed in my mind longer than most commercials.",
+      "sampleZh": "孙颖莎运动饮料广告见于地铁与短视频；训练后带酒窝笑容喝一口。自然不假，看完更想运动。",
+      "applyOutline": [
+        {
+          "label": "是谁",
+          "line": "广告里的人是乒乓球运动员孙颖莎；奥运后在国内特别有热度"
+        },
+        {
+          "label": "在哪看到",
+          "line": "地铁屏、短视频、朋友圈贴纸里都有；不是只在电视正片里出现一次"
+        },
+        {
+          "label": "广告讲什么",
+          "line": "她代言一款运动饮料；训练后微笑喝一口，强调活力和恢复"
+        },
+        {
+          "label": "我的感受",
+          "line": "我觉得它自然，不假；看完我会更想动一动，而不是只想买"
+        }
+      ],
+      "cueSteps": [
+        {
+          "cue": "Who the person is",
+          "label": "是谁",
+          "zhOutline": [
+            "广告里的人是乒乓球运动员孙颖莎",
+            "奥运后在国内特别有热度"
+          ],
+          "hooks": [
+            {
+              "hook": "广告里的人是乒乓球运动员孙颖莎",
+              "pattern": "explain",
+              "s1": "很多人认得她的酒窝笑容",
+              "s2": "不只是球迷才知道"
+            },
+            {
+              "hook": "奥运后在国内特别有热度",
+              "pattern": "explain",
+              "s1": "混双夺金印象深",
+              "s2": "品牌也爱借这份熟悉感"
+            }
+          ],
+          "zh": "广告里的人是乒乓球运动员孙颖莎。说白了，很多人认得她的酒窝笑容，比如不只是球迷才知道。奥运后在国内特别有热度。说白了，混双夺金印象深，比如品牌也爱借这份熟悉感。",
+          "en": "The person in the ad is table tennis player Sun Yingsha. In plain words, many people know her dimple smile—for example, not only sports fans. After the Olympics she became especially popular in China. In plain words, the mixed-doubles gold stuck in people's minds—for example, brands like that familiar warmth.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "Where you can see it",
+          "label": "在哪看到",
+          "zhOutline": [
+            "地铁屏、短视频、朋友圈贴纸里都有",
+            "不是只在电视正片里出现一次"
+          ],
+          "hooks": [
+            {
+              "hook": "地铁屏、短视频、朋友圈贴纸里都有",
+              "pattern": "explain",
+              "s1": "通勤时一抬头就看见",
+              "s2": "刷手机也会反复碰到"
+            },
+            {
+              "hook": "不是只在电视正片里出现一次",
+              "pattern": "explain",
+              "s1": "传播很碎、很密",
+              "s2": "所以印象反而深"
+            }
+          ],
+          "zh": "地铁屏、短视频、朋友圈贴纸里都有。说白了，通勤时一抬头就看见，比如刷手机也会反复碰到。不是只在电视正片里出现一次。说白了，传播很碎、很密，比如所以印象反而深。",
+          "en": "You can see it on subway screens, short-video apps, and even sticker packs in chats. In plain words, you look up on the commute and there it is—for example, scrolling your phone you hit it again. It is not a one-time TV spot. In plain words, the spread is small pieces everywhere—for example, that is why it sticks.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "What the advertisement is about",
+          "label": "广告讲什么",
+          "zhOutline": [
+            "她代言一款运动饮料",
+            "训练后微笑喝一口，强调活力和恢复"
+          ],
+          "hooks": [
+            {
+              "hook": "她代言一款运动饮料",
+              "pattern": "explain",
+              "s1": "画面不复杂",
+              "s2": "就是训练感+笑容"
+            },
+            {
+              "hook": "训练后微笑喝一口，强调活力和恢复",
+              "pattern": "explain",
+              "s1": "不硬吹黑科技",
+              "s2": "更像“出完汗可以补一下”"
+            }
+          ],
+          "zh": "她代言一款运动饮料。说白了，画面不复杂，比如就是训练感+笑容。训练后微笑喝一口，强调活力和恢复。说白了，不硬吹黑科技，比如更像“出完汗可以补一下”。",
+          "en": "She promotes a sports drink. In plain words, the images are simple—for example, training energy plus her smile. After a rally she drinks with a smile, stressing energy and recovery. In plain words, it does not oversell magic tech—for example, it feels like “after you sweat, you can refill a bit.”",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "And explain how you feel about the advertisement",
+          "label": "我的感受",
+          "zhOutline": [
+            "我觉得它自然，不假",
+            "看完我会更想动一动，而不是只想买"
+          ],
+          "hooks": [
+            {
+              "hook": "我觉得它自然，不假",
+              "pattern": "explain",
+              "s1": "人和产品贴合",
+              "s2": "酒窝笑容也让人放松"
+            },
+            {
+              "hook": "看完我会更想动一动，而不是只想买",
+              "pattern": "explain",
+              "s1": "广告有时烦人",
+              "s2": "这条至少传递了活力"
+            }
+          ],
+          "zh": "我觉得它自然，不假。说白了，人和产品贴合，比如酒窝笑容也让人放松。看完我会更想动一动，而不是只想买。说白了，广告有时烦人，比如这条至少传递了活力。",
+          "en": "I feel the ad is natural, not fake. In plain words, the person fits the product—for example, the dimple smile also relaxes people. After watching it I want to move more, not only buy. In plain words, ads are often annoying—for example, this one at least passes on energy.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        }
+      ]
     },
     {
       "id": 10,
@@ -1165,18 +2621,14 @@ const P2_DATA = {
       "recentCount": 1869,
       "heatRank": 10,
       "heatLevel": "star1",
-      "openingEn": "The most successful businessperson I know well is my aunt — she runs a small shop selling selected plush toys and gifts.",
-      "openingZh": "我最熟悉的成功生意人是姨妈：她开了一家卖精选毛绒玩具和礼物的小店。",
+      "openingEn": "I'd like to talk about my aunt, who runs a small but steady gift boutique.",
+      "openingZh": "我想说的是姨妈：她开了一家不大但很稳的精品礼品店。",
       "materialId": "bear",
       "materialIds": [
         "bear",
         "basketball"
       ],
-      "materialHint": "主线是姨妈的店怎么开、为何成功。Jellycat小熊是店里明星货，不是把「我抱熊减压」讲成生意故事。男生版可换成体育用品店卖篮球。",
-      "materialHintById": {
-        "bear": "姨妈开礼品店主打Jellycat泰迪熊；软毛红丝带、高考季安慰属性带来回头客，说明生意成功。",
-        "basketball": "叔叔开体育用品店，主打手感好的篮球；高考前学生来买球投篮减压，口碑带来成功。"
-      },
+      "materialHint": "本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。",
       "openingById": {
         "bear": {
           "en": "The successful business owner I know best is my aunt, who runs a small boutique that sells carefully chosen soft toys and gifts.",
@@ -1187,9 +2639,9 @@ const P2_DATA = {
           "zh": "我最熟悉的成功生意人是叔叔，他经营一家卖优质球类与训练装备的小体育店。"
         }
       },
-      "endingTip": "我觉得她成功，是因为货靠谱，也懂客人真正想要什么安慰感。",
-      "sampleEn": "The successful businessperson I know best is my aunt, who runs a small shop selling selected plush toys and gifts. She's a relative, and I often help in the shop at weekends. She started online, noticed strong demand for comforting gifts during exam season, then rented a mall counter. The shop does well because quality is reliable and she understands what comfort customers want — popular bears sell out in peak months and people come back.",
-      "sampleZh": "姨妈开毛绒礼品店；网上试卖后开柜；考季安慰礼物回头客多。",
+      "endingTip": "小店靠懂情绪和回头客，也算真成功。",
+      "sampleEn": "I'd like to talk about my aunt, who runs a small but steady gift boutique. I have known her all my life as a relative, but I really understood her work when I helped unpack and display stock in the holidays. She started the shop because she felt many people only buy expensive gifts and ignore whether the gift comforts someone. Now she sells soft comforting gifts, especially little bears that sell well in exam season, and she asks about occasion and budget before recommending anything. Customers feel respected, so they come back. I call the business successful because regulars return and trust her taste. It shows a small shop can grow on patience and understanding, not only on size or loud discounts.",
+      "sampleZh": "姨妈开精品礼品店；假期帮拆货才懂她有多细。主打安慰型礼物，考试季小熊好卖；靠耐心和回头客算成功。",
       "sampleEnById": {
         "bear": "The successful business owner I know best is my aunt, who runs a small boutique that sells carefully chosen soft toys and gifts. I got to know the shop simply because she is family, and I often helped her unpack boxes during school holidays. She started the business after noticing how many young people wanted comforting gifts during stressful exam seasons. Her best-selling item is a stuffed teddy bear from Jellycat: small and brown, with very soft fur and a red ribbon around its neck. Customers tell her that before the college entrance exam they feel calmer when they hold it, and that it really feels like an old friend, which creates loyal repeat buyers. I think the business is successful because she understands emotion, not only price: the shop is tidy, advice is patient, and people leave smiling with a gift that actually matters. That mix of warmth and professionalism keeps the boutique busy every weekend.",
         "basketball": "The successful business owner I know best is my uncle, who runs a compact sports shop that sells quality balls and training gear. I got to know the place because he is family, and I used to sweep the floor there after school. He started the business when he saw students nearby needing a healthy way to release pressure. His signature product is a solid orange basketball with a nice grip, similar to the one my father gave me years ago. Many customers say that before the college entrance exam they shot some hoops and felt calmer and their minds became much clearer, so the ball feels like an old friend. I think the business succeeds because he recommends gear patiently, prices fairly, and builds a community of regular players who keep coming back. Weekend evenings the shop is always lively with people comparing bounce and grip."
@@ -1198,26 +2650,192 @@ const P2_DATA = {
         "bear": "姨妈开礼品店主打Jellycat小熊，高考季安慰属性带来回头客，生意成功。",
         "basketball": "叔叔开体育店主打手感好的篮球，学生投篮减压成回头客，生意成功。"
       },
+      "applyOutline": [
+        {
+          "label": "是谁",
+          "line": "我想说的是我姨妈；亲戚里做事最稳的一个"
+        },
+        {
+          "label": "怎么认识",
+          "line": "她是亲戚，我从小看着她忙碌；真正了解是假期帮她拆货摆架之后"
+        },
+        {
+          "label": "为何/如何开店",
+          "line": "她觉得很多人送礼只看贵，不看是否安慰到人；于是租了个不大的铺面，先从选品和陈列做起"
+        },
+        {
+          "label": "做什么生意",
+          "line": "店主打软萌、能安慰人的小礼物；尤其是考试季卖得好的小熊一类"
+        },
+        {
+          "label": "为何算成功",
+          "line": "我觉得成功在于懂情绪、服务耐心、回头客稳；小店也能靠信任活得好"
+        }
+      ],
       "materialOptions": [
         "bear",
         "basketball"
       ],
-      "applyOutline": [
+      "cueSteps": [
         {
+          "cue": "Who this person is",
           "label": "是谁",
-          "line": "姨妈，家里亲戚，我周末常去店里帮忙"
+          "zhOutline": [
+            "我想说的是我姨妈",
+            "亲戚里做事最稳的一个"
+          ],
+          "hooks": [
+            {
+              "hook": "我想说的是我姨妈",
+              "pattern": "explain",
+              "s1": "不是网红老板",
+              "s2": "就是身边一个把小店做踏实的人"
+            },
+            {
+              "hook": "亲戚里做事最稳的一个",
+              "pattern": "explain",
+              "s1": "不爱吹牛",
+              "s2": "但事情一件件落地"
+            }
+          ],
+          "zh": "我想说的是我姨妈。说白了，不是网红老板，比如就是身边一个把小店做踏实的人。亲戚里做事最稳的一个。说白了，不爱吹牛，比如但事情一件件落地。",
+          "en": "The person is my aunt. In plain words, she is not an internet-famous boss—for example, she is someone nearby who runs a small shop steadily. She is one of the steadiest people in the family. In plain words, she does not boast—for example, she just gets things done one by one.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
         },
         {
+          "cue": "How you got to know him/her",
+          "label": "怎么认识",
+          "zhOutline": [
+            "她是亲戚，我从小看着她忙碌",
+            "真正了解是假期帮她拆货摆架之后"
+          ],
+          "hooks": [
+            {
+              "hook": "她是亲戚，我从小看着她忙碌",
+              "pattern": "explain",
+              "s1": "过年送礼常经过她的店",
+              "s2": "大家会夸她会挑东西"
+            },
+            {
+              "hook": "真正了解是假期帮她拆货摆架之后",
+              "pattern": "explain",
+              "s1": "才看见日常有多细",
+              "s2": "不是只会微笑收钱"
+            }
+          ],
+          "zh": "她是亲戚，我从小看着她忙碌。说白了，过年送礼常经过她的店，比如大家会夸她会挑东西。真正了解是假期帮她拆货摆架之后。说白了，才看见日常有多细，比如不是只会微笑收钱。",
+          "en": "She is a relative, and I watched her busy from childhood. In plain words, we often passed her shop when buying festival gifts—for example, people praised her eye for presents. I really understood her work after helping unpack and display stock in the holidays. In plain words, that is when I saw how careful the daily work is—for example, it is not only smiling at the till.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "Why and how he/she started the business",
+          "label": "为何/如何开店",
+          "zhOutline": [
+            "她觉得很多人送礼只看贵，不看是否安慰到人",
+            "于是租了个不大的铺面，先从选品和陈列做起"
+          ],
+          "hooks": [
+            {
+              "hook": "她觉得很多人送礼只看贵，不看是否安慰到人",
+              "pattern": "explain",
+              "s1": "考试季尤其明显",
+              "s2": "她想做「买得安心、送得出手」的小店"
+            },
+            {
+              "hook": "于是租了个不大的铺面，先从选品和陈列做起",
+              "pattern": "explain",
+              "s1": "自己进货、自己摆",
+              "s2": "假期亲戚帮忙，慢慢攒回头客"
+            }
+          ],
+          "zh": "她觉得很多人送礼只看贵，不看是否安慰到人。说白了，考试季尤其明显，比如她想做「买得安心、送得出手」的小店。于是租了个不大的铺面，先从选品和陈列做起。说白了，自己进货、自己摆，比如假期亲戚帮忙，慢慢攒回头客。",
+          "en": "She felt many people only buy expensive gifts and ignore whether the gift really comforts someone. In plain words, that is obvious in exam season—for example, she wanted a shop where buying feels safe and gifting feels right. So she rented a small unit and started with stock and display. In plain words, she sourced and arranged things herself—for example, relatives helped in holidays while she slowly built regulars.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
+        },
+        {
+          "cue": "What business he/she does",
           "label": "做什么生意",
-          "line": "商场里一间毛绒礼品店，主打质量好的泰迪熊（含Jellycat）"
+          "zhOutline": [
+            "店主打软萌、能安慰人的小礼物",
+            "尤其是考试季卖得好的小熊一类"
+          ],
+          "hooks": [
+            {
+              "hook": "店主打软萌、能安慰人的小礼物",
+              "pattern": "explain",
+              "s1": "货不在多，在选得准",
+              "s2": "会问场合和预算再推荐"
+            },
+            {
+              "hook": "尤其是考试季卖得好的小熊一类",
+              "pattern": "explain",
+              "s1": "客人常说抱着心定一点",
+              "s2": "回头客就这样来了"
+            }
+          ],
+          "zh": "店主打软萌、能安慰人的小礼物。说白了，货不在多，在选得准，比如会问场合和预算再推荐。尤其是考试季卖得好的小熊一类。说白了，客人常说抱着心定一点，比如回头客就这样来了。",
+          "en": "The shop focuses on soft, comforting little gifts. In plain words, stock is not about quantity but careful choosing—for example, she asks about occasion and budget before recommending. Soft bears sell especially well in exam season. In plain words, customers say holding one settles them—for example, that is how regulars return.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
         },
         {
-          "label": "怎么起步",
-          "line": "她先在网上试卖，发现高考季「安慰礼物」需求大，才敢租柜台"
-        },
-        {
+          "cue": "And explain why you think the business is successful",
           "label": "为何算成功",
-          "line": "回头客多，考季常卖断货；她把服务做细，客人愿意复购"
+          "zhOutline": [
+            "我觉得成功在于懂情绪、服务耐心、回头客稳",
+            "小店也能靠信任活得好"
+          ],
+          "hooks": [
+            {
+              "hook": "我觉得成功在于懂情绪、服务耐心、回头客稳",
+              "pattern": "explain",
+              "s1": "不靠喊打折砸人",
+              "s2": "靠客人愿意再来"
+            },
+            {
+              "hook": "小店也能靠信任活得好",
+              "pattern": "explain",
+              "s1": "假期看着流水和熟客名字",
+              "s2": "我会觉得这份生意很踏实"
+            }
+          ],
+          "zh": "我觉得成功在于懂情绪、服务耐心、回头客稳。说白了，不靠喊打折砸人，比如靠客人愿意再来。小店也能靠信任活得好。说白了，假期看着流水和熟客名字，比如我会觉得这份生意很踏实。",
+          "en": "I think the business is successful because she understands emotions, serves patiently, and keeps regulars. In plain words, she does not only shout discounts—for example, people come back because they trust her. A small shop can still do well on trust. In plain words, in the holidays I see steady sales and familiar names—for example, the business feels solid.",
+          "expandPatterns": {
+            "explain": {
+              "id": "explain",
+              "slogan": "说白了 → 比如",
+              "q1": "说白了？",
+              "q2": "比如？"
+            }
+          }
         }
       ]
     },
@@ -1240,8 +2858,26 @@ const P2_DATA = {
       "materialId": "tianchi",
       "materialHint": "按天池素材讲东北未开发自然、极长阶梯、碧玉般湖面；推荐理由落在登顶震撼。",
       "endingTip": "一看到天池，攀登的所有汗水都值得了",
-      "sampleEn": "If I could recommend only one trip, it would be Changbai Mountain and its famous Tianchi lake. It is a remote area in the northeast part of China which is famous for its untouched nature and a lake located at the peak of a hill called Tianchi, which means the pond of heaven. When I went there, the first challenge was an extremely long staircase leading to the hilltop. The climb was tough, but the scenery was truly breathtaking: you can overlook the entire mountain, see the clearest blue sky you've ever seen, and breathe extremely fresh air. When we finally reached the top, the lake looked huge and pure like jade, shining like a huge diamond under the sunlight. I would recommend it because the view is unforgettable, and as soon as I saw Tianchi, all the sweat from the climbing was worth it. Friends who need a break from city noise would love this place.",
-      "sampleZh": "推荐长白山天池：东北未开发自然、极长阶梯与清澈湖面；登顶那一刻所有汗水都值得。"
+      "sampleEn": "If I could recommend only one trip, it would be Changbai Mountain and its famous Tianchi lake. It is a remote area in the northeast part of China which is famous for its untouched nature and a lake located at the peak of a hill called Tianchi, which means the pond of heaven. When I went there, the first challenge was an extremely long staircase leading to the hilltop. The climb was tough, but the scenery was truly breathtaking: you can overlook the entire mountain, see the most clear blue sky you've ever seen, and breathe extremely fresh air. When we finally reached the top, the lake looked huge and pure like jade, shining like a huge diamond under the sunlight. I would recommend it because the view is unforgettable, and as soon as I saw Tianchi, all the sweat from the climbing was worth it. Friends who need a break from city noise would love this place.",
+      "sampleZh": "推荐长白山天池：东北未开发自然、极长阶梯与清澈湖面；登顶那一刻所有汗水都值得。",
+      "applyOutline": [
+        {
+          "label": "是什么 / 在哪",
+          "line": "长白山天池；中国东北偏远自然区"
+        },
+        {
+          "label": "看到/做了什么",
+          "line": "爬极长阶梯，登顶看碧玉般湖面、极清的天"
+        },
+        {
+          "label": "为何推荐",
+          "line": "未过度开发，一看到湖，爬阶的汗都值了"
+        },
+        {
+          "label": "感受",
+          "line": "累但震撼，适合想躲开城市噪音的朋友"
+        }
+      ]
     },
     {
       "id": 12,
@@ -1281,7 +2917,8 @@ const P2_DATA = {
           "label": "为何无聊",
           "line": "空气沉、不能大声说话，越坐越困；后来去打球才觉得人活过来了"
         }
-      ]
+      ],
+      "applyMaterialAngle": "图书馆"
     },
     {
       "id": 13,
@@ -1303,7 +2940,25 @@ const P2_DATA = {
       "materialHint": "猫毛满地买扫地机；首次连App建图失败；最终设禁区与定时清扫，省时收尾。",
       "endingTip": "它帮我节省大量时间，打扫不再是问题",
       "sampleEn": "The toughest tech problem I faced was getting my new robot vacuum to map the house properly while two cats kept confusing it. I bought the robot vacuum cleaner several years ago mainly because I have two cats at home and there is cat fur all over the place, yet I was busy with studies and had no time to tidy. The first night I tried to connect it to an app on my phone, but the mapping kept failing: the cats sat on the robot, blocked doorways, and made it restart again and again. It was more challenging than I expected because every failed loop left fur in new corners. I solved it by closing the cats in another room for twenty minutes, updating the firmware, and setting no-go zones around their bowls. After that, a few clicks in the app were enough for daily cleaning, and the device could even reach corners I could not clean by hand. Thanks to that fix, cleaning is no longer an issue and it saves me so much time.",
-      "sampleZh": "因两只猫到处是毛买了扫地机，首次连App建图被猫干扰失败；隔离猫咪并设禁区后终于省下大量打扫时间。"
+      "sampleZh": "因两只猫到处是毛买了扫地机，首次连App建图被猫干扰失败；隔离猫咪并设禁区后终于省下大量打扫时间。",
+      "applyOutline": [
+        {
+          "label": "问题是什么",
+          "line": "新扫地机建图老失败"
+        },
+        {
+          "label": "何时何地",
+          "line": "刚买回家那周，猫毛满地的公寓"
+        },
+        {
+          "label": "有多难 / 怎么解决",
+          "line": "两只猫挡路捣乱；关猫、升级固件、设禁区后才稳住"
+        },
+        {
+          "label": "结果",
+          "line": "能定时清扫后真省时间"
+        }
+      ]
     },
     {
       "id": 14,
@@ -1319,13 +2974,13 @@ const P2_DATA = {
       "recentCount": 1568,
       "heatRank": 14,
       "heatLevel": "star1",
-      "openingEn": "I'd like to talk about my cousin Linlin — she's clear she wants a career in the medical field, as a nurse or something related.",
+      "openingEn": "The person closest to a future medical career in my life is my friend Yumeng, who has always been the one who cares for others first.",
       "openingZh": "我想说的是表妹琳琳：她很明确想走医疗方向，以后做护士或相关工作。",
       "materialId": "linlin",
       "materialHint": "主线就是表妹琳琳想当护士。去背补充素材「琳琳」即可；不要再套雨萌考研故事。",
       "endingTip": "我支持她：她真的适合照顾人，也愿意为这事长期投入。",
-      "sampleEn": "I'd like to talk about my cousin Linlin, who is clear she wants a career in the medical field as a nurse. We've known each other since family gatherings when we were kids. After high-school volunteering at a hospital she said she wanted to study nursing properly. Her plan is to enter a nursing programme first, work on a ward, and later decide whether to study further. I support her because she is patient with small tasks and feels proud when patients are well looked after.",
-      "sampleZh": "表妹琳琳想当护士；高中医院志愿后动念；耐心适合照顾人。",
+      "sampleEn": "The person closest to a future medical career in my life is my friend Yumeng, who has always been the one who cares for others first. Yumeng is one of my most important friends. We grew up in the same neighborhood and went to the same school, so I have known her for most of my life. She started thinking seriously about nursing during our third year at university, when many of us faced crossroads about master's degrees or jobs. She is really smart and optimistic, and whether in study or personal life she is always willing to listen and support people. I still remember we walked around the campus while she listened very patiently to my worries, then told me to think about what I want to do for the rest of my life. That same empathy is why she wants to become a nurse: she believes calm words and careful care can give patients strength the way her advice gave me strength. Her passion feels genuine, and I still appreciate how wisely she connects caring with a real career path.",
+      "sampleZh": "雨萌从小同街区长大，大学时认真考虑护理；她总是耐心倾听支持他人，这份共情让她想用专业照顾病人。",
       "applyOutline": [
         {
           "label": "何时认识",
@@ -1364,7 +3019,7 @@ const P2_DATA = {
       "materialId": "tianchi",
       "materialHint": "把天池附近观景台/高阶建筑当作 tall building：用途、外观、为何喜欢。不要只讲爬山不讲建筑。",
       "endingTip": "站在那座观景建筑往下看，山脉和天池一起进来，我反而喜欢这种「高」。",
-      "sampleEn": "The tall building I like most is not a glass tower in a city center, but the observation structure near Tianchi on Changbai Mountain. It is used for visitors to rest and look out after climbing, and it sits in a remote area in the northeast part of China famous for untouched nature. From below it looks simple, almost plain, but reaching it means walking an extremely long staircase that leads toward the hilltop. When I finally stood there, the scenery was truly breathtaking: I could overlook the entire mountain, see the clearest blue sky, and feel extremely fresh air. Beyond the platform, Tianchi appeared like pure jade, shining like a huge diamond under the sunlight. I like this tall building because its height serves nature rather than blocking it, and as soon as I saw the pond of heaven, all the sweat from the climbing was worth it.",
+      "sampleEn": "The tall building I like most is not a glass tower in a city center, but the observation structure near Tianchi on Changbai Mountain. It is used for visitors to rest and look out after climbing, and it sits in a remote area in the northeast part of China famous for untouched nature. From below it looks simple, almost plain, but reaching it means walking an extremely long staircase that leads toward the hilltop. When I finally stood there, the scenery was truly breathtaking: I could overlook the entire mountain, see the most clear blue sky, and feel extremely fresh air. Beyond the platform, Tianchi appeared like pure jade, shining like a huge diamond under the sunlight. I like this tall building because its height serves nature rather than blocking it, and as soon as I saw the pond of heaven, all the sweat from the climbing was worth it.",
       "sampleZh": "喜欢天池附近观景高台：需爬极长阶梯，俯瞰山脉与碧玉般天池；高度服务于自然，登顶汗水都值得。",
       "applyOutline": [
         {
@@ -1405,7 +3060,25 @@ const P2_DATA = {
       "materialHint": "同街区同学校长大；一起玩到大学仍倾听支持；喜欢她因聪明乐观与睿智建议。",
       "endingTip": "她的话给了我巨大的力量，至今仍感激她睿智的建议",
       "sampleEn": "My childhood friend is still the same person I trust most today: Yumeng. Yumeng is one of my most important friends. We grew up in the same neighborhood and went to the same school, so we basically met by living next to each other's lives. As kids we rode bikes after class, shared snacks, and studied side by side; later we still walked around the campus when life got complicated. I like her because she is really smart and optimistic, and whether in study or personal life she is always willing to listen and support me. When I was in my third year at university and faced a crossroads about a master's degree or work, she listened very patiently and said, \"Your passion is your best teacher. Just go for it.\" Those childhood roots plus adult wisdom are rare. Her words gave me so much strength, and I still appreciate her wise advice to this day.",
-      "sampleZh": "雨萌是同街区同学校的发小，一起长大到大学仍互相支持；她聪明乐观，关键建议给了我力量。"
+      "sampleZh": "雨萌是同街区同学校的发小，一起长大到大学仍互相支持；她聪明乐观，关键建议给了我力量。",
+      "applyOutline": [
+        {
+          "label": "是谁 / 怎么认识",
+          "line": "雨萌；同街区、同学校一起长大"
+        },
+        {
+          "label": "常一起做什么",
+          "line": "小时候骑车分享零食；大学仍校园边走边聊大事"
+        },
+        {
+          "label": "为何喜欢",
+          "line": "聪明乐观，肯听，关键时刻给靠谱建议"
+        },
+        {
+          "label": "感受",
+          "line": "发小变成至今最信任的人"
+        }
+      ]
     },
     {
       "id": 17,
@@ -1427,7 +3100,25 @@ const P2_DATA = {
       "materialHint": "用夏洛特烦恼时间旅行片段作有趣视频；沈腾马丽、追秋雅、梦醒悟到爱最宝贵。",
       "endingTip": "领悟到爱才是生命中最宝贵的东西",
       "sampleEn": "Last weekend on my phone I watched a short clip that made me laugh and then think: a highlight reel from the movie Xialuotefannao. I watched it at home before sleep because a friend said the editing was hilarious. The video is about a man who can travel in time, starring Shen Teng and Ma Li, China's most famous comedians and the funniest couple on screen. In a few minutes it shows how Xialuo goes back to high school, chooses a different path to pursue his dream girl Qiuya, becomes a famous musician, and then faces a cruel twist. I watched it mainly for comedy, yet the ending still hit me: when everything turns out to be a long dream, he realizes that love was the most valuable thing in his life. That mix of jokes and meaning is why I find the video interesting, not just entertaining.",
-      "sampleZh": "手机上看《夏洛特烦恼》剪辑：时间旅行、沈腾马丽搞笑；笑完仍悟到爱才是最宝贵的东西。"
+      "sampleZh": "手机上看《夏洛特烦恼》剪辑：时间旅行、沈腾马丽搞笑；笑完仍悟到爱才是最宝贵的东西。",
+      "applyOutline": [
+        {
+          "label": "何时何地看",
+          "line": "上周末睡前，在手机上看"
+        },
+        {
+          "label": "讲什么",
+          "line": "《夏洛特烦恼》剪辑：时间旅行、追梦、梦醒"
+        },
+        {
+          "label": "为何看",
+          "line": "朋友说剪辑好笑，我想放松一下"
+        },
+        {
+          "label": "感受",
+          "line": "又笑又能想一想：爱才是最宝贵的"
+        }
+      ]
     },
     {
       "id": 18,
@@ -1467,7 +3158,8 @@ const P2_DATA = {
           "label": "为何热爱",
           "line": "去长白山看过未开发的自然后更上瘾；种植是把那份清新感带回家"
         }
-      ]
+      ],
+      "applyMaterialAngle": "种菜"
     },
     {
       "id": 19,
@@ -1483,13 +3175,13 @@ const P2_DATA = {
       "recentCount": 1309,
       "heatRank": 19,
       "heatLevel": "star1",
-      "openingEn": "The special-occasion food that comes to mind is birthday cake — we almost always have it for birthdays at home.",
-      "openingZh": "我想到的特别场合食物是生日蛋糕——家里过生日几乎必有。",
+      "openingEn": "The special-occasion food I think of first is homemade birthday cake, especially the one we shared when I received my Jellycat bear.",
+      "openingZh": "我首先想到的特别场合食物是自制生日蛋糕，尤其是收到Jellycat小熊那天一起吃的那块。",
       "materialId": "bear",
       "materialHint": "主线是生日蛋糕（场合、怎么来的、为什么吃）。小熊只是「某次生日顺带收到的礼物」，别把玩偶讲成食物。",
       "endingTip": "蛋糕本身不复杂，但切开分享的那一刻，场合就有了仪式感。",
-      "sampleEn": "The special-occasion food that comes to mind is birthday cake — we almost always have it for birthdays at home. It is usually a cream cake with strawberry or chocolate. Mum orders it or decorates a simple one; on one birthday a friend also brought a small bear as a gift. We eat it then because candles, wishes and sharing slices mark growing another year together.",
-      "sampleZh": "特别场合吃生日蛋糕；蜡烛许愿一起分；礼物可带过一句。",
+      "sampleEn": "The special-occasion food I think of first is homemade birthday cake, especially the one we shared when I received my Jellycat bear. In my family we eat this soft cream cake on birthdays and a few graduation days. My mother bakes a simple sponge, whips cream, and lets us decorate the top with fruit. That particular birthday stands out because my best friend gave me a stuffed teddy bear from Jellycat along with the cake: it was small and brown, with soft fur and a red ribbon around its neck. We cut the cake, laughed, and I hugged the bear between bites. People eat cake on birthdays to mark care and celebration, and for me the sweetness is tied to that gift. Years later, before the college entrance exam when I felt calmer holding the bear, I still remembered the cake-and-bear birthday. The toy feels like an old friend, and the cake is the taste of that beginning.",
+      "sampleZh": "生日吃自制蛋糕；那天好友还送了Jellycat小熊。蛋糕的甜蜜与这只像老朋友的熊连在一起。",
       "applyOutline": [
         {
           "label": "是什么",
@@ -1529,7 +3221,25 @@ const P2_DATA = {
       "materialHint": "体育酒吧/奥运转播现场气氛；混双夺金高压表现；酒窝与欢呼说明为何喜欢。",
       "endingTip": "她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象",
       "sampleEn": "The live sports event I enjoyed most was watching Sun Yingsha play on a big screen with a noisy crowd around me. It was during the Paris Olympic Games period, in a sports bar downtown, and I went with two classmates. Although we were not inside the arena, the room felt live: people shouted every rally. She is a famous table tennis player and probably the most popular one in China right now. That night she played mixed doubles with Wang Chuqin and gave her best performance under enormous pressure before winning the gold medal. I liked it because the tension was real, yet when she smiled you could see her adorable dimples and chubby cheeks, and strangers high-fived like old friends. Afterward fans shared stickers of her image on social media to lighten the mood. The mix of excellence and warmth made the live atmosphere unforgettable.",
-      "sampleZh": "在体育酒吧和大屏前看孙颖莎巴黎奥运混双夺金，气氛热烈；她的实力与可爱酒窝让现场难忘。"
+      "sampleZh": "在体育酒吧和大屏前看孙颖莎巴黎奥运混双夺金，气氛热烈；她的实力与可爱酒窝让现场难忘。",
+      "applyOutline": [
+        {
+          "label": "是什么",
+          "line": "大屏转播孙颖莎奥运混双"
+        },
+        {
+          "label": "何时何地 / 和谁",
+          "line": "巴黎奥运期间，市区体育酒吧，和两个同学"
+        },
+        {
+          "label": "为何喜欢",
+          "line": "高压表现+全场喊比分，比一个人看更燃"
+        },
+        {
+          "label": "感受",
+          "line": "实力与酒窝笑容叠在一起，那晚很难忘"
+        }
+      ]
     },
     {
       "id": 21,
@@ -1551,7 +3261,25 @@ const P2_DATA = {
       "materialHint": "雨萌把考研/工作抉择规划清晰；校园散步倾听后给出条理建议；你佩服她的规划力。",
       "endingTip": "她的话给了我巨大的力量，至今仍感激她睿智的建议",
       "sampleEn": "When I need a planning expert, I always think of Yumeng first. Yumeng is one of my most important friends. We grew up in the same neighborhood and went to the same school, so I have seen how organized she is for years. She is really smart and optimistic, and she makes plans for study timelines, internship goals, and even weekend reading lists without sounding rigid. The clearest example was when I was in my third year at university and faced a crossroads: whether to pursue a master's degree or start working after graduation. I felt quite at a loss, so we walked around the campus, she listened very patiently, then helped me map options instead of panicking. She said, \"Don't worry about the pressure of finding a job. Think about what you want to do for the rest of your life,\" and broke the decision into steps I could actually follow, from language tests to application deadlines. I feel lucky to know someone who plans with both logic and heart, because her structure turned my anxiety into action. Her words gave me so much strength, and I still appreciate her wise advice to this day.",
-      "sampleZh": "雨萌从小一起长大，擅长把人生抉择拆成可执行计划；校园散步中帮我理清读硕路径，我很感激。"
+      "sampleZh": "雨萌从小一起长大，擅长把人生抉择拆成可执行计划；校园散步中帮我理清读硕路径，我很感激。",
+      "applyOutline": [
+        {
+          "label": "是谁 / 怎么认识",
+          "line": "雨萌；同街区长大的挚友"
+        },
+        {
+          "label": "她做什么计划",
+          "line": "申请时间表、实习目标、周末阅读清单，拆成一步步"
+        },
+        {
+          "label": "例子",
+          "line": "大三迷茫时她帮我把读硕路径排成可执行步骤"
+        },
+        {
+          "label": "感受",
+          "line": "有逻辑也有人情味，跟着她做计划我不那么慌"
+        }
+      ]
     },
     {
       "id": 22,
@@ -1614,7 +3342,25 @@ const P2_DATA = {
       "materialHint": "直接套用夏洛特烦恼：沈腾马丽、时间旅行、追秋雅、梦醒悟爱。",
       "endingTip": "领悟到爱才是生命中最宝贵的东西",
       "sampleEn": "I am a big fan of movies, and the most enjoyable one I watched recently is the Chinese comedy Xialuotefannao. I watched it at home on a Friday night with my roommate, mainly because we needed something funny after a stressful week. Xialuotefannao is a Chinese movie about a man who can travel in time, starring Shen Teng and Ma Li, who are the funniest couple and among China's most famous comedians. In the story, Xialuo goes back to his high school days and chooses a different life path to pursue his dream girl Qiuya instead of his real wife Ma Li. After ten years he becomes a famous musician and marries Qiuya, until a cruel twist teaches him what truly matters. I watched it for laughter, but I stayed for the ending: he realizes that love was the most valuable thing in his life, and that all of this was a long dream. That balance of comedy and meaning is why I enjoyed it so much.",
-      "sampleZh": "周五在家和室友看《夏洛特烦恼》：沈腾马丽时间旅行喜剧；笑完悟到爱才是最宝贵的。"
+      "sampleZh": "周五在家和室友看《夏洛特烦恼》：沈腾马丽时间旅行喜剧；笑完悟到爱才是最宝贵的。",
+      "applyOutline": [
+        {
+          "label": "何时何地 / 和谁",
+          "line": "最近在家重温；有时和室友一起"
+        },
+        {
+          "label": "讲什么",
+          "line": "夏洛特时间旅行：追秋雅、成名，最后发现是梦"
+        },
+        {
+          "label": "为何看 / 为何享受",
+          "line": "沈腾马丽搞笑，又落到「爱最宝贵」"
+        },
+        {
+          "label": "感受",
+          "line": "笑完心里暖，想再安利给朋友"
+        }
+      ]
     },
     {
       "id": 24,
@@ -1676,7 +3422,25 @@ const P2_DATA = {
       "materialHint": "早起为打球：申请压力大需要运动；清晨组队挥拍，身心专注忘压。",
       "endingTip": "全神贯注于身心，暂时忘却学业压力",
       "sampleEn": "One early morning I still remember clearly was when I got up at six to claim a badminton court before the rush. It was during a month when I was occupied with applying for master's programs and studying English, so I always got tired and could not focus well. Friends advised me to exercise, and I had started to play badminton, but evening courts were always full. That is why I got up early: to practice while the hall was quiet. I met two regular partners, we warmed up, and soon I was swinging my racket with only its sound and the wind in my ears. The early start felt hard at first, yet it let me focus solely on my mind and body and forget the pressure from my studies for a while. By breakfast I felt more outgoing and awake than after any late-night cramming session.",
-      "sampleZh": "申请季六点起床抢球场；清晨挥拍只听见球拍与风声，能暂时忘却学业压力，反而更清醒。"
+      "sampleZh": "申请季六点起床抢球场；清晨挥拍只听见球拍与风声，能暂时忘却学业压力，反而更清醒。",
+      "applyOutline": [
+        {
+          "label": "何时",
+          "line": "申请季压力最大那个月，早上六点"
+        },
+        {
+          "label": "做什么",
+          "line": "抢羽毛球场，清晨组队挥拍"
+        },
+        {
+          "label": "为何早起",
+          "line": "需要运动把脑子清空，再回去学"
+        },
+        {
+          "label": "感受",
+          "line": "虽困，但整天更清醒，压力小了"
+        }
+      ]
     },
     {
       "id": 26,
@@ -1698,7 +3462,25 @@ const P2_DATA = {
       "materialHint": "球场与陌生人组队即团队工作；协调时间、水平差异；为减压与交友而合作。",
       "endingTip": "全神贯注于身心，暂时忘却学业压力",
       "sampleEn": "A recent group experience that taught me a lot was organizing weekend badminton matches with people I barely knew. After I started to play badminton to escape the stress of applying for master's programs and studying English, I often team up with strangers at the court. One month we formed a small group of six to book courts, rotate partners, and share shuttlecocks. The problem was obvious: different skill levels and busy schedules caused arguments about timing. We solved it by making a simple chat plan and letting stronger players coach newcomers for ten minutes first. I worked in that group because badminton requires a partner, and cooperation made practice possible. Soon we became more outgoing friends who meet every weekend. When I swing my racket there, I hear only its sound and the wind, and I can forget study pressure for a while—something I could never achieve alone at a desk.",
-      "sampleZh": "为减压在球场与陌生人组队约球，协调时间与水平差异；团队合作让我更外向，挥拍时可忘却压力。"
+      "sampleZh": "为减压在球场与陌生人组队约球，协调时间与水平差异；团队合作让我更外向，挥拍时可忘却压力。",
+      "applyOutline": [
+        {
+          "label": "做什么",
+          "line": "组织周末羽毛球组队局"
+        },
+        {
+          "label": "和谁 / 问题",
+          "line": "不太熟的球友；时间难齐、水平差大"
+        },
+        {
+          "label": "为何组队",
+          "line": "羽毛球要搭档，也为减压交友"
+        },
+        {
+          "label": "感受",
+          "line": "磨合后更外向，体会到团队合作"
+        }
+      ]
     },
     {
       "id": 27,
@@ -1720,7 +3502,25 @@ const P2_DATA = {
       "materialHint": "想要更强扫地机：两只猫猫毛、连App几键搞定、省时；可提价格与熟人推荐。",
       "endingTip": "它帮我节省大量时间，打扫不再是问题",
       "sampleEn": "The piece of technology I most want to own is a newer, quieter robot vacuum cleaner with better app control. The model I am eyeing costs around three thousand yuan, which is not cheap for a student, but friends say it lasts for years. I first knew this kind of device when I bought a basic robot vacuum several years ago because I have two cats and cat fur is everywhere, while I was busy with studies. The old one already helps: I connect it to an app, tap a few clicks, and it cleans corners I cannot reach by hand. I want a better version because it maps faster, avoids cables smarter, and runs more quietly at night. With exams and part-time work, time matters. If cleaning is no longer an issue and the machine saves me so much time, that cost feels reasonable for daily peace.",
-      "sampleZh": "想买更强扫地机器人：家里两只猫毛多，连App几键清理角落；虽然贵，但能节省大量时间。"
+      "sampleZh": "想买更强扫地机器人：家里两只猫毛多，连App几键清理角落；虽然贵，但能节省大量时间。",
+      "applyOutline": [
+        {
+          "label": "是什么 / 大概价",
+          "line": "更聪明的扫地机器人；比入门款贵一截"
+        },
+        {
+          "label": "怎么知道",
+          "line": "家里两只猫毛太多，用过基础款后想升级"
+        },
+        {
+          "label": "为何想要",
+          "line": "更好建图、更稳清扫，省出学习时间"
+        },
+        {
+          "label": "感受",
+          "line": "不是炫技，是真想把琐事交给机器"
+        }
+      ]
     },
     {
       "id": 28,
@@ -1742,7 +3542,25 @@ const P2_DATA = {
       "materialHint": "想见孙颖莎：巴黎奥运混双夺金、酒窝亲和力；想在赛后签名会或训练馆见面。",
       "endingTip": "她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象",
       "sampleEn": "If I could meet one famous person, I would choose the table tennis star Sun Yingsha. She is a famous table tennis player and probably the most popular one in China right now. I knew her through Olympic broadcasts, especially when she played mixed doubles with Wang Chuqin at the Paris Olympic Games and won gold under enormous pressure. I would love to meet her at a post-match fans' event or near the training hall, somewhere casual enough to say thank you without freezing. Why her? She is young, talented, and still approachable: people are fascinated by her adorable dimples and chubby cheeks, and fans even make stickers of her image to lighten the mood on social media. Meeting her would let me see how she stays calm under pressure, which is a skill I need in my own exams and applications.",
-      "sampleZh": "想见孙颖莎：巴黎奥运混双夺金、酒窝亲和；想在赛后活动见面，学习她高压下的冷静。"
+      "sampleZh": "想见孙颖莎：巴黎奥运混双夺金、酒窝亲和；想在赛后活动见面，学习她高压下的冷静。",
+      "applyOutline": [
+        {
+          "label": "是谁 / 怎么知道",
+          "line": "孙颖莎；奥运混双夺金后刷到她的采访与比赛"
+        },
+        {
+          "label": "想见在哪",
+          "line": "公开见面会或表演赛后签名区"
+        },
+        {
+          "label": "为何想见",
+          "line": "想当面问高压下怎么稳住，也想见酒窝笑容"
+        },
+        {
+          "label": "感受",
+          "line": "她既强又接地气，见一面会更有动力练"
+        }
+      ]
     },
     {
       "id": 29,
@@ -1764,7 +3582,25 @@ const P2_DATA = {
       "materialHint": "本地体育新闻：孙颖莎表演赛；人们因奥运金牌与可爱形象而关注。",
       "endingTip": "她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象",
       "sampleEn": "The local news that got everyone talking last month was about a table tennis exhibition match featuring Sun Yingsha in our city. I saw it first on a community WeChat account, then on local TV. The story involved city sports officials and the famous table tennis player Sun Yingsha, who is probably the most popular one in China right now after winning gold in mixed doubles with Wang Chuqin at the Paris Olympic Games under enormous pressure. People were interested because a world-class athlete rarely comes here, and fans love her adorable dimples and chubby cheeks as much as her skills. Overnight, stickers of her image flooded group chats to lighten the mood while tickets sold out. The news mixed pride, excitement, and a bit of celebrity gossip, which is why even classmates who never watch sports kept refreshing updates.",
-      "sampleZh": "本地新闻说孙颖莎将来我市表演赛；人们因奥运金牌与可爱形象疯传，群聊贴纸刷屏。"
+      "sampleZh": "本地新闻说孙颖莎将来我市表演赛；人们因奥运金牌与可爱形象疯传，群聊贴纸刷屏。",
+      "applyOutline": [
+        {
+          "label": "新闻讲什么",
+          "line": "孙颖莎来本市表演赛"
+        },
+        {
+          "label": "在哪看到 / 谁相关",
+          "line": "本地媒体和朋友圈；运动员与市民"
+        },
+        {
+          "label": "为何大家关心",
+          "line": "奥运热度+可爱形象，想现场看"
+        },
+        {
+          "label": "感受",
+          "line": "本地也能沾上国际赛事热，很兴奋"
+        }
+      ]
     },
     {
       "id": 30,
@@ -1786,7 +3622,25 @@ const P2_DATA = {
       "materialHint": "决定过程：找雨萌聊、校园倾听、热情是最好的老师；结果读硕，决定重要因影响一生。",
       "endingTip": "她的话给了我巨大的力量，至今仍感激她睿智的建议",
       "sampleEn": "The most important decision I made in university was to pursue a master's degree instead of rushing into a job. When I was in my third year, I faced that crossroads and felt quite at a loss, because family expectations and money worries pulled me toward work. I made the decision by talking with Yumeng, one of my most important friends. We grew up in the same neighborhood and went to the same school, so she knows how I think when I am scared. We walked around the campus, she listened very patiently, then said, \"Don't worry about the pressure of finding a job. Think about what you want to do for the rest of your life. If you are sure you want to further your studies, just go for it.\" She also reminded me, \"Your passion is your best teacher.\" The result is that I applied carefully, received offers, and now feel more aligned with my long-term goals instead of drifting. It was important because it shaped my next decade and taught me to choose with intention. Her words gave me so much strength, and I still appreciate her wise advice to this day.",
-      "sampleZh": "大三决定读硕而非匆忙工作；雨萌校园倾听并鼓励我想一生想做什么；这个决定影响长远。"
+      "sampleZh": "大三决定读硕而非匆忙工作；雨萌校园倾听并鼓励我想一生想做什么；这个决定影响长远。",
+      "applyOutline": [
+        {
+          "label": "什么决定",
+          "line": "申请读硕，而不是立刻工作"
+        },
+        {
+          "label": "怎么决定",
+          "line": "找雨萌长谈，先问自己想过什么生活，再行动"
+        },
+        {
+          "label": "结果",
+          "line": "申请推进更顺，方向更清晰"
+        },
+        {
+          "label": "为何重要",
+          "line": "影响未来几年路径，且结果让我安心"
+        }
+      ]
     },
     {
       "id": 31,
@@ -1849,7 +3703,25 @@ const P2_DATA = {
       "materialHint": "以孙颖莎为榜样：年轻才华、高压夺金、受欢迎；说明为何完美及需学习的抗压与技术。",
       "endingTip": "她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象",
       "sampleEn": "My idea of a perfect job is becoming a professional athlete, or at least working closely with elite sports teams. I knew this path by following the famous table tennis player Sun Yingsha, probably the most popular one in China right now. Just last year she played mixed doubles with Wang Chuqin at the Paris Olympic Games and gave her best performance under enormous pressure to win gold. To get near that world I would need advanced training, sports science knowledge, and mental coaching. Why is it perfect for me? I love clear goals, teamwork, and the honest feedback of winning or losing. Watching her stay sharp yet approachable—with adorable dimples that fans turn into stickers on social media to lighten the mood—shows that excellence can still feel human. That balance of grit and warmth is exactly the career energy I want.",
-      "sampleZh": "完美工作是职业运动员路线；以孙颖莎高压夺金又亲和受欢迎为榜样，需要技术与心理训练。"
+      "sampleZh": "完美工作是职业运动员路线；以孙颖莎高压夺金又亲和受欢迎为榜样，需要技术与心理训练。",
+      "applyOutline": [
+        {
+          "label": "是什么",
+          "line": "体育内容/运动员运营类工作，能靠近孙颖莎这样的榜样"
+        },
+        {
+          "label": "怎么知道",
+          "line": "看奥运与采访后发现：讲清训练故事也很有价值"
+        },
+        {
+          "label": "要学什么",
+          "line": "沟通、基础媒体技能、懂一点运动心理"
+        },
+        {
+          "label": "为何合适",
+          "line": "我喜欢把高压表现讲成人话，激励普通人动起来"
+        }
+      ]
     },
     {
       "id": 33,
@@ -1872,7 +3744,25 @@ const P2_DATA = {
       "materialHint": "天池周边：未开发自然、清新空气；偶去一次；静坐看湖，登顶值得收尾。",
       "endingTip": "一看到天池，攀登的所有汗水都值得了",
       "sampleEn": "When I need real quiet, I think of the trails around Tianchi rather than any cafe in town. It is in a remote area in the northeast part of China, famous for untouched nature and a lake called Tianchi, the pond of heaven. I knew it through a family trip, and I can only go there once every year or two because of the distance. What I do there is walk the extremely long staircase slowly, breathe the fresh air, and sit near the top looking at water that looks like pure jade. The scenery is breathtaking under a clear blue sky, and there is almost no traffic noise. I feel deeply restored in that quiet. As soon as I see the lake shining like a huge diamond, all the sweat from the climbing is worth it, and the silence feels richer than any city park.",
-      "sampleZh": "安静之处是天池步道：一年难得去一次，爬极长阶梯后看碧玉般湖面，那份安静让一切汗水值得。"
+      "sampleZh": "安静之处是天池步道：一年难得去一次，爬极长阶梯后看碧玉般湖面，那份安静让一切汗水值得。",
+      "applyOutline": [
+        {
+          "label": "在哪 / 怎么知道",
+          "line": "天池附近观景平台一侧；爬长阶后朋友带我发现"
+        },
+        {
+          "label": "多久去",
+          "line": "旅行时去过，回城后偶尔会想起那静"
+        },
+        {
+          "label": "做什么",
+          "line": "不说话，看湖面与天，把喘匀"
+        },
+        {
+          "label": "感受",
+          "line": "比城市任何角落都静，心会慢慢落下"
+        }
+      ]
     },
     {
       "id": 34,
@@ -1889,12 +3779,12 @@ const P2_DATA = {
       "heatRank": 34,
       "heatLevel": "star0",
       "openingEn": "The child I want to talk about is my younger cousin — she loves drawing and can stay focused for a whole hour.",
-      "openingZh": "我想说的孩子是表妹，她超爱画画，能安静画上一小时。",
+      "openingZh": "我表妹是个能画一小时不抬头的孩子，最爱画的主题是孙颖莎。",
       "materialId": "sun",
       "materialHint": "主线是「爱画画的孩子」。孙颖莎只是她常画的主题之一，不要把奥运夺金故事当成主体。",
       "endingTip": "我喜欢看她画：认真、开心，画完还主动送我一张。",
-      "sampleEn": "The child I want to talk about is my younger cousin — she loves drawing and can stay focused for a whole hour. We meet at Spring Festival and she often shows new drawings on video calls. After school she draws almost every day; her desk drawer is full of pencils and stickers. She loves it because finishing a picture of someone she likes feels satisfying — lately she often draws smiling faces of table-tennis star Sun Yingsha in a sticker style.",
-      "sampleZh": "表妹爱画画；几乎每天画；常画孙颖莎笑脸贴纸风。",
+      "sampleEn": "My little cousin is a child who can draw for an hour without looking up, and her favorite subject is Sun Yingsha. I know her well because she is family, and every Spring Festival she shows me a new sketchbook. She draws almost every evening after homework. Why does she love it? She is fascinated by the famous table tennis player who is probably the most popular one in China right now. After watching Olympic highlights of Sun Yingsha winning gold in mixed doubles with Wang Chuqin under pressure, my cousin started sketching her adorable dimples and chubby cheeks again and again. She even cuts her drawings into stickers, just like fans who use stickers on social media to lighten the mood. Drawing lets her copy what she admires and invent cute outfits for her hero. That mix of idol energy and creative play keeps her pencils busy.",
+      "sampleZh": "表妹天天画孙颖莎：酒窝、脸颊和贴纸风卡通；偶像热爱加上创作乐趣让她停不下来。",
       "applyOutline": [
         {
           "label": "是谁",
@@ -1953,7 +3843,8 @@ const P2_DATA = {
           "label": "我的感受",
           "line": "辛苦却不抱怨，让我觉得爱护自然是具体行动，不是口号"
         }
-      ]
+      ],
+      "applyMaterialAngle": "志愿者"
     },
     {
       "id": 36,
@@ -1975,7 +3866,25 @@ const P2_DATA = {
       "materialHint": "登顶见天池瞬间全员微笑；与朋友同行；因湖如钻石、汗水值得。",
       "endingTip": "一看到天池，攀登的所有汗水都值得了",
       "sampleEn": "I can still picture the moment at the top of Changbai Mountain when almost everyone around me broke into smiles. It happened last summer after a long climb with three friends through a remote area famous for untouched nature. We had struggled up an extremely long staircase, sweating and half-complaining. Then Tianchi, the pond of heaven, appeared: huge, pure like jade, shining like a huge diamond under the sunlight against a clear blue sky. Strangers, guides, and my friends all smiled at the same time, some even laughing in relief. People were smiling because the view was breathtaking and because as soon as they saw it, all the sweat from the climbing was worth it. Shared hard work plus sudden beauty is a powerful formula for smiles.",
-      "sampleZh": "去年夏天和朋友爬极长阶梯后见到天池，所有人同时微笑：湖如钻石，攀登的汗水瞬间值得。"
+      "sampleZh": "去年夏天和朋友爬极长阶梯后见到天池，所有人同时微笑：湖如钻石，攀登的汗水瞬间值得。",
+      "applyOutline": [
+        {
+          "label": "何时 / 和谁",
+          "line": "去年夏天，和三个朋友爬完长白山长阶"
+        },
+        {
+          "label": "发生了什么",
+          "line": "登顶看见天池，陌生人、向导、我们同时笑出来"
+        },
+        {
+          "label": "为何微笑",
+          "line": "湖如碧玉钻石，前面的累一下子值了"
+        },
+        {
+          "label": "感受",
+          "line": "共患难再看见美，笑容最齐"
+        }
+      ]
     },
     {
       "id": 37,
@@ -1997,7 +3906,25 @@ const P2_DATA = {
       "materialHint": "改写夏洛特烦恼结局：时间旅行、追秋雅、梦与爱；需要脑补情感转折。",
       "endingTip": "领悟到爱才是生命中最宝贵的东西",
       "sampleEn": "I needed imagination most when my film club asked me to rewrite the ending of Xialuotefannao for a short stage sketch. It was last semester, and I had to invent dialogue that kept the time-travel joke but made the theme clearer for classmates who had not seen the film. Xialuotefannao stars Shen Teng and Ma Li and follows a man who travels in time to pursue his dream girl Qiuya, becomes a famous musician, then discovers what truly matters. Imagining a new final scene was harder than I expected: I had to show that love was the most valuable thing without copying the movie line by line, and still hint that it might be a long dream. After several drafts I felt proud rather than stuck. Stretching the story helped me understand why the original ending hits so hard.",
-      "sampleZh": "为电影社改写《夏洛特烦恼》结局，需想象时间旅行与情感转折，最终仍落在爱才是最宝贵的。"
+      "sampleZh": "为电影社改写《夏洛特烦恼》结局，需想象时间旅行与情感转折，最终仍落在爱才是最宝贵的。",
+      "applyOutline": [
+        {
+          "label": "何时",
+          "line": "重温《夏洛特烦恼》后，朋友让我改写结局作业/闲聊"
+        },
+        {
+          "label": "为何需要想象",
+          "line": "要把「如果不是梦」的另一条人生线编圆"
+        },
+        {
+          "label": "难不难",
+          "line": "开头好玩，中间要把因果接住才费劲"
+        },
+        {
+          "label": "感受",
+          "line": "想象力让笑话背后的「爱最宝贵」更立体"
+        }
+      ]
     },
     {
       "id": 38,
@@ -2019,7 +3946,25 @@ const P2_DATA = {
       "materialHint": "原计划工作；雨萌倾听后新计划读硕；感受从忐忑到坚定。",
       "endingTip": "她的话给了我巨大的力量，至今仍感激她睿智的建议",
       "sampleEn": "Earlier this year I had to change my plan of starting work immediately after graduation. This happened in my third year at university, when deadlines for both jobs and master's applications overlapped and my calendar suddenly looked impossible. What made me change was a long talk with Yumeng, one of my most important friends. We grew up in the same neighborhood, and that day we walked around the campus while she listened very patiently to my half-finished spreadsheets and fears. She said, \"Don't worry about the pressure of finding a job. Think about what you want to do for the rest of your life,\" and \"Your passion is your best teacher. Just go for it.\" The new plan was to prepare for a master's program first, delay full-time work, and treat employment as a later chapter once I felt ready. At first I felt unsettled and even guilty toward my family, but soon I felt clearer and braver because the path matched what I actually wanted. Her words gave me so much strength, and I still appreciate her wise advice to this day.",
-      "sampleZh": "原计划毕业工作，雨萌劝我想一生想做什么后改为先读硕；起初忐忑，后来更坚定。"
+      "sampleZh": "原计划毕业工作，雨萌劝我想一生想做什么后改为先读硕；起初忐忑，后来更坚定。",
+      "applyOutline": [
+        {
+          "label": "何时 / 原计划",
+          "line": "大三；原计划毕业立刻工作"
+        },
+        {
+          "label": "为何改",
+          "line": "雨萌听完后让我先问自己想过什么生活"
+        },
+        {
+          "label": "新计划",
+          "line": "申请读硕，按步骤准备英语与材料"
+        },
+        {
+          "label": "感受",
+          "line": "从忐忑到坚定"
+        }
+      ]
     },
     {
       "id": 39,
@@ -2041,7 +3986,25 @@ const P2_DATA = {
       "materialHint": "雨萌常倾听支持；校园帮你做人生抉择；你感激她乐于助人。",
       "endingTip": "她的话给了我巨大的力量，至今仍感激她睿智的建议",
       "sampleEn": "For this topic I can think of no one else but my closest friend, Yumeng. Yumeng is one of my most important friends. We grew up in the same neighborhood and went to the same school. She helps others often—classmates with notes, neighbors with errands, and me whenever I panic about the future. She helps by listening first; she is really smart and optimistic, and whether in study or personal life she is always willing to support people. When I faced a master's-or-job crossroads in my third year, we walked around the campus, she listened very patiently, and she offered clear advice instead of empty comfort: think about the rest of your life, and let passion be your teacher. I feel lucky and inspired by her. Her words gave me so much strength, and I still appreciate her wise advice to this day.",
-      "sampleZh": "雨萌经常帮助别人：先倾听再给建议；大三抉择时她的话给了我巨大力量。"
+      "sampleZh": "雨萌经常帮助别人：先倾听再给建议；大三抉择时她的话给了我巨大力量。",
+      "applyOutline": [
+        {
+          "label": "是谁",
+          "line": "雨萌"
+        },
+        {
+          "label": "多常帮 / 怎么帮",
+          "line": "同学有事常找她；先听后说，帮理清选择"
+        },
+        {
+          "label": "例子",
+          "line": "我读硕纠结时她陪走校园，给出可执行建议"
+        },
+        {
+          "label": "感受",
+          "line": "助人不喧哗，但特别靠得住，我很佩服"
+        }
+      ]
     },
     {
       "id": 40,
@@ -2104,7 +4067,26 @@ const P2_DATA = {
       "materialHint": "聊天App里用孙颖莎酒窝贴纸活跃气氛；高频使用；感受轻松有趣。",
       "endingTip": "她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象",
       "sampleEn": "The app I open without thinking is a social messaging app packed with stickers, including dozens of Sun Yingsha faces. I use it every day to chat with classmates and family, usually on the bus or between classes. I found it years ago because everyone in school already had it. What makes it fun for me is the sticker culture around the famous table tennis player Sun Yingsha, probably the most popular one in China right now after her Paris Olympic gold in mixed doubles with Wang Chuqin. People are fascinated by her adorable dimples and chubby cheeks, so they make stickers of her image and use them on social media to lighten the mood in a conversation. I feel the app is more than utility: those little images turn stressful group chats into something warmer and funnier.",
-      "sampleZh": "最常用聊天App；孙颖莎酒窝贴纸在对话里活跃气氛，让压力群聊轻松许多。"
+      "sampleZh": "最常用聊天App；孙颖莎酒窝贴纸在对话里活跃气氛，让压力群聊轻松许多。",
+      "applyOutline": [
+        {
+          "label": "是什么",
+          "line": "常用聊天 App（贴纸和群聊功能）"
+        },
+        {
+          "label": "多常 / 何时用",
+          "line": "每天；压力大时用孙颖莎酒窝贴纸活跃气氛"
+        },
+        {
+          "label": "怎么发现",
+          "line": "奥运后粉丝贴纸火了，同学拉我进贴纸群"
+        },
+        {
+          "label": "感受",
+          "line": "小功能也能把沉闷对话点亮"
+        }
+      ],
+      "applyMaterialAngle": "贴纸"
     },
     {
       "id": 42,
@@ -2153,6 +4135,24 @@ const P2_DATA = {
         "bear": "超预算买限量Jellycat小熊，压力时更平静，像老朋友。",
         "basketball": "超预算买专业篮球，投篮减压头脑清晰，像老朋友。"
       },
+      "applyOutline": [
+        {
+          "label": "是什么 / 花多少",
+          "line": "一只 Jellycat 小熊；比预算贵一截"
+        },
+        {
+          "label": "为何买",
+          "line": "高考压力大，想要软软能抱的安慰物"
+        },
+        {
+          "label": "为何超预期",
+          "line": "品牌溢价+限定款，结账才发现贵"
+        },
+        {
+          "label": "感受",
+          "line": "贵是贵，但后来真帮我睡着，不后悔"
+        }
+      ],
       "materialOptions": [
         "bear",
         "basketball"
@@ -2218,7 +4218,25 @@ const P2_DATA = {
       "materialHint": "自驾去天池：与父母、秋天出发；开车灵活停靠，再爬阶梯看湖。",
       "endingTip": "一看到天池，攀登的所有汗水都值得了",
       "sampleEn": "If I could plan one road trip, I would take a car journey to Changbai Mountain with my parents. We would go in early autumn when the air is cool and clear. The destination is a remote area in the northeast famous for untouched nature and Tianchi, the pond of heaven. I prefer a car because trains cannot stop at small viewpoints, and we could rest whenever my parents feel tired before the extremely long staircase. After parking we would climb, overlook the mountain under a clear blue sky, and finally see the lake like pure jade shining as a huge diamond. I want this car trip because shared effort ends in a shared wow: as soon as we see Tianchi, all the sweat from the climbing will be worth it, and the drive itself becomes part of the memory.",
-      "sampleZh": "想和父母秋天自驾去长白山天池；开车灵活停靠，登顶见湖时一切汗水都值得。"
+      "sampleZh": "想和父母秋天自驾去长白山天池；开车灵活停靠，登顶见湖时一切汗水都值得。",
+      "applyOutline": [
+        {
+          "label": "和谁 / 去哪",
+          "line": "想和朋友自驾或骑行去长白山天池一带"
+        },
+        {
+          "label": "何时",
+          "line": "天气稳的夏末，避开最拥挤周末"
+        },
+        {
+          "label": "为何这种交通",
+          "line": "路上能停能看，比跟团自由"
+        },
+        {
+          "label": "感受",
+          "line": "用自己的节奏靠近未开发自然，更期待登顶"
+        }
+      ]
     },
     {
       "id": 45,
@@ -2239,8 +4257,8 @@ const P2_DATA = {
       "materialId": "yumeng",
       "materialHint": "主线是「你建议她」。场景仍可用校园散步；内容可借用「先想清楚自己真正想要什么」，但主语必须是你在帮她。",
       "endingTip": "能帮到她我挺高兴，也更明白倾听本身就是一种帮助。",
-      "sampleEn": "Last spring the roles were reversed for once — Yumeng was stuck, and I gave her advice. We walked around campus in our third year. Usually she listens to me, but that day she couldn't choose an internship city. I asked her to write down what she wanted to become in a year, then work backwards to pick the city. I gave that advice because too many opinions had made her messy; I simply returned a method she often used on me. Helping her felt good, and I realised listening and clarifying can be help too.",
-      "sampleZh": "角色对调：你帮雨萌选实习城市；先定一年目标再倒推；高兴能帮到她。",
+      "sampleEn": "Last spring I found myself giving advice to Yumeng for once, reversing our usual roles. Yumeng is one of my most important friends. We grew up in the same neighborhood and went to the same school, and she usually listens to my problems with endless patience, but that week she was the one torn between a safe internship and a harder master's track. We walked around the campus as always; this time I listened first, then borrowed the wisdom she had once given me when I faced the same crossroads in my third year. I told her, \"Don't worry about the pressure of finding a job. Think about what you want to do for the rest of your life,\" and \"Your passion is your best teacher. Just go for it.\" I gave the advice because I had lived through that fear and knew it can disguise itself as practicality. She later said my words gave her strength—the same strength her wise advice still gives me today whenever I doubt a big choice.",
+      "sampleZh": "雨萌纠结实习与读硕时，我把她曾给我的话送回：想一生想做什么，热情是最好的老师。",
       "applyOutline": [
         {
           "label": "何时",
@@ -2280,7 +4298,25 @@ const P2_DATA = {
       "materialHint": "节目聊夏洛特烦恼幕后：时间旅行、追梦与爱；和室友一起看，笑中有感悟。",
       "endingTip": "领悟到爱才是生命中最宝贵的东西",
       "sampleEn": "The online program I replay most is a comedy talk show that often invites actors like Shen Teng and Ma Li. It is about movie stories behind the scenes, and one episode focused on Xialuotefannao, the film where a man can travel in time. I usually watch it with my roommate on weekend nights. In that episode they joke about pursuing the dream girl Qiuya, becoming a famous musician, and then waking from a long dream. I like the program because it mixes laughter with a soft landing: even while joking, they return to the idea that love was the most valuable thing in life. After stressful study days, that blend of humor and meaning feels better than empty scrolling. It also makes me want to rewatch the movie with fresher eyes.",
-      "sampleZh": "爱看请沈腾马丽的喜剧访谈；聊《夏洛特烦恼》时间旅行，笑完仍回到爱最宝贵。"
+      "sampleZh": "爱看请沈腾马丽的喜剧访谈；聊《夏洛特烦恼》时间旅行，笑完仍回到爱最宝贵。",
+      "applyOutline": [
+        {
+          "label": "是什么 / 讲什么",
+          "line": "重温《夏洛特烦恼》及相关访谈剪辑"
+        },
+        {
+          "label": "和谁看",
+          "line": "常和室友一起笑"
+        },
+        {
+          "label": "为何喜欢",
+          "line": "笑点稳，又落到爱与选择"
+        },
+        {
+          "label": "感受",
+          "line": "比无脑刷短视频更解压"
+        }
+      ]
     },
     {
       "id": 47,
@@ -2302,7 +4338,25 @@ const P2_DATA = {
       "materialHint": "问题是你考研/工作迷茫；她用热情是最好的老师一句话拆开焦虑；机智在于抓住核心。",
       "endingTip": "她的话给了我巨大的力量，至今仍感激她睿智的建议",
       "sampleEn": "When I think of someone who solves problems smartly, Yumeng is the first name that comes up. Yumeng is one of my most important friends. We grew up in the same neighborhood and went to the same school, and she is really smart and optimistic without showing off. The problem was mine: in my third year at university I was stuck between a master's degree and starting work, and anxiety made every option look wrong. She solved it not by choosing for me, but by reframing the question. We walked around the campus, she listened very patiently, then said, \"Don't worry about the pressure of finding a job. Think about what you want to do for the rest of your life,\" and \"Your passion is your best teacher. Just go for it.\" After that, she helped me list practical next steps so the decision felt manageable instead of endless. I call it smart because she attacked the fear underneath the dilemma, not only the surface choices. Her words gave me so much strength, and I still appreciate her wise advice to this day.",
-      "sampleZh": "雨萌机智化解我的读硕/工作焦虑：不替我选，而用热情与长远目标重构问题。"
+      "sampleZh": "雨萌机智化解我的读硕/工作焦虑：不替我选，而用热情与长远目标重构问题。",
+      "applyOutline": [
+        {
+          "label": "是谁",
+          "line": "雨萌"
+        },
+        {
+          "label": "什么问题",
+          "line": "我在读硕/工作间卡住，越想越乱"
+        },
+        {
+          "label": "怎么机智解决",
+          "line": "不硬给答案，先听，再把选择拆成小问题"
+        },
+        {
+          "label": "感受",
+          "line": "机智在提问方式，不在炫技"
+        }
+      ]
     },
     {
       "id": 48,
@@ -2351,6 +4405,25 @@ const P2_DATA = {
         "bear": "爱逛毛绒店精选Jellycat，礼物成了像老朋友的安慰。",
         "basketball": "爱逛体育店挑篮球，投篮减压，球像老朋友。"
       },
+      "applyOutline": [
+        {
+          "label": "什么店",
+          "line": "姨妈的精品礼品店，主打软萌小熊"
+        },
+        {
+          "label": "在哪 / 卖什么",
+          "line": "小区附近；安慰型礼物，选得准不堆货"
+        },
+        {
+          "label": "为何特别",
+          "line": "懂考试季情绪，问场合预算再推荐"
+        },
+        {
+          "label": "感受",
+          "line": "小店靠耐心也能成，我常帮拆货"
+        }
+      ],
+      "applyMaterialAngle": "店",
       "materialOptions": [
         "bear",
         "basketball"
@@ -2443,6 +4516,24 @@ const P2_DATA = {
         "bear": "家庭珍藏Jellycat小熊，高考平静，像老朋友。",
         "basketball": "家庭珍藏父亲送的篮球，投篮减压，像老朋友。"
       },
+      "applyOutline": [
+        {
+          "label": "是什么",
+          "line": "小学好友送的 Jellycat 小熊（男生版：父亲送的篮球）"
+        },
+        {
+          "label": "何时有的",
+          "line": "小学生日那时起，家里一直留着"
+        },
+        {
+          "label": "怎么来的",
+          "line": "好友知道我喜欢软萌特意挑的；全家当纪念物"
+        },
+        {
+          "label": "为何重要",
+          "line": "高考压力时抱着能平静；像老朋友，谁也不许扔"
+        }
+      ],
       "materialOptions": [
         "bear",
         "basketball"
@@ -2468,7 +4559,25 @@ const P2_DATA = {
       "materialHint": "球场禁手机为专注挥拍与组队；起初不习惯，后来体会忘压好处。",
       "endingTip": "全神贯注于身心，暂时忘却学业压力",
       "sampleEn": "The strictest no-phone rule I met recently was at a badminton training session my coach ran. It was on a Saturday morning at the campus sports hall, during the months when I was occupied with applying for master's programs and studying English. Phones had to stay in lockers because the coach wanted us to focus and to team up with partners without scrolling between rallies. At first I felt restless, worried about messages. Then I started to play, swinging my racket until all I heard was its sound and the wind. Without the phone, I became more outgoing with strangers at the court and could forget the pressure from my studies for a while. Looking back I felt grateful for the ban: it forced the mental reset I had come for.",
-      "sampleZh": "羽毛球课禁手机，起初不安；挥拍专注后反而更能忘却申请压力，后来觉得感激。"
+      "sampleZh": "羽毛球课禁手机，起初不安；挥拍专注后反而更能忘却申请压力，后来觉得感激。",
+      "applyOutline": [
+        {
+          "label": "什么场合",
+          "line": "羽毛球场上对打的那一小时"
+        },
+        {
+          "label": "为何不能玩手机",
+          "line": "要盯球、换边、组队，一摸手机节奏就断"
+        },
+        {
+          "label": "你怎么做",
+          "line": "包里静音，打完再回消息"
+        },
+        {
+          "label": "感受",
+          "line": "强制离线反而让脑子清一点"
+        }
+      ]
     },
     {
       "id": 52,
@@ -2490,7 +4599,26 @@ const P2_DATA = {
       "materialHint": "鼓励室友打球减压：他抗拒→组队后外向；你因自身受益而鼓励。",
       "endingTip": "全神贯注于身心，暂时忘却学业压力",
       "sampleEn": "I once encouraged my shy roommate to try badminton even though he insisted sports were not for him. He was buried in the same stress of applications and English study that had exhausted me before I started to play badminton. At first he reacted with excuses: no talent, no time, fear of looking silly. I dragged him to the court anyway, promising just one hour. Because badminton requires a partner, we team up with strangers, and soon he was laughing between points. He became more outgoing week by week. I encouraged him because I knew how swinging a racket—hearing only its sound and the wind—helps you focus on mind and body and forget study pressure for a while. Watching his mood lift confirmed the push was worth the awkward start.",
-      "sampleZh": "鼓励害羞室友试羽毛球；他从抗拒到组队变外向；因挥拍能忘压，我坚持拉他去。"
+      "sampleZh": "鼓励害羞室友试羽毛球；他从抗拒到组队变外向；因挥拍能忘压，我坚持拉他去。",
+      "applyOutline": [
+        {
+          "label": "是谁",
+          "line": "害羞的室友"
+        },
+        {
+          "label": "鼓励他做什么",
+          "line": "去试羽毛球，哪怕只打一小时"
+        },
+        {
+          "label": "他反应",
+          "line": "先找借口；下场组队后开始笑、渐渐外向"
+        },
+        {
+          "label": "为何鼓励",
+          "line": "我自己靠挥拍减压，想把这办法推给他"
+        }
+      ],
+      "applyMaterialAngle": "室友"
     },
     {
       "id": 53,
@@ -2512,7 +4640,26 @@ const P2_DATA = {
       "materialHint": "朋友自学打球减压：看视频、与陌生人组队；教师或许更快，但自学让他更外向。",
       "endingTip": "全神贯注于身心，暂时忘却学业压力",
       "sampleEn": "One friend taught himself badminton through videos and court practice, without ever hiring a coach. He is a classmate who was occupied with applying for master's programs and studying English, always tired and unable to focus. He learned footwork and serves from online clips, then started to play badminton at the public court. Why? He needed a cheap way to reset. He often team up with strangers, became more and more outgoing, and now meets friends every weekend. Would a teacher be easier? Probably for clean technique, yes. But self-learning forced him to observe, fail, and adjust, which built confidence. When he swings his racket he says all he hears is its sound and the wind, letting him forget study pressure for a while. That result matters more to him than perfect form from day one.",
-      "sampleZh": "朋友看视频自学羽毛球来减压，与陌生人组队变外向；有教练或许更快，但自学带来自信与忘压。"
+      "sampleZh": "朋友看视频自学羽毛球来减压，与陌生人组队变外向；有教练或许更快，但自学带来自信与忘压。",
+      "applyOutline": [
+        {
+          "label": "是谁 / 学什么",
+          "line": "一位同学；自学羽毛球（视频+下场）"
+        },
+        {
+          "label": "为何学",
+          "line": "申请压力大，想找便宜方式清空脑子"
+        },
+        {
+          "label": "有无老师更好",
+          "line": "有教练动作更快；但自学逼他观察试错，更自信"
+        },
+        {
+          "label": "感受",
+          "line": "自学让他更外向，挥拍也能忘压"
+        }
+      ],
+      "applyMaterialAngle": "自学"
     },
     {
       "id": 54,
@@ -2534,7 +4681,25 @@ const P2_DATA = {
       "materialHint": "观景亭外观简朴却功能强大：休息与眺望天池；因位置与视野而有趣。",
       "endingTip": "一看到天池，攀登的所有汗水都值得了",
       "sampleEn": "An interesting building I keep describing to friends is the viewing pavilion near Tianchi after the long climb. It stands in a remote northeast area famous for untouched nature, right after an extremely long staircase. The building looks simple—wood and stone, open windows, no flashy glass—but its function is perfect: shelter from wind, a place to drink water, and a frame for the view. From there you overlook the mountain, see a clear blue sky, and then the pond of heaven appears like pure jade shining as a huge diamond. I find it interesting because architecture usually tries to impress alone, yet this pavilion becomes meaningful only with the landscape. As soon as I saw Tianchi from its edge, all the sweat from the climbing was worth it.",
-      "sampleZh": "天池观景亭外观朴素，却把未开发自然与碧玉湖面框进视野；登顶后一切汗水都值得。"
+      "sampleZh": "天池观景亭外观朴素，却把未开发自然与碧玉湖面框进视野；登顶后一切汗水都值得。",
+      "applyOutline": [
+        {
+          "label": "在哪 / 什么样",
+          "line": "天池附近观景亭；木石简单、开敞"
+        },
+        {
+          "label": "功能",
+          "line": "避风喝水、框住湖景"
+        },
+        {
+          "label": "为何有趣",
+          "line": "建筑本身不炫，和自然绑在一起才有意义"
+        },
+        {
+          "label": "感受",
+          "line": "从亭边看见天池时，爬阶的汗都值了"
+        }
+      ]
     },
     {
       "id": 55,
@@ -2556,7 +4721,25 @@ const P2_DATA = {
       "materialHint": "高压大赛、伤病或舆论困难；巴黎奥运混双夺金克服；感受敬佩与她的受欢迎。",
       "endingTip": "她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象",
       "sampleEn": "A person who met huge difficulties yet succeeded is the table tennis player Sun Yingsha. She is famous and probably the most popular one in China right now, but popularity does not erase pressure. The difficulties she met include relentless competition, public expectation, and the mental weight of representing a nation in every rally. She overcame them through disciplined training and by giving her best performance under enormous pressure, especially when she played mixed doubles with Wang Chuqin at the Paris Olympic Games and won the gold medal. I feel inspired watching someone so young stay sharp without losing warmth: fans still adore her adorable dimples and chubby cheeks and make stickers to lighten the mood online. Her path shows that success can coexist with approachable humanity, which is why I respect her beyond the medals.",
-      "sampleZh": "孙颖莎面对高压与期待，巴黎奥运混双夺金；年轻却亲和受欢迎，令人敬佩。"
+      "sampleZh": "孙颖莎面对高压与期待，巴黎奥运混双夺金；年轻却亲和受欢迎，令人敬佩。",
+      "applyOutline": [
+        {
+          "label": "是谁",
+          "line": "孙颖莎"
+        },
+        {
+          "label": "遇到什么难",
+          "line": "奥运混双高压、关键分、外界噪音"
+        },
+        {
+          "label": "如何克服",
+          "line": "基本功扎实、稳住呼吸、专注每一分"
+        },
+        {
+          "label": "感受",
+          "line": "强不是没怕，是怕了还能打好；我很佩服"
+        }
+      ]
     },
     {
       "id": 56,
@@ -2578,11 +4761,25 @@ const P2_DATA = {
       "materialHint": "问题是读硕/工作纠结；雨萌校园倾听并给建议；感受感激与力量。",
       "endingTip": "她的话给了我巨大的力量，至今仍感激她睿智的建议",
       "sampleEn": "The clearest time someone helped me solve a problem was when Yumeng talked me through my graduation panic. Yumeng is one of my most important friends. We grew up in the same neighborhood and went to the same school, so she noticed my stress before I admitted it. The problem was that in my third year at university I could not decide between a master's degree and starting work; every night felt heavier and I kept changing my mind. She helped by meeting me, walking around the campus, and listening very patiently before offering direction: \"Don't worry about the pressure of finding a job. Think about what you want to do for the rest of your life. If you are sure you want to further your studies, just go for it.\" She added that passion is the best teacher and reminded me I would find work I love eventually. I felt relief, clarity, and deep gratitude because the fog finally lifted. Her words gave me so much strength, and I still appreciate her wise advice to this day whenever a new problem appears.",
-      "sampleZh": "大三读硕/工作恐慌时，雨萌校园倾听并建议追随热情；我感到解脱并至今感激。"
+      "sampleZh": "大三读硕/工作恐慌时，雨萌校园倾听并建议追随热情；我感到解脱并至今感激。",
+      "applyOutline": [
+        {
+          "label": "谁帮 / 什么问题",
+          "line": "雨萌；我卡在读硕还是工作"
+        },
+        {
+          "label": "怎么帮",
+          "line": "校园边走边听，帮我把恐惧和热情分开"
+        },
+        {
+          "label": "结果",
+          "line": "我决定申请读硕并开始准备"
+        },
+        {
+          "label": "感受",
+          "line": "被认真听过一次，问题就没那么大了"
+        }
+      ]
     }
   ]
 };
-
-if (typeof window !== 'undefined') {
-  window.P2_DATA = P2_DATA;
-}
