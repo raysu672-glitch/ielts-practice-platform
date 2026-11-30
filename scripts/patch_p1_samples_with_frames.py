@@ -611,18 +611,26 @@ def main() -> None:
             frames = q.get("frames") or {}
             new_sample, note = patch_one(sample, frames, qi)
             variants = q.get("kitVariants")
-            if isinstance(variants, list):
-                for vi, v in enumerate(variants):
-                    if not isinstance(v, dict) or not v.get("sample"):
-                        continue
-                    vs2, n2 = patch_one(v["sample"], v.get("frames") or frames, qi + vi + 1)
-                    if not n2.startswith("skip"):
-                        v["sample"] = vs2
+            variant_items: list[tuple[int, dict]] = []
+            if isinstance(variants, dict):
+                variant_items = list(enumerate(variants.values()))
+            elif isinstance(variants, list):
+                variant_items = list(enumerate(variants))
+            for vi, v in variant_items:
+                if not isinstance(v, dict) or not v.get("sample"):
+                    continue
+                vs2, n2 = patch_one(v["sample"], v.get("frames") or frames, qi + vi + 1)
+                if not n2.startswith("skip"):
+                    v["sample"] = vs2
             qi += 1
             if note.startswith("skip"):
                 skipped += 1
                 continue
             q["sample"] = new_sample
+            # Keep page-facing kit sample in sync when UI prefers kitVariants[kitId].
+            kit_id = q.get("kitId")
+            if isinstance(variants, dict) and kit_id and isinstance(variants.get(kit_id), dict):
+                variants[kit_id]["sample"] = new_sample
             changed += 1
             step_n = note.split(":", 1)[0].replace("step", "")
             fam = note.split(":")[1] if ":" in note else "?"

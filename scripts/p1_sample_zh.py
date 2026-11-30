@@ -646,6 +646,63 @@ def _frame_or_gloss(core: str, *, intent: str, cat_id: str, meta: dict[str, Any]
     if m:
         return "相比之下，靠过道座位对我来说没那么有意思"
 
+    m = re.match(r"(?i)^to be honest,\s*(.+)$", c)
+    if m:
+        return f"老实说，{gloss_en(m.group(1))}"
+
+    m = re.match(r"(?i)^whenever i can manage it,\s*(.+)$", c)
+    if m:
+        return f"只要能安排开，{gloss_en(m.group(1))}"
+
+    m = re.match(r"(?i)^whenever\s+(.+?),\s*(.+)$", c)
+    if m:
+        return f"每当{gloss_en(m.group(1))}，{gloss_en(m.group(2))}"
+
+    m = re.match(r"(?i)^as long as\s+(.+?),\s*(.+)$", c)
+    if m:
+        return f"只要{gloss_en(m.group(1))}，{gloss_en(m.group(2))}"
+
+    m = re.match(r"(?i)^most days(?:\s*/\s*from time to time)?,\s*(.+)$", c)
+    if m:
+        return f"多数日子里，{gloss_en(m.group(1))}"
+
+    m = re.match(r"(?i)^from time to time,\s*(.+)$", c)
+    if m:
+        return f"偶尔，{gloss_en(m.group(1))}"
+
+    m = re.match(r"(?i)^the main reason is that\s+(.+)$", c)
+    if m:
+        return f"主要原因是{gloss_en(m.group(1))}"
+
+    m = re.match(r"(?i)^overall,\s*it feels\s+(.+)$", c)
+    if m:
+        return f"总的来说，感觉{gloss_en(m.group(1))}"
+
+    m = re.match(r"(?i)^this makes me feel\s+(.+)$", c)
+    if m:
+        return f"这让我感到{gloss_en(m.group(1))}"
+
+    m = re.match(r"(?i)^it is\s+(.+?)\s+for me to\s+(.+)$", c)
+    if m:
+        return f"对我来说，{gloss_en(m.group(2))}是{gloss_en(m.group(1))}的"
+
+    # I find this ______ — rest / I find it ______ to ______
+    m = re.match(r"(?i)^i find this\s+(.+?)\s*[—\-:]+\s*(.+)$", c)
+    if m:
+        return f"我觉得这{gloss_en(m.group(1))}——{gloss_en(m.group(2))}"
+
+    m = re.match(r"(?i)^i find this\s+(.+)$", c)
+    if m:
+        return f"我觉得这{gloss_en(m.group(1))}"
+
+    m = re.match(r"(?i)^i find it\s+(.+?)\s+to\s+(.+)$", c)
+    if m:
+        return f"我觉得{gloss_en(m.group(2))}很{gloss_en(m.group(1))}"
+
+    m = re.match(r"(?i)^i find it\s+(.+?)\s*[—\-:]+\s*(.+)$", c)
+    if m:
+        return f"我觉得它{gloss_en(m.group(1))}——{gloss_en(m.group(2))}"
+
     m = re.match(r"(?i)^i find (?:that )?(?:it )?(.+)$", c)
     if m:
         inner = m.group(1).strip()

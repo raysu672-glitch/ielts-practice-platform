@@ -163,7 +163,7 @@ const P1_DATA = {
                   "OK overall"
                 ]
               },
-              "sample": "I'm a student. I don't have a job yet. I go to classes in the day and study in the library with friends in the evening. I do that most weekdays, from Monday to Friday. I feel busy, and sometimes a bit tired.",
+              "sample": "I'm a student. I don't have a job yet. I go to classes in the day and study in the library with friends in the evening, which takes up most of my study time. I do that most weekdays, from Monday to Friday. I feel busy, and sometimes a bit tired.",
               "sampleZh": "我是学生，还没有工作。白天上课，晚上和朋友在图书馆学。多数周一到周五都这样。觉得忙，有时也有点累。",
               "sampleOk": true,
               "logic": "①正面：我是学生 ②举例：上课+图书馆 ③频次：工作日 ④感受：忙有时累。",
@@ -477,8 +477,8 @@ const P1_DATA = {
                   "useful"
                 ]
               },
-              "sample": "I chose business because there are more job choices later. I also liked the classes, and seniors said it was a good path. I decided that before I applied, and I still feel the same. I'm happy with it and I have no regret.",
-              "sampleZh": "选商科是因为以后工作选择更多。我也喜欢这些课，学长说这条路不错。填志愿前就定了，现在想法还一样。挺满意，也不后悔。",
+              "sample": "I chose business because there are more job choices later. I also liked the classes, and seniors said it was a good path. I decided that before I applied, and I still feel the same. I find this choice solid — I'm happy with it and I have no regret.",
+              "sampleZh": "选商科是因为以后工作选择更多。我也喜欢这些课，学长说这条路不错。填志愿前就定了，现在想法还一样。我觉得这个选择很稳妥——挺满意，也不后悔。",
               "sampleOk": true,
               "logic": "①正面：好找工作、自己也喜欢 ②举例：实习机会、学长说法 ③频次：填志愿时定 ④感受：不后悔。",
               "material": "商科专业日常：学生线：business major + classes + future job。",
@@ -652,7 +652,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "选商科是因为以后工作选择更多。我也喜欢这些课，学长说这条路不错。填志愿前就定了，现在想法还一样。挺满意，也不后悔。"
+          "sampleZh": "选商科是因为以后工作选择更多。我也喜欢这些课，学长说这条路不错。填志愿前就定了，现在想法还一样。我觉得这个选择很稳妥——挺满意，也不后悔。"
         },
         {
           "id": 3,
@@ -791,8 +791,8 @@ const P1_DATA = {
                   "worth it"
                 ]
               },
-              "sample": "Heavy reading is the hardest part for me. The books are thick, so I stay in the library for a long time and take notes. It is worse before exams and in essay weeks. I feel tired and stressed, but it is worth it when I understand.",
-              "sampleZh": "对我来说最难的是阅读量大。书很厚，我要在图书馆待很久、做笔记。考前和写论文周更明显。又累又有压力，但看懂了就觉得值得。",
+              "sample": "Heavy reading is the hardest part for me. The books are thick, so I stay in the library for a long time and take notes. It is worse before exams and in essay weeks. To be honest, I feel tired and stressed, but it is worth it when I understand.",
+              "sampleZh": "对我来说最难的是阅读量大。书很厚，我要在图书馆待很久、做笔记。考前和写论文周更明显。老实说，又累又有压力，但看懂了就觉得值得。",
               "sampleOk": true,
               "logic": "①正面：阅读最难 ②举例：厚书要在图书馆看很久 ③频次：考试周 ④感受：累但值得。",
               "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
@@ -966,7 +966,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "对我来说最难的是阅读量大。书很厚，我要在图书馆待很久、做笔记。考前和写论文周更明显。又累又有压力，但看懂了就觉得值得。"
+          "sampleZh": "对我来说最难的是阅读量大。书很厚，我要在图书馆待很久、做笔记。考前和写论文周更明显。老实说，又累又有压力，但看懂了就觉得值得。"
         },
         {
           "id": 4,
@@ -1103,7 +1103,7 @@ const P1_DATA = {
                   "no sore feet"
                 ]
               },
-              "sample": "I wear comfortable sneakers most often — simple trainers with soft soles for walking. My parents bought me a reliable pair before a busy school term. I put them on every weekday on campus and when I commute. They feel loose and comfortable, and my feet don't get sore.",
+              "sample": "I wear comfortable sneakers most often — simple trainers with soft soles for walking. My parents bought me a reliable pair before a busy school term, which I still use a lot. I put them on every weekday on campus and when I commute. They feel loose and comfortable, and my feet don't get sore.",
               "sampleZh": "最常穿舒服的运动鞋——鞋底软、适合走路的板鞋。爸妈在忙学期前给我买过一双靠谱的。平日上学、通勤每天都穿。宽松舒服，脚也不会酸。",
               "sampleOk": true,
               "logic": "先答最常穿的鞋型，举例舒适球鞋，补工作日频率与脚感感受。",
@@ -1414,7 +1414,7 @@ const P1_DATA = {
                   "not fashion-focused"
                 ]
               },
-              "sample": "As a child I mostly wore sturdy school shoes on weekdays and simple sneakers for PE. My parents usually chose them — they cared more about fit than fashion. I wore those almost every school day. They felt safe for running and comfortable enough, even if they weren't trendy.",
+              "sample": "As a child I mostly wore sturdy school shoes on weekdays and simple sneakers for PE. My parents usually chose them — they cared more about fit than fashion. I still remember that I wore those almost every school day. They felt safe for running and comfortable enough, even if they weren't trendy.",
               "sampleZh": "小时候平日多是结实的皮鞋，体育课穿简单球鞋。多半是父母挑的，看重合脚胜过好看。差不多天天上学都穿。跑步稳、也够舒服，就是不潮。",
               "sampleOk": true,
               "logic": "先答童年鞋型，再连父母选购与现在球鞋习惯，补频率与舒服感受。",
@@ -1729,8 +1729,8 @@ const P1_DATA = {
                   "reliable links matter"
                 ]
               },
-              "sample": "I visit search engines and a few study websites most often for coursework. I use Baidu or the library portal to find articles, and sometimes open MOOC pages for extra examples. That happens almost every weekday before I start an assignment. I find those websites really convenient and they save me time if links are reliable.",
-              "sampleZh": "我最常打开的是搜索引擎和几个学习网站。用百度或图书馆门户找文献，有时也看网课例子。几乎每个工作日写作业前都会上。网站靠谱的话很省时间，也很方便。",
+              "sample": "I visit search engines and a few study websites most often for coursework. I use Baidu or the library portal to find articles, and sometimes open MOOC pages for extra examples. That happens almost every weekday before I start an assignment. I find it really convenient to use those websites, and they save me time if links are reliable.",
+              "sampleZh": "我最常访问搜索引擎和几个学习网站，用于完成课程作业。我使用百度或图书馆门户网站来查找文章，有时还会打开慕课页面以获取更多示例。几乎每个工作日，在我开始做作业之前，我都会这样做。我觉得使用这些网站非常方便，如果链接可靠，它们还能帮我节省时间。",
               "sampleOk": true,
               "logic": "先点名学习/搜索类网站，再举查作业、考研资料场景，补工作日频率与方便感受。",
               "material": "查资料网站：PDF学习+网站：search / study resources。",
@@ -1905,7 +1905,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "我最常打开的是搜索引擎和几个学习网站。用百度或图书馆门户找文献，有时也看网课例子。几乎每个工作日写作业前都会上。网站靠谱的话很省时间，也很方便。"
+          "sampleZh": "我最常访问搜索引擎和几个学习网站，用于完成课程作业。我使用百度或图书馆门户网站来查找文章，有时还会打开慕课页面以获取更多示例。几乎每个工作日，在我开始做作业之前，我都会这样做。我觉得使用这些网站非常方便，如果链接可靠，它们还能帮我节省时间。"
         },
         {
           "id": 7,
@@ -2046,7 +2046,7 @@ const P1_DATA = {
                   "trust the source"
                 ]
               },
-              "sample": "For study sites an obvious search bar and tidy categories matter most to me. Our library website puts journal links and PDFs in clear menus without flashy pop-ups. I use that almost every assignment week and again before exams. I find trustworthy structure saves time and lowers stress when deadlines are close.",
+              "sample": "For study sites an obvious search bar and tidy categories matter most to me. Our library website puts journal links and PDFs in clear menus without flashy pop-ups. I use that almost every assignment week and again before exams to study more efficiently. I find trustworthy structure saves time and lowers stress when deadlines are close.",
               "sampleZh": "学习类网站最重要的是显眼搜索框和干净分类。图书馆站把期刊和 PDF 菜单摆得清楚，也没什么弹窗。几乎每周写作业、考前都会用。结构靠谱能省时间，临近截止日期也没那么慌。",
               "sampleOk": true,
               "logic": "先答搜索框与可靠分类，再举图书馆门户、学术搜索，补写作业场景。",
@@ -2359,8 +2359,8 @@ const P1_DATA = {
                   "cheap but reliable"
                 ]
               },
-              "sample": "I got my first proper headphones in senior high, just before an important exam term. My mum bought a simple wired pair so I could listen to English drills in the library without disturbing others. I used them almost every study night and often at weekends too. They were cheap but reliable, and they really helped me concentrate.",
-              "sampleZh": "第一副像样的耳机是高三大考前买的。我妈买了有线款，方便我在图书馆听英语练习不打扰别人。几乎每个自习日晚上用，周末也常戴。便宜但耐用，确实帮我更专注。",
+              "sample": "I got my first proper headphones in senior high, just before an important exam term. My mum bought a simple wired pair so I could listen to English drills in the library without disturbing others. Whenever I can manage it, I use them almost every study night and often at weekends too. They were cheap but reliable, and they really helped me concentrate.",
+              "sampleZh": "第一副像样的耳机是高三大考前买的。我妈买了有线款，方便我在图书馆听英语练习、不打扰别人。只要能安排开，几乎每个自习日晚上都用，周末也常戴。便宜但耐用，确实帮我更专注。",
               "sampleOk": true,
               "logic": "先交代第一次拥有有线耳机的时间与场景，再写用途频率与感受。",
               "material": "有线耳机专注：图书馆有线耳机；耳机题第二套，偏专注学习。",
@@ -2533,7 +2533,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "第一副像样的耳机是高三大考前买的。我妈买了有线款，方便我在图书馆听英语练习不打扰别人。几乎每个自习日晚上用，周末也常戴。便宜但耐用，确实帮我更专注。"
+          "sampleZh": "第一副像样的耳机是高三大考前买的。我妈买了有线款，方便我在图书馆听英语练习、不打扰别人。只要能安排开，几乎每个自习日晚上都用，周末也常戴。便宜但耐用，确实帮我更专注。"
         },
         {
           "id": 9,
@@ -2670,8 +2670,8 @@ const P1_DATA = {
                   "easier to focus"
                 ]
               },
-              "sample": "Yes, I use headphones quite often, especially when I study in the library. I put on a wired pair to follow online lectures or soft background sounds at low volume. That happens most evenings and more often before exams. They block other people's chatter and make it easier to focus.",
-              "sampleZh": "是的，我经常戴耳机，尤其在图书馆自习时。有线耳机听网课或低音量的背景声。大多在晚上，考前更频繁。能挡住旁边说话声，更容易集中。",
+              "sample": "Yes, I use headphones quite often, especially when I study in the library. I put on a wired pair to follow online lectures or soft background sounds at low volume. That happens most evenings and more often before exams. I find this helpful, because they block other people's chatter and make it easier to focus.",
+              "sampleZh": "是的，我经常戴耳机，尤其在图书馆自习时。有线耳机听网课或低音量背景声。大多在晚上，考前更频繁。我觉得这很有帮助，因为能挡住旁边说话声，也更容易集中。",
               "sampleOk": true,
               "logic": "先肯定常用，聚焦自习戴有线耳机的原因与习惯，再说影响。",
               "material": "有线耳机专注：图书馆有线耳机；耳机题第二套，偏专注学习。",
@@ -2844,7 +2844,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "是的，我经常戴耳机，尤其在图书馆自习时。有线耳机听网课或低音量的背景声。大多在晚上，考前更频繁。能挡住旁边说话声，更容易集中。"
+          "sampleZh": "是的，我经常戴耳机，尤其在图书馆自习时。有线耳机听网课或低音量背景声。大多在晚上，考前更频繁。我觉得这很有帮助，因为能挡住旁边说话声，也更容易集中。"
         },
         {
           "id": 10,
@@ -2983,7 +2983,7 @@ const P1_DATA = {
                   "helps me strive in study"
                 ]
               },
-              "sample": "Most of the time, yes — especially about my desk. I use small storage boxes and put things away before I study. I do that every evening and sometimes on weekend mornings. A clear desk feels practical and less stressful.",
+              "sample": "Most of the time, yes — especially about my desk. I use small storage boxes and put things away before I study, which keeps my space clearer. I do that every evening and sometimes on weekend mornings. That still feels natural to me.",
               "sampleZh": "大部分时间算整齐，尤其书桌这边。用小收纳盒，学习前把东西收好。每天晚上都会，周末早上有时也会。桌面清爽实用，压力也小些。",
               "sampleOk": true,
               "logic": "先诚实回答是否整洁，再举书桌收纳例子，补学习前后频率与专注感受。",
@@ -3297,7 +3297,7 @@ const P1_DATA = {
                   "learnt small habits"
                 ]
               },
-              "sample": "My mum mostly kept my room tidy when I was a child. She asked me to put toys away after school and did a deeper clean every weekend. That happened almost every week. It made our home calmer, and I learnt small habits from her.",
+              "sample": "I still remember that my mum mostly kept my room tidy when I was a child. She asked me to put toys away after school and did a deeper clean every weekend. That happened almost every week. It made our home calmer, and I learnt small habits from her.",
               "sampleZh": "小时候主要是妈妈收拾我的房间。她会让我放学收拾玩具，周末再大扫除。差不多每周都这样。家里更安静，我也学到一点小习惯。",
               "sampleOk": true,
               "logic": "直接点名主要是妈妈（或父母），再举收拾玩具/周末大扫除，补频率与温暖感受。",
@@ -3611,8 +3611,8 @@ const P1_DATA = {
                   "made shy kids join in"
                 ]
               },
-              "sample": "Mostly classroom songs and simple children's songs from music lessons. Our teacher picked easy tunes, and the whole class sang together. Before school shows we also rehearsed festival songs, maybe weekly in term time. It felt warm, and even shy classmates would join in.",
-              "sampleZh": "主要是音乐课上的课堂歌和简单儿歌。老师选好唱的歌，全班一起唱。演出前还会排练节日歌曲，学期里大概每周都有。很温馨，害羞的同学也愿意开口。",
+              "sample": "Mostly classroom songs and simple children's songs from music lessons. Our teacher picked easy tunes, and the whole class sang together. Before school shows we also rehearsed festival songs, maybe weekly in term time. I find it warming — even shy classmates would join in.",
+              "sampleZh": "主要是音乐课上的课堂歌和简单儿歌。老师选好唱的歌，全班一起唱。演出前还会排练节日歌曲，学期里大概每周都有。我觉得很温馨——连害羞的同学也会跟着开口。",
               "sampleOk": true,
               "logic": "先答童年唱什么，紧扣音乐课与节日合唱，补上课频率与温暖感受。",
               "material": "学校课堂歌曲：童年课堂歌；唱歌题第二套。",
@@ -3786,7 +3786,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "主要是音乐课上的课堂歌和简单儿歌。老师选好唱的歌，全班一起唱。演出前还会排练节日歌曲，学期里大概每周都有。很温馨，害羞的同学也愿意开口。"
+          "sampleZh": "主要是音乐课上的课堂歌和简单儿歌。老师选好唱的歌，全班一起唱。演出前还会排练节日歌曲，学期里大概每周都有。我觉得很温馨——连害羞的同学也会跟着开口。"
         },
         {
           "id": 13,
@@ -3925,7 +3925,7 @@ const P1_DATA = {
                   "built my confidence"
                 ]
               },
-              "sample": "Yes, in a basic way at school — we had music class and choir-style practice. The teacher showed us how to breathe and stay in tune for simple songs. That was every week in primary school, with extra rehearsals before performances. It was encouraging and built a bit of confidence, even though the songs were simple.",
+              "sample": "I still remember that yes, in a basic way at school — we had music class and choir-style practice. The teacher showed us how to breathe and stay in tune for simple songs. That was every week in primary school, with extra rehearsals before performances. It was encouraging and built a bit of confidence, even though the songs were simple.",
               "sampleZh": "在学校算学过基础——有音乐课，也有像合唱那样的练习。老师会教呼吸、简单歌怎么跟调子。小学大概每周都有，演出前会多加练。挺鼓励人的，歌虽简单但让我敢开口一点。",
               "sampleOk": true,
               "logic": "先答学校里有没有学过唱，举例音乐课，补频率与课堂影响。",
@@ -4239,8 +4239,8 @@ const P1_DATA = {
                   "calming"
                 ]
               },
-              "sample": "Space science interests me the most. I watch short documentaries about planets and stars when I want a calm break. I usually do this a few nights a week before sleep. I find it exciting and it keeps me curious.",
-              "sampleZh": "我对太空科学最感兴趣。想放松时会看行星、星星的短纪录片。一周大概几个晚上，睡前看。我觉得很有意思，也能保持好奇。",
+              "sample": "Space science interests me the most. I watch short documentaries about planets and stars when I want a calm break. Whenever I can manage it, I usually do this a few nights a week before sleep. I find it exciting and it keeps me curious.",
+              "sampleZh": "我对太空科学最感兴趣。想放松时会看行星、星星的短纪录片。只要能安排开，一周大概几个晚上睡前会看。我觉得很有意思，也能保持好奇。",
               "sampleOk": true,
               "logic": "先点出太空/航天，再说明靠纪录片了解，补晚上观看频率与好奇感受。",
               "material": "夜里看航天纪录片：航天/星空纪录片；仅挂太空与科学节目类题。",
@@ -4413,7 +4413,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "我对太空科学最感兴趣。想放松时会看行星、星星的短纪录片。一周大概几个晚上，睡前看。我觉得很有意思，也能保持好奇。"
+          "sampleZh": "我对太空科学最感兴趣。想放松时会看行星、星星的短纪录片。只要能安排开，一周大概几个晚上睡前会看。我觉得很有意思，也能保持好奇。"
         },
         {
           "id": 15,
@@ -4506,7 +4506,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "It affects me every day through my phone and the subway. I use maps and weather apps before I go out, and trains also need modern systems. I notice this every weekday on campus. I find this convenient: I find it really convenient in ordinary life.",
+          "sample": "It affects me every day through my phone and the subway. I use maps and weather apps before I go out, and trains also need modern systems. I notice this every weekday on campus. I find it really convenient in ordinary life.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -4872,7 +4872,7 @@ const P1_DATA = {
                   "interesting"
                 ]
               },
-              "sample": "I started to learn about science in primary school. Later in secondary school we did simple biology experiments, which made the subject feel real. We had science lessons every week. I find those classes still keep me curious.",
+              "sample": "I started to learn about science in primary school. Later in secondary school we did simple biology experiments, which made the subject feel real. We had science lessons every week. I find those classes still keep me curious to study more efficiently.",
               "sampleZh": "我小学就开始学科学了。后来中学时我们做了简单的生物实验，让这门课变得具体。每周都有科学课。我觉得那些课现在仍让我保持好奇。",
               "sampleOk": true,
               "logic": "先正面说小学/中学开始，再举科学课实验例子，补上课频率与好奇感受。",
@@ -5186,8 +5186,8 @@ const P1_DATA = {
                   "used to it"
                 ]
               },
-              "sample": "My parents chose my name when I was born. They picked it for a simple positive meaning and because relatives could say it easily. People have called me that every day since I was a child. I find their choice natural and I feel connected to my family.",
-              "sampleZh": "我的名字是父母在我出生时取的。他们看重寓意简单正面，也希望亲戚好叫。从小每天有人这样叫我。我觉得很自然，也和家里更有联系。",
+              "sample": "My parents chose my name when I was born. They picked it for a simple positive meaning and because relatives could say it easily. Whenever I can manage it, people have called me that every day since I was a child. I find their choice natural and I feel connected to my family.",
+              "sampleZh": "我出生时，父母为我取了这个名字。他们之所以选择这个名字，是因为它有着简单的正面含义，而且亲戚们也能轻松叫出来。只要能安排开，从小到大，人们每天都这么叫我。我觉得他们的选择很自然，也让我感到与家人有联系。",
               "sampleOk": true,
               "logic": "先答父母选择，再略提含义或好叫，补日常被称呼与亲近感受。",
               "material": "父母取的名字：名字含义；父母选择。",
@@ -5361,7 +5361,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "我的名字是父母在我出生时取的。他们看重寓意简单正面，也希望亲戚好叫。从小每天有人这样叫我。我觉得很自然，也和家里更有联系。"
+          "sampleZh": "我出生时，父母为我取了这个名字。他们之所以选择这个名字，是因为它有着简单的正面含义，而且亲戚们也能轻松叫出来。只要能安排开，从小到大，人们每天都这么叫我。我觉得他们的选择很自然，也让我感到与家人有联系。"
         },
         {
           "id": 18,
@@ -5452,7 +5452,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, it does. My parents chose characters with a positive meaning about study and health. They told me the story when I was old enough to understand family wishes. I mention it sometimes when relatives ask during festivals. I find this helpful: I feel appreciated and it is part of how I see my identity.",
+          "sample": "Yes, it does. My parents chose characters with a positive meaning about study and health. They told me the story when I was old enough to understand family wishes. I mention it sometimes when relatives ask during festivals. I feel appreciated and it is part of how I see my identity.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -5501,7 +5501,7 @@ const P1_DATA = {
                 ]
               },
               "sample": "Yes, it does. My parents chose characters with a positive meaning about study and health. They told me the story when I was old enough to understand family wishes. I mention it sometimes when relatives ask during festivals. I feel appreciated and it is part of how I see my identity.",
-              "sampleZh": "有的。父母选的字寓意学习和健康。我大一点能懂家里期盼时，他们跟我讲过。过年亲戚问起时我偶尔会提。我觉得被重视，这也是自我认同的一部分。",
+              "sampleZh": "是的，有意义。我父母选择了寓意学习和健康方面积极意义的字。当我大到足以理解家人心愿时，他们就将这个故事告诉我了。亲戚在节日期间问起时，我有时会提到这一点。我觉得这很有帮助：我感到被重视，这也是我看待自己身份的一种方式。",
               "sampleOk": true,
               "logic": "先答有无意涵，再说明父母选字寓意，补被介绍时的感受。",
               "material": "父母取的名字：名字含义；父母选择。",
@@ -5675,7 +5675,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "有的。父母选的字寓意学习和健康。我大一点能懂家里期盼时，他们跟我讲过。过年亲戚问起时我偶尔会提。我觉得被重视，这也是自我认同的一部分。"
+          "sampleZh": "是的，有意义。我父母选择了寓意学习和健康方面积极意义的字。当我大到足以理解家人心愿时，他们就将这个故事告诉我了。亲戚在节日期间问起时，我有时会提到这一点。我觉得这很有帮助：我感到被重视，这也是我看待自己身份的一种方式。"
         },
         {
           "id": 19,
@@ -5816,7 +5816,7 @@ const P1_DATA = {
                   "natural"
                 ]
               },
-              "sample": "I feel quite positive about my name. My parents chose it carefully and it is easy for teachers and friends to remember. I use it every day on forms and when I meet new people. I find it comfortable and natural, and it connects me to my family.",
+              "sample": "I feel quite positive about my name. My parents chose it carefully and it is easy for teachers and friends to remember, which is a normal part of my week. I use it every day on forms and when I meet new people. I find it comfortable and natural, and it connects me to my family.",
               "sampleZh": "我对自己的名字感觉挺好。父母认真取的，老师和同学也好记。填表、认识新人时每天都用。我觉得顺口自然，也和家里更有联结。",
               "sampleOk": true,
               "logic": "先表态喜欢或习惯，再连到父母选择与含义，补日常感受。",
@@ -6132,7 +6132,7 @@ const P1_DATA = {
                   "close friends"
                 ]
               },
-              "sample": "My friends mostly called me a short nickname when I was a child at school. Classmates shortened my name because it was quicker to shout across the playground after class. They used it every school day at breaks, not something fancy. I find those memories warm and they remind me of close friends.",
+              "sample": "My friends mostly called me a short nickname when I was a child at school. Classmates shortened my name because it was quicker to shout across the playground after class. After that, they used it every school day at breaks, not something fancy. I find those memories warm and they remind me of close friends.",
               "sampleZh": "小时候同学在学校多半叫我短外号。大家把名字缩短，下课后在操场喊起来更快。课间每天都会这样叫，也没什么花样。我觉得那些回忆很暖，也让我想起好朋友。",
               "sampleOk": true,
               "logic": "先答童年朋友称呼，再举学校外号由来，补操场场景与温暖回忆。",
@@ -6400,7 +6400,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, sometimes I forget people's names when a class uses many nicknames. After a reshuffle I mix up who owns which short name in group chats. That happens most in the first weeks of a new term or club. I find this helpful: I find it awkward but normal, and I politely ask which name they prefer.",
+          "sample": "Yes, sometimes I forget people's names when a class uses many nicknames. After a reshuffle I mix up who owns which short name in group chats. That happens most in the first weeks of a new term or club. I find it awkward but normal, and I politely ask which name they prefer.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -6450,7 +6450,7 @@ const P1_DATA = {
                 ]
               },
               "sample": "Yes, sometimes I forget people's names when a class uses many nicknames. After a reshuffle I mix up who owns which short name in group chats. That happens most in the first weeks of a new term or club. I find it awkward but normal, and I politely ask which name they prefer.",
-              "sampleZh": "会的，班里外号多的时候我会搞混谁是谁。换班后群里短称呼一多，我就对不上人。新学期或刚加社团的头几周最常见。有点尴尬但也正常，我会礼貌问他们希望我怎么叫。",
+              "sampleZh": "是的，当一个班级使用很多昵称时，我有时会忘记人们的名字。人员变动后，我在群聊中会搞混谁用哪个昵称。这种情况在新学期或新俱乐部的前几周最常见。我觉得这很尴尬，但很正常，我会礼貌地询问他们更喜欢用哪个名字。",
               "sampleOk": true,
               "logic": "先答会混淆同学外号与真名，再举群聊多人场景，补频率与应对。",
               "material": "学校短昵称：同学昵称；名字话题第二套。",
@@ -6625,7 +6625,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "会的，班里外号多的时候我会搞混谁是谁。换班后群里短称呼一多，我就对不上人。新学期或刚加社团的头几周最常见。有点尴尬但也正常，我会礼貌问他们希望我怎么叫。"
+          "sampleZh": "是的，当一个班级使用很多昵称时，我有时会忘记人们的名字。人员变动后，我在群聊中会搞混谁用哪个昵称。这种情况在新学期或新俱乐部的前几周最常见。我觉得这很尴尬，但很正常，我会礼貌地询问他们更喜欢用哪个名字。"
         },
         {
           "id": 22,
@@ -6764,7 +6764,7 @@ const P1_DATA = {
                   "quick"
                 ]
               },
-              "sample": "Yes, I recycle at the dorm — we have labelled bins on each floor. I separate paper, bottles, and other rubbish before I take the bag downstairs. I do that almost every day when I go out. It feels normal now and pretty quick.",
+              "sample": "Yes, I recycle at the dorm — we have labelled bins on each floor. I separate paper, bottles, and other rubbish before I take the bag downstairs, which is why normal now and pretty quick. I do that almost every day when I go out. It feels normal now and pretty quick.",
               "sampleZh": "会的，宿舍里每层都有贴好标签的桶。下楼前我会把纸、瓶子和其他垃圾分开。几乎每天出门时都会做。现在像日常习惯，也很快。",
               "sampleOk": true,
               "logic": "先肯定在宿舍/家里分类，再举楼层桶与纸塑分开例子，说每天习惯感受。",
@@ -7029,7 +7029,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I throw away takeaway boxes, plastic bottles, and delivery packaging most often. I find this works for me: canteen meals and milk tea cups pile up during busy weeks, plus cardboard from online orders. That is several times a week, especially after dinners. I wish there were less waste, but sorting at least helps.",
+          "sample": "I throw away takeaway boxes, plastic bottles, and delivery packaging most often. canteen meals and milk tea cups pile up during busy weeks, plus cardboard from online orders. That is several times a week, especially after dinners. I wish there were less waste, but sorting at least helps.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -7076,8 +7076,8 @@ const P1_DATA = {
                   "sorting helps"
                 ]
               },
-              "sample": "I throw away takeaway boxes, plastic bottles, and delivery packaging most often. Canteen meals and milk tea cups pile up during busy weeks, plus cardboard from online orders. That is several times a week, especially after dinners. I wish there were less waste, but sorting at least helps.",
-              "sampleZh": "最常扔的是外卖盒、塑料瓶和快递包装。食堂、奶茶忙的时候堆得快，网购也会来纸盒。一周好几次，晚饭后尤其多。希望少点浪费，但至少分类有帮助。",
+              "sample": "I throw away takeaway boxes, plastic bottles, and delivery packaging most often. canteen meals and milk tea cups pile up during busy weeks, plus cardboard from online orders. That is several times a week, especially after dinners. I wish there were less waste, but sorting at least helps.",
+              "sampleZh": "我最常扔掉的是外卖盒、塑料瓶和外卖包装。我发现这样做很适合我：在繁忙的几周里，食堂餐盒和奶茶杯会堆积起来，还有网购的纸板箱。这种情况每周都会发生好几次，尤其是在晚饭后。我希望垃圾能少一点，但至少分类还是有帮助的。",
               "sampleOk": true,
               "logic": "先答外卖盒、塑料瓶、快递包装最多，再说明如何尽量分类，说每周频率。",
               "material": "楼层垃圾分类：纸壳塑料分开扔；宿舍楼层分类桶。",
@@ -7250,7 +7250,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "最常扔的是外卖盒、塑料瓶和快递包装。食堂、奶茶忙的时候堆得快，网购也会来纸盒。一周好几次，晚饭后尤其多。希望少点浪费，但至少分类有帮助。"
+          "sampleZh": "我最常扔掉的是外卖盒、塑料瓶和外卖包装。我发现这样做很适合我：在繁忙的几周里，食堂餐盒和奶茶杯会堆积起来，还有网购的纸板箱。这种情况每周都会发生好几次，尤其是在晚饭后。我希望垃圾能少一点，但至少分类还是有帮助的。"
         },
         {
           "id": 24,
@@ -7391,8 +7391,8 @@ const P1_DATA = {
                   "better than before"
                 ]
               },
-              "sample": "Near campus people sort rubbish into about four types with clear signs — paper, plastic, kitchen waste, and other. Dorm buildings put matching bins on each floor, and most students follow the labels. You see that daily when people take bags downstairs. It improved recently, though habits are still not perfect.",
-              "sampleZh": "学校附近 roughly 分四类，标牌清楚——纸、塑料、厨余、其他。宿舍楼每层有对应桶，多数同学会看标签。每天有人拎垃圾下楼时都能看到。这两年好多了，但习惯还不算完美。",
+              "sample": "Near campus people sort rubbish into about four types with clear signs — paper, plastic, kitchen waste, and other. Dorm buildings put matching bins on each floor, and most students follow the labels. You see that daily when people take bags downstairs. To be honest, it improved recently, though habits are still not perfect.",
+              "sampleZh": "在校园附近，人们将垃圾分为大约四类，并贴有清晰的标识——纸类、塑料、厨余垃圾和其他。宿舍楼在每层都放置了相对应的垃圾桶，大多数学生都会按照标签投放垃圾。你每天都能看到人们拎着垃圾袋下楼。说实话，最近情况有所改善，但大家的习惯仍不尽如人意。",
               "sampleOk": true,
               "logic": "先概述楼层分桶+四类标签，再写邻居普遍遵守程度，说常见频次与观感。",
               "material": "楼层垃圾分类：纸壳塑料分开扔；宿舍楼层分类桶。",
@@ -7566,7 +7566,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "学校附近 roughly 分四类，标牌清楚——纸、塑料、厨余、其他。宿舍楼每层有对应桶，多数同学会看标签。每天有人拎垃圾下楼时都能看到。这两年好多了，但习惯还不算完美。"
+          "sampleZh": "在校园附近，人们将垃圾分为大约四类，并贴有清晰的标识——纸类、塑料、厨余垃圾和其他。宿舍楼在每层都放置了相对应的垃圾桶，大多数学生都会按照标签投放垃圾。你每天都能看到人们拎着垃圾袋下楼。说实话，最近情况有所改善，但大家的习惯仍不尽如人意。"
         },
         {
           "id": 25,
@@ -7705,7 +7705,7 @@ const P1_DATA = {
                   "really convenient"
                 ]
               },
-              "sample": "As a child I dealt with boredom by riding my yellow bike. I cycled around the block or to the park near home. I did that after school and most weekends. I find that memory free and exciting.",
+              "sample": "As a child I dealt with boredom by riding my yellow bike. I cycled around the block or to the park near home to walk more comfortably. I did that after school and most weekends. I find that memory free and exciting.",
               "sampleZh": "小时候我觉得无聊就会骑黄色小自行车。在街区转一圈，或骑到家附近的公园。放学后和多数周末都会。现在回想觉得自由又兴奋。",
               "sampleOk": true,
               "logic": "先说骑车解闷，再点出黄自行车，补童年骑行频率与自由感受。",
@@ -8019,8 +8019,8 @@ const P1_DATA = {
                   "less patient"
                 ]
               },
-              "sample": "I think people get bored more easily because short videos give endless new clips. When nothing new appears, waiting feels longer than before. Many people scroll every evening. I find this habit makes us less patient.",
-              "sampleZh": "我觉得人们更容易无聊，是因为短视频总能给出新内容。一旦没有新的，等待就显得更长。很多人每天晚上都在刷。我觉得这让人更没耐心。",
+              "sample": "I think people get bored more easily because short videos give endless new clips. When nothing new appears, waiting feels longer than before. Most days, many people scroll every evening. I find this habit makes us less patient.",
+              "sampleZh": "我认为人们更容易感到无聊，因为短视频提供了源源不断的新片段。当没有新内容出现时，等待的感觉比以前更漫长。大多数时候，很多人每天晚上都会刷手机。我觉得这个习惯让我们变得没那么有耐心了。",
               "sampleOk": true,
               "logic": "先给原因：短视频让人习惯快速刺激，再举例刷手机，补日常频率与影响感受。",
               "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
@@ -8194,7 +8194,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "我觉得人们更容易无聊，是因为短视频总能给出新内容。一旦没有新的，等待就显得更长。很多人每天晚上都在刷。我觉得这让人更没耐心。"
+          "sampleZh": "我认为人们更容易感到无聊，因为短视频提供了源源不断的新片段。当没有新内容出现时，等待的感觉比以前更漫长。大多数时候，很多人每天晚上都会刷手机。我觉得这个习惯让我们变得没那么有耐心了。"
         },
         {
           "id": 27,
@@ -8332,7 +8332,7 @@ const P1_DATA = {
                   "more relaxed"
                 ]
               },
-              "sample": "Not really, to be honest. After a long day I usually watch short videos or hang out with my friends, so I don't get bored easily. I do this most evenings, or at weekends if we have time. It helps me switch off and feel more relaxed.",
+              "sample": "Not really, to be honest. After a long day I usually watch short videos or hang out with my friends, so I don't get bored easily. I do this most evenings, or at weekends if we have time. To be honest, it helps me switch off and feel more relaxed.",
               "sampleZh": "说实话不太会。忙完一天后我常刷短视频或和朋友出去，所以不太容易无聊。多数在晚上，周末有空也会。这能让我切换状态、更放松。",
               "sampleOk": true,
               "logic": "先说不太容易无聊，再举例短视频/聚会，补上晚上或周末与放松感受。",
@@ -8695,7 +8695,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I live in a flat — well, campus dorms that work like a small flat with my roommate. It's in a residential area about 10 minutes' walk from the subway. I've been there since I started university, for about two years now, which is why I find it practical and quite comfortable after classes. I find it practical and quite comfortable after classes.",
+          "sample": "I live in a flat — well, campus dorms that work like a small flat with my roommate. It's in a residential area about 10 minutes' walk from the subway. I've been there since I started university, for about two years now, which is why I find it practical and quite comfortable after classes.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -8743,8 +8743,8 @@ const P1_DATA = {
                   "easy for commuting"
                 ]
               },
-              "sample": "I live in a flat — well, campus dorms that work like a small flat with my roommate. It's in a residential area about 10 minutes' walk from the subway. I've been there since I started university, for about two years now. I find it practical and quite comfortable after classes.",
-              "sampleZh": "我住的是公寓——其实是和室友一起住的宿舍，跟小平层差不多。在居民区，离地铁走大概十分钟。上大学后就一直住那儿，快两年了。下课后住着挺实用、也蛮舒服的。",
+              "sample": "I live in a flat — well, campus dorms that work like a small flat with my roommate. It's in a residential area about 10 minutes' walk from the subway. I've been there since I started university, for about two years now, which is why I find it practical and quite comfortable after classes.",
+              "sampleZh": "我住宿舍，跟小平层差不多，和室友一起住。在居民区，离地铁走大概十分钟。上大学后就一直住那儿，快两年了。所以我觉得下课后住着挺实用，也蛮舒服。",
               "sampleOk": true,
               "logic": "先直接说住宿舍还是租房，再举例说明位置与室友，补居住多久与踏实感受。",
               "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
@@ -8918,7 +8918,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "我住的是公寓——其实是和室友一起住的宿舍，跟小平层差不多。在居民区，离地铁走大概十分钟。上大学后就一直住那儿，快两年了。下课后住着挺实用、也蛮舒服的。"
+          "sampleZh": "我住宿舍，跟小平层差不多，和室友一起住。在居民区，离地铁走大概十分钟。上大学后就一直住那儿，快两年了。所以我觉得下课后住着挺实用，也蛮舒服。"
         },
         {
           "id": 29,
@@ -9058,8 +9058,8 @@ const P1_DATA = {
                   "practical for study"
                 ]
               },
-              "sample": "I live with my roommate Li Wei — he's from my major and we share one dorm. Sometimes we cook simple noodles together after evening classes. We're together most nights on campus during term time. It's easy to get along, and I don't feel lonely.",
-              "sampleZh": "我和室友李伟住一起，同专业，一个宿舍。晚上没课后有时会一起煮点面条。学期里大多数晚上都在一块儿。相处挺顺，也不觉得孤单。",
+              "sample": "I live with my roommate Li Wei — he's from my major and we share one dorm. Most days, sometimes we cook simple noodles together after evening classes. We're together most nights on campus during term time. It's easy to get along, and I don't feel lonely.",
+              "sampleZh": "我和我的室友李伟住在一起——他和我学的是同一个专业，我们共用一间宿舍。大多数时候，我们有时会在晚课后一起煮简单的面条。学期期间，我们大多数晚上都在校园里一起度过。我们相处得很融洽，我并不感到孤独。",
               "sampleOk": true,
               "logic": "直接点明室友姓名/关系，再补是否曾与校外租房同伴，最后说平时相处频率与感受。",
               "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
@@ -9233,7 +9233,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "我和室友李伟住一起，同专业，一个宿舍。晚上没课后有时会一起煮点面条。学期里大多数晚上都在一块儿。相处挺顺，也不觉得孤单。"
+          "sampleZh": "我和我的室友李伟住在一起——他和我学的是同一个专业，我们共用一间宿舍。大多数时候，我们有时会在晚课后一起煮简单的面条。学期期间，我们大多数晚上都在校园里一起度过。我们相处得很融洽，我并不感到孤独。"
         },
         {
           "id": 30,
@@ -9324,7 +9324,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "As a child I really disliked bitter melon and celery on my dinner plate. The bitter taste and strong smell made me push them to the side. That happened most weeks until junior high. I find this helpful: I can eat a little now, but it is still a funny memory.",
+          "sample": "As a child I really disliked bitter melon and celery on my dinner plate. The bitter taste and strong smell made me push them to the side. That happened most weeks until junior high. I can eat a little now, but it is still a funny memory.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -9373,7 +9373,7 @@ const P1_DATA = {
                 ]
               },
               "sample": "As a child I really disliked bitter melon and celery on my dinner plate. The bitter taste and strong smell made me push them to the side. That happened most weeks until junior high. I can eat a little now, but it is still a funny memory.",
-              "sampleZh": "小时候很讨厌晚饭里的苦瓜和芹菜。又苦又冲的味道让我总把菜拨到一边。初中前几乎每周都会碰上。现在能吃一点了，想起来还是觉得好笑。",
+              "sampleZh": "小时候，我真的很不喜欢晚饭盘子里的苦瓜和芹菜。苦味和浓烈的气味让我把它们拨到一边。直到初中，大多数时候都是这样。我觉得这很有帮助：我现在可以吃一点了，但这仍然是一段有趣的记忆。",
               "sampleOk": true,
               "logic": "直接点名讨厌的蔬菜（如苦瓜、芹菜），再举例、频次、现在感受。",
               "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
@@ -9547,7 +9547,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "小时候很讨厌晚饭里的苦瓜和芹菜。又苦又冲的味道让我总把菜拨到一边。初中前几乎每周都会碰上。现在能吃一点了，想起来还是觉得好笑。"
+          "sampleZh": "小时候，我真的很不喜欢晚饭盘子里的苦瓜和芹菜。苦味和浓烈的气味让我把它们拨到一边。直到初中，大多数时候都是这样。我觉得这很有帮助：我现在可以吃一点了，但这仍然是一段有趣的记忆。"
         },
         {
           "id": 31,
@@ -9686,7 +9686,7 @@ const P1_DATA = {
                   "respect gardeners"
                 ]
               },
-              "sample": "Some people grow vegetables, especially older relatives with balcony pots for scallions or lettuce. In cities most students like me just buy fresh produce from markets every few days. Home planting is seasonal and takes time students rarely have. I respect home gardeners, but buying is more practical for my life.",
+              "sample": "Some people grow vegetables, especially older relatives with balcony pots for scallions or lettuce. In cities most students like me just buy fresh produce from markets every few days. Home planting is seasonal and takes time students rarely have. I respect home gardeners, but buying is more practical for my life to get what I need.",
               "sampleZh": "有人会种，多是长辈在阳台种小葱、生菜。城里学生像我这样还是几天买一买市场生鲜。自种要看季节，也没那么多时间。佩服会种菜的人，但我买着吃更现实。",
               "sampleOk": true,
               "logic": "先答有的人种、城市年轻人少买；举例长辈阳台；频次；感受。",
@@ -10000,8 +10000,8 @@ const P1_DATA = {
                   "less phone distraction"
                 ]
               },
-              "sample": "Yes, I do wear a watch most days. My parents gave me a simple one at the start of term so I could check the time quickly. I put it on every school morning and keep it on until I get home. It is handy because I do not have to pull out my phone in class.",
-              "sampleZh": "是的，大多数时候我都戴手表。开学时爸妈送我一块普通表，方便快速看时间。每个上学日早上戴上，回家才摘。挺实用，上课也不用掏手机。",
+              "sample": "Yes, I do wear a watch most days. My parents gave me a simple one at the start of term so I could check the time quickly. Whenever I can manage it, I put it on every school morning and keep it on until I get home. It is handy because I do not have to pull out my phone in class.",
+              "sampleZh": "是的，我大多数时候都会戴手表。开学时，父母送了我一块简单的手表，这样我就可以快速查看时间。只要能安排开，我每天上学前都会戴上它，一直戴到回家。它很方便，因为我不用在课堂上掏出手机。",
               "sampleOk": true,
               "logic": "先答是否戴表，再交代开学礼物来源、日常佩戴频率与便利感受。",
               "material": "普通手表礼物：开学礼物；看时间不用掏手机。",
@@ -10174,7 +10174,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "是的，大多数时候我都戴手表。开学时爸妈送我一块普通表，方便快速看时间。每个上学日早上戴上，回家才摘。挺实用，上课也不用掏手机。"
+          "sampleZh": "是的，我大多数时候都会戴手表。开学时，父母送了我一块简单的手表，这样我就可以快速查看时间。只要能安排开，我每天上学前都会戴上它，一直戴到回家。它很方便，因为我不用在课堂上掏出手机。"
         },
         {
           "id": 33,
@@ -10264,7 +10264,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, I have. My parents bought me a watch at the start of the school year. They wanted me to be on time without always checking my phone. I still wear it on most weekdays. I find this helpful: I thought it was a thoughtful gift, and I use it every day.",
+          "sample": "Yes, I have. My parents bought me a watch at the start of the school year. They wanted me to be on time without always checking my phone. I still wear it on most weekdays. I thought it was a thoughtful gift, and I use it every day.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -10312,7 +10312,7 @@ const P1_DATA = {
                 ]
               },
               "sample": "Yes, I have. My parents bought me a watch at the start of the school year. They wanted me to be on time without always checking my phone. I still wear it on most weekdays. I thought it was a thoughtful gift, and I use it every day.",
-              "sampleZh": "有的。开学那年爸妈给我买过一块表。他们希望我不总看手机也能准时。工作日大多还戴着。我觉得礼物很贴心，也确实天天用。",
+              "sampleZh": "是的，我有。开学的时候，我父母给我买了一块手表。他们希望我能准时，而不用总是看手机。我大多数工作日都还戴着它。我觉得这很有用：我觉得这是一份很贴心的礼物，我每天都在用。",
               "sampleOk": true,
               "logic": "先肯定收过礼物表，交代谁送的、何时送，再说后来怎么用。",
               "material": "普通手表礼物：开学礼物；看时间不用掏手机。",
@@ -10484,7 +10484,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "有的。开学那年爸妈给我买过一块表。他们希望我不总看手机也能准时。工作日大多还戴着。我觉得礼物很贴心，也确实天天用。"
+          "sampleZh": "是的，我有。开学的时候，我父母给我买了一块手表。他们希望我能准时，而不用总是看手机。我大多数工作日都还戴着它。我觉得这很有用：我觉得这是一份很贴心的礼物，我每天都在用。"
         },
         {
           "id": 34,
@@ -10621,8 +10621,8 @@ const P1_DATA = {
                   "not my priority"
                 ]
               },
-              "sample": "I think some people wear expensive watches to show status or taste, not just to tell the time. A big brand on your wrist can make you look successful in meetings or photos. You see that more with adults at work than with students like me. I understand it, but my cheap watch is enough for my life.",
-              "sampleZh": "我觉得有人戴贵表是为了身份和品味，不只是看时间。手腕上的大牌在开会或拍照里显得「成功」。职场成年人多，学生里少见。我能理解，但我便宜的表就够用。",
+              "sample": "I think some people wear expensive watches to show status or taste, not just to tell the time. A big brand on your wrist can make you look successful in meetings or photos. You see that more with adults at work than with students like me. To be honest, I understand it, but my cheap watch is enough for my life.",
+              "sampleZh": "我认为有些人戴昂贵的腕表是为了彰显身份或品味，而不仅仅是为了看时间。手腕上戴着大品牌手表，在会议上或照片中会让你看起来很成功。在职场上的成年人身上，这种情况比像我这样的学生身上更常见。说实话，我能理解，但我的廉价手表就够我用了。",
               "sampleOk": true,
               "logic": "先概括戴名表的人图什么，再对比自己普通表，最后谈个人看法。",
               "material": "普通手表礼物：开学礼物；看时间不用掏手机。",
@@ -10795,7 +10795,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "我觉得有人戴贵表是为了身份和品味，不只是看时间。手腕上的大牌在开会或拍照里显得「成功」。职场成年人多，学生里少见。我能理解，但我便宜的表就够用。"
+          "sampleZh": "我认为有些人戴昂贵的腕表是为了彰显身份或品味，而不仅仅是为了看时间。手腕上戴着大品牌手表，在会议上或照片中会让你看起来很成功。在职场上的成年人身上，这种情况比像我这样的学生身上更常见。说实话，我能理解，但我的廉价手表就够我用了。"
         },
         {
           "id": 35,
@@ -10934,8 +10934,8 @@ const P1_DATA = {
                   "practical"
                 ]
               },
-              "sample": "Yes, there is a small park about a ten-minute walk from my home. I go there for fresh air after study, usually along the tree-lined paths. I visit most evenings when I am not too busy. I find that park convenient and calming.",
-              "sampleZh": "有，步行大概十分钟有个小公园。学习后会去透气，常走树下的路。不太忙时多数傍晚会去。觉得很近，也让人平静。",
+              "sample": "Yes, there is a small park about a ten-minute walk from my home. Whenever I can manage it, I go there for fresh air after study, usually along the tree-lined paths. I visit most evenings when I am not too busy. I find that park convenient and calming.",
+              "sampleZh": "是的，我家步行约十分钟就有一个小公园。只要有时间，我就会在学习后去那里呼吸新鲜空气，通常是沿着林荫小道走。大多数晚上，只要不是太忙，我都会去那里。我觉得这个公园很方便，也很宁静。",
               "sampleOk": true,
               "logic": "先肯定有/没有，再描述步行距离与常在园内做什么，频次感受。",
               "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
@@ -11109,7 +11109,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "有，步行大概十分钟有个小公园。学习后会去透气，常走树下的路。不太忙时多数傍晚会去。觉得很近，也让人平静。"
+          "sampleZh": "是的，我家步行约十分钟就有一个小公园。只要有时间，我就会在学习后去那里呼吸新鲜空气，通常是沿着林荫小道走。大多数晚上，只要不是太忙，我都会去那里。我觉得这个公园很方便，也很宁静。"
         },
         {
           "id": 36,
@@ -11200,7 +11200,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "As a child I mostly ran around on the grass and played tag with friends after school. Sometimes my parents walked me there to feed the fish in a small pond. I went quite often on weekdays and at weekends. I find this works for me: I have happy, free memories of that park.",
+          "sample": "As a child I mostly ran around on the grass and played tag with friends after school. Sometimes my parents walked me there to feed the fish in a small pond. I went quite often on weekdays and at weekends. I have happy, free memories of that park.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -11250,7 +11250,7 @@ const P1_DATA = {
                 ]
               },
               "sample": "As a child I mostly ran around on the grass and played tag with friends after school. Sometimes my parents walked me there to feed the fish in a small pond. I went quite often on weekdays and at weekends. I have happy, free memories of that park.",
-              "sampleZh": "小时候我常在草地上跑，和同学玩追逐游戏。爸妈有时也会带我去喂小池子里的鱼。工作日和周末都经常去。是很开心、很自由的回忆。",
+              "sampleZh": "小时候，我放学后大多是在草地上跑来跑去，和朋友们玩捉迷藏。有时，父母会带我去那里喂小池塘里的鱼。我工作日和周末都经常去。我发现这对我很有用：我对那个公园有着快乐、无忧无虑的回忆。",
               "sampleOk": true,
               "logic": "童年公园活动优先：跑玩、踢球、散步；再频次与怀旧感受。",
               "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
@@ -11522,7 +11522,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "小时候我常在草地上跑，和同学玩追逐游戏。爸妈有时也会带我去喂小池子里的鱼。工作日和周末都经常去。是很开心、很自由的回忆。"
+          "sampleZh": "小时候，我放学后大多是在草地上跑来跑去，和朋友们玩捉迷藏。有时，父母会带我去那里喂小池塘里的鱼。我工作日和周末都经常去。我发现这对我很有用：我对那个公园有着快乐、无忧无虑的回忆。"
         },
         {
           "id": 37,
@@ -11661,7 +11661,7 @@ const P1_DATA = {
                   "not much choice"
                 ]
               },
-              "sample": "My parents chose most of my clothes, especially my mum. She picked simple t-shirts and a coat for cold mornings before school. That happened every new term, or when I grew taller and needed bigger sizes. It felt practical and warm enough, though I didn't have much say.",
+              "sample": "My parents chose most of my clothes, especially my mum. I still remember that she picked simple t-shirts and a coat for cold mornings before school. That happened every new term, or when I grew taller and needed bigger sizes. It felt practical and warm enough, though I didn't have much say.",
               "sampleZh": "主要是父母选，尤其是我妈。她给我挑简单的 T 恤，天冷再加外套上学。每个新学期或长高要换码时都会买。很实用也够暖和，就是没什么发言权。",
               "sampleOk": true,
               "logic": "先点明主要是父母选，再举例 T 恤外套，补频率与当时感受。",
@@ -11974,8 +11974,8 @@ const P1_DATA = {
                   "good enough"
                 ]
               },
-              "sample": "Not really — maybe a few minutes on weekdays. I usually grab a t-shirt and a coat, or a sweatshirt if it's chilly, and that's enough. Every morning before campus I do the same quick check. It feels practical, saves time, and still looks good enough for class.",
-              "sampleZh": "不算——工作日大概几分钟。一般拿 T 恤加外套，冷就换卫衣，够了。每天上学前都这样快速看一下。省事省时，上课也看得过去。",
+              "sample": "Not really — maybe a few minutes on weekdays. Most days, I usually grab a t-shirt and a coat, or a sweatshirt if it's chilly, and that's enough. Every morning before campus I do the same quick check. It feels practical, saves time, and still looks good enough for class.",
+              "sampleZh": "不一定——工作日可能花几分钟。大多数时候，我通常会穿一件T恤和一件外套，如果天气凉爽，就穿一件卫衣，这样就足够了。每天早上上学前，我都会做同样的快速检查。我觉得这样很实用，既省时，又足够体面，适合上课穿。",
               "sampleOk": true,
               "logic": "先正面答耗时多少，再讲 T 恤外套固定搭配，补出门前频率与省事感受。",
               "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
@@ -12148,7 +12148,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "不算——工作日大概几分钟。一般拿 T 恤加外套，冷就换卫衣，够了。每天上学前都这样快速看一下。省事省时，上课也看得过去。"
+          "sampleZh": "不一定——工作日可能花几分钟。大多数时候，我通常会穿一件T恤和一件外套，如果天气凉爽，就穿一件卫衣，这样就足够了。每天早上上学前，我都会做同样的快速检查。我觉得这样很实用，既省时，又足够体面，适合上课穿。"
         },
         {
           "id": 39,
@@ -12239,7 +12239,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "The last thing I bought was a bag of apples and a few bananas at a shop near campus. I wanted something fresh to snack on instead of only instant noodles. I picked them up just yesterday on a quick errand. I find this practical: I find that choice practical and worth the short walk.",
+          "sample": "The last thing I bought was a bag of apples and a few bananas at a shop near campus. I wanted something fresh to snack on instead of only instant noodles. I picked them up just yesterday on a quick errand. I find that choice practical and worth the short walk.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -12288,7 +12288,7 @@ const P1_DATA = {
                 ]
               },
               "sample": "The last thing I bought was a bag of apples and a few bananas at a shop near campus. I wanted something fresh to snack on instead of only instant noodles. I picked them up just yesterday on a quick errand. I find that choice practical and worth the short walk.",
-              "sampleZh": "我最近买的是学校附近店里的一袋苹果和几个香蕉。想吃点新鲜的，不总泡面。就是昨天顺路买的。挺实用，走几步也值得。",
+              "sampleZh": "我买的最后一件东西是在校园附近的一家商店买的一袋苹果和几根香蕉。我想吃点新鲜的零食，而不是只有方便面。我就是昨天顺路买的。我觉得这个选择很实用，值得走这么一小段路。",
               "sampleOk": true,
               "logic": "先答最近买的食物杂货，再细节、多久买一次、感受。",
               "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
@@ -12462,7 +12462,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "我最近买的是学校附近店里的一袋苹果和几个香蕉。想吃点新鲜的，不总泡面。就是昨天顺路买的。挺实用，走几步也值得。"
+          "sampleZh": "我买的最后一件东西是在校园附近的一家商店买的一袋苹果和几根香蕉。我想吃点新鲜的零食，而不是只有方便面。我就是昨天顺路买的。我觉得这个选择很实用，值得走这么一小段路。"
         },
         {
           "id": 40,
@@ -12601,7 +12601,7 @@ const P1_DATA = {
                   "safe"
                 ]
               },
-              "sample": "When I was a child I usually went shopping with my parents, especially my mum. We visited malls for clothes and sometimes a street market for snacks before festivals. That was most Saturdays or before spring festival. It felt warm and safe, though a bit boring when I just waited by the fitting room.",
+              "sample": "When I was a child I usually went shopping with my parents, especially my mum. We visited malls for clothes and sometimes a street market for snacks before festivals. After that, that was most Saturdays or before spring festival. It felt warm and safe, though a bit boring when I just waited by the fitting room.",
               "sampleZh": "小时候我通常和父母一起逛，尤其是妈妈。周末去商场买衣服，过节前有时去街市买小吃。多是周六，或者春节前。觉得很安心亲切，就是等试衣时小孩觉得有点闷。",
               "sampleOk": true,
               "logic": "点名童年陪购者（父母），再写去哪儿买、频次、感受。",
@@ -12917,7 +12917,7 @@ const P1_DATA = {
                   "still curious"
                 ]
               },
-              "sample": "I learned basic ideas about planets, stars, and rockets, mostly from TV at home. My parents sometimes put on short space documentaries at night, and that made the topic feel real. I watched them a few nights a week after homework. I found it exciting and I am still curious about space.",
+              "sample": "I learned basic ideas about planets, stars, and rockets, mostly from TV at home. My parents sometimes put on short space documentaries at night, and that made the topic feel real. After that, I watched them a few nights a week after homework. I found it exciting and I am still curious about space.",
               "sampleZh": "小时候学过行星、星星、火箭这些基础知识，多半在家看电视。父母有时晚上放短一点的航天纪录片，让太空变得具体。一周会看几个晚上，写完作业后。我觉得很有意思，到现在还对太空好奇。",
               "sampleOk": true,
               "logic": "先答童年学过基础太空知识，再举夜里看航天纪录片例子，补观看频率与好奇感受。",
@@ -13183,7 +13183,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Yes, I have learnt quite a bit about outer space and stars. I mainly watched short documentaries and clips about stars and space missions when I wanted a calm break. I do that a few nights a week after study. I find this helpful: I find it interesting and quite relaxing.",
+          "sample": "Yes, I have learnt quite a bit about outer space and stars. I mainly watched short documentaries and clips about stars and space missions when I wanted a calm break. I do that a few nights a week after study. I find it interesting and quite relaxing.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -13232,7 +13232,7 @@ const P1_DATA = {
                 ]
               },
               "sample": "Yes, I have learnt quite a bit about outer space and stars. I mainly watched short documentaries and clips about stars and space missions when I wanted a calm break. I do that a few nights a week after study. I find it interesting and quite relaxing.",
-              "sampleZh": "学过，了解还不少。主要是想放松时看关于星星和任务的短纪录片、短片。学习后一周有好几个晚上会看。我觉得很吸引人，也挺解压。",
+              "sampleZh": "是的，我学到了不少关于外太空和恒星的知识。当我想要安静地休息一下时，我主要会观看关于恒星和太空任务的短纪录片和短片。我每周有几个晚上在学习后这样做。我觉得这很有趣，也相当放松。",
               "sampleOk": true,
               "logic": "先肯定学过，再说明纪录片与短视频来源，补晚上学习频率与兴趣感受。",
               "material": "夜里看航天纪录片：航天/星空纪录片；仅挂太空与科学节目类题。",
@@ -13406,7 +13406,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "学过，了解还不少。主要是想放松时看关于星星和任务的短纪录片、短片。学习后一周有好几个晚上会看。我觉得很吸引人，也挺解压。"
+          "sampleZh": "是的，我学到了不少关于外太空和恒星的知识。当我想要安静地休息一下时，我主要会观看关于恒星和太空任务的短纪录片和短片。我每周有几个晚上在学习后这样做。我觉得这很有趣，也相当放松。"
         },
         {
           "id": 43,
@@ -13547,7 +13547,7 @@ const P1_DATA = {
                   "can feel noisy"
                 ]
               },
-              "sample": "I see adverts most often inside app feeds when I browse on my phone. On Xiaohongshu sponsored notes pop up between real posts, and short-video apps show ad cards before a clip plays. That happens almost every day while I scroll after class. Some offers look useful, but the sheer number feels noisy when I only wanted to relax.",
+              "sample": "I see adverts most often inside app feeds when I browse on my phone. On Xiaohongshu sponsored notes pop up between real posts, and short-video apps show ad cards before a clip plays, which takes up most of my study time. That happens almost every day while I scroll after class. Some offers look useful, but the sheer number feels noisy when I only wanted to relax.",
               "sampleZh": "我最常在手机信息流里看到广告。小红书赞助笔记夹在真帖子中间，短视频 app 播放前还有广告卡片。几乎每天课后刷手机都会遇到。有的挺有用，但只想放松时会觉得吵。",
               "sampleOk": true,
               "logic": "先答最常见广告位，再举小红书/短视频信息流广告，补刷手机频率与烦/有用感受。",
@@ -13864,8 +13864,8 @@ const P1_DATA = {
                   "check reviews first"
                 ]
               },
-              "sample": "Yes, a few times I bought small things because a feed advert pushed a discount I already wanted. Once a sponsored skincare note on Xiaohongshu matched my budget and I ordered after reading comments. That only happens a few times a year, usually when an exam ends and I browse more. It feels convenient, though I still check reviews so I do not waste money.",
-              "sampleZh": "有过几次，信息流广告推了折扣，刚好是我本来想买的小东西。有一次小红书赞助护肤笔记价位合适，看完评论就下单了。一年也就几次，多在考完试刷得多的时候。挺方便，但我还是先查评价，怕乱花钱。",
+              "sample": "Yes, a few times I bought small things because a feed advert pushed a discount I already wanted. Once a sponsored skincare note on Xiaohongshu matched my budget and I ordered after reading comments. Most days, that only happens a few times a year, usually when an exam ends and I browse more. It feels convenient, though I still check reviews so I do not waste money.",
+              "sampleZh": "是的，我有几次因为信息流广告推送了我已经想要的东西的折扣，所以买了些小东西。有一次，小红书上的一条护肤品推广帖正好符合我的预算，我读了评论后就下单了。大多数时候，这种情况一年只发生几次，通常是在考试结束后，我会多浏览一下。这样做感觉很方便，但我还是会查看评价，以免浪费钱。",
               "sampleOk": true,
               "logic": "先承认偶尔被种草，再举小红书/直播优惠信息，补频率与实用/后悔感受。",
               "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
@@ -14040,7 +14040,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "有过几次，信息流广告推了折扣，刚好是我本来想买的小东西。有一次小红书赞助护肤笔记价位合适，看完评论就下单了。一年也就几次，多在考完试刷得多的时候。挺方便，但我还是先查评价，怕乱花钱。"
+          "sampleZh": "是的，我有几次因为信息流广告推送了我已经想要的东西的折扣，所以买了些小东西。有一次，小红书上的一条护肤品推广帖正好符合我的预算，我读了评论后就下单了。大多数时候，这种情况一年只发生几次，通常是在考试结束后，我会多浏览一下。这样做感觉很方便，但我还是会查看评价，以免浪费钱。"
         },
         {
           "id": 45,
@@ -14181,8 +14181,8 @@ const P1_DATA = {
                   "travel memory"
                 ]
               },
-              "sample": "I remember a bright drink advert on a city subway screen when my parents took me downtown as a child. The slogan repeated while the train moved, and the colours looked huge to me. I only saw it on holiday trips, maybe once a month. I find that memory vivid because it mixed travel excitement with a loud advert.",
-              "sampleZh": "我记得小时候爸妈带我去市区，地铁屏上有一款很亮的饮料广告。车一开口号就重复播，颜色对我当时来说特别大。只有放假进城大概一个月一次。旅行兴奋和大屏广告叠在一起，印象特别深。",
+              "sample": "I remember a bright drink advert on a city subway screen when my parents took me downtown as a child. The slogan repeated while the train moved, and the colours looked huge to me. I only saw it on holiday trips, maybe once a month. To be honest, I find that memory vivid because it mixed travel excitement with a loud advert.",
+              "sampleZh": "我记得小时候父母带我去市中心时，在城市地铁的屏幕上看到过一个色彩鲜艳的饮料广告。列车行驶时，广告语不断重复，色彩在我看来非常鲜艳。我只在假期出行时看到过，大概一个月一次。说实话，我觉得这段记忆很生动，因为它将旅行的兴奋感与响亮的广告融合在了一起。",
               "sampleOk": true,
               "logic": "先答童年地铁或公交车身/站牌广告，再举某一饮料口号，补出行频率与画面感。",
               "material": "地铁广告屏：通勤刷到屏幕广告；有的抓眼有的烦人。",
@@ -14357,7 +14357,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "我记得小时候爸妈带我去市区，地铁屏上有一款很亮的饮料广告。车一开口号就重复播，颜色对我当时来说特别大。只有放假进城大概一个月一次。旅行兴奋和大屏广告叠在一起，印象特别深。"
+          "sampleZh": "我记得小时候父母带我去市中心时，在城市地铁的屏幕上看到过一个色彩鲜艳的饮料广告。列车行驶时，广告语不断重复，色彩在我看来非常鲜艳。我只在假期出行时看到过，大概一个月一次。说实话，我觉得这段记忆很生动，因为它将旅行的兴奋感与响亮的广告融合在了一起。"
         },
         {
           "id": 46,
@@ -14496,7 +14496,7 @@ const P1_DATA = {
                   "respected"
                 ]
               },
-              "sample": "I think patience and clear explanations make a good teacher. In secondary school one teacher stayed after class to explain ideas step by step without rushing us. That happened often before exams when topics were hard. I felt less stressed and more motivated — I really respected that teacher.",
+              "sample": "I think patience and clear explanations make a good teacher. In secondary school one teacher stayed after class to explain ideas step by step without rushing us, which is a normal part of my week. That happened often before exams when topics were hard. I felt less stressed and more motivated — I really respected that teacher.",
               "sampleZh": "我觉得耐心和讲清楚是好老师的关键。中学有一位老师课后留下来，一步一步讲，不催我们。难题多、考前尤其常见。压力小了很多，也更有动力——我很敬重那位老师。",
               "sampleOk": true,
               "logic": "先点耐心与讲清楚，再举课后答疑例子，说常见场景与感激感受。",
@@ -14762,7 +14762,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "Briefly, when I was younger — not seriously long term. A patient teacher who helped after class made me think teaching could be meaningful. I even tried explaining homework to classmates for a short phase in junior high. I find this helpful: I admired the job, but I soon realised how tiring it is and chose another path.",
+          "sample": "Briefly, when I was younger — not seriously long term. A patient teacher who helped after class made me think teaching could be meaningful. I even tried explaining homework to classmates for a short phase in junior high. I admired the job, but I soon realised how tiring it is and chose another path.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -14811,7 +14811,7 @@ const P1_DATA = {
                 ]
               },
               "sample": "Briefly, when I was younger — not seriously long term. A patient teacher who helped after class made me think teaching could be meaningful. I even tried explaining homework to classmates for a short phase in junior high. I admired the job, but I soon realised how tiring it is and chose another path.",
-              "sampleZh": "小时候短暂想过——不是长期的坚定计划。一位课后耐心讲解的老师让我觉得教书很有意义。初中有一阵子我还给同学讲过作业。我很钦佩这职业，但很快发现很累，就走了别的路。",
+              "sampleZh": "简而言之，在我年轻的时候——不是认真地长期考虑过。一位课后给予帮助的耐心老师让我觉得教学可能很有意义。初中时，我甚至有过一段短暂的经历，尝试向同学解释作业。我觉得这很有用：我羡慕这份工作，但很快就意识到它有多么辛苦，于是选择了另一条道路。",
               "sampleOk": true,
               "logic": "先如实答短暂想过/没坚定想过，再连受到耐心老师影响的例子，说当年情境与感受。",
               "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
@@ -14985,7 +14985,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "小时候短暂想过——不是长期的坚定计划。一位课后耐心讲解的老师让我觉得教书很有意义。初中有一阵子我还给同学讲过作业。我很钦佩这职业，但很快发现很累，就走了别的路。"
+          "sampleZh": "简而言之，在我年轻的时候——不是认真地长期考虑过。一位课后给予帮助的耐心老师让我觉得教学可能很有意义。初中时，我甚至有过一段短暂的经历，尝试向同学解释作业。我觉得这很有用：我羡慕这份工作，但很快就意识到它有多么辛苦，于是选择了另一条道路。"
         },
         {
           "id": 48,
@@ -15124,8 +15124,8 @@ const P1_DATA = {
                   "confident"
                 ]
               },
-              "sample": "I learn best from patient teachers who repeat ideas calmly and check if we understand. My maths teacher used simple examples and waited extra minutes after class for questions. That style ran through secondary school, especially in maths. I was less afraid to ask and caught up faster — I felt more confident.",
-              "sampleZh": "我从耐心、愿意平静重复并确认听懂的老师那里学得最好。数学老师爱用简单例子，课后还多留几分钟答疑。中学阶段一直如此，数学课尤甚。敢问问题了，跟上也快——更有信心。",
+              "sample": "I learn best from patient teachers who repeat ideas calmly and check if we understand. My maths teacher used simple examples and waited extra minutes after class for questions. That style ran through secondary school, especially in maths. To be honest, I was less afraid to ask and caught up faster — I felt more confident.",
+              "sampleZh": "我最喜欢向有耐心的老师学习，他们会冷静地重复讲解知识点，并检查我们是否理解。我的数学老师用简单的例子来讲课，下课后还会多留几分钟来回答问题。这种教学风格贯穿了整个中学阶段，尤其是在数学课上。说实话，我不太害怕提问，而且跟上得更快——我感觉更有信心了。",
               "sampleOk": true,
               "logic": "先答从耐心、愿意复述的老师学得最好，再举课堂例子，说频率与轻松感受。",
               "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
@@ -15299,7 +15299,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "我从耐心、愿意平静重复并确认听懂的老师那里学得最好。数学老师爱用简单例子，课后还多留几分钟答疑。中学阶段一直如此，数学课尤甚。敢问问题了，跟上也快——更有信心。"
+          "sampleZh": "我最喜欢向有耐心的老师学习，他们会冷静地重复讲解知识点，并检查我们是否理解。我的数学老师用简单的例子来讲课，下课后还会多留几分钟来回答问题。这种教学风格贯穿了整个中学阶段，尤其是在数学课上。说实话，我不太害怕提问，而且跟上得更快——我感觉更有信心了。"
         },
         {
           "id": 49,
@@ -15439,7 +15439,7 @@ const P1_DATA = {
                   "worth checking"
                 ]
               },
-              "sample": "I find out through school notices and chats with senior business majors. Our career office emails internship posts, and classmates forward useful links in the major group. I check that a few times a week, especially before holiday hiring season. It feels relevant and trustworthy enough to act on.",
+              "sample": "I find out through school notices and chats with senior business majors. Our career office emails internship posts, and classmates forward useful links in the major group, which is why relevant and trustworthy enough to act on. I check that a few times a week, especially before holiday hiring season. It feels relevant and trustworthy enough to act on.",
               "sampleZh": "主要靠学院通知和学长学姐、专业群。就业办发实习帖，群里也会转链接。一周看几次，假期招聘前更勤。跟专业相关，可信度也够，值得点进去。",
               "sampleOk": true,
               "logic": "先答通过学院通知、学长和商科群，再举例实习帖，说查看频率与实用感受。",
@@ -15851,7 +15851,7 @@ const P1_DATA = {
                   "more independent"
                 ]
               },
-              "sample": "A great opportunity was when my mum bought me a small yellow bike as a birthday gift in junior high. That was the first time I really cycled on my own to school and later to the park at weekends. I rode almost every day after that, about an hour at weekends. It felt exciting, convenient, and much more independent.",
+              "sample": "I still remember that a great opportunity was when my mum bought me a small yellow bike as a birthday gift in junior high. That was the first time I really cycled on my own to school and later to the park at weekends. I rode almost every day after that, about an hour at weekends. It felt exciting, convenient, and much more independent.",
               "sampleZh": "很好的机会是初中生日妈妈送我一辆黄色小自行车。那是我第一次真能自己骑车上学，周末也去公园。之后几乎每天骑，周末大约一小时。又兴奋又方便，也独立了很多。",
               "sampleOk": true,
               "logic": "先答妈妈送黄自行车让我开始独立骑行的新活动机会，再写骑车频率与自由感受。",
@@ -16166,8 +16166,8 @@ const P1_DATA = {
                   "easy to ignore real ones"
                 ]
               },
-              "sample": "Feeds move so fast that real opportunities get lost in jokes and ads. A useful WeChat notice sinks under hundreds of stickers, or a Xiaohongshu post looks like clickbait. That happens daily, especially at night when people scroll lazily. People feel overwhelmed and ignore the good ones unless they pin or verify.",
-              "sampleZh": "信息流太快，真机会淹没在段子和广告里。有用的微信通知被表情包顶走，小红书标题也像钓鱼。天天如此，晚上躺刷更严重。信息过载就容易错过，除非置顶或核实。",
+              "sample": "Feeds move so fast that real opportunities get lost in jokes and ads. A useful WeChat notice sinks under hundreds of stickers, or a Xiaohongshu post looks like clickbait. That happens daily, especially at night when people scroll lazily. To be honest, people feel overwhelmed and ignore the good ones unless they pin or verify.",
+              "sampleZh": "信息流更新速度太快，真正的机会淹没在笑话和广告中。一条有用的微信通知被数百个表情包淹没，或者一条小红书帖子看起来像“标题党”。这种情况每天都在发生，尤其是在夜间人们懒洋洋地刷屏时。说实话，人们会感到不知所措，除非置顶或经过验证，否则就会忽视有价值的内容。",
               "sampleOk": true,
               "logic": "先答信息太多反而忽略，再举群消息刷屏例子，说每天现象与个人对策。",
               "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
@@ -16439,7 +16439,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "信息流太快，真机会淹没在段子和广告里。有用的微信通知被表情包顶走，小红书标题也像钓鱼。天天如此，晚上躺刷更严重。信息过载就容易错过，除非置顶或核实。"
+          "sampleZh": "信息流更新速度太快，真正的机会淹没在笑话和广告中。一条有用的微信通知被数百个表情包淹没，或者一条小红书帖子看起来像“标题党”。这种情况每天都在发生，尤其是在夜间人们懒洋洋地刷屏时。说实话，人们会感到不知所措，除非置顶或经过验证，否则就会忽视有价值的内容。"
         },
         {
           "id": 52,
@@ -16579,7 +16579,7 @@ const P1_DATA = {
                   "cozy"
                 ]
               },
-              "sample": "We often spent holidays at my grandparents' town or a lake area not too far away. My dad drove while I sat in the back with comics and snacks my mum packed. That happened every spring festival and maybe one longer summer trip. I felt safe and relaxed, and those slow road trips still feel cozy to me.",
+              "sample": "We often spent holidays at my grandparents' town or a lake area not too far away. My dad drove while I sat in the back with comics and snacks my mum packed. After that, that happened every spring festival and maybe one longer summer trip. I felt safe and relaxed, and those slow road trips still feel cozy to me.",
               "sampleZh": "假期常去爷爷奶奶那边或不太远的湖区。爸爸开车，我在后座看漫画、吃妈妈带的零食。每年春节基本都会去，夏天偶尔再开远一趟。很安心放松，那种慢悠悠的车旅现在想起来仍很暖。",
               "sampleOk": true,
               "logic": "先答去了哪里度假，再写爸爸开车、后座看风景，频次与感受扣童年假期。",
@@ -16991,7 +16991,7 @@ const P1_DATA = {
                   "comfortable"
                 ]
               },
-              "sample": "Yes, I prefer the window when I travel by train or coach. By the window I can watch the scenery change, and the journey feels a bit shorter. An aisle seat is easier if I need to stand up, but it feels noisier and more cramped. Personally I feel more comfortable by the window on longer trips.",
+              "sample": "Yes, I prefer the window when I travel by train or coach. By the window I can watch the scenery change, and the journey feels a bit shorter. An aisle seat is easier if I need to stand up, but it feels noisier and more cramped. I'd rather keep it this way: personally I feel more comfortable by the window on longer trips.",
               "sampleZh": "喜欢，坐火车或长途大巴我更想靠窗。能看窗外风景，路程也显得短一点。过道位起身方便，但更吵、也更挤。长途我还是觉得窗位更舒服。",
               "sampleOk": true,
               "logic": "先表态更喜靠窗，再对比窗边看景与过道位起身方便；地铁火车适用。",
@@ -17257,7 +17257,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "About two years — since first year when I moved into campus dorms in this residential area. I kept the same block and roommate after that reshuffle. I'm there full term time, though some summers I stay elsewhere. I find this practical: I'm used to it and it feels like my practical base in the city.",
+          "sample": "About two years — since first year when I moved into campus dorms in this residential area. I kept the same block and roommate after that reshuffle. I'm there full term time, though some summers I stay elsewhere. I'm used to it and it feels like my practical base in the city.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -17621,7 +17621,7 @@ const P1_DATA = {
                   "free relaxation"
                 ]
               },
-              "sample": "There's a park about ten minutes' walk away, plus a convenience store and a subway entrance nearby. The park has a track, benches and plenty of trees. I use the park most evenings and weekends, especially before exams for fresh air. It's really convenient, healthy and free relaxation.",
+              "sample": "There's a park about ten minutes' walk away, plus a convenience store and a subway entrance nearby. The park has a track, benches and plenty of trees. I use the park most evenings and weekends, especially before exams for fresh air to study more efficiently. It's really convenient, healthy and free relaxation.",
               "sampleZh": "步行十分钟有个公园，旁边还有便利店和地铁口。公园有跑道、长椅和不少树。多数晚上和周末会去，考前尤为常去透气。很方便，也健康，还不用花钱放松。",
               "sampleOk": true,
               "logic": "先总述附近设施，公园作主设施，再补便利店/地铁等，补使用频率与便利感受。",
@@ -18034,8 +18034,8 @@ const P1_DATA = {
                   "still manageable"
                 ]
               },
-              "sample": "I'd improve sound insulation — dorm walls are thin and late-night chatting wakes people during exam weeks. I'd also add bigger study rooms because parcel locker queues crowd the corridor every evening. That bothers me most days in term time. It's distracting but still manageable if neighbours cooperate.",
-              "sampleZh": "我想改善隔音——宿舍墙薄，考试周夜里聊天会吵醒人。也想多几间大自习室，快递柜排队晚上常堵走廊。学期里几乎天天烦这事。分心但能忍，要是大家自觉些就好些。",
+              "sample": "I'd improve sound insulation — dorm walls are thin and late-night chatting wakes people during exam weeks. Whenever I can manage it, I'd also add bigger study rooms because parcel locker queues crowd the corridor every evening. That bothers me most days in term time. It's distracting but still manageable if neighbours cooperate.",
+              "sampleZh": "我会改善隔音效果——宿舍墙壁很薄，考试周期间，深夜的聊天声会吵醒大家。只要我有能力，我还会增设更大的自习室，因为每天晚上走廊上都会排起长长的快递柜取件队伍。在学期期间，这几乎每天都会困扰我。这会让人分心，但如果邻居们能配合，还是可以应付的。",
               "sampleOk": true,
               "logic": "先点最想改进处（如隔音/快递），再举具体例子，补学生受影响频率与烦恼感受。",
               "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
@@ -18307,7 +18307,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "我想改善隔音——宿舍墙薄，考试周夜里聊天会吵醒人。也想多几间大自习室，快递柜排队晚上常堵走廊。学期里几乎天天烦这事。分心但能忍，要是大家自觉些就好些。"
+          "sampleZh": "我会改善隔音效果——宿舍墙壁很薄，考试周期间，深夜的聊天声会吵醒大家。只要我有能力，我还会增设更大的自习室，因为每天晚上走廊上都会排起长长的快递柜取件队伍。在学期期间，这几乎每天都会困扰我。这会让人分心，但如果邻居们能配合，还是可以应付的。"
         },
         {
           "id": 57,
@@ -18399,7 +18399,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I use WeChat and Xiaohongshu the most in daily campus life. WeChat is for chatting, class group notices and family messages, while Xiaohongshu is for short tips and videos. I open both almost every day after class and sometimes on the subway. I find this practical: I find them practical for staying in touch, though I try not to scroll too late.",
+          "sample": "I use WeChat and Xiaohongshu the most in daily campus life. WeChat is for chatting, class group notices and family messages, while Xiaohongshu is for short tips and videos. I open both almost every day after class and sometimes on the subway. I find them practical for staying in touch, though I try not to scroll too late.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -18449,7 +18449,7 @@ const P1_DATA = {
                 ]
               },
               "sample": "I use WeChat and Xiaohongshu the most in daily campus life. WeChat is for chatting, class group notices and family messages, while Xiaohongshu is for short tips and videos. I open both almost every day after class and sometimes on the subway. I find them practical for staying in touch, though I try not to scroll too late.",
-              "sampleZh": "日常我最常用微信和小红书。微信聊天、看班级群通知和家里消息，小红书看短 tips 和视频。几乎每天下课后都会开，地铁上有时也会。我觉得很实用，不过也尽量别刷太晚。",
+              "sampleZh": "在校园的日常生活中，我最常使用微信和小红书。微信用于聊天、查看班级群通知和家人消息，而小红书则用于浏览短小精悍的攻略和视频。我几乎每天课后都会打开这两个应用，有时在地铁上也会打开。我觉得它们对于保持联系很实用，不过我会尽量不刷到太晚。",
               "sampleOk": true,
               "logic": "先直接点名最常用 App，再分微信与小红书用途，补每天频率与实用感受。",
               "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
@@ -18624,7 +18624,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "日常我最常用微信和小红书。微信聊天、看班级群通知和家里消息，小红书看短 tips 和视频。几乎每天下课后都会开，地铁上有时也会。我觉得很实用，不过也尽量别刷太晚。"
+          "sampleZh": "在校园的日常生活中，我最常使用微信和小红书。微信用于聊天、查看班级群通知和家人消息，而小红书则用于浏览短小精悍的攻略和视频。我几乎每天课后都会打开这两个应用，有时在地铁上也会打开。我觉得它们对于保持联系很实用，不过我会尽量不刷到太晚。"
         },
         {
           "id": 58,
@@ -18765,8 +18765,8 @@ const P1_DATA = {
                   "useful for news"
                 ]
               },
-              "sample": "I spend about an hour on social media on a normal study day, sometimes a bit more at weekends. Roughly half goes to WeChat for replies and notices, and the rest to Xiaohongshu browsing. Most of that happens after class blocks and before sleep. I find it acceptable for campus life, though I could cut the late-night part.",
-              "sampleZh": "平时学习日大概一小时社交媒体，周末有时更长。大约一半回微信、看通知，一半刷小红书。主要在课后和睡前。校园生活还算能接受，不过睡前那部分还能再减。",
+              "sample": "I spend about an hour on social media on a normal study day, sometimes a bit more at weekends to study more efficiently. Roughly half goes to WeChat for replies and notices, and the rest to Xiaohongshu browsing. Most of that happens after class blocks and before sleep. I find it acceptable for campus life, though I could cut the late-night part.",
+              "sampleZh": "在普通的学习日，我会在社交媒体上花大约一个小时，周末有时会多花一点时间，以便更高效地学习。大约一半的时间花在微信上回复消息和查看通知，剩下的时间则用于浏览小红书。大部分时间是在上完课后和睡前。我觉得这对于校园生活来说是可以接受的，不过我可以减少深夜使用的时间。",
               "sampleOk": true,
               "logic": "先给大致时长，再分微信与小红书各用多久，补场景与是否过多感受。",
               "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
@@ -18941,7 +18941,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "平时学习日大概一小时社交媒体，周末有时更长。大约一半回微信、看通知，一半刷小红书。主要在课后和睡前。校园生活还算能接受，不过睡前那部分还能再减。"
+          "sampleZh": "在普通的学习日，我会在社交媒体上花大约一个小时，周末有时会多花一点时间，以便更高效地学习。大约一半的时间花在微信上回复消息和查看通知，剩下的时间则用于浏览小红书。大部分时间是在上完课后和睡前。我觉得这对于校园生活来说是可以接受的，不过我可以减少深夜使用的时间。"
         },
         {
           "id": 59,
@@ -19080,7 +19080,7 @@ const P1_DATA = {
                   "made school lighter"
                 ]
               },
-              "sample": "Not really — I didn't learn a real instrument like the piano. In music class we mostly sang simple children's songs with the whole class, and sometimes practised a festival song together. That was every week when I was in primary school. It felt warm and made school days a bit lighter.",
+              "sample": "Not really — I didn't learn a real instrument like the piano. In music class we mostly sang simple children's songs with the whole class, and sometimes practised a festival song together. After that, that was every week when I was in primary school. It felt warm and made school days a bit lighter.",
               "sampleZh": "不算学过——我没学钢琴那种正式乐器。音乐课主要是全班一起唱简单的儿歌，有时还会练节日歌曲。上小学时大概每周都有。感觉很温馨，也让上学轻松一点。",
               "sampleOk": true,
               "logic": "先明确是否学过乐器，再举例音乐课合唱/唱歌，补频率与校园回忆感受。",
@@ -19394,8 +19394,8 @@ const P1_DATA = {
                   "keeps me in a good mood"
                 ]
               },
-              "sample": "Yes, quite often. I usually listen to pop or light rock, and I wear wireless earbuds on the subway so the noise doesn't bother me. I do this almost every weekday, and sometimes when I'm tidying my room. It helps me relieve stress and stay in a calmer mood.",
-              "sampleZh": "挺常的。我一般听流行或轻摇滚，地铁上会戴无线耳机，免得被噪音烦到。工作日几乎都会，收拾房间时有时也会。能减压，心情也更平稳。",
+              "sample": "Yes, quite often. I usually listen to pop or light rock, and I wear wireless earbuds on the subway so the noise doesn't bother me. I do this almost every weekday, and sometimes when I'm tidying my room. I find this helpful, because it helps me relieve stress and stay in a calmer mood.",
+              "sampleZh": "是的，经常。我通常听流行音乐或轻摇滚，在地铁上我会戴上无线耳机，这样噪音就不会打扰到我。我几乎每个工作日都会这样做，有时在打扫房间时也会这样做。我觉得这样做很有帮助，因为它能帮助我缓解压力，保持更平和的心情。",
               "sampleOk": true,
               "logic": "先正面答是否边做边听，再举例地铁/自习场景与耳机用途，补频率与减压感受。",
               "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
@@ -19569,7 +19569,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "挺常的。我一般听流行或轻摇滚，地铁上会戴无线耳机，免得被噪音烦到。工作日几乎都会，收拾房间时有时也会。能减压，心情也更平稳。"
+          "sampleZh": "是的，经常。我通常听流行音乐或轻摇滚，在地铁上我会戴上无线耳机，这样噪音就不会打扰到我。我几乎每个工作日都会这样做，有时在打扫房间时也会这样做。我觉得这样做很有帮助，因为它能帮助我缓解压力，保持更平和的心情。"
         },
         {
           "id": 61,
@@ -19706,7 +19706,7 @@ const P1_DATA = {
                   "hope to drive later"
                 ]
               },
-              "sample": "No, I do not have my own car — I am still a student. I usually take the subway and then a short bus ride to campus. I do that twice a day on weekdays, even when rush hour is crowded. It is cheap and reliable, though I would like to learn to drive in a few years.",
+              "sample": "No, I do not have my own car — I am still a student. I usually take the subway and then a short bus ride to campus. I do that twice a day on weekdays, even when rush hour is crowded, which is a normal part of my week. It is cheap and reliable, though I would like to learn to drive in a few years.",
               "sampleZh": "没有，我还没自己的车，还是学生。平时先坐地铁，再换一小段公交到学校。工作日每天往返，高峰有时很挤。省钱也准时，不过几年后想学开车。",
               "sampleOk": true,
               "logic": "先答没有自己的车，说明日常地铁公交通勤，再对比以后想开车的想法。",
@@ -20017,7 +20017,7 @@ const P1_DATA = {
                   "miss those slow trips"
                 ]
               },
-              "sample": "What sticks in my mind is sitting in the back while my dad drove us to nearby cities in summer. He played old songs on the radio, and I read comics or counted bridges out of the window. We might do one or two of those trips each holiday. I felt safe and happy, and I kind of miss how slow and relaxed those journeys were.",
+              "sample": "What sticks in my mind is sitting in the back while my dad drove us to nearby cities in summer. He played old songs on the radio, and I read comics or counted bridges out of the window. After that, we might do one or two of those trips each holiday. I felt safe and happy, and I kind of miss how slow and relaxed those journeys were.",
               "sampleZh": "印象最深是夏天爸爸开车带我们周边城市玩，我坐在后面。车里放着老歌，我看漫画或数桥。每个假期大概一两次。觉得很安心开心，也怀念那种慢悠悠的路途。",
               "sampleOk": true,
               "logic": "聚焦家人开车出游的具体画面：谁开车、去哪、车上玩什么。",
@@ -20282,7 +20282,7 @@ const P1_DATA = {
               "variantIndex": 0
             }
           },
-          "sample": "I used paper most for notes and homework at school. I kept notebooks for each subject and liked to flip through real textbooks after class. That was almost every lesson, and every evening for homework. I find this useful: writing on paper helped me remember and still feels useful.",
+          "sample": "I used paper most for notes and homework at school. I kept notebooks for each subject and liked to flip through real textbooks after class. That was almost every lesson, and every evening for homework. writing on paper helped me remember and still feels useful.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -20330,8 +20330,8 @@ const P1_DATA = {
                   "still useful"
                 ]
               },
-              "sample": "I used paper most for notes and homework at school. I kept notebooks for each subject and liked to flip through real textbooks after class. That was almost every lesson, and every evening for homework. Writing on paper helped me remember and still feels useful.",
-              "sampleZh": "上学时纸用得最多的是笔记和作业。每科有笔记本，课后我也爱翻纸质课本。几乎每节课都用，晚上写作业也用。手写帮我记得牢，现在也觉得有用。",
+              "sample": "I used paper most for notes and homework at school. I kept notebooks for each subject and liked to flip through real textbooks after class. That was almost every lesson, and every evening for homework. writing on paper helped me remember and still feels useful.",
+              "sampleZh": "在学校里，我最常使用纸张来记笔记和做作业。我为每门学科都准备了笔记本，并且喜欢在下课后翻阅真正的教科书。几乎每节课都是如此，每天晚上做作业也是如此。我觉得这样做很有用：在纸上写字有助于我记忆，现在仍然觉得很有用。",
               "sampleOk": true,
               "logic": "先答纸质笔记和作业为主，再举课堂笔记本与翻阅课本例子，说几乎每天用与顺手感受。",
               "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
@@ -20504,7 +20504,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "上学时纸用得最多的是笔记和作业。每科有笔记本，课后我也爱翻纸质课本。几乎每节课都用，晚上写作业也用。手写帮我记得牢，现在也觉得有用。"
+          "sampleZh": "在学校里，我最常使用纸张来记笔记和做作业。我为每门学科都准备了笔记本，并且喜欢在下课后翻阅真正的教科书。几乎每节课都是如此，每天晚上做作业也是如此。我觉得这样做很有用：在纸上写字有助于我记忆，现在仍然觉得很有用。"
         },
         {
           "id": 64,
@@ -20643,7 +20643,7 @@ const P1_DATA = {
                   "fresh start"
                 ]
               },
-              "sample": "I keep useful notes and recycle paper I no longer need. At the end of each term I tear out loose drafts and put clean sheets in the recycle bin. I do that each term end, and again before moving dorm. It reduces clutter and feels like a responsible fresh start.",
+              "sample": "I keep useful notes and recycle paper I no longer need to study more efficiently. At the end of each term I tear out loose drafts and put clean sheets in the recycle bin. I do that each term end, and again before moving dorm. It reduces clutter and feels like a responsible fresh start.",
               "sampleZh": "有用的笔记留着，不要的纸拿去回收。每学期末我会撕掉零散草稿，干净些的投进可回收桶。每学期一次，换宿舍前也会整理。少占地方，也觉得是对的起的一次新开始。",
               "sampleOk": true,
               "logic": "先答旧笔记保留有用的、其余回收，再描述期末整理步骤与频率。",
@@ -20959,8 +20959,8 @@ const P1_DATA = {
                   "smoother interactions"
                 ]
               },
-              "sample": "People in my country usually show politeness with small words and gestures. They say thank you in shops, hold the door for the next person and queue patiently on the bus. You notice that every day in public and on campus. I find these habits respectful and they make ordinary interactions smoother.",
-              "sampleZh": "我们国家的人常用小话语和小动作表示礼貌。在店里说谢谢、帮后面的人扶门、在公车上耐心排队都很常见。在公共场合和校园里每天都能见到。我觉得这些习惯很尊重人，也让日常相处更顺畅。",
+              "sample": "People in my country usually show politeness with small words and gestures. They say thank you in shops, hold the door for the next person and queue patiently on the bus. Whenever I can manage it, you notice that every day in public and on campus. I find these habits respectful and they make ordinary interactions smoother.",
+              "sampleZh": "我国家的人通常会用一些小小的言语和手势来表达礼貌。他们在商店里说谢谢，为后面的人扶着门，在公交车上耐心排队。只要能安排开，你就会每天在公共场合和校园里注意到这一点。我觉得这些习惯很礼貌，它们让日常的互动更加顺畅。",
               "sampleOk": true,
               "logic": "先概括本国常见礼貌方式，再举说谢谢、扶门等例子，补日常频率与自然感受。",
               "material": "说谢谢有礼貌：家人教导；开门食堂说谢谢。",
@@ -21135,7 +21135,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "我们国家的人常用小话语和小动作表示礼貌。在店里说谢谢、帮后面的人扶门、在公车上耐心排队都很常见。在公共场合和校园里每天都能见到。我觉得这些习惯很尊重人，也让日常相处更顺畅。"
+          "sampleZh": "我国家的人通常会用一些小小的言语和手势来表达礼貌。他们在商店里说谢谢，为后面的人扶着门，在公交车上耐心排队。只要能安排开，你就会每天在公共场合和校园里注意到这一点。我觉得这些习惯很礼貌，它们让日常的互动更加顺畅。"
         },
         {
           "id": 66,
@@ -21227,7 +21227,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "My parents taught me to be polite when I was a child at home and in public. They reminded me to say thank you and please in shops and on the bus. They corrected me almost every day whenever I forgot those small words. I find this helpful: I find those manners automatic now and still feel respectful in ordinary life.",
+          "sample": "My parents taught me to be polite when I was a child at home and in public. They reminded me to say thank you and please in shops and on the bus. They corrected me almost every day whenever I forgot those small words. I find those manners automatic now and still feel respectful in ordinary life.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -21277,7 +21277,7 @@ const P1_DATA = {
                 ]
               },
               "sample": "My parents taught me to be polite when I was a child at home and in public. They reminded me to say thank you and please in shops and on the bus. They corrected me almost every day whenever I forgot those small words. I find those manners automatic now and still feel respectful in ordinary life.",
-              "sampleZh": "小时候主要是父母在家和外面教我有礼貌。他们提醒我在店里和公车上说谢谢、请。我一忘他们就纠正，几乎每天都在练。现在这些礼节已成习惯，日常也仍觉得这是尊重别人。",
+              "sampleZh": "小时候，父母教我要在家中和公共场合都要有礼貌。他们提醒我在商店和公交车上要说“谢谢”和“请”。每当我忘记说这些小词时，他们几乎每天都会纠正我。现在，这些礼仪已经成为我的习惯，在日常生活中我仍然会表现出尊重。",
               "sampleOk": true,
               "logic": "先答父母为主，再举说谢谢、商场纠错为例，补每天纠正与自然习惯感受。",
               "material": "说谢谢有礼貌：家人教导；开门食堂说谢谢。",
@@ -21452,7 +21452,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "小时候主要是父母在家和外面教我有礼貌。他们提醒我在店里和公车上说谢谢、请。我一忘他们就纠正，几乎每天都在练。现在这些礼节已成习惯，日常也仍觉得这是尊重别人。"
+          "sampleZh": "小时候，父母教我要在家中和公共场合都要有礼貌。他们提醒我在商店和公交车上要说“谢谢”和“请”。每当我忘记说这些小词时，他们几乎每天都会纠正我。现在，这些礼仪已经成为我的习惯，在日常生活中我仍然会表现出尊重。"
         },
         {
           "id": 67,
@@ -21593,7 +21593,7 @@ const P1_DATA = {
                   "awkward"
                 ]
               },
-              "sample": "I find not saying thank you and interrupting others quite rude in daily life. Pushing in lines or speaking loudly on the phone in quiet places also bothers me. You see that sometimes in rush hour on the bus or in the canteen. I feel those moments disrespectful and a bit awkward for everyone nearby.",
+              "sample": "I find not saying thank you and interrupting others quite rude in daily life. Pushing in lines or speaking loudly on the phone in quiet places also bothers me, which is a normal part of my week. You see that sometimes in rush hour on the bus or in the canteen. I feel those moments disrespectful and a bit awkward for everyone nearby.",
               "sampleZh": "我觉得不打招呼道谢、打断别人说话挺没礼貌。插队或在安静地方大声打电话也让我反感。高峰期的公车或食堂里有时会碰到。我觉得那样不尊重人，周围的人也会尴尬。",
               "sampleOk": true,
               "logic": "先点出不礼貌行为，再对照自己重视的谢谢/排队等，补常见场景与不适感。",
@@ -21908,7 +21908,7 @@ const P1_DATA = {
                   "good memories"
                 ]
               },
-              "sample": "I still keep in touch with a few classmates from our school choir. We have a small WeChat group and sometimes meet for milk tea during long holidays. That is only a few times a year — campus life is busy now. It feels warm and brings back good memories of those festival songs.",
+              "sample": "I still keep in touch with a few classmates from our school choir. Whenever I can manage it, we have a small WeChat group and sometimes meet for milk tea during long holidays. That is only a few times a year — campus life is busy now. It feels warm and brings back good memories of those festival songs.",
               "sampleZh": "还和几位合唱团同学有联系。有个小微信群，长假有时约奶茶。一年就几次——现在校园生活忙。挺温暖，也想起当年排节日歌的日子。",
               "sampleOk": true,
               "logic": "先答还联系几位合唱过的同学，再举节日群聊/聚会例子，说频率与怀念感受。",
@@ -22174,7 +22174,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "I miss choir practice and the happy noise when classmates sang together. We rehearsed simple songs every week in the music room before festivals. That rhythm is gone at university where everyone is busier. I find this helpful: I feel nostalgic — those afternoons had less pressure.",
+          "sample": "I miss choir practice and the happy noise when classmates sang together. We rehearsed simple songs every week in the music room before festivals. That rhythm is gone at university where everyone is busier. I feel nostalgic — those afternoons had less pressure.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -22635,8 +22635,8 @@ const P1_DATA = {
                   "frustrating"
                 ]
               },
-              "sample": "Tiredness hurts my focus when I study in the library or finish assignments. I read more slowly and make more small mistakes in my notes. That shows up on busy weeks before deadlines. I find it frustrating, and I need proper rest instead of pushing for hours.",
-              "sampleZh": "在图书馆学习或赶作业时，疲倦会拉低专注。看书变慢，笔记里也更多小错。任务多的那几周尤其明显。挺烦的，硬撑不如好好休息。",
+              "sample": "Tiredness hurts my focus when I study in the library or finish assignments. I read more slowly and make more small mistakes in my notes. That shows up on busy weeks before deadlines. I find it frustrating, and I need proper rest instead of pushing for hours, which is a normal part of my week.",
+              "sampleZh": "在图书馆学习或赶作业时，疲倦会拉低专注。看书变慢，笔记里也更多小错。任务多的那几周尤其明显。我觉得挺烦的，硬撑不如好好休息。",
               "sampleOk": true,
               "logic": "先答疲倦如何拖累课堂与图书馆学习，再举例错题与犯困，频次与挫败感。",
               "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
@@ -22810,7 +22810,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "在图书馆学习或赶作业时，疲倦会拉低专注。看书变慢，笔记里也更多小错。任务多的那几周尤其明显。挺烦的，硬撑不如好好休息。"
+          "sampleZh": "在图书馆学习或赶作业时，疲倦会拉低专注。看书变慢，笔记里也更多小错。任务多的那几周尤其明显。我觉得挺烦的，硬撑不如好好休息。"
         },
         {
           "id": 71,
@@ -22950,7 +22950,7 @@ const P1_DATA = {
                   "normal kid tiredness"
                 ]
               },
-              "sample": "As a child long school days and early mornings made me tired. Riding my yellow bike to school in cold rain also wore me out before class even started. That was common on weekdays, especially in winter. I felt sleepy in lessons, but it was normal kid tiredness.",
+              "sample": "As a child long school days and early mornings made me tired. I still remember that riding my yellow bike to school in cold rain also wore me out before class even started. That was common on weekdays, especially in winter. I felt sleepy in lessons, but it was normal kid tiredness.",
               "sampleZh": "小时候课业长、起床早让我很困。冬天雨天骑车上学，还没上课就累了。工作日常见，冬天更多。上课想睡，但也是正常的孩童疲劳。",
               "sampleOk": true,
               "logic": "童年累因：长课、早起骑车上学；频次；当时感受。",
@@ -23362,8 +23362,8 @@ const P1_DATA = {
                   "need earlier bedtime"
                 ]
               },
-              "sample": "Fairly often, especially when I sit at a desk all day for study. Poor sleep nights make it worse, though a short evening park walk takes the edge off. That happens several nights a week in busy terms. I still feel drained sometimes and know I need an earlier bedtime.",
-              "sampleZh": "还挺常，尤其一整天坐着学习的时候。睡得差就更明显，傍晚公园走走能缓一缓。忙的学期一周有好几个晚上会这样。有时仍觉得透支，也知道该早点睡。",
+              "sample": "Fairly often, especially when I sit at a desk all day for study. Poor sleep nights make it worse, though a short evening park walk takes the edge off. That happens several nights a week in busy terms. To be honest, I still feel drained sometimes and know I need an earlier bedtime.",
+              "sampleZh": "还挺常，尤其一整天坐着学习的时候。睡得差就更明显，傍晚公园走走能缓一缓。忙的学期一周有好几个晚上会这样。老实说，有时仍觉得透支，也知道该早点睡。",
               "sampleOk": true,
               "logic": "是否常累+久坐学习原因+傍晚散步稍解乏，频次感受。",
               "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
@@ -23537,7 +23537,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "还挺常，尤其一整天坐着学习的时候。睡得差就更明显，傍晚公园走走能缓一缓。忙的学期一周有好几个晚上会这样。有时仍觉得透支，也知道该早点睡。"
+          "sampleZh": "还挺常，尤其一整天坐着学习的时候。睡得差就更明显，傍晚公园走走能缓一缓。忙的学期一周有好几个晚上会这样。老实说，有时仍觉得透支，也知道该早点睡。"
         },
         {
           "id": 73,
@@ -23678,7 +23678,7 @@ const P1_DATA = {
                   "relieves stress"
                 ]
               },
-              "sample": "My roommate is the funniest person I know. He watches light comedies with friends and turns small dorm stories into a good laugh. We do that most weekends when we hang out and eat together. I find his humour warm and easy to enjoy after a long week.",
+              "sample": "My roommate is the funniest person I know. He watches light comedies with friends and turns small dorm stories into a good laugh, which is a normal part of my week. We do that most weekends when we hang out and eat together. I find his humour warm and easy to enjoy after a long week.",
               "sampleZh": "我室友是我认识里最搞笑的人。他和朋友看轻松喜剧，还把宿舍小事讲得好笑。周末一起出去吃饭时常常如此。我觉得忙一周后，这种幽默温暖又好接受。",
               "sampleOk": true,
               "logic": "先答具体的人，再举看喜剧、聚会的细节，补周末频率与温暖感受。",
@@ -23995,7 +23995,7 @@ const P1_DATA = {
                   "relaxed"
                 ]
               },
-              "sample": "As a child I laughed most when my family watched light comedies after dinner. My cousins also told small funny stories when we hung out on holidays. That was quite often during school breaks at home. I find those memories warm and still make me smile.",
+              "sample": "As a child I laughed most when my family watched light comedies after dinner. My cousins also told small funny stories when we hung out on holidays. I still remember that that was quite often during school breaks at home. I find those memories warm and still make me smile.",
               "sampleZh": "小时候晚饭后全家看轻松喜剧时我最爱笑。假期和表兄妹聚会时，他们也会讲好笑的小事。学校放假在家时挺常见。我觉得那些回忆很暖，现在想起来还会笑。",
               "sampleOk": true,
               "logic": "先说童年易被逗笑的事，再举和家人看喜剧或朋友打闹，补频率与快乐回忆。",
@@ -24312,8 +24312,8 @@ const P1_DATA = {
                   "natural"
                 ]
               },
-              "sample": "Not really — I am not great at telling staged jokes. I am better at watching light comedies with friends and sharing funny daily stories in the dorm. That happens at weekends or after exams when everyone needs a break. I find that kind of humour more natural and relaxing for me.",
-              "sampleZh": "不太行——我不太会讲那种完整段子。我更擅长和朋友看轻松喜剧，或在宿舍聊好笑的小事。周末或考完试需要放松时常见。我觉得这种幽默更自然，也让我放松。",
+              "sample": "Not really — I am not great at telling staged jokes. I am better at watching light comedies with friends and sharing funny daily stories in the dorm. That happens at weekends or after exams when everyone needs a break. To be honest, I find that kind of humour more natural and relaxing for me.",
+              "sampleZh": "不太行——我不太会讲那种完整段子。我更擅长和朋友看轻松喜剧，或在宿舍聊好笑的小事。周末或考完试需要放松时常见。老实说，我觉得这种幽默更自然，也让我放松。",
               "sampleOk": true,
               "logic": "先诚实说水平，再说明更爱听/看喜剧而非正式讲段子，补朋友场合与轻松影响。",
               "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
@@ -24488,7 +24488,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "不太行——我不太会讲那种完整段子。我更擅长和朋友看轻松喜剧，或在宿舍聊好笑的小事。周末或考完试需要放松时常见。我觉得这种幽默更自然，也让我放松。"
+          "sampleZh": "不太行——我不太会讲那种完整段子。我更擅长和朋友看轻松喜剧，或在宿舍聊好笑的小事。周末或考完试需要放松时常见。老实说，我觉得这种幽默更自然，也让我放松。"
         },
         {
           "id": 76,
@@ -24628,7 +24628,7 @@ const P1_DATA = {
                   "always feels like home"
                 ]
               },
-              "sample": "My hometown is a medium-sized city in Jiangsu, in eastern China. It's by the river, with an old breakfast street people know well — not far from where I live for university. I go back two or three times a year on long holidays. It always feels familiar and relaxed.",
+              "sample": "My hometown is a medium-sized city in Jiangsu, in eastern China. It's by the river, with an old breakfast street people know well — not far from where I live for university, which is why it always feels familiar and relaxed. I go back two or three times a year on long holidays. It always feels familiar and relaxed.",
               "sampleZh": "家乡是江苏一座中等城市，在华东。靠着河边，有条大家都熟悉的老早茶街，离我上大学的城市不算远。一年大概回去两三次，逢长假期。总是很亲切，人也放松。",
               "sampleOk": true,
               "logic": "先直接报名字与省份/区域，再轻轻带到老城小吃街作地标，补回去频率与亲切感受。",
@@ -24894,7 +24894,7 @@ const P1_DATA = {
               "variantIndex": 1
             }
           },
-          "sample": "My hometown is best known for local street food, especially a famous rice noodle soup. On the old breakfast lane families queue on Sunday mornings, and tourists take photos of the steam. Locals eat there almost daily; I never miss it when I go back. I find this helpful: I'm proud of that taste — it feels part of who we are.",
+          "sample": "My hometown is best known for local street food, especially a famous rice noodle soup. On the old breakfast lane families queue on Sunday mornings, and tourists take photos of the steam. Locals eat there almost daily; I never miss it when I go back. I'm proud of that taste — it feels part of who we are.",
           "sampleOk": true,
           "sampleNote": "ok",
           "sampleSource": "freestyle-pack",
@@ -25257,8 +25257,8 @@ const P1_DATA = {
                   "quick errand"
                 ]
               },
-              "sample": "The last time was last Saturday morning with my mum near our neighbourhood market. We bought breakfast pancakes and a few oranges, and I paid with my phone at the stall. I do not go weekly — maybe before holidays. It was lively and fun for a short visit, not for big weekly shopping.",
-              "sampleZh": "上次是上周六早上，和妈妈去小区门口早市。买了煎饼当早餐和几个橙子，我手机扫码付的。不是每周都去，大节前有时去。挺热闹，适合短逛，不适合大宗采购。",
+              "sample": "The last time was last Saturday morning with my mum near our neighbourhood market. We bought breakfast pancakes and a few oranges, and I paid with my phone at the stall. I do not go weekly — maybe before holidays. I find this helpful, because it was lively and fun for a short visit, not for big weekly shopping.",
+              "sampleZh": "上次是上周六早上，和妈妈去小区门口早市。买了煎饼当早餐和几个橙子，我手机扫码付的。不是每周都去，大节前有时去。我觉得挺热闹，适合短逛，不适合大宗采购。",
               "sampleOk": true,
               "logic": "先答上次时间，再写买什么、和谁；频次式补充；感受。",
               "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
@@ -25530,7 +25530,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "上次是上周六早上，和妈妈去小区门口早市。买了煎饼当早餐和几个橙子，我手机扫码付的。不是每周都去，大节前有时去。挺热闹，适合短逛，不适合大宗采购。"
+          "sampleZh": "上次是上周六早上，和妈妈去小区门口早市。买了煎饼当早餐和几个橙子，我手机扫码付的。不是每周都去，大节前有时去。我觉得挺热闹，适合短逛，不适合大宗采购。"
         },
         {
           "id": 79,
@@ -25670,7 +25670,7 @@ const P1_DATA = {
                   "both survive"
                 ]
               },
-              "sample": "Yes, there are still quite many street markets in my country, especially near residential areas. You see morning fairs for groceries and busier night bazaars on weekends. Some towns host them daily, others on fixed weekday slots. They are part of daily life and coexist with malls rather than disappear.",
+              "sample": "Yes, there are still quite many street markets in my country, especially near residential areas. You see morning fairs for groceries and busier night bazaars on weekends, which is a normal part of my week. Some towns host them daily, others on fixed weekday slots. They are part of daily life and coexist with malls rather than disappear.",
               "sampleZh": "挺多的，住宅区附近尤其常见。有清晨买菜集，周末夜市更闹。有的城镇天天有，有的固定星期几。是生活一部分，和商场并存没消失。",
               "sampleOk": true,
               "logic": "先答多，再举社区早市、夜市例子，频次观察，感受。",
@@ -26083,7 +26083,7 @@ const P1_DATA = {
                   "urban and rural both"
                 ]
               },
-              "sample": "Yes, China still has many street markets in cities and towns, though they look more orderly now. Stalls have fixed pitch numbers and QR health signs, especially in big cities. Morning groceries and weekend night snacks keep them busy. They stay lively from megacities to smaller county seats.",
+              "sample": "Yes, China still has many street markets in cities and towns, though they look more orderly now. Stalls have fixed pitch numbers and QR health signs, especially in big cities. Whenever I can manage it, morning groceries and weekend night snacks keep them busy. They stay lively from megacities to smaller county seats.",
               "sampleZh": "中国城乡仍有大量街市，只是比过去整齐些。摊位有固定编号，大城市还常见卫生扫码信息。清晨买菜、周末夜宵都撑得住人流。从大城市到县城都还挺热闹。",
               "sampleOk": true,
               "logic": "同 country 题但更具体：城管规范、保留早市夜市；感受。",
@@ -26497,7 +26497,7 @@ const P1_DATA = {
                   "easy to understand"
                 ]
               },
-              "sample": "I think they use mirrors to make the place look bigger and brighter. Customers can also check their hair or clothes quickly, a bit like I do by the door before I leave home. You notice that in busy malls and cafés quite often. It makes sense to me because people like to look presentable.",
+              "sample": "I think they use mirrors to make the place look bigger and brighter. Customers can also check their hair or clothes quickly, a bit like I do by the door before I leave home. I find it busy — you notice that in malls and cafés quite often. It makes sense to me because people like to look presentable.",
               "sampleZh": "我觉得是用镜子让店面看起来更开阔、更亮。顾客也能快速看看头发或衣服，有点像我每天出门前在门口检查一下。商场和咖啡馆里挺常见的。我能理解，因为大家都想得体一点。",
               "sampleOk": true,
               "logic": "先答镜子让空间显大、方便整理仪容，再举自己出门前照镜习惯作类比，补常见场景与理解感受。",
@@ -26812,7 +26812,7 @@ const P1_DATA = {
                   "less now"
                 ]
               },
-              "sample": "As a teenager I felt a bit self-conscious about how I looked. I often did a quick check in the hallway mirror before school, especially my hair and collar. That was most mornings, and again before meeting friends. It felt a bit awkward, but pretty normal for that age.",
+              "sample": "As a teenager I felt a bit self-conscious about how I looked. I often did a quick check in the hallway mirror before school, especially my hair and collar, which is why it felt a bit awkward, but pretty normal for that age. That was most mornings, and again before meeting friends. It felt a bit awkward, but pretty normal for that age.",
               "sampleZh": "青少年时我对自己的形象有点在意。上学前常在门口镜子前快看一眼，尤其是头发和衣领。多数早上都会，见朋友前也是。有点别扭，但那个年纪挺正常的。",
               "sampleOk": true,
               "logic": "先答青少年时略在意形象，再述出门前快照镜细节，补每天频率与别扭又正常的感受。",
@@ -27126,8 +27126,8 @@ const P1_DATA = {
                   "convenient for students"
                 ]
               },
-              "sample": "I live in a large eastern city where I study at university — I've been here about two years. I take Line 2 to campus most weekdays through rush-hour crowds, between old lanes and new towers. The commute is daily, so I know the city rhythm quickly. It's busy but exciting, convenient for students and I'm getting used to it.",
-              "sampleZh": "我现在住在一座华东大城市，在这里上大学，快两年了。工作日大多坐2号线去学校，穿过早高峰，老城巷弄和高楼混在一起。每天通勤，很快熟悉城市节奏。热闹也有意思，对学生方便，我也在慢慢适应。",
+              "sample": "I live in a large eastern city where I study at university — I've been here about two years. I take Line 2 to campus most weekdays through rush-hour crowds, between old lanes and new towers. The commute is daily, so I know the city rhythm quickly. I find it busy — it's but exciting, convenient for students and I'm getting used to it.",
+              "sampleZh": "我现在住在一座华东大城市，在这里上大学，快两年了。工作日大多坐2号线去学校，穿过早高峰，老城巷弄和高楼混在一起。每天通勤，很快熟悉城市节奏。我觉得热闹也有意思，对学生方便，我也在慢慢适应。",
               "sampleOk": true,
               "logic": "先直接报城市名与角色（上大学），再举地铁通勤细节，补居住时长与融入感受。",
               "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
@@ -27301,7 +27301,7 @@ const P1_DATA = {
               "frameVariant": 0
             }
           },
-          "sampleZh": "我现在住在一座华东大城市，在这里上大学，快两年了。工作日大多坐2号线去学校，穿过早高峰，老城巷弄和高楼混在一起。每天通勤，很快熟悉城市节奏。热闹也有意思，对学生方便，我也在慢慢适应。"
+          "sampleZh": "我现在住在一座华东大城市，在这里上大学，快两年了。工作日大多坐2号线去学校，穿过早高峰，老城巷弄和高楼混在一起。每天通勤，很快熟悉城市节奏。我觉得热闹也有意思，对学生方便，我也在慢慢适应。"
         },
         {
           "id": 84,
@@ -27440,8 +27440,8 @@ const P1_DATA = {
                   "predictable time"
                 ]
               },
-              "sample": "The subway is the best way, with buses and shared bikes for the last mile. I use Line 2 and 10 on weekdays and grab a bus in heavy rain. That's my routine every day to campus and downtown on weekends. It's really convenient, cheap for students and gives predictable travel time.",
-              "sampleZh": "地铁最好，公交和共享单车补最后一程。平日用2号线和10号线，大雨改公交。每天去学校，周末进城也这样。很方便，学生便宜，时间也好估。",
+              "sample": "The subway is the best way, with buses and shared bikes for the last mile. I use Line 2 and 10 on weekdays and grab a bus in heavy rain. That's my routine every day to campus and downtown on weekends. I find this helpful, because it's really convenient, cheap for students and gives predictable travel time.",
+              "sampleZh": "地铁最好，公交和共享单车补最后一程。平日用2号线和10号线，大雨改公交。每天去学校，周末进城也这样。我觉得很方便，学生便宜，时间也好估。",
               "sampleOk": true,
               "logic": "先明确地铁（+公交补充）最佳，再举线路与换乘例子，补使用频率与省时感受。",
               "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
@@ -27615,7 +27615,7 @@ const P1_DATA = {
               "frameVariant": 1
             }
           },
-          "sampleZh": "地铁最好，公交和共享单车补最后一程。平日用2号线和10号线，大雨改公交。每天去学校，周末进城也这样。很方便，学生便宜，时间也好估。"
+          "sampleZh": "地铁最好，公交和共享单车补最后一程。平日用2号线和10号线，大雨改公交。每天去学校，周末进城也这样。我觉得很方便，学生便宜，时间也好估。"
         },
         {
           "id": 85,
@@ -27754,7 +27754,7 @@ const P1_DATA = {
                   "easy to plan"
                 ]
               },
-              "sample": "I'd take them to the old town by the river — subway, a short walk and snacks at a night market. We could show campus in the afternoon and see lights in the evening. It's a simple one-day loop I could repeat with any visitor. It shows city culture, feels fun and is easy to plan on public transport.",
+              "sample": "I'd take them to the old town by the river — subway, a short walk and snacks at a night market. We could show campus in the afternoon and see lights in the evening, which is a normal part of my week. It's a simple one-day loop I could repeat with any visitor. It shows city culture, feels fun and is easy to plan on public transport.",
               "sampleZh": "我会带去江边老城——地铁加走一段，夜市吃点小吃。下午可逛学校片区，晚上看灯光。一日游就能走完，每个朋友来都能照用。有城市味道，也好玩，公交好安排。",
               "sampleOk": true,
               "logic": "先点目的地（老城/江景/校园），再说地铁怎么去，补一日游安排与好客感受。",
@@ -28080,7 +28080,7 @@ const P1_DATA = {
                   "happy"
                 ]
               },
-              "sample": "I like quiet time in the library the most. It is quieter than the dorm, so I can focus better. I go about twice a week, and more before exams. I find it peaceful and I feel happier there.",
+              "sample": "I like quiet time in the library the most to study more efficiently. It is quieter than the dorm, so I can focus better. I go about twice a week, and more before exams. I find it peaceful and I feel happier there.",
               "sampleZh": "我最喜欢在图书馆安静待着。比宿舍安静，更容易专心。大概一周两次，考前会更多。我觉得平静，待在那儿更开心。",
               "sampleOk": true,
               "logic": "①正面：最喜欢图书馆安静看书 ②原因：比宿舍安静 ③频次：一周两次 ④感受：平静。",
@@ -28394,7 +28394,7 @@ const P1_DATA = {
                   "OK"
                 ]
               },
-              "sample": "A typical school day is morning classes and afternoon library time. I go after lunch and often stay until about nine. Most weekdays look like that; Friday is shorter. It feels busy and a bit tiring, but it's OK.",
+              "sample": "A typical school day is morning classes and afternoon library time. I go after lunch and often stay until about nine. Most weekdays look like that; Friday is shorter. It helps me unwind — it feels busy and a bit tiring, but it's OK.",
               "sampleZh": "典型上学日是早上上课、下午去图书馆。午饭后过去，常常待到九点左右。多数工作日这样，周五短一点。忙，有点累，但还行。",
               "sampleOk": true,
               "logic": "①正面：早上上课下午图书馆 ②时间：午饭后去 ③频次：多数工作日 ④感受：忙但还行。",
@@ -28708,7 +28708,7 @@ const P1_DATA = {
                   "clear enough"
                 ]
               },
-              "sample": "In a few years I want to finish my business degree and find a job. I may do a summer internship first to get some experience. I plan one internship in summer, and look for jobs in my final year. I feel a bit nervous, but the plan is clear enough.",
+              "sample": "In a few years I want to finish my business degree and find a job. I may do a summer internship first to get some experience. I plan one internship in summer, and look for jobs in my final year. Overall, I feel a bit nervous, but the plan is clear enough.",
               "sampleZh": "几年后想拿完商科学位，然后找工作。可能先做暑假实习，攒点经验。打算暑假实习一次，大四再找工作。有点紧张，但计划够清楚。",
               "sampleOk": true,
               "logic": "①正面：毕业后找工作 ②原因：先实习再找全职 ③频次：暑假实习、大四找工作 ④感受：有点紧张但清楚。",
@@ -29020,7 +29020,7 @@ const P1_DATA = {
                   "saves money"
                 ]
               },
-              "sample": "Not really — I only buy shoes when I really need a new pair. Good sneakers last a long time, and I'm usually busy with study anyway. I might shop once or twice a year, when the soles wear out. It feels practical, not stressful, and it saves money.",
+              "sample": "Not really — I only buy shoes when I really need a new pair. Good sneakers last a long time, and I'm usually busy with study anyway. I might shop once or twice a year, when the soles wear out to get what I need. It feels practical, not stressful, and it saves money.",
               "sampleZh": "不太喜欢——真要换才买。好球鞋能穿很久，平常也忙学习。一年也就买一两次，鞋底磨坏了再说。挺务实，不费神，也省钱。",
               "sampleOk": true,
               "logic": "先答喜不喜欢买鞋，说明偏好舒适实用，补购买频率与省心感受。",
@@ -29330,7 +29330,7 @@ const P1_DATA = {
                   "reliable"
                 ]
               },
-              "sample": "My favourite type is sneakers — light trainers that are easy to walk in all day. I prefer them because campus involves long walks between classes. I wear them almost every day, even for light sports. They feel supportive, match most clothes, and stay reliable.",
+              "sample": "My favourite type is sneakers — light trainers that are easy to walk in all day. I prefer them because campus involves long walks between classes, which takes up most of my study time. I wear them almost every day, even for light sports. They feel supportive, match most clothes, and stay reliable.",
               "sampleZh": "最喜欢运动鞋——轻便、能走一整天那种。校园上课来回走很远，所以偏爱这个。几乎天天穿，轻度运动也穿。支撑好、好搭配，也一直耐穿。",
               "sampleOk": true,
               "logic": "先答最爱鞋型，再讲舒适原因，补穿着频率与脚感感受。",
@@ -29644,8 +29644,8 @@ const P1_DATA = {
                   "less distracted than social feeds"
                 ]
               },
-              "sample": "My favourite website is our library portal because it gathers trusted study links in one place. A teacher recommended it when I struggled to find journal PDFs for an essay. I rely on it most weekdays and especially during revision weeks. I find it efficient and less distracting than opening random social feeds.",
-              "sampleZh": "我最喜欢的是图书馆门户，可信学习链接都集中在一处。写论文找不到期刊 PDF 时老师推荐的。工作日常用，复习周尤其依赖。效率高，也比乱开社交信息流分心少。",
+              "sample": "My favourite website is our library portal because it gathers trusted study links in one place. A teacher recommended it when I struggled to find journal PDFs for an essay. I rely on it most weekdays and especially during revision weeks. Overall, I find it efficient and less distracting than opening random social feeds.",
+              "sampleZh": "我最喜欢的是图书馆门户，可信学习链接都集中在一处。写论文找不到期刊 PDF 时老师推荐的。工作日常用，复习周尤其依赖。我觉得效率高，也比乱开社交信息流分心少。",
               "sampleOk": true,
               "logic": "先答最爱的学习搜索站，再说明查资料效率，补工作日频率与信赖感受。",
               "material": "查资料网站：PDF学习+网站：search / study resources。",
@@ -29820,7 +29820,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "我最喜欢的是图书馆门户，可信学习链接都集中在一处。写论文找不到期刊 PDF 时老师推荐的。工作日常用，复习周尤其依赖。效率高，也比乱开社交信息流分心少。"
+          "sampleZh": "我最喜欢的是图书馆门户，可信学习链接都集中在一处。写论文找不到期刊 PDF 时老师推荐的。工作日常用，复习周尤其依赖。我觉得效率高，也比乱开社交信息流分心少。"
         },
         {
           "id": 7,
@@ -29961,7 +29961,7 @@ const P1_DATA = {
                   "worth it for work"
                 ]
               },
-              "sample": "Maybe one day I would like a small website to organise study notes and project samples. It could help when I apply for internships, but building it properly takes time I do not have now. I think about it after each big project, maybe in my final year. I find the idea useful as a showcase, though still time-consuming.",
+              "sample": "Maybe one day I would like a small website to organise study notes and project samples. It could help when I apply for internships, but building it properly takes time I do not have now, which is a normal part of my week. I think about it after each big project, maybe in my final year. I find the idea useful as a showcase, though still time-consuming.",
               "sampleZh": "也许以后想要个小站整理学习笔记和项目。实习申请可能用得上，但认真搭建现在没时间。每个大项目结束后会想一下，可能毕业那年再弄。当作品集挺有用，但还是费时。",
               "sampleOk": true,
               "logic": "先答也许想建学习笔记站，再说明整理资料动机，补未来计划感受。",
@@ -30276,7 +30276,7 @@ const P1_DATA = {
                   "easier to start work"
                 ]
               },
-              "sample": "Yes, I do, especially keeping my desk tidy. A clear surface makes homework easier, and my roommate and I agreed after one messy month. I tidy every evening, sometimes extra on Sunday. It feels practical, less anxious, and easier to start work.",
+              "sample": "Yes, I do, especially keeping my desk tidy. A clear surface makes homework easier, and my roommate and I agreed after one messy month. I tidy every evening, sometimes extra on Sunday. Overall, it feels practical, less anxious, and easier to start work.",
               "sampleZh": "喜欢，尤其书桌要保持整齐。桌面清爽写作业顺手，有次乱成一团后我和室友就约好了。每晚都会收，周日有时多收拾一点。实用，也少焦虑，更好开工。",
               "sampleOk": true,
               "logic": "先表明喜欢整洁，尤其书桌，再讲方便学习的原因，补每晚整理频率与减压感受。",
@@ -30588,7 +30588,7 @@ const P1_DATA = {
                   "shared laughter"
                 ]
               },
-              "sample": "Yes, I do, especially with friends at KTV — I'm not amazing, but it's fun anyway. I got into it more in high school when classmates started weekend hangouts. I sing most weekends, sometimes after exams when everyone wants to relax. It makes me happy and we always share a good laugh.",
+              "sample": "Yes, I do, especially with friends at KTV — I'm not amazing, but it's fun anyway. Whenever I can manage it, I got into it more in high school when classmates started weekend hangouts. I sing most weekends, sometimes after exams when everyone wants to relax. It makes me happy and we always share a good laugh.",
               "sampleZh": "喜欢，尤其和朋友在 KTV——唱得一般但好玩。高中同学常周末聚会后就更爱去了。大部分周末会唱，考完试想放松时也会。开心，大家总能笑成一团。",
               "sampleOk": true,
               "logic": "先正面答喜不喜欢，再讲 KTV 与朋友原因，补频率与快乐感受。",
@@ -30901,7 +30901,7 @@ const P1_DATA = {
                   "clearer"
                 ]
               },
-              "sample": "Yes, I did. I liked science at school, especially when we did simple biology experiments. Those classes happened every week in secondary school. I find experiments clearer and more interesting than only reading the book.",
+              "sample": "Yes, I did. I liked science at school, especially when we did simple biology experiments. In my free time, those classes happened every week in secondary school. I find experiments clearer and more interesting than only reading the book.",
               "sampleZh": "喜欢。我喜欢学校的科学课，尤其是做简单生物实验的时候。中学每周都有。我觉得实验比只看书更清楚、更好玩。",
               "sampleOk": true,
               "logic": "先正面说喜欢，再举实验课例子，补上课频率与清晰/有趣感受。",
@@ -31215,7 +31215,7 @@ const P1_DATA = {
                   "helps me chill out"
                 ]
               },
-              "sample": "I enjoy short space documentaries and videos about planets. They are easy to watch after study and still teach me something new. I usually watch them a few nights a week before sleep. I find them calming and interesting.",
+              "sample": "I enjoy short space documentaries and videos about planets. They are easy to watch after study and still teach me something new. I usually watch them a few nights a week before sleep. It helps me unwind — I find them calming and interesting.",
               "sampleZh": "我喜欢短一点的航天纪录片和行星视频。学习后也好看，还能学到一点新东西。一周大概几个晚上，睡前看。我觉得平静又有意思。",
               "sampleOk": true,
               "logic": "先点出航天/星空纪录片，再说明为何喜欢，补晚上观看频率与放松感受。",
@@ -31530,7 +31530,7 @@ const P1_DATA = {
                   "curious"
                 ]
               },
-              "sample": "I would like to see safer space travel and clearer discoveries about other planets. I already watch space documentaries, so this future feels exciting to me. I follow this kind of news a few times a month. I find it hopeful and curious.",
+              "sample": "I would like to see safer space travel and clearer discoveries about other planets. I already watch space documentaries, so this future feels exciting to me to check the time quickly. I follow this kind of news a few times a month. I find it hopeful and curious.",
               "sampleZh": "我希望看到更安全的太空旅行，以及对其他星球更清楚的发现。我本来就看航天纪录片，所以对这种未来很期待。一个月会关注几次相关新闻。我觉得充满希望，也很好奇。",
               "sampleOk": true,
               "logic": "先点出希望的太空/探索类发现，再说明为何关心，补平时关注方式与期待感受。",
@@ -31940,7 +31940,7 @@ const P1_DATA = {
                   "cleaner room"
                 ]
               },
-              "sample": "I recycle paper and plastic by sorting them first. I flatten worksheets and cardboard, and rinse milk tea bottles before they go in the plastic side. I usually do that twice a week before I take rubbish downstairs. Once you learn the steps it is quick, and my room stays cleaner.",
+              "sample": "I recycle paper and plastic by sorting them first to walk more comfortably. I flatten worksheets and cardboard, and rinse milk tea bottles before they go in the plastic side. I usually do that twice a week before I take rubbish downstairs. Once you learn the steps it is quick, and my room stays cleaner.",
               "sampleZh": "纸和塑料我会先分好类再回收。讲义和纸盒压扁，奶茶瓶冲一下再进塑料那边。一般一周两次，下楼丢垃圾前做。熟了很快，房间也干净。",
               "sampleOk": true,
               "logic": "先答纸类先整理再送回收，塑料瓶冲洗后归类，说固定习惯与方便感受。",
@@ -32255,7 +32255,7 @@ const P1_DATA = {
                   "helps me unwind"
                 ]
               },
-              "sample": "I like the desk corner by the window best — it's my own little space in the dorm. The light is good for reading after evening classes, so I can have some me time. I'm there most evenings when I don't go out. It feels loose and comfortable, and helps me unwind.",
+              "sample": "I like the desk corner by the window best — it's my own little space in the dorm. The light is good for reading after evening classes, so I can have some me time. I'm there most evenings when I don't go out. Overall, it feels loose and comfortable, and helps me unwind.",
               "sampleZh": "我最喜欢窗边的书桌角，在宿舍里算我的小天地。傍晚课后光线适合看书，能有点自己的时间。不出去的话大多数晚上都在那儿。松弛舒服，也能缓一缓。",
               "sampleOk": true,
               "logic": "先点名最喜欢的房间/角落，再讲原因与常用时间，补频率与放松感受。",
@@ -32667,7 +32667,7 @@ const P1_DATA = {
                   "comfortable"
                 ]
               },
-              "sample": "I'd like a small rented flat near the subway in a quiet residential area. After graduation an easier commute matters, and I'd want a bit more space than a dorm. Maybe in a few years when I start working. It sounds independent, practical and comfortable.",
+              "sample": "I'd like a small rented flat near the subway in a quiet residential area to get what I need. After graduation an easier commute matters, and I'd want a bit more space than a dorm. Maybe in a few years when I start working. It sounds independent, practical and comfortable.",
               "sampleZh": "希望以后租一间离地铁近的小公寓，在安静的居民区。毕业后通勤很重要，也想比宿舍宽敞一点。大概几年后工作时会考虑。那样会更独立、实用也舒服。",
               "sampleOk": true,
               "logic": "先描述理想住所类型与位置，再讲安静、近地铁等原因，补毕业后设想与期待感受。",
@@ -32981,7 +32981,7 @@ const P1_DATA = {
                   "cheap enough"
                 ]
               },
-              "sample": "My favourite fruit is the apple — sweet, crunchy and not too heavy after class. Bananas are a close second when I need energy before sports. I buy apples almost daily or weekly at the campus shop. They are a reliable, cheap snack that I never get bored of.",
+              "sample": "My favourite fruit is the apple — sweet, crunchy and not too heavy after class. Bananas are a close second when I need energy before sports. I buy apples almost daily or weekly at the campus shop to get what I need. They are a reliable, cheap snack that I never get bored of.",
               "sampleZh": "我最爱苹果，清甜爽脆，课后吃也不腻。要运动前香蕉也算第二爱。校园店里几乎天天或每周都会买。便宜省心，当零食也吃不厌。",
               "sampleOk": true,
               "logic": "喜好：最爱水果名，原因口感营养，频次，感受。",
@@ -33295,7 +33295,7 @@ const P1_DATA = {
                   "practical"
                 ]
               },
-              "sample": "Yes, I like eating vegetables more than I did as a kid, especially leafy greens stir-fried lightly. They balance rice and feel healthier than only meat dishes. I eat them at most dinners when I cook in the dorm. I still skip bitter ones, but overall it feels practical and good for me.",
+              "sample": "Yes, I like eating vegetables more than I did as a kid, especially leafy greens stir-fried lightly. They balance rice and feel healthier than only meat dishes, which is a normal part of my week. I eat them at most dinners when I cook in the dorm. I still skip bitter ones, but overall it feels practical and good for me.",
               "sampleZh": "喜欢，比小时候接受度高，尤其清炒青菜。配米饭也健康，比光吃肉好。宿舍做饭时多数晚餐会有。苦的还不行，但总体上挺实在也有益。",
               "sampleOk": true,
               "logic": "是否喜欢蔬菜，原因健康炒菜，频次，感受。",
@@ -33610,8 +33610,8 @@ const P1_DATA = {
                   "simple"
                 ]
               },
-              "sample": "I like taking a slow walk and listening to birds in the park after class. It is quiet, free, and only minutes from my dorm. I do it most evenings, sometimes longer on Sunday. I find it peaceful and it helps me reset.",
-              "sampleZh": "下课后我喜欢在公园里慢走，听听鸟叫。安静、不用门票，离宿舍也近。多数晚上会去，周日有时待久一点。很平静，能让我把脑子清空一下。",
+              "sample": "I like taking a slow walk and listening to birds in the park after class. It is quiet, free, and only minutes from my dorm. Whenever I can manage it, I do it most evenings, sometimes longer on Sunday. I find it peaceful and it helps me reset.",
+              "sampleZh": "下课后我喜欢在公园里慢走，听听鸟叫。安静、不用门票，离宿舍也近。多数晚上会去，周日有时待久一点。我觉得很平静，能让我把脑子清空一下。",
               "sampleOk": true,
               "logic": "喜好类：先说喜欢在公园散步听鸟声，原因、频次、感受。",
               "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
@@ -33883,7 +33883,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "下课后我喜欢在公园里慢走，听听鸟叫。安静、不用门票，离宿舍也近。多数晚上会去，周日有时待久一点。很平静，能让我把脑子清空一下。"
+          "sampleZh": "下课后我喜欢在公园里慢走，听听鸟叫。安静、不用门票，离宿舍也近。多数晚上会去，周日有时待久一点。我觉得很平静，能让我把脑子清空一下。"
         },
         {
           "id": 19,
@@ -34022,7 +34022,7 @@ const P1_DATA = {
                   "relaxed"
                 ]
               },
-              "sample": "Yes, I really liked going to parks as a child. There was grass to run on and my parents sometimes walked with me after school. I went quite often on weekends. I still have warm memories, and I like parks now as well.",
+              "sample": "Yes, I really liked going to parks as a child. There was grass to run on and my parents sometimes walked with me after school. After that, I went quite often on weekends. I still have warm memories, and I like parks now as well.",
               "sampleZh": "喜欢，小时候很喜欢去公园。有大草地能跑，爸妈有时放学后会陪我走走。周末经常去。回忆很暖，现在我也仍爱去公园。",
               "sampleOk": true,
               "logic": "喜好童年公园：喜欢、原因有朋友和草地、频次、美好回忆。",
@@ -34334,7 +34334,7 @@ const P1_DATA = {
                   "low maintenance"
                 ]
               },
-              "sample": "I like casual clothes — a simple t-shirt with a coat or sweatshirt when it's cold. Campus life means a lot of walking, so comfort and layers matter more than fancy brands. I dress like this almost every weekday. It feels loose, comfortable, and still neat enough for class.",
+              "sample": "I like casual clothes — a simple t-shirt with a coat or sweatshirt when it's cold. Campus life means a lot of walking, so comfort and layers matter more than fancy brands. I dress like this almost every weekday. Overall, it feels loose, comfortable, and still neat enough for class.",
               "sampleZh": "喜欢休闲的——简单 T 恤，冷天加外套或卫衣。校园走路多，舒适和能叠穿比名牌重要。工作日几乎天天这样穿。宽松舒服，上课也够得体。",
               "sampleOk": true,
               "logic": "先答喜欢的类型（休闲舒适），再讲 T 恤外套原因，补穿着频率与感受。",
@@ -34645,7 +34645,7 @@ const P1_DATA = {
                   "saves decision time"
                 ]
               },
-              "sample": "Yes, I do — T-shirts are my default on campus for most of the year. Classrooms can get warm, and a T-shirt pairs easily with a coat when I go outside. I wear them almost every weekday, sometimes under a light jacket in spring. They feel breathable and simple, and they save me decision time in the morning.",
+              "sample": "Yes, I do — T-shirts are my default on campus for most of the year. Classrooms can get warm, and a T-shirt pairs easily with a coat when I go outside. Whenever I can manage it, I wear them almost every weekday, sometimes under a light jacket in spring. They feel breathable and simple, and they save me decision time in the morning.",
               "sampleZh": "喜欢——全年大部分时间在学校都靠 T 恤打底。教室有时热，外面加外套也好搭。工作日几乎天天穿，春天有时再套薄夹克。透气省事，早上也不用想太久。",
               "sampleOk": true,
               "logic": "先正面答喜不喜欢 T 恤，再讲校园与搭配原因，补频率与舒服感受。",
@@ -34958,7 +34958,7 @@ const P1_DATA = {
                   "social fun"
                 ]
               },
-              "sample": "Sometimes I enjoy shopping if it is a short trip to a mall or street market with friends. I like the food smells and paying quickly with my phone without long queues. I do that about once or twice a month. In small doses it feels relaxed and social; too many hours feel tiring.",
+              "sample": "Sometimes I enjoy shopping if it is a short trip to a mall or street market with friends. I like the food smells and paying quickly with my phone without long queues. I do that about once or twice a month. Overall, in small doses it feels relaxed and social; too many hours feel tiring.",
               "sampleZh": "有时候挺享受，尤其是和朋友短途逛商场或街市。喜欢小吃香味，也喜欢手机快付、不用排长队。一个月一两次吧。短逛轻松又有社交感，太久还是会累。",
               "sampleOk": true,
               "logic": "喜好：是否享受，原因可短逛不长按，频次，感受。",
@@ -35272,7 +35272,7 @@ const P1_DATA = {
                   "happy enough"
                 ]
               },
-              "sample": "Generally I like shopping in moderation, especially night markets where music and lights feel lively. I can hold products, chat with stall owners and pay with a quick scan. I go a few times a month, more before holidays. I stay careful with my wallet but leave happy enough.",
+              "sample": "Generally I like shopping in moderation, especially night markets where music and lights feel lively. I can hold products, chat with stall owners and pay with a quick scan, which is a normal part of my week. I go a few times a month, more before holidays. I stay careful with my wallet but leave happy enough.",
               "sampleZh": "总体来说喜欢适度逛，尤其夜市有音乐灯光很热闹。能摸实物、跟摊主聊两句，扫码也快。一个月几次，节前更勤。钱包会管住，但心情还挺不错。",
               "sampleOk": true,
               "logic": "同 enjoy 结构略换表述：喜不喜欢购物，原因、频次、感受。",
@@ -35586,7 +35586,7 @@ const P1_DATA = {
                   "makes me think big"
                 ]
               },
-              "sample": "Yes, I do, especially when the sky is clear at night. Watching space programmes made me pay more attention to real stars when I go back home on holidays. I might look up a few times a month if the weather is good. It feels calming and a bit amazing — it makes me think big.",
+              "sample": "Yes, I do, especially when the sky is clear at night. Watching space programmes made me pay more attention to real stars when I go back home on holidays. I might look up a few times a month if the weather is good to check the time quickly. It feels calming and a bit amazing — it makes me think big.",
               "sampleZh": "喜欢，尤其夜里天晴的时候。看航天节目后，放假回家会更注意天上的星星。天气好一个月会看几次。很平静，也有点震撼，让人想得远一些。",
               "sampleOk": true,
               "logic": "先答喜欢，再解释夜里看天空或纪录片联想星星，补频率与平静感受。",
@@ -35900,7 +35900,7 @@ const P1_DATA = {
                   "worth following"
                 ]
               },
-              "sample": "I would most like to know whether people can really live in space long term, not just visit. Documentaries about Mars missions and space stations made me think about food, gravity, and health. I follow that kind of news whenever it appears, maybe a few times a year. It feels exciting and hard to imagine, but worth following.",
+              "sample": "I would most like to know whether people can really live in space long term, not just visit. Documentaries about Mars missions and space stations made me think about food, gravity, and health. I follow that kind of news whenever it appears, maybe a few times a year to check the time quickly. It feels exciting and hard to imagine, but worth following.",
               "sampleZh": "我最想知道人能不能长期在太空生活，而不只是短暂访问。火星任务、空间站的片子让我想到食物、重力、健康这些问题。有新闻我就会看看，一年大概几次。又兴奋又难以想象，但值得继续关注。",
               "sampleOk": true,
               "logic": "先点最想搞懂的问题（人能否长期住太空等），再举例纪录片里提过的方向，说持续关注意愿。",
@@ -36216,7 +36216,7 @@ const P1_DATA = {
                   "skip if too long"
                 ]
               },
-              "sample": "I enjoy short, funny adverts more than long hard-sell ones in my phone feeds. A fifteen-second story ad with a light joke is fine when it appears before a Xiaohongshu video. I might watch those a few times a week if I am browsing anyway. I find them enjoyable and quick, and I skip anything that shouts too much.",
+              "sample": "I enjoy short, funny adverts more than long hard-sell ones in my phone feeds. A fifteen-second story ad with a light joke is fine when it appears before a Xiaohongshu video, which is a normal part of my week. I might watch those a few times a week if I am browsing anyway. I find them enjoyable and quick, and I skip anything that shouts too much.",
               "sampleZh": "我喜欢短、好笑的广告，不爱长篇硬推销。小红书视频前若十五秒小故事有点幽默，我能接受。本来就要刷的话，一周可能看几次。轻松又快，喊太凶的我直接划走。",
               "sampleOk": true,
               "logic": "先答喜欢哪类广告，再举搞笑短片或故事型信息流广告，补观看频率与轻松感受。",
@@ -36531,7 +36531,7 @@ const P1_DATA = {
                   "still remember"
                 ]
               },
-              "sample": "My favourite was a very patient maths teacher in secondary school. She stayed after class with simple explanations, and she was always fair when we made mistakes. I saw her extra help a few times a week near exams. I trusted her, my grades improved, and I still remember her tone.",
+              "sample": "My favourite was a very patient maths teacher in secondary school. She stayed after class with simple explanations, and she was always fair when we made mistakes. I saw her extra help a few times a week near exams to study more efficiently. I trusted her, my grades improved, and I still remember her tone.",
               "sampleZh": "我最喜欢的是中学一位很有耐心的数学老师。她课后留下来用简单方式讲，我们犯错她也公平对待。考前一周能见她几次额外辅导。我信她，成绩也上去了，还记得她说话的样子。",
               "sampleOk": true,
               "logic": "先点名喜欢的耐心老师，再说明科目与课后帮助，说相处频率与感激感受。",
@@ -36845,7 +36845,7 @@ const P1_DATA = {
                   "grateful"
                 ]
               },
-              "sample": "My favourite teacher helped me stay patient and confident when topics were hard. Before exams, when I fell behind, she explained things again until I nodded. That support lasted a whole semester, almost weekly. I became less scared of maths and my study habits improved — I am still grateful.",
+              "sample": "My favourite teacher helped me stay patient and confident when topics were hard. Before exams, when I fell behind, she explained things again until I nodded. That support lasted a whole semester, almost weekly. I became less scared of maths and my study habits improved — I am still grateful to study more efficiently.",
               "sampleZh": "最喜欢的老师帮我在难题前保持耐心和信心。考前掉队时，她会一遍遍讲到点头为止。差不多一个学期，每周都有这种支持。我不那么怕数学了，学习习惯也好起来——一直很感激。",
               "sampleOk": true,
               "logic": "先答帮我在难题前保持耐心与信心，再举课后辅导例子，说持续影响。",
@@ -37159,7 +37159,7 @@ const P1_DATA = {
                   "test the field"
                 ]
               },
-              "sample": "I hope for an industry internship with real projects, not only classroom cases. As a business major I want to test marketing or operations after core courses, maybe each summer. One placement a year, two months each, would build my CV before graduation. I feel motivated to see if that career path fits.",
+              "sample": "I hope for an industry internship with real projects, not only classroom cases. As a business major I want to test marketing or operations after core courses, maybe each summer, which is why motivated to see if that career path fits. One placement a year, two months each, would build my CV before graduation. I feel motivated to see if that career path fits.",
               "sampleZh": "希望进企业实习做真项目，不只课堂案例。商科读完核心课想在营销或运营试试，可能每个暑假。一年一段、每段两月，毕业前把简历做起来。很有动力，看这职业路线适不适合我。",
               "sampleOk": true,
               "logic": "先答希望进相关企业实习并接触真实项目，再连商科就业路径，说时间与职业规划感受。",
@@ -37474,7 +37474,7 @@ const P1_DATA = {
                   "worth the ticket"
                 ]
               },
-              "sample": "I like historic districts and coastal cities where I can walk around after I arrive. They are easy to reach by subway and train, and I enjoy small food streets without driving. I try to visit places like that a few times a year on long weekends. I find those trips convenient and relaxing.",
+              "sample": "I like historic districts and coastal cities where I can walk around after I arrive. They are easy to reach by subway and train, and I enjoy small food streets without driving. Whenever I can manage it, I try to visit places like that a few times a year on long weekends. I find those trips convenient and relaxing.",
               "sampleZh": "我喜欢能到了之后逛街的历史街区，还有海边城市。坐地铁和火车挺方便，也喜欢不用开车就能逛小吃街。一年会找机会去几次，多是小长假。觉得这种出行省心又放松。",
               "sampleOk": true,
               "logic": "先答喜去的地方类型，再说轨交方便到的城市街区或海边，再频次与感受。",
@@ -37887,7 +37887,7 @@ const P1_DATA = {
                   "relaxing"
                 ]
               },
-              "sample": "I would love a family road trip to a grassland or high lake in the west one day. My dad would drive while we stop for photos and simple hikes. I hope we can do it once after I start work and have a long holiday. I find that idea hopeful and relaxing as a shared memory.",
+              "sample": "I would love a family road trip to a grassland or high lake in the west one day. My dad would drive while we stop for photos and simple hikes. I hope we can do it once after I start work and have a long holiday, which is a normal part of my week. I find that idea hopeful and relaxing as a shared memory.",
               "sampleZh": "希望以后能和家人自驾去西部草原或高原湖泊。爸爸开车，我们一路停车拍照、散散步。工作后有一次长假就想实现。觉得是温馨又放松的共同回忆。",
               "sampleOk": true,
               "logic": "先答想和家人自驾的目的地，原因时间、多久去一次、感受。",
@@ -38300,7 +38300,7 @@ const P1_DATA = {
                   "good for studying"
                 ]
               },
-              "sample": "It's a quiet, student-heavy residential patch near campus — families and renters mix, with guards at the gate. Even late nights feel safe when I walk back from the library. I'm there every day and see familiar faces on the same paths. It feels loose, comfortable and good for studying.",
+              "sample": "It's a quiet, student-heavy residential patch near campus — families and renters mix, with guards at the gate. Even late nights feel safe when I walk back from the library, which I still use for walking every day. I'm there every day and see familiar faces on the same paths. It feels loose, comfortable and good for studying.",
               "sampleZh": "这片离学校近，安静，学生多，居民和租客都有，门口有保安。图书馆晚归也觉得安全。每天都在这儿，常在路上遇到熟人。松弛舒服，也挺适合学习。",
               "sampleOk": true,
               "logic": "先描绘片区气质（安静、学生多），再举例设施与人群，补居住频率与舒适感受。",
@@ -38713,7 +38713,7 @@ const P1_DATA = {
                   "lucky to have it"
                 ]
               },
-              "sample": "I like the nearby park most — ten minutes away for easy evening walks after study. My roommate sometimes comes, and it's better than endless scrolling on my phone. I go most evenings, extra before exams. I feel calmer, a bit healthier and lucky to have it.",
+              "sample": "I like the nearby park most — ten minutes away for easy evening walks after study. Whenever I can manage it, my roommate sometimes comes, and it's better than endless scrolling on my phone. I go most evenings, extra before exams. I feel calmer, a bit healthier and lucky to have it.",
               "sampleZh": "最喜欢附近的公园——走十分钟，学完傍晚就能逛。室友有时一起，比一直刷手机强多了。多数晚上去，考前更勤。心里静下来，也健康一点，觉得挺幸运。",
               "sampleOk": true,
               "logic": "先答最喜欢公园近，再讲散步解压原因，补傍晚频率与心情影响感受。",
@@ -39123,7 +39123,7 @@ const P1_DATA = {
                   "familiar"
                 ]
               },
-              "sample": "I like pop and light rock — nothing too heavy, mostly easy songs I can sing along to. I got into this more after I started university and took the subway every day. I listen almost daily, especially on commutes and sometimes before bed. It helps me chill out and feel a bit more upbeat.",
+              "sample": "It is easy for me to like pop and light rock — nothing too heavy, mostly easy songs I can sing along to. I got into this more after I started university and took the subway every day. I listen almost daily, especially on commutes and sometimes before bed. It helps me chill out and feel a bit more upbeat.",
               "sampleZh": "我喜欢流行和轻摇滚——别太重，多是能跟唱的歌。上大学天天坐地铁后更爱听这些。几乎每天都听，通勤时多，睡前有时也会。能放松，也让人精神一点。",
               "sampleOk": true,
               "logic": "先点明喜欢的曲风，再说明为何及何时听，补频率与心情感受。",
@@ -39434,7 +39434,7 @@ const P1_DATA = {
                   "worth saving for"
                 ]
               },
-              "sample": "I would like a small electric car that is easy to park in the city. After I graduate and start work, I am tired of squeezing onto the subway every rush hour. I would use it daily for commuting and maybe short weekend trips. It would give me more freedom, so I think it is worth saving up for.",
+              "sample": "I would like a small electric car that is easy to park in the city. After I graduate and start work, I am tired of squeezing onto the subway every rush hour. I would use it daily for commuting and maybe short weekend trips. Overall, it would give me more freedom, so I think it is worth saving up for.",
               "sampleZh": "我想要一辆好停放的小纯电动车。毕业后上班不想天天高峰挤地铁。平时通勤，周末短途也能开。更自由，值得攒钱买。",
               "sampleOk": true,
               "logic": "先描述理想车型，理由来自通勤痛点（挤、远），地铁经历作对比动机。",
@@ -39747,7 +39747,7 @@ const P1_DATA = {
                   "relaxing"
                 ]
               },
-              "sample": "As a child I liked making neat notes on coloured paper and practising handwriting. Sometimes I stuck small stickers on book covers or folded corner bookmarks after class. I did that a few afternoons a week before homework. It was fun and I felt proud when the pages looked tidy.",
+              "sample": "As a child I liked making neat notes on coloured paper and practising handwriting. Sometimes I stuck small stickers on book covers or folded corner bookmarks after class. After that, I did that a few afternoons a week before homework. It was fun and I felt proud when the pages looked tidy.",
               "sampleZh": "小时候喜欢在彩纸上做整齐的笔记、练字。有时课后在封面上贴小贴纸，或折个书角书签。一周好几个下午，写作业前玩一下。好玩，页面整齐时还挺有成就感。",
               "sampleOk": true,
               "logic": "先答喜欢折便签、贴装饰或工整抄写，再举课外活动练字的例子，说课余频率。",
@@ -40062,7 +40062,7 @@ const P1_DATA = {
                   "warm classmates"
                 ]
               },
-              "sample": "It was a medium-sized local school — not fancy, but friendly. Music class was lively; we learned children's songs and sometimes practised after lunch for shows. We had music once a week with a normal heavy timetable besides. Classmates were warm, and the place felt lively rather than stressful.",
+              "sample": "It was a medium-sized local school — not fancy, but friendly. In my free time, music class was lively; we learned children's songs and sometimes practised after lunch for shows. We had music once a week with a normal heavy timetable besides. Classmates were warm, and the place felt lively rather than stressful.",
               "sampleZh": "一所普通规模的市立中学——不豪华，但挺友好。音乐课很活跃，学儿歌，有时午休后排节目。每周一堂音乐课，其他课表照常很满。同学热情，整体气氛活泼，不算压抑。",
               "sampleOk": true,
               "logic": "先总体描述普通市立中学，再突出音乐课与合唱活跃，说整体氛围感受。",
@@ -40474,7 +40474,7 @@ const P1_DATA = {
                   "happy"
                 ]
               },
-              "sample": "Music was my favourite — singing with friends felt relaxed compared with heavy exam subjects. We prepared simple choir songs for festivals, which gave me confidence on stage. Lessons were weekly, with extra practice before shows. I felt happy there, not afraid of tests.",
+              "sample": "Music was my favourite — singing with friends felt relaxed compared with heavy exam subjects. We prepared simple choir songs for festivals, which gave me confidence on stage. Lessons were weekly, with extra practice before shows. It helps me unwind — I felt happy there, not afraid of tests.",
               "sampleZh": "最喜欢音乐——和朋友唱歌比应试课轻松。为节日排合唱，上台也有信心。每周一堂，演出前加练。在那里很开心，不怕测验。",
               "sampleOk": true,
               "logic": "先答最喜欢音乐课，再说明合唱快乐与不费心的原因，说上课频率与感受。",
@@ -40790,7 +40790,7 @@ const P1_DATA = {
                   "relaxed"
                 ]
               },
-              "sample": "Sometimes I do, but only in a light way with close friends. After a long week I like turning small dorm stories into a laugh while we watch comedies. That is usually at weekends or on Friday nights. I find it cheers me up and keeps friendships easy.",
+              "sample": "Sometimes I do, but only in a light way with close friends. After a long week I like turning small dorm stories into a laugh while we watch comedies. Whenever I can manage it, that is usually at weekends or on Friday nights. I find it cheers me up and keeps friendships easy.",
               "sampleZh": "有时喜欢，但也只和熟朋友轻松讲讲。忙完一周，我一边看喜剧一边把宿舍小事讲得好玩。一般在周末或周五晚上。我觉得这能让我开心，也让朋友相处更轻松。",
               "sampleOk": true,
               "logic": "先表态有时喜欢轻松 humour，再说明原因在与朋友互动，补周末频率与减压感受。",
@@ -41107,7 +41107,7 @@ const P1_DATA = {
                   "not too noisy"
                 ]
               },
-              "sample": "I enjoy light comedies and gentle humour more than loud stand-up shows. After exams I like watching them with friends in the dorm because they are not too aggressive. That is most weekends when we have time to hang out. I find that style relaxed and easy to enjoy.",
+              "sample": "I enjoy light comedies and gentle humour more than loud stand-up shows. After exams I like watching them with friends in the dorm because they are not too aggressive. At weekends, that is most weekends when we have time to hang out. I find that style relaxed and easy to enjoy.",
               "sampleZh": "我喜欢轻松喜剧、温和幽默，不太听吵闹的脱口秀。考完试在宿舍和朋友看，因为不会太刺激。周末有空聚会时大多如此。我觉得这种风格放松、好接受。",
               "sampleOk": true,
               "logic": "先点明偏好轻松喜剧，再说明原因与时间场景，补周末频率与放松感受。",
@@ -41422,7 +41422,7 @@ const P1_DATA = {
                   "recharged"
                 ]
               },
-              "sample": "I like the food in my hometown most — especially the breakfast stall my parents always took me to. That taste brings back growing up, and it's warm on cold winter mornings. It's the first thing I eat when I arrive, usually twice each trip. I feel happy, comforted and recharged for the term.",
+              "sample": "I like the food in my hometown most — especially the breakfast stall my parents always took me to. That taste brings back growing up, and it's warm on cold winter mornings. It's the first thing I eat when I arrive, usually twice each trip. Overall, I feel happy, comforted and recharged for the term.",
               "sampleZh": "我最喜欢家乡的味道，尤其是父母常带我去的那家早点。那口味道连着成长记忆，冬天早晨喝着特别暖。每次回去第一餐往往就是那儿，一趟大概吃两次。开心又踏实，开学前能量也回来了。",
               "sampleOk": true,
               "logic": "先答最喜欢家乡味道，再讲原因与儿时记忆，补回家吃的频率与幸福感。",
@@ -41736,7 +41736,7 @@ const P1_DATA = {
                   "still love the taste"
                 ]
               },
-              "sample": "Maybe later, not right after graduation — there are more jobs in my university city now. Still, I miss hometown breakfast and part of me wants to be nearer my parents when they retire. I'd visit often anyway and might move back in about ten years. I feel torn but practical, and I still love that taste.",
+              "sample": "Maybe later, not right after graduation — there are more jobs in my university city now. Still, I miss hometown breakfast and part of me wants to be nearer my parents when they retire, which is why torn but practical, and I still love that taste. I'd visit often anyway and might move back in about ten years. I feel torn but practical, and I still love that taste.",
               "sampleZh": "以后也许吧，刚毕业应该不会——现在大学这边机会更多。不过我想家的早点，父母退休我也希望离他们近一些。反正会常回去，也许十年后真搬回去。纠结但理性，对家乡味道还是放不下。",
               "sampleOk": true,
               "logic": "先表明想不想回，再谈工作机会与割舍不了的味道，补毕业后几年设想与纠结感受。",
@@ -42050,7 +42050,7 @@ const P1_DATA = {
                   "practical"
                 ]
               },
-              "sample": "Not really — I do not need lots of mirrors at home. One by the door for a quick check before I head out is enough for me. I use it once or twice a day, usually on busy mornings. I feel more comfortable with a simple setup and less clutter.",
+              "sample": "Not really — I do not need lots of mirrors at home. One by the door for a quick check before I head out is enough for me. It is busy for me to use it once or twice a day, usually on busy mornings. I feel more comfortable with a simple setup and less clutter.",
               "sampleZh": "不太需要——家里镜子不用太多。门口有一面，出门前快照一下就够了。一天用一两次，早上忙的时候居多。简单一点我更自在，也不显得乱。",
               "sampleOk": true,
               "logic": "先答不必太多，一处够用，再举门口快镜例子，说每天用途与轻松感受。",
@@ -42364,7 +42364,7 @@ const P1_DATA = {
                   "fine with it"
                 ]
               },
-              "sample": "I do, but only for a short time — I am not staring at myself for ages. I usually take a quick look in the hallway mirror to fix my hair before leaving. That is most days, maybe twice if I go out again in the evening. It feels like a normal routine, nothing special.",
+              "sample": "I do, but only for a short time — I am not staring at myself for ages. I usually take a quick look in the hallway mirror to fix my hair before leaving, which is why like a normal routine, nothing special. That is most days, maybe twice if I go out again in the evening. It feels like a normal routine, nothing special.",
               "sampleZh": "会看，但不久——不会一直盯着。出门前在门口镜子里快理一下头发。几乎每天都这样，晚上再出门可能再看一次。像日常习惯，没什么特别的。",
               "sampleOk": true,
               "logic": "先答会用但不爱久盯，再描述出门前快扫一眼，补频次与自然感受。",
@@ -42678,7 +42678,7 @@ const P1_DATA = {
                   "good for students"
                 ]
               },
-              "sample": "I like the transport most — the subway lets me get to campus, internships and downtown easily. I take it every weekday, and sometimes I visit a new place at weekends. After the library I can still catch a late bus home. That freedom feels really convenient for students.",
+              "sample": "I like the transport most — the subway lets me get to campus, internships and downtown easily. Whenever I can manage it, I take it every weekday, and sometimes I visit a new place at weekends. After the library I can still catch a late bus home. That freedom feels really convenient for students.",
               "sampleZh": "我最喜欢这座城市的交通——地铁去学校、实习、进城都方便。工作日天天坐，周末有时去新地方。图书馆晚了还能坐公交回家。这种自由对学生特别方便。",
               "sampleOk": true,
               "logic": "先答最喜欢出行/机会，再讲地铁串联实习与校园，补平日频率与开放感受。",
@@ -42993,7 +42993,7 @@ const P1_DATA = {
                   "subway helps in heat"
                 ]
               },
-              "sample": "Humid summers, mild winters and a rainy June — that's typical here. I check weather apps each morning because storms push me from bikes to the subway or buses. Station air-conditioning helps in heat; dry cold wind hits above ground in winter. It's manageable if I plan around rain, and the subway helps in summer.",
+              "sample": "Humid summers, mild winters and a rainy June — that's typical here. I check weather apps each morning because storms push me from bikes to the subway or buses to walk more comfortably. Station air-conditioning helps in heat; dry cold wind hits above ground in winter. It's manageable if I plan around rain, and the subway helps in summer.",
               "sampleZh": "夏天潮、冬天温和，六月梅雨是常态。早上看天气软件，暴雨就让我改地铁公交，不骑车。夏天站里有空调；冬天地上干冷风一吹很明显。安排好雨天就还撑得住，酷暑地铁帮大忙。",
               "sampleOk": true,
               "logic": "先描述四季/雨热特点，再讲对地铁出行影响，补不同季节频率与适应感受。",
@@ -43317,7 +43317,7 @@ const P1_DATA = {
                   "feet stay used to one pair"
                 ]
               },
-              "sample": "Not very often — maybe once or twice a year when my sneakers are clearly worn out. I don't chase fashion, and a decent pair can last a full term or more. After exams I usually check the soles, then buy online or at a nearby mall. It saves money and I don't waste time comparing styles every month.",
+              "sample": "Not very often — maybe once or twice a year when my sneakers are clearly worn out. I don't chase fashion, and a decent pair can last a full term or more. Most days, after exams I usually check the soles, then buy online or at a nearby mall. It saves money and I don't waste time comparing styles every month.",
               "sampleZh": "不常买——一年大概一两次，球鞋明显穿坏了才换。不追潮流，好一点的能撑一学期甚至更久。考完试我会看鞋底，再网上或商场买。省钱，也不用老花时间比款式。",
               "sampleOk": true,
               "logic": "先答购买频率，再讲球鞋耐穿原因，补时间线与省钱影响。",
@@ -43628,7 +43628,7 @@ const P1_DATA = {
                   "less procrastination"
                 ]
               },
-              "sample": "I would say several times a week, and almost daily when exams are close. After dinner I use wired headphones at my desk to listen to pronunciation clips. At weekends I take the same pair to the library for a longer session. That steady rhythm helps me start work faster and waste less time online.",
+              "sample": "I would say several times a week, and almost daily when exams are close to study more efficiently. After dinner I use wired headphones at my desk to listen to pronunciation clips. At weekends I take the same pair to the library for a longer session. That steady rhythm helps me start work faster and waste less time online.",
               "sampleZh": "一周好几次，临近考试几乎天天戴。晚饭后在书桌戴有线耳机听发音。周末带去图书馆学更久。节奏固定，开工更快，也少瞎刷手机。",
               "sampleOk": true,
               "logic": "行为习惯类：先给频率判断，写原因与典型一晚怎么用，再说对学习影响。",
@@ -43939,7 +43939,7 @@ const P1_DATA = {
                   "stay in the zone"
                 ]
               },
-              "sample": "With my study headphones I mainly listen to English listening practice and short teacher recordings. I repeat sentences, pause, and write notes at my desk or in the library. Sometimes I add quiet rain sounds if the room is noisy. It helps me stay in the zone and remember phrases better.",
+              "sample": "With my study headphones I mainly listen to English listening practice and short teacher recordings. I repeat sentences, pause, and write notes at my desk or in the library to study more efficiently. Sometimes I add quiet rain sounds if the room is noisy. It helps me stay in the zone and remember phrases better.",
               "sampleZh": "自习耳机主要听英语听力和老师短录音。我会跟读、暂停、记笔记，在书桌或图书馆。太吵时偶尔加很轻的雨声。更容易进入状态，短语记得牢。",
               "sampleOk": true,
               "logic": "先列学习内容为主，再写具体资源与场景，说对专注的帮助。",
@@ -44254,7 +44254,7 @@ const P1_DATA = {
                   "roommate happy"
                 ]
               },
-              "sample": "I tidy almost every evening, and a bit more on weekends. Clutter on our shared desk slows me down, so we agreed to clear it after dinner. I put books in boxes, wipe the surface on Sunday and take rubbish out. I start homework quicker and lose fewer papers.",
+              "sample": "I tidy almost every evening, and a bit more on weekends to keep my desk clear. Clutter on our shared desk slows me down, so we agreed to clear it after dinner. I put books in boxes, wipe the surface on Sunday and take rubbish out. I start homework quicker and lose fewer papers.",
               "sampleZh": "几乎每晚都会整理，周末再多一点。共用书桌一乱我就慢，所以约好饭后收拾。书入盒，周日擦桌面，垃圾带出去。写作业更快，资料也不容易丢。",
               "sampleOk": true,
               "logic": "先说几乎每晚收书桌、周末稍大扫除，再讲怕分心原因，补行为细节与学习影响。",
@@ -44567,7 +44567,7 @@ const P1_DATA = {
                   "lightens my mood"
                 ]
               },
-              "sample": "I usually sing at weekends with friends, especially after a busy week. We book a small KTV room, order snacks, and take turns on the mic. That happens most Saturdays if everyone is free, sometimes on Sunday evenings too. It relieves stress, lightens my mood, and keeps us close.",
+              "sample": "It is busy for me to usually sing at weekends with friends, especially after a busy week. We book a small KTV room, order snacks, and take turns on the mic. That happens most Saturdays if everyone is free, sometimes on Sunday evenings too. It relieves stress, lightens my mood, and keeps us close.",
               "sampleZh": "一般在周末和朋友唱，忙完一周尤其会。我们会订小包厢，吃点东西，轮流拿麦。周六大家有空时多半会去，周日晚上有时也会。能减压、心情变好，感情也保持着。",
               "sampleOk": true,
               "logic": "先答通常何时唱，再讲 KTV 时间线与行为，补频率与社交影响。",
@@ -45198,7 +45198,7 @@ const P1_DATA = {
                   "helps me reset"
                 ]
               },
-              "sample": "I usually feel bored on quiet Sunday evenings after I finish my tasks. Then I take a short walk in a nearby park to reset. I do this when the weather is fine. I find that walk calming and practical.",
+              "sample": "I usually feel bored on quiet Sunday evenings after I finish my tasks. Then I take a short walk in a nearby park to reset. I do this when the weather is fine. I find that walk calming and practical to walk more comfortably.",
               "sampleZh": "我通常在安静的周日晚上、事情做完后会觉得无聊。那时我会去附近公园走走缓一缓。天气好时会去。我觉得这种散步平静又实用。",
               "sampleOk": true,
               "logic": "先点出通常何时无聊，再说明会去公园缓解，补频率与平静感受。",
@@ -45611,7 +45611,7 @@ const P1_DATA = {
                   "beats endless scrolling"
                 ]
               },
-              "sample": "When I feel bored, I usually go for a short walk in a nearby park. Staying indoors with my phone makes the boredom worse, so fresh air helps. I do this most evenings after study when the weather is fine. It helps me reset and beats endless scrolling.",
+              "sample": "When I feel bored, I usually go for a short walk in a nearby park. Staying indoors with my phone makes the boredom worse, so fresh air helps. I do this most evenings after study when the weather is fine to study more efficiently. It helps me reset and beats endless scrolling.",
               "sampleZh": "觉得无聊时，我通常去附近公园走走。闷在宿舍刷手机只会更无聊，所以需要新鲜空气。多数在学习后的傍晚，天气好就去。能让我缓过来，也比一直刷手机好。",
               "sampleOk": true,
               "logic": "先说去公园走走，再补原因与傍晚行动，收束平静影响。",
@@ -46027,7 +46027,7 @@ const P1_DATA = {
                   "ready for tomorrow"
                 ]
               },
-              "sample": "I usually stay in the dorm in the evenings. I'm often tired after classes, so I save money and enjoy quiet time instead of going out. I come back around six, shower, eat something simple, review notes and chat with my roommate. It keeps my day steady and leaves me ready for tomorrow.",
+              "sample": "I usually stay in the dorm in the evenings. I'm often tired after classes, so I save money and enjoy quiet time instead of going out to study more efficiently. I come back around six, shower, eat something simple, review notes and chat with my roommate. It keeps my day steady and leaves me ready for tomorrow.",
               "sampleZh": "晚上我多半待在宿舍。上完课挺累，也想省点钱，就在宿舍安静待着。大概六点回来，洗澡吃饭，看看笔记，和室友聊几句。一天节奏稳，也为明天做好准备。",
               "sampleOk": true,
               "logic": "先概括晚上在家做什么，再讲原因与时间线（课后回宿舍），补习惯影响与放松感受。",
@@ -46344,7 +46344,7 @@ const P1_DATA = {
                   "steady energy"
                 ]
               },
-              "sample": "I eat vegetables almost daily because I keep greens in the fridge after grocery runs. I rinse, chop and stir-fry in about ten minutes before study. On days I cook twice I might have vegetables twice. I get steadier energy and less greasy takeaways.",
+              "sample": "The main reason is that I keep greens in the fridge after grocery runs, so I eat vegetables almost daily. I rinse, chop and stir-fry in about ten minutes before study. On days I cook twice I might have vegetables twice. I get steadier energy and less greasy takeaways.",
               "sampleZh": "几乎天天吃，因为买菜后会囤青菜。洗切快炒十来分钟就能吃。做两顿饭的话可能一天两顿都有菜。精力稳一些，油腻外卖也少点。",
               "sampleOk": true,
               "logic": "行为习惯：几乎每天，原因自己买菜，流程，影响健康。",
@@ -46661,7 +46661,7 @@ const P1_DATA = {
                   "easy habit"
                 ]
               },
-              "sample": "I go to a nearby park several times a week, usually after dinner. I take a short loop with my phone away to clear my head from study. It is close, so the habit is easy to keep. I sleep a bit better and feel less stressed.",
+              "sample": "I go to a nearby park several times a week, usually after dinner to check the time quickly. I take a short loop with my phone away to clear my head from study. It is close, so the habit is easy to keep. I sleep a bit better and feel less stressed.",
               "sampleZh": "一周会去附近公园好几次，多半是晚饭后。绕一小圈，把手机放下，让脑子从学习里出来。很近，所以习惯好坚持。睡眠好一点，压力也小些。",
               "sampleOk": true,
               "logic": "行为习惯：频率+原因解压+傍晚散步行为+影响。",
@@ -46975,7 +46975,7 @@ const P1_DATA = {
                   "less morning stress"
                 ]
               },
-              "sample": "I usually wear casual campus clothes — a t-shirt with a coat or sweatshirt if it's chilly. After breakfast I get dressed quickly because classes start early. I grab my coat by the door and head out on foot or by subway. That routine helps me leave on time, stay comfortable all day, and avoid morning stress.",
+              "sample": "I usually wear casual campus clothes — a t-shirt with a coat or sweatshirt if it's chilly. The main reason is that classes start early, so after breakfast I get dressed quickly. I grab my coat by the door and head out on foot or by subway. That routine helps me leave on time, stay comfortable all day, and avoid morning stress.",
               "sampleZh": "一般穿校园休闲——T 恤，冷天加外套或卫衣。早饭后很快穿好，因为课开得早。门口拿外套，步行或地铁走。这样不迟到，一整天也舒服，早上也不慌。",
               "sampleOk": true,
               "logic": "先答日常穿着类型，再讲起床到出门行为，补频率与高效影响。",
@@ -47387,7 +47387,7 @@ const P1_DATA = {
                   "don't overspend"
                 ]
               },
-              "sample": "I go shopping about once or twice a week for small daily needs. I often detour after class to a mall or nearby street stalls, pay by phone, and leave within twenty minutes. That keeps spending affordable and gives me a short break from my desk. I try not to overspend on things I do not need.",
+              "sample": "I go shopping about once or twice a week for small daily needs to get what I need. I often detour after class to a mall or nearby street stalls, pay by phone, and leave within twenty minutes. That keeps spending affordable and gives me a short break from my desk. I try not to overspend on things I do not need.",
               "sampleZh": "一周购物大概一两次，多是补日用品。下课后常绕去商场或街边摊，手机付钱，二十分钟以内走人。开销可控，也能离开书桌透口气。尽量不乱买用不上的东西。",
               "sampleOk": true,
               "logic": "行为习惯：频率、原因、过程、影响。",
@@ -47704,7 +47704,7 @@ const P1_DATA = {
                   "watch docs instead"
                 ]
               },
-              "sample": "Honestly, not very often — light pollution near campus hides most stars. I care about a clear sky, so on holidays back home I walk to a darker street and look up for a minute. That might happen a few times a year when weather cooperates. I appreciate those nights, and otherwise I watch space docs instead.",
+              "sample": "Honestly, not very often — light pollution near campus hides most stars. I care about a clear sky, so on holidays back home I walk to a darker street and look up for a minute to walk more comfortably. That might happen a few times a year when weather cooperates. I appreciate those nights, and otherwise I watch space docs instead.",
               "sampleZh": "说实话不多——学校附近光污染重，星星大多看不见。我挺在意晴空，放假回家会走去暗一点的路口抬头看一分钟。天气配合的话一年大概几次。那种夜晚很珍惜，平时就看航天片代替。",
               "sampleOk": true,
               "logic": "先如实答城市里不常看清，再写放假回家或城郊能看到时要做何，说观星频率与可惜感受。",
@@ -48024,7 +48024,7 @@ const P1_DATA = {
                   "busy schedule"
                 ]
               },
-              "sample": "Often yes — I usually take an opportunity if the campus notice fits my level and the deadline still allows. I trust official sources, read carefully, ask a teacher one question, then submit the form. Sometimes I prep a short interview the same week. It adds experiences and leaves less regret, though my schedule gets busier.",
+              "sample": "Often yes — I usually take an opportunity if the campus notice fits my level and the deadline still allows. I trust official sources, read carefully, ask a teacher one question, then submit the form. Whenever I can manage it, sometimes I prep a short interview the same week. It adds experiences and leaves less regret, though my schedule gets busier.",
               "sampleZh": "多半会——校内通知对得上、截止还来得及，我就会抓住这个机会。信官方渠道，细读、问老师一句，就交表。同一周也许准备个小面试。经历多了、后悔少，就是日程更满。",
               "sampleOk": true,
               "logic": "先答官方通知且时间允许就会尝试，再写报名小动作链，说习惯影响。",
@@ -48442,7 +48442,7 @@ const P1_DATA = {
                   "look forward to breaks"
                 ]
               },
-              "sample": "Honestly I do not travel very often because campus life keeps me busy. I usually wait for winter or summer break, book trains on my phone, and take the subway to the station first. That might happen two or three times a year for short city breaks. Those trips recharge me without breaking my student budget too much.",
+              "sample": "The main reason is that campus life keeps me busy, so honestly I do not travel very often. I usually wait for winter or summer break, book trains on my phone, and take the subway to the station first. That might happen two or three times a year for short city breaks. Those trips recharge me without breaking my student budget too much.",
               "sampleZh": "说实话不常旅行，学校事情多。一般等寒暑假在手机订票，再坐地铁去火车站。一年大概两三次短途城市游。能缓口气，也不太超支。",
               "sampleOk": true,
               "logic": "行为习惯：先答频率不高或偶尔，因学业忙；再写长假坐轨交出游的流程与影响。",
@@ -48760,7 +48760,7 @@ const P1_DATA = {
                   "not much pressure"
                 ]
               },
-              "sample": "I do not post a lot, usually just photos after a walk or a simple campus moment. I share them because classmates sometimes ask where a café or view is, and a short post is enough. After dinner I might upload one picture to Xiaohongshu and skip WeChat moments if I am busy. It keeps a light connection without much pressure to perform online.",
+              "sample": "I do not post a lot, usually just photos after a walk or a simple campus moment to walk more comfortably. I share them because classmates sometimes ask where a café or view is, and a short post is enough. After dinner I might upload one picture to Xiaohongshu and skip WeChat moments if I am busy. It keeps a light connection without much pressure to perform online.",
               "sampleZh": "我不怎么发，多半是散步或校园小瞬间的照片。同学会问某地在哪，发一张就够。晚饭后可能上传一张到小红书，忙就不发朋友圈。保持轻松联系，也没什么表现压力。",
               "sampleOk": true,
               "logic": "先答发什么类型内容，再描述朋友圈/小红书发帖场景，补原因与影响。",
@@ -49175,7 +49175,7 @@ const P1_DATA = {
                   "keeps friendships"
                 ]
               },
-              "sample": "People often chat, browse short posts and share links on social media. Students use group chats for class notices while others scroll recommendation feeds to kill time. You see that every day after lessons and again late at night. It keeps friendships alive but also makes it easy to overuse phones.",
+              "sample": "People often chat, browse short posts and share links on social media. Students use group chats for class notices while others scroll recommendation feeds to kill time. Whenever I can manage it, you see that every day after lessons and again late at night. It keeps friendships alive but also makes it easy to overuse phones.",
               "sampleZh": "大家常在社交媒体上聊天、浏览短内容和转发链接。学生用群看通知，也有人刷推荐打发时间。每天下课后、深夜都很常见。能维系关系，但也容易过度用手机。",
               "sampleOk": true,
               "logic": "先概括常见行为，再举聊天、刷短视频、看推荐，补学生日常与双面感受。",
@@ -49485,7 +49485,7 @@ const P1_DATA = {
                   "arrive in a better mood"
                 ]
               },
-              "sample": "I usually listen on my commute, especially on the subway to campus. The carriage is noisy, so music relaxes my mind and blocks the sound. I put on my earbuds, open a playlist, and listen the whole way. It helps me review vocabulary calmly and I arrive in a better mood.",
+              "sample": "I usually listen on my commute, especially on the subway to campus to walk more comfortably. The carriage is noisy, so music relaxes my mind and blocks the sound. I put on my earbuds, open a playlist, and listen the whole way. It helps me review vocabulary calmly and I arrive in a better mood.",
               "sampleZh": "一般在通勤时听，尤其是去学校的地铁上。车厢很吵，音乐能让我放松、盖住噪音。我会戴上耳机打开歌单，一路听完。能平静背单词，到站心情也好些。",
               "sampleOk": true,
               "logic": "先答通常何时听，再说明地铁等原因与行为，补频率与减压影响。",
@@ -49794,7 +49794,7 @@ const P1_DATA = {
                   "keeps commutes interesting"
                 ]
               },
-              "sample": "I usually discover new music through streaming apps and friends' shares. The daily mix knows I like pop, and classmates sometimes send me links on chat apps. On the subway I scroll recommended lists and save anything I like to a playlist. It keeps my commutes interesting without much effort.",
+              "sample": "I usually discover new music through streaming apps and friends' shares to focus better. The daily mix knows I like pop, and classmates sometimes send me links on chat apps. On the subway I scroll recommended lists and save anything I like to a playlist. It keeps my commutes interesting without much effort.",
               "sampleZh": "多半靠流媒体和朋友分享。每日推荐知道我爱流行，同学也常在微信发链接。地铁上我会刷推荐，喜欢的就加进歌单。通勤不那么闷，也不用花很大力气找新歌。",
               "sampleOk": true,
               "logic": "先答发现新歌的渠道，再举例 app/朋友推荐，补频率与尝鲜感受。",
@@ -50421,7 +50421,7 @@ const P1_DATA = {
                   "worth the weight"
                 ]
               },
-              "sample": "I still use paper several times a week, though not every hour. Handwriting helps me remember for exams, so I carry a thin notebook. In the library I jot points from real books and rewrite summaries at night. It keeps my phone away and makes review clearer — worth the extra weight.",
+              "sample": "I still use paper several times a week, though not every hour to check the time quickly. Handwriting helps me remember for exams, so I carry a thin notebook. In the library I jot points from real books and rewrite summaries at night. It keeps my phone away and makes review clearer — worth the extra weight.",
               "sampleZh": "一周还是会用好几次纸，当然不是每小时。手写备考记得牢，我会带薄笔记本。在图书馆翻实体书做摘录，晚上再整理摘要。手机少分心，复习更清楚，多带点重量也值得。",
               "sampleOk": true,
               "logic": "先答仍较常用手写笔记，再写图书馆查书做摘录流程，说每周频率与安心感受。",
@@ -50740,7 +50740,7 @@ const P1_DATA = {
                   "ready for shows"
                 ]
               },
-              "sample": "I usually spent breaks humming songs or doing quick choir practice with close friends. A show was always coming, and singing woke me up more than sitting. We finished class, walked to the music room for ten minutes, then grabbed water before the bell. It bonded us and kept us ready for performances.",
+              "sample": "I usually spent breaks humming songs or doing quick choir practice with close friends to focus better. A show was always coming, and singing woke me up more than sitting. We finished class, walked to the music room for ten minutes, then grabbed water before the bell. It bonded us and kept us ready for performances.",
               "sampleZh": "课间常跟熟友哼歌或短排练。演出总在下一场，唱歌比干坐着醒神。下课走去音乐教室练十分钟，再抢在铃响前喝水。感情更近，演出也更跟得上。",
               "sampleOk": true,
               "logic": "先答课间常和同学哼歌或排练，再写走廊/音乐教室场景，说习惯影响。",
@@ -51057,7 +51057,7 @@ const P1_DATA = {
                   "worse if I scroll"
                 ]
               },
-              "sample": "I usually feel tired late in the evening after long classes and library study till about nine. If I keep scrolling in bed, the tired feeling turns into a heavy head. On dry nights I walk in the park first, which calms me down. Without that walk I sleep later and feel worse next morning.",
+              "sample": "I usually feel tired late in the evening after long classes and library study till about nine to study more efficiently. If I keep scrolling in bed, the tired feeling turns into a heavy head. On dry nights I walk in the park first, which calms me down. Without that walk I sleep later and feel worse next morning.",
               "sampleZh": "通常在傍晚上完课、图书馆学到九点左右会累得明显。要是躺床还刷手机，那种累会变成脑袋沉沉的。天气好我会先去公园走走平复一下。不散步就更晚睡，第二天早上更难受。",
               "sampleOk": true,
               "logic": "行为习惯：点出通常何时累，原因，行为（散步前夜作息），影响。",
@@ -51375,7 +51375,7 @@ const P1_DATA = {
                   "finish faster after"
                 ]
               },
-              "sample": "When I feel tired I usually leave my desk and walk in the nearby park for about ten minutes. Fresh air beats scrolling when my eyes hurt from screens. I come back without music sometimes and restart the task. My head feels clearer and I finish faster with less crankiness.",
+              "sample": "When I feel tired I usually leave my desk and walk in the nearby park for about ten minutes. Fresh air beats scrolling when my eyes hurt from screens. I come back without music sometimes and restart the task to focus better. My head feels clearer and I finish faster with less crankiness.",
               "sampleZh": "累了我就离开书桌，去附近公园走十分钟左右。眼睛看屏幕发涩时，透气比刷手机管用。有时不听歌，回来接着做任务。脑子清楚些，脾气也好点，效率反而上来。",
               "sampleOk": true,
               "logic": "疲倦时步行休息是主行为；原因不想继续硬学；时间线；影响清醒。",
@@ -51792,7 +51792,7 @@ const P1_DATA = {
                   "tourists join too"
                 ]
               },
-              "sample": "Most people eat out and stroll at weekends. Saturday nights go to the night market for snacks; Sunday mornings meet relatives for tea on the old street. Families often walk by the river after. It builds a strong community feel, and even tourists join — I always enjoy it when I'm home.",
+              "sample": "Most people eat out and stroll at weekends. Saturday nights go to the night market for snacks; Sunday mornings meet relatives for tea on the old street. Whenever I can manage it, families often walk by the river after. It builds a strong community feel, and even tourists join — I always enjoy it when I'm home.",
               "sampleZh": "大家周末多半会出去吃、逛逛。周六晚上逛夜市吃东西，周日早上在老街喝早茶见亲戚。饭后不少人沿河散步。社区氛围浓，游客也会来——我回家总觉得开心。",
               "sampleOk": true,
               "logic": "先概括周末活动，再讲原因与时间线（早茶、夜市），补对氛围的影响与本人喜爱感受。",
@@ -52627,7 +52627,7 @@ const P1_DATA = {
                   "feels automatic"
                 ]
               },
-              "sample": "Usually once or twice a day. I want to look neat before people see me, so it became a quick habit. After I get dressed I check the hallway mirror, fix my hair, then grab my bag — and I might repeat that if I go out again at night. It only takes seconds and saves small embarrassment later.",
+              "sample": "Usually once or twice a day. I want to look neat before people see me, so it became a quick habit. Most days, after I get dressed I check the hallway mirror, fix my hair, then grab my bag — and I might repeat that if I go out again at night. It only takes seconds and saves small embarrassment later.",
               "sampleZh": "一般一天一两次。想在别人面前得体一点，就变成小习惯。穿好衣服后在门口镜前理头发、拿包；晚上再出门可能再来一次。就几秒，能避免一些小尴尬。",
               "sampleOk": true,
               "logic": "先给频率（一天一两次），再写固定出门前动作链，补晚间是否再看与习惯感受。",
@@ -52953,7 +52953,7 @@ const P1_DATA = {
                   "I lower volume near roads"
                 ]
               },
-              "sample": "People should not wear headphones when they need to hear warnings, like crossing busy roads or cycling in traffic. They should also take them off when someone is talking to them directly, such as a teacher or a cashier. Even in a library, blasting music can break the quiet rules. I think it is common sense — I always lower or remove mine near streets.",
+              "sample": "People should not wear headphones when they need to hear warnings, like crossing busy roads or cycling in traffic. They should also take them off when someone is talking to them directly, such as a teacher or a cashier, which is a normal part of my week. Even in a library, blasting music can break the quiet rules. I think it is common sense — I always lower or remove mine near streets.",
               "sampleZh": "需要听到警示就别戴，比如过繁忙路口或在车流里骑车。别人当面跟你说话也该摘下，对老师或收银员是礼貌。图书馆里音量太大也破规矩。这是常识——我在路边会把音量调低或摘掉。",
               "sampleOk": true,
               "logic": "观点题：先明确几种不该戴场景，举图书馆与马路例子，再说安全影响。",
@@ -53268,7 +53268,7 @@ const P1_DATA = {
                   "healthier mindset"
                 ]
               },
-              "sample": "Yes, I think it's necessary to a degree — not obsessed, but useful. On a tidy desk I find textbooks quickly and think more clearly before exams. In a shared dorm it also saves time and cuts small arguments. Overall it feels practical and fair.",
+              "sample": "Yes, I think it's necessary to a degree — not obsessed, but useful. On a tidy desk I find textbooks quickly and think more clearly before exams, which keeps my space clearer. In a shared dorm it also saves time and cuts small arguments. Overall it feels practical and fair.",
               "sampleZh": "我觉得有必要，但不用到强迫症那种程度。书桌整齐找书快，考前思路也更清楚。宿舍共用还省时间，也少拌嘴。总的来说实用也公平。",
               "sampleOk": true,
               "logic": "先表明认为有必要，再以书桌找资料为例，说明对学习的影响与感受。",
@@ -53585,7 +53585,7 @@ const P1_DATA = {
                   "inclusive"
                 ]
               },
-              "sample": "Yes, definitely — singing can bring happiness, especially when people do it together. At KTV we laugh at small mistakes and cheer when someone nails a favourite song. That releases stress and creates shared memories after tough study weeks. I always leave feeling happier and more connected to my friends.",
+              "sample": "Yes, definitely — singing can bring happiness, especially when people do it together. At KTV we laugh at small mistakes and cheer when someone nails a favourite song. Overall, that releases stress and creates shared memories after tough study weeks. I always leave feeling happier and more connected to my friends.",
               "sampleZh": "当然能——一起唱特别容易让人开心。KTV 里唱砸了我们也会笑，唱好一首大家爱的歌会一起欢呼。能释放压力，备考苦一点的日子也会留下共同回忆。我出来情绪总是更好，跟朋友的联结也更紧。",
               "sampleOk": true,
               "logic": "先正面观点，再举 KTV 例子，说明作用与个人感受。",
@@ -53902,7 +53902,7 @@ const P1_DATA = {
                   "quite useful"
                 ]
               },
-              "sample": "Yes, sometimes it is good to feel a little bored. That empty feeling pushes me to leave the dorm and walk in a nearby park. From time to time it gives me a real reset outdoors. I find a bit of boredom quite useful.",
+              "sample": "Yes, sometimes it is good to feel a little bored. That empty feeling pushes me to leave the dorm and walk in a nearby park, which I still use for walking every day. From time to time it gives me a real reset outdoors. I find a bit of boredom quite useful.",
               "sampleZh": "有时有一点点无聊是好事。那种空档会推我离开宿舍，去附近公园走走。偶尔能让我在户外真正缓过来。我觉得一点点无聊其实挺有用。",
               "sampleOk": true,
               "logic": "先承认偶尔有益，再举例无聊会推自己出门散步，补作用与感受。",
@@ -54215,7 +54215,7 @@ const P1_DATA = {
                   "others manage fine"
                 ]
               },
-              "sample": "I think it depends — a watch can be helpful, but it is not essential for everyone. For me it is useful in school when teachers do not want phones out all the time. A quick look at my wrist helps me finish tasks on time and catch the bus. Still, many people manage perfectly well with a phone only.",
+              "sample": "I think it depends — a watch can be helpful, but it is not essential for everyone. For me it is useful in school when teachers do not want phones out all the time, which is a normal part of my week. A quick look at my wrist helps me finish tasks on time and catch the bus. Still, many people manage perfectly well with a phone only.",
               "sampleZh": "因人而异——表有帮助，但不是人人必备。在学校不能总掏手机时，对我挺有用。抬腕看一眼能按时做完事、赶上公交。很多人只用手机也毫无问题。",
               "sampleOk": true,
               "logic": "先表态因人而异，用戴表上课经历举例，再谈守时作用与个人感觉。",
@@ -54526,7 +54526,7 @@ const P1_DATA = {
                   "would feel lost without it"
                 ]
               },
-              "sample": "Yes, I think it can be important, especially if you are in places where phones are distracting or not allowed. My parents gave me a watch so I would be punctual without staring at a screen. During exams or tight schedules, one glance is faster and calmer. That is why I am glad I wear one — I would feel a bit lost without it on school days.",
+              "sample": "Yes, I think it can be important, especially if you are in places where phones are distracting or not allowed. My parents gave me a watch so I would be punctual without staring at a screen. During exams or tight schedules, one glance is faster and calmer. Overall, that is why I am glad I wear one — I would feel a bit lost without it on school days.",
               "sampleZh": "我觉得在有些场合挺重要，尤其不宜总看手机的地方。爸妈送表就是希望我准时、别老盯着屏幕。考试或行程紧时，抬腕更快也更稳。所以上学日戴着心里踏实，没有表会有点慌。",
               "sampleOk": true,
               "logic": "先给有条件的「重要」，再用自己戴表原因展开，说明为何与手机互补。",
@@ -54841,7 +54841,7 @@ const P1_DATA = {
                   "exciting era"
                 ]
               },
-              "sample": "I think space travel will become more normal, not only for a few astronauts. Documentaries about private rockets and tourism made me believe tickets could get cheaper one day. That could speed up science and create tech jobs that inspire students like me. I feel hopeful about the era, though costs still worry me a bit.",
+              "sample": "I think space travel will become more normal, not only for a few astronauts. Documentaries about private rockets and tourism made me believe tickets could get cheaper one day. That could speed up science and create tech jobs that inspire students like me. Overall, I feel hopeful about the era, though costs still worry me a bit.",
               "sampleZh": "我觉得太空旅行会越来越平常，不只有极少数宇航员。私人火箭、太空旅游的片子让我觉得票价也许有一天会降下来。这也可能加快科研、带来科技工作，激励像我这样的学生。我对这个时代挺乐观，不过成本仍有点担心。",
               "sampleOk": true,
               "logic": "先正面谈未来更商业、更频繁，再举纪录片里私人公司的例子，说个人期待感受。",
@@ -55159,7 +55159,7 @@ const P1_DATA = {
                   "worth the effort"
                 ]
               },
-              "sample": "Yes — especially when you are still studying for a degree. Internship places and competition places close fast, and they help with later jobs. If you take them, you learn skills you cannot easily get later. It makes me motivated and a bit nervous, but it is worth it.",
+              "sample": "Yes — especially when you are still studying for a degree. Internship places and competition places close fast, and they help with later jobs, which is why it makes me motivated and a bit nervous, but it is worth it. If you take them, you learn skills you cannot easily get later. It makes me motivated and a bit nervous, but it is worth it.",
               "sampleZh": "重要——尤其还在读书的时候。实习和比赛名额关得快，对以后找工作也有帮助。抓住了能学到后面不容易补的本事。让我有干劲也有点紧张，但值得。",
               "sampleOk": true,
               "logic": "先正面肯定，再从实习与学位规划举因，说错失的代价与干劲感受。",
@@ -55575,7 +55575,7 @@ const P1_DATA = {
                   "still useful"
                 ]
               },
-              "sample": "I think social media will become more personal and even harder to switch off. Apps like WeChat and Xiaohongshu may mix shopping and campus notices in one feed. That can bring faster information, but also more ads in private life. I find it convenient yet worrying unless I keep clear limits.",
+              "sample": "I think social media will become more personal and even harder to switch off. Apps like WeChat and Xiaohongshu may mix shopping and campus notices in one feed. That can bring faster information, but also more ads in private life. Overall, I find it convenient yet worrying unless I keep clear limits.",
               "sampleZh": "我觉得社交媒体会更个人化，也更难放下手机。微信、小红书一类可能把购物和校园通知揉在一个信息流里。信息更快，但私生活里广告也会更多。我觉得方便，也担心，除非自己界限划清楚。",
               "sampleOk": true,
               "logic": "先给观点，再举例 AI 推荐与购物结合，说作用与感受。",
@@ -55892,7 +55892,7 @@ const P1_DATA = {
                   "still enjoy clips"
                 ]
               },
-              "sample": "Yes, I often think I spend too much time, and Douyin is the main reason. One clip after study becomes twenty, and the algorithm never feels finished before sleep. I still enjoy the mood boost, but next-day focus suffers when I sleep late. I feel guilty sometimes and use a timer to force myself to stop.",
+              "sample": "Yes, I often think I spend too much time, and Douyin is the main reason. One clip after study becomes twenty, and the algorithm never feels finished before sleep, which is why guilty sometimes and use a timer to force myself to stop. I still enjoy the mood boost, but next-day focus suffers when I sleep late. I feel guilty sometimes and use a timer to force myself to stop.",
               "sampleZh": "嗯，我常常觉得太久，主要是抖音。学习后点开一条能变成二十条，睡前算法像关不完。当下心情好些，但熬夜第二天难集中。有时会有点内疚，我会用计时器逼自己停。",
               "sampleOk": true,
               "logic": "先承认抖音时间常超标，再举睡前连刷，说对学习睡眠影响与感受。",
@@ -56205,7 +56205,7 @@ const P1_DATA = {
                   "still need good transit"
                 ]
               },
-              "sample": "I think cars will become more electric and connected, with software handling a lot of driving tasks. At the same time, cities like mine keep extending subway lines, so some trips may shift to rail. That could mean cleaner air downtown and less pressure to find parking. I feel hopeful, but good public transport still needs to grow with those changes.",
+              "sample": "I think cars will become more electric and connected, with software handling a lot of driving tasks. At the same time, cities like mine keep extending subway lines, so some trips may shift to rail. That could mean cleaner air downtown and less pressure to find parking. Overall, I feel hopeful, but good public transport still needs to grow with those changes.",
               "sampleZh": "我觉得车会更电动、更智能，很多驾驶任务交给软件。我们城市地铁也在延长，部分出行会转到轨交。市中心空气和停车压力可能都会好转。我挺乐观，但公交地铁也得同步跟上。",
               "sampleOk": true,
               "logic": "先总述电动化与共享化，用本市地铁扩建造对比，谈对出行格局的影响。",
@@ -56520,7 +56520,7 @@ const P1_DATA = {
                   "still choose paper sometimes"
                 ]
               },
-              "sample": "I think we will use less paper overall, but not zero. More classes may move to e-textbooks, yet many students still like handwriting for focus in exams. That should save trees while making sharing online faster. I feel mixed but practical — I will still choose paper sometimes.",
+              "sample": "I think we will use less paper overall, but not zero. More classes may move to e-textbooks, yet many students still like handwriting for focus in exams. That should save trees while making sharing online faster. Overall, I feel mixed but practical — I will still choose paper sometimes.",
               "sampleZh": "我觉得总量会变少，但不会完全没有。更多课可能用电子书，但考试前很多人还是靠手写集中注意力。能省树，也让线上分享更快。我有点矛盾但很现实——有时还是会选纸。",
               "sampleOk": true,
               "logic": "先答总量会减少但笔记不会归零，再对比屏幕与纸质各自作用，说个人感受。",
@@ -56837,7 +56837,7 @@ const P1_DATA = {
                   "calmer"
                 ]
               },
-              "sample": "I think being polite to strangers matters because it shows basic respect and reduces small conflicts. Saying thank you to shop staff or waiting calmly in a queue sets a calm tone. That makes everyday service smoother and public spaces feel safer. I find it an important habit that keeps ordinary life calmer.",
+              "sample": "I think being polite to strangers matters because it shows basic respect and reduces small conflicts. Saying thank you to shop staff or waiting calmly in a queue sets a calm tone, which is a normal part of my week. That makes everyday service smoother and public spaces feel safer. I find it an important habit that keeps ordinary life calmer.",
               "sampleZh": "我觉得对陌生人礼貌很重要，因为这是基本尊重，也能减少小摩擦。对店员说谢谢、耐心排队，能让气氛平和。日常服务更顺畅，公共场所也更安心。我觉得这是重要习惯，让生活更平静。",
               "sampleOk": true,
               "logic": "先给观点，再举陌生人场合说谢谢的作用，说明影响与个人感受。",
@@ -57154,7 +57154,7 @@ const P1_DATA = {
                   "comfortable"
                 ]
               },
-              "sample": "We should be polite in shops, restaurants, public transport and other people's homes. Those are the places where saying thank you and waiting in line really matters. Small manners there keep service smooth and stop pointless arguments. I find that expected and comfortable in daily life.",
+              "sample": "We should be polite in shops, restaurants, public transport and other people's homes. Those are the places where saying thank you and waiting in line really matters, which is why I find that expected and comfortable in daily life. Small manners there keep service smooth and stop pointless arguments. I find that expected and comfortable in daily life.",
               "sampleZh": "在商店、餐馆、公共交通和别人家里都应该有礼貌。这些地方说谢谢、排队特别重要。小事到位，服务更顺，也少了无谓争吵。我觉得这是日常里理所应当、也让人舒服的。",
               "sampleOk": true,
               "logic": "先列举该礼貌的场合，再举购物、就餐、乘车例子，说作用与感受。",
@@ -57472,7 +57472,7 @@ const P1_DATA = {
                   "earlier sleep would help"
                 ]
               },
-              "sample": "I think many people feel tired because they stay on phones late and watch short videos in bed. They tell themselves one more video, then sleep less and wake up heavy. That makes class and study slower the next day. It is common now, and earlier sleep would help more than coffee.",
+              "sample": "I think many people feel tired because they stay on phones late and watch short videos in bed. They tell themselves one more video, then sleep less and wake up heavy. That makes class and study slower the next day. Overall, it is common now, and earlier sleep would help more than coffee.",
               "sampleZh": "我觉得很多人累，是因为夜里还刷手机、躺着看短视频。总想再看一条，睡得少，早上昏沉。第二天上课学习都会变慢。现在很常见，早睡比多喝咖啡更管用。",
               "sampleOk": true,
               "logic": "观点：先答晚刷短视频导致睡眠差，再说白天犯困影响，最后谈习惯该改。",
@@ -57888,7 +57888,7 @@ const P1_DATA = {
                   "mostly positive"
                 ]
               },
-              "sample": "I think comedy is popular because short funny clips spread fast on phones. After class many people watch quick sketches during a five-minute break. That lightens the mood and works as cheap stress relief they can share. I find it convenient, though it can be addictive if there is no limit.",
+              "sample": "I think comedy is popular because short funny clips spread fast on phones. After class many people watch quick sketches during a five-minute break, which is a normal part of my week. That lightens the mood and works as cheap stress relief they can share. I find it convenient, though it can be addictive if there is no limit.",
               "sampleZh": "我觉得喜剧很受欢迎，很大程度上是因为手机里好笑的短内容传得特别快。下课后很多人用五分钟间隙看小段子。能调节心情，也是便宜的减压方式，还能转发。我觉得方便，但没节制的话也容易上瘾。",
               "sampleOk": true,
               "logic": "先答短视频时代让人更易接触喜剧，再举例手机上看短段子，说影响与个人感受。",
@@ -58211,7 +58211,7 @@ const P1_DATA = {
                   "uncomfortable shoes ruin the day"
                 ]
               },
-              "sample": "Comfort matters more to me, definitely. Soft soles and good support let me walk around campus without pain — that's essential. Stylish shoes can look sharper, but tight or hard ones ruin my day after an hour. I pick sneakers first, and I only accept style when the pair still feels OK on my feet.",
+              "sample": "Comfort matters more to me, definitely. Soft soles and good support let me walk around campus without pain — that's essential. Stylish shoes can look sharper, but tight or hard ones ruin my day after an hour. I pick sneakers first, and I only accept style when the pair still feels OK on my feet to walk more comfortably.",
               "sampleZh": "对我来说绝对是舒适更重要。软底、支撑好才能在校园走一天不难受——这是刚需。好看的鞋是利落，但挤脚或硬的一小时就毁一天。我先选球鞋，只有脚上也舒服时才接受一点款式。",
               "sampleOk": true,
               "logic": "明确舒适优先，再对比好看鞋的局限，补个人坚定感受。",
@@ -58525,7 +58525,7 @@ const P1_DATA = {
                   "cannot trust everything"
                 ]
               },
-              "sample": "Websites changed from slow desktop pages to fast mobile-friendly study platforms. Ten years ago I mostly read static text in campus libraries, while now I open MOOC videos on my phone. That makes revision more flexible but also floods me with unverified links. Personally I enjoy the speed yet still filter carefully before I trust a source.",
+              "sample": "Websites changed from slow desktop pages to fast mobile-friendly study platforms. Ten years ago I mostly read static text in campus libraries, while now I open MOOC videos on my phone. That makes revision more flexible but also floods me with unverified links. I'd rather keep it this way: personally I enjoy the speed yet still filter carefully before I trust a source.",
               "sampleZh": "网站从慢腾腾电脑页变成手机也好用的学习平台。十年前多在机房看静态文字，现在在手机也能看网课。复习灵活了，但未核实链接也更多。我喜欢这速度，但还是会筛选再信来源。",
               "sampleOk": true,
               "logic": "对比过去简单静态页与现在移动适配、在线课，谈学习体验感受。",
@@ -58842,7 +58842,7 @@ const P1_DATA = {
                   "combine both"
                 ]
               },
-              "sample": "For deadlines I prefer websites because search is fast and articles stay updated. Books help when I need fewer pop-ups and long chapters on one topic. Websites win on speed before essays, while books win on quiet focus at night. Personally I combine both instead of choosing only one source.",
+              "sample": "For deadlines I prefer websites because search is fast and articles stay updated. Books help when I need fewer pop-ups and long chapters on one topic. Websites win on speed before essays, while books win on quiet focus at night, which is a normal part of my week. Personally I combine both instead of choosing only one source.",
               "sampleZh": "赶作业我更爱网站，搜索快、资料也新。想少分心、啃长章节时纸质书更好。写论文前网站胜在速度，深夜专注则书面更稳。我一般是两个一起用，不唯独一种。",
               "sampleOk": true,
               "logic": "对比网站搜索快与纸质书记忆深，先表态再分述两面，谈个人偏好。",
@@ -59153,7 +59153,7 @@ const P1_DATA = {
                   "might buy big ones for desk"
                 ]
               },
-              "sample": "I prefer small earbuds for everyday life. Big headphones sound warm and comfy at home, but they are bulky in my bag and sweaty in summer. Earbuds fit in a pocket, connect fast, and are enough for my subway rides. I like light gear when I move around, though I might get big ones later just for desk study.",
+              "sample": "I prefer small earbuds for everyday life to get what I need. Big headphones sound warm and comfy at home, but they are bulky in my bag and sweaty in summer. Earbuds fit in a pocket, connect fast, and are enough for my subway rides. I like light gear when I move around, though I might get big ones later just for desk study.",
               "sampleZh": "日常我更爱小耳塞。大头戴在家暖和舒服，但占地方夏天也闷。耳塞放口袋、连接快，坐地铁够用。在外面喜欢轻便，以后或许再买大头戴专门自习。",
               "sampleOk": true,
               "logic": "对比题：先选耳塞，分别写大耳罩与耳塞优缺点，落在通勤方便。",
@@ -59467,7 +59467,7 @@ const P1_DATA = {
                   "proud when consistent"
                 ]
               },
-              "sample": "They've changed a lot — I'm far more self-reliant now. As a kid Mum did most cleaning and I only put toys away before weekends. At university I tidy my desk nightly with my roommate, especially near exams. I feel more responsible, though occasionally lazy, and proud when I stay consistent.",
+              "sample": "They've changed a lot — I'm far more self-reliant now. As a kid Mum did most cleaning and I only put toys away before weekends. At university I tidy my desk nightly with my roommate, especially near exams, which keeps my space clearer. I feel more responsible, though occasionally lazy, and proud when I stay consistent.",
               "sampleZh": "变化挺大，现在很多事靠自己了。小时候妈妈打扫为主，我只在周末前收玩具。上大学每晚和室友收书桌，考前更勤快。更有责任心，偶尔也会偷懒，坚持住时挺自豪。",
               "sampleOk": true,
               "logic": "先总述从依赖妈妈到自己收书桌，再对比童年与大学两套习惯，补感受。",
@@ -59778,7 +59778,7 @@ const P1_DATA = {
                   "it feels more like an event"
                 ]
               },
-              "sample": "I'd say karaoke is more commercial now, but still a big part of social life. In the past I mostly sang simple songs at home or at school, with fewer choices but more daily habit. Now my friends book KTV most weekends — huge song lists and better sound systems. I go out to sing more than before, and it feels more like a proper event.",
+              "sample": "I'd say karaoke is more commercial now, but still a big part of social life. In the past I mostly sang simple songs at home or at school, with fewer choices but more daily habit, which is a normal part of my week. Now my friends book KTV most weekends — huge song lists and better sound systems. I go out to sing more than before, and it feels more like a proper event.",
               "sampleZh": "我觉得现在更商业化了，但仍是社交生活很大一块。以前主要在家或学校唱简单的歌，选择少但更日常。现在朋友周末常订 KTV，歌多、音响也好。我外出唱歌比过去多，更像一件像样的活动。",
               "sampleOk": true,
               "logic": "对比过去家庭/简单娱乐与现在 KTV 社交，说明各自特点与个人观感。",
@@ -60092,7 +60092,7 @@ const P1_DATA = {
                   "balance matters"
                 ]
               },
-              "sample": "I think baby names in my country show more variety than in the past. Older generations often reused traditional characters or family patterns that felt safe. Now parents pick more unique combinations, sometimes influenced by books or shows, but many still want a good meaning. Personally I find the trend interesting as long as the name is easy to use every day.",
+              "sample": "I think baby names in my country show more variety than in the past. Older generations often reused traditional characters or family patterns that felt safe. Now parents pick more unique combinations, sometimes influenced by books or shows, but many still want a good meaning, which is a normal part of my week. Personally I find the trend interesting as long as the name is easy to use every day.",
               "sampleZh": "我觉得国内婴儿名字比过去更多样了。老一辈常用传统字或家族辈分，求稳求熟。现在父母更爱独特组合，有时会受书影音影响，但仍要寓意好。我个人觉得挺有意思，只要日常叫着顺口就好。",
               "sampleOk": true,
               "logic": "对比题先总评变化，再分过去传统字与现在时尚/独特名，补个人感受。",
@@ -60407,7 +60407,7 @@ const P1_DATA = {
                   "worth keeping"
                 ]
               },
-              "sample": "People take rubbish more seriously now than a few years ago. Today we have floor bins, campus posters, and even apps reminding students to sort waste. In the past many rooms just mixed everything in one bag because facilities were poor. I see clear improvement, though some people are still lazy — the habit is worth keeping.",
+              "sample": "People take rubbish more seriously now than a few years ago. Today we have floor bins, campus posters, and even apps reminding students to sort waste, which is a normal part of my week. In the past many rooms just mixed everything in one bag because facilities were poor. I see clear improvement, though some people are still lazy — the habit is worth keeping.",
               "sampleZh": "这几年大家对垃圾明显更认真了。现在有楼层桶、校园海报，还有 App 提醒分类。以前设施少，不少人一袋混装就扔了。进步很清楚，也有人偷懒——但这习惯值得坚持。",
               "sampleOk": true,
               "logic": "先答更重视分类与环保宣传，再对比以前混扔，说社区变化与个人感受。",
@@ -60724,7 +60724,7 @@ const P1_DATA = {
                   "both suit their time"
                 ]
               },
-              "sample": "It's quite different — I live in a campus dorm with a roommate now, but I grew up in my parents' house. The dorm is smaller and nearer class, so I feel freer and more independent day to day. Their house had more space and we always had family meals together. I still miss that warmth, but both homes suit their time in my life.",
+              "sample": "It's quite different — I live in a campus dorm with a roommate now, but I grew up in my parents' house. The dorm is smaller and nearer class, so I feel freer and more independent day to day. Their house had more space and we always had family meals together. I still miss that warmth, but both homes suit their time in my life to check the time quickly.",
               "sampleZh": "很不一样——现在和室友住宿舍，小时候在父母家。宿舍更小、离课近，日常更自由独立。以前房子大，一家人经常一起吃饭。我还是会想家的温馨，但两个阶段都挺适合当时的我。",
               "sampleOk": true,
               "logic": "先总述现在宿舍与童年家的不同，再分述宿舍特点与父母家特点，补个人感受。",
@@ -61041,7 +61041,7 @@ const P1_DATA = {
                   "old markets stay"
                 ]
               },
-              "sample": "People now mix phone grocery orders with quick trips to community shops for fruit. Apps help busy weeks with cold-chain boxes, but many still touch apples before buying. Traditional wet markets survive for morning shoppers who want to chat and bargain. I like the convenient blend if freshness is honest online.",
+              "sample": "People now mix phone grocery orders with quick trips to community shops for fruit. Apps help busy weeks with cold-chain boxes, but many still touch apples before buying, which is why I like the convenient blend if freshness is honest online. Traditional wet markets survive for morning shoppers who want to chat and bargain. I like the convenient blend if freshness is honest online.",
               "sampleZh": "现在大家会手机买菜，也会去社区店挑水果。忙的时候冷链配送省事，买苹果很多人仍要亲手挑。早市还在，爱还价聊两句的人去那儿。兼顾方便，只要网购新鲜度靠谱我就接受。",
               "sampleOk": true,
               "logic": "对比：以前菜场如今手机生鲜+超市；各自特点；感受。",
@@ -61358,7 +61358,7 @@ const P1_DATA = {
                   "still not perfect"
                 ]
               },
-              "sample": "I think parks in my city have become more user-friendly in recent years. Many now have new benches, clearer signs and better evening lighting, so evening walks feel safer. Before, some corners felt dusty and paths were uneven. I use parks more now, though a few old corners still need work.",
+              "sample": "I think parks in my city have become more user-friendly in recent years. Many now have new benches, clearer signs and better evening lighting, so evening walks feel safer, which is why before, some corners felt dusty and paths were uneven. Before, some corners felt dusty and paths were uneven. I use parks more now, though a few old corners still need work.",
               "sampleZh": "这几年我市的公园更人性化了。多了长椅、指示牌，晚上灯也更亮，傍晚散步更安全。以前有些角落尘土多，路也不太平。我现在更常去，不过少数老地方还得继续改。",
               "sampleOk": true,
               "logic": "对比类：先总说变好，再写步道座椅等新设施，对比以前简陋，个人感受。",
@@ -61669,7 +61669,7 @@ const P1_DATA = {
                   "trends don't matter daily"
                 ]
               },
-              "sample": "I prefer comfortable clothes, especially for busy campus days. Soft fabrics and a loose fit help me sit through classes and walk between buildings without feeling squeezed. Fashionable outfits can look sharper for a short event, but tight styles tire me out quickly. So I relax in comfy clothes daily, and trends don't matter much to me.",
+              "sample": "I prefer comfortable clothes, especially for busy campus days. Soft fabrics and a loose fit help me sit through classes and walk between buildings without feeling squeezed, which I still use for walking every day. Fashionable outfits can look sharper for a short event, but tight styles tire me out quickly. So I relax in comfy clothes daily, and trends don't matter much to me.",
               "sampleZh": "我更偏舒适，尤其是校园忙的日子。软料宽松，坐课、走路不会绑得难受。时髦款短时间活动好看，但紧身款很快累。所以平日放松穿舒服的，潮流不太在意。",
               "sampleOk": true,
               "logic": "先表态偏舒适，再分别描述舒适与时尚的作用，补个人感受。",
@@ -61983,7 +61983,7 @@ const P1_DATA = {
                   "enjoy walking to stalls"
                 ]
               },
-              "sample": "For clothes and snacks I prefer shops and street markets where I can see colour and size. I still pay with my phone, but I like taking food home instantly. Online is fine for books or heavy items, though returns can be a hassle. Overall I trust my eyes in person, yet I mix both channels.",
+              "sample": "For clothes and snacks I prefer shops and street markets where I can see colour and size. I still pay with my phone, but I like taking food home instantly. Online is fine for books or heavy items, though returns can be a hassle, which is a normal part of my week. Overall I trust my eyes in person, yet I mix both channels.",
               "sampleZh": "衣服零食我更爱去店里或街市，能看颜色和尺码。照样手机付款，但能马上拎回家。买书或重物网购也行，就是退换麻烦。总体信眼睛，线上线下会搭配用。",
               "sampleOk": true,
               "logic": "对比：倾向线下街市商超摸实物，线上快但品质不稳，感受。",
@@ -62300,7 +62300,7 @@ const P1_DATA = {
                   "harder to escape"
                 ]
               },
-              "sample": "I think adverts changed from long TV clips the whole family watched to short targeted ones in phone feeds. Old adverts used one loud message on a single screen, while now Xiaohongshu and video apps push different offers to each person. That makes small purchases convenient but also feels more invasive when ads follow me online. Personally I find the new style harder to escape even if each clip is shorter.",
+              "sample": "I think adverts changed from long TV clips the whole family watched to short targeted ones in phone feeds. Old adverts used one loud message on a single screen, while now Xiaohongshu and video apps push different offers to each person. I'd rather keep it this way: that makes small purchases convenient but also feels more invasive when ads follow me online. Personally I find the new style harder to escape even if each clip is shorter.",
               "sampleZh": "我觉得广告从全家人一起看的长电视片，变成手机里短而精准的推荐。过去一个大屏喊一句，现在小红书、短视频会给每个人不同优惠。小东西好买，但也更像被跟踪，网上躲不开。我个人觉得虽然更短，却更难躲开。",
               "sampleOk": true,
               "logic": "对比题：过去电视长广告 vs 现在手机精准短视频广告，谈个人感受。",
@@ -62617,7 +62617,7 @@ const P1_DATA = {
                   "better for me"
                 ]
               },
-              "sample": "Teaching feels more interactive now — teachers slow down for weak students and chat after class. Today we get in-class quizzes and small groups, not only chalk and listen. When I was a child lessons were more one-way and fewer students dared to ask. Classes are less boring for me now, though quality is still uneven.",
+              "sample": "Teaching feels more interactive now — teachers slow down for weak students and chat after class. Today we get in-class quizzes and small groups, not only chalk and listen. When I was a child lessons were more one-way and fewer students dared to ask, which is a normal part of my week. Classes are less boring for me now, though quality is still uneven.",
               "sampleZh": "现在上课互动更多——老师会放慢照顾落后的同学，课后也聊。有课堂小测、小组，不全是对着黑板听。小时候更像单向讲授，敢提问的人少。我觉得没那么枯燥了，不过好坏老师差距还是有。",
               "sampleOk": true,
               "logic": "先答现在更注重互动与个别关注，再对比小时候照本宣科，说个人感受。",
@@ -62932,7 +62932,7 @@ const P1_DATA = {
                   "mix is fine"
                 ]
               },
-              "sample": "On long road trips I prefer travelling with my family because the car feels cozy and shared. We listen to the same playlists, stop for meals together, and nobody worries about tickets. Alone city breaks let me choose museums and cafes at my own pace, but I miss talking in the car. I like family trips most, yet a short solo visit now and then is fine too.",
+              "sample": "On long road trips I prefer travelling with my family because the car feels cozy and shared. We listen to the same playlists, stop for meals together, and nobody worries about tickets. Alone city breaks let me choose museums and cafes at my own pace, but I miss talking in the car, which is a normal part of my week. I like family trips most, yet a short solo visit now and then is fine too.",
               "sampleZh": "长途自驾我更喜欢和家人一起，车里气氛温馨。一起听歌、停车吃饭，也不用各自抢票。一个人城市短途能按自己节奏逛馆喝咖啡，但会想念车里聊天。多数时候爱合家出游，偶尔独行短途也可以。",
               "sampleOk": true,
               "logic": "对比独自背包与与家人自驾：后座聊天 vs 自己订全部行程，谈个人感受。",
@@ -63349,7 +63349,7 @@ const P1_DATA = {
                   "worth the upgrade"
                 ]
               },
-              "sample": "It has changed quite a bit. Today we have renovated dorms, parcel lockers and brighter corridors, while a few years ago buildings were older with a smaller canteen and cash only. Rent crept up slightly but daily life is more comfortable. I think the upgrade was worth it.",
+              "sample": "It has changed quite a bit. Today we have renovated dorms, parcel lockers and brighter corridors, while a few years ago buildings were older with a smaller canteen and cash only, which is why I think the upgrade was worth it. Rent crept up slightly but daily life is more comfortable. I think the upgrade was worth it.",
               "sampleZh": "这几年变化不小。现在有翻新宿舍、快递柜、走廊也更亮；几年前楼旧、食堂小，还只能现金。房租涨了一点，但日子舒服多了。我觉得这升级值。",
               "sampleOk": true,
               "logic": "先总说变化，再对比旧宿舍区与现在楼宇/配套，补个人感受。",
@@ -63759,7 +63759,7 @@ const P1_DATA = {
                   "current taste fits my lifestyle"
                 ]
               },
-              "sample": "Yes, it has changed quite a bit. As a child I only heard simple children's songs and whatever was on the radio at home — easy and familiar. Now on daily commutes I go for pop and light rock with my earbuds, because it blocks noise and gives me more energy. I still avoid really heavy music, but my current taste fits my lifestyle better.",
+              "sample": "Yes, it has changed quite a bit. As a child I only heard simple children's songs and whatever was on the radio at home — easy and familiar. Now on daily commutes I go for pop and light rock with my earbuds, because it blocks noise and gives me more energy. I still avoid really heavy music, but my current taste fits my lifestyle better to focus better.",
               "sampleZh": "变了不少。小时候只是儿歌和家里收音机上的歌，简单又熟。现在每天通勤会听流行、轻摇滚，用耳机挡噪音、提点精神。还是很不爱特别重的金属，但现在的口味更合生活节奏。",
               "sampleOk": true,
               "logic": "对比过去与现在的曲风，分别说明特点，再谈个人更偏哪段与感受。",
@@ -64065,7 +64065,7 @@ const P1_DATA = {
                   "happy to help navigate"
                 ]
               },
-              "sample": "For now I prefer being a passenger, especially on family holidays. As a driver you must watch every lane and stay calm in traffic, which takes a lot of focus. As a passenger I can nap, enjoy the scenery, or help with navigation and snacks. That feels less stressful, so I am happy in the back seat until I am a confident driver.",
+              "sample": "For now I prefer being a passenger, especially on family holidays. As a driver you must watch every lane and stay calm in traffic, which takes a lot of focus. As a passenger I can nap, enjoy the scenery, or help with navigation and snacks. I'd rather keep it this way: that feels less stressful, so I am happy in the back seat until I am a confident driver.",
               "sampleZh": "眼下我更喜欢当乘客，尤其是全家出游。开车得一直盯路、堵车也不能慌，很费神。坐车可以打盹、看风景，或帮忙导航、分零食。压力小很多，驾照练熟前我都愿坐后排。",
               "sampleOk": true,
               "logic": "对比题：先亮明更爱当乘客，分别写开车与坐车特点，落在家庭出游感受。",
@@ -64378,8 +64378,8 @@ const P1_DATA = {
                   "comfort matters"
                 ]
               },
-              "sample": "For deep reading I prefer paper, but screens win for quick news. Real pages let me flip back easily and stay focused when exams are close. A tablet is lighter and good for searching keywords on the bus. Personally I choose paper for serious study and a screen when I only need a fast scan.",
-              "sampleZh": "深度阅读我更喜欢纸，快讯就还是屏幕。纸质能随手翻回，考前也更专注。平板轻，公交车上搜关键词方便。Personally我会正经学习用纸，随便看看就用屏。",
+              "sample": "For deep reading I prefer paper, but screens win for quick news. Real pages let me flip back easily and stay focused when exams are close, which is a normal part of my week. A tablet is lighter and good for searching keywords on the bus. Personally I choose paper for serious study and a screen when I only need a fast scan.",
+              "sampleZh": "深度阅读我更喜欢纸，快讯就还是屏幕。纸质能随手翻回，考前也更专注。平板轻，公交车上搜关键词方便。就我个人来说，正经学习用纸，随便看看就用屏。",
               "sampleOk": true,
               "logic": "先表明更偏纸质深度阅读，再对比屏幕轻便与纸质翻页沉浸，收束个人感受。",
               "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
@@ -64554,7 +64554,7 @@ const P1_DATA = {
               "frameVariant": 2
             }
           },
-          "sampleZh": "深度阅读我更喜欢纸，快讯就还是屏幕。纸质能随手翻回，考前也更专注。平板轻，公交车上搜关键词方便。Personally我会正经学习用纸，随便看看就用屏。"
+          "sampleZh": "深度阅读我更喜欢纸，快讯就还是屏幕。纸质能随手翻回，考前也更专注。平板轻，公交车上搜关键词方便。就我个人来说，正经学习用纸，随便看看就用屏。"
         },
         {
           "id": 21,
@@ -64695,7 +64695,7 @@ const P1_DATA = {
                   "still value thank you"
                 ]
               },
-              "sample": "I think manners are mixed compared with the past. In the past neighbours knew each other and thanked people face to face more often. Now online chat is faster, so some people sound impatient in queues or messages. Personally I still value saying thank you and hope we keep those basics.",
+              "sample": "I think manners are mixed compared with the past. In the past neighbours knew each other and thanked people face to face more often, which is a normal part of my week. Now online chat is faster, so some people sound impatient in queues or messages. Personally I still value saying thank you and hope we keep those basics.",
               "sampleZh": "我觉得跟过去比，礼貌有好有坏。以前邻居更熟，当面道谢也更常见。现在线上交流快，有些人在排队或消息里显得急躁。我个人仍重视说谢谢，也希望这些基本礼节能保留。",
               "sampleOk": true,
               "logic": "对比题先总评变化，再分线上急躁与线下仍重礼貌两面，补个人感受。",
@@ -65010,7 +65010,7 @@ const P1_DATA = {
                   "music access improved"
                 ]
               },
-              "sample": "Schools today offer more clubs and better gear for shows, but exams still dominate. Students stream performances online, while we only had a simple choir and a rusty piano. Parents pay heavily for tutors now; homework arrives on apps instead of paper. I feel mixed — music access improved, yet kids look just as stressed.",
+              "sample": "Schools today offer more clubs and better gear for shows, but exams still dominate. Students stream performances online, while we only had a simple choir and a rusty piano. Parents pay heavily for tutors now; homework arrives on apps instead of paper. I feel mixed — music access improved, yet kids look just as stressed to focus better.",
               "sampleZh": "现在学校社团更多、演出设备更好，但考试压力仍大。学生能把演出上网，我们只有简单合唱和老钢琴。家长砸钱补课，作业也走 App 了。感受复杂——音乐资源好了，孩子看着一样紧绷。",
               "sampleOk": true,
               "logic": "先答如今更重视素质与社团但时间仍紧，再对比当年合唱机会，说个人感受。",
@@ -65328,7 +65328,7 @@ const P1_DATA = {
                   "a bit crowded now"
                 ]
               },
-              "sample": "It has changed quite a lot. Today the old breakfast street is renovated, brighter at night and packed with tourists, though the soup taste stayed similar. When I was small it was a quieter lane mainly for locals with cheaper bowls. I'm proud but nostalgic, glad the food survived though it's more crowded now.",
+              "sample": "It has changed quite a lot. Today the old breakfast street is renovated, brighter at night and packed with tourists, though the soup taste stayed similar, which is a normal part of my week. When I was small it was a quieter lane mainly for locals with cheaper bowls. I'm proud but nostalgic, glad the food survived though it's more crowded now.",
               "sampleZh": "变化挺大的。如今老早茶街翻新了，夜里更亮，游客多，但汤的味道还算像。小时候那条街安静，多是本地人，价格也便宜些。自豪也怀旧，庆幸味道还在，就是现在挤了点。",
               "sampleOk": true,
               "logic": "先总说变化大，再对比老街小吃今昔，补个人感受。",
@@ -65745,7 +65745,7 @@ const P1_DATA = {
                   "markets for soul"
                 ]
               },
-              "sample": "For fruit and breakfast I prefer street markets — lively, cheap and honest in smell. Malls win for clothes, shoes and electronics with clear sizes and air conditioning. Sales crowds in malls tire me, while markets feel messy but human. I enjoy both when each plays its role.",
+              "sample": "For fruit and breakfast I prefer street markets — lively, cheap and honest in smell. Malls win for clothes, shoes and electronics with clear sizes and air conditioning. I'd rather keep it this way: sales crowds in malls tire me, while markets feel messy but human. I enjoy both when each plays its role.",
               "sampleZh": "买果子和早饭我爱街市，热闹便宜闻着真。买衣服鞋电器还是商场，尺码清楚还有空调。商场打折挤死人，市集乱点但有人情味。各干各的活我都挺喜欢。",
               "sampleOk": true,
               "logic": "对比：日常街市 vs 商场买衣服电子产品；个人感受。",
@@ -66163,7 +66163,7 @@ const P1_DATA = {
                   "mirror for daily rush"
                 ]
               },
-              "sample": "I think people rely on phone cameras more, especially for selfies and filters. A phone lets you take a photo, edit it, and share it straight away. A real mirror still gives a true reflection in seconds when you rush out the door. Personally I still use a hallway mirror daily, and only use the phone camera when I want a photo.",
+              "sample": "I think people rely on phone cameras more, especially for selfies and filters. A phone lets you take a photo, edit it, and share it straight away. A real mirror still gives a true reflection in seconds when you rush out the door, which is a normal part of my week. Personally I still use a hallway mirror daily, and only use the phone camera when I want a photo.",
               "sampleZh": "我觉得大家更依赖手机镜头，尤其自拍和滤镜。手机能拍、能修、能马上发。实物镜出门前几秒就能看真实样子。我个人每天还是用门口镜，拍照才用手机。",
               "sampleOk": true,
               "logic": "先答手机自拍部分取代镜子，再对比实物镜快检与相机修图，说个人更偏哪边。",
@@ -66480,7 +66480,7 @@ const P1_DATA = {
                   "life easier"
                 ]
               },
-              "sample": "Transport upgraded the most over ten years. Today five subway lines cross the city with phone payment, whereas a decade ago we had two lines, paper tickets and longer bus rides. Mornings are still crowded, but daily life is easier. I'm proud of the progress even if rush hour hasn't vanished.",
+              "sample": "Transport upgraded the most over ten years. Today five subway lines cross the city with phone payment, whereas a decade ago we had two lines, paper tickets and longer bus rides, which is a normal part of my week. Mornings are still crowded, but daily life is easier. I'm proud of the progress even if rush hour hasn't vanished.",
               "sampleZh": "十年里交通升级最大。如今五条地铁交汇、手机支付；十年前只有两条线、纸质票，公交绕更远。早高峰还是挤，但日子好过了。为有进步自豪，虽然高峰期仍在。",
               "sampleOk": true,
               "logic": "先总说交通变化最大，再对比新旧地铁网，补个人出行感受。",
