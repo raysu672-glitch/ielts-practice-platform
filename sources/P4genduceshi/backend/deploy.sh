@@ -5,13 +5,20 @@ set -e
 # 运行前请确保：
 # 1. 本脚本在服务器上执行
 # 2. backend 目录已上传到 /root/p4-backend-temp（或修改 SRC_DIR）
-# 3. 已在 p4-backend.service 中填入腾讯云 SecretId 和 SecretKey
+# 3. DeepSeek：在 p4-backend-deepseek.service 填 AI_API_KEY
+#    或腾讯：在 p4-backend.service 填 TENCENT_SECRET_*
+#
+# 默认部署 DeepSeek ASR：
+#   ASR_BACKEND=deepseek ./deploy.sh
+# 旧腾讯版：
+#   ASR_BACKEND=tencent ./deploy.sh
 
 SRC_DIR="/root/p4-backend-temp"
 APP_DIR="/opt/p4-backend"
 SERVICE_FILE="/etc/systemd/system/p4-backend.service"
+ASR_BACKEND="${ASR_BACKEND:-deepseek}"
 
-echo "=== P4 后端部署脚本 ==="
+echo "=== P4 后端部署脚本（ASR_BACKEND=$ASR_BACKEND）==="
 
 # 1. 安装依赖
 echo "[1/6] 安装系统依赖..."
@@ -38,16 +45,22 @@ cd "$APP_DIR"
 python3 -m venv venv
 source venv/bin/activate
 pip install --upgrade pip
-pip install -r requirements_tencent.txt
+if [ "$ASR_BACKEND" = "tencent" ]; then
+    pip install -r requirements_tencent.txt
+    UNIT_SRC="$APP_DIR/p4-backend.service"
+else
+    pip install -r requirements_deepseek.txt
+    UNIT_SRC="$APP_DIR/p4-backend-deepseek.service"
+fi
 
 # 5. 安装 systemd 服务
 echo "[5/6] 安装 systemd 服务..."
-if [ -f "$APP_DIR/p4-backend.service" ]; then
-    cp "$APP_DIR/p4-backend.service" "$SERVICE_FILE"
+if [ -f "$UNIT_SRC" ]; then
+    cp "$UNIT_SRC" "$SERVICE_FILE"
     systemctl daemon-reload
     systemctl enable p4-backend
 else
-    echo "错误：找不到 p4-backend.service 文件"
+    echo "错误：找不到服务文件 $UNIT_SRC"
     exit 1
 fi
 
@@ -59,4 +72,5 @@ echo ""
 echo "=== 部署完成 ==="
 echo "查看状态: systemctl status p4-backend"
 echo "查看日志: journalctl -u p4-backend -f"
+echo "健康检查: curl http://127.0.0.1:8000/health"
 echo "测试接口: curl http://<你的服务器公网IP>:8000/"

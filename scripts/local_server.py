@@ -275,6 +275,70 @@ JIANYA_DIR = ROOT / "sources" / "jianyazhenti"
 JIANYA_DIST = JIANYA_DIR / "dist"
 JIANYA_EXAM_DATA = JIANYA_DIR / "exam-data"
 
+
+def parse_multipart_form_data(
+    body: bytes, content_type: str
+) -> dict[str, tuple[Optional[bytes], Optional[str]]]:
+    """Parse multipart/form-data without cgi (removed in Python 3.13).
+
+    Returns name -> (payload_bytes, filename_or_None). Text fields have
+    filename None; file fields keep the client filename when present.
+    """
+    ctype = content_type or ""
+    boundary = ""
+    for part in ctype.split(";"):
+        part = part.strip()
+        if part.lower().startswith("boundary="):
+            boundary = part[9:].strip().strip('"')
+            break
+    if not boundary:
+        raise ValueError("multipart 缺少 boundary")
+
+    delim = b"--" + boundary.encode("ascii", errors="ignore")
+    if delim not in body:
+        raise ValueError("multipart 内容与 boundary 不匹配")
+
+    result: dict[str, tuple[Optional[bytes], Optional[str]]] = {}
+    for chunk in body.split(delim):
+        if not chunk or chunk in (b"--", b"--\r\n", b"--\n"):
+            continue
+        if chunk.startswith(b"--"):
+            continue
+        if chunk.startswith(b"\r\n"):
+            chunk = chunk[2:]
+        elif chunk.startswith(b"\n"):
+            chunk = chunk[1:]
+        if chunk.endswith(b"\r\n"):
+            chunk = chunk[:-2]
+        elif chunk.endswith(b"\n"):
+            chunk = chunk[:-1]
+
+        header_blob, sep, payload = chunk.partition(b"\r\n\r\n")
+        if not sep:
+            header_blob, sep, payload = chunk.partition(b"\n\n")
+        if not sep:
+            continue
+
+        name = ""
+        filename: Optional[str] = None
+        for line in header_blob.replace(b"\r\n", b"\n").split(b"\n"):
+            if b":" not in line:
+                continue
+            key, _, value = line.partition(b":")
+            if key.strip().lower() != b"content-disposition":
+                continue
+            value_s = value.decode("utf-8", errors="replace")
+            for token in value_s.split(";"):
+                token = token.strip()
+                if token.lower().startswith("name="):
+                    name = token[5:].strip().strip('"')
+                elif token.lower().startswith("filename="):
+                    filename = token[9:].strip().strip('"')
+        if not name:
+            continue
+        result[name] = (payload, filename)
+    return result
+
 ALLOWED_TABLES = {
     "teacher_config",
     "teachers",
@@ -1410,7 +1474,8 @@ class LocalHandler(SimpleHTTPRequestHandler):
             {
                 "ai_configured": bool(settings["api_key"]),
                 "ai_model": settings["model"],
-                "p4_asr_base": self.p4_asr_base,
+                "p4_asr_base": "local-deepseek",
+                "p4_asr_provider": "deepseek",
                 "transcribe_path": "/api/p4/transcribe",
             }
         )
@@ -2003,9 +2068,9 @@ class LocalHandler(SimpleHTTPRequestHandler):
         self.send_json({"data": rows, "error": None})
 
     def handle_placement_guest_transcribe(self) -> None:
-        """访客口语识别：复用 P4 代理，不要求登录。"""
+        """访客口语识别：复用主站 DeepSeek ASR，不要求登录。"""
         self.path = "/api/p4/transcribe"
-        self.proxy_p4_api("POST")
+        self.handle_p4_api("POST")
 
     def handle_placement_guest_ai(self) -> None:
         """访客口语估分：与 /api/ai/messages 相同上游，不要求登录（仅摸底用）。"""
@@ -3596,11 +3661,14 @@ class LocalHandler(SimpleHTTPRequestHandler):
     def do_GET(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path.startswith("/api/health"):
+            settings = ai_settings()
             self.send_json(
                 {
                     "ok": True,
                     "db": str(self.db_path),
-                    "p4_asr_base": self.p4_asr_base,
+                    "p4_asr_base": "local-deepseek",
+                    "p4_asr_provider": "deepseek",
+                    "ai_configured": bool(settings.get("api_key")),
                     "writing_api_base": self.writing_api_base,
                 }
             )
@@ -3748,7 +3816,7 @@ class LocalHandler(SimpleHTTPRequestHandler):
         if parsed.path.startswith("/api/p4"):
             if not self.require_logged_in_session():
                 return
-            self.proxy_p4_api("GET")
+            self.handle_p4_api("GET")
             return
         if parsed.path == "/exam-data" or parsed.path.startswith("/exam-data/"):
             self.handle_jianya_exam_data(parsed)
@@ -3817,7 +3885,7 @@ class LocalHandler(SimpleHTTPRequestHandler):
         if parsed.path.startswith("/api/p4"):
             if not self.require_logged_in_session():
                 return
-            self.proxy_p4_api("POST")
+            self.handle_p4_api("POST")
             return
         if path == "/api/ai/messages":
             self.handle_ai_messages()
@@ -3984,44 +4052,136 @@ class LocalHandler(SimpleHTTPRequestHandler):
             return
         self.send_error(HTTPStatus.NOT_FOUND, "API not found")
 
-    def proxy_p4_api(self, method: str) -> None:
-        """Proxy /api/p4/* to the P4 ASR upstream (e.g. /api/p4/transcribe -> /transcribe)."""
-        # Caller must verify session before invoking.
+    def handle_p4_api(self, method: str) -> None:
+        """主站本地 DeepSeek ASR（读 config/ai.env），不再转发腾讯 p4 机。"""
+        # Caller must verify session before invoking (guest placement may skip).
         parsed = urllib.parse.urlparse(self.path)
         rest = parsed.path[len("/api/p4") :] or "/"
         if not rest.startswith("/"):
             rest = "/" + rest
-        if parsed.query:
-            rest += "?" + parsed.query
-        target = self.p4_asr_base.rstrip("/") + rest
-        body = None
-        headers: dict[str, str] = {"Accept": "application/json"}
-        if method == "POST":
-            length = int(self.headers.get("Content-Length", "0"))
-            body = self.rfile.read(length) if length > 0 else b""
-            content_type = self.headers.get("Content-Type")
-            if content_type:
-                headers["Content-Type"] = content_type
-        try:
-            req = urllib.request.Request(target, data=body, headers=headers, method=method)
-            with urllib.request.urlopen(req, timeout=300) as resp:
-                raw = resp.read()
-                status = getattr(resp, "status", 200)
-                content_type = resp.headers.get("Content-Type", "application/json; charset=utf-8")
-            self.send_response(status)
-            self.send_header("Content-Type", content_type)
-            self.send_header("Content-Length", str(len(raw)))
-            self.end_headers()
-            self.wfile.write(raw)
-        except Exception as exc:
+        path_only = (rest.split("?", 1)[0] or "/").rstrip("/") or "/"
+
+        if method == "GET" and path_only in ("/", "/health"):
+            settings = ai_settings()
             self.send_json(
                 {
-                    "error": f"P4 ASR 服务不可用（{exc}）。请确认 {self.p4_asr_base} 可访问。",
+                    "ok": True,
+                    "asr": "deepseek",
+                    "aiConfigured": bool(settings.get("api_key")),
+                    "baseUrl": settings.get("base_url") or "",
+                    "message": "P4 ASR handled locally by main site (DeepSeek)",
+                }
+            )
+            return
+
+        if method == "POST" and path_only == "/transcribe":
+            self.handle_p4_transcribe_local()
+            return
+
+        self.send_json(
+            {
+                "error": f"未知 P4 路径: {path_only}",
+                "recognizedText": "",
+                "text": "",
+            },
+            status=404,
+        )
+
+    def handle_p4_transcribe_local(self) -> None:
+        """Parse multipart upload and run DeepSeek ASR + LCS scoring."""
+        try:
+            from deepseek_asr import transcribe_audio_bytes
+        except ImportError as exc:
+            self.send_json(
+                {
+                    "error": f"deepseek_asr 模块不可用: {exc}",
                     "recognizedText": "",
                     "text": "",
                 },
-                status=502,
+                status=500,
             )
+            return
+
+        settings = ai_settings()
+        if not settings.get("api_key"):
+            self.send_json(
+                {
+                    "error": "AI 未配置，请在 config/ai.env 设置 AI_API_KEY",
+                    "recognizedText": "",
+                    "text": "",
+                },
+                status=503,
+            )
+            return
+
+        try:
+            audio_bytes, filename, reference_text = self._parse_p4_transcribe_form()
+        except ValueError as exc:
+            self.send_json(
+                {"error": str(exc), "recognizedText": "", "text": ""},
+                status=400,
+            )
+            return
+        except Exception as exc:
+            self.send_json(
+                {
+                    "error": f"解析上传失败: {exc}",
+                    "recognizedText": "",
+                    "text": "",
+                },
+                status=400,
+            )
+            return
+
+        try:
+            payload = transcribe_audio_bytes(
+                audio_bytes,
+                filename=filename,
+                reference_text=reference_text,
+                api_key=settings["api_key"],
+                base_url=settings["base_url"],
+            )
+            self.send_json(payload)
+        except Exception as exc:
+            self.send_json(
+                {
+                    "error": f"处理失败：{exc}",
+                    "recognizedText": "",
+                    "text": "",
+                },
+                status=500,
+            )
+
+    def _parse_p4_transcribe_form(self) -> tuple[bytes, str, str]:
+        """Return (audio_bytes, filename, reference_text) from multipart body.
+
+        Always drains Content-Length bytes first so a parse error cannot leave
+        unread body on the socket (browser then surfaces Failed to fetch).
+        Python 3.13 removed cgi; parse multipart with stdlib only.
+        """
+        content_type = self.headers.get("Content-Type", "")
+        length = int(self.headers.get("Content-Length", "0") or 0)
+        if length <= 0:
+            raise ValueError("缺少上传内容")
+        body = self.rfile.read(length)
+        if "multipart/form-data" not in content_type.lower():
+            # Some clients may post raw audio; treat whole body as file.
+            return body, "recording.webm", ""
+
+        fields = parse_multipart_form_data(body, content_type)
+        file_part = fields.get("file")
+        if not file_part or file_part[0] is None:
+            raise ValueError("缺少 file 字段")
+        audio_bytes, filename = file_part[0], (file_part[1] or "recording.webm")
+        text_part = fields.get("text")
+        reference = ""
+        if text_part and text_part[0] is not None:
+            reference = text_part[0].decode("utf-8", errors="replace")
+        return audio_bytes, str(filename), reference
+
+    def proxy_p4_api(self, method: str) -> None:
+        """兼容旧调用名：已改为本地 DeepSeek ASR。"""
+        self.handle_p4_api(method)
 
     def proxy_writing_api(self, method: str) -> None:
         # Caller must verify session before invoking.
@@ -4235,7 +4395,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument(
         "--p4-asr-base",
         default=DEFAULT_P4_ASR_BASE,
-        help="P4 ASR base URL for /api/p4/* proxy and /api/health",
+        help="(legacy) unused: /api/p4/transcribe is handled locally via DeepSeek ASR",
     )
     args = parser.parse_args(argv)
 

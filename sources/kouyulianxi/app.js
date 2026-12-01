@@ -1497,7 +1497,7 @@ class P1Practice {
         this.unlockSampleAnswer();
         
         document.getElementById('statusIndicator').textContent = '⏳ 录音结束，正在上传识别...';
-        document.getElementById('transcriptPreview').textContent = '上传到 P4 ASR，请稍候...';
+        document.getElementById('transcriptPreview').textContent = '上传识别中，请稍候...';
         
         if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
             this.mediaRecorder.stop();
