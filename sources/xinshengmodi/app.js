@@ -781,8 +781,10 @@
 
   async function evaluateSpeakingAi(question, transcript) {
     var prompt =
-      '你是雅思口语考官。根据学生 Part 1 回答，只输出一个 JSON 对象，不要其它文字。\n' +
-      '字段：fluency, vocabulary, grammar, pronunciation（均为 1-9 整数），overall（可为 x.5），summary（中文一句短评）。\n' +
+      '按雅思口语打分包流程做模考独立评分（非官方成绩）。只输出 JSON。\n' +
+      '字段：FC,LR,GRA,PR（1-9 整档），overall（四项平均后官方进位，可为 x.5），summary（中文一句）。\n' +
+      '也可接受旧字段 fluency/vocabulary/grammar/pronunciation。\n' +
+      '禁止自动加减分；单项没有 6.5。材料仅为 Part 1 短答，代表性有限。\n' +
       '题目：' + question + '\n' +
       '回答转写：' + transcript;
     var aiUrl = state.guest ? '/api/placement/guest-ai' : '/api/ai/messages';
@@ -794,7 +796,7 @@
         max_tokens: 800,
         temperature: 0.3,
         messages: [{ role: 'user', content: prompt }],
-        system: 'You score IELTS Speaking briefly. Output JSON only.'
+        system: 'IELTS Speaking mock_independent rater (pack v1.2). Whole bands only. JSON only. No auto bias.'
       })
     });
     if (response.status === 401) throw new Error('请先登录主站');
@@ -809,19 +811,28 @@
     var m = String(text).match(/\{[\s\S]*\}/);
     if (!m) throw new Error('AI 未返回 JSON');
     var parsed = JSON.parse(m[0]);
+    var fc = Number(parsed.FC != null ? parsed.FC : parsed.fluency);
+    var lr = Number(parsed.LR != null ? parsed.LR : parsed.vocabulary);
+    var gra = Number(parsed.GRA != null ? parsed.GRA : parsed.grammar);
+    var pr = Number(parsed.PR != null ? parsed.PR : parsed.pronunciation);
     var overall = Number(parsed.overall);
     if (!isFinite(overall)) {
-      var parts = [parsed.fluency, parsed.vocabulary, parsed.grammar, parsed.pronunciation]
-        .map(Number).filter(function (n) { return isFinite(n); });
-      overall = parts.length ? parts.reduce(function (a, b) { return a + b; }, 0) / parts.length : NaN;
+      var parts = [fc, lr, gra, pr].filter(function (n) { return isFinite(n) && n > 0; });
+      if (parts.length === 4) {
+        var avg = parts.reduce(function (a, b) { return a + b; }, 0) / 4;
+        var floored = Math.floor(avg);
+        var decimal = avg - floored;
+        if (decimal < 0.25) overall = floored;
+        else if (decimal < 0.75) overall = floored + 0.5;
+        else overall = floored + 1;
+      }
     }
     if (!isFinite(overall)) throw new Error('无有效分数');
-    overall = Math.round(overall * 2) / 2;
     return {
-      fluency: Number(parsed.fluency) || null,
-      vocabulary: Number(parsed.vocabulary) || null,
-      grammar: Number(parsed.grammar) || null,
-      pronunciation: Number(parsed.pronunciation) || null,
+      fluency: isFinite(fc) ? Math.round(fc) : null,
+      vocabulary: isFinite(lr) ? Math.round(lr) : null,
+      grammar: isFinite(gra) ? Math.round(gra) : null,
+      pronunciation: isFinite(pr) ? Math.round(pr) : null,
       overall: overall,
       summary: parsed.summary || ''
     };

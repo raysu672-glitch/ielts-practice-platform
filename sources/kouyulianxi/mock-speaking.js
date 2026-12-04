@@ -624,11 +624,15 @@ utter.lang = 'en-GB';
         });
     }
 
-    /* 分段转写 + 逐题 AI 评分 */
+    /* 整场转写 + 打分包 v1.2 一次出报告（按全场平均，不逐题凑分） */
     async transcribeAndScore() {
         if (!this.fullAudioBlob) return;
-        // MVP：先整段转写，再按题切分文本（不够精确，但先跑通）
-        // 后续可用 OfflineAudioContext 按 segments 的时间戳切音频再分别转写
+        const engine = window.SpeakingScoreEngine;
+        if (!engine) {
+            console.warn('缺少 SpeakingScoreEngine');
+            return;
+        }
+
         let fullText = '';
         try {
             const form = new FormData();
@@ -645,105 +649,97 @@ utter.lang = 'en-GB';
             console.warn('整段转写失败', e);
         }
 
-        // 按题目数均分文本（MVP）
         const per = Math.ceil(fullText.length / Math.max(this.segments.length, 1));
         this.segments.forEach((seg, i) => {
             seg.transcript = fullText.slice(i * per, (i + 1) * per);
         });
 
-        // 逐题调 AI 评分
-        for (const seg of this.segments) {
-            if (!seg.transcript || seg.transcript.length < 5) continue;
-            try {
-                const prompt = this.buildPrompt(seg);
-                const aiRes = await fetch('/api/ai/messages', {
-                    method: 'POST',
-                    credentials: 'include',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        max_tokens: 2000,
-                        messages: [{ role: 'user', content: prompt }],
-                        system: this.getSystemPrompt(),
-                        temperature: 0.3
-                    })
-                });
-                if (!aiRes.ok) continue;
-                const aiData = await aiRes.json();
-                const text = (aiData.content && aiData.content[0] && aiData.content[0].text)
-                    || (aiData.choices && aiData.choices[0] && aiData.choices[0].message && aiData.choices[0].message.content)
-                    || aiData.output || aiData.text || '';
-                seg.score = this.parseScore(text);
-            } catch (e) {
-                console.warn('AI 评分失败', seg.part, seg.qid, e);
-            }
+        const durationSec = Math.round((Date.now() - this.startedAt) / 1000);
+        const questionBlock = this.segments.map((seg, i) => {
+            const label = seg.part === 'p1' ? 'Part 1' : seg.part === 'p2' ? 'Part 2' : 'Part 3';
+            return `${i + 1}. [${label}] ${seg.q || seg.title || ''}（约 ${seg.durationS || 0}s）`;
+        }).join('\n');
+        const topics = this.segments
+            .map((s) => s.title || s.q || '')
+            .filter(Boolean)
+            .slice(0, 8)
+            .join('；');
+        const listeningConditions = this.fullAudioBlob ? 'degraded_audio' : 'transcript_only';
+        const wordCount = fullText.split(/\s+/).filter(Boolean).length;
+        const fillerCount = (fullText.match(/\b(um|uh|er|erm)\b/gi) || []).length;
+        const metrics = {
+            total_words: wordCount,
+            total_duration_s: durationSec,
+            wpm: durationSec > 0 ? Math.round(wordCount / (durationSec / 60)) : 0,
+            long_pause_count: null,
+            filler_count: fillerCount,
+            filler_per_min: durationSec > 0 ? Math.round(fillerCount / (durationSec / 60) * 10) / 10 : 0,
+            connectives_count: 0,
+            connectives_found: [],
+            has_word_timestamps: false
+        };
+        const scoreCtx = {
+            listeningConditions,
+            material: `完整三部分模考，约 ${durationSec} 秒（按正式作答段取证）`,
+            topics,
+            studentLabel: '模考考生',
+            transcript: fullText
+        };
+
+        if (!fullText || fullText.length < 20) {
+            this.scoreReport = engine.normalizeReport({}, scoreCtx);
+            this.overall = null;
+            return;
         }
 
-        // 汇总总分（四项平均）
-        const scored = this.segments.filter(s => s.score && s.score.overall);
-        if (scored.length) {
-            const avg = (key) => {
-                const vals = scored.map(s => Number(s.score[key] || 0)).filter(n => n > 0);
-                return vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length * 10) / 10 : 0;
-            };
-            this.overall = {
-                fc: avg('fc'),
-                lr: avg('lr'),
-                gra: avg('gra'),
-                pron: avg('pron'),
-                overall: avg('overall')
-            };
-            // P2 少于 90 秒封顶 5.5
-            const p2seg = this.segments.find(s => s.part === 'p2');
-            if (p2seg && p2seg.durationS < 90 && this.overall.overall > 5.5) {
-                this.overall.overall = 5.5;
-                this.overall.durationCapped = true;
-            }
-        }
-    }
-
-    buildPrompt(seg) {
-        const partLabel = seg.part === 'p1' ? 'Part 1' : seg.part === 'p2' ? 'Part 2' : 'Part 3';
-        const durationNote = seg.part === 'p2' && seg.durationS < 90
-            ? `\n【硬性规则】该 Part 2 录音仅 ${seg.durationS} 秒，不足 90 秒，overall 不得超过 5.5。`
-            : '';
-        return `你是一位资深雅思口语考官。请评估以下 ${partLabel} 回答。
-
-题目：${seg.q || seg.title}
-学生回答（ASR 转写）：
-${seg.transcript}
-
-请按四项评分（1–9 整数）：Fluency & Coherence (FC)、Lexical Resource (LR)、Grammatical Range & Accuracy (GRA)、Pronunciation (Pron)。
-Overall 为四项平均，可保留 0.5。
-输出 JSON：{"fc":x,"lr":x,"gra":x,"pron":x,"overall":x,"comment":"一句话点评"}
-${durationNote}`;
-    }
-
-    getSystemPrompt() {
-        return '你是一位资深雅思口语考官，严格按四项评分标准打分，输出 JSON。';
-    }
-
-    parseScore(text) {
         try {
-            const m = text.match(/\{[\s\S]*\}/);
-            if (!m) return null;
-            const obj = JSON.parse(m[0]);
-            return {
-                fc: Number(obj.fc) || 0,
-                lr: Number(obj.lr) || 0,
-                gra: Number(obj.gra) || 0,
-                pron: Number(obj.pron) || 0,
-                overall: Number(obj.overall) || 0,
-                comment: String(obj.comment || '')
+            const prompt = engine.buildUserPrompt({
+                mode: 'mock',
+                listeningConditions,
+                material: scoreCtx.material,
+                topics,
+                studentLabel: '模考考生',
+                transcript: fullText,
+                metrics,
+                questionBlock: `整场 Part 1–3（项目分取全场平均，不要只取最好一段）：\n${questionBlock}`
+            });
+            const aiRes = await fetch(this.config.aiMessagesPath || '/api/ai/messages', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    max_tokens: 4500,
+                    messages: [{ role: 'user', content: prompt }],
+                    system: engine.getSystemPrompt(),
+                    temperature: 0.2
+                })
+            });
+            if (!aiRes.ok) throw new Error('AI HTTP ' + aiRes.status);
+            const aiData = await aiRes.json();
+            const text = (aiData.content && aiData.content[0] && aiData.content[0].text)
+                || (aiData.choices && aiData.choices[0] && aiData.choices[0].message && aiData.choices[0].message.content)
+                || aiData.output || aiData.text || '';
+            this.scoreReport = engine.parseAiResponse(text, scoreCtx);
+            const s = this.scoreReport.scores || {};
+            this.overall = {
+                fc: s.FC,
+                lr: s.LR,
+                gra: s.GRA,
+                pron: s.PR,
+                overall: s.overall,
+                average: s.average,
+                officialRounding: s.official_rounding
             };
-        } catch {
-            return null;
+        } catch (e) {
+            console.warn('打分包评分失败', e);
+            this.scoreReport = engine.normalizeReport({}, scoreCtx);
+            this.overall = null;
         }
     }
 
     async submitToServer() {
         if (!this.examId) return;
         try {
-            // 先传音频
             if (this.fullAudioBlob) {
                 const audioForm = new FormData();
                 audioForm.append('file', this.fullAudioBlob, 'exam.webm');
@@ -753,14 +749,20 @@ ${durationNote}`;
                     credentials: 'include'
                 });
             }
-            // 再传结果
+            const s = (this.scoreReport && this.scoreReport.scores) || {};
             await fetch(`${this.config.examApiBase}/${this.examId}/submit`, {
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     segments: this.segments,
+                    report: this.scoreReport || null,
                     overall: this.overall || null,
+                    overall_band: s.overall != null ? s.overall : null,
+                    fc: s.FC != null ? s.FC : null,
+                    lr: s.LR != null ? s.LR : null,
+                    gra: s.GRA != null ? s.GRA : null,
+                    pron: s.PR != null ? s.PR : null,
                     duration_seconds: Math.round((Date.now() - this.startedAt) / 1000),
                     ended_at: new Date().toISOString()
                 })
@@ -779,41 +781,33 @@ ${durationNote}`;
         this.el.mockReportView.style.display = 'flex';
         this.el.mockReportView.style.flexDirection = 'column';
 
-        const p2seg = this.segments.find(s => s.part === 'p2');
-        const p2Short = p2seg && p2seg.durationS < 90;
+        const engine = window.SpeakingScoreEngine;
+        const durationSec = Math.round((Date.now() - this.startedAt) / 1000);
+        let scoreHtml = '<p>本场未生成有效评分</p>';
+        if (engine && this.scoreReport) {
+            scoreHtml = engine.renderReportHTML(this.scoreReport, {
+                extraBanner: '录音已保存。老师听原音复核发音后，再发给学生。'
+            });
+        }
 
-        const overallHtml = this.overall ? `
-            <div class="mock-overall">
-                <div class="mock-band">总 Band：${this.overall.overall}</div>
-                <div class="mock-subscores">
-                    <span>FC ${this.overall.fc}</span>
-                    <span>LR ${this.overall.lr}</span>
-                    <span>GRA ${this.overall.gra}</span>
-                    <span>Pron ${this.overall.pron}</span>
-                </div>
-                ${this.overall.durationCapped ? `<p class="mock-warn">⚠️ Part 2 仅 ${p2seg.durationS} 秒，少于 90 秒，总分封顶 5.5</p>` : ''}
-            </div>
-        ` : '<p>本场未生成有效评分</p>';
-
-        let rows = this.segments.map(seg => `
+        const rows = this.segments.map(seg => `
             <tr>
                 <td>${seg.part.toUpperCase()}</td>
                 <td>${this.escape(seg.title || seg.q || '')}</td>
-                <td>${seg.durationS}s</td>
-                <td>${seg.score ? seg.score.overall : '—'}</td>
-                <td>${seg.score && seg.score.comment ? this.escape(seg.score.comment) : '—'}</td>
+                <td>${seg.durationS || 0}s</td>
             </tr>
         `).join('');
 
         this.el.mockReportBody.innerHTML = `
             <h2>口语模考报告</h2>
-            <p>总时长：${Math.round((Date.now() - this.startedAt) / 1000)} 秒</p>
-            ${overallHtml}
+            <p>总时长：${durationSec} 秒</p>
+            ${scoreHtml}
+            <h3 style="margin-top:20px;">本场题目</h3>
             <table>
-                <thead><tr><th>Part</th><th>题目</th><th>时长</th><th>Band</th><th>点评</th></tr></thead>
+                <thead><tr><th>Part</th><th>题目</th><th>时长</th></tr></thead>
                 <tbody>${rows}</tbody>
             </table>
-            <p class="mock-note">录音已保存，老师可在后台下载复查。</p>
+            <p class="mock-note">规则包：打分包 v1.2（模考独立评分）。老师可下载录音复查。</p>
         `;
     }
 

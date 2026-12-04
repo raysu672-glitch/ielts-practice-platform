@@ -1,0 +1,432 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/ielts-speaking-scoring-pack/schema/score-report.schema.json",
+  "title": "IELTS Speaking mock score report",
+  "description": "Machine-readable report for one mock speaking test. Criterion scores are whole bands only. Official descriptor wording is not stored here; raters must consult the official IELTS PDFs. This schema is part of the rule pack, not an official IELTS product. v1.1 adds optional fields only; required fields and existing property names are unchanged from v1.0. v1.2 does not change this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pack_version",
+    "calibration_sample_count",
+    "meta",
+    "scores",
+    "comments",
+    "priority_improvements"
+  ],
+  "properties": {
+    "example_only": {
+      "type": "boolean",
+      "description": "If true, this document is a fictional example and must not be treated as a real student record."
+    },
+    "pack_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
+      "description": "Version of the frozen scoring pack used when this report was written, e.g. 1.2."
+    },
+    "calibration_sample_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many examiner-aligned calibration samples were in the pack at scoring time."
+    },
+    "score_kind": {
+      "type": "string",
+      "const": "mock_independent",
+      "description": "Optional. If present, must be mock_independent: an independent mock score, not an official IELTS result."
+    },
+    "teacher_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional. Teacher review is recommended while calibration is not settled in one direction (currently 7 samples).",
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "description": "Recommended true until a one-direction systematic bias has been established or explicitly retired."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "reviewed",
+            "not_requested"
+          ]
+        },
+        "reviewer_note": {
+          "type": "string"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "student_label",
+        "date",
+        "timezone",
+        "material",
+        "listening_conditions"
+      ],
+      "properties": {
+        "student_label": {
+          "type": "string",
+          "description": "Display name or anonymized code. Public/website records should use a code such as 第N组, not a real name."
+        },
+        "date": {
+          "type": "string",
+          "description": "Scoring or test date as written in the report (prefer YYYY-MM-DD)."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "Timezone label for dates and file times, e.g. Asia/Shanghai."
+        },
+        "material": {
+          "type": "string",
+          "description": "Whether the recording is a full three-part mock or only some parts, plus duration if known."
+        },
+        "topics": {
+          "type": "string",
+          "description": "Optional short topic summary for Parts 1–3, without long verbatim answers."
+        },
+        "listening_conditions": {
+          "type": "string",
+          "enum": [
+            "complete_audio",
+            "degraded_audio",
+            "transcript_only"
+          ],
+          "description": "complete_audio: full original audio; degraded_audio: audio exists but quality is limited; transcript_only: no audio, PR must not receive a firm score."
+        },
+        "pronunciation_score_status": {
+          "type": "string",
+          "enum": [
+            "scored",
+            "unavailable_no_audio"
+          ],
+          "description": "unavailable_no_audio means PR and official overall are not issued."
+        }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "FC",
+        "LR",
+        "GRA",
+        "PR",
+        "average",
+        "official_rounding",
+        "overall"
+      ],
+      "properties": {
+        "FC": {
+          "$ref": "#/$defs/whole_band",
+          "description": "Fluency and Coherence, whole band only."
+        },
+        "LR": {
+          "$ref": "#/$defs/whole_band",
+          "description": "Lexical Resource, whole band only."
+        },
+        "GRA": {
+          "$ref": "#/$defs/whole_band",
+          "description": "Grammatical Range and Accuracy, whole band only."
+        },
+        "PR": {
+          "description": "Pronunciation, whole band only. Null if there is no original audio.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/whole_band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "average": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Unrounded arithmetic mean of the four whole-band scores, usually two decimal places. Null if PR is unavailable."
+        },
+        "official_rounding": {
+          "type": "string",
+          "description": "Short statement of how the average was rounded using official IELTS speaking overall-score rules (.00 and .50 stay; .25 goes to .5; .75 goes up to the next whole band)."
+        },
+        "overall": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Official overall speaking score after rounding. Null if PR is unavailable."
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional structured evidence pointers. Do not put long verbatim answers from real students into a public file.",
+      "properties": {
+        "FC": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          }
+        },
+        "LR": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          }
+        },
+        "GRA": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          }
+        },
+        "PR": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          }
+        }
+      }
+    },
+    "comments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "FC",
+        "LR",
+        "GRA",
+        "PR"
+      ],
+      "properties": {
+        "FC": {
+          "$ref": "#/$defs/criterion_comment"
+        },
+        "LR": {
+          "$ref": "#/$defs/criterion_comment"
+        },
+        "GRA": {
+          "$ref": "#/$defs/criterion_comment"
+        },
+        "PR": {
+          "$ref": "#/$defs/criterion_comment"
+        }
+      }
+    },
+    "observations": {
+      "type": "string",
+      "description": "Short whole-test observations that affected scoring, such as a weak Part 3 or a memorized stretch."
+    },
+    "priority_improvements": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string"
+      },
+      "description": "At most three next-step improvements, each tied to a criterion that blocked a higher band."
+    },
+    "examiner_comparison": {
+      "description": "Optional comparison written only after independent scores were saved. Null or omitted if no examiner scores were available.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/examiner_comparison"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "whole_band": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9,
+      "description": "A whole IELTS speaking criterion band. Half bands are not allowed for a single criterion."
+    },
+    "evidence_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "note"
+      ],
+      "properties": {
+        "part": {
+          "type": "string",
+          "description": "Part 1, Part 2, Part 3, or a timestamp range."
+        },
+        "note": {
+          "type": "string",
+          "description": "What was heard and why it matters. Keep public notes short and non-identifying."
+        }
+      }
+    },
+    "criterion_comment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "band",
+        "why_this_band",
+        "why_not_higher"
+      ],
+      "properties": {
+        "band": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/whole_band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "why_this_band": {
+          "type": "string",
+          "description": "Which official features were met, and how they showed up in this test."
+        },
+        "why_not_higher": {
+          "type": "string",
+          "description": "Which official positive feature of the next band was missing. Use '无法可靠评分' for PR when there is no audio."
+        },
+        "evidence_summary": {
+          "type": "string"
+        }
+      }
+    },
+    "examiner_comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "examiner_scores",
+        "notes"
+      ],
+      "properties": {
+        "examiner_scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "written_overall"
+          ],
+          "properties": {
+            "FC": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/whole_band"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "LR": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/whole_band"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "GRA": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/whole_band"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "PR": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/whole_band"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "plus_minus_notes": {
+              "type": "string",
+              "description": "Examiner annotations such as 6- or 4+, if any. Official averaging still uses whole bands."
+            },
+            "average_before_rounding": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "official_rounding_of_examiner_average": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "What the examiner criterion average would be after official rounding. Record this even if it differs from written_overall."
+            },
+            "written_overall": {
+              "type": "number",
+              "description": "Overall score as written by the examiner. Do not 'correct' it."
+            },
+            "verbal_overall": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Post-test spoken overall, if any. Record it; it is not a second official score for this mock."
+            },
+            "formal_test_forecast": {
+              "type": "string",
+              "description": "Examiner remark about a likely formal-test result, if any. Not a second score for this mock."
+            }
+          }
+        },
+        "diffs": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Independent score minus examiner whole-band score. Positive means the independent score was higher.",
+          "properties": {
+            "FC": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "LR": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "GRA": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "PR": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "overall_written": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "notes": {
+          "type": "string",
+          "description": "Why the scores differ, without changing the locked independent scores."
+        }
+      }
+    }
+  }
+}

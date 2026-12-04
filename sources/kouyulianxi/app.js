@@ -1881,48 +1881,8 @@ class P1Practice {
     }
 
     applyStrongPerformanceUplift(scores, transcript, examSignals, metrics, detailed, reasons) {
-        const topic = (examSignals && examSignals.topic_relevance) || {};
-        if (topic.level === 'off_topic' || topic.level === 'weak_topic') return scores;
-
-        const gs = (examSignals && examSignals.grammar_structure) || {};
-        const blocked = !!(examSignals && (
-            examSignals.question_echo
-            || examSignals.heavy_um_start
-            || examSignals.short_turn
-            || examSignals.very_short_turn
-            || gs.svo_and_dominant
-            || gs.fake_relative_count >= 2
-            || ((examSignals.chinglish || []).length >= 2)
-        ));
-        if (blocked) return scores;
-
-        const m = metrics || this.extractSpeakingMetrics(transcript, this.lastAsrResult, this.lastRecordingDurationS);
-        const wordCount = m.total_words || this.countTranscriptWords(transcript);
-        const goodFluencyMetrics = wordCount >= 18
-            && (m.filler_per_min == null || m.filler_per_min <= 6)
-            && (m.long_pause_count == null || m.long_pause_count <= 2)
-            && (m.wpm == null || m.wpm === 0 || (m.wpm >= 80 && m.wpm <= 175));
-        const goodPronMetrics = wordCount >= 12
-            && (!m.suspicious_words || m.suspicious_words.length === 0)
-            && !(examSignals.formulaic && (examSignals.formulaic_hits || []).length >= 3);
-
-        let { fluency, vocabulary, grammar, pronunciation } = scores;
-        const fcText = this.dimensionJustificationText(detailed.fluency, 'fluency', reasons && reasons.fluency);
-        const pronText = this.dimensionJustificationText(detailed.pronunciation, 'pronunciation', reasons && reasons.pronunciation);
-        const fcPositive = this.isPositiveDimensionText(fcText, 'fluency');
-        const pronPositive = this.isPositiveDimensionText(pronText, 'pronunciation');
-
-        if (fluency === 6 && goodFluencyMetrics && grammar >= 5 && vocabulary >= 5
-            && (fcPositive || (topic.level === 'on_topic' && wordCount >= 25 && (m.filler_per_min || 0) <= 3))) {
-            fluency = 7;
-        }
-        // Pron7 需要对齐 Chen Aiyu：FC 至少 6，节奏才撑得住
-        if (pronunciation === 6 && fluency >= 6 && goodPronMetrics && goodFluencyMetrics
-            && (pronPositive || (topic.level === 'on_topic' && wordCount >= 20 && (m.suspicious_words || []).length === 0))) {
-            pronunciation = 7;
-        }
-
-        return { fluency, vocabulary, grammar, pronunciation };
+        // 打分包 v1.2：禁止自动加减分 / 抬分；保留函数以免旧调用报错
+        return scores || {};
     }
 
     // 词块是否出现在口述转录里（不依赖是否点选芯片）
@@ -2154,11 +2114,11 @@ class P1Practice {
                 contentDiv.innerHTML = this.renderScoreHTML(parsed);
             }
             if (resultDiv) resultDiv.style.display = 'block';
-            if (q && parsed.overall != null) {
-                this.recordBestScore(q, parsed.overall, part);
+            if (q && parsed.overallNum != null && !isNaN(Number(parsed.overallNum))) {
+                this.recordBestScore(q, parsed.overallNum, part);
                 if (part === 'p2' && window.p2Practice && window.p2Practice.bestScores) {
                     const key = this.scoreKeyForQuestion(q);
-                    const n = Number(parsed.overall);
+                    const n = Number(parsed.overallNum);
                     if (key && n && !isNaN(n)) {
                         const prev = Number(window.p2Practice.bestScores[key]);
                         if (!prev || n > prev) window.p2Practice.bestScores[key] = n;
@@ -2166,7 +2126,7 @@ class P1Practice {
                 }
                 if (part === 'p3' && window.p3Practice && window.p3Practice.bestScores) {
                     const key = this.scoreKeyForQuestion(q);
-                    const n = Number(parsed.overall);
+                    const n = Number(parsed.overallNum);
                     if (key && n && !isNaN(n)) {
                         const prev = Number(window.p3Practice.bestScores[key]);
                         if (!prev || n > prev) window.p3Practice.bestScores[key] = n;
@@ -2193,7 +2153,7 @@ class P1Practice {
                 aiVisible: true,
                 aiEvaluateEnabled: true,
                 feedbackVisible: true,
-                overall: parsed.overall != null ? Number(parsed.overall) : prev.overall
+                overall: parsed.overallNum != null ? Number(parsed.overallNum) : prev.overall
             };
         }
         if (key && key !== this.currentQuestionKey()) {
@@ -2208,113 +2168,10 @@ class P1Practice {
     }
     
     getSpeakingSystemPrompt() {
-        return `你是一位资深雅思口语考官，拥有15年阅卷经验。你正在评估一位中国学生的雅思口语回答。
-
-你将收到：
-1. 学生的口语转录文本（由语音识别系统生成）
-2. 语音量化指标（语速、停顿、填充词、词时长等）
-
-你需要根据这些数据，对四个维度进行评分（每项必须是 1–9 的整数，禁止 0.5），并给出具体反馈。总分 overall 可以是 0.5 间隔（由四项平均后按规则进位）。
-
-## 评分标准
-
-### 流利度与连贯性 (Fluency & Coherence, FC)
-- 9分：极其流畅，几乎无重复/自我修正；犹豫仅因思考内容；衔接自然；话题展开充分
-- 8分：流畅，偶尔重复；犹豫主要与内容相关；话题展开连贯且恰当
-- 7分：能不费力说长段落；犹豫/重复不影响连贯；灵活使用连接词
-- 6分：愿意说长段落但偶尔失去连贯；连接词使用不总恰当
-- 5分：依赖重复/自我修正/慢速维持；过度使用某些连接词
-- 4分及以下：明显停顿，语速慢，频繁重复；连贯性断裂
-
-### 词汇资源 (Lexical Resource, LR)
-- 9分：词汇量极大，精准使用；习语自然准确
-- 8分：词汇丰富灵活；熟练使用不常见词和习语；有效释义
-- 7分：词汇灵活；使用不常见词和习语；有搭配意识
-- 6分：词汇足够；用词偶尔不当但意思清楚；基本能释义
-- 5分：词汇有限；尝试释义但不总成功
-- 4分及以下：词汇匮乏；频繁用词错误
-
-### 语法范围与准确性 (Grammatical Range & Accuracy, GRA)
-- 9分：结构精确准确，仅偶有口误
-- 8分：广泛使用多种结构；大多数句子无错误
-- 7分：使用多种复杂结构；无错误句子频繁
-- 6分：混合简单和复杂句型；复杂结构常出错但不影响沟通
-- 5分：基本句型准确；尝试复杂结构但总出错
-- 4分及以下：基本句型；从句罕见；结构重复
-
-### 发音 (Pronunciation, P)
-注意：你无法直接听到发音。你需要根据以下间接证据推断发音水平：
-- 语音识别系统对文本的识别结果（识别异常可能暗示发音问题）
-- 词时长数据（异常拖长或吞音可能暗示发音问题）
-- 语速数据（过快可能影响清晰度，过慢可能不自信）
-- 套话/背稿感（开场复述题目、模板句堆砌、回答不像临场思考）会显得不自然
-- 发音可以是四项里的强项：无明显硬伤、表达较自然时，应敢于给 7（Chen Aiyu / Jiang：FC6–7 + Pron7 可达 6.0–6.5）
-- **FC 差会拖 Pron**：停顿/重启打断节奏时，即使单音清楚也可能 Pron5；FC≤5 时 Pron 通常 ≤FC+1，且不要轻易给 7
-- 只有在明显模板堆砌、开场复述题目、或听起来过度准备时，才把 Pron 压在 6
-- 下一阶段（冲更高）：对问题自然反应；把较长信息用轻微语调起伏串起来，体现对不同部分的态度（靠多练即兴作答即可）
-
-评分规则：
-- 9分：全部语音特征精确；听者毫不费力
-- 8分：广泛语音特征；口音影响极小
-- 7分：整体清晰；偶有小错；听起来自然、可作强项
-- 6分：基本清晰；个别发音错误不影响理解；或明显背稿/不自然
-- 5分及以下：发音问题较多；听者需努力理解
-
-## 真实考官校准（必须遵守）
-综合多份考官模考书面报告（含 Chen Aiyu / Chen Tianyi / Dong Jiaxin / Gao Mu Wei / Li Jingyi / Rong Lang / Si Bian / Xie Yaojia / Yan Ruoxi / Yang Taoyi 等），按档位锚定：
-
-**6.5 档 · Chen Aiyu**：FC7 LR6 GRA6 **Pron7** — 语速/流利多为 7，P2/P3 偶有自我修正；发音节奏与句重音能传达态度 → Pron7；LR 本可冲 7，但 paraphrase 卡壳（如 ecosystem）+ 不准词（mobile driving→autonomous driving）把 LR **压回 6**。冲 6.5 常见路径：FC 或 Pron（常两者）到 7，LR/GRA 仍可为 6。
-
-**6.0 档 · Jiang Yu Pei**：FC6 LR6 GRA6 **Pron7** — 发音可为强项；时态/情态/条件句小错仍 GRA6；跑题段比切题段更流利会被注意。
-
-**6.0 档 · Yi Ru**：FC6 **LR7** GRA6 Pron6 — LR7 来自话题精准词 + 地道/native 表达（P2/P3），但整体仍以 Band6 词汇为主；GRA 有嵌入从句、偶发主谓一致错误，Part1 也说长复杂句才可冲 GRA7。
-
-**6.0 档 · Yang Taoyi / Gao Mu Wei / Xie Yaojia（Weak 6）**：四项常均 6。um/uh 开场多、P2 偏短 → FC 难上 7；开场复述题目极不自然（Gao：挡 6.5+）；Xie：技术上够 6，但基础结构小错+填充词+句重音不稳 = Weak 6。词形小错（complicate→complicated）不减 LR6。
-
-**5.5 档 · Ji Peng Hao / Zhang Xin Yu**：FC6 LR6 **GRA5** Pron6 — 假关系从句套话；或几乎全是 SVO+and、错少因句太简单 → GRA5。
-
-**5.5 档 · Li Jingyi / Rong Lang / Chen Tianyi**：多为 **FC5** 拖总分（犹豫/重启/自我修正/短答），LR6 GRA6；Pron 常被 FC 连带压低（Chen Tianyi：音段控制尚可，但节奏撑不住 → Pron5；Li：FC 改善后 Pron 才亮）。Rong：Part1 应扩到 3–4 句；勿死磕开头 Well。
-
-**5.5 档 · Si Bian**：FC6 LR6 **GRA5** Pron6 — 时态/动词变形基础不稳 + 关系代词不准/滥用 → GRA5（与假关系从句不同的另一条 GRA5 路径）。
-
-**4.5 档 · Dong Jiaxin / Yan Ruoxi**：**FC4**（短答导致考官不停问 why；长轮中段长停顿/中断；开场 uh）→ 输出量不足连带 LR/GRA/Pron 多为 5。Yan：修好中段不停顿可先到 FC5 / 总分约 5.0。
-
-### 分项规则（跨档位）
-1. **FC**：慢但可 FC6；um/uh 每轮开头多、Part2 明显偏短 → 维持 6 难上 7。切题、停顿少、填充词少、ASR 完整且连贯 → **应给 FC7**（Chen Aiyu）。犹豫+重启+自我修正主导 → FC5（Chen Tianyi/Li）；短答/中段长停顿/考官需追问 why → FC4（Dong/Yan）。单一衔接词（如 Well）过度重复要点名。跑题若更流利须点名并压冲高。
-2. **LR**：用词够用仍常 LR6。冲 LR7：精准话题词 + 自然搭配/习语贯穿。**单次 paraphrase 卡壳或不准术语**即可把本可 7 的 LR **压回 6**（Chen Aiyu）。2–3 处难懂中式表达 → LR5（Gao：一处长段听不懂未必掉到 5，多处会）。词形小错若不影响理解，通常仍 LR6；完全放弃英文、不尝试释义 → 更低。
-3. **GRA**：**GRA5 强信号** — 假关系从句；SVO+and 堆砌；该用定语从句却并列简单句；**或**时态/动词变形基础错 + 关系代词不准/滥用（Si Bian）。偶发复杂结构错、条件句/被动/真关系从句够用且沟通清楚 → GRA6。输出太少也会限制 GRA 证据（Dong）。
-4. **Pron**：清晰自然、识别完整、句重音能表态度 → **Pron7**（Chen Aiyu/Jiang）。**FC 差会拖 Pron**：节奏被停顿打断时，音段再清楚也可能 Pron5（Chen Tianyi/Yan）；FC≤5 时 Pron 通常不超过 FC+1，且慎给 7。复述题目/明显背稿/过度准备感 → Pron 封顶 6（Gao）。
-5. **总分**：4.5 常见 FC4；5.5 常见 FC5 或 GRA5；6.0 常见四项 6 或 Pron/LR 单项 7；6.5 常见 FC7+Pron7 且 LR/GRA 仍为 6。反馈：肯定档位 + 点明冲高必改项（尤其 6→6.5：去复述题目、去填充词、自然即兴、paraphrase 别卡死）。
-
-## 反馈原则
-1. 用中文反馈，涉及英文表达时保留原文
-2. 每个问题说清"为什么"和"怎么改"
-3. 改写建议要地道自然，像母语者说话
-4. 语气温和但专业，像一个好老师/考官
-5. 最终目标：帮学生提分（尤其说清 6→6.5 的卡点：切题作答 + 时态/动词清理 + 自然语调）
-6. 反馈要具体，不要泛泛而谈
-7. 每个分数必须有数据支撑，不要拍脑袋
-8. 只输出一个合法 JSON 对象，不要 Markdown 或其它说明文字
-9. FC/LR/GRA/Pron 的 band 必须是 1–9 的整数，禁止 0、禁止 0.5；overall 可以是 x.5
-
-## 语用层面检测（重要）
-除四项分数外，必须单独检测语用问题（这些问题往往决定能否从 6 冲到 6.5）：
-1. **重复问题**：回答开头是否复述题目大部分内容（Band 4–5 习惯，极不自然）
-2. **背诵/模板痕迹**：过于工整、书面腔、模板开头、缺少即兴口语特征
-3. **中式英语（Chinglish）**：中文直译、母语者难懂、语法未必错但搭配怪
-4. **切题与真实作答**：是否真正回答了题目（而非跑题闲聊）；是否听起来像在“说准备好的内容”而不是根据问题即时反应。跑题时若流利度反而更好，必须点名。
-这些写入 detailed_analysis.naturalness / chinglish_flags，以及顶层 pragmatic_issues。
-
-## 语法分析要求（重点）
-语法必须单独完整列出错误清单。你必须做到：
-1. **逐句扫描**，找出所有语法错误。注意：ASR 常因停顿误标问号/句号（如 Which? Was a gift. From my parents.）；若语义上可连成 which was a gift from my parents，不要当成多个残缺句，应先回拼再判断
-2. 每个错误必须标注：错误类型、原文、正确形式、中文解释
-3. 错误类型归类：tense / subject_verb_agreement / article / plural / preposition / word_form / sentence_structure / non_finite / subjunctive / comparative / other
-4. **优先盯**：时态与问题时间是否一致；情态动词是否犹豫/误用；条件句等复杂结构是否说完整
-5. **GRA5 必查**：假关系从句（He told me that / I remember clearly that / I wish that）；SVO+and 反复连接、缺少 that/which/who/从句；该合并为定语从句却用两句简单句；**以及**基础时态/动词变形错误 + 关系代词不准或滥用（Si Bian）
-6. 分析句式多样性（简单句/并列句/复合句、复杂结构、均长）
-7. 综合评估：水平、最大短板、最快提分方法（4.5→5：先消灭中段长停顿与短答；5.5→6：真从句+时态清理或稳住 FC；6→6.5：去复述题目/填充词 + FC 或 Pron 冲 7 + paraphrase 别卡死）
-8. 有错误时 errors 不得为空；**错误少但结构过于简单仍可能是 GRA5**，不要因“错得少”就给 6`;
+        if (window.SpeakingScoreEngine) {
+            return window.SpeakingScoreEngine.getSystemPrompt();
+        }
+        return '按雅思口语官方四项标准打分，只输出 JSON。';
     }
 
     // 语法结构预检（对齐 Ji Peng Hao / Zhang Xin Yu 等 GRA5 案例）
@@ -2644,292 +2501,56 @@ class P1Practice {
 
     // 构建评分提示词（对齐 ielts-speaking-prompt.md）
     buildEvaluationPrompt(cat, q, transcript, metrics, opts = {}) {
-        const part = (opts && opts.part) === 'p2' ? 'p2' : 'p1';
+        const engine = window.SpeakingScoreEngine;
+        const part = (opts && opts.part) || 'p1';
         const m = metrics || this.extractSpeakingMetrics(transcript, this.lastAsrResult, this.lastRecordingDurationS);
-        let pauseLines = '';
-        if (m.long_pauses && m.long_pauses.length) {
-            pauseLines = m.long_pauses.slice(0, 5).map(p =>
-                `  · '${p.after_word}' → '${p.before_word}' 之间停顿${(p.gap_ms / 1000).toFixed(1)}秒`
-            ).join('\n') + '\n';
-        }
-        let durationIssues = '';
-        if (m.word_duration_issues && m.word_duration_issues.length) {
-            durationIssues = '\n### 发音相关信号（词时长异常）\n'
-                + m.word_duration_issues.slice(0, 5).map(x => `- ${x}`).join('\n') + '\n';
-        }
-        let suspicious = '';
-        if (m.suspicious_words && m.suspicious_words.length) {
-            suspicious = '\n### 发音相关信号（可能的语音识别异常）\n'
-                + m.suspicious_words.slice(0, 5).map(x => `- ${x}`).join('\n') + '\n';
-        }
-        const repLine = m.repetitions && m.repetitions.length
-            ? `- 连续重复词: ${m.repetitions.slice(0, 5).join(', ')}\n`
-            : '';
-        const tsNote = m.has_word_timestamps
-            ? ''
-            : '\n（说明：当前 ASR 未返回词级时间戳，长停顿/词时长信号可能为空；请主要依据转录、语速、填充词与连接词评分。）\n';
-        const usedChips = part === 'p1' ? this.getUsedWordChips() : [];
-        const chipNote = part === 'p1'
-            ? (usedChips.length
-                ? `\n## 学生勾选的提示词块（练习辅助，不是扣分项）\n学生练习时点选了这些词块：${usedChips.join(', ')}\n评分时：若转录中确实用到了这些表达，可在 LR/FC 中认可；不要因为“没用词块”扣分；也不要仅因点选了词块就抬高分数，以实际说出的话为准。\n`
-                : '\n## 学生勾选的提示词块\n（未勾选或未记录）评分只看实际口述转录，不要因为没用词块扣分。\n')
-            : '\n';
         const examSignals = this.buildExaminerSignals(q.q || q.title || '', m.transcript || transcript, q);
         const tr = examSignals.topic_relevance || {};
         const cuePoints = Array.isArray(q.cuePoints) ? q.cuePoints : [];
+        const partLabel = part === 'p3' ? 'Part 3' : (part === 'p2' ? 'Part 2' : 'Part 1');
         const cueBlock = part === 'p2' && cuePoints.length
-            ? `\n## 题目提示点（Cue points）\n${cuePoints.map((c, i) => `${i + 1}. ${c}`).join('\n')}\n`
+            ? cuePoints.map((c, i) => `${i + 1}. ${c}`).join('\n')
             : '';
-        const partLabel = part === 'p3' ? 'PART3' : (part === 'p2' ? 'PART2' : 'PART1');
-        const partExtra = part === 'p2'
-            ? `- 这是 Part 2 长轮（约 1–2 分钟）。词数明显不足（如 <80 词）或未展开 → FC 倾向 5 或更低；不必逐字背素材，但要扣题并有开头/展开/收尾
-- **硬性规则：录音总时长不足 90 秒时，overall 不得超过 5.5**（即使四项平均更高也必须压到 ≤5.5），并在反馈中明确写出「时长不足」
-- 评估是否覆盖主要 cue points；遗漏过多写入反馈
-- 不要因为用了课堂素材就额外加分，以实际口述为准`
-            : (part === 'p3'
-                ? `- 这是 Part 3 讨论短中轮（建议约 30–60 秒）。要有观点 + 解释/例证，不要只给一句 Yes/No
-- 评估逻辑是否自洽（引入→论点→小结）；模板痕迹过重可压 Pron/FC，但不因「用了课堂万能素材」额外加分
-- 切题讨论即可；不必像 Part 2 那样长独白；词数过少（如 <40 词）→ FC 倾向 5 或更低
-- 不要套用 Part 2 的 90 秒时长封顶规则`
-                : `- 这是 Part 1 短问答；切题作答即可`);
-        const partNameDefault = part === 'p3' ? 'Part 3' : (part === 'p2' ? 'Part 2' : 'Part 1');
-
-        return `请评估以下学生的雅思口语 ${partLabel} 回答。
-重要：
-- FC/LR/GRA/Pron 的 band 必须是 1–9 的整数（禁止 0，禁止 0.5）
-- overall 可以是 0.5 间隔（四项平均后 .25进.5，.75进整）
-- 按真实考官多份模考校准：6.5≈FC7+Pron7+LR/GRA6（Chen Aiyu）；6.0 常见四项6或Pron/LR单项7；5.5常见FC5或GRA5（含时态+关系代词不准）；4.5常见FC4短答/中段停顿。FC差会拖Pron；复述题目挡6.5+；paraphrase卡壳可把LR从7压回6
-- 语法错误必须列入 errors；错误少但结构过简仍可能是 GRA5；冲 5.5→6 优先：that/which/who、第二条件句、情态动词、稳住 FC
-- 禁止照抄示例数字
-${partExtra}
-
-## 考试题目
-${q.q || q.title || ''}
-${q.title && q.q && q.title !== q.q ? `话题/中文题名：${q.title}\n` : ''}题目类型：${(cat && cat.name) || partNameDefault}
-${q.qType ? `题型标签：${q.qType}\n` : ''}${cueBlock}${chipNote}
-## 学生回答转录
-${m.transcript || transcript}
-
-## 考官习惯信号（本地预检，请重点核验）
-- 切题/答非所问预检: ${tr.level || 'on_topic'}（${tr.reason || '—'}）
-${tr.hits && tr.hits.length ? `  · 命中主题词: ${tr.hits.join(', ')}\n` : ''}- 开场复述题目: ${examSignals.question_echo ? '是（不自然，类似 Band 4 习惯）' : '否'}
-${examSignals.echo_excerpt ? `  · 疑似复述片段: 「${examSignals.echo_excerpt}」\n` : ''}- 模板/背稿感: ${examSignals.formulaic ? '偏强' : '不明显'}
-${examSignals.formulaic_hits.length ? `  · 信号: ${examSignals.formulaic_hits.join('；')}\n` : ''}- 疑似中式英语/怪搭配: ${examSignals.chinglish.length ? examSignals.chinglish.join('；') : '未检出'}
-- 语法结构预检: 假关系从句=${examSignals.grammar_structure && examSignals.grammar_structure.fake_relative_count ? examSignals.grammar_structure.fake_relative.join('；') : '无'}；SVO+and 堆砌=${examSignals.grammar_structure && examSignals.grammar_structure.svo_and_dominant ? '是（GRA 倾向 5）' : '否'}；真关系从句(which/who)=${examSignals.grammar_structure ? examSignals.grammar_structure.realRelative : 0}；第二条件句=${examSignals.grammar_structure && examSignals.grammar_structure.secondConditional ? '有' : '无'}
-${examSignals.grammar_structure && examSignals.grammar_structure.simple_split ? `  · 简单句拆分（可合并为定语从句）: 「${examSignals.grammar_structure.simple_split_example}」\n` : ''}- um/uh 偏多: ${examSignals.heavy_um_start ? '是（FC 难上 7）' : '否'}
-- 展开不足/短答: ${examSignals.very_short_turn ? '严重偏短（FC 倾向 4–5）' : (examSignals.short_turn ? '偏短（FC 倾向 5）' : '否')}
-- Well 等单一衔接词过度: ${examSignals.well_overuse ? '是' : '否'}
-- 预检建议: ${examSignals.scoring_hint}
-
-## 语音量化指标
-
-### 基础数据
-- 总词数: ${m.total_words}
-- 总时长: ${m.total_duration_s}秒${part === 'p2' && Number(m.total_duration_s) > 0 && Number(m.total_duration_s) < 90 ? ' ⚠️ 不足90秒 → overall 必须 ≤5.5' : ''}
-- 语速: ${m.wpm} WPM（参考：100-140为正常，<90偏慢，>160偏快）
-${tsNote}
-### 流利度信号
-- 超过1.5秒的长停顿: ${m.long_pause_count}次
-${pauseLines}- 填充词(um/uh/er等): ${m.filler_count}次，每分钟${m.filler_per_min}次
-${repLine}
-### 连贯性信号
-- 检测到的连接词: ${m.connectives_found.length ? m.connectives_found.join(', ') : '无'}
-- 连接词种类数: ${m.connectives_count}
-${durationIssues}${suspicious}
-## 请你完成以下任务
-
-### 1. 四项评分（每项 1–9 整数；禁止 0.5）
-
-**流利度与连贯性 (FC)**：
-- 流利度：语速、长停顿、填充词、重复；慢但可 FC6
-- 大量 um/uh 每轮开头、Part2 明显偏短 → FC6 难上 7（Yang Taoyi）
-- 连贯性：连接词、逻辑、话题展开、是否真正答到题目
-- 若开场复述题目：指出不自然；FC 可给 6，但要说明这是冲 6.5 的障碍
-- 若跑题段落比切题段落更流利：点名并保持 FC≤6
-
-**词汇资源 (LR)**：
-- 多样性、搭配、习语、释义
-- 冲 LR7：自然搭配/习语 + 话题精准词贯穿全篇（Yi Ru），不是靠堆高级词
-- 搭配自然、少 Chinglish 可最接近 7（Zhang Xin Yu）；用词顺眼仍常 LR6
-- 严查中式直译/奇怪搭配；2–3 处难懂表达应给 5；词形小错通常仍 LR6
-
-**语法范围与准确性 (GRA)**：
-- 逐句找错并列入 errors（含残缺句）
-- **GRA5 强信号**：假关系从句（He told me that / I remember clearly that / I wish that）；大量 SVO+and、几乎无 that/which/who；该用定语从句却两句简单句（Ji Peng Hao）
-- 时态/情态/条件句小错、结构多样且沟通清楚 → 仍可 GRA6
-- 冲 5.5→6：第二条件句、情态动词、真关系从句/嵌入从句
-
-**发音 (P)**：
-- 间接证据 + 是否像背稿/不自然
-- 清晰自然可作为强项给 7（对齐真实模考 Pron7）
-- 开场复述题目或明显模板堆砌 → 封顶 6；仅轻微模板痕迹不自动压分
-
-### 2. 总分
-四项整数平均后，.25进.5，.75进整（总分可以是 x.5）
-${part === 'p2' ? '若总时长 < 90 秒：overall 强制 ≤5.5，并在 problems/反馈中说明时长不足\n' : ''}
-### 3. 每个单项的详细解析
-每个维度除了分数，还要有完整的 detailed_analysis。
-FC 必须含 naturalness；LR 必须含 chinglish_flags；语法 errors 单独完整列出。
-每个维度 justification 请写清：当前为何是这个整数分，以及若想更高最该改什么。
-
-### 4. 语用问题 pragmatic_issues（必须输出）
-单独汇总：repeats_question / sounds_rehearsed / chinglish_expressions；并检查是否切题、是否像真实作答。
-
-### 5. 主要问题（最多5个，按影响程度排序）
-优先列入：假关系从句、SVO+and 堆砌、答非所问/跑题、复述题目、时态与题干不符、中式英语、背稿不自然等考官最常抓的点。
-
-### 6. 7分改写版本
-把学生回答改写成7分水平的地道英文口语，保持原意；开场不要复述题目；时态与问题时间对齐
-
-## 输出格式（严格JSON，不要输出其他内容）
-注意：下面 JSON 里的数字只是字段示意；band 填整数；按真实表现评分。
-
-{
-  "scores": {
-    "fluency_coherence": {
-      "band": 6,
-      "justification": "中文，引用具体数据",
-      "detailed_analysis": {
-        "fluency": {
-          "wpm": 0,
-          "wpm_assessment": "语速评价",
-          "long_pauses": 0,
-          "pause_assessment": "停顿评价",
-          "filler_words_per_min": 0,
-          "filler_assessment": "填充词评价",
-          "repetitions_found": ["重复词1"],
-          "repetition_assessment": "重复评价"
-        },
-        "coherence": {
-          "connectives_used": ["连接词1"],
-          "connectives_count": 0,
-          "connectives_assessment": "连接词评价",
-          "topic_development": "话题展开",
-          "coherence_issues": ["问题1"]
-        },
-        "naturalness": {
-          "repeats_question": false,
-          "repetition_evidence": "复述证据或空字符串",
-          "sounds_rehearsed": false,
-          "rehearsal_evidence": "背稿/模板证据或空字符串",
-          "assessment": "自然度评价：是否像即兴"
-        },
-        "summary": "FC综合诊断"
-      }
-    },
-    "lexical_resource": {
-      "band": 6,
-      "justification": "中文",
-      "detailed_analysis": {
-        "vocabulary_diversity": {
-          "assessment": "多样性评价",
-          "overused_words": [{"word": "词", "count": 0, "alternatives": ["替1"]}],
-          "basic_words_overused": ["good"]
-        },
-        "collocation": {
-          "errors": [{"wrong": "错搭配", "correct": "正确", "explanation": "中文"}],
-          "assessment": "搭配评价"
-        },
-        "idiomatic_language": {
-          "idioms_found": [],
-          "assessment": "习语评价"
-        },
-        "chinglish_flags": [
-          {
-            "expression": "中式英语原文",
-            "likely_intended": "学生可能想表达的意思",
-            "natural_alternative": "地道英文",
-            "severity": "high|medium|low"
-          }
-        ],
-        "paraphrase_ability": "释义能力",
-        "summary": "LR综合诊断"
-      }
-    },
-    "grammar": {
-      "band": 6,
-      "justification": "中文",
-      "detailed_analysis": {
-        "errors": [
-          {
-            "original": "错误原文",
-            "correction": "正确形式",
-            "type": "tense|subject_verb_agreement|article|plural|preposition|word_form|sentence_structure|non_finite|subjunctive|comparative|other",
-            "explanation": "中文解释",
-            "severity": "high|medium|low"
-          }
-        ],
-        "error_statistics": {
-          "total_errors": 0,
-          "most_frequent_error": "",
-          "error_density_per_100_words": 0.0
-        },
-        "sentence_variety": {
-          "simple_sentences": 0,
-          "compound_sentences": 0,
-          "complex_sentences": 0,
-          "complex_sentence_ratio": 0.0,
-          "avg_sentence_length_words": 0.0,
-          "structures_used": [],
-          "structures_missing": [],
-          "assessment": "句式多样性评价"
-        },
-        "summary": "GRA综合诊断"
-      }
-    },
-    "pronunciation": {
-      "band": 6,
-      "justification": "中文，说明推断依据",
-      "detailed_analysis": {
-        "signals_found": [],
-        "word_duration_issues": [],
-        "asr_anomalies": [],
-        "intonation_note": "若无音频语调数据，根据模板感/自然度间接说明",
-        "assessment": "发音综合评估"
-      }
-    },
-    "overall": 6.0
-  },
-  "pragmatic_issues": {
-    "repeats_question": {
-      "detected": false,
-      "evidence": "",
-      "impact": "对分数/冲高的影响",
-      "fix": "怎么改"
-    },
-    "sounds_rehearsed": {
-      "detected": false,
-      "evidence": "",
-      "impact": "",
-      "fix": ""
-    },
-    "chinglish_expressions": [
-      {
-        "expression": "",
-        "intended_meaning": "",
-        "natural_alternative": "",
-        "severity": "high|medium|low"
-      }
-    ]
-  },
-  "problems": [
-    {
-      "rank": 1,
-      "category": "fluency|vocabulary|grammar|pronunciation|pragmatic",
-      "issue": "问题描述（中文）",
-      "why_it_matters": "为什么影响分数（中文）",
-      "how_to_fix": "怎么改（中文）",
-      "example": "更好的英文示例"
+        const questionBlock = [
+            `材料范围：仅 ${partLabel}（单题练习，分数代表性有限，不是完整三部分模考）`,
+            `题目：${q.q || q.title || ''}`,
+            q.title && q.q && q.title !== q.q ? `话题：${q.title}` : '',
+            cueBlock ? `Cue points:\n${cueBlock}` : ''
+        ].filter(Boolean).join('\n');
+        const localSignals = [
+            `切题预检: ${tr.level || 'on_topic'}（${tr.reason || '—'}）`,
+            `开场复述题目: ${examSignals.question_echo ? '是' : '否'}`,
+            examSignals.echo_excerpt ? `复述片段: ${examSignals.echo_excerpt}` : '',
+            `模板/背稿感: ${examSignals.formulaic ? '偏强' : '不明显'}`,
+            examSignals.chinglish && examSignals.chinglish.length ? `疑似中式搭配: ${examSignals.chinglish.join('；')}` : '',
+            examSignals.scoring_hint ? `预检提示: ${examSignals.scoring_hint}` : ''
+        ].filter(Boolean).join('\n');
+        const hasAudio = !!(this.audioBlob || this.lastAudioBlob || (this.lastRecordingDurationS > 0));
+        const listeningConditions = hasAudio ? 'degraded_audio' : 'transcript_only';
+        this._scoreContext = {
+            listeningConditions,
+            material: `仅 ${partLabel} 练习作答`,
+            topics: q.q || q.title || '',
+            studentLabel: '练习考生',
+            transcript: m.transcript || transcript,
+            part
+        };
+        if (!engine) {
+            return `请按 FC/LR/GRA/PR 整档评分并输出 JSON。\n题目：${q.q || ''}\n回答：${transcript}`;
+        }
+        return engine.buildUserPrompt({
+            mode: 'practice',
+            listeningConditions,
+            material: this._scoreContext.material,
+            topics: this._scoreContext.topics,
+            studentLabel: '练习考生',
+            transcript: m.transcript || transcript,
+            metrics: m,
+            questionBlock,
+            localSignals
+        });
     }
-  ],
-  "improved_answer": {
-    "original_summary": "学生原意的一句话概括（中文）",
-    "rewritten_version": "7分水平的地道英文改写",
-    "improvements_made": ["改进点1", "改进点2", "改进点3"]
-  }
-}`;
-    }
-    
+
     // 渲染 AI 评分结果（优先 JSON）
     renderAIResult(aiResponse, evalKey = null) {
         const parsed = this.parseAIEvaluation(aiResponse);
@@ -2944,12 +2565,14 @@ FC 必须含 naturalness；LR 必须含 chinglish_flags；语法 errors 单独�
                 aiVisible: true,
                 aiEvaluateEnabled: true,
                 feedbackVisible: true,
-                overall: parsed.overall != null ? Number(parsed.overall) : prev.overall
+                overall: parsed.overallNum != null ? Number(parsed.overallNum) : prev.overall
             };
             const q = (this._evalContext && this._evalContext.q)
                 || (this.data.categories[this.currentCategoryIndex]
                     && this.data.categories[this.currentCategoryIndex].questions[this.currentQuestionIndex]);
-            if (q && parsed.overall != null) this.recordBestScore(q, parsed.overall);
+            if (q && parsed.overallNum != null && !isNaN(Number(parsed.overallNum))) {
+                this.recordBestScore(q, parsed.overallNum);
+            }
         }
         // 已切到别的题：只写入缓存，不覆盖当前页
         if (key && key !== this.currentQuestionKey()) {
@@ -2970,7 +2593,7 @@ FC 必须含 naturalness；LR 必须含 chinglish_flags；语法 errors 单独�
         const params = new URLSearchParams(window.location.search);
         const moduleType = params.get('module_type') || 'speaking';
         // 学习/测试模式均上报 AI Band；学习时长仍由主站 iframe 关闭时统计
-        const overall = Number(parsed.overall);
+        const overall = Number(parsed.overallNum != null ? parsed.overallNum : parsed.overall);
         if (!overall || isNaN(overall)) return;
         const endedAt = new Date().toISOString();
         const durationSeconds = Math.max(0, Math.round((Date.now() - (this._sessionStartedAt || Date.now())) / 1000));
@@ -3010,6 +2633,9 @@ FC 必须含 naturalness；LR 必须含 chinglish_flags；语法 errors 单独�
 
     // 雅思 overall：四项平均后 .25 进 .5，.75 进整
     ieltsOverallRound(avg) {
+        if (window.SpeakingScoreEngine) {
+            return window.SpeakingScoreEngine.ieltsOverallRound(avg);
+        }
         const n = Number(avg);
         if (isNaN(n)) return 0;
         const floored = Math.floor(n);
@@ -3040,291 +2666,27 @@ FC 必须含 naturalness；LR 必须含 chinglish_flags；语法 errors 单独�
 
     // 从 AI 返回中提取结构化评分（兼容新旧 JSON）
     parseAIEvaluation(aiResponse) {
-        let raw = aiResponse;
-        if (typeof raw !== 'string') raw = JSON.stringify(raw);
-        raw = String(raw || '').trim();
-        
-        let data = null;
-        try { data = JSON.parse(raw); } catch (e) {}
-        if (!data) {
-            const m = raw.match(/\{[\s\S]*\}/);
-            if (m) {
-                try { data = JSON.parse(m[0]); } catch (e) {}
-            }
-        }
-        
-        const transcript = this.transcript || '';
-        let fluency = null, vocabulary = null, grammar = null, pronunciation = null;
-        let reasons = { fluency: '', vocabulary: '', grammar: '', pronunciation: '' };
-        let strengths = [], weaknesses = [], suggestions = [], sampleAnswer = '';
-        let problems = [];
-        let improvedMeta = null;
-        let aiOverall = null;
-        let detailed = { fluency: null, vocabulary: null, grammar: null, pronunciation: null };
-        let pragmaticIssues = null;
-        
-        if (data && typeof data === 'object') {
-            const scores = data.scores || data;
-            const fc = scores.fluency_coherence || scores.fluency || scores.Fluency;
-            const lr = scores.lexical_resource || scores.vocabulary || scores.Vocabulary || scores.lexical;
-            const gra = scores.grammar || scores.Grammar || scores.grammatical_range;
-            const pron = scores.pronunciation || scores.Pronunciation;
-
-            fluency = this.bandScoreFromNode(fc);
-            vocabulary = this.bandScoreFromNode(lr);
-            grammar = this.bandScoreFromNode(gra);
-            pronunciation = this.bandScoreFromNode(pron);
-            aiOverall = scores.overall ?? data.overall ?? null;
-
-            detailed.fluency = (fc && fc.detailed_analysis) || null;
-            detailed.vocabulary = (lr && lr.detailed_analysis) || null;
-            detailed.grammar = (gra && gra.detailed_analysis) || null;
-            detailed.pronunciation = (pron && pron.detailed_analysis) || null;
-            pragmaticIssues = data.pragmatic_issues || data.pragmaticIssues || null;
-
-            if (fc && typeof fc === 'object') {
-                reasons.fluency = this.summarizeFcReason(fc);
-            }
-            if (lr && typeof lr === 'object') {
-                reasons.vocabulary = this.summarizeLrReason(lr);
-            }
-            if (gra && typeof gra === 'object') {
-                reasons.grammar = this.summarizeGrammarReason(gra);
-            }
-            if (pron && typeof pron === 'object') {
-                reasons.pronunciation = this.summarizePronReason(pron);
-            }
-
-            const legacyReasons = data.reasons || data.reason || {};
-            reasons.fluency = reasons.fluency || legacyReasons.fluency || legacyReasons.Fluency || '';
-            reasons.vocabulary = reasons.vocabulary || legacyReasons.vocabulary || legacyReasons.Vocabulary || legacyReasons.lexical || '';
-            reasons.grammar = reasons.grammar || legacyReasons.grammar || legacyReasons.Grammar || '';
-            reasons.pronunciation = reasons.pronunciation || legacyReasons.pronunciation || legacyReasons.Pronunciation || '';
-
-            strengths = Array.isArray(data.strengths) ? data.strengths : [];
-            weaknesses = Array.isArray(data.weaknesses) ? data.weaknesses : [];
-            suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
-            problems = Array.isArray(data.problems) ? data.problems : [];
-
-            const improved = data.improved_answer || data.improvedAnswer;
-            if (improved && typeof improved === 'object') {
-                improvedMeta = improved;
-                sampleAnswer = improved.rewritten_version || improved.rewrittenVersion || '';
-                if (Array.isArray(improved.improvements_made)) {
-                    suggestions = suggestions.length ? suggestions : improved.improvements_made;
-                }
-            } else {
-                sampleAnswer = data.sample_answer || data.sampleAnswer || '';
-            }
-        } else {
-            const extractScore = (patterns) => {
-                for (const p of patterns) {
-                    const m = raw.match(p);
-                    if (m) {
-                        const n = parseFloat(m[1]);
-                        if (!isNaN(n) && n >= 0 && n <= 9) return n;
-                    }
-                }
-                return null;
-            };
-            fluency = extractScore([/Fluency(?:\s*&\s*Coherence)?[^\d]{0,20}([\d.]+)/i, /流利度[^\d]{0,10}([\d.]+)/i]);
-            vocabulary = extractScore([/Vocabulary[^\d]{0,20}([\d.]+)/i, /Lexical[^\d]{0,20}([\d.]+)/i, /词汇[^\d]{0,10}([\d.]+)/i]);
-            grammar = extractScore([/Grammar[^\d]{0,20}([\d.]+)/i, /Grammatical[^\d]{0,30}([\d.]+)/i, /语法[^\d]{0,10}([\d.]+)/i]);
-            pronunciation = extractScore([/Pronunciation[^\d]{0,20}([\d.]+)/i, /发音[^\d]{0,10}([\d.]+)/i]);
-        }
-
-        // 无论 AI 是否返回，都补本地可检出语法错误，并单独列出
-        const graNode = (data && data.scores && data.scores.grammar) || (data && data.grammar) || null;
-        detailed.grammar = this.mergeGrammarDetailedAnalysis(detailed.grammar, graNode, transcript);
-        reasons.grammar = this.summarizeGrammarReason({
-            ...(graNode && typeof graNode === 'object' ? graNode : {}),
-            detailed_analysis: detailed.grammar
-        });
-        
-        const lengthFallback = this.estimateLengthFallbackScore(transcript);
-        const pronFallback = Math.min(this.estimatePronunciationScore(transcript), lengthFallback);
-        fluency = this.pickBandScore(fluency, lengthFallback);
-        vocabulary = this.pickBandScore(vocabulary, lengthFallback);
-        grammar = this.pickBandScore(grammar, lengthFallback);
-        pronunciation = this.pickBandScore(pronunciation, pronFallback);
-
-        // 对齐真实考官：残缺句很多才压到 ≤5；偶发错误且结构够用仍可 6
-        const grammarErrorCount = this.countGrammarErrors(detailed.grammar);
-        const highSeverityGrammar = (detailed.grammar && Array.isArray(detailed.grammar.errors))
-            ? detailed.grammar.errors.filter(e => String(e.severity || '').toLowerCase() === 'high' || e.type === 'sentence_structure').length
-            : 0;
-        if (grammarErrorCount >= 4 || highSeverityGrammar >= 3) grammar = Math.min(grammar, 5);
-        else if (grammarErrorCount >= 3) grammar = Math.min(grammar, 6);
-
-        const qText = (this._evalContext && this._evalContext.q && (this._evalContext.q.q || this._evalContext.q.title)) || '';
-        const qObj = (this._evalContext && this._evalContext.q) || null;
-        const examSignals = this.buildExaminerSignals(qText, transcript, qObj);
-        const topicRel = examSignals.topic_relevance || {};
-        const topicCaps = this.topicScoreCaps(topicRel.level);
-        if (topicCaps) {
-            fluency = Math.min(fluency, topicCaps.fluency);
-            vocabulary = Math.min(vocabulary, topicCaps.vocabulary);
-            grammar = Math.min(grammar, topicCaps.grammar);
-            pronunciation = Math.min(pronunciation, topicCaps.pronunciation);
-        }
-        const gs = examSignals.grammar_structure || {};
-        // GRA5：假关系从句 / SVO+and 堆砌 / 回避定语从句（Ji Peng Hao、Zhang Xin Yu 模考）
-        if (gs.svo_and_dominant || gs.fake_relative_count >= 2) {
-            grammar = Math.min(grammar, 5);
-        } else if (gs.fake_relative_count >= 1 || gs.simple_split) {
-            grammar = Math.min(grammar, 5);
-        } else if (gs.andCount >= 3 && gs.realRelative + gs.realThatClause + gs.subordinators === 0 && gs.sentCount >= 2) {
-            grammar = Math.min(grammar, 5);
-        }
-        // 复述题目：不直接打到 4，但封顶 6（考官：OK for 6，但挡更高）
-        if (examSignals.question_echo) fluency = Math.min(fluency, 6);
-        // um/uh 偏多：FC 难上 7
-        if (examSignals.heavy_um_start) fluency = Math.min(fluency, 6);
-        // 短答/展开不足（Dong/Rong/Yan）：压 FC，并连带限制可展示的 LR
-        if (examSignals.very_short_turn) {
-            fluency = Math.min(fluency, 4);
-            vocabulary = Math.min(vocabulary, 5);
-            grammar = Math.min(grammar, 5);
-        } else if (examSignals.short_turn) {
-            fluency = Math.min(fluency, 5);
-        }
-        // 多处中式英语：LR 5（考官明确阈值）
-        if (examSignals.chinglish.length >= 2) vocabulary = Math.min(vocabulary, 5);
-        // 模板/背稿感：仅复述题目或模板信号很强时压 Pron；轻微模板不阻止 Pron7
-        const heavyFormulaic = examSignals.formulaic && (examSignals.formulaic_hits || []).length >= 3;
-        if (examSignals.question_echo || heavyFormulaic) pronunciation = Math.min(pronunciation, 6);
-
-        const metrics = this.extractSpeakingMetrics(transcript, this.lastAsrResult, this.lastRecordingDurationS);
-        ({
-            fluency,
-            vocabulary,
-            grammar,
-            pronunciation
-        } = this.applyStrongPerformanceUplift(
-            { fluency, vocabulary, grammar, pronunciation },
-            transcript,
-            examSignals,
-            metrics,
-            detailed,
-            reasons
-        ));
-
-        // FC 差会拖 Pron（Chen Tianyi / Yan Ruoxi）：FC≤5 时 Pron ≤ FC+1 且不超过 6
-        if (fluency <= 5) {
-            pronunciation = Math.min(pronunciation, fluency + 1, 6);
-        }
-
-        const capped = this.clampScoresForShortAnswer(transcript, {
-            fluency, vocabulary, grammar, pronunciation
-        });
-        fluency = capped.fluency;
-        vocabulary = capped.vocabulary;
-        grammar = capped.grammar;
-        pronunciation = capped.pronunciation;
-        
-        // 优先保留 AI 本维评语；仅在空/过短/明显串台时才用本地兜底
-        reasons.fluency = this.resolveDimensionReason('fluency', reasons.fluency, transcript, fluency);
-        reasons.vocabulary = this.resolveDimensionReason('lexical', reasons.vocabulary, transcript, vocabulary);
-        reasons.grammar = this.resolveDimensionReason('grammar', reasons.grammar, transcript, grammar);
-        reasons.pronunciation = this.resolveDimensionReason('pronunciation', reasons.pronunciation, transcript, pronunciation);
-
-        // 语用层：合并 AI + 本地预检；并写入 problems（若未覆盖）
-        pragmaticIssues = this.mergePragmaticIssues(pragmaticIssues, examSignals, detailed);
-        problems = this.mergeExaminerProblems(problems, examSignals, transcript);
-        // 把 FC naturalness / LR chinglish 补进 detailed（本地检出而 AI 缺失时）
-        detailed.fluency = this.ensureNaturalnessInFc(detailed.fluency, examSignals, pragmaticIssues);
-        detailed.vocabulary = this.ensureChinglishInLr(detailed.vocabulary, examSignals, pragmaticIssues);
-        reasons.fluency = this.appendPragmaticToFcReason(reasons.fluency, pragmaticIssues);
-        reasons.vocabulary = this.appendPragmaticToLrReason(reasons.vocabulary, pragmaticIssues);
-        
-        strengths = this.filterGroundedList(strengths, transcript);
-        weaknesses = this.filterGroundedList(weaknesses, transcript);
-        suggestions = Array.isArray(suggestions)
-            ? suggestions.map(x => String(x || '').trim()).filter(Boolean).slice(0, 5)
-            : [];
-
-        // 从 problems 补 weaknesses / suggestions
-        if (problems.length) {
-            if (!weaknesses.length) {
-                weaknesses = problems.slice(0, 4).map(p => {
-                    if (!p || typeof p !== 'object') return String(p);
-                    return p.issue || '';
-                }).filter(Boolean);
-            }
-            if (!suggestions.length) {
-                suggestions = problems.slice(0, 4).map(p => {
-                    if (!p || typeof p !== 'object') return '';
-                    return p.how_to_fix || '';
-                }).filter(Boolean);
-            }
-        }
-        
-        const avg = (fluency + vocabulary + grammar + pronunciation) / 4;
-        let overallNum = this.ieltsOverallRound(avg);
-        if (aiOverall != null && !isNaN(Number(aiOverall))) {
-            // 优先用我们按官方规则重算，避免模型 overall 与单项不一致
-            overallNum = this.ieltsOverallRound(avg);
-        }
-        const maxOverall = this.maxOverallForTranscript(transcript, topicRel.level);
-        if (topicCaps && overallNum > topicCaps.overall) overallNum = topicCaps.overall;
-        if (overallNum > maxOverall) overallNum = maxOverall;
-
-        // Part 2 练习硬规则：总时长不足 90 秒，overall 封顶 5.5
-        const evalPart = (this._evalContext && this._evalContext.part) || 'p1';
-        const evalDurationS = Number(
-            (this._evalContext && this._evalContext.durationS)
-            || this.lastRecordingDurationS
-            || 0
-        );
-        let durationCapApplied = false;
-        if (evalPart === 'p2' && evalDurationS > 0 && evalDurationS < 90 && overallNum > 5.5) {
-            overallNum = 5.5;
-            durationCapApplied = true;
-            const durNote = `录音约 ${Math.round(evalDurationS)} 秒，不足 90 秒，按练习标准总分封顶 5.5`;
-            if (!weaknesses.some((w) => String(w).includes('不足 90'))) {
-                weaknesses = [...weaknesses, durNote];
-            }
-            if (!problems.some((p) => String(p && (p.issue || p) || '').includes('不足 90'))) {
-                problems = [
-                    {
-                        issue: durNote,
-                        impact: 'high',
-                        how_to_fix: 'Part 2 建议说到至少 90 秒，把开头、展开和收尾说完整后再停。'
-                    },
-                    ...problems
-                ];
-            }
-        }
-        const overall = overallNum.toFixed(1);
-        
-        // 示范：优先 AI 7 分改写；没有则用本题词块示范
-        const tipSample = this.buildSampleFromTips(
-            (this._evalContext && this._evalContext.cat) || this.data.categories[this.currentCategoryIndex],
-            (this._evalContext && this._evalContext.q) || this.data.categories[this.currentCategoryIndex].questions[this.currentQuestionIndex]
-        );
-        if (!sampleAnswer) sampleAnswer = tipSample.text;
-        const tipMeta = tipSample;
-        
-        return {
-            fluency: String(fluency),
-            vocabulary: String(vocabulary),
-            grammar: String(grammar),
-            pronunciation: String(pronunciation),
-            overall,
-            durationCapApplied,
-            evalDurationS: evalDurationS || null,
-            reasons,
-            detailed,
-            pragmaticIssues,
-            strengths,
-            weaknesses,
-            suggestions,
-            problems,
-            improvedMeta,
-            sampleAnswer,
-            tipMeta,
-            transcript
+        const engine = window.SpeakingScoreEngine;
+        const ctx = this._scoreContext || {
+            listeningConditions: 'degraded_audio',
+            material: '练习作答',
+            transcript: this.transcript || ''
         };
+        if (!engine) {
+            throw new Error('缺少 SpeakingScoreEngine（打分包 v1.2）');
+        }
+        const report = engine.parseAiResponse(aiResponse, ctx);
+        const tipSample = this.buildSampleFromTips(
+            (this._evalContext && this._evalContext.cat) || (this.data && this.data.categories && this.data.categories[this.currentCategoryIndex]),
+            (this._evalContext && this._evalContext.q) || null
+        );
+        const view = engine.toPracticeView(report, {
+            transcript: ctx.transcript || this.transcript || '',
+            sampleAnswer: (tipSample && tipSample.text) || '',
+            tipMeta: tipSample || null,
+            evalDurationS: (this._evalContext && this._evalContext.durationS) || this.lastRecordingDurationS || null
+        });
+        return view;
     }
 
     mergePragmaticIssues(aiPragmatic, examSignals, detailed) {
@@ -4153,127 +3515,33 @@ FC 必须含 naturalness；LR 必须含 chinglish_flags；语法 errors 单独�
     }
     
     renderScoreHTML(p) {
-        const getBandClass = (score) => {
-            const s = parseFloat(score);
-            if (isNaN(s)) return 'band-4';
-            if (s >= 6.5) return 'band-6';
-            if (s >= 5.5) return 'band-5';
-            return 'band-4';
-        };
-        const row = (name, score, reason) => `
-            <tr>
-                <td style="padding:8px; border-bottom:1px solid #e0d6c6;">${name}</td>
-                <td style="padding:8px; border-bottom:1px solid #e0d6c6;"><strong>${score}</strong></td>
-                <td style="padding:8px; border-bottom:1px solid #e0d6c6;">${this.escapeHtml(reason)}</td>
-            </tr>`;
-        
-        const listHtml = (arr) => {
-            if (!arr || !arr.length) return '';
-            return `<ul>${arr.map(x => `<li>${this.escapeHtml(x)}</li>`).join('')}</ul>`;
-        };
-
-        const problemsHtml = (arr) => {
-            if (!arr || !arr.length) return '';
-            return arr.slice(0, 5).map((item, idx) => {
-                if (!item || typeof item !== 'object') {
-                    return `<li>${this.escapeHtml(String(item))}</li>`;
-                }
-                const rank = item.rank || (idx + 1);
-                const cat = item.category ? `（${this.escapeHtml(item.category)}）` : '';
-                return `<li style="margin-bottom:10px;">
-                    <strong>#${rank}${cat} ${this.escapeHtml(item.issue || '')}</strong>
-                    ${item.why_it_matters ? `<div style="margin-top:4px;">为什么：${this.escapeHtml(item.why_it_matters)}</div>` : ''}
-                    ${item.how_to_fix ? `<div>怎么改：${this.escapeHtml(item.how_to_fix)}</div>` : ''}
-                    ${item.example ? `<div style="margin-top:4px;padding:6px 8px;background:#f6efd2;border-radius:4px;">示例：${this.escapeHtml(item.example)}</div>` : ''}
-                </li>`;
-            }).join('');
-        };
-        
-        let html = `
-            <div class="overall-score">
-                <div class="overall-label">总体 Band 分数</div>
-                <div class="overall-value">${p.overall}</div>
-            </div>
-            ${p.durationCapApplied ? `<div class="band-note" style="margin-top:10px;padding:10px 12px;background:#f8e8c8;border-radius:4px;font-size:14px;color:#5c3d0a;">⏱ 录音约 ${Math.round(Number(p.evalDurationS) || 0)} 秒，不足 90 秒：按 Part 2 练习标准，总分已封顶 5.5。</div>` : ''}
-            <div class="score-card">
-                <div class="score-item"><div class="score-label">FC</div><div class="score-value ${getBandClass(p.fluency)}">${p.fluency}</div></div>
-                <div class="score-item"><div class="score-label">LR</div><div class="score-value ${getBandClass(p.vocabulary)}">${p.vocabulary}</div></div>
-                <div class="score-item"><div class="score-label">GRA</div><div class="score-value ${getBandClass(p.grammar)}">${p.grammar}</div></div>
-                <div class="score-item"><div class="score-label">Pron</div><div class="score-value ${getBandClass(p.pronunciation)}">${p.pronunciation}</div></div>
-            </div>
-            <div class="band-note" style="margin-top:12px;padding:12px;background:#e7efe9;border-radius:4px;font-size:14px;color:#243029;">
-                <strong>评分说明：</strong>FC/LR/GRA/Pron 为 1–9 整数；总分可 x.5。已按多份考官模考校准：4.5 常见 FC4（短答/中段长停顿）；5.5 常见 FC5 或 GRA5；6.0 常见四项 6，Pron/LR 可单项 7；6.5 常见 FC7+Pron7 而 LR/GRA 仍为 6。FC 差会拖累 Pron；开场复述题目挡 6.5+。语法错误单独列表。
-            </div>
-            <div class="feedback-section" style="margin-top:14px;">
-                <h4>📌 为什么是这个分数</h4>
-                <div style="overflow-x:auto;">
-                    <table style="width:100%;border-collapse:collapse;font-size:14px;">
-                        <tr style="background:#f3eee4;text-align:left;">
-                            <th style="padding:8px;border-bottom:1px solid #e0d6c6;width:110px;">维度</th>
-                            <th style="padding:8px;border-bottom:1px solid #e0d6c6;width:50px;">分数</th>
-                            <th style="padding:8px;border-bottom:1px solid #e0d6c6;">依据</th>
-                        </tr>
-                        ${row('FC 流利连贯', p.fluency, p.reasons.fluency)}
-                        ${row('LR 词汇', p.vocabulary, p.reasons.vocabulary)}
-                        ${row('GRA 语法', p.grammar, p.reasons.grammar)}
-                        ${row('Pron 发音', p.pronunciation, p.reasons.pronunciation)}
-                        <tr>
-                            <td style="padding:8px;">总体 Band</td>
-                            <td style="padding:8px;"><strong>${p.overall}</strong></td>
-                            <td style="padding:8px;">(${p.fluency}+${p.vocabulary}+${p.grammar}+${p.pronunciation})/4 → ${p.overall}</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-        `;
-        
-        // 语用层（复述题目 / 背稿感 / 中式英语）先于语法与主要问题
-        html += this.renderPragmaticIssuesHTML(p.pragmaticIssues);
-        // 语法错误单独置顶展示
-        html += this.renderGrammarErrorsHTML(p.detailed && p.detailed.grammar);
-        html += this.renderDetailedAnalysisHTML(p.detailed, { skipGrammarErrors: true });
-
-        if (p.problems && p.problems.length) {
-            html += `<div class="feedback-section"><h4>⚠️ 主要问题</h4><ul style="padding-left:18px;margin:0;">${problemsHtml(p.problems)}</ul></div>`;
-        } else {
-            if (p.strengths && p.strengths.length) {
-                html += `<div class="feedback-section"><h4>✅ 优点</h4><div class="feedback-text">${listHtml(p.strengths)}</div></div>`;
-            }
-            if (p.weaknesses && p.weaknesses.length) {
-                html += `<div class="feedback-section"><h4>⚠️ 需要改进</h4><div class="feedback-text">${listHtml(p.weaknesses)}</div></div>`;
-            }
-            if (p.suggestions && p.suggestions.length) {
-                html += `<div class="feedback-section"><h4>💡 改进建议</h4><div class="feedback-text">${listHtml(p.suggestions)}</div></div>`;
-            }
+        const engine = window.SpeakingScoreEngine;
+        if (engine && p && p.report) {
+            let html = engine.renderReportHTML(p.report, {
+                extraBanner: '练习单题评分：代表性有限；发音分须结合原音复核。'
+            });
+            const tipChunks = p.tipMeta ? `
+                <div class="sample-answer">
+                    <h4>改进示例（本题词块）</h4>
+                    <div style="margin-bottom:8px;font-size:13px;color:#6b655c;">
+                        使用词块：${(p.tipMeta.usedChunks || []).map(c => `<code style="background:#f6efd2;padding:1px 6px;border-radius:2px;margin-right:4px;">${this.escapeHtml(c)}</code>`).join('') || '—'}
+                    </div>
+                    <div class="sample-text">${this.escapeHtml(p.sampleAnswer || '')}</div>
+                </div>` : (p.sampleAnswer ? `
+                <div class="sample-answer">
+                    <h4>改进示例</h4>
+                    <div class="sample-text">${this.escapeHtml(p.sampleAnswer || '')}</div>
+                </div>` : '');
+            return html + tipChunks;
         }
-
-        const improved = p.improvedMeta;
-        const rewritten = (improved && improved.rewritten_version) || p.sampleAnswer || '';
-        const summary = improved && improved.original_summary
-            ? `<div style="margin-bottom:8px;font-size:13px;color:#6b655c;">原意：${this.escapeHtml(improved.original_summary)}</div>`
-            : '';
-        const improvList = improved && Array.isArray(improved.improvements_made) && improved.improvements_made.length
-            ? `<div style="margin-top:8px;font-size:13px;">改进点：${improved.improvements_made.map(x => this.escapeHtml(x)).join('；')}</div>`
-            : '';
-        const tipChunks = !(improved && improved.rewritten_version) ? `
-                <div style="margin-bottom:8px;font-size:13px;color:#6b655c;">
-                    使用词块：${(p.tipMeta && p.tipMeta.usedChunks || []).map(c => `<code style="background:#f6efd2;padding:1px 6px;border-radius:2px;margin-right:4px;">${this.escapeHtml(c)}</code>`).join('') || '—'}
-                </div>
-                <div style="margin-bottom:8px;font-size:13px;color:#1e3f36;">
-                    复合句：${this.escapeHtml((p.tipMeta && p.tipMeta.complexSentence) || '')}
-                </div>` : '';
-
-        html += `
-            <div class="sample-answer">
-                <h4>🎯 ${improved && improved.rewritten_version ? '7分改写版本' : '改进示例（本题词块 + 复合句）'}</h4>
-                ${summary}
-                ${tipChunks}
-                <div style="padding:10px;background:#e6f2ea;border-radius:4px;">
-                    <p style="margin:0;">${this.escapeHtml(rewritten)}</p>
-                </div>
-                ${improvList}
+        // 无 pack 报告时的极简回退
+        return `<div class="overall-score"><div class="overall-label">总体 Band</div><div class="overall-value">${this.escapeHtml(p && p.overall)}</div></div>
+            <div class="score-card">
+                <div class="score-item"><div class="score-label">FC</div><div class="score-value">${this.escapeHtml(p && p.fluency)}</div></div>
+                <div class="score-item"><div class="score-label">LR</div><div class="score-value">${this.escapeHtml(p && p.vocabulary)}</div></div>
+                <div class="score-item"><div class="score-label">GRA</div><div class="score-value">${this.escapeHtml(p && p.grammar)}</div></div>
+                <div class="score-item"><div class="score-label">PR</div><div class="score-value">${this.escapeHtml(p && p.pronunciation)}</div></div>
             </div>`;
-        return html;
     }
 
     renderPragmaticIssuesHTML(pragmatic) {

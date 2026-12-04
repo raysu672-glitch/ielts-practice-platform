@@ -126,12 +126,34 @@ def submit_mock_exam(
     now = utc_now()
     segments = payload.get("segments") or []
     duration = int(payload.get("duration_seconds") or 0)
-    # MVP：先不算综合 Band，留空由后续 AI 评分填充
+    report = payload.get("report")
+    if not isinstance(report, dict):
+        report = {}
+    # 打分包 v1.2：整场报告 + 分项整档；无正式总分时 overall_band 可为空
+    overall_band = payload.get("overall_band")
+    if overall_band is None and isinstance(payload.get("overall"), dict):
+        overall_band = payload["overall"].get("overall")
+    scores = report.get("scores") if isinstance(report.get("scores"), dict) else {}
+    fc = payload.get("fc", scores.get("FC"))
+    lr = payload.get("lr", scores.get("LR"))
+    gra = payload.get("gra", scores.get("GRA"))
+    pron = payload.get("pron", scores.get("PR"))
+    report_payload = {
+        "pack_version": report.get("pack_version") or "1.2",
+        "segments": segments,
+        "report": report,
+        "overall": payload.get("overall"),
+    }
     conn.execute(
         """
         UPDATE mock_speaking_exams
         SET status = 'submitted',
             duration_seconds = ?,
+            overall_band = ?,
+            fc = ?,
+            lr = ?,
+            gra = ?,
+            pron = ?,
             report_json = ?,
             ended_at = ?,
             updated_at = ?
@@ -139,7 +161,12 @@ def submit_mock_exam(
         """,
         (
             duration,
-            json.dumps({"segments": segments}, ensure_ascii=False),
+            overall_band,
+            fc,
+            lr,
+            gra,
+            pron,
+            json.dumps(report_payload, ensure_ascii=False),
             payload.get("ended_at") or now,
             now,
             exam_id,

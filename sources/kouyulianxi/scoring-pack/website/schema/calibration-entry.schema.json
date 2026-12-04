@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/ielts-speaking-scoring-pack/schema/calibration-entry.schema.json",
+  "title": "IELTS Speaking calibration entry",
+  "description": "One examiner-aligned sample appended after independent scores were locked. Official band wording is never rewritten in an entry. Public entries should be anonymized. Complete calibration is performed only in Grok Bot; the website uses a frozen export. v1.1 adds optional fields only; required fields are unchanged from v1.0. v1.2 does not change this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pack_version",
+    "calibration_sample_count",
+    "sample_id",
+    "comparison_date",
+    "independent_scores",
+    "examiner_scores",
+    "diff_reason",
+    "next_time_notes",
+    "independent_scores_locked_before_examiner_report"
+  ],
+  "properties": {
+    "pack_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
+      "description": "Pack version after this entry was added, or the version that will be bumped to include it."
+    },
+    "calibration_sample_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Running count after this sample is included."
+    },
+    "sample_id": {
+      "type": "string",
+      "description": "Public identifier such as 第7组. Do not use a real student name in website records."
+    },
+    "internal_student_label": {
+      "type": "string",
+      "description": "Optional private name or code. Omit this field in any file published on a website."
+    },
+    "comparison_date": {
+      "type": "string",
+      "description": "Date the comparison was completed, preferably YYYY-MM-DD."
+    },
+    "timezone": {
+      "type": "string",
+      "default": "Asia/Shanghai"
+    },
+    "recording_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Recording or file metadata date, if known. Do not rewrite metadata because today's date is later."
+    },
+    "material": {
+      "type": "string",
+      "description": "Formal mock duration and topic types; confirm pre-chat and post-test talk were excluded."
+    },
+    "independent_scores_locked_before_examiner_report": {
+      "type": "boolean",
+      "description": "Must be true for a valid calibration entry."
+    },
+    "independent_scores": {
+      "$ref": "#/$defs/score_block"
+    },
+    "examiner_scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "written_overall"
+      ],
+      "properties": {
+        "FC": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/whole_band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "LR": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/whole_band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "GRA": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/whole_band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "PR": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/whole_band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "plus_minus_notes": {
+          "type": "string"
+        },
+        "average_before_rounding": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "official_rounding_of_average": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "written_overall": {
+          "type": "number"
+        },
+        "verbal_overall": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "formal_test_forecast": {
+          "type": "string"
+        }
+      }
+    },
+    "diffs": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Independent whole band minus examiner whole band.",
+      "properties": {
+        "FC": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "LR": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "GRA": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "PR": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "diff_reason": {
+      "type": "string"
+    },
+    "next_time_notes": {
+      "type": "string"
+    },
+    "bias_header_updated": {
+      "type": "boolean",
+      "description": "Whether the systematic-bias header was updated when this entry was appended."
+    },
+    "audio_available": {
+      "type": "boolean",
+      "description": "Optional. Must be true for a complete calibration sample. A report without audio is not a complete sample."
+    },
+    "complete_calibration_sample": {
+      "type": "boolean",
+      "description": "Optional. False if there was no original audio or the independent scores were not locked first."
+    }
+  },
+  "$defs": {
+    "whole_band": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9
+    },
+    "score_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "FC",
+        "LR",
+        "GRA",
+        "PR",
+        "average",
+        "overall"
+      ],
+      "properties": {
+        "FC": {
+          "$ref": "#/$defs/whole_band"
+        },
+        "LR": {
+          "$ref": "#/$defs/whole_band"
+        },
+        "GRA": {
+          "$ref": "#/$defs/whole_band"
+        },
+        "PR": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/whole_band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "average": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "overall": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
