@@ -1,1326 +1,10442 @@
 # -*- coding: utf-8 -*-
-"""Embedded P2 heat-list question definitions (56) — cue-first materials where present."""
+"""Embedded P2 heat-list question definitions — demo cues + spirit."""
 
 QUESTIONS = [{'id': 1,
+  'title': '节约时间的方法/改变',
+  'q': 'Describe a way or change that helps you save a lot of time',
+  'cuePoints': ['What it is',
+                'How you implement it',
+                'How difficult it is',
+                'And explain how you feel about the way/change'],
+  'tag': '新增',
+  'recentCount': 8500,
+  'heatRank': 1,
+  'heatLevel': 'star3',
+  'materialId': 'robot',
+  'openingEn': "I'd like to talk about a way that helps me save time.",
+  'openingZh': '用电脑/平板管笔记和待办，并学会备份',
+  'sampleEn': "I'd like to talk about a way that helps me save time. I keep my notes and to-do "
+              'lists on a computer or tablet, so I can find them quickly, and later I also learned '
+              'to keep a backup. I keep one folder for each course. I type notes in after class, I '
+              'keep a simple to-do list, and I check it before I start work. I add notes and copy '
+              'a backup. At first it was not easy, because I was not used to it and I sometimes '
+              'saved things in the wrong place. I had to learn how to name files properly and '
+              'where to put them. Now it saves me time, though I had to get used to it. I can find '
+              "things faster now, and I don't have to search through paper notes. That makes my "
+              "day feel less rushed. I'm happy with the result. It felt worth it, because I used "
+              "to worry about it a lot, and I wasn't sure it would work out. Now I feel more "
+              "settled, and I don't regret the time I spent on it. When I look back, I can see it "
+              "was the right thing to do. That's how I feel about it. After that, I felt I could "
+              'handle this kind of thing a bit better. I became more careful, and I also learned '
+              "to deal with it instead of just getting stuck. That's what I got from this "
+              'experience.',
+  'sampleZh': '用电脑/平板管笔记和待办，并学会备份；What it is（正面回答 → 来源或举例）；How you implement it（正面回答 → '
+              '时间线+行为描述）；How difficult it is（正面回答 → 原因或特点）；And explain how you feel about the '
+              'way/change（正面回答 → 原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'materialHint': '',
+  'directionId': 'group-C',
+  'directionName': '用电脑/平板管笔记和待办，并学会备份',
+  'directionGroup': '学习日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-C',
+  'spiritNum': 3,
+  'spiritName': '满意、放心、觉得值得',
+  'spiritNote': '第3类',
+  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
+              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
+              'regret the time I spent on it. When I look back, I can see it was the right thing '
+              "to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
+                  {'id': 'spirit-3-en',
+                   'zh': '口说英文',
+                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
+                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
+                         "settled, and I don't regret the time I spent on it. When I look back, I "
+                         "can see it was the right thing to do. That's how I feel about it."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-3'],
+  'cueSteps': [{'cue': 'What it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I keep my notes and to-do lists on a computer or tablet, so I can find '
+                          'them quickly, and later I also learned to keep a backup',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I keep my notes and to-do lists on a computer or tablet, so I '
+                                   'can find them quickly, and later I also learned to keep a '
+                                   'backup',
+                             'zh': ''},
+                            {'k': '来源或举例', 'en': 'I keep one folder for each course', 'zh': ''}],
+                'zhOutline': ['正面回答：I keep my notes and to-do lists on a computer or tablet, so I '
+                              'can find them quickly, and later I also learned to keep a backup',
+                              '来源或举例：I keep one folder for each course'],
+                'hooks': [],
+                'zh': '正面回答：I keep my notes and to-do lists on a computer or tablet, so I can find '
+                      'them quickly, and later I also learned to keep a backup → 来源或举例：I keep one '
+                      'folder for each course',
+                'en': 'I keep my notes and to-do lists on a computer or tablet, so I can find them '
+                      'quickly, and later I also learned to keep a backup. I keep one folder for '
+                      'each course.',
+                'expandPatterns': None},
+               {'cue': 'How you implement it',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I type notes in after class, I keep a simple to-do list, and I check it '
+                          'before I start work',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I type notes in after class, I keep a simple to-do list, and I '
+                                   'check it before I start work',
+                             'zh': ''},
+                            {'k': '时间线+行为描述', 'en': 'I add notes and copy a backup', 'zh': ''}],
+                'zhOutline': ['正面回答：I type notes in after class, I keep a simple to-do list, and I '
+                              'check it before I start work',
+                              '时间线+行为描述：I add notes and copy a backup'],
+                'hooks': [],
+                'zh': '正面回答：I type notes in after class, I keep a simple to-do list, and I check '
+                      'it before I start work → 时间线+行为描述：I add notes and copy a backup',
+                'en': 'I type notes in after class, I keep a simple to-do list, and I check it '
+                      'before I start work. I add notes and copy a backup.',
+                'expandPatterns': None},
+               {'cue': 'How difficult it is',
+                'label': '对比或选边',
+                'role': '',
+                'lineEn': 'At first it was not easy, because I was not used to it and I sometimes '
+                          'saved things in the wrong place',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'At first it was not easy, because I was not used to it and I '
+                                   'sometimes saved things in the wrong place',
+                             'zh': ''},
+                            {'k': '原因或特点',
+                             'en': 'I had to learn how to name files properly and where to put '
+                                   'them',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：At first it was not easy, because I was not used to it and I '
+                              'sometimes saved things in the wrong place',
+                              '原因或特点：I had to learn how to name files properly and where to put '
+                              'them'],
+                'hooks': [],
+                'zh': '正面回答：At first it was not easy, because I was not used to it and I sometimes '
+                      'saved things in the wrong place → 原因或特点：I had to learn how to name files '
+                      'properly and where to put them',
+                'en': 'At first it was not easy, because I was not used to it and I sometimes '
+                      'saved things in the wrong place. I had to learn how to name files properly '
+                      'and where to put them.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about the way/change',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'Now it saves me time, though I had to get used to it',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'Now it saves me time, though I had to get used to it',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I can find things faster now, and I don't have to search "
+                                   'through paper notes. That makes my day feel less rushed',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：Now it saves me time, though I had to get used to it',
+                              "原因：I can find things faster now, and I don't have to search through "
+                              'paper notes. That makes my day feel less rushed'],
+                'hooks': [],
+                'zh': '正面回答：Now it saves me time, though I had to get used to it → 原因：I can find '
+                      "things faster now, and I don't have to search through paper notes. That "
+                      'makes my day feel less rushed',
+                'en': 'Now it saves me time, though I had to get used to it. I can find things '
+                      "faster now, and I don't have to search through paper notes. That makes my "
+                      'day feel less rushed.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：I keep my notes and to-do lists on a computer or tablet, so I '
+                            'can find them quickly, and later I also learned to keep a backup → '
+                            '来源或举例：I keep one folder for each course',
+                    'cue': 'What it is'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I type notes in after class, I keep a simple to-do list, and I '
+                            'check it before I start work → 时间线+行为描述：I add notes and copy a backup',
+                    'cue': 'How you implement it'},
+                   {'label': '对比或选边',
+                    'line': '正面回答：At first it was not easy, because I was not used to it and I '
+                            'sometimes saved things in the wrong place → 原因或特点：I had to learn how '
+                            'to name files properly and where to put them',
+                    'cue': 'How difficult it is'},
+                   {'label': '喜好',
+                    'line': '正面回答：Now it saves me time, though I had to get used to it → 原因：I can '
+                            "find things faster now, and I don't have to search through paper "
+                            'notes. That makes my day feel less rushed',
+                    'cue': 'And explain how you feel about the way/change'}]},
+ {'id': 2,
+  'title': '不会用的科技产品',
+  'q': 'Describe a piece of technology (not a phone) that you do not know how to use properly',
+  'cuePoints': ['What it was',
+                'Why you didn’t know how to use it',
+                'Whether you learned to use it at last',
+                'And explain how you felt about it'],
+  'tag': '新增',
+  'recentCount': 8450,
+  'heatRank': 2,
+  'heatLevel': 'star3',
+  'materialId': 'robot',
+  'openingEn': "I'd like to talk about a piece of technology I didn't know how to use at first.",
+  'openingZh': '电脑/平板：以前只会用手机，后来学会做幻灯片',
+  'sampleEn': "I'd like to talk about a piece of technology I didn't know how to use at first. It "
+              'was a computer or tablet I needed for coursework. I needed it for a course, and '
+              "before that I only had a phone. I didn't know how to use it because I had only used "
+              'a phone before. On my phone I could chat, watch videos and open simple files, but I '
+              "couldn't make slides or keep folders in order. Yes, I learned to use it at last. I "
+              'learned step by step, and after a few weeks I could make slides. At the time I felt '
+              'stuck and a bit helpless. Later I felt better when I could finish a simple slide. '
+              'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
+              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
+              'know how long it would take, so I just wanted the situation to be over. Later I '
+              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
+              'it. After that, I felt I could handle this kind of thing a bit better. I became '
+              'more careful, and I also learned to deal with it instead of just getting stuck. '
+              "That's what I got from this experience.",
+  'sampleZh': '电脑/平板：以前只会用手机，后来学会做幻灯片；What it was（正面回答 → 来源或举例）；Why you didn’t know how to use '
+              'it（正面回答 → 原因）；Whether you learned to use it at last（正面回答 → 原因或特点）；And explain how '
+              'you felt about it（正面回答 → '
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住；可选收获一句',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'materialHint': '',
+  'directionId': 'group-C',
+  'directionName': '电脑/平板：以前只会用手机，后来学会做幻灯片',
+  'directionGroup': '学习日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-C',
+  'spiritNum': 4,
+  'spiritName': '着急、卡住、无奈',
+  'spiritNote': '第4类',
+  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
+              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
+              'know how long it would take, so I just wanted the situation to be over. Later I '
+              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
+              'it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
+                  {'id': 'spirit-4-en',
+                   'zh': '口说英文',
+                   'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
+                         "I should be able to handle it, but I just couldn't, and that made me "
+                         "more anxious. I didn't know how long it would take, so I just wanted the "
+                         'situation to be over. Later I felt a bit better, but I still remember '
+                         "how stuck I was. That's how I felt about it."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-4'],
+  'cueSteps': [{'cue': 'What it was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was a computer or tablet I needed for coursework',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was a computer or tablet I needed for coursework',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I needed it for a course, and before that I only had a phone',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was a computer or tablet I needed for coursework',
+                              '来源或举例：I needed it for a course, and before that I only had a phone'],
+                'hooks': [],
+                'zh': '正面回答：It was a computer or tablet I needed for coursework → 来源或举例：I needed '
+                      'it for a course, and before that I only had a phone',
+                'en': 'It was a computer or tablet I needed for coursework. I needed it for a '
+                      'course, and before that I only had a phone.',
+                'expandPatterns': None},
+               {'cue': 'Why you didn’t know how to use it',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I didn't know how to use it because I had only used a phone before",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I didn't know how to use it because I had only used a phone "
+                                   'before',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'On my phone I could chat, watch videos and open simple files, '
+                                   "but I couldn't make slides or keep folders in order",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I didn't know how to use it because I had only used a phone "
+                              'before',
+                              '原因：On my phone I could chat, watch videos and open simple files, '
+                              "but I couldn't make slides or keep folders in order"],
+                'hooks': [],
+                'zh': "正面回答：I didn't know how to use it because I had only used a phone before → "
+                      '原因：On my phone I could chat, watch videos and open simple files, but I '
+                      "couldn't make slides or keep folders in order",
+                'en': "I didn't know how to use it because I had only used a phone before. On my "
+                      "phone I could chat, watch videos and open simple files, but I couldn't make "
+                      'slides or keep folders in order.',
+                'expandPatterns': None},
+               {'cue': 'Whether you learned to use it at last',
+                'label': '对比或选边',
+                'role': '',
+                'lineEn': 'Yes, I learned to use it at last',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'Yes, I learned to use it at last', 'zh': ''},
+                            {'k': '原因或特点',
+                             'en': 'I learned step by step, and after a few weeks I could make '
+                                   'slides',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：Yes, I learned to use it at last',
+                              '原因或特点：I learned step by step, and after a few weeks I could make '
+                              'slides'],
+                'hooks': [],
+                'zh': '正面回答：Yes, I learned to use it at last → 原因或特点：I learned step by step, and '
+                      'after a few weeks I could make slides',
+                'en': 'Yes, I learned to use it at last. I learned step by step, and after a few '
+                      'weeks I could make slides.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you felt about it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'At the time I felt stuck and a bit helpless',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'At the time I felt stuck and a bit helpless',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'Later I felt better when I could finish a simple slide',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：At the time I felt stuck and a bit helpless',
+                              '原因：Later I felt better when I could finish a simple slide'],
+                'hooks': [],
+                'zh': '正面回答：At the time I felt stuck and a bit helpless → 原因：Later I felt better '
+                      'when I could finish a simple slide',
+                'en': 'At the time I felt stuck and a bit helpless. Later I felt better when I '
+                      'could finish a simple slide.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It was a computer or tablet I needed for coursework → 来源或举例：I '
+                            'needed it for a course, and before that I only had a phone',
+                    'cue': 'What it was'},
+                   {'label': '观点',
+                    'line': "正面回答：I didn't know how to use it because I had only used a phone "
+                            'before → 原因：On my phone I could chat, watch videos and open simple '
+                            "files, but I couldn't make slides or keep folders in order",
+                    'cue': 'Why you didn’t know how to use it'},
+                   {'label': '对比或选边',
+                    'line': '正面回答：Yes, I learned to use it at last → 原因或特点：I learned step by step, '
+                            'and after a few weeks I could make slides',
+                    'cue': 'Whether you learned to use it at last'},
+                   {'label': '喜好',
+                    'line': '正面回答：At the time I felt stuck and a bit helpless → 原因：Later I felt '
+                            'better when I could finish a simple slide',
+                    'cue': 'And explain how you felt about it'}]},
+ {'id': 3,
+  'title': '公共场所丢物品',
+  'q': 'Describe an occasion that you lost something in a public place',
+  'cuePoints': ['What you lost',
+                'When and where you lost it',
+                'What you did to find it',
+                'And explain how you felt about it'],
+  'tag': '新增',
+  'recentCount': 8400,
+  'heatRank': 3,
+  'heatLevel': 'star3',
+  'materialId': 'badminton',
+  'openingEn': "I'd like to talk about a time I lost something in a public place.",
+  'openingZh': '在商场或食堂丢了水杯/卡套',
+  'sampleEn': "I'd like to talk about a time I lost something in a public place. I lost my water "
+              'bottle. It was just an ordinary metal bottle, nothing fancy, but I used it every '
+              'day. I had it with me because I was out for the afternoon. I lost it on a Saturday '
+              'afternoon at a shopping mall near my home. I was sitting in the food court having a '
+              'drink, and I left the bottle on the table when I got up. I only realized it was '
+              'missing about ten minutes later. First, I went back to the table where I was '
+              'sitting. Then I asked a staff member at the food court if anyone had handed it in. '
+              'After that, I checked the lost-and-found desk near the main entrance, and they had '
+              'it there. At the time I felt anxious and a bit helpless. I kept thinking I would '
+              "have to buy a new one, and I didn't like that feeling. So when I got it back at the "
+              'service desk, I felt really relieved. At the time I felt quite frustrated, and a '
+              "bit helpless. I kept thinking I should be able to handle it, but I just couldn't, "
+              "and that made me more anxious. I didn't know how long it would take, so I just "
+              'wanted the situation to be over. Later I felt a bit better, but I still remember '
+              "how stuck I was. That's how I felt about it.",
+  'sampleZh': '在商场或食堂丢了水杯/卡套；What you lost（正面回答 → 来源或举例）；When and where you lost it（正面回答 → '
+              '来源或举例）；What you did to find it（正面回答 → 时间线+行为描述）；And explain how you felt about '
+              'it（正面回答 → 原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'materialHint': '',
+  'directionId': 'group-H',
+  'directionName': '在商场或食堂丢了水杯/卡套',
+  'directionGroup': '经历',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-H',
+  'spiritNum': 4,
+  'spiritName': '着急、卡住、无奈',
+  'spiritNote': '第4类',
+  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
+              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
+              'know how long it would take, so I just wanted the situation to be over. Later I '
+              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
+              'it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
+                  {'id': 'spirit-4-en',
+                   'zh': '口说英文',
+                   'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
+                         "I should be able to handle it, but I just couldn't, and that made me "
+                         "more anxious. I didn't know how long it would take, so I just wanted the "
+                         'situation to be over. Later I felt a bit better, but I still remember '
+                         "how stuck I was. That's how I felt about it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-4'],
+  'cueSteps': [{'cue': 'What you lost',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I lost my water bottle',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'I lost my water bottle', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'It was just an ordinary metal bottle, nothing fancy, but I '
+                                   'used it every day. I had it with me because I was out for the '
+                                   'afternoon',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I lost my water bottle',
+                              '来源或举例：It was just an ordinary metal bottle, nothing fancy, but I '
+                              'used it every day. I had it with me because I was out for the '
+                              'afternoon'],
+                'hooks': [],
+                'zh': '正面回答：I lost my water bottle → 来源或举例：It was just an ordinary metal bottle, '
+                      'nothing fancy, but I used it every day. I had it with me because I was out '
+                      'for the afternoon',
+                'en': 'I lost my water bottle. It was just an ordinary metal bottle, nothing '
+                      'fancy, but I used it every day. I had it with me because I was out for the '
+                      'afternoon.',
+                'expandPatterns': None},
+               {'cue': 'When and where you lost it',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I lost it on a Saturday afternoon at a shopping mall near my home',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I lost it on a Saturday afternoon at a shopping mall near my '
+                                   'home',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I was sitting in the food court having a drink, and I left the '
+                                   'bottle on the table when I got up. I only realized it was '
+                                   'missing about ten minutes later',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I lost it on a Saturday afternoon at a shopping mall near my '
+                              'home',
+                              '来源或举例：I was sitting in the food court having a drink, and I left '
+                              'the bottle on the table when I got up. I only realized it was '
+                              'missing about ten minutes later'],
+                'hooks': [],
+                'zh': '正面回答：I lost it on a Saturday afternoon at a shopping mall near my home → '
+                      '来源或举例：I was sitting in the food court having a drink, and I left the bottle '
+                      'on the table when I got up. I only realized it was missing about ten '
+                      'minutes later',
+                'en': 'I lost it on a Saturday afternoon at a shopping mall near my home. I was '
+                      'sitting in the food court having a drink, and I left the bottle on the '
+                      'table when I got up. I only realized it was missing about ten minutes '
+                      'later.',
+                'expandPatterns': None},
+               {'cue': 'What you did to find it',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'First, I went back to the table where I was sitting',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'First, I went back to the table where I was sitting',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'Then I asked a staff member at the food court if anyone had '
+                                   'handed it in. After that, I checked the lost-and-found desk '
+                                   'near the main entrance, and they had it there',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：First, I went back to the table where I was sitting',
+                              '时间线+行为描述：Then I asked a staff member at the food court if anyone '
+                              'had handed it in. After that, I checked the lost-and-found desk '
+                              'near the main entrance, and they had it there'],
+                'hooks': [],
+                'zh': '正面回答：First, I went back to the table where I was sitting → 时间线+行为描述：Then I '
+                      'asked a staff member at the food court if anyone had handed it in. After '
+                      'that, I checked the lost-and-found desk near the main entrance, and they '
+                      'had it there',
+                'en': 'First, I went back to the table where I was sitting. Then I asked a staff '
+                      'member at the food court if anyone had handed it in. After that, I checked '
+                      'the lost-and-found desk near the main entrance, and they had it there.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you felt about it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'At the time I felt anxious and a bit helpless',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'At the time I felt anxious and a bit helpless',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I kept thinking I would have to buy a new one, and I didn't "
+                                   'like that feeling. So when I got it back at the service desk, '
+                                   'I felt really relieved',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：At the time I felt anxious and a bit helpless',
+                              "原因：I kept thinking I would have to buy a new one, and I didn't like "
+                              'that feeling. So when I got it back at the service desk, I felt '
+                              'really relieved'],
+                'hooks': [],
+                'zh': '正面回答：At the time I felt anxious and a bit helpless → 原因：I kept thinking I '
+                      "would have to buy a new one, and I didn't like that feeling. So when I got "
+                      'it back at the service desk, I felt really relieved',
+                'en': 'At the time I felt anxious and a bit helpless. I kept thinking I would have '
+                      "to buy a new one, and I didn't like that feeling. So when I got it back at "
+                      'the service desk, I felt really relieved.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：I lost my water bottle → 来源或举例：It was just an ordinary metal '
+                            'bottle, nothing fancy, but I used it every day. I had it with me '
+                            'because I was out for the afternoon',
+                    'cue': 'What you lost'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I lost it on a Saturday afternoon at a shopping mall near my '
+                            'home → 来源或举例：I was sitting in the food court having a drink, and I '
+                            'left the bottle on the table when I got up. I only realized it was '
+                            'missing about ten minutes later',
+                    'cue': 'When and where you lost it'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：First, I went back to the table where I was sitting → '
+                            '时间线+行为描述：Then I asked a staff member at the food court if anyone had '
+                            'handed it in. After that, I checked the lost-and-found desk near the '
+                            'main entrance, and they had it there',
+                    'cue': 'What you did to find it'},
+                   {'label': '喜好',
+                    'line': '正面回答：At the time I felt anxious and a bit helpless → 原因：I kept '
+                            "thinking I would have to buy a new one, and I didn't like that "
+                            'feeling. So when I got it back at the service desk, I felt really '
+                            'relieved',
+                    'cue': 'And explain how you felt about it'}]},
+ {'id': 4,
+  'title': '有创造力的朋友',
+  'q': 'Describe a creative person you know',
+  'cuePoints': ['Who he/she is',
+                'How you met him/her',
+                'What materials he/she uses when making things by hand',
+                'And explain why you think he/she is a creative person'],
+  'tag': '新增',
+  'recentCount': 8350,
+  'heatRank': 4,
+  'heatLevel': 'star3',
+  'materialId': 'linlin',
+  'openingEn': "I'd like to talk about a friend of mine who is creative.",
+  'openingZh': '会做手工的朋友：彩纸、边角布做卡片和纸花',
+  'sampleEn': "I'd like to talk about a friend of mine who is creative. She's a friend who is "
+              "really good at making things by hand. I've known her for a few years now, and she's "
+              "always been like that. She doesn't buy fancy stuff; she just uses what she has. We "
+              'met at university, in the same class. We often sat near each other, and then we did '
+              'some group work together. After that, we started talking more and became friends. '
+              'She uses coloured paper, leftover fabric, glue, and simple hand tools. She keeps a '
+              'box with all these bits and pieces, and she just pulls them out when she wants to '
+              "make something. She doesn't need any high-tech machines or anything like that. I "
+              "think she's creative because she often turns simple materials into cards, paper "
+              "flowers, or simple fabric bags, and she adds her own small details. It's not a "
+              "one-off thing; she does this all the time. So for me, that's what makes her "
+              'creative. I think so because this is how he/she usually is, not just once. You can '
+              "see it in the way he/she does things, and it doesn't feel like a show for other "
+              "people. Over time, that same quality keeps showing up, so it isn't a lucky moment. "
+              "I didn't come to this idea after only one day. That's why I think he/she is a "
+              'creative person.',
+  'sampleZh': '会做手工的朋友：彩纸、边角布做卡片和纸花；Who he/she is（正面回答 → 来源或举例）；How you met him/her（正面回答 → '
+              '来源或举例）；What materials he/she uses when making things by hand（正面回答 → 来源或举例）；And '
+              'explain why you think he/she is a creative person（正面回答 → '
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她是有创造力的人',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她是有创造力的人',
+  'materialHint': '',
+  'directionId': 'group-A',
+  'directionName': '会做手工的朋友：彩纸、边角布做卡片和纸花',
+  'directionGroup': '会动手的朋友',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-A',
+  'spiritNum': 7,
+  'spiritName': '为什么觉得是这样（判断，不是心情）',
+  'spiritNote': '第7类',
+  'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
+                    '从他做事的方式能看出来，不像做给别人看',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '所以我才觉得她是有创造力的人'],
+  'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
+              "the way he/she does things, and it doesn't feel like a show for other people. Over "
+              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
+              "to this idea after only one day. That's why I think he/she is a creative person.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她是有创造力的人',
+  'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '所以我才觉得她是有创造力的人', 'en': ''},
+                  {'id': 'spirit-7-en',
+                   'zh': '口说英文',
+                   'en': 'I think so because this is how he/she usually is, not just once. You can '
+                         "see it in the way he/she does things, and it doesn't feel like a show "
+                         'for other people. Over time, that same quality keeps showing up, so it '
+                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         "That's why I think he/she is a creative person."}],
+  'gainEn': '',
+  'feelIds': ['spirit-7'],
+  'cueSteps': [{'cue': 'Who he/she is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "She's a friend who is really good at making things by hand",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "She's a friend who is really good at making things by hand",
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I've known her for a few years now, and she's always been like "
+                                   "that. She doesn't buy fancy stuff; she just uses what she has",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：She's a friend who is really good at making things by hand",
+                              "来源或举例：I've known her for a few years now, and she's always been "
+                              "like that. She doesn't buy fancy stuff; she just uses what she has"],
+                'hooks': [],
+                'zh': "正面回答：She's a friend who is really good at making things by hand → "
+                      "来源或举例：I've known her for a few years now, and she's always been like that. "
+                      "She doesn't buy fancy stuff; she just uses what she has",
+                'en': "She's a friend who is really good at making things by hand. I've known her "
+                      "for a few years now, and she's always been like that. She doesn't buy fancy "
+                      'stuff; she just uses what she has.',
+                'expandPatterns': None},
+               {'cue': 'How you met him/her',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'We met at university, in the same class',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'We met at university, in the same class',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'We often sat near each other, and then we did some group work '
+                                   'together. After that, we started talking more and became '
+                                   'friends',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：We met at university, in the same class',
+                              '来源或举例：We often sat near each other, and then we did some group work '
+                              'together. After that, we started talking more and became friends'],
+                'hooks': [],
+                'zh': '正面回答：We met at university, in the same class → 来源或举例：We often sat near each '
+                      'other, and then we did some group work together. After that, we started '
+                      'talking more and became friends',
+                'en': 'We met at university, in the same class. We often sat near each other, and '
+                      'then we did some group work together. After that, we started talking more '
+                      'and became friends.',
+                'expandPatterns': None},
+               {'cue': 'What materials he/she uses when making things by hand',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'She uses coloured paper, leftover fabric, glue, and simple hand tools',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'She uses coloured paper, leftover fabric, glue, and simple '
+                                   'hand tools',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'She keeps a box with all these bits and pieces, and she just '
+                                   "pulls them out when she wants to make something. She doesn't "
+                                   'need any high-tech machines or anything like that',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She uses coloured paper, leftover fabric, glue, and simple '
+                              'hand tools',
+                              '来源或举例：She keeps a box with all these bits and pieces, and she just '
+                              "pulls them out when she wants to make something. She doesn't need "
+                              'any high-tech machines or anything like that'],
+                'hooks': [],
+                'zh': '正面回答：She uses coloured paper, leftover fabric, glue, and simple hand tools '
+                      '→ 来源或举例：She keeps a box with all these bits and pieces, and she just pulls '
+                      "them out when she wants to make something. She doesn't need any high-tech "
+                      'machines or anything like that',
+                'en': 'She uses coloured paper, leftover fabric, glue, and simple hand tools. She '
+                      'keeps a box with all these bits and pieces, and she just pulls them out '
+                      "when she wants to make something. She doesn't need any high-tech machines "
+                      'or anything like that.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you think he/she is a creative person',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I think she's creative because she often turns simple materials into "
+                          'cards, paper flowers, or simple fabric bags, and she adds her own small '
+                          'details',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I think she's creative because she often turns simple "
+                                   'materials into cards, paper flowers, or simple fabric bags, '
+                                   'and she adds her own small details',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "It's not a one-off thing; she does this all the time. So for "
+                                   "me, that's what makes her creative",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I think she's creative because she often turns simple "
+                              'materials into cards, paper flowers, or simple fabric bags, and she '
+                              'adds her own small details',
+                              "原因：It's not a one-off thing; she does this all the time. So for me, "
+                              "that's what makes her creative"],
+                'hooks': [],
+                'zh': "正面回答：I think she's creative because she often turns simple materials into "
+                      'cards, paper flowers, or simple fabric bags, and she adds her own small '
+                      "details → 原因：It's not a one-off thing; she does this all the time. So for "
+                      "me, that's what makes her creative",
+                'en': "I think she's creative because she often turns simple materials into cards, "
+                      'paper flowers, or simple fabric bags, and she adds her own small details. '
+                      "It's not a one-off thing; she does this all the time. So for me, that's "
+                      'what makes her creative.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：She's a friend who is really good at making things by hand → "
+                            "来源或举例：I've known her for a few years now, and she's always been like "
+                            "that. She doesn't buy fancy stuff; she just uses what she has",
+                    'cue': 'Who he/she is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：We met at university, in the same class → 来源或举例：We often sat '
+                            'near each other, and then we did some group work together. After '
+                            'that, we started talking more and became friends',
+                    'cue': 'How you met him/her'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：She uses coloured paper, leftover fabric, glue, and simple hand '
+                            'tools → 来源或举例：She keeps a box with all these bits and pieces, and she '
+                            "just pulls them out when she wants to make something. She doesn't "
+                            'need any high-tech machines or anything like that',
+                    'cue': 'What materials he/she uses when making things by hand'},
+                   {'label': '观点',
+                    'line': "正面回答：I think she's creative because she often turns simple materials "
+                            'into cards, paper flowers, or simple fabric bags, and she adds her '
+                            "own small details → 原因：It's not a one-off thing; she does this all "
+                            "the time. So for me, that's what makes her creative",
+                    'cue': 'And explain why you think he/she is a creative person'}]},
+ {'id': 5,
+  'title': '一见且想继续了解的人',
+  'q': 'Describe a person you only met once recently and want to know more about',
+  'cuePoints': ['Who he/she is',
+                'When you met him/her',
+                'Why you want to know more about him/her',
+                'And explain how you feel about him/her'],
+  'tag': '新增',
+  'recentCount': 8300,
+  'heatRank': 5,
+  'heatLevel': 'star3',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about a person I met once and would like to know more about.",
+  'openingZh': '讲座/活动/课上只见过一面的人',
+  'sampleEn': "I'd like to talk about a person I met once and would like to know more about. He's "
+              'someone I met at a talk recently. I was at a talk about study habits on campus, and '
+              'he was sitting in the row in front of me. We only chatted for a short time before '
+              'the next speaker started. I met him at that talk, just a few weeks ago. It was a '
+              'campus event in the evening, and we talked for maybe five minutes during the break. '
+              "After that, we didn't really keep in touch. I want to know more because he asked "
+              "clear questions and spoke in a thoughtful way about the topic. He didn't just "
+              'repeat what the speaker said; he asked about the reasons behind it. And since we '
+              "only had a short chat, I'd like to hear more of his ideas. I have a good first "
+              "impression, but it was only one meeting. So I'm curious to see if he's like that in "
+              "a longer conversation. I really admire him/her, and I'm grateful for what he/she "
+              'did for me. When I think about this person, I feel I was lucky to meet him/her, not '
+              'just because of one moment, but because of the way he/she treats people. I still '
+              'look up to him/her, and I often remember the things I learned from this person. '
+              "That's how I feel about him/her.",
+  'sampleZh': '讲座/活动/课上只见过一面的人；Who he/she is（正面回答 → 来源或举例）；When you met him/her（正面回答 → 来源或举例）；Why '
+              'you want to know more about him/her（正面回答 → 原因）；And explain how you feel about '
+              'him/her（正面回答 → '
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'materialHint': '',
+  'directionId': 'group-G',
+  'directionName': '讲座/活动/课上只见过一面的人',
+  'directionGroup': '人物',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-G',
+  'spiritNum': 2,
+  'spiritName': '佩服、感激、有好感',
+  'spiritNote': '第2类',
+  'spiritZhSteps': ['佩服他，也感激他对我的帮助',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
+                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '这就是我对他的感觉'],
+  'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
+              'about this person, I feel I was lucky to meet him/her, not just because of one '
+              'moment, but because of the way he/she treats people. I still look up to him/her, '
+              "and I often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
+                  {'id': 'spirit-2-en',
+                   'zh': '口说英文',
+                   'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
+                         'When I think about this person, I feel I was lucky to meet him/her, not '
+                         'just because of one moment, but because of the way he/she treats people. '
+                         'I still look up to him/her, and I often remember the things I learned '
+                         "from this person. That's how I feel about him/her."}],
+  'gainEn': '',
+  'feelIds': ['spirit-2'],
+  'cueSteps': [{'cue': 'Who he/she is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "He's someone I met at a talk recently",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': "He's someone I met at a talk recently", 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I was at a talk about study habits on campus, and he was '
+                                   'sitting in the row in front of me. We only chatted for a short '
+                                   'time before the next speaker started',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：He's someone I met at a talk recently",
+                              '来源或举例：I was at a talk about study habits on campus, and he was '
+                              'sitting in the row in front of me. We only chatted for a short time '
+                              'before the next speaker started'],
+                'hooks': [],
+                'zh': "正面回答：He's someone I met at a talk recently → 来源或举例：I was at a talk about "
+                      'study habits on campus, and he was sitting in the row in front of me. We '
+                      'only chatted for a short time before the next speaker started',
+                'en': "He's someone I met at a talk recently. I was at a talk about study habits "
+                      'on campus, and he was sitting in the row in front of me. We only chatted '
+                      'for a short time before the next speaker started.',
+                'expandPatterns': None},
+               {'cue': 'When you met him/her',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I met him at that talk, just a few weeks ago',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I met him at that talk, just a few weeks ago',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'It was a campus event in the evening, and we talked for maybe '
+                                   "five minutes during the break. After that, we didn't really "
+                                   'keep in touch',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I met him at that talk, just a few weeks ago',
+                              '来源或举例：It was a campus event in the evening, and we talked for maybe '
+                              "five minutes during the break. After that, we didn't really keep in "
+                              'touch'],
+                'hooks': [],
+                'zh': '正面回答：I met him at that talk, just a few weeks ago → 来源或举例：It was a campus '
+                      'event in the evening, and we talked for maybe five minutes during the '
+                      "break. After that, we didn't really keep in touch",
+                'en': 'I met him at that talk, just a few weeks ago. It was a campus event in the '
+                      'evening, and we talked for maybe five minutes during the break. After that, '
+                      "we didn't really keep in touch.",
+                'expandPatterns': None},
+               {'cue': 'Why you want to know more about him/her',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I want to know more because he asked clear questions and spoke in a '
+                          'thoughtful way about the topic',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I want to know more because he asked clear questions and spoke '
+                                   'in a thoughtful way about the topic',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "He didn't just repeat what the speaker said; he asked about "
+                                   "the reasons behind it. And since we only had a short chat, I'd "
+                                   'like to hear more of his ideas',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I want to know more because he asked clear questions and spoke '
+                              'in a thoughtful way about the topic',
+                              "原因：He didn't just repeat what the speaker said; he asked about the "
+                              "reasons behind it. And since we only had a short chat, I'd like to "
+                              'hear more of his ideas'],
+                'hooks': [],
+                'zh': '正面回答：I want to know more because he asked clear questions and spoke in a '
+                      "thoughtful way about the topic → 原因：He didn't just repeat what the speaker "
+                      'said; he asked about the reasons behind it. And since we only had a short '
+                      "chat, I'd like to hear more of his ideas",
+                'en': 'I want to know more because he asked clear questions and spoke in a '
+                      "thoughtful way about the topic. He didn't just repeat what the speaker "
+                      'said; he asked about the reasons behind it. And since we only had a short '
+                      "chat, I'd like to hear more of his ideas.",
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about him/her',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I have a good first impression, but it was only one meeting',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I have a good first impression, but it was only one meeting',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "So I'm curious to see if he's like that in a longer "
+                                   'conversation',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I have a good first impression, but it was only one meeting',
+                              "原因：So I'm curious to see if he's like that in a longer "
+                              'conversation'],
+                'hooks': [],
+                'zh': '正面回答：I have a good first impression, but it was only one meeting → 原因：So '
+                      "I'm curious to see if he's like that in a longer conversation",
+                'en': "I have a good first impression, but it was only one meeting. So I'm curious "
+                      "to see if he's like that in a longer conversation.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：He's someone I met at a talk recently → 来源或举例：I was at a talk "
+                            'about study habits on campus, and he was sitting in the row in front '
+                            'of me. We only chatted for a short time before the next speaker '
+                            'started',
+                    'cue': 'Who he/she is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I met him at that talk, just a few weeks ago → 来源或举例：It was a '
+                            'campus event in the evening, and we talked for maybe five minutes '
+                            "during the break. After that, we didn't really keep in touch",
+                    'cue': 'When you met him/her'},
+                   {'label': '观点',
+                    'line': '正面回答：I want to know more because he asked clear questions and spoke '
+                            "in a thoughtful way about the topic → 原因：He didn't just repeat what "
+                            'the speaker said; he asked about the reasons behind it. And since we '
+                            "only had a short chat, I'd like to hear more of his ideas",
+                    'cue': 'Why you want to know more about him/her'},
+                   {'label': '喜好',
+                    'line': '正面回答：I have a good first impression, but it was only one meeting → '
+                            "原因：So I'm curious to see if he's like that in a longer conversation",
+                    'cue': 'And explain how you feel about him/her'}]},
+ {'id': 6,
+  'title': '帮助他人',
+  'q': 'Describe a time when you helped someone',
+  'cuePoints': ['Where you helped him/her',
+                'Why you helped',
+                'How you helped',
+                'And explain how you felt about it'],
+  'tag': '新增',
+  'recentCount': 8250,
+  'heatRank': 6,
+  'heatLevel': 'star3',
+  'materialId': 'badminton',
+  'openingEn': "I'd like to talk about a time I helped someone.",
+  'openingZh': '在校园帮同学搬东西或指路',
+  'sampleEn': "I'd like to talk about a time I helped someone. I helped a classmate on campus, "
+              'near one of the teaching buildings. I was just outside the entrance, on my way to '
+              'class, and I saw him. I helped because he was carrying a heavy box of books and '
+              'looked like he was struggling. He had to get them to a room on the second floor and '
+              "couldn't manage alone. So I offered to take one side. I carried part of the load "
+              'with him up the stairs. I carried one end, we walked up, put it down, and he said '
+              "thanks. I was glad I could help, and it didn't take long, but it was useful. It "
+              "felt good to make his day a bit easier. I'm happy with the result. It felt worth "
+              "it, because I used to worry about it a lot, and I wasn't sure it would work out. "
+              "Now I feel more settled, and I don't regret the time I spent on it. When I look "
+              "back, I can see it was the right thing to do. That's how I feel about it. After "
+              'that, I felt I could handle this kind of thing a bit better. I became more careful, '
+              "and I also learned to deal with it instead of just getting stuck. That's what I got "
+              'from this experience.',
+  'sampleZh': '在校园帮同学搬东西或指路；Where you helped him/her（正面回答 → 来源或举例）；Why you helped（正面回答 → 原因）；How '
+              'you helped（正面回答 → 时间线+行为描述）；And explain how you felt about it（正面回答 → '
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'materialHint': '',
+  'directionId': 'group-H',
+  'directionName': '在校园帮同学搬东西或指路',
+  'directionGroup': '经历',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-H',
+  'spiritNum': 3,
+  'spiritName': '满意、放心、觉得值得',
+  'spiritNote': '第3类',
+  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
+              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
+              'regret the time I spent on it. When I look back, I can see it was the right thing '
+              "to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
+                  {'id': 'spirit-3-en',
+                   'zh': '口说英文',
+                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
+                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
+                         "settled, and I don't regret the time I spent on it. When I look back, I "
+                         "can see it was the right thing to do. That's how I feel about it."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-3'],
+  'cueSteps': [{'cue': 'Where you helped him/her',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I helped a classmate on campus, near one of the teaching buildings',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I helped a classmate on campus, near one of the teaching '
+                                   'buildings',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I was just outside the entrance, on my way to class, and I saw '
+                                   'him',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I helped a classmate on campus, near one of the teaching '
+                              'buildings',
+                              '来源或举例：I was just outside the entrance, on my way to class, and I '
+                              'saw him'],
+                'hooks': [],
+                'zh': '正面回答：I helped a classmate on campus, near one of the teaching buildings → '
+                      '来源或举例：I was just outside the entrance, on my way to class, and I saw him',
+                'en': 'I helped a classmate on campus, near one of the teaching buildings. I was '
+                      'just outside the entrance, on my way to class, and I saw him.',
+                'expandPatterns': None},
+               {'cue': 'Why you helped',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I helped because he was carrying a heavy box of books and looked like '
+                          'he was struggling',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I helped because he was carrying a heavy box of books and '
+                                   'looked like he was struggling',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "He had to get them to a room on the second floor and couldn't "
+                                   'manage alone. So I offered to take one side',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I helped because he was carrying a heavy box of books and '
+                              'looked like he was struggling',
+                              "原因：He had to get them to a room on the second floor and couldn't "
+                              'manage alone. So I offered to take one side'],
+                'hooks': [],
+                'zh': '正面回答：I helped because he was carrying a heavy box of books and looked like '
+                      'he was struggling → 原因：He had to get them to a room on the second floor and '
+                      "couldn't manage alone. So I offered to take one side",
+                'en': 'I helped because he was carrying a heavy box of books and looked like he '
+                      'was struggling. He had to get them to a room on the second floor and '
+                      "couldn't manage alone. So I offered to take one side.",
+                'expandPatterns': None},
+               {'cue': 'How you helped',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I carried part of the load with him up the stairs',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I carried part of the load with him up the stairs',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'I carried one end, we walked up, put it down, and he said '
+                                   'thanks',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I carried part of the load with him up the stairs',
+                              '时间线+行为描述：I carried one end, we walked up, put it down, and he said '
+                              'thanks'],
+                'hooks': [],
+                'zh': '正面回答：I carried part of the load with him up the stairs → 时间线+行为描述：I carried '
+                      'one end, we walked up, put it down, and he said thanks',
+                'en': 'I carried part of the load with him up the stairs. I carried one end, we '
+                      'walked up, put it down, and he said thanks.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you felt about it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': "I was glad I could help, and it didn't take long, but it was useful",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I was glad I could help, and it didn't take long, but it was "
+                                   'useful',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'It felt good to make his day a bit easier',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I was glad I could help, and it didn't take long, but it was "
+                              'useful',
+                              '原因：It felt good to make his day a bit easier'],
+                'hooks': [],
+                'zh': "正面回答：I was glad I could help, and it didn't take long, but it was useful → "
+                      '原因：It felt good to make his day a bit easier',
+                'en': "I was glad I could help, and it didn't take long, but it was useful. It "
+                      'felt good to make his day a bit easier.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：I helped a classmate on campus, near one of the teaching '
+                            'buildings → 来源或举例：I was just outside the entrance, on my way to '
+                            'class, and I saw him',
+                    'cue': 'Where you helped him/her'},
+                   {'label': '观点',
+                    'line': '正面回答：I helped because he was carrying a heavy box of books and looked '
+                            'like he was struggling → 原因：He had to get them to a room on the '
+                            "second floor and couldn't manage alone. So I offered to take one side",
+                    'cue': 'Why you helped'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I carried part of the load with him up the stairs → 时间线+行为描述：I '
+                            'carried one end, we walked up, put it down, and he said thanks',
+                    'cue': 'How you helped'},
+                   {'label': '喜好',
+                    'line': "正面回答：I was glad I could help, and it didn't take long, but it was "
+                            'useful → 原因：It felt good to make his day a bit easier',
+                    'cue': 'And explain how you felt about it'}]},
+ {'id': 7,
+  'title': '印象深刻的课程',
+  'q': 'Describe a course that impressed you a lot',
+  'cuePoints': ['What the course was about',
+                'Where you took the course',
+                'What you did during the course',
+                'And explain why it impressed you a lot'],
+  'tag': '新增',
+  'recentCount': 8200,
+  'heatRank': 7,
+  'heatLevel': 'star3',
+  'materialId': 'linlin',
+  'openingEn': "I'd like to talk about a course that impressed me a lot.",
+  'openingZh': '一门练习多、有小组展示的课',
+  'sampleEn': "I'd like to talk about a course that impressed me a lot. It was one of my courses "
+              "this term, and the main focus was on practical skills. For example, we didn't just "
+              'read about things; we actually did them in class. I took it at my school, in a '
+              'normal classroom on campus. The room had tables we could move around, so group work '
+              'was easy. During the course, we did in-class practice and a group presentation. '
+              'First, the teacher explained something short, and then we practised it right away '
+              'with a partner. After that, we worked in groups on a presentation and showed it to '
+              'the class. It impressed me a lot because I could actually practise, and the group '
+              'work made me stay with the course, not just listen. I felt really involved in every '
+              "class. I really like it. Whenever I'm there, I feel relaxed, and I can forget about "
+              "my usual stress for a while. I don't have to rush, and my mind feels clearer than "
+              'it does on a normal day. When I leave, I already want to go again, because that '
+              "easy feeling stays with me for a bit. That's why it impressed me. After that, I "
+              'felt I could handle this kind of thing a bit better. I became more careful, and I '
+              "also learned to deal with it instead of just getting stuck. That's what I got from "
+              'this experience.',
+  'sampleZh': '一门练习多、有小组展示的课；What the course was about（正面回答 → 来源或举例）；Where you took the '
+              'course（正面回答 → 来源或举例）；What you did during the course（正面回答 → 时间线+行为描述）；And explain '
+              'why it impressed you a lot（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻；可选收获一句',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻',
+  'materialHint': '',
+  'directionId': 'group-C',
+  'directionName': '一门练习多、有小组展示的课',
+  'directionGroup': '学习日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-C',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以这件事才让我印象深刻'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why it impressed me.",
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以这件事才让我印象深刻', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         'why it impressed me.'}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'What the course was about',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was one of my courses this term, and the main focus was on practical '
+                          'skills',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was one of my courses this term, and the main focus was on '
+                                   'practical skills',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "For example, we didn't just read about things; we actually did "
+                                   'them in class',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was one of my courses this term, and the main focus was on '
+                              'practical skills',
+                              "来源或举例：For example, we didn't just read about things; we actually "
+                              'did them in class'],
+                'hooks': [],
+                'zh': '正面回答：It was one of my courses this term, and the main focus was on '
+                      "practical skills → 来源或举例：For example, we didn't just read about things; we "
+                      'actually did them in class',
+                'en': 'It was one of my courses this term, and the main focus was on practical '
+                      "skills. For example, we didn't just read about things; we actually did them "
+                      'in class.',
+                'expandPatterns': None},
+               {'cue': 'Where you took the course',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I took it at my school, in a normal classroom on campus',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I took it at my school, in a normal classroom on campus',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'The room had tables we could move around, so group work was '
+                                   'easy',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I took it at my school, in a normal classroom on campus',
+                              '来源或举例：The room had tables we could move around, so group work was '
+                              'easy'],
+                'hooks': [],
+                'zh': '正面回答：I took it at my school, in a normal classroom on campus → 来源或举例：The '
+                      'room had tables we could move around, so group work was easy',
+                'en': 'I took it at my school, in a normal classroom on campus. The room had '
+                      'tables we could move around, so group work was easy.',
+                'expandPatterns': None},
+               {'cue': 'What you did during the course',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'During the course, we did in-class practice and a group presentation',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'During the course, we did in-class practice and a group '
+                                   'presentation',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'First, the teacher explained something short, and then we '
+                                   'practised it right away with a partner. After that, we worked '
+                                   'in groups on a presentation and showed it to the class',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：During the course, we did in-class practice and a group '
+                              'presentation',
+                              '时间线+行为描述：First, the teacher explained something short, and then we '
+                              'practised it right away with a partner. After that, we worked in '
+                              'groups on a presentation and showed it to the class'],
+                'hooks': [],
+                'zh': '正面回答：During the course, we did in-class practice and a group presentation → '
+                      '时间线+行为描述：First, the teacher explained something short, and then we '
+                      'practised it right away with a partner. After that, we worked in groups on '
+                      'a presentation and showed it to the class',
+                'en': 'During the course, we did in-class practice and a group presentation. '
+                      'First, the teacher explained something short, and then we practised it '
+                      'right away with a partner. After that, we worked in groups on a '
+                      'presentation and showed it to the class.',
+                'expandPatterns': None},
+               {'cue': 'And explain why it impressed you a lot',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'It impressed me a lot because I could actually practise, and the group '
+                          'work made me stay with the course, not just listen',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It impressed me a lot because I could actually practise, and '
+                                   'the group work made me stay with the course, not just listen',
+                             'zh': ''},
+                            {'k': '原因', 'en': 'I felt really involved in every class', 'zh': ''}],
+                'zhOutline': ['正面回答：It impressed me a lot because I could actually practise, and '
+                              'the group work made me stay with the course, not just listen',
+                              '原因：I felt really involved in every class'],
+                'hooks': [],
+                'zh': '正面回答：It impressed me a lot because I could actually practise, and the group '
+                      'work made me stay with the course, not just listen → 原因：I felt really '
+                      'involved in every class',
+                'en': 'It impressed me a lot because I could actually practise, and the group work '
+                      'made me stay with the course, not just listen. I felt really involved in '
+                      'every class.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It was one of my courses this term, and the main focus was on '
+                            "practical skills → 来源或举例：For example, we didn't just read about "
+                            'things; we actually did them in class',
+                    'cue': 'What the course was about'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I took it at my school, in a normal classroom on campus → '
+                            '来源或举例：The room had tables we could move around, so group work was '
+                            'easy',
+                    'cue': 'Where you took the course'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：During the course, we did in-class practice and a group '
+                            'presentation → 时间线+行为描述：First, the teacher explained something short, '
+                            'and then we practised it right away with a partner. After that, we '
+                            'worked in groups on a presentation and showed it to the class',
+                    'cue': 'What you did during the course'},
+                   {'label': '喜好',
+                    'line': '正面回答：It impressed me a lot because I could actually practise, and the '
+                            'group work made me stay with the course, not just listen → 原因：I felt '
+                            'really involved in every class',
+                    'cue': 'And explain why it impressed you a lot'}]},
+ {'id': 8,
+  'title': '有健康习惯和作息的人',
+  'q': 'Describe a person you know who has good habits and a healthy routine',
+  'cuePoints': ['Who this person is',
+                'How you got to know each other',
+                'What he/she does to keep this lifestyle',
+                'And explain how you feel about him/her'],
+  'tag': '新增',
+  'recentCount': 8150,
+  'heatRank': 8,
+  'heatLevel': 'star3',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about a person who has a healthy lifestyle and a regular routine.",
+  'openingZh': '奶奶：早睡早起、走路、按时吃饭',
+  'sampleEn': "I'd like to talk about a person who has a healthy lifestyle and a regular routine. "
+              'She is my grandma. She lives in a small house in my hometown, and I usually see her '
+              "when I visit my parents on weekends. She's been in that same house for a long time, "
+              'so I know her daily habits pretty well. I have known her since I was a child. I '
+              "used to stay at her place during school holidays, so I've seen her daily habits for "
+              "many years. That's how I picked up on how regular she is. She goes to bed and gets "
+              'up at regular times, takes a short walk, and eats meals at regular hours. Every '
+              'morning she walks around the neighbourhood for about twenty minutes, and she always '
+              "has lunch at noon and dinner at six. Then she's in bed by around ten, and she gets "
+              'up early even on weekends. I really respect her routine and I look up to her. I '
+              'feel she takes good care of herself, and that makes me want to keep a regular '
+              "schedule too. I really admire him/her, and I'm grateful for what he/she did for me. "
+              'When I think about this person, I feel I was lucky to meet him/her, not just '
+              'because of one moment, but because of the way he/she treats people. I still look up '
+              "to him/her, and I often remember the things I learned from this person. That's how "
+              'I feel about him/her.',
+  'sampleZh': '奶奶：早睡早起、走路、按时吃饭；Who this person is（正面回答 → 来源或举例）；How you got to know each '
+              'other（正面回答 → 来源或举例）；What he/she does to keep this lifestyle（正面回答 → 时间线+行为描述）；And '
+              'explain how you feel about him/her（正面回答 → '
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'materialHint': '',
+  'directionId': 'group-B',
+  'directionName': '奶奶：早睡早起、走路、按时吃饭',
+  'directionGroup': '家里长辈',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-B',
+  'spiritNum': 2,
+  'spiritName': '佩服、感激、有好感',
+  'spiritNote': '第2类',
+  'spiritZhSteps': ['佩服他，也感激他对我的帮助',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
+                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '这就是我对他的感觉'],
+  'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
+              'about this person, I feel I was lucky to meet him/her, not just because of one '
+              'moment, but because of the way he/she treats people. I still look up to him/her, '
+              "and I often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
+                  {'id': 'spirit-2-en',
+                   'zh': '口说英文',
+                   'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
+                         'When I think about this person, I feel I was lucky to meet him/her, not '
+                         'just because of one moment, but because of the way he/she treats people. '
+                         'I still look up to him/her, and I often remember the things I learned '
+                         "from this person. That's how I feel about him/her."}],
+  'gainEn': '',
+  'feelIds': ['spirit-2'],
+  'cueSteps': [{'cue': 'Who this person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'She is my grandma',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'She is my grandma', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'She lives in a small house in my hometown, and I usually see '
+                                   "her when I visit my parents on weekends. She's been in that "
+                                   'same house for a long time, so I know her daily habits pretty '
+                                   'well',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She is my grandma',
+                              '来源或举例：She lives in a small house in my hometown, and I usually see '
+                              "her when I visit my parents on weekends. She's been in that same "
+                              'house for a long time, so I know her daily habits pretty well'],
+                'hooks': [],
+                'zh': '正面回答：She is my grandma → 来源或举例：She lives in a small house in my hometown, '
+                      "and I usually see her when I visit my parents on weekends. She's been in "
+                      'that same house for a long time, so I know her daily habits pretty well',
+                'en': 'She is my grandma. She lives in a small house in my hometown, and I usually '
+                      "see her when I visit my parents on weekends. She's been in that same house "
+                      'for a long time, so I know her daily habits pretty well.',
+                'expandPatterns': None},
+               {'cue': 'How you got to know each other',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I have known her since I was a child',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'I have known her since I was a child', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I used to stay at her place during school holidays, so I've "
+                                   "seen her daily habits for many years. That's how I picked up "
+                                   'on how regular she is',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I have known her since I was a child',
+                              "来源或举例：I used to stay at her place during school holidays, so I've "
+                              "seen her daily habits for many years. That's how I picked up on how "
+                              'regular she is'],
+                'hooks': [],
+                'zh': '正面回答：I have known her since I was a child → 来源或举例：I used to stay at her '
+                      "place during school holidays, so I've seen her daily habits for many years. "
+                      "That's how I picked up on how regular she is",
+                'en': 'I have known her since I was a child. I used to stay at her place during '
+                      "school holidays, so I've seen her daily habits for many years. That's how I "
+                      'picked up on how regular she is.',
+                'expandPatterns': None},
+               {'cue': 'What he/she does to keep this lifestyle',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'She goes to bed and gets up at regular times, takes a short walk, and '
+                          'eats meals at regular hours',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'She goes to bed and gets up at regular times, takes a short '
+                                   'walk, and eats meals at regular hours',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'Every morning she walks around the neighbourhood for about '
+                                   'twenty minutes, and she always has lunch at noon and dinner at '
+                                   "six. Then she's in bed by around ten, and she gets up early "
+                                   'even on weekends',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She goes to bed and gets up at regular times, takes a short '
+                              'walk, and eats meals at regular hours',
+                              '时间线+行为描述：Every morning she walks around the neighbourhood for about '
+                              'twenty minutes, and she always has lunch at noon and dinner at six. '
+                              "Then she's in bed by around ten, and she gets up early even on "
+                              'weekends'],
+                'hooks': [],
+                'zh': '正面回答：She goes to bed and gets up at regular times, takes a short walk, and '
+                      'eats meals at regular hours → 时间线+行为描述：Every morning she walks around the '
+                      'neighbourhood for about twenty minutes, and she always has lunch at noon '
+                      "and dinner at six. Then she's in bed by around ten, and she gets up early "
+                      'even on weekends',
+                'en': 'She goes to bed and gets up at regular times, takes a short walk, and eats '
+                      'meals at regular hours. Every morning she walks around the neighbourhood '
+                      'for about twenty minutes, and she always has lunch at noon and dinner at '
+                      "six. Then she's in bed by around ten, and she gets up early even on "
+                      'weekends.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about him/her',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I really respect her routine and I look up to her',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I really respect her routine and I look up to her',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'I feel she takes good care of herself, and that makes me want '
+                                   'to keep a regular schedule too',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I really respect her routine and I look up to her',
+                              '原因：I feel she takes good care of herself, and that makes me want to '
+                              'keep a regular schedule too'],
+                'hooks': [],
+                'zh': '正面回答：I really respect her routine and I look up to her → 原因：I feel she '
+                      'takes good care of herself, and that makes me want to keep a regular '
+                      'schedule too',
+                'en': 'I really respect her routine and I look up to her. I feel she takes good '
+                      'care of herself, and that makes me want to keep a regular schedule too.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：She is my grandma → 来源或举例：She lives in a small house in my '
+                            'hometown, and I usually see her when I visit my parents on weekends. '
+                            "She's been in that same house for a long time, so I know her daily "
+                            'habits pretty well',
+                    'cue': 'Who this person is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I have known her since I was a child → 来源或举例：I used to stay at '
+                            "her place during school holidays, so I've seen her daily habits for "
+                            "many years. That's how I picked up on how regular she is",
+                    'cue': 'How you got to know each other'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：She goes to bed and gets up at regular times, takes a short '
+                            'walk, and eats meals at regular hours → 时间线+行为描述：Every morning she '
+                            'walks around the neighbourhood for about twenty minutes, and she '
+                            "always has lunch at noon and dinner at six. Then she's in bed by "
+                            'around ten, and she gets up early even on weekends',
+                    'cue': 'What he/she does to keep this lifestyle'},
+                   {'label': '喜好',
+                    'line': '正面回答：I really respect her routine and I look up to her → 原因：I feel '
+                            'she takes good care of herself, and that makes me want to keep a '
+                            'regular schedule too',
+                    'cue': 'And explain how you feel about him/her'}]},
+ {'id': 9,
+  'title': '送朋友的礼物',
+  'q': 'Describe a gift you would like to buy for a friend',
+  'cuePoints': ['How you knew your friend',
+                'How long you have known him/her',
+                'How you would choose a gift for him/her',
+                'And explain why you would choose that gift for him/her'],
+  'tag': '新增',
+  'recentCount': 8100,
+  'heatRank': 9,
+  'heatLevel': 'star3',
+  'materialId': 'bear',
+  'openingEn': "I'd like to talk about a gift I would like to buy for a friend.",
+  'openingZh': '给会做手工的朋友送纸、布或小工具',
+  'sampleEn': "I'd like to talk about a gift I would like to buy for a friend. I knew her from "
+              'university, and we were in the same class. We sat next to each other in one of our '
+              'courses, and we started talking because she was always making little paper things '
+              "during breaks. She would cut and fold them right on the desk. I've known her for "
+              'about two years. First, I would think about the materials or tools she actually '
+              'uses, and then I would go to a stationery or craft shop. After that, I would pick '
+              'better paper, some nice fabric, or a tool she keeps needing, not something that '
+              'only looks cute. I would check the shelves and compare a few options before I pay. '
+              'I would choose that gift because she would really use it for her cards, paper '
+              'flowers, or simple bags. It would not just sit in a drawer, and she would get good '
+              'use out of it every week. So the gift would fit what she already does. I would go '
+              'with this because it actually fits the situation, and it would be useful, not just '
+              'something that looks good at first. I also think it matters in the long run, so it '
+              "wouldn't be forgotten after a short time. When I compare it with other options, "
+              "this one still makes more sense to me. That's why I would choose it.",
+  'sampleZh': '给会做手工的朋友送纸、布或小工具；How you knew your friend（正面回答 → 来源或举例）；How long you have known '
+              'him/her（正面回答）；How you would choose a gift for him/her（正面回答 → 时间线+行为描述）；And explain '
+              'why you would choose that gift for him/her（正面回答 → '
+              '原因）；精神：我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我会这样选',
+  'endingTip': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我会这样选',
+  'materialHint': '',
+  'directionId': 'group-A',
+  'directionName': '给会做手工的朋友送纸、布或小工具',
+  'directionGroup': '会动手的朋友',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-A',
+  'spiritNum': 8,
+  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
+  'spiritNote': '8A',
+  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用', '不是只图一时好看', '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', '所以我会这样选'],
+  'spiritEn': 'I would go with this because it actually fits the situation, and it would be '
+              'useful, not just something that looks good at first. I also think it matters in the '
+              "long run, so it wouldn't be forgotten after a short time. When I compare it with "
+              "other options, this one still makes more sense to me. That's why I would choose it.",
+  'spiritZh': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我会这样选',
+  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '不是只图一时好看', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '所以我会这样选', 'en': ''},
+                  {'id': 'spirit-8-en',
+                   'zh': '口说英文',
+                   'en': 'I would go with this because it actually fits the situation, and it '
+                         'would be useful, not just something that looks good at first. I also '
+                         "think it matters in the long run, so it wouldn't be forgotten after a "
+                         'short time. When I compare it with other options, this one still makes '
+                         "more sense to me. That's why I would choose it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-8'],
+  'cueSteps': [{'cue': 'How you knew your friend',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I knew her from university, and we were in the same class',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I knew her from university, and we were in the same class',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'We sat next to each other in one of our courses, and we '
+                                   'started talking because she was always making little paper '
+                                   'things during breaks. She would cut and fold them right on the '
+                                   'desk',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I knew her from university, and we were in the same class',
+                              '来源或举例：We sat next to each other in one of our courses, and we '
+                              'started talking because she was always making little paper things '
+                              'during breaks. She would cut and fold them right on the desk'],
+                'hooks': [],
+                'zh': '正面回答：I knew her from university, and we were in the same class → 来源或举例：We '
+                      'sat next to each other in one of our courses, and we started talking '
+                      'because she was always making little paper things during breaks. She would '
+                      'cut and fold them right on the desk',
+                'en': 'I knew her from university, and we were in the same class. We sat next to '
+                      'each other in one of our courses, and we started talking because she was '
+                      'always making little paper things during breaks. She would cut and fold '
+                      'them right on the desk.',
+                'expandPatterns': None},
+               {'cue': 'How long you have known him/her',
+                'label': '事实陈述／频次',
+                'role': '',
+                'lineEn': "I've known her for about two years",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': "I've known her for about two years", 'zh': ''}],
+                'zhOutline': ["正面回答：I've known her for about two years"],
+                'hooks': [],
+                'zh': "正面回答：I've known her for about two years",
+                'en': "I've known her for about two years.",
+                'expandPatterns': None},
+               {'cue': 'How you would choose a gift for him/her',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'First, I would think about the materials or tools she actually uses, '
+                          'and then I would go to a stationery or craft shop',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'First, I would think about the materials or tools she actually '
+                                   'uses, and then I would go to a stationery or craft shop',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'After that, I would pick better paper, some nice fabric, or a '
+                                   'tool she keeps needing, not something that only looks cute. I '
+                                   'would check the shelves and compare a few options before I pay',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：First, I would think about the materials or tools she actually '
+                              'uses, and then I would go to a stationery or craft shop',
+                              '时间线+行为描述：After that, I would pick better paper, some nice fabric, '
+                              'or a tool she keeps needing, not something that only looks cute. I '
+                              'would check the shelves and compare a few options before I pay'],
+                'hooks': [],
+                'zh': '正面回答：First, I would think about the materials or tools she actually uses, '
+                      'and then I would go to a stationery or craft shop → 时间线+行为描述：After that, I '
+                      'would pick better paper, some nice fabric, or a tool she keeps needing, not '
+                      'something that only looks cute. I would check the shelves and compare a few '
+                      'options before I pay',
+                'en': 'First, I would think about the materials or tools she actually uses, and '
+                      'then I would go to a stationery or craft shop. After that, I would pick '
+                      'better paper, some nice fabric, or a tool she keeps needing, not something '
+                      'that only looks cute. I would check the shelves and compare a few options '
+                      'before I pay.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you would choose that gift for him/her',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I would choose that gift because she would really use it for her cards, '
+                          'paper flowers, or simple bags',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I would choose that gift because she would really use it for '
+                                   'her cards, paper flowers, or simple bags',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'It would not just sit in a drawer, and she would get good use '
+                                   'out of it every week. So the gift would fit what she already '
+                                   'does',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I would choose that gift because she would really use it for '
+                              'her cards, paper flowers, or simple bags',
+                              '原因：It would not just sit in a drawer, and she would get good use '
+                              'out of it every week. So the gift would fit what she already does'],
+                'hooks': [],
+                'zh': '正面回答：I would choose that gift because she would really use it for her '
+                      'cards, paper flowers, or simple bags → 原因：It would not just sit in a '
+                      'drawer, and she would get good use out of it every week. So the gift would '
+                      'fit what she already does',
+                'en': 'I would choose that gift because she would really use it for her cards, '
+                      'paper flowers, or simple bags. It would not just sit in a drawer, and she '
+                      'would get good use out of it every week. So the gift would fit what she '
+                      'already does.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：I knew her from university, and we were in the same class → '
+                            '来源或举例：We sat next to each other in one of our courses, and we started '
+                            'talking because she was always making little paper things during '
+                            'breaks. She would cut and fold them right on the desk',
+                    'cue': 'How you knew your friend'},
+                   {'label': '事实陈述／频次',
+                    'line': "正面回答：I've known her for about two years",
+                    'cue': 'How long you have known him/her'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：First, I would think about the materials or tools she actually '
+                            'uses, and then I would go to a stationery or craft shop → '
+                            '时间线+行为描述：After that, I would pick better paper, some nice fabric, or '
+                            'a tool she keeps needing, not something that only looks cute. I would '
+                            'check the shelves and compare a few options before I pay',
+                    'cue': 'How you would choose a gift for him/her'},
+                   {'label': '观点',
+                    'line': '正面回答：I would choose that gift because she would really use it for her '
+                            'cards, paper flowers, or simple bags → 原因：It would not just sit in a '
+                            'drawer, and she would get good use out of it every week. So the gift '
+                            'would fit what she already does',
+                    'cue': 'And explain why you would choose that gift for him/her'}]},
+ {'id': 10,
+  'title': '印象深刻的聚会',
+  'q': 'Describe a party for a special event that impressed you',
+  'cuePoints': ['When and where it was held',
+                'What the party was held for',
+                'How many people attended it',
+                'And explain why it impressed you a lot'],
+  'tag': '新增',
+  'recentCount': 8050,
+  'heatRank': 10,
+  'heatLevel': 'star3',
+  'materialId': 'badminton',
+  'openingEn': "I'd like to talk about a party that impressed me.",
+  'openingZh': '朋友家的小型生日聚会',
+  'sampleEn': "I'd like to talk about a party that impressed me. It was held at her place, one "
+              'evening on her birthday. I know because I was there, and it was her birthday '
+              'evening at her place. Her flat was small but cosy, so we all fit around one table '
+              "easily. The party was held for her birthday. She didn't want a big thing, so she "
+              'asked a few of us to come over. We brought some snacks and a card, and she put them '
+              'out on the table. We stayed for a few hours and talked around the table. Only a few '
+              'classmates attended it. It impressed me because it was small and warm, she made a '
+              'little handmade decoration, and people talked rather than just taking photos. She '
+              'had made a small paper decoration for the table, and we all sat around and chatted. '
+              'Nobody was on their phone much, so the whole evening felt personal and calm, not '
+              "like a big formal party. I really like it. Whenever I'm there, I feel relaxed, and "
+              "I can forget about my usual stress for a while. I don't have to rush, and my mind "
+              'feels clearer than it does on a normal day. When I leave, I already want to go '
+              "again, because that easy feeling stays with me for a bit. That's why it impressed "
+              'me.',
+  'sampleZh': '朋友家的小型生日聚会；When and where it was held（正面回答 → 来源或举例）；What the party was held '
+              'for（正面回答 → 来源或举例）；How many people attended it（正面回答）；And explain why it impressed '
+              'you a lot（正面回答 → 原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻',
+  'materialHint': '',
+  'directionId': 'group-A',
+  'directionName': '朋友家的小型生日聚会',
+  'directionGroup': '会动手的朋友',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-A',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以这件事才让我印象深刻'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why it impressed me.",
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以这件事才让我印象深刻', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         'why it impressed me.'}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'When and where it was held',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was held at her place, one evening on her birthday',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was held at her place, one evening on her birthday',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I know because I was there, and it was her birthday evening at '
+                                   'her place. Her flat was small but cosy, so we all fit around '
+                                   'one table easily',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was held at her place, one evening on her birthday',
+                              '来源或举例：I know because I was there, and it was her birthday evening '
+                              'at her place. Her flat was small but cosy, so we all fit around one '
+                              'table easily'],
+                'hooks': [],
+                'zh': '正面回答：It was held at her place, one evening on her birthday → 来源或举例：I know '
+                      'because I was there, and it was her birthday evening at her place. Her flat '
+                      'was small but cosy, so we all fit around one table easily',
+                'en': 'It was held at her place, one evening on her birthday. I know because I was '
+                      'there, and it was her birthday evening at her place. Her flat was small but '
+                      'cosy, so we all fit around one table easily.',
+                'expandPatterns': None},
+               {'cue': 'What the party was held for',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The party was held for her birthday',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'The party was held for her birthday', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "She didn't want a big thing, so she asked a few of us to come "
+                                   'over. We brought some snacks and a card, and she put them out '
+                                   'on the table. We stayed for a few hours and talked around the '
+                                   'table',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The party was held for her birthday',
+                              "来源或举例：She didn't want a big thing, so she asked a few of us to come "
+                              'over. We brought some snacks and a card, and she put them out on '
+                              'the table. We stayed for a few hours and talked around the table'],
+                'hooks': [],
+                'zh': "正面回答：The party was held for her birthday → 来源或举例：She didn't want a big "
+                      'thing, so she asked a few of us to come over. We brought some snacks and a '
+                      'card, and she put them out on the table. We stayed for a few hours and '
+                      'talked around the table',
+                'en': "The party was held for her birthday. She didn't want a big thing, so she "
+                      'asked a few of us to come over. We brought some snacks and a card, and she '
+                      'put them out on the table. We stayed for a few hours and talked around the '
+                      'table.',
+                'expandPatterns': None},
+               {'cue': 'How many people attended it',
+                'label': '事实陈述／频次',
+                'role': '',
+                'lineEn': 'Only a few classmates attended it',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'Only a few classmates attended it', 'zh': ''}],
+                'zhOutline': ['正面回答：Only a few classmates attended it'],
+                'hooks': [],
+                'zh': '正面回答：Only a few classmates attended it',
+                'en': 'Only a few classmates attended it.',
+                'expandPatterns': None},
+               {'cue': 'And explain why it impressed you a lot',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'It impressed me because it was small and warm, she made a little '
+                          'handmade decoration, and people talked rather than just taking photos',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It impressed me because it was small and warm, she made a '
+                                   'little handmade decoration, and people talked rather than just '
+                                   'taking photos',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'She had made a small paper decoration for the table, and we '
+                                   'all sat around and chatted. Nobody was on their phone much, so '
+                                   'the whole evening felt personal and calm, not like a big '
+                                   'formal party',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It impressed me because it was small and warm, she made a '
+                              'little handmade decoration, and people talked rather than just '
+                              'taking photos',
+                              '原因：She had made a small paper decoration for the table, and we all '
+                              'sat around and chatted. Nobody was on their phone much, so the '
+                              'whole evening felt personal and calm, not like a big formal party'],
+                'hooks': [],
+                'zh': '正面回答：It impressed me because it was small and warm, she made a little '
+                      'handmade decoration, and people talked rather than just taking photos → '
+                      '原因：She had made a small paper decoration for the table, and we all sat '
+                      'around and chatted. Nobody was on their phone much, so the whole evening '
+                      'felt personal and calm, not like a big formal party',
+                'en': 'It impressed me because it was small and warm, she made a little handmade '
+                      'decoration, and people talked rather than just taking photos. She had made '
+                      'a small paper decoration for the table, and we all sat around and chatted. '
+                      'Nobody was on their phone much, so the whole evening felt personal and '
+                      'calm, not like a big formal party.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It was held at her place, one evening on her birthday → 来源或举例：I '
+                            'know because I was there, and it was her birthday evening at her '
+                            'place. Her flat was small but cosy, so we all fit around one table '
+                            'easily',
+                    'cue': 'When and where it was held'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：The party was held for her birthday → 来源或举例：She didn't want a "
+                            'big thing, so she asked a few of us to come over. We brought some '
+                            'snacks and a card, and she put them out on the table. We stayed for a '
+                            'few hours and talked around the table',
+                    'cue': 'What the party was held for'},
+                   {'label': '事实陈述／频次',
+                    'line': '正面回答：Only a few classmates attended it',
+                    'cue': 'How many people attended it'},
+                   {'label': '喜好',
+                    'line': '正面回答：It impressed me because it was small and warm, she made a little '
+                            'handmade decoration, and people talked rather than just taking photos '
+                            '→ 原因：She had made a small paper decoration for the table, and we all '
+                            'sat around and chatted. Nobody was on their phone much, so the whole '
+                            'evening felt personal and calm, not like a big formal party',
+                    'cue': 'And explain why it impressed you a lot'}]},
+ {'id': 11,
+  'title': '喜欢的公共建筑',
+  'q': 'Describe a public building you enjoy visiting',
+  'cuePoints': ['Where it is',
+                'How you knew it',
+                'What it looks like',
+                'And explain why you enjoy visiting it'],
+  'tag': '新增',
+  'recentCount': 8000,
+  'heatRank': 11,
+  'heatLevel': 'star3',
+  'materialId': 'tianchi',
+  'openingEn': "I'd like to talk about a public building I enjoy visiting.",
+  'openingZh': '市中心公共图书馆',
+  'sampleEn': "I'd like to talk about a public building I enjoy visiting. It's a public library in "
+              "the city centre of the city I live in now. It's easy to get to because several "
+              "buses stop right outside, and it's near the main shopping street. A classmate told "
+              'me about it when I said I needed a quiet place to study. She goes there most '
+              "weekends, so she gave me the address and said I should try it. It's a large, bright "
+              'building with a big reading area and shelves of books. The windows are huge, so '
+              "there's a lot of natural light, and there are long tables where people can sit and "
+              "work. I enjoy visiting because I go at weekends to study or borrow books, and it's "
+              "quieter than my room. At home there's always noise from the street or my "
+              'neighbours, but in the library everyone is quiet, so I can focus for hours. I '
+              "really like it. Whenever I'm there, I feel relaxed, and I can forget about my usual "
+              "stress for a while. I don't have to rush, and my mind feels clearer than it does on "
+              'a normal day. When I leave, I already want to go again, because that easy feeling '
+              "stays with me for a bit. That's why I enjoy it, and that's why I'd like to go back.",
+  'sampleZh': '市中心公共图书馆；Where it is（正面回答 → 来源或举例）；How you knew it（正面回答 → 来源或举例）；What it looks '
+              'like（正面回答 → 来源或举例）；And explain why you enjoy visiting it（正面回答 → '
+              '原因）；精神：喜欢这里（这座市中心公共图书馆）；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里（这座市中心公共图书馆）；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'materialHint': '',
+  'directionId': 'group-D',
+  'directionName': '市中心公共图书馆',
+  'directionGroup': '居住日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-D',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里（这座市中心公共图书馆）', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
+              'go back.',
+  'spiritZh': '喜欢这里（这座市中心公共图书馆）；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里（这座市中心公共图书馆）', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         "why I enjoy it, and that's why I'd like to go back."}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'Where it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's a public library in the city centre of the city I live in now",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's a public library in the city centre of the city I live in "
+                                   'now',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "It's easy to get to because several buses stop right outside, "
+                                   "and it's near the main shopping street",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's a public library in the city centre of the city I live in "
+                              'now',
+                              "来源或举例：It's easy to get to because several buses stop right outside, "
+                              "and it's near the main shopping street"],
+                'hooks': [],
+                'zh': "正面回答：It's a public library in the city centre of the city I live in now → "
+                      "来源或举例：It's easy to get to because several buses stop right outside, and "
+                      "it's near the main shopping street",
+                'en': "It's a public library in the city centre of the city I live in now. It's "
+                      "easy to get to because several buses stop right outside, and it's near the "
+                      'main shopping street.',
+                'expandPatterns': None},
+               {'cue': 'How you knew it',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'A classmate told me about it when I said I needed a quiet place to '
+                          'study',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'A classmate told me about it when I said I needed a quiet '
+                                   'place to study',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'She goes there most weekends, so she gave me the address and '
+                                   'said I should try it',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：A classmate told me about it when I said I needed a quiet '
+                              'place to study',
+                              '来源或举例：She goes there most weekends, so she gave me the address and '
+                              'said I should try it'],
+                'hooks': [],
+                'zh': '正面回答：A classmate told me about it when I said I needed a quiet place to '
+                      'study → 来源或举例：She goes there most weekends, so she gave me the address and '
+                      'said I should try it',
+                'en': 'A classmate told me about it when I said I needed a quiet place to study. '
+                      'She goes there most weekends, so she gave me the address and said I should '
+                      'try it.',
+                'expandPatterns': None},
+               {'cue': 'What it looks like',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's a large, bright building with a big reading area and shelves of "
+                          'books',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's a large, bright building with a big reading area and "
+                                   'shelves of books',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "The windows are huge, so there's a lot of natural light, and "
+                                   'there are long tables where people can sit and work',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's a large, bright building with a big reading area and "
+                              'shelves of books',
+                              "来源或举例：The windows are huge, so there's a lot of natural light, and "
+                              'there are long tables where people can sit and work'],
+                'hooks': [],
+                'zh': "正面回答：It's a large, bright building with a big reading area and shelves of "
+                      "books → 来源或举例：The windows are huge, so there's a lot of natural light, and "
+                      'there are long tables where people can sit and work',
+                'en': "It's a large, bright building with a big reading area and shelves of books. "
+                      "The windows are huge, so there's a lot of natural light, and there are long "
+                      'tables where people can sit and work.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you enjoy visiting it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I enjoy visiting because I go at weekends to study or borrow books, and '
+                          "it's quieter than my room",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I enjoy visiting because I go at weekends to study or borrow '
+                                   "books, and it's quieter than my room",
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "At home there's always noise from the street or my neighbours, "
+                                   'but in the library everyone is quiet, so I can focus for hours',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I enjoy visiting because I go at weekends to study or borrow '
+                              "books, and it's quieter than my room",
+                              "原因：At home there's always noise from the street or my neighbours, "
+                              'but in the library everyone is quiet, so I can focus for hours'],
+                'hooks': [],
+                'zh': '正面回答：I enjoy visiting because I go at weekends to study or borrow books, '
+                      "and it's quieter than my room → 原因：At home there's always noise from the "
+                      'street or my neighbours, but in the library everyone is quiet, so I can '
+                      'focus for hours',
+                'en': 'I enjoy visiting because I go at weekends to study or borrow books, and '
+                      "it's quieter than my room. At home there's always noise from the street or "
+                      'my neighbours, but in the library everyone is quiet, so I can focus for '
+                      'hours.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It's a public library in the city centre of the city I live in "
+                            "now → 来源或举例：It's easy to get to because several buses stop right "
+                            "outside, and it's near the main shopping street",
+                    'cue': 'Where it is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：A classmate told me about it when I said I needed a quiet place '
+                            'to study → 来源或举例：She goes there most weekends, so she gave me the '
+                            'address and said I should try it',
+                    'cue': 'How you knew it'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：It's a large, bright building with a big reading area and "
+                            "shelves of books → 来源或举例：The windows are huge, so there's a lot of "
+                            'natural light, and there are long tables where people can sit and '
+                            'work',
+                    'cue': 'What it looks like'},
+                   {'label': '喜好',
+                    'line': '正面回答：I enjoy visiting because I go at weekends to study or borrow '
+                            "books, and it's quieter than my room → 原因：At home there's always "
+                            'noise from the street or my neighbours, but in the library everyone '
+                            'is quiet, so I can focus for hours',
+                    'cue': 'And explain why you enjoy visiting it'}]},
+ {'id': 12,
+  'title': '受欢迎的人',
+  'q': 'Describe a popular person you know',
+  'cuePoints': ['Who this person is',
+                'What kind of person he or she is',
+                'When you see him/her normally',
+                'And explain why you think this person is popular'],
+  'tag': '新增',
+  'recentCount': 7950,
+  'heatRank': 12,
+  'heatLevel': 'star3',
+  'materialId': 'sun',
+  'openingEn': "I'd like to talk about a popular person I know.",
+  'openingZh': '人缘好、常被同学找的人',
+  'sampleEn': "I'd like to talk about a popular person I know. This person is a classmate of mine, "
+              "and she's like a class representative, or someone who's very active in a club. I "
+              "got to know her through a club we both joined last year, and we've been in a few of "
+              "the same classes since then. She's really helpful and easy to talk to, and she "
+              'always remembers to include people who might otherwise be left out. If someone new '
+              "joins the group, she'll be the first to say hi and make them feel welcome. I "
+              'normally see her in class, after class, and at club meetings. During the week I '
+              'often run into her after lectures, when a few classmates stay behind to talk. At '
+              "club meetings she's usually there early, and she helps set things up. I think she's "
+              'popular because people often go to her for help or just to chat, and this happens '
+              "over time, not just once. She's reliable, so more and more people trust her and "
+              'enjoy being around her. I think so because this is how he/she usually is, not just '
+              "once. You can see it in the way he/she does things, and it doesn't feel like a show "
+              "for other people. Over time, that same quality keeps showing up, so it isn't a "
+              "lucky moment. I didn't come to this idea after only one day. That's why I think "
+              'this person is popular.',
+  'sampleZh': '人缘好、常被同学找的人；Who this person is（正面回答 → 来源或举例）；What kind of person he or she is（正面回答 '
+              '→ 来源或举例）；When you see him/her normally（正面回答 → 来源或举例）；And explain why you think this '
+              'person is popular（正面回答 → '
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这个人受欢迎',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这个人受欢迎',
+  'materialHint': '',
+  'directionId': 'group-G',
+  'directionName': '人缘好、常被同学找的人',
+  'directionGroup': '人物',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-G',
+  'spiritNum': 7,
+  'spiritName': '为什么觉得是这样（判断，不是心情）',
+  'spiritNote': '第7类',
+  'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
+                    '从他做事的方式能看出来，不像做给别人看',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '所以我才觉得这个人受欢迎'],
+  'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
+              "the way he/she does things, and it doesn't feel like a show for other people. Over "
+              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
+              "to this idea after only one day. That's why I think this person is popular.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这个人受欢迎',
+  'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '所以我才觉得这个人受欢迎', 'en': ''},
+                  {'id': 'spirit-7-en',
+                   'zh': '口说英文',
+                   'en': 'I think so because this is how he/she usually is, not just once. You can '
+                         "see it in the way he/she does things, and it doesn't feel like a show "
+                         'for other people. Over time, that same quality keeps showing up, so it '
+                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         "That's why I think this person is popular."}],
+  'gainEn': '',
+  'feelIds': ['spirit-7'],
+  'cueSteps': [{'cue': 'Who this person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "This person is a classmate of mine, and she's like a class "
+                          "representative, or someone who's very active in a club",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "This person is a classmate of mine, and she's like a class "
+                                   "representative, or someone who's very active in a club",
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I got to know her through a club we both joined last year, and '
+                                   "we've been in a few of the same classes since then",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：This person is a classmate of mine, and she's like a class "
+                              "representative, or someone who's very active in a club",
+                              '来源或举例：I got to know her through a club we both joined last year, '
+                              "and we've been in a few of the same classes since then"],
+                'hooks': [],
+                'zh': "正面回答：This person is a classmate of mine, and she's like a class "
+                      "representative, or someone who's very active in a club → 来源或举例：I got to "
+                      "know her through a club we both joined last year, and we've been in a few "
+                      'of the same classes since then',
+                'en': "This person is a classmate of mine, and she's like a class representative, "
+                      "or someone who's very active in a club. I got to know her through a club we "
+                      "both joined last year, and we've been in a few of the same classes since "
+                      'then.',
+                'expandPatterns': None},
+               {'cue': 'What kind of person he or she is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "She's really helpful and easy to talk to, and she always remembers to "
+                          'include people who might otherwise be left out',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "She's really helpful and easy to talk to, and she always "
+                                   'remembers to include people who might otherwise be left out',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "If someone new joins the group, she'll be the first to say hi "
+                                   'and make them feel welcome',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：She's really helpful and easy to talk to, and she always "
+                              'remembers to include people who might otherwise be left out',
+                              "来源或举例：If someone new joins the group, she'll be the first to say hi "
+                              'and make them feel welcome'],
+                'hooks': [],
+                'zh': "正面回答：She's really helpful and easy to talk to, and she always remembers to "
+                      'include people who might otherwise be left out → 来源或举例：If someone new joins '
+                      "the group, she'll be the first to say hi and make them feel welcome",
+                'en': "She's really helpful and easy to talk to, and she always remembers to "
+                      'include people who might otherwise be left out. If someone new joins the '
+                      "group, she'll be the first to say hi and make them feel welcome.",
+                'expandPatterns': None},
+               {'cue': 'When you see him/her normally',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I normally see her in class, after class, and at club meetings',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I normally see her in class, after class, and at club meetings',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'During the week I often run into her after lectures, when a '
+                                   "few classmates stay behind to talk. At club meetings she's "
+                                   'usually there early, and she helps set things up',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I normally see her in class, after class, and at club meetings',
+                              '来源或举例：During the week I often run into her after lectures, when a '
+                              "few classmates stay behind to talk. At club meetings she's usually "
+                              'there early, and she helps set things up'],
+                'hooks': [],
+                'zh': '正面回答：I normally see her in class, after class, and at club meetings → '
+                      '来源或举例：During the week I often run into her after lectures, when a few '
+                      "classmates stay behind to talk. At club meetings she's usually there early, "
+                      'and she helps set things up',
+                'en': 'I normally see her in class, after class, and at club meetings. During the '
+                      'week I often run into her after lectures, when a few classmates stay behind '
+                      "to talk. At club meetings she's usually there early, and she helps set "
+                      'things up.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you think this person is popular',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I think she's popular because people often go to her for help or just "
+                          'to chat, and this happens over time, not just once',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I think she's popular because people often go to her for help "
+                                   'or just to chat, and this happens over time, not just once',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "She's reliable, so more and more people trust her and enjoy "
+                                   'being around her',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I think she's popular because people often go to her for help "
+                              'or just to chat, and this happens over time, not just once',
+                              "原因：She's reliable, so more and more people trust her and enjoy "
+                              'being around her'],
+                'hooks': [],
+                'zh': "正面回答：I think she's popular because people often go to her for help or just "
+                      "to chat, and this happens over time, not just once → 原因：She's reliable, so "
+                      'more and more people trust her and enjoy being around her',
+                'en': "I think she's popular because people often go to her for help or just to "
+                      "chat, and this happens over time, not just once. She's reliable, so more "
+                      'and more people trust her and enjoy being around her.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：This person is a classmate of mine, and she's like a class "
+                            "representative, or someone who's very active in a club → 来源或举例：I got "
+                            "to know her through a club we both joined last year, and we've been "
+                            'in a few of the same classes since then',
+                    'cue': 'Who this person is'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：She's really helpful and easy to talk to, and she always "
+                            'remembers to include people who might otherwise be left out → '
+                            "来源或举例：If someone new joins the group, she'll be the first to say hi "
+                            'and make them feel welcome',
+                    'cue': 'What kind of person he or she is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I normally see her in class, after class, and at club meetings → '
+                            '来源或举例：During the week I often run into her after lectures, when a few '
+                            "classmates stay behind to talk. At club meetings she's usually there "
+                            'early, and she helps set things up',
+                    'cue': 'When you see him/her normally'},
+                   {'label': '观点',
+                    'line': "正面回答：I think she's popular because people often go to her for help or "
+                            "just to chat, and this happens over time, not just once → 原因：She's "
+                            'reliable, so more and more people trust her and enjoy being around '
+                            'her',
+                    'cue': 'And explain why you think this person is popular'}]},
+ {'id': 13,
+  'title': '不喜欢的短途旅行',
+  'q': 'Describe a short trip you often take but do not like',
+  'cuePoints': ['Where you go',
+                'When you go there',
+                'Why you go there',
+                'And explain why you do not like the trip'],
+  'tag': '新增',
+  'recentCount': 7900,
+  'heatRank': 13,
+  'heatLevel': 'star3',
+  'materialId': 'tianchi',
+  'openingEn': "I'd like to talk about a short trip I often take but do not like.",
+  'openingZh': '周六坐火车约两小时去看爷爷奶奶',
+  'sampleEn': "I'd like to talk about a short trip I often take but do not like. I go to a nearby "
+              "town to visit my grandparents. It's about one and a half to two hours by train, so "
+              "it's a trip out of the city, not my daily commute. I usually go on weekends, mostly "
+              'on Saturday mornings, and I leave around seven or eight. I leave early so I can get '
+              'there before lunch. If my family asks me to come more often, I may go twice a '
+              "month. I go because my family wants me to visit my grandparents. It's not because I "
+              "want a trip for fun, and I wouldn't pick it myself. They just expect me to show up "
+              "and spend some time with them, so I go along with it. I don't like the trip because "
+              'the train is crowded, slow and boring. I often have to stand, and the ride feels '
+              "really long because there's nothing to look at. I just feel tired by the time I get "
+              "there. I'm often bored, and I wouldn't really want to do this again. I keep looking "
+              "at the time, and it feels like it's going on forever, even when it isn't actually "
+              "that long. I start thinking about other things I'd rather do, and I just want it to "
+              "be over. Afterwards I usually feel it wasn't worth my time. That's why I don't "
+              'really like it.',
+  'sampleZh': '周六坐火车约两小时去看爷爷奶奶；Where you go（正面回答 → 来源或举例）；When you go there（正面回答 → 来源或举例）；Why you '
+              'go there（正面回答 → 原因）；And explain why you do not like the trip（正面回答 → '
+              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'materialHint': '',
+  'directionId': 'group-D',
+  'directionName': '周六坐火车约两小时去看爷爷奶奶',
+  'directionGroup': '居住日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-D',
+  'spiritNum': 5,
+  'spiritName': '无聊、失望、不想再来',
+  'spiritNote': '第5类',
+  'spiritZhSteps': ['觉得无聊，不想再来一次', '老看时间，感觉没完没了，其实时间并没有那么长', '满脑子想做别的，只想快点结束', '事后也觉得不值，所以不喜欢'],
+  'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep looking at the "
+              "time, and it feels like it's going on forever, even when it isn't actually that "
+              "long. I start thinking about other things I'd rather do, and I just want it to be "
+              "over. Afterwards I usually feel it wasn't worth my time. That's why I don't really "
+              'like it.',
+  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'spiritItems': [{'id': 'spirit-5', 'zh': '觉得无聊，不想再来一次', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '事后也觉得不值，所以不喜欢', 'en': ''},
+                  {'id': 'spirit-5-en',
+                   'zh': '口说英文',
+                   'en': "I'm often bored, and I wouldn't really want to do this again. I keep "
+                         "looking at the time, and it feels like it's going on forever, even when "
+                         "it isn't actually that long. I start thinking about other things I'd "
+                         'rather do, and I just want it to be over. Afterwards I usually feel it '
+                         "wasn't worth my time. That's why I don't really like it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-5'],
+  'cueSteps': [{'cue': 'Where you go',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I go to a nearby town to visit my grandparents',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I go to a nearby town to visit my grandparents',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "It's about one and a half to two hours by train, so it's a "
+                                   'trip out of the city, not my daily commute',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I go to a nearby town to visit my grandparents',
+                              "来源或举例：It's about one and a half to two hours by train, so it's a "
+                              'trip out of the city, not my daily commute'],
+                'hooks': [],
+                'zh': "正面回答：I go to a nearby town to visit my grandparents → 来源或举例：It's about one "
+                      "and a half to two hours by train, so it's a trip out of the city, not my "
+                      'daily commute',
+                'en': "I go to a nearby town to visit my grandparents. It's about one and a half "
+                      "to two hours by train, so it's a trip out of the city, not my daily "
+                      'commute.',
+                'expandPatterns': None},
+               {'cue': 'When you go there',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I usually go on weekends, mostly on Saturday mornings, and I leave '
+                          'around seven or eight',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I usually go on weekends, mostly on Saturday mornings, and I '
+                                   'leave around seven or eight',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I leave early so I can get there before lunch. If my family '
+                                   'asks me to come more often, I may go twice a month',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I usually go on weekends, mostly on Saturday mornings, and I '
+                              'leave around seven or eight',
+                              '来源或举例：I leave early so I can get there before lunch. If my family '
+                              'asks me to come more often, I may go twice a month'],
+                'hooks': [],
+                'zh': '正面回答：I usually go on weekends, mostly on Saturday mornings, and I leave '
+                      'around seven or eight → 来源或举例：I leave early so I can get there before '
+                      'lunch. If my family asks me to come more often, I may go twice a month',
+                'en': 'I usually go on weekends, mostly on Saturday mornings, and I leave around '
+                      'seven or eight. I leave early so I can get there before lunch. If my family '
+                      'asks me to come more often, I may go twice a month.',
+                'expandPatterns': None},
+               {'cue': 'Why you go there',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I go because my family wants me to visit my grandparents',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I go because my family wants me to visit my grandparents',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "It's not because I want a trip for fun, and I wouldn't pick it "
+                                   'myself. They just expect me to show up and spend some time '
+                                   'with them, so I go along with it',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I go because my family wants me to visit my grandparents',
+                              "原因：It's not because I want a trip for fun, and I wouldn't pick it "
+                              'myself. They just expect me to show up and spend some time with '
+                              'them, so I go along with it'],
+                'hooks': [],
+                'zh': "正面回答：I go because my family wants me to visit my grandparents → 原因：It's not "
+                      "because I want a trip for fun, and I wouldn't pick it myself. They just "
+                      'expect me to show up and spend some time with them, so I go along with it',
+                'en': "I go because my family wants me to visit my grandparents. It's not because "
+                      "I want a trip for fun, and I wouldn't pick it myself. They just expect me "
+                      'to show up and spend some time with them, so I go along with it.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you do not like the trip',
+                'label': '喜好',
+                'role': '',
+                'lineEn': "I don't like the trip because the train is crowded, slow and boring",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I don't like the trip because the train is crowded, slow and "
+                                   'boring',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'I often have to stand, and the ride feels really long because '
+                                   "there's nothing to look at. I just feel tired by the time I "
+                                   'get there',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I don't like the trip because the train is crowded, slow and "
+                              'boring',
+                              '原因：I often have to stand, and the ride feels really long because '
+                              "there's nothing to look at. I just feel tired by the time I get "
+                              'there'],
+                'hooks': [],
+                'zh': "正面回答：I don't like the trip because the train is crowded, slow and boring → "
+                      "原因：I often have to stand, and the ride feels really long because there's "
+                      'nothing to look at. I just feel tired by the time I get there',
+                'en': "I don't like the trip because the train is crowded, slow and boring. I "
+                      "often have to stand, and the ride feels really long because there's nothing "
+                      'to look at. I just feel tired by the time I get there.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：I go to a nearby town to visit my grandparents → 来源或举例：It's "
+                            "about one and a half to two hours by train, so it's a trip out of the "
+                            'city, not my daily commute',
+                    'cue': 'Where you go'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I usually go on weekends, mostly on Saturday mornings, and I '
+                            'leave around seven or eight → 来源或举例：I leave early so I can get there '
+                            'before lunch. If my family asks me to come more often, I may go twice '
+                            'a month',
+                    'cue': 'When you go there'},
+                   {'label': '观点',
+                    'line': '正面回答：I go because my family wants me to visit my grandparents → '
+                            "原因：It's not because I want a trip for fun, and I wouldn't pick it "
+                            'myself. They just expect me to show up and spend some time with them, '
+                            'so I go along with it',
+                    'cue': 'Why you go there'},
+                   {'label': '喜好',
+                    'line': "正面回答：I don't like the trip because the train is crowded, slow and "
+                            'boring → 原因：I often have to stand, and the ride feels really long '
+                            "because there's nothing to look at. I just feel tired by the time I "
+                            'get there',
+                    'cue': 'And explain why you do not like the trip'}]},
+ {'id': 14,
+  'title': '表现出色的运动员',
+  'q': 'Describe a successful sportsperson you admire',
+  'cuePoints': ['Who he/she is',
+                'What you know about him/her',
+                'What he/she is like in real life',
+                'What achievement he/she has made',
+                'And explain why you admire him/her'],
+  'tag': '新增',
+  'recentCount': 7850,
+  'heatRank': 14,
+  'heatLevel': 'star3',
+  'materialId': 'sun',
+  'openingEn': "I'd like to talk about an athlete I admire.",
+  'openingZh': '自己真正了解的一位运动员',
+  'sampleEn': "I'd like to talk about an athlete I admire. He's a well-known player in a sport I "
+              "follow, and I often watch his matches on TV or online. I don't know him personally, "
+              "but I've seen many of his games and some interviews. I know quite a bit about his "
+              "career because I've followed some of his matches and interviews over the years. For "
+              "example, I've read reports about his training routine and how he prepares for big "
+              'games. From interviews and public reports, he seems calm and hard-working, and he '
+              "doesn't show off. I've never met him, so I only know this from interviews and what "
+              "reporters write. He has won a major title in his sport, and he's also known for a "
+              'record that stood for a long time. I remember a well-known match where he played '
+              'really well under pressure, and that result is still talked about. I admire him '
+              'because of the training he puts in and the way he deals with pressure. He stays '
+              "calm even when things go wrong, and that's something I find really impressive. I "
+              "really admire him/her, and I'm grateful for what he/she did for me. When I think "
+              'about this person, I feel I was lucky to meet him/her, not just because of one '
+              'moment, but because of the way he/she treats people. I still look up to him/her, '
+              "and I often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'sampleZh': '自己真正了解的一位运动员；Who he/she is（正面回答 → 来源或举例）；What you know about him/her（正面回答 → '
+              '来源或举例）；What he/she is like in real life（正面回答 → 来源或举例）；What achievement he/she has '
+              'made（正面回答 → 来源或举例）；And explain why you admire him/her（正面回答 → '
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'materialHint': '',
+  'directionId': 'group-G',
+  'directionName': '自己真正了解的一位运动员',
+  'directionGroup': '人物',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-G',
+  'spiritNum': 2,
+  'spiritName': '佩服、感激、有好感',
+  'spiritNote': '第2类',
+  'spiritZhSteps': ['佩服他，也感激他对我的帮助',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
+                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '这就是我对他的感觉'],
+  'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
+              'about this person, I feel I was lucky to meet him/her, not just because of one '
+              'moment, but because of the way he/she treats people. I still look up to him/her, '
+              "and I often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
+                  {'id': 'spirit-2-en',
+                   'zh': '口说英文',
+                   'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
+                         'When I think about this person, I feel I was lucky to meet him/her, not '
+                         'just because of one moment, but because of the way he/she treats people. '
+                         'I still look up to him/her, and I often remember the things I learned '
+                         "from this person. That's how I feel about him/her."}],
+  'gainEn': '',
+  'feelIds': ['spirit-2'],
+  'cueSteps': [{'cue': 'Who he/she is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "He's a well-known player in a sport I follow, and I often watch his "
+                          'matches on TV or online',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "He's a well-known player in a sport I follow, and I often "
+                                   'watch his matches on TV or online',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I don't know him personally, but I've seen many of his games "
+                                   'and some interviews',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：He's a well-known player in a sport I follow, and I often "
+                              'watch his matches on TV or online',
+                              "来源或举例：I don't know him personally, but I've seen many of his games "
+                              'and some interviews'],
+                'hooks': [],
+                'zh': "正面回答：He's a well-known player in a sport I follow, and I often watch his "
+                      "matches on TV or online → 来源或举例：I don't know him personally, but I've seen "
+                      'many of his games and some interviews',
+                'en': "He's a well-known player in a sport I follow, and I often watch his matches "
+                      "on TV or online. I don't know him personally, but I've seen many of his "
+                      'games and some interviews.',
+                'expandPatterns': None},
+               {'cue': 'What you know about him/her',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "I know quite a bit about his career because I've followed some of his "
+                          'matches and interviews over the years',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I know quite a bit about his career because I've followed some "
+                                   'of his matches and interviews over the years',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "For example, I've read reports about his training routine and "
+                                   'how he prepares for big games',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I know quite a bit about his career because I've followed some "
+                              'of his matches and interviews over the years',
+                              "来源或举例：For example, I've read reports about his training routine and "
+                              'how he prepares for big games'],
+                'hooks': [],
+                'zh': "正面回答：I know quite a bit about his career because I've followed some of his "
+                      "matches and interviews over the years → 来源或举例：For example, I've read "
+                      'reports about his training routine and how he prepares for big games',
+                'en': "I know quite a bit about his career because I've followed some of his "
+                      "matches and interviews over the years. For example, I've read reports about "
+                      'his training routine and how he prepares for big games.',
+                'expandPatterns': None},
+               {'cue': 'What he/she is like in real life',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'From interviews and public reports, he seems calm and hard-working, and '
+                          "he doesn't show off",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'From interviews and public reports, he seems calm and '
+                                   "hard-working, and he doesn't show off",
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I've never met him, so I only know this from interviews and "
+                                   'what reporters write',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：From interviews and public reports, he seems calm and '
+                              "hard-working, and he doesn't show off",
+                              "来源或举例：I've never met him, so I only know this from interviews and "
+                              'what reporters write'],
+                'hooks': [],
+                'zh': '正面回答：From interviews and public reports, he seems calm and hard-working, '
+                      "and he doesn't show off → 来源或举例：I've never met him, so I only know this "
+                      'from interviews and what reporters write',
+                'en': 'From interviews and public reports, he seems calm and hard-working, and he '
+                      "doesn't show off. I've never met him, so I only know this from interviews "
+                      'and what reporters write.',
+                'expandPatterns': None},
+               {'cue': 'What achievement he/she has made',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "He has won a major title in his sport, and he's also known for a record "
+                          'that stood for a long time',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "He has won a major title in his sport, and he's also known for "
+                                   'a record that stood for a long time',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I remember a well-known match where he played really well '
+                                   'under pressure, and that result is still talked about',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：He has won a major title in his sport, and he's also known for "
+                              'a record that stood for a long time',
+                              '来源或举例：I remember a well-known match where he played really well '
+                              'under pressure, and that result is still talked about'],
+                'hooks': [],
+                'zh': "正面回答：He has won a major title in his sport, and he's also known for a "
+                      'record that stood for a long time → 来源或举例：I remember a well-known match '
+                      'where he played really well under pressure, and that result is still talked '
+                      'about',
+                'en': "He has won a major title in his sport, and he's also known for a record "
+                      'that stood for a long time. I remember a well-known match where he played '
+                      'really well under pressure, and that result is still talked about.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you admire him/her',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I admire him because of the training he puts in and the way he deals '
+                          'with pressure',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I admire him because of the training he puts in and the way he '
+                                   'deals with pressure',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "He stays calm even when things go wrong, and that's something "
+                                   'I find really impressive',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I admire him because of the training he puts in and the way he '
+                              'deals with pressure',
+                              "原因：He stays calm even when things go wrong, and that's something I "
+                              'find really impressive'],
+                'hooks': [],
+                'zh': '正面回答：I admire him because of the training he puts in and the way he deals '
+                      "with pressure → 原因：He stays calm even when things go wrong, and that's "
+                      'something I find really impressive',
+                'en': 'I admire him because of the training he puts in and the way he deals with '
+                      "pressure. He stays calm even when things go wrong, and that's something I "
+                      'find really impressive.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：He's a well-known player in a sport I follow, and I often watch "
+                            "his matches on TV or online → 来源或举例：I don't know him personally, but "
+                            "I've seen many of his games and some interviews",
+                    'cue': 'Who he/she is'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：I know quite a bit about his career because I've followed some "
+                            'of his matches and interviews over the years → 来源或举例：For example, '
+                            "I've read reports about his training routine and how he prepares for "
+                            'big games',
+                    'cue': 'What you know about him/her'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：From interviews and public reports, he seems calm and '
+                            "hard-working, and he doesn't show off → 来源或举例：I've never met him, so "
+                            'I only know this from interviews and what reporters write',
+                    'cue': 'What he/she is like in real life'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：He has won a major title in his sport, and he's also known for a "
+                            'record that stood for a long time → 来源或举例：I remember a well-known '
+                            'match where he played really well under pressure, and that result is '
+                            'still talked about',
+                    'cue': 'What achievement he/she has made'},
+                   {'label': '喜好',
+                    'line': '正面回答：I admire him because of the training he puts in and the way he '
+                            'deals with pressure → 原因：He stays calm even when things go wrong, and '
+                            "that's something I find really impressive",
+                    'cue': 'And explain why you admire him/her'}]},
+ {'id': 15,
+  'title': '不喜欢的电影',
+  'q': 'Describe a movie you did not enjoy',
+  'cuePoints': ['When you watched it',
+                'Where you watched it',
+                'What it was about',
+                'And explain why don’t like it'],
+  'tag': '新增',
+  'recentCount': 7800,
+  'heatRank': 15,
+  'heatLevel': 'star3',
+  'materialId': 'movie',
+  'openingEn': "I'd like to talk about a film I don't like.",
+  'openingZh': '节奏慢、情节跟不上的电影',
+  'sampleEn': "I'd like to talk about a film I don't like. I watched it one evening last year, "
+              'during a holiday. It was a quiet night and I had some free time, so I decided to '
+              'put on a film. I just wanted something easy to watch before bed. I watched it at '
+              'home on a screen. I sat on the sofa with a blanket and watched it on my laptop. '
+              'Nobody else was in the room, so I had it all to myself. It was a long film that was '
+              'supposed to be a story about people in a new place, but the plot was slow and hard '
+              'to follow. The story moved very slowly, and I often lost track of what was '
+              "happening. A few times I had to go back and check what I'd missed. I don't like it "
+              "because it felt long and boring, and I kept looking at the time. I wouldn't want to "
+              "watch it again, and by the end I felt it wasn't worth the time. I was just glad "
+              "when it finished. I'm often bored, and I wouldn't really want to do this again. I "
+              "keep looking at the time, and it feels like it's going on forever, even when it "
+              "isn't actually that long. I start thinking about other things I'd rather do, and I "
+              "just want it to be over. Afterwards I usually feel it wasn't worth my time. That's "
+              "why I don't really like it.",
+  'sampleZh': '节奏慢、情节跟不上的电影；When you watched it（正面回答 → 来源或举例）；Where you watched it（正面回答 → '
+              '来源或举例）；What it was about（正面回答 → 来源或举例）；And explain why don’t like it（正面回答 → '
+              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'materialHint': '',
+  'directionId': 'group-I',
+  'directionName': '节奏慢、情节跟不上的电影',
+  'directionGroup': '书影音',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-I',
+  'spiritNum': 5,
+  'spiritName': '无聊、失望、不想再来',
+  'spiritNote': '第5类',
+  'spiritZhSteps': ['觉得无聊，不想再来一次', '老看时间，感觉没完没了，其实时间并没有那么长', '满脑子想做别的，只想快点结束', '事后也觉得不值，所以不喜欢'],
+  'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep looking at the "
+              "time, and it feels like it's going on forever, even when it isn't actually that "
+              "long. I start thinking about other things I'd rather do, and I just want it to be "
+              "over. Afterwards I usually feel it wasn't worth my time. That's why I don't really "
+              'like it.',
+  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'spiritItems': [{'id': 'spirit-5', 'zh': '觉得无聊，不想再来一次', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '事后也觉得不值，所以不喜欢', 'en': ''},
+                  {'id': 'spirit-5-en',
+                   'zh': '口说英文',
+                   'en': "I'm often bored, and I wouldn't really want to do this again. I keep "
+                         "looking at the time, and it feels like it's going on forever, even when "
+                         "it isn't actually that long. I start thinking about other things I'd "
+                         'rather do, and I just want it to be over. Afterwards I usually feel it '
+                         "wasn't worth my time. That's why I don't really like it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-5'],
+  'cueSteps': [{'cue': 'When you watched it',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I watched it one evening last year, during a holiday',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I watched it one evening last year, during a holiday',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'It was a quiet night and I had some free time, so I decided to '
+                                   'put on a film. I just wanted something easy to watch before '
+                                   'bed',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I watched it one evening last year, during a holiday',
+                              '来源或举例：It was a quiet night and I had some free time, so I decided '
+                              'to put on a film. I just wanted something easy to watch before bed'],
+                'hooks': [],
+                'zh': '正面回答：I watched it one evening last year, during a holiday → 来源或举例：It was a '
+                      'quiet night and I had some free time, so I decided to put on a film. I just '
+                      'wanted something easy to watch before bed',
+                'en': 'I watched it one evening last year, during a holiday. It was a quiet night '
+                      'and I had some free time, so I decided to put on a film. I just wanted '
+                      'something easy to watch before bed.',
+                'expandPatterns': None},
+               {'cue': 'Where you watched it',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I watched it at home on a screen',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'I watched it at home on a screen', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I sat on the sofa with a blanket and watched it on my laptop. '
+                                   'Nobody else was in the room, so I had it all to myself',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I watched it at home on a screen',
+                              '来源或举例：I sat on the sofa with a blanket and watched it on my laptop. '
+                              'Nobody else was in the room, so I had it all to myself'],
+                'hooks': [],
+                'zh': '正面回答：I watched it at home on a screen → 来源或举例：I sat on the sofa with a '
+                      'blanket and watched it on my laptop. Nobody else was in the room, so I had '
+                      'it all to myself',
+                'en': 'I watched it at home on a screen. I sat on the sofa with a blanket and '
+                      'watched it on my laptop. Nobody else was in the room, so I had it all to '
+                      'myself.',
+                'expandPatterns': None},
+               {'cue': 'What it was about',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was a long film that was supposed to be a story about people in a '
+                          'new place, but the plot was slow and hard to follow',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was a long film that was supposed to be a story about '
+                                   'people in a new place, but the plot was slow and hard to '
+                                   'follow',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'The story moved very slowly, and I often lost track of what '
+                                   "was happening. A few times I had to go back and check what I'd "
+                                   'missed',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was a long film that was supposed to be a story about '
+                              'people in a new place, but the plot was slow and hard to follow',
+                              '来源或举例：The story moved very slowly, and I often lost track of what '
+                              "was happening. A few times I had to go back and check what I'd "
+                              'missed'],
+                'hooks': [],
+                'zh': '正面回答：It was a long film that was supposed to be a story about people in a '
+                      'new place, but the plot was slow and hard to follow → 来源或举例：The story moved '
+                      'very slowly, and I often lost track of what was happening. A few times I '
+                      "had to go back and check what I'd missed",
+                'en': 'It was a long film that was supposed to be a story about people in a new '
+                      'place, but the plot was slow and hard to follow. The story moved very '
+                      'slowly, and I often lost track of what was happening. A few times I had to '
+                      "go back and check what I'd missed.",
+                'expandPatterns': None},
+               {'cue': 'And explain why don’t like it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': "I don't like it because it felt long and boring, and I kept looking at "
+                          'the time',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I don't like it because it felt long and boring, and I kept "
+                                   'looking at the time',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I wouldn't want to watch it again, and by the end I felt it "
+                                   "wasn't worth the time. I was just glad when it finished",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I don't like it because it felt long and boring, and I kept "
+                              'looking at the time',
+                              "原因：I wouldn't want to watch it again, and by the end I felt it "
+                              "wasn't worth the time. I was just glad when it finished"],
+                'hooks': [],
+                'zh': "正面回答：I don't like it because it felt long and boring, and I kept looking at "
+                      "the time → 原因：I wouldn't want to watch it again, and by the end I felt it "
+                      "wasn't worth the time. I was just glad when it finished",
+                'en': "I don't like it because it felt long and boring, and I kept looking at the "
+                      "time. I wouldn't want to watch it again, and by the end I felt it wasn't "
+                      'worth the time. I was just glad when it finished.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：I watched it one evening last year, during a holiday → 来源或举例：It '
+                            'was a quiet night and I had some free time, so I decided to put on a '
+                            'film. I just wanted something easy to watch before bed',
+                    'cue': 'When you watched it'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I watched it at home on a screen → 来源或举例：I sat on the sofa with '
+                            'a blanket and watched it on my laptop. Nobody else was in the room, '
+                            'so I had it all to myself',
+                    'cue': 'Where you watched it'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：It was a long film that was supposed to be a story about people '
+                            'in a new place, but the plot was slow and hard to follow → 来源或举例：The '
+                            'story moved very slowly, and I often lost track of what was '
+                            "happening. A few times I had to go back and check what I'd missed",
+                    'cue': 'What it was about'},
+                   {'label': '喜好',
+                    'line': "正面回答：I don't like it because it felt long and boring, and I kept "
+                            "looking at the time → 原因：I wouldn't want to watch it again, and by "
+                            "the end I felt it wasn't worth the time. I was just glad when it "
+                            'finished',
+                    'cue': 'And explain why don’t like it'}]},
+ {'id': 16,
+  'title': '教你技能的人',
+  'q': 'Describe a person who taught you a skill',
+  'cuePoints': ['Who this person was',
+                'What the skill was',
+                'How you learned it',
+                'And explain how you felt about this person'],
+  'tag': '新增',
+  'recentCount': 7750,
+  'heatRank': 16,
+  'heatLevel': 'star3',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about a person who taught me a new skill.",
+  'openingZh': '课上的老师：先示范，再带练',
+  'sampleEn': "I'd like to talk about a person who taught me a new skill. The person was one of my "
+              'teachers this term. She teaches one of my courses, and I see her twice a week. The '
+              'skill was how to make a clear slide for a short presentation. We had to prepare a '
+              'slide for a group talk, so she showed us a simple layout. She showed the steps '
+              'first, then we practised in class, and I tried it again after class. First she '
+              'demonstrated on the screen, then we made one slide, and after that I made another '
+              'one at home. I felt a lot of respect for her because she was patient and explained '
+              "things clearly. I'm thankful she went step by step, and I still use that layout "
+              "now. I really admire him/her, and I'm grateful for what he/she did for me. When I "
+              'think about this person, I feel I was lucky to meet him/her, not just because of '
+              'one moment, but because of the way he/she treats people. I still look up to '
+              "him/her, and I often remember the things I learned from this person. That's how I "
+              'feel about him/her. After that, I felt I could handle this kind of thing a bit '
+              'better. I became more careful, and I also learned to deal with it instead of just '
+              "getting stuck. That's what I got from this experience.",
+  'sampleZh': '课上的老师：先示范，再带练；Who this person was（正面回答 → 来源或举例）；What the skill was（正面回答 → '
+              '来源或举例）；How you learned it（正面回答 → 时间线+行为描述）；And explain how you felt about this '
+              'person（正面回答 → '
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉；可选收获一句',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'materialHint': '',
+  'directionId': 'group-C',
+  'directionName': '课上的老师：先示范，再带练',
+  'directionGroup': '学习日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-C',
+  'spiritNum': 2,
+  'spiritName': '佩服、感激、有好感',
+  'spiritNote': '第2类',
+  'spiritZhSteps': ['佩服他，也感激他对我的帮助',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
+                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '这就是我对他的感觉'],
+  'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
+              'about this person, I feel I was lucky to meet him/her, not just because of one '
+              'moment, but because of the way he/she treats people. I still look up to him/her, '
+              "and I often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
+                  {'id': 'spirit-2-en',
+                   'zh': '口说英文',
+                   'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
+                         'When I think about this person, I feel I was lucky to meet him/her, not '
+                         'just because of one moment, but because of the way he/she treats people. '
+                         'I still look up to him/her, and I often remember the things I learned '
+                         "from this person. That's how I feel about him/her."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-2'],
+  'cueSteps': [{'cue': 'Who this person was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The person was one of my teachers this term',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The person was one of my teachers this term',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'She teaches one of my courses, and I see her twice a week',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The person was one of my teachers this term',
+                              '来源或举例：She teaches one of my courses, and I see her twice a week'],
+                'hooks': [],
+                'zh': '正面回答：The person was one of my teachers this term → 来源或举例：She teaches one of '
+                      'my courses, and I see her twice a week',
+                'en': 'The person was one of my teachers this term. She teaches one of my courses, '
+                      'and I see her twice a week.',
+                'expandPatterns': None},
+               {'cue': 'What the skill was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The skill was how to make a clear slide for a short presentation',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The skill was how to make a clear slide for a short '
+                                   'presentation',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'We had to prepare a slide for a group talk, so she showed us a '
+                                   'simple layout',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The skill was how to make a clear slide for a short '
+                              'presentation',
+                              '来源或举例：We had to prepare a slide for a group talk, so she showed us '
+                              'a simple layout'],
+                'hooks': [],
+                'zh': '正面回答：The skill was how to make a clear slide for a short presentation → '
+                      '来源或举例：We had to prepare a slide for a group talk, so she showed us a simple '
+                      'layout',
+                'en': 'The skill was how to make a clear slide for a short presentation. We had to '
+                      'prepare a slide for a group talk, so she showed us a simple layout.',
+                'expandPatterns': None},
+               {'cue': 'How you learned it',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'She showed the steps first, then we practised in class, and I tried it '
+                          'again after class',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'She showed the steps first, then we practised in class, and I '
+                                   'tried it again after class',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'First she demonstrated on the screen, then we made one slide, '
+                                   'and after that I made another one at home',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She showed the steps first, then we practised in class, and I '
+                              'tried it again after class',
+                              '时间线+行为描述：First she demonstrated on the screen, then we made one '
+                              'slide, and after that I made another one at home'],
+                'hooks': [],
+                'zh': '正面回答：She showed the steps first, then we practised in class, and I tried it '
+                      'again after class → 时间线+行为描述：First she demonstrated on the screen, then we '
+                      'made one slide, and after that I made another one at home',
+                'en': 'She showed the steps first, then we practised in class, and I tried it '
+                      'again after class. First she demonstrated on the screen, then we made one '
+                      'slide, and after that I made another one at home.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you felt about this person',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I felt a lot of respect for her because she was patient and explained '
+                          'things clearly',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I felt a lot of respect for her because she was patient and '
+                                   'explained things clearly',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I'm thankful she went step by step, and I still use that "
+                                   'layout now',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I felt a lot of respect for her because she was patient and '
+                              'explained things clearly',
+                              "原因：I'm thankful she went step by step, and I still use that layout "
+                              'now'],
+                'hooks': [],
+                'zh': '正面回答：I felt a lot of respect for her because she was patient and explained '
+                      "things clearly → 原因：I'm thankful she went step by step, and I still use "
+                      'that layout now',
+                'en': 'I felt a lot of respect for her because she was patient and explained '
+                      "things clearly. I'm thankful she went step by step, and I still use that "
+                      'layout now.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：The person was one of my teachers this term → 来源或举例：She teaches '
+                            'one of my courses, and I see her twice a week',
+                    'cue': 'Who this person was'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：The skill was how to make a clear slide for a short presentation '
+                            '→ 来源或举例：We had to prepare a slide for a group talk, so she showed us '
+                            'a simple layout',
+                    'cue': 'What the skill was'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：She showed the steps first, then we practised in class, and I '
+                            'tried it again after class → 时间线+行为描述：First she demonstrated on the '
+                            'screen, then we made one slide, and after that I made another one at '
+                            'home',
+                    'cue': 'How you learned it'},
+                   {'label': '喜好',
+                    'line': '正面回答：I felt a lot of respect for her because she was patient and '
+                            "explained things clearly → 原因：I'm thankful she went step by step, and "
+                            'I still use that layout now',
+                    'cue': 'And explain how you felt about this person'}]},
+ {'id': 17,
+  'title': '学习并喜欢历史的人',
+  'q': 'Describe a person who studies history and loves it',
+  'cuePoints': ['Who this person is',
+                'How he/she learns history',
+                'Why he/she loves history',
+                'And explain how you feel about him/her'],
+  'tag': '新增',
+  'recentCount': 7700,
+  'heatRank': 17,
+  'heatLevel': 'star3',
+  'materialId': 'linlin',
+  'openingEn': "I'd like to talk about a person who studies and loves history.",
+  'openingZh': '真正在学、也喜欢历史的同学',
+  'sampleEn': "I'd like to talk about a person who studies and loves history. He's a classmate of "
+              "mine who really studies history. We're in the same course this term, and he's the "
+              "one who always brings up historical examples in class. He's not just someone who "
+              'watches the news; he actually reads and takes notes. He learns history by reading '
+              'history books and course materials, taking notes, and sometimes watching a history '
+              'programme. Every week, he goes through a chapter and writes down key dates and '
+              'names. Then he checks a documentary or a programme to see the same period from '
+              'another angle. He loves history because he likes to understand how things happened '
+              'and enjoys finding the story behind a period. He often says that dates alone are '
+              'boring, but the reasons and the people make it interesting. So he reads until he '
+              'can explain the story in his own words. I respect this interest because it takes '
+              "real effort to study history this way. He doesn't just repeat facts; he tries to "
+              "understand them. I really admire him/her, and I'm grateful for what he/she did for "
+              'me. When I think about this person, I feel I was lucky to meet him/her, not just '
+              'because of one moment, but because of the way he/she treats people. I still look up '
+              "to him/her, and I often remember the things I learned from this person. That's how "
+              'I feel about him/her.',
+  'sampleZh': '真正在学、也喜欢历史的同学；Who this person is（正面回答 → 来源或举例）；How he/she learns history（正面回答 → '
+              '时间线+行为描述）；Why he/she loves history（正面回答 → 原因）；And explain how you feel about '
+              'him/her（正面回答 → '
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'materialHint': '',
+  'directionId': 'group-G',
+  'directionName': '真正在学、也喜欢历史的同学',
+  'directionGroup': '人物',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-G',
+  'spiritNum': 2,
+  'spiritName': '佩服、感激、有好感',
+  'spiritNote': '第2类',
+  'spiritZhSteps': ['佩服他，也感激他对我的帮助',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
+                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '这就是我对他的感觉'],
+  'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
+              'about this person, I feel I was lucky to meet him/her, not just because of one '
+              'moment, but because of the way he/she treats people. I still look up to him/her, '
+              "and I often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
+                  {'id': 'spirit-2-en',
+                   'zh': '口说英文',
+                   'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
+                         'When I think about this person, I feel I was lucky to meet him/her, not '
+                         'just because of one moment, but because of the way he/she treats people. '
+                         'I still look up to him/her, and I often remember the things I learned '
+                         "from this person. That's how I feel about him/her."}],
+  'gainEn': '',
+  'feelIds': ['spirit-2'],
+  'cueSteps': [{'cue': 'Who this person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "He's a classmate of mine who really studies history",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "He's a classmate of mine who really studies history",
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "We're in the same course this term, and he's the one who "
+                                   "always brings up historical examples in class. He's not just "
+                                   'someone who watches the news; he actually reads and takes '
+                                   'notes',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：He's a classmate of mine who really studies history",
+                              "来源或举例：We're in the same course this term, and he's the one who "
+                              "always brings up historical examples in class. He's not just "
+                              'someone who watches the news; he actually reads and takes notes'],
+                'hooks': [],
+                'zh': "正面回答：He's a classmate of mine who really studies history → 来源或举例：We're in "
+                      "the same course this term, and he's the one who always brings up historical "
+                      "examples in class. He's not just someone who watches the news; he actually "
+                      'reads and takes notes',
+                'en': "He's a classmate of mine who really studies history. We're in the same "
+                      "course this term, and he's the one who always brings up historical examples "
+                      "in class. He's not just someone who watches the news; he actually reads and "
+                      'takes notes.',
+                'expandPatterns': None},
+               {'cue': 'How he/she learns history',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'He learns history by reading history books and course materials, taking '
+                          'notes, and sometimes watching a history programme',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'He learns history by reading history books and course '
+                                   'materials, taking notes, and sometimes watching a history '
+                                   'programme',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'Every week, he goes through a chapter and writes down key '
+                                   'dates and names. Then he checks a documentary or a programme '
+                                   'to see the same period from another angle',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：He learns history by reading history books and course '
+                              'materials, taking notes, and sometimes watching a history programme',
+                              '时间线+行为描述：Every week, he goes through a chapter and writes down key '
+                              'dates and names. Then he checks a documentary or a programme to see '
+                              'the same period from another angle'],
+                'hooks': [],
+                'zh': '正面回答：He learns history by reading history books and course materials, '
+                      'taking notes, and sometimes watching a history programme → 时间线+行为描述：Every '
+                      'week, he goes through a chapter and writes down key dates and names. Then '
+                      'he checks a documentary or a programme to see the same period from another '
+                      'angle',
+                'en': 'He learns history by reading history books and course materials, taking '
+                      'notes, and sometimes watching a history programme. Every week, he goes '
+                      'through a chapter and writes down key dates and names. Then he checks a '
+                      'documentary or a programme to see the same period from another angle.',
+                'expandPatterns': None},
+               {'cue': 'Why he/she loves history',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'He loves history because he likes to understand how things happened and '
+                          'enjoys finding the story behind a period',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'He loves history because he likes to understand how things '
+                                   'happened and enjoys finding the story behind a period',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'He often says that dates alone are boring, but the reasons and '
+                                   'the people make it interesting. So he reads until he can '
+                                   'explain the story in his own words',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：He loves history because he likes to understand how things '
+                              'happened and enjoys finding the story behind a period',
+                              '原因：He often says that dates alone are boring, but the reasons and '
+                              'the people make it interesting. So he reads until he can explain '
+                              'the story in his own words'],
+                'hooks': [],
+                'zh': '正面回答：He loves history because he likes to understand how things happened '
+                      'and enjoys finding the story behind a period → 原因：He often says that dates '
+                      'alone are boring, but the reasons and the people make it interesting. So he '
+                      'reads until he can explain the story in his own words',
+                'en': 'He loves history because he likes to understand how things happened and '
+                      'enjoys finding the story behind a period. He often says that dates alone '
+                      'are boring, but the reasons and the people make it interesting. So he reads '
+                      'until he can explain the story in his own words.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about him/her',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I respect this interest because it takes real effort to study history '
+                          'this way',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I respect this interest because it takes real effort to study '
+                                   'history this way',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "He doesn't just repeat facts; he tries to understand them",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I respect this interest because it takes real effort to study '
+                              'history this way',
+                              "原因：He doesn't just repeat facts; he tries to understand them"],
+                'hooks': [],
+                'zh': '正面回答：I respect this interest because it takes real effort to study history '
+                      "this way → 原因：He doesn't just repeat facts; he tries to understand them",
+                'en': 'I respect this interest because it takes real effort to study history this '
+                      "way. He doesn't just repeat facts; he tries to understand them.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：He's a classmate of mine who really studies history → "
+                            "来源或举例：We're in the same course this term, and he's the one who always "
+                            "brings up historical examples in class. He's not just someone who "
+                            'watches the news; he actually reads and takes notes',
+                    'cue': 'Who this person is'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：He learns history by reading history books and course materials, '
+                            'taking notes, and sometimes watching a history programme → '
+                            '时间线+行为描述：Every week, he goes through a chapter and writes down key '
+                            'dates and names. Then he checks a documentary or a programme to see '
+                            'the same period from another angle',
+                    'cue': 'How he/she learns history'},
+                   {'label': '观点',
+                    'line': '正面回答：He loves history because he likes to understand how things '
+                            'happened and enjoys finding the story behind a period → 原因：He often '
+                            'says that dates alone are boring, but the reasons and the people make '
+                            'it interesting. So he reads until he can explain the story in his own '
+                            'words',
+                    'cue': 'Why he/she loves history'},
+                   {'label': '喜好',
+                    'line': '正面回答：I respect this interest because it takes real effort to study '
+                            "history this way → 原因：He doesn't just repeat facts; he tries to "
+                            'understand them',
+                    'cue': 'And explain how you feel about him/her'}]},
+ {'id': 18,
+  'title': '拥挤地方',
+  'q': 'Describe a crowded place you have visited',
+  'cuePoints': ['Where it was',
+                'When you went there',
+                'Who you went there with',
+                'What you did there',
+                'And how you felt about it'],
+  'tag': '新增',
+  'recentCount': 7650,
+  'heatRank': 18,
+  'heatLevel': 'star3',
+  'materialId': 'sun',
+  'openingEn': "I'd like to talk about a crowded place I have been to.",
+  'openingZh': '热闹商圈或地铁站附近',
+  'sampleEn': "I'd like to talk about a crowded place I have been to. It's a busy shopping area "
+              'near a metro station in the city I live in now. There are lots of shops, food '
+              'stalls, and exits all close together. I pass through it when I change trains. I '
+              'went there one weekend when I needed to go through that area. I usually avoid it on '
+              'weekends, but that day I had to pick up a few things. It was already packed by '
+              'midday. I was on my own that time. A classmate almost came with me, but she had to '
+              'finish some work. So I went by myself. I walked through the main street and bought '
+              'a small snack on the way. Then I moved toward the station and changed trains. I had '
+              'to go slowly because people were everywhere. I felt stuck and a bit tired, and I '
+              "just wanted to get out. The crowd moved so slowly that I couldn't walk at my own "
+              'pace. I kept checking the time and looking for the quickest exit. At the time I '
+              'felt quite frustrated, and a bit helpless. I kept thinking I should be able to '
+              "handle it, but I just couldn't, and that made me more anxious. I didn't know how "
+              'long it would take, so I just wanted the situation to be over. Later I felt a bit '
+              "better, but I still remember how stuck I was. That's how I felt about it.",
+  'sampleZh': '热闹商圈或地铁站附近；Where it was（正面回答 → 来源或举例）；When you went there（正面回答 → 来源或举例）；Who you '
+              'went there with（正面回答 → 来源或举例）；What you did there（正面回答 → 时间线+行为描述）；And how you felt '
+              'about it（正面回答 → '
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'materialHint': '',
+  'directionId': 'group-D',
+  'directionName': '热闹商圈或地铁站附近',
+  'directionGroup': '居住日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-D',
+  'spiritNum': 4,
+  'spiritName': '着急、卡住、无奈',
+  'spiritNote': '第4类',
+  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
+              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
+              'know how long it would take, so I just wanted the situation to be over. Later I '
+              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
+              'it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
+                  {'id': 'spirit-4-en',
+                   'zh': '口说英文',
+                   'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
+                         "I should be able to handle it, but I just couldn't, and that made me "
+                         "more anxious. I didn't know how long it would take, so I just wanted the "
+                         'situation to be over. Later I felt a bit better, but I still remember '
+                         "how stuck I was. That's how I felt about it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-4'],
+  'cueSteps': [{'cue': 'Where it was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's a busy shopping area near a metro station in the city I live in "
+                          'now',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's a busy shopping area near a metro station in the city I "
+                                   'live in now',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'There are lots of shops, food stalls, and exits all close '
+                                   'together. I pass through it when I change trains',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's a busy shopping area near a metro station in the city I "
+                              'live in now',
+                              '来源或举例：There are lots of shops, food stalls, and exits all close '
+                              'together. I pass through it when I change trains'],
+                'hooks': [],
+                'zh': "正面回答：It's a busy shopping area near a metro station in the city I live in "
+                      'now → 来源或举例：There are lots of shops, food stalls, and exits all close '
+                      'together. I pass through it when I change trains',
+                'en': "It's a busy shopping area near a metro station in the city I live in now. "
+                      'There are lots of shops, food stalls, and exits all close together. I pass '
+                      'through it when I change trains.',
+                'expandPatterns': None},
+               {'cue': 'When you went there',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I went there one weekend when I needed to go through that area',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I went there one weekend when I needed to go through that area',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I usually avoid it on weekends, but that day I had to pick up '
+                                   'a few things. It was already packed by midday',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I went there one weekend when I needed to go through that area',
+                              '来源或举例：I usually avoid it on weekends, but that day I had to pick up '
+                              'a few things. It was already packed by midday'],
+                'hooks': [],
+                'zh': '正面回答：I went there one weekend when I needed to go through that area → '
+                      '来源或举例：I usually avoid it on weekends, but that day I had to pick up a few '
+                      'things. It was already packed by midday',
+                'en': 'I went there one weekend when I needed to go through that area. I usually '
+                      'avoid it on weekends, but that day I had to pick up a few things. It was '
+                      'already packed by midday.',
+                'expandPatterns': None},
+               {'cue': 'Who you went there with',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I was on my own that time',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'I was on my own that time', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'A classmate almost came with me, but she had to finish some '
+                                   'work. So I went by myself',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I was on my own that time',
+                              '来源或举例：A classmate almost came with me, but she had to finish some '
+                              'work. So I went by myself'],
+                'hooks': [],
+                'zh': '正面回答：I was on my own that time → 来源或举例：A classmate almost came with me, but '
+                      'she had to finish some work. So I went by myself',
+                'en': 'I was on my own that time. A classmate almost came with me, but she had to '
+                      'finish some work. So I went by myself.',
+                'expandPatterns': None},
+               {'cue': 'What you did there',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I walked through the main street and bought a small snack on the way',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I walked through the main street and bought a small snack on '
+                                   'the way',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'Then I moved toward the station and changed trains. I had to '
+                                   'go slowly because people were everywhere',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I walked through the main street and bought a small snack on '
+                              'the way',
+                              '时间线+行为描述：Then I moved toward the station and changed trains. I had '
+                              'to go slowly because people were everywhere'],
+                'hooks': [],
+                'zh': '正面回答：I walked through the main street and bought a small snack on the way → '
+                      '时间线+行为描述：Then I moved toward the station and changed trains. I had to go '
+                      'slowly because people were everywhere',
+                'en': 'I walked through the main street and bought a small snack on the way. Then '
+                      'I moved toward the station and changed trains. I had to go slowly because '
+                      'people were everywhere.',
+                'expandPatterns': None},
+               {'cue': 'And how you felt about it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I felt stuck and a bit tired, and I just wanted to get out',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I felt stuck and a bit tired, and I just wanted to get out',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "The crowd moved so slowly that I couldn't walk at my own pace. "
+                                   'I kept checking the time and looking for the quickest exit',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I felt stuck and a bit tired, and I just wanted to get out',
+                              "原因：The crowd moved so slowly that I couldn't walk at my own pace. I "
+                              'kept checking the time and looking for the quickest exit'],
+                'hooks': [],
+                'zh': '正面回答：I felt stuck and a bit tired, and I just wanted to get out → 原因：The '
+                      "crowd moved so slowly that I couldn't walk at my own pace. I kept checking "
+                      'the time and looking for the quickest exit',
+                'en': 'I felt stuck and a bit tired, and I just wanted to get out. The crowd moved '
+                      "so slowly that I couldn't walk at my own pace. I kept checking the time and "
+                      'looking for the quickest exit.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It's a busy shopping area near a metro station in the city I "
+                            'live in now → 来源或举例：There are lots of shops, food stalls, and exits '
+                            'all close together. I pass through it when I change trains',
+                    'cue': 'Where it was'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I went there one weekend when I needed to go through that area → '
+                            '来源或举例：I usually avoid it on weekends, but that day I had to pick up a '
+                            'few things. It was already packed by midday',
+                    'cue': 'When you went there'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I was on my own that time → 来源或举例：A classmate almost came with '
+                            'me, but she had to finish some work. So I went by myself',
+                    'cue': 'Who you went there with'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I walked through the main street and bought a small snack on the '
+                            'way → 时间线+行为描述：Then I moved toward the station and changed trains. I '
+                            'had to go slowly because people were everywhere',
+                    'cue': 'What you did there'},
+                   {'label': '喜好',
+                    'line': '正面回答：I felt stuck and a bit tired, and I just wanted to get out → '
+                            "原因：The crowd moved so slowly that I couldn't walk at my own pace. I "
+                            'kept checking the time and looking for the quickest exit',
+                    'cue': 'And how you felt about it'}]},
+ {'id': 19,
+  'title': '浪费时间的活动',
+  'q': 'Describe something you do regularly that you think is a waste of time',
+  'cuePoints': ['What it is',
+                'When you usually do it',
+                'Why you do it',
+                'And explain why you think it is a waste of time'],
+  'tag': '新增',
+  'recentCount': 7600,
+  'heatRank': 19,
+  'heatLevel': 'star3',
+  'materialId': 'badminton',
+  'openingEn': "I'd like to talk about an activity I think is a waste of time.",
+  'openingZh': '累了还会刷一会儿短视频',
+  'sampleEn': "I'd like to talk about an activity I think is a waste of time. It's scrolling short "
+              "videos on my phone when I'm already tired. I don't plan it, it just happens. I open "
+              'the app and keep going without thinking. Usually in the evening, or when I take a '
+              'break and then stay longer than I planned. For example, I sit down for five minutes '
+              "after dinner, and suddenly it's much later. It often happens on the sofa or in bed. "
+              "Because it's easy to open, and I tell myself I'll only watch for a few minutes. The "
+              "app is right there on my phone, so I don't need to decide anything. And I believe "
+              "the few minutes thing every time. I'm not really learning or relaxing well, and "
+              "time goes by, and I often feel it wasn't worth it. So I stop and think, why did I "
+              "do that? It's just a waste of time. I'm often bored, and I wouldn't really want to "
+              "do this again. I keep looking at the time, and it feels like it's going on forever, "
+              "even when it isn't actually that long. I start thinking about other things I'd "
+              "rather do, and I just want it to be over. Afterwards I usually feel it wasn't worth "
+              "my time. That's why I don't really like it.",
+  'sampleZh': '累了还会刷一会儿短视频；What it is（正面回答 → 来源或举例）；When you usually do it（正面回答 → 来源或举例）；Why you '
+              'do it（正面回答 → 原因）；And explain why you think it is a waste of time（正面回答 → '
+              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'materialHint': '',
+  'directionId': 'group-D',
+  'directionName': '累了还会刷一会儿短视频',
+  'directionGroup': '居住日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-D',
+  'spiritNum': 5,
+  'spiritName': '无聊、失望、不想再来',
+  'spiritNote': '第5类',
+  'spiritZhSteps': ['觉得无聊，不想再来一次', '老看时间，感觉没完没了，其实时间并没有那么长', '满脑子想做别的，只想快点结束', '事后也觉得不值，所以不喜欢'],
+  'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep looking at the "
+              "time, and it feels like it's going on forever, even when it isn't actually that "
+              "long. I start thinking about other things I'd rather do, and I just want it to be "
+              "over. Afterwards I usually feel it wasn't worth my time. That's why I don't really "
+              'like it.',
+  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'spiritItems': [{'id': 'spirit-5', 'zh': '觉得无聊，不想再来一次', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '事后也觉得不值，所以不喜欢', 'en': ''},
+                  {'id': 'spirit-5-en',
+                   'zh': '口说英文',
+                   'en': "I'm often bored, and I wouldn't really want to do this again. I keep "
+                         "looking at the time, and it feels like it's going on forever, even when "
+                         "it isn't actually that long. I start thinking about other things I'd "
+                         'rather do, and I just want it to be over. Afterwards I usually feel it '
+                         "wasn't worth my time. That's why I don't really like it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-5'],
+  'cueSteps': [{'cue': 'What it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's scrolling short videos on my phone when I'm already tired",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's scrolling short videos on my phone when I'm already tired",
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I don't plan it, it just happens. I open the app and keep "
+                                   'going without thinking',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's scrolling short videos on my phone when I'm already tired",
+                              "来源或举例：I don't plan it, it just happens. I open the app and keep "
+                              'going without thinking'],
+                'hooks': [],
+                'zh': "正面回答：It's scrolling short videos on my phone when I'm already tired → "
+                      "来源或举例：I don't plan it, it just happens. I open the app and keep going "
+                      'without thinking',
+                'en': "It's scrolling short videos on my phone when I'm already tired. I don't "
+                      'plan it, it just happens. I open the app and keep going without thinking.',
+                'expandPatterns': None},
+               {'cue': 'When you usually do it',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'Usually in the evening, or when I take a break and then stay longer '
+                          'than I planned',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'Usually in the evening, or when I take a break and then stay '
+                                   'longer than I planned',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'For example, I sit down for five minutes after dinner, and '
+                                   "suddenly it's much later. It often happens on the sofa or in "
+                                   'bed',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：Usually in the evening, or when I take a break and then stay '
+                              'longer than I planned',
+                              '来源或举例：For example, I sit down for five minutes after dinner, and '
+                              "suddenly it's much later. It often happens on the sofa or in bed"],
+                'hooks': [],
+                'zh': '正面回答：Usually in the evening, or when I take a break and then stay longer '
+                      'than I planned → 来源或举例：For example, I sit down for five minutes after '
+                      "dinner, and suddenly it's much later. It often happens on the sofa or in "
+                      'bed',
+                'en': 'Usually in the evening, or when I take a break and then stay longer than I '
+                      'planned. For example, I sit down for five minutes after dinner, and '
+                      "suddenly it's much later. It often happens on the sofa or in bed.",
+                'expandPatterns': None},
+               {'cue': 'Why you do it',
+                'label': '观点',
+                'role': '',
+                'lineEn': "Because it's easy to open, and I tell myself I'll only watch for a few "
+                          'minutes',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "Because it's easy to open, and I tell myself I'll only watch "
+                                   'for a few minutes',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "The app is right there on my phone, so I don't need to decide "
+                                   'anything. And I believe the few minutes thing every time',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：Because it's easy to open, and I tell myself I'll only watch "
+                              'for a few minutes',
+                              "原因：The app is right there on my phone, so I don't need to decide "
+                              'anything. And I believe the few minutes thing every time'],
+                'hooks': [],
+                'zh': "正面回答：Because it's easy to open, and I tell myself I'll only watch for a few "
+                      "minutes → 原因：The app is right there on my phone, so I don't need to decide "
+                      'anything. And I believe the few minutes thing every time',
+                'en': "Because it's easy to open, and I tell myself I'll only watch for a few "
+                      "minutes. The app is right there on my phone, so I don't need to decide "
+                      'anything. And I believe the few minutes thing every time.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you think it is a waste of time',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I'm not really learning or relaxing well, and time goes by, and I often "
+                          "feel it wasn't worth it",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I'm not really learning or relaxing well, and time goes by, "
+                                   "and I often feel it wasn't worth it",
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "So I stop and think, why did I do that? It's just a waste of "
+                                   'time',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I'm not really learning or relaxing well, and time goes by, "
+                              "and I often feel it wasn't worth it",
+                              "原因：So I stop and think, why did I do that? It's just a waste of "
+                              'time'],
+                'hooks': [],
+                'zh': "正面回答：I'm not really learning or relaxing well, and time goes by, and I "
+                      "often feel it wasn't worth it → 原因：So I stop and think, why did I do that? "
+                      "It's just a waste of time",
+                'en': "I'm not really learning or relaxing well, and time goes by, and I often "
+                      "feel it wasn't worth it. So I stop and think, why did I do that? It's just "
+                      'a waste of time.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It's scrolling short videos on my phone when I'm already tired → "
+                            "来源或举例：I don't plan it, it just happens. I open the app and keep going "
+                            'without thinking',
+                    'cue': 'What it is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：Usually in the evening, or when I take a break and then stay '
+                            'longer than I planned → 来源或举例：For example, I sit down for five '
+                            "minutes after dinner, and suddenly it's much later. It often happens "
+                            'on the sofa or in bed',
+                    'cue': 'When you usually do it'},
+                   {'label': '观点',
+                    'line': "正面回答：Because it's easy to open, and I tell myself I'll only watch for "
+                            "a few minutes → 原因：The app is right there on my phone, so I don't "
+                            'need to decide anything. And I believe the few minutes thing every '
+                            'time',
+                    'cue': 'Why you do it'},
+                   {'label': '观点',
+                    'line': "正面回答：I'm not really learning or relaxing well, and time goes by, and "
+                            "I often feel it wasn't worth it → 原因：So I stop and think, why did I "
+                            "do that? It's just a waste of time",
+                    'cue': 'And explain why you think it is a waste of time'}]},
+ {'id': 20,
+  'title': '读起来开心的书',
+  'q': 'Describe a book that you enjoyed reading',
+  'cuePoints': ['What kind of book it was',
+                'What it was about',
+                'Why you read it',
+                'And explain why it made you happy'],
+  'tag': '新增',
+  'recentCount': 7550,
+  'heatRank': 20,
+  'heatLevel': 'star3',
+  'materialId': 'bear',
+  'openingEn': "I'd like to talk about a book that made me happy.",
+  'openingZh': '一本校园/日常生活故事书',
+  'sampleEn': "I'd like to talk about a book that made me happy. It was a story book, a novel "
+              'about everyday school life. I found it on a shelf in our classroom, and the cover '
+              "looked simple and friendly. It's not a famous book, just a story about ordinary "
+              'days. It was about a young person dealing with normal days, friends and family, in '
+              'a warm and simple way. The story follows small events like going to class, eating '
+              'with family, and talking with friends. There are no big dramas, just quiet moments '
+              'that feel real. I read it because a classmate recommended it to me. She said it was '
+              'light and easy, and I wanted something relaxing after a busy week. So I borrowed it '
+              'from her and started reading that evening. It made me happy because it was easy to '
+              'follow and it felt warm, not heavy. I could read a few pages and feel calm, and the '
+              "simple style kept me smiling. I didn't have to think too hard, and that was exactly "
+              "what I needed. I really like it. Whenever I'm there, I feel relaxed, and I can "
+              "forget about my usual stress for a while. I don't have to rush, and my mind feels "
+              'clearer than it does on a normal day. When I leave, I already want to go again, '
+              "because that easy feeling stays with me for a bit. That's why I enjoy it, and "
+              "that's why I'd like to go back.",
+  'sampleZh': '一本校园/日常生活故事书；What kind of book it was（正面回答 → 来源或举例）；What it was about（正面回答 → '
+              '来源或举例）；Why you read it（正面回答 → 原因）；And explain why it made you happy（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'materialHint': '',
+  'directionId': 'group-I',
+  'directionName': '一本校园/日常生活故事书',
+  'directionGroup': '书影音',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-I',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
+              'go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         "why I enjoy it, and that's why I'd like to go back."}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'What kind of book it was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was a story book, a novel about everyday school life',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was a story book, a novel about everyday school life',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I found it on a shelf in our classroom, and the cover looked '
+                                   "simple and friendly. It's not a famous book, just a story "
+                                   'about ordinary days',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was a story book, a novel about everyday school life',
+                              '来源或举例：I found it on a shelf in our classroom, and the cover looked '
+                              "simple and friendly. It's not a famous book, just a story about "
+                              'ordinary days'],
+                'hooks': [],
+                'zh': '正面回答：It was a story book, a novel about everyday school life → 来源或举例：I '
+                      'found it on a shelf in our classroom, and the cover looked simple and '
+                      "friendly. It's not a famous book, just a story about ordinary days",
+                'en': 'It was a story book, a novel about everyday school life. I found it on a '
+                      "shelf in our classroom, and the cover looked simple and friendly. It's not "
+                      'a famous book, just a story about ordinary days.',
+                'expandPatterns': None},
+               {'cue': 'What it was about',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was about a young person dealing with normal days, friends and '
+                          'family, in a warm and simple way',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was about a young person dealing with normal days, friends '
+                                   'and family, in a warm and simple way',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'The story follows small events like going to class, eating '
+                                   'with family, and talking with friends. There are no big '
+                                   'dramas, just quiet moments that feel real',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was about a young person dealing with normal days, friends '
+                              'and family, in a warm and simple way',
+                              '来源或举例：The story follows small events like going to class, eating '
+                              'with family, and talking with friends. There are no big dramas, '
+                              'just quiet moments that feel real'],
+                'hooks': [],
+                'zh': '正面回答：It was about a young person dealing with normal days, friends and '
+                      'family, in a warm and simple way → 来源或举例：The story follows small events '
+                      'like going to class, eating with family, and talking with friends. There '
+                      'are no big dramas, just quiet moments that feel real',
+                'en': 'It was about a young person dealing with normal days, friends and family, '
+                      'in a warm and simple way. The story follows small events like going to '
+                      'class, eating with family, and talking with friends. There are no big '
+                      'dramas, just quiet moments that feel real.',
+                'expandPatterns': None},
+               {'cue': 'Why you read it',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I read it because a classmate recommended it to me',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I read it because a classmate recommended it to me',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'She said it was light and easy, and I wanted something '
+                                   'relaxing after a busy week. So I borrowed it from her and '
+                                   'started reading that evening',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I read it because a classmate recommended it to me',
+                              '原因：She said it was light and easy, and I wanted something relaxing '
+                              'after a busy week. So I borrowed it from her and started reading '
+                              'that evening'],
+                'hooks': [],
+                'zh': '正面回答：I read it because a classmate recommended it to me → 原因：She said it '
+                      'was light and easy, and I wanted something relaxing after a busy week. So I '
+                      'borrowed it from her and started reading that evening',
+                'en': 'I read it because a classmate recommended it to me. She said it was light '
+                      'and easy, and I wanted something relaxing after a busy week. So I borrowed '
+                      'it from her and started reading that evening.',
+                'expandPatterns': None},
+               {'cue': 'And explain why it made you happy',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'It made me happy because it was easy to follow and it felt warm, not '
+                          'heavy',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It made me happy because it was easy to follow and it felt '
+                                   'warm, not heavy',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'I could read a few pages and feel calm, and the simple style '
+                                   "kept me smiling. I didn't have to think too hard, and that was "
+                                   'exactly what I needed',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It made me happy because it was easy to follow and it felt '
+                              'warm, not heavy',
+                              '原因：I could read a few pages and feel calm, and the simple style '
+                              "kept me smiling. I didn't have to think too hard, and that was "
+                              'exactly what I needed'],
+                'hooks': [],
+                'zh': '正面回答：It made me happy because it was easy to follow and it felt warm, not '
+                      'heavy → 原因：I could read a few pages and feel calm, and the simple style '
+                      "kept me smiling. I didn't have to think too hard, and that was exactly what "
+                      'I needed',
+                'en': 'It made me happy because it was easy to follow and it felt warm, not heavy. '
+                      'I could read a few pages and feel calm, and the simple style kept me '
+                      "smiling. I didn't have to think too hard, and that was exactly what I "
+                      'needed.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It was a story book, a novel about everyday school life → '
+                            '来源或举例：I found it on a shelf in our classroom, and the cover looked '
+                            "simple and friendly. It's not a famous book, just a story about "
+                            'ordinary days',
+                    'cue': 'What kind of book it was'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：It was about a young person dealing with normal days, friends '
+                            'and family, in a warm and simple way → 来源或举例：The story follows small '
+                            'events like going to class, eating with family, and talking with '
+                            'friends. There are no big dramas, just quiet moments that feel real',
+                    'cue': 'What it was about'},
+                   {'label': '观点',
+                    'line': '正面回答：I read it because a classmate recommended it to me → 原因：She said '
+                            'it was light and easy, and I wanted something relaxing after a busy '
+                            'week. So I borrowed it from her and started reading that evening',
+                    'cue': 'Why you read it'},
+                   {'label': '喜好',
+                    'line': '正面回答：It made me happy because it was easy to follow and it felt warm, '
+                            'not heavy → 原因：I could read a few pages and feel calm, and the simple '
+                            "style kept me smiling. I didn't have to think too hard, and that was "
+                            'exactly what I needed',
+                    'cue': 'And explain why it made you happy'}]},
+ {'id': 21,
+  'title': '听不感兴趣的话',
+  'q': 'Describe a time when someone talked about something you were not interested in but you '
+       'kept listening',
+  'cuePoints': ['Who the person was',
+                'What he/she talked about',
+                'Why you kept listening',
+                'And explain how you felt about the experience'],
+  'tag': '新增',
+  'recentCount': 7500,
+  'heatRank': 21,
+  'heatLevel': 'star3',
+  'materialId': 'badminton',
+  'openingEn': "I'd like to talk about a time I listened to something I was not interested in.",
+  'openingZh': '一次偏长、和自己关系不大的讲座说明',
+  'sampleEn': "I'd like to talk about a time I listened to something I was not interested in. The "
+              'person was a staff member giving a long introduction at a required campus talk. I '
+              'think he was from one of the student services offices. He stood at the front with a '
+              'slide show and spoke for almost an hour. He talked about a service that I did not '
+              'really care about. It was a general talk about how to use some online tools and '
+              'resources. The topic was not close to my life at all, so I switched off pretty '
+              'quickly. I kept listening because it was required for one of my courses. We had to '
+              "sign in at the start, and the attendance was checked. So I couldn't just leave, and "
+              'it would have been rude to walk out in the middle. I felt stuck and a bit bored, '
+              'and I just wanted it to be over. I kept checking the time on my phone and counting '
+              'the minutes. I was glad when it finally ended. At the time I felt quite frustrated, '
+              'and a bit helpless. I kept thinking I should be able to handle it, but I just '
+              "couldn't, and that made me more anxious. I didn't know how long it would take, so I "
+              'just wanted the situation to be over. Later I felt a bit better, but I still '
+              "remember how stuck I was. That's how I felt about it.",
+  'sampleZh': '一次偏长、和自己关系不大的讲座说明；Who the person was（正面回答 → 来源或举例）；What he/she talked about（正面回答 → '
+              '来源或举例）；Why you kept listening（正面回答 → 原因）；And explain how you felt about the '
+              'experience（正面回答 → '
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'materialHint': '',
+  'directionId': 'group-H',
+  'directionName': '一次偏长、和自己关系不大的讲座说明',
+  'directionGroup': '经历',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-H',
+  'spiritNum': 4,
+  'spiritName': '着急、卡住、无奈',
+  'spiritNote': '第4类',
+  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
+              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
+              'know how long it would take, so I just wanted the situation to be over. Later I '
+              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
+              'it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
+                  {'id': 'spirit-4-en',
+                   'zh': '口说英文',
+                   'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
+                         "I should be able to handle it, but I just couldn't, and that made me "
+                         "more anxious. I didn't know how long it would take, so I just wanted the "
+                         'situation to be over. Later I felt a bit better, but I still remember '
+                         "how stuck I was. That's how I felt about it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-4'],
+  'cueSteps': [{'cue': 'Who the person was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The person was a staff member giving a long introduction at a required '
+                          'campus talk',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The person was a staff member giving a long introduction at a '
+                                   'required campus talk',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I think he was from one of the student services offices. He '
+                                   'stood at the front with a slide show and spoke for almost an '
+                                   'hour',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The person was a staff member giving a long introduction at a '
+                              'required campus talk',
+                              '来源或举例：I think he was from one of the student services offices. He '
+                              'stood at the front with a slide show and spoke for almost an hour'],
+                'hooks': [],
+                'zh': '正面回答：The person was a staff member giving a long introduction at a required '
+                      'campus talk → 来源或举例：I think he was from one of the student services '
+                      'offices. He stood at the front with a slide show and spoke for almost an '
+                      'hour',
+                'en': 'The person was a staff member giving a long introduction at a required '
+                      'campus talk. I think he was from one of the student services offices. He '
+                      'stood at the front with a slide show and spoke for almost an hour.',
+                'expandPatterns': None},
+               {'cue': 'What he/she talked about',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'He talked about a service that I did not really care about',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'He talked about a service that I did not really care about',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'It was a general talk about how to use some online tools and '
+                                   'resources. The topic was not close to my life at all, so I '
+                                   'switched off pretty quickly',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：He talked about a service that I did not really care about',
+                              '来源或举例：It was a general talk about how to use some online tools and '
+                              'resources. The topic was not close to my life at all, so I switched '
+                              'off pretty quickly'],
+                'hooks': [],
+                'zh': '正面回答：He talked about a service that I did not really care about → 来源或举例：It '
+                      'was a general talk about how to use some online tools and resources. The '
+                      'topic was not close to my life at all, so I switched off pretty quickly',
+                'en': 'He talked about a service that I did not really care about. It was a '
+                      'general talk about how to use some online tools and resources. The topic '
+                      'was not close to my life at all, so I switched off pretty quickly.',
+                'expandPatterns': None},
+               {'cue': 'Why you kept listening',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I kept listening because it was required for one of my courses',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I kept listening because it was required for one of my courses',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'We had to sign in at the start, and the attendance was '
+                                   "checked. So I couldn't just leave, and it would have been rude "
+                                   'to walk out in the middle',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I kept listening because it was required for one of my courses',
+                              '原因：We had to sign in at the start, and the attendance was checked. '
+                              "So I couldn't just leave, and it would have been rude to walk out "
+                              'in the middle'],
+                'hooks': [],
+                'zh': '正面回答：I kept listening because it was required for one of my courses → 原因：We '
+                      "had to sign in at the start, and the attendance was checked. So I couldn't "
+                      'just leave, and it would have been rude to walk out in the middle',
+                'en': 'I kept listening because it was required for one of my courses. We had to '
+                      "sign in at the start, and the attendance was checked. So I couldn't just "
+                      'leave, and it would have been rude to walk out in the middle.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you felt about the experience',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I felt stuck and a bit bored, and I just wanted it to be over',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I felt stuck and a bit bored, and I just wanted it to be over',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'I kept checking the time on my phone and counting the minutes. '
+                                   'I was glad when it finally ended',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I felt stuck and a bit bored, and I just wanted it to be over',
+                              '原因：I kept checking the time on my phone and counting the minutes. I '
+                              'was glad when it finally ended'],
+                'hooks': [],
+                'zh': '正面回答：I felt stuck and a bit bored, and I just wanted it to be over → 原因：I '
+                      'kept checking the time on my phone and counting the minutes. I was glad '
+                      'when it finally ended',
+                'en': 'I felt stuck and a bit bored, and I just wanted it to be over. I kept '
+                      'checking the time on my phone and counting the minutes. I was glad when it '
+                      'finally ended.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：The person was a staff member giving a long introduction at a '
+                            'required campus talk → 来源或举例：I think he was from one of the student '
+                            'services offices. He stood at the front with a slide show and spoke '
+                            'for almost an hour',
+                    'cue': 'Who the person was'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：He talked about a service that I did not really care about → '
+                            '来源或举例：It was a general talk about how to use some online tools and '
+                            'resources. The topic was not close to my life at all, so I switched '
+                            'off pretty quickly',
+                    'cue': 'What he/she talked about'},
+                   {'label': '观点',
+                    'line': '正面回答：I kept listening because it was required for one of my courses → '
+                            '原因：We had to sign in at the start, and the attendance was checked. So '
+                            "I couldn't just leave, and it would have been rude to walk out in the "
+                            'middle',
+                    'cue': 'Why you kept listening'},
+                   {'label': '喜好',
+                    'line': '正面回答：I felt stuck and a bit bored, and I just wanted it to be over → '
+                            '原因：I kept checking the time on my phone and counting the minutes. I '
+                            'was glad when it finally ended',
+                    'cue': 'And explain how you felt about the experience'}]},
+ {'id': 22,
+  'title': '好的购物服务',
+  'q': 'Describe a time when you received good service in a shop',
+  'cuePoints': ['Where the shop/store/company is',
+                'When you went to the shop/store/company',
+                'What service you received from the staff',
+                'And explain how you felt about the service'],
+  'tag': '新增',
+  'recentCount': 7450,
+  'heatRank': 22,
+  'heatLevel': 'star3',
+  'materialId': 'bear',
+  'openingEn': "I'd like to talk about a time I received good service in a shop.",
+  'openingZh': '同一家店买书包：店员耐心比较尺寸',
+  'sampleEn': "I'd like to talk about a time I received good service in a shop. It was a shop in "
+              'the city I live in now, a bag shop that also sells a few everyday things. I found '
+              'it because I was looking for a backpack, and a friend of mine said the staff there '
+              'were helpful. I went there on the day I finally bought the backpack I had saved '
+              'for. I had been saving for a few months, so I went in the afternoon when I had '
+              'enough money. The staff helped me compare sizes, checked the zipper and the straps, '
+              'and did not rush me. They put two bags side by side and showed me the difference, '
+              'then they opened and closed the zipper a few times to check it. I felt the service '
+              'was careful and useful, and I left with the right bag. I liked that they took time '
+              "to explain things, so I didn't feel pushed to buy quickly. I'm happy with the "
+              "result. It felt worth it, because I used to worry about it a lot, and I wasn't sure "
+              "it would work out. Now I feel more settled, and I don't regret the time I spent on "
+              "it. When I look back, I can see it was the right thing to do. That's how I feel "
+              'about it.',
+  'sampleZh': '同一家店买书包：店员耐心比较尺寸；Where the shop/store/company is（正面回答 → 来源或举例）；When you went to the '
+              'shop/store/company（正面回答 → 来源或举例）；What service you received from the staff（正面回答 → '
+              '来源或举例）；And explain how you felt about the service（正面回答 → '
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'materialHint': '',
+  'directionId': 'group-H',
+  'directionName': '同一家店买书包：店员耐心比较尺寸',
+  'directionGroup': '经历',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-H',
+  'spiritNum': 3,
+  'spiritName': '满意、放心、觉得值得',
+  'spiritNote': '第3类',
+  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
+              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
+              'regret the time I spent on it. When I look back, I can see it was the right thing '
+              "to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
+                  {'id': 'spirit-3-en',
+                   'zh': '口说英文',
+                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
+                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
+                         "settled, and I don't regret the time I spent on it. When I look back, I "
+                         "can see it was the right thing to do. That's how I feel about it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-3'],
+  'cueSteps': [{'cue': 'Where the shop/store/company is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was a shop in the city I live in now, a bag shop that also sells a '
+                          'few everyday things',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was a shop in the city I live in now, a bag shop that also '
+                                   'sells a few everyday things',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I found it because I was looking for a backpack, and a friend '
+                                   'of mine said the staff there were helpful',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was a shop in the city I live in now, a bag shop that also '
+                              'sells a few everyday things',
+                              '来源或举例：I found it because I was looking for a backpack, and a friend '
+                              'of mine said the staff there were helpful'],
+                'hooks': [],
+                'zh': '正面回答：It was a shop in the city I live in now, a bag shop that also sells a '
+                      'few everyday things → 来源或举例：I found it because I was looking for a '
+                      'backpack, and a friend of mine said the staff there were helpful',
+                'en': 'It was a shop in the city I live in now, a bag shop that also sells a few '
+                      'everyday things. I found it because I was looking for a backpack, and a '
+                      'friend of mine said the staff there were helpful.',
+                'expandPatterns': None},
+               {'cue': 'When you went to the shop/store/company',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I went there on the day I finally bought the backpack I had saved for',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I went there on the day I finally bought the backpack I had '
+                                   'saved for',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I had been saving for a few months, so I went in the afternoon '
+                                   'when I had enough money',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I went there on the day I finally bought the backpack I had '
+                              'saved for',
+                              '来源或举例：I had been saving for a few months, so I went in the '
+                              'afternoon when I had enough money'],
+                'hooks': [],
+                'zh': '正面回答：I went there on the day I finally bought the backpack I had saved for '
+                      '→ 来源或举例：I had been saving for a few months, so I went in the afternoon when '
+                      'I had enough money',
+                'en': 'I went there on the day I finally bought the backpack I had saved for. I '
+                      'had been saving for a few months, so I went in the afternoon when I had '
+                      'enough money.',
+                'expandPatterns': None},
+               {'cue': 'What service you received from the staff',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The staff helped me compare sizes, checked the zipper and the straps, '
+                          'and did not rush me',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The staff helped me compare sizes, checked the zipper and the '
+                                   'straps, and did not rush me',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'They put two bags side by side and showed me the difference, '
+                                   'then they opened and closed the zipper a few times to check it',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The staff helped me compare sizes, checked the zipper and the '
+                              'straps, and did not rush me',
+                              '来源或举例：They put two bags side by side and showed me the difference, '
+                              'then they opened and closed the zipper a few times to check it'],
+                'hooks': [],
+                'zh': '正面回答：The staff helped me compare sizes, checked the zipper and the straps, '
+                      'and did not rush me → 来源或举例：They put two bags side by side and showed me '
+                      'the difference, then they opened and closed the zipper a few times to check '
+                      'it',
+                'en': 'The staff helped me compare sizes, checked the zipper and the straps, and '
+                      'did not rush me. They put two bags side by side and showed me the '
+                      'difference, then they opened and closed the zipper a few times to check it.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you felt about the service',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I felt the service was careful and useful, and I left with the right '
+                          'bag',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I felt the service was careful and useful, and I left with the '
+                                   'right bag',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I liked that they took time to explain things, so I didn't "
+                                   'feel pushed to buy quickly',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I felt the service was careful and useful, and I left with the '
+                              'right bag',
+                              "原因：I liked that they took time to explain things, so I didn't feel "
+                              'pushed to buy quickly'],
+                'hooks': [],
+                'zh': '正面回答：I felt the service was careful and useful, and I left with the right '
+                      "bag → 原因：I liked that they took time to explain things, so I didn't feel "
+                      'pushed to buy quickly',
+                'en': 'I felt the service was careful and useful, and I left with the right bag. I '
+                      "liked that they took time to explain things, so I didn't feel pushed to buy "
+                      'quickly.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It was a shop in the city I live in now, a bag shop that also '
+                            'sells a few everyday things → 来源或举例：I found it because I was looking '
+                            'for a backpack, and a friend of mine said the staff there were '
+                            'helpful',
+                    'cue': 'Where the shop/store/company is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I went there on the day I finally bought the backpack I had '
+                            'saved for → 来源或举例：I had been saving for a few months, so I went in '
+                            'the afternoon when I had enough money',
+                    'cue': 'When you went to the shop/store/company'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：The staff helped me compare sizes, checked the zipper and the '
+                            'straps, and did not rush me → 来源或举例：They put two bags side by side '
+                            'and showed me the difference, then they opened and closed the zipper '
+                            'a few times to check it',
+                    'cue': 'What service you received from the staff'},
+                   {'label': '喜好',
+                    'line': '正面回答：I felt the service was careful and useful, and I left with the '
+                            'right bag → 原因：I liked that they took time to explain things, so I '
+                            "didn't feel pushed to buy quickly",
+                    'cue': 'And explain how you felt about the service'}]},
+ {'id': 23,
+  'title': '喜欢拍照的人',
+  'q': 'Describe a person who likes taking photos',
+  'cuePoints': ['Who the person is',
+                'When and how you got to know him/her',
+                'Where he/she takes photos',
+                'And explain how you feel about him/her'],
+  'tag': '新增',
+  'recentCount': 7400,
+  'heatRank': 23,
+  'heatLevel': 'star3',
+  'materialId': 'linlin',
+  'openingEn': "I'd like to talk about a person who likes taking photos.",
+  'openingZh': '爱拍校园和街道的同学',
+  'sampleEn': "I'd like to talk about a person who likes taking photos. This person is a classmate "
+              "of mine who really enjoys taking photos. He's not a close friend from childhood or "
+              'anything like that. I just know him from one of my classes, and he often brings a '
+              'small camera or uses his phone to take pictures. I got to know him in the same '
+              'class we both take, and also through a campus club. We started talking because we '
+              'were in the same group for a project. After that, I saw him at the club meetings, '
+              "and we'd chat about random stuff. He takes photos on campus, in the street, or at "
+              "ordinary places like the bus stop or the park. He doesn't wait for a big trip or a "
+              'special event. He just shoots whatever catches his eye during the day, like trees, '
+              'buildings, or people walking by. I like the way this person notices small things. '
+              "It makes me slow down and look around more when I'm with him. I really admire "
+              "him/her, and I'm grateful for what he/she did for me. When I think about this "
+              'person, I feel I was lucky to meet him/her, not just because of one moment, but '
+              'because of the way he/she treats people. I still look up to him/her, and I often '
+              "remember the things I learned from this person. That's how I feel about him/her.",
+  'sampleZh': '爱拍校园和街道的同学；Who the person is（正面回答 → 来源或举例）；When and how you got to know '
+              'him/her（正面回答 → 来源或举例）；Where he/she takes photos（正面回答 → 来源或举例）；And explain how you '
+              'feel about him/her（正面回答 → '
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'materialHint': '',
+  'directionId': 'group-G',
+  'directionName': '爱拍校园和街道的同学',
+  'directionGroup': '人物',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-G',
+  'spiritNum': 2,
+  'spiritName': '佩服、感激、有好感',
+  'spiritNote': '第2类',
+  'spiritZhSteps': ['佩服他，也感激他对我的帮助',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
+                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '这就是我对他的感觉'],
+  'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
+              'about this person, I feel I was lucky to meet him/her, not just because of one '
+              'moment, but because of the way he/she treats people. I still look up to him/her, '
+              "and I often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
+                  {'id': 'spirit-2-en',
+                   'zh': '口说英文',
+                   'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
+                         'When I think about this person, I feel I was lucky to meet him/her, not '
+                         'just because of one moment, but because of the way he/she treats people. '
+                         'I still look up to him/her, and I often remember the things I learned '
+                         "from this person. That's how I feel about him/her."}],
+  'gainEn': '',
+  'feelIds': ['spirit-2'],
+  'cueSteps': [{'cue': 'Who the person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'This person is a classmate of mine who really enjoys taking photos',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'This person is a classmate of mine who really enjoys taking '
+                                   'photos',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "He's not a close friend from childhood or anything like that. "
+                                   'I just know him from one of my classes, and he often brings a '
+                                   'small camera or uses his phone to take pictures',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：This person is a classmate of mine who really enjoys taking '
+                              'photos',
+                              "来源或举例：He's not a close friend from childhood or anything like that. "
+                              'I just know him from one of my classes, and he often brings a small '
+                              'camera or uses his phone to take pictures'],
+                'hooks': [],
+                'zh': '正面回答：This person is a classmate of mine who really enjoys taking photos → '
+                      "来源或举例：He's not a close friend from childhood or anything like that. I just "
+                      'know him from one of my classes, and he often brings a small camera or uses '
+                      'his phone to take pictures',
+                'en': "This person is a classmate of mine who really enjoys taking photos. He's "
+                      'not a close friend from childhood or anything like that. I just know him '
+                      'from one of my classes, and he often brings a small camera or uses his '
+                      'phone to take pictures.',
+                'expandPatterns': None},
+               {'cue': 'When and how you got to know him/her',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I got to know him in the same class we both take, and also through a '
+                          'campus club',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I got to know him in the same class we both take, and also '
+                                   'through a campus club',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'We started talking because we were in the same group for a '
+                                   "project. After that, I saw him at the club meetings, and we'd "
+                                   'chat about random stuff',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I got to know him in the same class we both take, and also '
+                              'through a campus club',
+                              '来源或举例：We started talking because we were in the same group for a '
+                              "project. After that, I saw him at the club meetings, and we'd chat "
+                              'about random stuff'],
+                'hooks': [],
+                'zh': '正面回答：I got to know him in the same class we both take, and also through a '
+                      'campus club → 来源或举例：We started talking because we were in the same group '
+                      "for a project. After that, I saw him at the club meetings, and we'd chat "
+                      'about random stuff',
+                'en': 'I got to know him in the same class we both take, and also through a campus '
+                      'club. We started talking because we were in the same group for a project. '
+                      "After that, I saw him at the club meetings, and we'd chat about random "
+                      'stuff.',
+                'expandPatterns': None},
+               {'cue': 'Where he/she takes photos',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'He takes photos on campus, in the street, or at ordinary places like '
+                          'the bus stop or the park',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'He takes photos on campus, in the street, or at ordinary '
+                                   'places like the bus stop or the park',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "He doesn't wait for a big trip or a special event. He just "
+                                   'shoots whatever catches his eye during the day, like trees, '
+                                   'buildings, or people walking by',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：He takes photos on campus, in the street, or at ordinary '
+                              'places like the bus stop or the park',
+                              "来源或举例：He doesn't wait for a big trip or a special event. He just "
+                              'shoots whatever catches his eye during the day, like trees, '
+                              'buildings, or people walking by'],
+                'hooks': [],
+                'zh': '正面回答：He takes photos on campus, in the street, or at ordinary places like '
+                      "the bus stop or the park → 来源或举例：He doesn't wait for a big trip or a "
+                      'special event. He just shoots whatever catches his eye during the day, like '
+                      'trees, buildings, or people walking by',
+                'en': 'He takes photos on campus, in the street, or at ordinary places like the '
+                      "bus stop or the park. He doesn't wait for a big trip or a special event. He "
+                      'just shoots whatever catches his eye during the day, like trees, buildings, '
+                      'or people walking by.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about him/her',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I like the way this person notices small things',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I like the way this person notices small things',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "It makes me slow down and look around more when I'm with him",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I like the way this person notices small things',
+                              "原因：It makes me slow down and look around more when I'm with him"],
+                'hooks': [],
+                'zh': '正面回答：I like the way this person notices small things → 原因：It makes me slow '
+                      "down and look around more when I'm with him",
+                'en': 'I like the way this person notices small things. It makes me slow down and '
+                      "look around more when I'm with him.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：This person is a classmate of mine who really enjoys taking '
+                            "photos → 来源或举例：He's not a close friend from childhood or anything "
+                            'like that. I just know him from one of my classes, and he often '
+                            'brings a small camera or uses his phone to take pictures',
+                    'cue': 'Who the person is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I got to know him in the same class we both take, and also '
+                            'through a campus club → 来源或举例：We started talking because we were in '
+                            'the same group for a project. After that, I saw him at the club '
+                            "meetings, and we'd chat about random stuff",
+                    'cue': 'When and how you got to know him/her'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：He takes photos on campus, in the street, or at ordinary places '
+                            "like the bus stop or the park → 来源或举例：He doesn't wait for a big trip "
+                            'or a special event. He just shoots whatever catches his eye during '
+                            'the day, like trees, buildings, or people walking by',
+                    'cue': 'Where he/she takes photos'},
+                   {'label': '喜好',
+                    'line': '正面回答：I like the way this person notices small things → 原因：It makes me '
+                            "slow down and look around more when I'm with him",
+                    'cue': 'And explain how you feel about him/her'}]},
+ {'id': 24,
+  'title': '喜欢的城市自然之地',
+  'q': 'Describe a natural place in a city you enjoy visiting',
+  'cuePoints': ['Where it is',
+                'What it is like',
+                'How often you go there',
+                'Who you often go there with',
+                'And explain why you enjoy visiting there'],
+  'tag': '新增',
+  'recentCount': 7350,
+  'heatRank': 24,
+  'heatLevel': 'star3',
+  'materialId': 'tianchi',
+  'openingEn': "I'd like to talk about a natural place in a city that I enjoy visiting.",
+  'openingZh': '常去的城市公园',
+  'sampleEn': "I'd like to talk about a natural place in a city that I enjoy visiting. It's a park "
+              "in the city I live in now, not far from my flat. It's a local park that people in "
+              "the neighbourhood use, so it's easy to get to. I can walk there in about ten "
+              "minutes. It has a lot of trees, a path for walking, and some open space. It's not "
+              'too formal, so people can just sit on the grass. There are a few benches too. I go '
+              'there about once a week, usually when I have a free afternoon. I often go with a '
+              'childhood friend, or sometimes with a family member. My friend lives nearby, so we '
+              'meet at the gate and walk around. When my family visits, I take them there too. I '
+              'enjoy it because I can walk or ride slowly, and it feels quieter than the street. '
+              "The trees block a lot of the traffic noise, so it's a good place to relax. I like "
+              "that it's simple and close to home. I really like it. Whenever I'm there, I feel "
+              "relaxed, and I can forget about my usual stress for a while. I don't have to rush, "
+              'and my mind feels clearer than it does on a normal day. When I leave, I already '
+              "want to go again, because that easy feeling stays with me for a bit. That's why I "
+              "enjoy it, and that's why I'd like to go back.",
+  'sampleZh': '常去的城市公园；Where it is（正面回答 → 来源或举例）；What it is like（正面回答 → 来源或举例）；How often you go '
+              'there（正面回答）；Who you often go there with（正面回答 → 来源或举例）；And explain why you enjoy '
+              'visiting there（正面回答 → 原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'materialHint': '',
+  'directionId': 'group-F',
+  'directionName': '常去的城市公园',
+  'directionGroup': '发小与骑车',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-F',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
+              'go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         "why I enjoy it, and that's why I'd like to go back."}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'Where it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's a park in the city I live in now, not far from my flat",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's a park in the city I live in now, not far from my flat",
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "It's a local park that people in the neighbourhood use, so "
+                                   "it's easy to get to. I can walk there in about ten minutes",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's a park in the city I live in now, not far from my flat",
+                              "来源或举例：It's a local park that people in the neighbourhood use, so "
+                              "it's easy to get to. I can walk there in about ten minutes"],
+                'hooks': [],
+                'zh': "正面回答：It's a park in the city I live in now, not far from my flat → "
+                      "来源或举例：It's a local park that people in the neighbourhood use, so it's easy "
+                      'to get to. I can walk there in about ten minutes',
+                'en': "It's a park in the city I live in now, not far from my flat. It's a local "
+                      "park that people in the neighbourhood use, so it's easy to get to. I can "
+                      'walk there in about ten minutes.',
+                'expandPatterns': None},
+               {'cue': 'What it is like',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It has a lot of trees, a path for walking, and some open space',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It has a lot of trees, a path for walking, and some open space',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "It's not too formal, so people can just sit on the grass. "
+                                   'There are a few benches too',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It has a lot of trees, a path for walking, and some open space',
+                              "来源或举例：It's not too formal, so people can just sit on the grass. "
+                              'There are a few benches too'],
+                'hooks': [],
+                'zh': '正面回答：It has a lot of trees, a path for walking, and some open space → '
+                      "来源或举例：It's not too formal, so people can just sit on the grass. There are a "
+                      'few benches too',
+                'en': "It has a lot of trees, a path for walking, and some open space. It's not "
+                      'too formal, so people can just sit on the grass. There are a few benches '
+                      'too.',
+                'expandPatterns': None},
+               {'cue': 'How often you go there',
+                'label': '事实陈述／频次',
+                'role': '',
+                'lineEn': 'I go there about once a week, usually when I have a free afternoon',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I go there about once a week, usually when I have a free '
+                                   'afternoon',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I go there about once a week, usually when I have a free '
+                              'afternoon'],
+                'hooks': [],
+                'zh': '正面回答：I go there about once a week, usually when I have a free afternoon',
+                'en': 'I go there about once a week, usually when I have a free afternoon.',
+                'expandPatterns': None},
+               {'cue': 'Who you often go there with',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I often go with a childhood friend, or sometimes with a family member',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I often go with a childhood friend, or sometimes with a family '
+                                   'member',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'My friend lives nearby, so we meet at the gate and walk '
+                                   'around. When my family visits, I take them there too',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I often go with a childhood friend, or sometimes with a family '
+                              'member',
+                              '来源或举例：My friend lives nearby, so we meet at the gate and walk '
+                              'around. When my family visits, I take them there too'],
+                'hooks': [],
+                'zh': '正面回答：I often go with a childhood friend, or sometimes with a family member '
+                      '→ 来源或举例：My friend lives nearby, so we meet at the gate and walk around. '
+                      'When my family visits, I take them there too',
+                'en': 'I often go with a childhood friend, or sometimes with a family member. My '
+                      'friend lives nearby, so we meet at the gate and walk around. When my family '
+                      'visits, I take them there too.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you enjoy visiting there',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I enjoy it because I can walk or ride slowly, and it feels quieter than '
+                          'the street',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I enjoy it because I can walk or ride slowly, and it feels '
+                                   'quieter than the street',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "The trees block a lot of the traffic noise, so it's a good "
+                                   "place to relax. I like that it's simple and close to home",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I enjoy it because I can walk or ride slowly, and it feels '
+                              'quieter than the street',
+                              "原因：The trees block a lot of the traffic noise, so it's a good place "
+                              "to relax. I like that it's simple and close to home"],
+                'hooks': [],
+                'zh': '正面回答：I enjoy it because I can walk or ride slowly, and it feels quieter '
+                      "than the street → 原因：The trees block a lot of the traffic noise, so it's a "
+                      "good place to relax. I like that it's simple and close to home",
+                'en': 'I enjoy it because I can walk or ride slowly, and it feels quieter than the '
+                      "street. The trees block a lot of the traffic noise, so it's a good place to "
+                      "relax. I like that it's simple and close to home.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It's a park in the city I live in now, not far from my flat → "
+                            "来源或举例：It's a local park that people in the neighbourhood use, so it's "
+                            'easy to get to. I can walk there in about ten minutes',
+                    'cue': 'Where it is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：It has a lot of trees, a path for walking, and some open space → '
+                            "来源或举例：It's not too formal, so people can just sit on the grass. There "
+                            'are a few benches too',
+                    'cue': 'What it is like'},
+                   {'label': '事实陈述／频次',
+                    'line': '正面回答：I go there about once a week, usually when I have a free '
+                            'afternoon',
+                    'cue': 'How often you go there'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I often go with a childhood friend, or sometimes with a family '
+                            'member → 来源或举例：My friend lives nearby, so we meet at the gate and '
+                            'walk around. When my family visits, I take them there too',
+                    'cue': 'Who you often go there with'},
+                   {'label': '喜好',
+                    'line': '正面回答：I enjoy it because I can walk or ride slowly, and it feels '
+                            'quieter than the street → 原因：The trees block a lot of the traffic '
+                            "noise, so it's a good place to relax. I like that it's simple and "
+                            'close to home',
+                    'cue': 'And explain why you enjoy visiting there'}]},
+ {'id': 25,
+  'title': '尊敬的年长的人',
+  'q': 'Describe someone older than you that you admire',
+  'cuePoints': ['Who this person is',
+                'How you knew this person',
+                'What kinds of things you like to do together',
+                'and explain how you feel about this person'],
+  'tag': '新增',
+  'recentCount': 7300,
+  'heatRank': 25,
+  'heatLevel': 'star3',
+  'materialId': 'tianchi',
+  'openingEn': "I'd like to talk about an older person I respect.",
+  'openingZh': '奶奶：一起吃饭、散步、打理植物',
+  'sampleEn': "I'd like to talk about an older person I respect. She's my grandma. She lives close "
+              "by, and she's the one who often keeps the family together. I've known her all my "
+              "life. I didn't really meet her the usual way, because she's my grandma. I grew up "
+              "seeing her at family meals and on ordinary days, so she's just always been there. "
+              'We like to have a family meal together, take a short walk, or just watch her look '
+              "after her plants. Usually on weekends, after we eat, she'll check her plants on the "
+              "balcony, and I'll sit with her and chat. Then we might go for a short walk, and "
+              "she'll tell me little stories about the old days. I really respect her. She's "
+              'patient and kind, and she never complains, so I feel lucky to have her in my '
+              "family. She always puts others first, and that's why I look up to her. I really "
+              "admire him/her, and I'm grateful for what he/she did for me. When I think about "
+              'this person, I feel I was lucky to meet him/her, not just because of one moment, '
+              'but because of the way he/she treats people. I still look up to him/her, and I '
+              "often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'sampleZh': '奶奶：一起吃饭、散步、打理植物；Who this person is（正面回答 → 来源或举例）；How you knew this person（正面回答 → '
+              '来源或举例）；What kinds of things you like to do together（正面回答 → 时间线+行为描述）；and explain '
+              'how you feel about this person（正面回答 → '
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'materialHint': '',
+  'directionId': 'group-B',
+  'directionName': '奶奶：一起吃饭、散步、打理植物',
+  'directionGroup': '家里长辈',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-B',
+  'spiritNum': 2,
+  'spiritName': '佩服、感激、有好感',
+  'spiritNote': '第2类',
+  'spiritZhSteps': ['佩服他，也感激他对我的帮助',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
+                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '这就是我对他的感觉'],
+  'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
+              'about this person, I feel I was lucky to meet him/her, not just because of one '
+              'moment, but because of the way he/she treats people. I still look up to him/her, '
+              "and I often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
+                  {'id': 'spirit-2-en',
+                   'zh': '口说英文',
+                   'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
+                         'When I think about this person, I feel I was lucky to meet him/her, not '
+                         'just because of one moment, but because of the way he/she treats people. '
+                         'I still look up to him/her, and I often remember the things I learned '
+                         "from this person. That's how I feel about him/her."}],
+  'gainEn': '',
+  'feelIds': ['spirit-2'],
+  'cueSteps': [{'cue': 'Who this person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "She's my grandma",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': "She's my grandma", 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "She lives close by, and she's the one who often keeps the "
+                                   'family together',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：She's my grandma",
+                              "来源或举例：She lives close by, and she's the one who often keeps the "
+                              'family together'],
+                'hooks': [],
+                'zh': "正面回答：She's my grandma → 来源或举例：She lives close by, and she's the one who "
+                      'often keeps the family together',
+                'en': "She's my grandma. She lives close by, and she's the one who often keeps the "
+                      'family together.',
+                'expandPatterns': None},
+               {'cue': 'How you knew this person',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "I've known her all my life",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': "I've known her all my life", 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I didn't really meet her the usual way, because she's my "
+                                   'grandma. I grew up seeing her at family meals and on ordinary '
+                                   "days, so she's just always been there",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I've known her all my life",
+                              "来源或举例：I didn't really meet her the usual way, because she's my "
+                              'grandma. I grew up seeing her at family meals and on ordinary days, '
+                              "so she's just always been there"],
+                'hooks': [],
+                'zh': "正面回答：I've known her all my life → 来源或举例：I didn't really meet her the usual "
+                      "way, because she's my grandma. I grew up seeing her at family meals and on "
+                      "ordinary days, so she's just always been there",
+                'en': "I've known her all my life. I didn't really meet her the usual way, because "
+                      "she's my grandma. I grew up seeing her at family meals and on ordinary "
+                      "days, so she's just always been there.",
+                'expandPatterns': None},
+               {'cue': 'What kinds of things you like to do together',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'We like to have a family meal together, take a short walk, or just '
+                          'watch her look after her plants',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'We like to have a family meal together, take a short walk, or '
+                                   'just watch her look after her plants',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': "Usually on weekends, after we eat, she'll check her plants on "
+                                   "the balcony, and I'll sit with her and chat. Then we might go "
+                                   "for a short walk, and she'll tell me little stories about the "
+                                   'old days',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：We like to have a family meal together, take a short walk, or '
+                              'just watch her look after her plants',
+                              "时间线+行为描述：Usually on weekends, after we eat, she'll check her plants "
+                              "on the balcony, and I'll sit with her and chat. Then we might go "
+                              "for a short walk, and she'll tell me little stories about the old "
+                              'days'],
+                'hooks': [],
+                'zh': '正面回答：We like to have a family meal together, take a short walk, or just '
+                      'watch her look after her plants → 时间线+行为描述：Usually on weekends, after we '
+                      "eat, she'll check her plants on the balcony, and I'll sit with her and "
+                      "chat. Then we might go for a short walk, and she'll tell me little stories "
+                      'about the old days',
+                'en': 'We like to have a family meal together, take a short walk, or just watch '
+                      "her look after her plants. Usually on weekends, after we eat, she'll check "
+                      "her plants on the balcony, and I'll sit with her and chat. Then we might go "
+                      "for a short walk, and she'll tell me little stories about the old days.",
+                'expandPatterns': None},
+               {'cue': 'and explain how you feel about this person',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I really respect her',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'I really respect her', 'zh': ''},
+                            {'k': '原因',
+                             'en': "She's patient and kind, and she never complains, so I feel "
+                                   'lucky to have her in my family. She always puts others first, '
+                                   "and that's why I look up to her",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I really respect her',
+                              "原因：She's patient and kind, and she never complains, so I feel lucky "
+                              "to have her in my family. She always puts others first, and that's "
+                              'why I look up to her'],
+                'hooks': [],
+                'zh': "正面回答：I really respect her → 原因：She's patient and kind, and she never "
+                      'complains, so I feel lucky to have her in my family. She always puts others '
+                      "first, and that's why I look up to her",
+                'en': "I really respect her. She's patient and kind, and she never complains, so I "
+                      'feel lucky to have her in my family. She always puts others first, and '
+                      "that's why I look up to her.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：She's my grandma → 来源或举例：She lives close by, and she's the one "
+                            'who often keeps the family together',
+                    'cue': 'Who this person is'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：I've known her all my life → 来源或举例：I didn't really meet her the "
+                            "usual way, because she's my grandma. I grew up seeing her at family "
+                            "meals and on ordinary days, so she's just always been there",
+                    'cue': 'How you knew this person'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：We like to have a family meal together, take a short walk, or '
+                            'just watch her look after her plants → 时间线+行为描述：Usually on weekends, '
+                            "after we eat, she'll check her plants on the balcony, and I'll sit "
+                            "with her and chat. Then we might go for a short walk, and she'll tell "
+                            'me little stories about the old days',
+                    'cue': 'What kinds of things you like to do together'},
+                   {'label': '喜好',
+                    'line': "正面回答：I really respect her → 原因：She's patient and kind, and she never "
+                            'complains, so I feel lucky to have her in my family. She always puts '
+                            "others first, and that's why I look up to her",
+                    'cue': 'and explain how you feel about this person'}]},
+ {'id': 26,
+  'title': '和朋友度过的美好夜晚',
+  'q': 'Describe an enjoyable evening you spent with your friends',
+  'cuePoints': ['When and where it was',
+                'What you did',
+                'Who you spent the evening with',
+                'And explain why it was enjoyable'],
+  'tag': '新增',
+  'recentCount': 7250,
+  'heatRank': 26,
+  'heatLevel': 'star3',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about an enjoyable evening I spent with a friend.",
+  'openingZh': '朋友家的生日夜：吃饭、小手工、聊天',
+  'sampleEn': "I'd like to talk about an enjoyable evening I spent with a friend. It was one "
+              'evening at her place, on her birthday. I remember the date because it was her '
+              'birthday evening at her place. She had invited a few of us over. We had a simple '
+              'meal, then I watched her make a small paper piece, and after that we talked for a '
+              'while. The meal was just pasta and salad, nothing fancy. She showed us how she '
+              'folded the paper into a little flower, and we sat around her table and chatted. I '
+              'spent the evening with this same friend and a few other classmates. There were '
+              'about four of us from the same course. We all knew each other from class, so it was '
+              'easy to talk. It was enjoyable because it was relaxed and not rushed, and we could '
+              "talk and see her making something. I liked that we weren't in a hurry and could "
+              'just watch her hands move. It was warm and unhurried, not a big formal party. I '
+              "really like it. Whenever I'm there, I feel relaxed, and I can forget about my usual "
+              "stress for a while. I don't have to rush, and my mind feels clearer than it does on "
+              'a normal day. When I leave, I already want to go again, because that easy feeling '
+              "stays with me for a bit. That's why I enjoy it, and that's why I'd like to go back.",
+  'sampleZh': '朋友家的生日夜：吃饭、小手工、聊天；When and where it was（正面回答 → 来源或举例）；What you did（正面回答 → '
+              '时间线+行为描述）；Who you spent the evening with（正面回答 → 来源或举例）；And explain why it was '
+              'enjoyable（正面回答 → 原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'materialHint': '',
+  'directionId': 'group-A',
+  'directionName': '朋友家的生日夜：吃饭、小手工、聊天',
+  'directionGroup': '会动手的朋友',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-A',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
+              'go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         "why I enjoy it, and that's why I'd like to go back."}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'When and where it was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was one evening at her place, on her birthday',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was one evening at her place, on her birthday',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I remember the date because it was her birthday evening at her '
+                                   'place. She had invited a few of us over',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was one evening at her place, on her birthday',
+                              '来源或举例：I remember the date because it was her birthday evening at '
+                              'her place. She had invited a few of us over'],
+                'hooks': [],
+                'zh': '正面回答：It was one evening at her place, on her birthday → 来源或举例：I remember '
+                      'the date because it was her birthday evening at her place. She had invited '
+                      'a few of us over',
+                'en': 'It was one evening at her place, on her birthday. I remember the date '
+                      'because it was her birthday evening at her place. She had invited a few of '
+                      'us over.',
+                'expandPatterns': None},
+               {'cue': 'What you did',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'We had a simple meal, then I watched her make a small paper piece, and '
+                          'after that we talked for a while',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'We had a simple meal, then I watched her make a small paper '
+                                   'piece, and after that we talked for a while',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'The meal was just pasta and salad, nothing fancy. She showed '
+                                   'us how she folded the paper into a little flower, and we sat '
+                                   'around her table and chatted',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：We had a simple meal, then I watched her make a small paper '
+                              'piece, and after that we talked for a while',
+                              '时间线+行为描述：The meal was just pasta and salad, nothing fancy. She '
+                              'showed us how she folded the paper into a little flower, and we sat '
+                              'around her table and chatted'],
+                'hooks': [],
+                'zh': '正面回答：We had a simple meal, then I watched her make a small paper piece, and '
+                      'after that we talked for a while → 时间线+行为描述：The meal was just pasta and '
+                      'salad, nothing fancy. She showed us how she folded the paper into a little '
+                      'flower, and we sat around her table and chatted',
+                'en': 'We had a simple meal, then I watched her make a small paper piece, and '
+                      'after that we talked for a while. The meal was just pasta and salad, '
+                      'nothing fancy. She showed us how she folded the paper into a little flower, '
+                      'and we sat around her table and chatted.',
+                'expandPatterns': None},
+               {'cue': 'Who you spent the evening with',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I spent the evening with this same friend and a few other classmates',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I spent the evening with this same friend and a few other '
+                                   'classmates',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'There were about four of us from the same course. We all knew '
+                                   'each other from class, so it was easy to talk',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I spent the evening with this same friend and a few other '
+                              'classmates',
+                              '来源或举例：There were about four of us from the same course. We all knew '
+                              'each other from class, so it was easy to talk'],
+                'hooks': [],
+                'zh': '正面回答：I spent the evening with this same friend and a few other classmates → '
+                      '来源或举例：There were about four of us from the same course. We all knew each '
+                      'other from class, so it was easy to talk',
+                'en': 'I spent the evening with this same friend and a few other classmates. There '
+                      'were about four of us from the same course. We all knew each other from '
+                      'class, so it was easy to talk.',
+                'expandPatterns': None},
+               {'cue': 'And explain why it was enjoyable',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'It was enjoyable because it was relaxed and not rushed, and we could '
+                          'talk and see her making something',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was enjoyable because it was relaxed and not rushed, and we '
+                                   'could talk and see her making something',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I liked that we weren't in a hurry and could just watch her "
+                                   'hands move. It was warm and unhurried, not a big formal party',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was enjoyable because it was relaxed and not rushed, and we '
+                              'could talk and see her making something',
+                              "原因：I liked that we weren't in a hurry and could just watch her "
+                              'hands move. It was warm and unhurried, not a big formal party'],
+                'hooks': [],
+                'zh': '正面回答：It was enjoyable because it was relaxed and not rushed, and we could '
+                      "talk and see her making something → 原因：I liked that we weren't in a hurry "
+                      'and could just watch her hands move. It was warm and unhurried, not a big '
+                      'formal party',
+                'en': 'It was enjoyable because it was relaxed and not rushed, and we could talk '
+                      "and see her making something. I liked that we weren't in a hurry and could "
+                      'just watch her hands move. It was warm and unhurried, not a big formal '
+                      'party.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It was one evening at her place, on her birthday → 来源或举例：I '
+                            'remember the date because it was her birthday evening at her place. '
+                            'She had invited a few of us over',
+                    'cue': 'When and where it was'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：We had a simple meal, then I watched her make a small paper '
+                            'piece, and after that we talked for a while → 时间线+行为描述：The meal was '
+                            'just pasta and salad, nothing fancy. She showed us how she folded the '
+                            'paper into a little flower, and we sat around her table and chatted',
+                    'cue': 'What you did'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I spent the evening with this same friend and a few other '
+                            'classmates → 来源或举例：There were about four of us from the same course. '
+                            'We all knew each other from class, so it was easy to talk',
+                    'cue': 'Who you spent the evening with'},
+                   {'label': '喜好',
+                    'line': '正面回答：It was enjoyable because it was relaxed and not rushed, and we '
+                            "could talk and see her making something → 原因：I liked that we weren't "
+                            'in a hurry and could just watch her hands move. It was warm and '
+                            'unhurried, not a big formal party',
+                    'cue': 'And explain why it was enjoyable'}]},
+ {'id': 27,
+  'title': '有条理的人',
+  'q': 'Describe a person who is very organised',
+  'cuePoints': ['Who this person is',
+                'What this person usually does to stay organized',
+                'In what situations you have noticed this quality',
+                'And explain why you think being organized is important to him/her'],
+  'tag': '新增',
+  'recentCount': 7200,
+  'heatRank': 27,
+  'heatLevel': 'star3',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about a person who is organised.",
+  'openingZh': '奶奶：东西放固定位置',
+  'sampleEn': "I'd like to talk about a person who is organised. This person is my grandma. She's "
+              "in her seventies and lives nearby, so I see her quite often. She's been like this "
+              'for as long as I can remember. She keeps things in fixed places, writes simple '
+              'lists, and puts tools and everyday items back after use. For example, after she '
+              'finishes gardening, she cleans her tools and hangs them on the same hook. Then she '
+              'checks her list for the next day and gets her things ready. When I visit, I can see '
+              'her kitchen, her plant tools and her daily things are all in order. Also, when she '
+              'prepares for a family occasion, she has everything planned and ready well before '
+              "time. She doesn't rush around at the last minute. Being organised is important to "
+              'her because it helps her keep her routine and look after her plants, and she '
+              "doesn't like wasting time looking for things. So for her, it's just a practical way "
+              'to make life easier. She says it saves her a lot of trouble. I think so because '
+              'this is how he/she usually is, not just once. You can see it in the way he/she does '
+              "things, and it doesn't feel like a show for other people. Over time, that same "
+              "quality keeps showing up, so it isn't a lucky moment. I didn't come to this idea "
+              "after only one day. That's why I think being organized is important to him/her.",
+  'sampleZh': '奶奶：东西放固定位置；Who this person is（正面回答 → 来源或举例）；What this person usually does to stay '
+              'organized（正面回答 → 时间线+行为描述）；In what situations you have noticed this quality（正面回答 → '
+              '来源或举例）；And explain why you think being organized is important to him/her（正面回答 → '
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得条理对她很重要',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得条理对她很重要',
+  'materialHint': '',
+  'directionId': 'group-B',
+  'directionName': '奶奶：东西放固定位置',
+  'directionGroup': '家里长辈',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-B',
+  'spiritNum': 7,
+  'spiritName': '为什么觉得是这样（判断，不是心情）',
+  'spiritNote': '第7类',
+  'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
+                    '从他做事的方式能看出来，不像做给别人看',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '所以我才觉得条理对她很重要'],
+  'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
+              "the way he/she does things, and it doesn't feel like a show for other people. Over "
+              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
+              "to this idea after only one day. That's why I think being organized is important to "
+              'him/her.',
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得条理对她很重要',
+  'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '所以我才觉得条理对她很重要', 'en': ''},
+                  {'id': 'spirit-7-en',
+                   'zh': '口说英文',
+                   'en': 'I think so because this is how he/she usually is, not just once. You can '
+                         "see it in the way he/she does things, and it doesn't feel like a show "
+                         'for other people. Over time, that same quality keeps showing up, so it '
+                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         "That's why I think being organized is important to him/her."}],
+  'gainEn': '',
+  'feelIds': ['spirit-7'],
+  'cueSteps': [{'cue': 'Who this person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'This person is my grandma',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'This person is my grandma', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "She's in her seventies and lives nearby, so I see her quite "
+                                   "often. She's been like this for as long as I can remember",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：This person is my grandma',
+                              "来源或举例：She's in her seventies and lives nearby, so I see her quite "
+                              "often. She's been like this for as long as I can remember"],
+                'hooks': [],
+                'zh': "正面回答：This person is my grandma → 来源或举例：She's in her seventies and lives "
+                      "nearby, so I see her quite often. She's been like this for as long as I can "
+                      'remember',
+                'en': "This person is my grandma. She's in her seventies and lives nearby, so I "
+                      "see her quite often. She's been like this for as long as I can remember.",
+                'expandPatterns': None},
+               {'cue': 'What this person usually does to stay organized',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'She keeps things in fixed places, writes simple lists, and puts tools '
+                          'and everyday items back after use',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'She keeps things in fixed places, writes simple lists, and '
+                                   'puts tools and everyday items back after use',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'For example, after she finishes gardening, she cleans her '
+                                   'tools and hangs them on the same hook. Then she checks her '
+                                   'list for the next day and gets her things ready',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She keeps things in fixed places, writes simple lists, and '
+                              'puts tools and everyday items back after use',
+                              '时间线+行为描述：For example, after she finishes gardening, she cleans her '
+                              'tools and hangs them on the same hook. Then she checks her list for '
+                              'the next day and gets her things ready'],
+                'hooks': [],
+                'zh': '正面回答：She keeps things in fixed places, writes simple lists, and puts tools '
+                      'and everyday items back after use → 时间线+行为描述：For example, after she '
+                      'finishes gardening, she cleans her tools and hangs them on the same hook. '
+                      'Then she checks her list for the next day and gets her things ready',
+                'en': 'She keeps things in fixed places, writes simple lists, and puts tools and '
+                      'everyday items back after use. For example, after she finishes gardening, '
+                      'she cleans her tools and hangs them on the same hook. Then she checks her '
+                      'list for the next day and gets her things ready.',
+                'expandPatterns': None},
+               {'cue': 'In what situations you have noticed this quality',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'When I visit, I can see her kitchen, her plant tools and her daily '
+                          'things are all in order',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'When I visit, I can see her kitchen, her plant tools and her '
+                                   'daily things are all in order',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'Also, when she prepares for a family occasion, she has '
+                                   "everything planned and ready well before time. She doesn't "
+                                   'rush around at the last minute',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：When I visit, I can see her kitchen, her plant tools and her '
+                              'daily things are all in order',
+                              '来源或举例：Also, when she prepares for a family occasion, she has '
+                              "everything planned and ready well before time. She doesn't rush "
+                              'around at the last minute'],
+                'hooks': [],
+                'zh': '正面回答：When I visit, I can see her kitchen, her plant tools and her daily '
+                      'things are all in order → 来源或举例：Also, when she prepares for a family '
+                      'occasion, she has everything planned and ready well before time. She '
+                      "doesn't rush around at the last minute",
+                'en': 'When I visit, I can see her kitchen, her plant tools and her daily things '
+                      'are all in order. Also, when she prepares for a family occasion, she has '
+                      "everything planned and ready well before time. She doesn't rush around at "
+                      'the last minute.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you think being organized is important to him/her',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'Being organised is important to her because it helps her keep her '
+                          "routine and look after her plants, and she doesn't like wasting time "
+                          'looking for things',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'Being organised is important to her because it helps her keep '
+                                   "her routine and look after her plants, and she doesn't like "
+                                   'wasting time looking for things',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "So for her, it's just a practical way to make life easier. She "
+                                   'says it saves her a lot of trouble',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：Being organised is important to her because it helps her keep '
+                              "her routine and look after her plants, and she doesn't like wasting "
+                              'time looking for things',
+                              "原因：So for her, it's just a practical way to make life easier. She "
+                              'says it saves her a lot of trouble'],
+                'hooks': [],
+                'zh': '正面回答：Being organised is important to her because it helps her keep her '
+                      "routine and look after her plants, and she doesn't like wasting time "
+                      "looking for things → 原因：So for her, it's just a practical way to make life "
+                      'easier. She says it saves her a lot of trouble',
+                'en': 'Being organised is important to her because it helps her keep her routine '
+                      "and look after her plants, and she doesn't like wasting time looking for "
+                      "things. So for her, it's just a practical way to make life easier. She says "
+                      'it saves her a lot of trouble.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：This person is my grandma → 来源或举例：She's in her seventies and "
+                            "lives nearby, so I see her quite often. She's been like this for as "
+                            'long as I can remember',
+                    'cue': 'Who this person is'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：She keeps things in fixed places, writes simple lists, and puts '
+                            'tools and everyday items back after use → 时间线+行为描述：For example, after '
+                            'she finishes gardening, she cleans her tools and hangs them on the '
+                            'same hook. Then she checks her list for the next day and gets her '
+                            'things ready',
+                    'cue': 'What this person usually does to stay organized'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：When I visit, I can see her kitchen, her plant tools and her '
+                            'daily things are all in order → 来源或举例：Also, when she prepares for a '
+                            'family occasion, she has everything planned and ready well before '
+                            "time. She doesn't rush around at the last minute",
+                    'cue': 'In what situations you have noticed this quality'},
+                   {'label': '观点',
+                    'line': '正面回答：Being organised is important to her because it helps her keep '
+                            "her routine and look after her plants, and she doesn't like wasting "
+                            "time looking for things → 原因：So for her, it's just a practical way to "
+                            'make life easier. She says it saves her a lot of trouble',
+                    'cue': 'And explain why you think being organized is important to him/her'}]},
+ {'id': 28,
+  'title': '攒钱买特别东西',
+  'q': 'Describe a time when you saved money to buy something special',
+  'cuePoints': ['What the special thing was',
+                'Why you wanted to buy it',
+                'How you saved money for it',
+                'And explain how you felt after buying it'],
+  'tag': '新增',
+  'recentCount': 7150,
+  'heatRank': 28,
+  'heatLevel': 'star3',
+  'materialId': 'robot',
+  'openingEn': "I'd like to talk about a special thing I saved money to buy.",
+  'openingZh': '攒钱买结实的书包',
+  'sampleEn': "I'd like to talk about a special thing I saved money to buy. It was a sturdy "
+              'backpack I needed for daily study and short trips. I got it from a shop near my '
+              'place. I wanted it because my old bag was worn out, and I needed one that could '
+              'hold my books and last longer. The old one had a broken zip, and things kept '
+              'falling out. So I saved for a stronger one. I cut down on small takeaway drinks and '
+              'snacks for a period, and I put that money aside until I had enough. I kept skipping '
+              'small drinks and setting the money aside. I felt it was worth it, because I use it '
+              "almost every day. It still looks good and holds everything I need. I'm happy with "
+              "the result. It felt worth it, because I used to worry about it a lot, and I wasn't "
+              "sure it would work out. Now I feel more settled, and I don't regret the time I "
+              "spent on it. When I look back, I can see it was the right thing to do. That's how I "
+              'feel about it. After that, I felt I could handle this kind of thing a bit better. I '
+              'became more careful, and I also learned to deal with it instead of just getting '
+              "stuck. That's what I got from this experience.",
+  'sampleZh': '攒钱买结实的书包；What the special thing was（正面回答 → 来源或举例）；Why you wanted to buy it（正面回答 → '
+              '原因）；How you saved money for it（正面回答 → 时间线+行为描述）；And explain how you felt after '
+              'buying it（正面回答 → 原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'materialHint': '',
+  'directionId': 'group-H',
+  'directionName': '攒钱买结实的书包',
+  'directionGroup': '经历',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-H',
+  'spiritNum': 3,
+  'spiritName': '满意、放心、觉得值得',
+  'spiritNote': '第3类',
+  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
+              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
+              'regret the time I spent on it. When I look back, I can see it was the right thing '
+              "to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
+                  {'id': 'spirit-3-en',
+                   'zh': '口说英文',
+                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
+                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
+                         "settled, and I don't regret the time I spent on it. When I look back, I "
+                         "can see it was the right thing to do. That's how I feel about it."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-3'],
+  'cueSteps': [{'cue': 'What the special thing was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was a sturdy backpack I needed for daily study and short trips',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was a sturdy backpack I needed for daily study and short '
+                                   'trips',
+                             'zh': ''},
+                            {'k': '来源或举例', 'en': 'I got it from a shop near my place', 'zh': ''}],
+                'zhOutline': ['正面回答：It was a sturdy backpack I needed for daily study and short '
+                              'trips',
+                              '来源或举例：I got it from a shop near my place'],
+                'hooks': [],
+                'zh': '正面回答：It was a sturdy backpack I needed for daily study and short trips → '
+                      '来源或举例：I got it from a shop near my place',
+                'en': 'It was a sturdy backpack I needed for daily study and short trips. I got it '
+                      'from a shop near my place.',
+                'expandPatterns': None},
+               {'cue': 'Why you wanted to buy it',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I wanted it because my old bag was worn out, and I needed one that '
+                          'could hold my books and last longer',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I wanted it because my old bag was worn out, and I needed one '
+                                   'that could hold my books and last longer',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'The old one had a broken zip, and things kept falling out. So '
+                                   'I saved for a stronger one',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I wanted it because my old bag was worn out, and I needed one '
+                              'that could hold my books and last longer',
+                              '原因：The old one had a broken zip, and things kept falling out. So I '
+                              'saved for a stronger one'],
+                'hooks': [],
+                'zh': '正面回答：I wanted it because my old bag was worn out, and I needed one that '
+                      'could hold my books and last longer → 原因：The old one had a broken zip, and '
+                      'things kept falling out. So I saved for a stronger one',
+                'en': 'I wanted it because my old bag was worn out, and I needed one that could '
+                      'hold my books and last longer. The old one had a broken zip, and things '
+                      'kept falling out. So I saved for a stronger one.',
+                'expandPatterns': None},
+               {'cue': 'How you saved money for it',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I cut down on small takeaway drinks and snacks for a period, and I put '
+                          'that money aside until I had enough',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I cut down on small takeaway drinks and snacks for a period, '
+                                   'and I put that money aside until I had enough',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'I kept skipping small drinks and setting the money aside',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I cut down on small takeaway drinks and snacks for a period, '
+                              'and I put that money aside until I had enough',
+                              '时间线+行为描述：I kept skipping small drinks and setting the money aside'],
+                'hooks': [],
+                'zh': '正面回答：I cut down on small takeaway drinks and snacks for a period, and I put '
+                      'that money aside until I had enough → 时间线+行为描述：I kept skipping small drinks '
+                      'and setting the money aside',
+                'en': 'I cut down on small takeaway drinks and snacks for a period, and I put that '
+                      'money aside until I had enough. I kept skipping small drinks and setting '
+                      'the money aside.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you felt after buying it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I felt it was worth it, because I use it almost every day',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I felt it was worth it, because I use it almost every day',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'It still looks good and holds everything I need',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I felt it was worth it, because I use it almost every day',
+                              '原因：It still looks good and holds everything I need'],
+                'hooks': [],
+                'zh': '正面回答：I felt it was worth it, because I use it almost every day → 原因：It '
+                      'still looks good and holds everything I need',
+                'en': 'I felt it was worth it, because I use it almost every day. It still looks '
+                      'good and holds everything I need.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It was a sturdy backpack I needed for daily study and short '
+                            'trips → 来源或举例：I got it from a shop near my place',
+                    'cue': 'What the special thing was'},
+                   {'label': '观点',
+                    'line': '正面回答：I wanted it because my old bag was worn out, and I needed one '
+                            'that could hold my books and last longer → 原因：The old one had a '
+                            'broken zip, and things kept falling out. So I saved for a stronger '
+                            'one',
+                    'cue': 'Why you wanted to buy it'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I cut down on small takeaway drinks and snacks for a period, and '
+                            'I put that money aside until I had enough → 时间线+行为描述：I kept skipping '
+                            'small drinks and setting the money aside',
+                    'cue': 'How you saved money for it'},
+                   {'label': '喜好',
+                    'line': '正面回答：I felt it was worth it, because I use it almost every day → '
+                            '原因：It still looks good and holds everything I need',
+                    'cue': 'And explain how you felt after buying it'}]},
+ {'id': 29,
+  'title': '小时候学习的技能',
+  'q': 'Describe a skill you learned as a child',
+  'cuePoints': ['What the skill was',
+                'Who taught you this skill',
+                'How you learned it',
+                'And explain how you felt about learning the skill'],
+  'tag': '新增',
+  'recentCount': 7100,
+  'heatRank': 29,
+  'heatLevel': 'star3',
+  'materialId': 'basketball',
+  'openingEn': "I'd like to talk about a new skill I learned when I was a child.",
+  'openingZh': '小时候学会骑自行车',
+  'sampleEn': "I'd like to talk about a new skill I learned when I was a child. The skill was "
+              'learning to ride a bicycle. I was maybe six or seven, and my bike was a small one '
+              'with training wheels at first. My dad taught me. He would hold the back of the seat '
+              'and run along with me. He kept saying to look ahead, not down. I practised in a '
+              'park near my home, a little at a time. At first I just walked the bike and sat on '
+              'it. Then I tried pedalling while my dad held on, and after a few weeks I could go a '
+              'short way alone. At first I was nervous, but later I felt pleased I could do it. I '
+              'was scared of falling, so I went slowly. Once I could ride on my own, I felt really '
+              "happy. I'm happy with the result. It felt worth it, because I used to worry about "
+              "it a lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
+              'regret the time I spent on it. When I look back, I can see it was the right thing '
+              "to do. That's how I feel about it. After that, I felt I could handle this kind of "
+              'thing a bit better. I became more careful, and I also learned to deal with it '
+              "instead of just getting stuck. That's what I got from this experience.",
+  'sampleZh': '小时候学会骑自行车；What the skill was（正面回答 → 来源或举例）；Who taught you this skill（正面回答 → '
+              '来源或举例）；How you learned it（正面回答 → 时间线+行为描述）；And explain how you felt about learning '
+              'the skill（正面回答 → 原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'materialHint': '',
+  'directionId': 'group-F',
+  'directionName': '小时候学会骑自行车',
+  'directionGroup': '发小与骑车',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-F',
+  'spiritNum': 3,
+  'spiritName': '满意、放心、觉得值得',
+  'spiritNote': '第3类',
+  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
+              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
+              'regret the time I spent on it. When I look back, I can see it was the right thing '
+              "to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
+                  {'id': 'spirit-3-en',
+                   'zh': '口说英文',
+                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
+                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
+                         "settled, and I don't regret the time I spent on it. When I look back, I "
+                         "can see it was the right thing to do. That's how I feel about it."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-3'],
+  'cueSteps': [{'cue': 'What the skill was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The skill was learning to ride a bicycle',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The skill was learning to ride a bicycle',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I was maybe six or seven, and my bike was a small one with '
+                                   'training wheels at first',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The skill was learning to ride a bicycle',
+                              '来源或举例：I was maybe six or seven, and my bike was a small one with '
+                              'training wheels at first'],
+                'hooks': [],
+                'zh': '正面回答：The skill was learning to ride a bicycle → 来源或举例：I was maybe six or '
+                      'seven, and my bike was a small one with training wheels at first',
+                'en': 'The skill was learning to ride a bicycle. I was maybe six or seven, and my '
+                      'bike was a small one with training wheels at first.',
+                'expandPatterns': None},
+               {'cue': 'Who taught you this skill',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'My dad taught me',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'My dad taught me', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'He would hold the back of the seat and run along with me. He '
+                                   'kept saying to look ahead, not down',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：My dad taught me',
+                              '来源或举例：He would hold the back of the seat and run along with me. He '
+                              'kept saying to look ahead, not down'],
+                'hooks': [],
+                'zh': '正面回答：My dad taught me → 来源或举例：He would hold the back of the seat and run '
+                      'along with me. He kept saying to look ahead, not down',
+                'en': 'My dad taught me. He would hold the back of the seat and run along with me. '
+                      'He kept saying to look ahead, not down.',
+                'expandPatterns': None},
+               {'cue': 'How you learned it',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I practised in a park near my home, a little at a time',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I practised in a park near my home, a little at a time',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'At first I just walked the bike and sat on it. Then I tried '
+                                   'pedalling while my dad held on, and after a few weeks I could '
+                                   'go a short way alone',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I practised in a park near my home, a little at a time',
+                              '时间线+行为描述：At first I just walked the bike and sat on it. Then I '
+                              'tried pedalling while my dad held on, and after a few weeks I could '
+                              'go a short way alone'],
+                'hooks': [],
+                'zh': '正面回答：I practised in a park near my home, a little at a time → 时间线+行为描述：At '
+                      'first I just walked the bike and sat on it. Then I tried pedalling while my '
+                      'dad held on, and after a few weeks I could go a short way alone',
+                'en': 'I practised in a park near my home, a little at a time. At first I just '
+                      'walked the bike and sat on it. Then I tried pedalling while my dad held on, '
+                      'and after a few weeks I could go a short way alone.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you felt about learning the skill',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'At first I was nervous, but later I felt pleased I could do it',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'At first I was nervous, but later I felt pleased I could do it',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'I was scared of falling, so I went slowly. Once I could ride '
+                                   'on my own, I felt really happy',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：At first I was nervous, but later I felt pleased I could do it',
+                              '原因：I was scared of falling, so I went slowly. Once I could ride on '
+                              'my own, I felt really happy'],
+                'hooks': [],
+                'zh': '正面回答：At first I was nervous, but later I felt pleased I could do it → 原因：I '
+                      'was scared of falling, so I went slowly. Once I could ride on my own, I '
+                      'felt really happy',
+                'en': 'At first I was nervous, but later I felt pleased I could do it. I was '
+                      'scared of falling, so I went slowly. Once I could ride on my own, I felt '
+                      'really happy.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：The skill was learning to ride a bicycle → 来源或举例：I was maybe six '
+                            'or seven, and my bike was a small one with training wheels at first',
+                    'cue': 'What the skill was'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：My dad taught me → 来源或举例：He would hold the back of the seat and '
+                            'run along with me. He kept saying to look ahead, not down',
+                    'cue': 'Who taught you this skill'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I practised in a park near my home, a little at a time → '
+                            '时间线+行为描述：At first I just walked the bike and sat on it. Then I tried '
+                            'pedalling while my dad held on, and after a few weeks I could go a '
+                            'short way alone',
+                    'cue': 'How you learned it'},
+                   {'label': '喜好',
+                    'line': '正面回答：At first I was nervous, but later I felt pleased I could do it → '
+                            '原因：I was scared of falling, so I went slowly. Once I could ride on my '
+                            'own, I felt really happy',
+                    'cue': 'And explain how you felt about learning the skill'}]},
+ {'id': 30,
+  'title': '看过的名人采访',
+  'q': 'Describe a time when you watched an interview with a famous person',
+  'cuePoints': ['Who the famous person was',
+                'What the interview was about',
+                'When and where you watched the interview',
+                'And explain how you felt about the interview'],
+  'tag': '新增',
+  'recentCount': 7050,
+  'heatRank': 30,
+  'heatLevel': 'star3',
+  'materialId': 'sun',
+  'openingEn': "I'd like to talk about an interview with a famous person that I watched.",
+  'openingZh': '运动员谈训练或日常的采访',
+  'sampleEn': "I'd like to talk about an interview with a famous person that I watched. The famous "
+              "person was a well-known athlete. I've seen this person compete on TV a few times, "
+              "so when the interview popped up in my feed, I clicked on it. I don't follow sports "
+              'closely, but I knew the face. The interview was mostly about training and daily '
+              'life. The athlete talked about getting up early, doing the same drills again and '
+              'again, and how they switch off in the evening. There was also a short part about '
+              'handling pressure. I watched it online, one evening at home. I was on my phone '
+              'after dinner, and the video came up on a news app. I watched the whole thing on the '
+              'sofa with a cup of tea. I found it interesting and easy to follow, and I liked '
+              "hearing the person talk in a more ordinary way. It didn't feel like a big "
+              "performance, just someone explaining their day, so I stayed until the end. I'd "
+              "happily watch another one like that. I really like it. Whenever I'm there, I feel "
+              "relaxed, and I can forget about my usual stress for a while. I don't have to rush, "
+              'and my mind feels clearer than it does on a normal day. When I leave, I already '
+              "want to go again, because that easy feeling stays with me for a bit. That's why I "
+              "enjoy it, and that's why I'd like to go back.",
+  'sampleZh': '运动员谈训练或日常的采访；Who the famous person was（正面回答 → 来源或举例）；What the interview was '
+              'about（正面回答 → 来源或举例）；When and where you watched the interview（正面回答 → 来源或举例）；And '
+              'explain how you felt about the interview（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'materialHint': '',
+  'directionId': 'group-I',
+  'directionName': '运动员谈训练或日常的采访',
+  'directionGroup': '书影音',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-I',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
+              'go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         "why I enjoy it, and that's why I'd like to go back."}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'Who the famous person was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The famous person was a well-known athlete',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The famous person was a well-known athlete',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I've seen this person compete on TV a few times, so when the "
+                                   "interview popped up in my feed, I clicked on it. I don't "
+                                   'follow sports closely, but I knew the face',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The famous person was a well-known athlete',
+                              "来源或举例：I've seen this person compete on TV a few times, so when the "
+                              "interview popped up in my feed, I clicked on it. I don't follow "
+                              'sports closely, but I knew the face'],
+                'hooks': [],
+                'zh': "正面回答：The famous person was a well-known athlete → 来源或举例：I've seen this "
+                      'person compete on TV a few times, so when the interview popped up in my '
+                      "feed, I clicked on it. I don't follow sports closely, but I knew the face",
+                'en': "The famous person was a well-known athlete. I've seen this person compete "
+                      'on TV a few times, so when the interview popped up in my feed, I clicked on '
+                      "it. I don't follow sports closely, but I knew the face.",
+                'expandPatterns': None},
+               {'cue': 'What the interview was about',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The interview was mostly about training and daily life',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The interview was mostly about training and daily life',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'The athlete talked about getting up early, doing the same '
+                                   'drills again and again, and how they switch off in the '
+                                   'evening. There was also a short part about handling pressure',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The interview was mostly about training and daily life',
+                              '来源或举例：The athlete talked about getting up early, doing the same '
+                              'drills again and again, and how they switch off in the evening. '
+                              'There was also a short part about handling pressure'],
+                'hooks': [],
+                'zh': '正面回答：The interview was mostly about training and daily life → 来源或举例：The '
+                      'athlete talked about getting up early, doing the same drills again and '
+                      'again, and how they switch off in the evening. There was also a short part '
+                      'about handling pressure',
+                'en': 'The interview was mostly about training and daily life. The athlete talked '
+                      'about getting up early, doing the same drills again and again, and how they '
+                      'switch off in the evening. There was also a short part about handling '
+                      'pressure.',
+                'expandPatterns': None},
+               {'cue': 'When and where you watched the interview',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I watched it online, one evening at home',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I watched it online, one evening at home',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I was on my phone after dinner, and the video came up on a '
+                                   'news app. I watched the whole thing on the sofa with a cup of '
+                                   'tea',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I watched it online, one evening at home',
+                              '来源或举例：I was on my phone after dinner, and the video came up on a '
+                              'news app. I watched the whole thing on the sofa with a cup of tea'],
+                'hooks': [],
+                'zh': '正面回答：I watched it online, one evening at home → 来源或举例：I was on my phone '
+                      'after dinner, and the video came up on a news app. I watched the whole '
+                      'thing on the sofa with a cup of tea',
+                'en': 'I watched it online, one evening at home. I was on my phone after dinner, '
+                      'and the video came up on a news app. I watched the whole thing on the sofa '
+                      'with a cup of tea.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you felt about the interview',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I found it interesting and easy to follow, and I liked hearing the '
+                          'person talk in a more ordinary way',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I found it interesting and easy to follow, and I liked hearing '
+                                   'the person talk in a more ordinary way',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "It didn't feel like a big performance, just someone explaining "
+                                   "their day, so I stayed until the end. I'd happily watch "
+                                   'another one like that',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I found it interesting and easy to follow, and I liked hearing '
+                              'the person talk in a more ordinary way',
+                              "原因：It didn't feel like a big performance, just someone explaining "
+                              "their day, so I stayed until the end. I'd happily watch another one "
+                              'like that'],
+                'hooks': [],
+                'zh': '正面回答：I found it interesting and easy to follow, and I liked hearing the '
+                      "person talk in a more ordinary way → 原因：It didn't feel like a big "
+                      'performance, just someone explaining their day, so I stayed until the end. '
+                      "I'd happily watch another one like that",
+                'en': 'I found it interesting and easy to follow, and I liked hearing the person '
+                      "talk in a more ordinary way. It didn't feel like a big performance, just "
+                      "someone explaining their day, so I stayed until the end. I'd happily watch "
+                      'another one like that.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：The famous person was a well-known athlete → 来源或举例：I've seen "
+                            'this person compete on TV a few times, so when the interview popped '
+                            "up in my feed, I clicked on it. I don't follow sports closely, but I "
+                            'knew the face',
+                    'cue': 'Who the famous person was'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：The interview was mostly about training and daily life → '
+                            '来源或举例：The athlete talked about getting up early, doing the same '
+                            'drills again and again, and how they switch off in the evening. There '
+                            'was also a short part about handling pressure',
+                    'cue': 'What the interview was about'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I watched it online, one evening at home → 来源或举例：I was on my '
+                            'phone after dinner, and the video came up on a news app. I watched '
+                            'the whole thing on the sofa with a cup of tea',
+                    'cue': 'When and where you watched the interview'},
+                   {'label': '喜好',
+                    'line': '正面回答：I found it interesting and easy to follow, and I liked hearing '
+                            "the person talk in a more ordinary way → 原因：It didn't feel like a big "
+                            'performance, just someone explaining their day, so I stayed until the '
+                            "end. I'd happily watch another one like that",
+                    'cue': 'And explain how you felt about the interview'}]},
+ {'id': 31,
+  'title': '嘈杂地',
+  'q': 'Describe a noisy place you have been to',
+  'cuePoints': ['Where it is',
+                'When you went there',
+                'What you did there',
+                'And explain why you feel it’s a noisy place'],
+  'tag': '新增',
+  'recentCount': 7000,
+  'heatRank': 31,
+  'heatLevel': 'star3',
+  'materialId': 'sun',
+  'openingEn': "I'd like to talk about a noisy place.",
+  'openingZh': '热闹商圈或地铁站附近（觉得吵）',
+  'sampleEn': "I'd like to talk about a noisy place. It's the same busy shopping area near a "
+              'station in the city I live in now. There are shops, food places, and a lot of foot '
+              'traffic all in one spot. The station entrance is right next to the main street. I '
+              'go there when I need to shop or change trains, usually on weekends or after class. '
+              "I don't go there just to hang out. It's more of a place I pass through to get "
+              'things done. I walk through the area, and sometimes I wait or buy something small. '
+              'First I check what I need, then I move toward the station. After that I find a '
+              "quieter spot to wait if I can. I feel it's noisy because people are talking, and "
+              "there's traffic and station broadcasts almost all the time. It's not just a short "
+              "burst of sound; it goes on and on. So it's really hard to ignore, even if you're "
+              "just passing through. I think it's noisy because the sound is almost always there, "
+              "not just for a moment. You can hear people and traffic, and it's hard to ignore, "
+              "even if you try to focus on something else. The noise doesn't really stop, so the "
+              "place never feels quiet. After a while, that is the first thing you notice. That's "
+              "why I feel it's a noisy place.",
+  'sampleZh': '热闹商圈或地铁站附近（觉得吵）；Where it is（正面回答 → 来源或举例）；When you went there（正面回答 → 来源或举例）；What '
+              'you did there（正面回答 → 时间线+行为描述）；And explain why you feel it’s a noisy place（正面回答 → '
+              '原因）；精神：我觉得吵，是因为声音几乎一直有，不是一下子；人声车声都在，想专心做别的也难忽略；声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；所以我觉得这里吵',
+  'endingTip': '我觉得吵，是因为声音几乎一直有，不是一下子；人声车声都在，想专心做别的也难忽略；声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；所以我觉得这里吵',
+  'materialHint': '',
+  'directionId': 'group-D',
+  'directionName': '热闹商圈或地铁站附近（觉得吵）',
+  'directionGroup': '居住日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-D',
+  'spiritNum': 7,
+  'spiritName': '为什么觉得是这样（判断，不是心情）',
+  'spiritNote': '第7类',
+  'spiritZhSteps': ['我觉得吵，是因为声音几乎一直有，不是一下子',
+                    '人声车声都在，想专心做别的也难忽略',
+                    '声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵',
+                    '所以我觉得这里吵'],
+  'spiritEn': "I think it's noisy because the sound is almost always there, not just for a moment. "
+              "You can hear people and traffic, and it's hard to ignore, even if you try to focus "
+              "on something else. The noise doesn't really stop, so the place never feels quiet. "
+              "After a while, that is the first thing you notice. That's why I feel it's a noisy "
+              'place.',
+  'spiritZh': '我觉得吵，是因为声音几乎一直有，不是一下子；人声车声都在，想专心做别的也难忽略；声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；所以我觉得这里吵',
+  'spiritItems': [{'id': 'spirit-7', 'zh': '我觉得吵，是因为声音几乎一直有，不是一下子', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '人声车声都在，想专心做别的也难忽略', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '所以我觉得这里吵', 'en': ''},
+                  {'id': 'spirit-7-en',
+                   'zh': '口说英文',
+                   'en': "I think it's noisy because the sound is almost always there, not just "
+                         "for a moment. You can hear people and traffic, and it's hard to ignore, "
+                         "even if you try to focus on something else. The noise doesn't really "
+                         'stop, so the place never feels quiet. After a while, that is the first '
+                         "thing you notice. That's why I feel it's a noisy place."}],
+  'gainEn': '',
+  'feelIds': ['spirit-7'],
+  'cueSteps': [{'cue': 'Where it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's the same busy shopping area near a station in the city I live in "
+                          'now',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's the same busy shopping area near a station in the city I "
+                                   'live in now',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'There are shops, food places, and a lot of foot traffic all in '
+                                   'one spot. The station entrance is right next to the main '
+                                   'street',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's the same busy shopping area near a station in the city I "
+                              'live in now',
+                              '来源或举例：There are shops, food places, and a lot of foot traffic all '
+                              'in one spot. The station entrance is right next to the main street'],
+                'hooks': [],
+                'zh': "正面回答：It's the same busy shopping area near a station in the city I live in "
+                      'now → 来源或举例：There are shops, food places, and a lot of foot traffic all in '
+                      'one spot. The station entrance is right next to the main street',
+                'en': "It's the same busy shopping area near a station in the city I live in now. "
+                      'There are shops, food places, and a lot of foot traffic all in one spot. '
+                      'The station entrance is right next to the main street.',
+                'expandPatterns': None},
+               {'cue': 'When you went there',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I go there when I need to shop or change trains, usually on weekends or '
+                          'after class',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I go there when I need to shop or change trains, usually on '
+                                   'weekends or after class',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I don't go there just to hang out. It's more of a place I pass "
+                                   'through to get things done',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I go there when I need to shop or change trains, usually on '
+                              'weekends or after class',
+                              "来源或举例：I don't go there just to hang out. It's more of a place I "
+                              'pass through to get things done'],
+                'hooks': [],
+                'zh': '正面回答：I go there when I need to shop or change trains, usually on weekends '
+                      "or after class → 来源或举例：I don't go there just to hang out. It's more of a "
+                      'place I pass through to get things done',
+                'en': 'I go there when I need to shop or change trains, usually on weekends or '
+                      "after class. I don't go there just to hang out. It's more of a place I pass "
+                      'through to get things done.',
+                'expandPatterns': None},
+               {'cue': 'What you did there',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I walk through the area, and sometimes I wait or buy something small',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I walk through the area, and sometimes I wait or buy something '
+                                   'small',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'First I check what I need, then I move toward the station. '
+                                   'After that I find a quieter spot to wait if I can',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I walk through the area, and sometimes I wait or buy something '
+                              'small',
+                              '时间线+行为描述：First I check what I need, then I move toward the station. '
+                              'After that I find a quieter spot to wait if I can'],
+                'hooks': [],
+                'zh': '正面回答：I walk through the area, and sometimes I wait or buy something small → '
+                      '时间线+行为描述：First I check what I need, then I move toward the station. After '
+                      'that I find a quieter spot to wait if I can',
+                'en': 'I walk through the area, and sometimes I wait or buy something small. First '
+                      'I check what I need, then I move toward the station. After that I find a '
+                      'quieter spot to wait if I can.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you feel it’s a noisy place',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I feel it's noisy because people are talking, and there's traffic and "
+                          'station broadcasts almost all the time',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I feel it's noisy because people are talking, and there's "
+                                   'traffic and station broadcasts almost all the time',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "It's not just a short burst of sound; it goes on and on. So "
+                                   "it's really hard to ignore, even if you're just passing "
+                                   'through',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I feel it's noisy because people are talking, and there's "
+                              'traffic and station broadcasts almost all the time',
+                              "原因：It's not just a short burst of sound; it goes on and on. So it's "
+                              "really hard to ignore, even if you're just passing through"],
+                'hooks': [],
+                'zh': "正面回答：I feel it's noisy because people are talking, and there's traffic and "
+                      "station broadcasts almost all the time → 原因：It's not just a short burst of "
+                      "sound; it goes on and on. So it's really hard to ignore, even if you're "
+                      'just passing through',
+                'en': "I feel it's noisy because people are talking, and there's traffic and "
+                      "station broadcasts almost all the time. It's not just a short burst of "
+                      "sound; it goes on and on. So it's really hard to ignore, even if you're "
+                      'just passing through.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It's the same busy shopping area near a station in the city I "
+                            'live in now → 来源或举例：There are shops, food places, and a lot of foot '
+                            'traffic all in one spot. The station entrance is right next to the '
+                            'main street',
+                    'cue': 'Where it is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I go there when I need to shop or change trains, usually on '
+                            "weekends or after class → 来源或举例：I don't go there just to hang out. "
+                            "It's more of a place I pass through to get things done",
+                    'cue': 'When you went there'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I walk through the area, and sometimes I wait or buy something '
+                            'small → 时间线+行为描述：First I check what I need, then I move toward the '
+                            'station. After that I find a quieter spot to wait if I can',
+                    'cue': 'What you did there'},
+                   {'label': '观点',
+                    'line': "正面回答：I feel it's noisy because people are talking, and there's "
+                            "traffic and station broadcasts almost all the time → 原因：It's not just "
+                            "a short burst of sound; it goes on and on. So it's really hard to "
+                            "ignore, even if you're just passing through",
+                    'cue': 'And explain why you feel it’s a noisy place'}]},
+ {'id': 32,
+  'title': '擅长做手工的人',
+  'q': 'Describe a person who is good at making things by hand',
+  'cuePoints': ['Who this person is',
+                'What he/she makes',
+                'What materials or technologies he/she uses',
+                'And why you think this person is good at making things by hand'],
+  'tag': '新增',
+  'recentCount': 6950,
+  'heatRank': 32,
+  'heatLevel': 'star3',
+  'materialId': 'linlin',
+  'openingEn': "I'd like to talk about a person who is good at making things by hand.",
+  'openingZh': '会做手工的朋友：卡片、纸花、简单布袋',
+  'sampleEn': "I'd like to talk about a person who is good at making things by hand. She's a "
+              'friend of mine from university, and we were in the same class. We met during a '
+              'group project, and she was the one who made all the little paper models for our '
+              'presentation. She often makes greeting cards, paper flowers, and simple fabric '
+              'bags. For example, last month she made a birthday card with a pop-up flower inside, '
+              'and she also sewed a small bag from old cloth. She uses coloured paper, leftover '
+              "fabric, glue, scissors, and other simple hand tools. She doesn't use any fancy "
+              "machines, and she doesn't even use a bicycle for her work. She just keeps a small "
+              "box with her basic tools. I think she's good at making things by hand because she "
+              'practises often and can finish a small piece neatly. She also knows how to use '
+              'simple materials well, and this is usual for her, not just a one-time thing. I '
+              'think so because this is how he/she usually is, not just once. You can see it in '
+              "the way he/she does things, and it doesn't feel like a show for other people. Over "
+              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
+              "to this idea after only one day. That's why I think he/she is good at making things "
+              'by hand.',
+  'sampleZh': '会做手工的朋友：卡片、纸花、简单布袋；Who this person is（正面回答 → 来源或举例）；What he/she makes（正面回答 → '
+              '来源或举例）；What materials or technologies he/she uses（正面回答 → 来源或举例）；And why you think '
+              'this person is good at making things by hand（正面回答 → '
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她擅长做手工',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她擅长做手工',
+  'materialHint': '',
+  'directionId': 'group-A',
+  'directionName': '会做手工的朋友：卡片、纸花、简单布袋',
+  'directionGroup': '会动手的朋友',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-A',
+  'spiritNum': 7,
+  'spiritName': '为什么觉得是这样（判断，不是心情）',
+  'spiritNote': '第7类',
+  'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
+                    '从他做事的方式能看出来，不像做给别人看',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '所以我才觉得她擅长做手工'],
+  'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
+              "the way he/she does things, and it doesn't feel like a show for other people. Over "
+              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
+              "to this idea after only one day. That's why I think he/she is good at making things "
+              'by hand.',
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她擅长做手工',
+  'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '所以我才觉得她擅长做手工', 'en': ''},
+                  {'id': 'spirit-7-en',
+                   'zh': '口说英文',
+                   'en': 'I think so because this is how he/she usually is, not just once. You can '
+                         "see it in the way he/she does things, and it doesn't feel like a show "
+                         'for other people. Over time, that same quality keeps showing up, so it '
+                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         "That's why I think he/she is good at making things by hand."}],
+  'gainEn': '',
+  'feelIds': ['spirit-7'],
+  'cueSteps': [{'cue': 'Who this person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "She's a friend of mine from university, and we were in the same class",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "She's a friend of mine from university, and we were in the "
+                                   'same class',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'We met during a group project, and she was the one who made '
+                                   'all the little paper models for our presentation',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：She's a friend of mine from university, and we were in the "
+                              'same class',
+                              '来源或举例：We met during a group project, and she was the one who made '
+                              'all the little paper models for our presentation'],
+                'hooks': [],
+                'zh': "正面回答：She's a friend of mine from university, and we were in the same class "
+                      '→ 来源或举例：We met during a group project, and she was the one who made all the '
+                      'little paper models for our presentation',
+                'en': "She's a friend of mine from university, and we were in the same class. We "
+                      'met during a group project, and she was the one who made all the little '
+                      'paper models for our presentation.',
+                'expandPatterns': None},
+               {'cue': 'What he/she makes',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'She often makes greeting cards, paper flowers, and simple fabric bags',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'She often makes greeting cards, paper flowers, and simple '
+                                   'fabric bags',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'For example, last month she made a birthday card with a pop-up '
+                                   'flower inside, and she also sewed a small bag from old cloth',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She often makes greeting cards, paper flowers, and simple '
+                              'fabric bags',
+                              '来源或举例：For example, last month she made a birthday card with a '
+                              'pop-up flower inside, and she also sewed a small bag from old '
+                              'cloth'],
+                'hooks': [],
+                'zh': '正面回答：She often makes greeting cards, paper flowers, and simple fabric bags '
+                      '→ 来源或举例：For example, last month she made a birthday card with a pop-up '
+                      'flower inside, and she also sewed a small bag from old cloth',
+                'en': 'She often makes greeting cards, paper flowers, and simple fabric bags. For '
+                      'example, last month she made a birthday card with a pop-up flower inside, '
+                      'and she also sewed a small bag from old cloth.',
+                'expandPatterns': None},
+               {'cue': 'What materials or technologies he/she uses',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'She uses coloured paper, leftover fabric, glue, scissors, and other '
+                          'simple hand tools',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'She uses coloured paper, leftover fabric, glue, scissors, and '
+                                   'other simple hand tools',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "She doesn't use any fancy machines, and she doesn't even use a "
+                                   'bicycle for her work. She just keeps a small box with her '
+                                   'basic tools',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She uses coloured paper, leftover fabric, glue, scissors, and '
+                              'other simple hand tools',
+                              "来源或举例：She doesn't use any fancy machines, and she doesn't even use "
+                              'a bicycle for her work. She just keeps a small box with her basic '
+                              'tools'],
+                'hooks': [],
+                'zh': '正面回答：She uses coloured paper, leftover fabric, glue, scissors, and other '
+                      "simple hand tools → 来源或举例：She doesn't use any fancy machines, and she "
+                      "doesn't even use a bicycle for her work. She just keeps a small box with "
+                      'her basic tools',
+                'en': 'She uses coloured paper, leftover fabric, glue, scissors, and other simple '
+                      "hand tools. She doesn't use any fancy machines, and she doesn't even use a "
+                      'bicycle for her work. She just keeps a small box with her basic tools.',
+                'expandPatterns': None},
+               {'cue': 'And why you think this person is good at making things by hand',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I think she's good at making things by hand because she practises often "
+                          'and can finish a small piece neatly',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I think she's good at making things by hand because she "
+                                   'practises often and can finish a small piece neatly',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'She also knows how to use simple materials well, and this is '
+                                   'usual for her, not just a one-time thing',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I think she's good at making things by hand because she "
+                              'practises often and can finish a small piece neatly',
+                              '原因：She also knows how to use simple materials well, and this is '
+                              'usual for her, not just a one-time thing'],
+                'hooks': [],
+                'zh': "正面回答：I think she's good at making things by hand because she practises "
+                      'often and can finish a small piece neatly → 原因：She also knows how to use '
+                      'simple materials well, and this is usual for her, not just a one-time thing',
+                'en': "I think she's good at making things by hand because she practises often and "
+                      'can finish a small piece neatly. She also knows how to use simple materials '
+                      'well, and this is usual for her, not just a one-time thing.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：She's a friend of mine from university, and we were in the same "
+                            'class → 来源或举例：We met during a group project, and she was the one who '
+                            'made all the little paper models for our presentation',
+                    'cue': 'Who this person is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：She often makes greeting cards, paper flowers, and simple fabric '
+                            'bags → 来源或举例：For example, last month she made a birthday card with a '
+                            'pop-up flower inside, and she also sewed a small bag from old cloth',
+                    'cue': 'What he/she makes'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：She uses coloured paper, leftover fabric, glue, scissors, and '
+                            "other simple hand tools → 来源或举例：She doesn't use any fancy machines, "
+                            "and she doesn't even use a bicycle for her work. She just keeps a "
+                            'small box with her basic tools',
+                    'cue': 'What materials or technologies he/she uses'},
+                   {'label': '观点',
+                    'line': "正面回答：I think she's good at making things by hand because she "
+                            'practises often and can finish a small piece neatly → 原因：She also '
+                            'knows how to use simple materials well, and this is usual for her, '
+                            'not just a one-time thing',
+                    'cue': 'And why you think this person is good at making things by hand'}]},
+ {'id': 33,
+  'title': '想再去一次的城市',
+  'q': 'Describe a city you would like to visit again',
+  'cuePoints': ['When you visited it',
+                'What you did there',
+                'What it was like',
+                'And explain why you would like to visit it again'],
+  'tag': '新增',
+  'recentCount': 6900,
+  'heatRank': 33,
+  'heatLevel': 'star3',
+  'materialId': 'tianchi',
+  'openingEn': "I'd like to talk about a city I would like to visit again.",
+  'openingZh': '去过一次、还想再去的城市',
+  'sampleEn': "I'd like to talk about a city I would like to visit again. I visited it last year, "
+              'during a holiday. It was a trip I really took, and I stayed for a few days. I went '
+              'with a friend of mine, and we kept it simple. I walked around a public area and '
+              'visited one or two places, like a park and a small museum. After that, I also tried '
+              "some local food at a small place near the river. I didn't plan too much, so I just "
+              "took my time and looked around. It wasn't too rushed, and there were things to see "
+              "and walk through. The streets were quieter than my daily city, and people weren't "
+              "in a hurry. I could just wander around and stop when I wanted. I'd like to visit it "
+              "again because I didn't see everything. And I liked the easy feeling of being there, "
+              "so I'd love to go back and explore more. It's a place I'd happily return to. I "
+              "really like it. Whenever I'm there, I feel relaxed, and I can forget about my usual "
+              "stress for a while. I don't have to rush, and my mind feels clearer than it does on "
+              'a normal day. When I leave, I already want to go again, because that easy feeling '
+              "stays with me for a bit. That's why I enjoy it, and that's why I'd like to go back.",
+  'sampleZh': '去过一次、还想再去的城市；When you visited it（正面回答 → 来源或举例）；What you did there（正面回答 → '
+              '时间线+行为描述）；What it was like（正面回答 → 来源或举例）；And explain why you would like to visit it '
+              'again（正面回答 → 原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'materialHint': '',
+  'directionId': 'group-E',
+  'directionName': '去过一次、还想再去的城市',
+  'directionGroup': '一次出行',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-E',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
+              'go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         "why I enjoy it, and that's why I'd like to go back."}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'When you visited it',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I visited it last year, during a holiday',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I visited it last year, during a holiday',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'It was a trip I really took, and I stayed for a few days. I '
+                                   'went with a friend of mine, and we kept it simple',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I visited it last year, during a holiday',
+                              '来源或举例：It was a trip I really took, and I stayed for a few days. I '
+                              'went with a friend of mine, and we kept it simple'],
+                'hooks': [],
+                'zh': '正面回答：I visited it last year, during a holiday → 来源或举例：It was a trip I '
+                      'really took, and I stayed for a few days. I went with a friend of mine, and '
+                      'we kept it simple',
+                'en': 'I visited it last year, during a holiday. It was a trip I really took, and '
+                      'I stayed for a few days. I went with a friend of mine, and we kept it '
+                      'simple.',
+                'expandPatterns': None},
+               {'cue': 'What you did there',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I walked around a public area and visited one or two places, like a '
+                          'park and a small museum',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I walked around a public area and visited one or two places, '
+                                   'like a park and a small museum',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'After that, I also tried some local food at a small place near '
+                                   "the river. I didn't plan too much, so I just took my time and "
+                                   'looked around',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I walked around a public area and visited one or two places, '
+                              'like a park and a small museum',
+                              '时间线+行为描述：After that, I also tried some local food at a small place '
+                              "near the river. I didn't plan too much, so I just took my time and "
+                              'looked around'],
+                'hooks': [],
+                'zh': '正面回答：I walked around a public area and visited one or two places, like a '
+                      'park and a small museum → 时间线+行为描述：After that, I also tried some local food '
+                      "at a small place near the river. I didn't plan too much, so I just took my "
+                      'time and looked around',
+                'en': 'I walked around a public area and visited one or two places, like a park '
+                      'and a small museum. After that, I also tried some local food at a small '
+                      "place near the river. I didn't plan too much, so I just took my time and "
+                      'looked around.',
+                'expandPatterns': None},
+               {'cue': 'What it was like',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It wasn't too rushed, and there were things to see and walk through",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It wasn't too rushed, and there were things to see and walk "
+                                   'through',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'The streets were quieter than my daily city, and people '
+                                   "weren't in a hurry. I could just wander around and stop when I "
+                                   'wanted',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It wasn't too rushed, and there were things to see and walk "
+                              'through',
+                              '来源或举例：The streets were quieter than my daily city, and people '
+                              "weren't in a hurry. I could just wander around and stop when I "
+                              'wanted'],
+                'hooks': [],
+                'zh': "正面回答：It wasn't too rushed, and there were things to see and walk through → "
+                      "来源或举例：The streets were quieter than my daily city, and people weren't in a "
+                      'hurry. I could just wander around and stop when I wanted',
+                'en': "It wasn't too rushed, and there were things to see and walk through. The "
+                      "streets were quieter than my daily city, and people weren't in a hurry. I "
+                      'could just wander around and stop when I wanted.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you would like to visit it again',
+                'label': '喜好',
+                'role': '',
+                'lineEn': "I'd like to visit it again because I didn't see everything",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I'd like to visit it again because I didn't see everything",
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "And I liked the easy feeling of being there, so I'd love to go "
+                                   "back and explore more. It's a place I'd happily return to",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I'd like to visit it again because I didn't see everything",
+                              "原因：And I liked the easy feeling of being there, so I'd love to go "
+                              "back and explore more. It's a place I'd happily return to"],
+                'hooks': [],
+                'zh': "正面回答：I'd like to visit it again because I didn't see everything → 原因：And I "
+                      "liked the easy feeling of being there, so I'd love to go back and explore "
+                      "more. It's a place I'd happily return to",
+                'en': "I'd like to visit it again because I didn't see everything. And I liked the "
+                      "easy feeling of being there, so I'd love to go back and explore more. It's "
+                      "a place I'd happily return to.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：I visited it last year, during a holiday → 来源或举例：It was a trip I '
+                            'really took, and I stayed for a few days. I went with a friend of '
+                            'mine, and we kept it simple',
+                    'cue': 'When you visited it'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I walked around a public area and visited one or two places, '
+                            'like a park and a small museum → 时间线+行为描述：After that, I also tried '
+                            "some local food at a small place near the river. I didn't plan too "
+                            'much, so I just took my time and looked around',
+                    'cue': 'What you did there'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：It wasn't too rushed, and there were things to see and walk "
+                            'through → 来源或举例：The streets were quieter than my daily city, and '
+                            "people weren't in a hurry. I could just wander around and stop when I "
+                            'wanted',
+                    'cue': 'What it was like'},
+                   {'label': '喜好',
+                    'line': "正面回答：I'd like to visit it again because I didn't see everything → "
+                            "原因：And I liked the easy feeling of being there, so I'd love to go "
+                            "back and explore more. It's a place I'd happily return to",
+                    'cue': 'And explain why you would like to visit it again'}]},
+ {'id': 34,
+  'title': '快乐人士',
+  'q': 'Describe a happy person you know',
+  'cuePoints': ['Who this person is',
+                'What he/she is like',
+                'How he/she shows happiness',
+                'And explain why you think he/she is a happy person'],
+  'tag': '新增',
+  'recentCount': 6850,
+  'heatRank': 34,
+  'heatLevel': 'star3',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about a happy person I know.",
+  'openingZh': '平时比较开朗的同学或室友',
+  'sampleEn': "I'd like to talk about a happy person I know. This person is a roommate of mine "
+              'from the place where I live now. We share the same flat, so I see him every day. '
+              "He's not a family member, just someone I live with. He's really easy to talk to, "
+              "often greets people, and doesn't stay upset for long. For example, if something "
+              "goes wrong, he'll complain for a minute and then move on. He always says hi to "
+              'everyone in the hallway. He shows happiness by smiling a lot, talking in a light '
+              "way, and joining simple plans. In the morning, he'll smile and say something funny "
+              "about the weather. Then in the evening, if someone suggests cooking together, he's "
+              "always up for it. I think he's a happy person because that's just how he usually "
+              "is, not only at a party or a special event. He's like that on normal days too, even "
+              'when he has a lot of work. So it feels like his natural way of being. I think so '
+              'because this is how he/she usually is, not just once. You can see it in the way '
+              "he/she does things, and it doesn't feel like a show for other people. Over time, "
+              "that same quality keeps showing up, so it isn't a lucky moment. I didn't come to "
+              "this idea after only one day. That's why I think he/she is a happy person.",
+  'sampleZh': '平时比较开朗的同学或室友；Who this person is（正面回答 → 来源或举例）；What he/she is like（正面回答 → 来源或举例）；How '
+              'he/she shows happiness（正面回答 → 时间线+行为描述）；And explain why you think he/she is a happy '
+              'person（正面回答 → '
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得他是个快乐的人',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得他是个快乐的人',
+  'materialHint': '',
+  'directionId': 'group-G',
+  'directionName': '平时比较开朗的同学或室友',
+  'directionGroup': '人物',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-G',
+  'spiritNum': 7,
+  'spiritName': '为什么觉得是这样（判断，不是心情）',
+  'spiritNote': '第7类',
+  'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
+                    '从他做事的方式能看出来，不像做给别人看',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '所以我才觉得他是个快乐的人'],
+  'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
+              "the way he/she does things, and it doesn't feel like a show for other people. Over "
+              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
+              "to this idea after only one day. That's why I think he/she is a happy person.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得他是个快乐的人',
+  'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '所以我才觉得他是个快乐的人', 'en': ''},
+                  {'id': 'spirit-7-en',
+                   'zh': '口说英文',
+                   'en': 'I think so because this is how he/she usually is, not just once. You can '
+                         "see it in the way he/she does things, and it doesn't feel like a show "
+                         'for other people. Over time, that same quality keeps showing up, so it '
+                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         "That's why I think he/she is a happy person."}],
+  'gainEn': '',
+  'feelIds': ['spirit-7'],
+  'cueSteps': [{'cue': 'Who this person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'This person is a roommate of mine from the place where I live now',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'This person is a roommate of mine from the place where I live '
+                                   'now',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "We share the same flat, so I see him every day. He's not a "
+                                   'family member, just someone I live with',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：This person is a roommate of mine from the place where I live '
+                              'now',
+                              "来源或举例：We share the same flat, so I see him every day. He's not a "
+                              'family member, just someone I live with'],
+                'hooks': [],
+                'zh': '正面回答：This person is a roommate of mine from the place where I live now → '
+                      "来源或举例：We share the same flat, so I see him every day. He's not a family "
+                      'member, just someone I live with',
+                'en': 'This person is a roommate of mine from the place where I live now. We share '
+                      "the same flat, so I see him every day. He's not a family member, just "
+                      'someone I live with.',
+                'expandPatterns': None},
+               {'cue': 'What he/she is like',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "He's really easy to talk to, often greets people, and doesn't stay "
+                          'upset for long',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "He's really easy to talk to, often greets people, and doesn't "
+                                   'stay upset for long',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "For example, if something goes wrong, he'll complain for a "
+                                   'minute and then move on. He always says hi to everyone in the '
+                                   'hallway',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：He's really easy to talk to, often greets people, and doesn't "
+                              'stay upset for long',
+                              "来源或举例：For example, if something goes wrong, he'll complain for a "
+                              'minute and then move on. He always says hi to everyone in the '
+                              'hallway'],
+                'hooks': [],
+                'zh': "正面回答：He's really easy to talk to, often greets people, and doesn't stay "
+                      "upset for long → 来源或举例：For example, if something goes wrong, he'll complain "
+                      'for a minute and then move on. He always says hi to everyone in the hallway',
+                'en': "He's really easy to talk to, often greets people, and doesn't stay upset "
+                      "for long. For example, if something goes wrong, he'll complain for a minute "
+                      'and then move on. He always says hi to everyone in the hallway.',
+                'expandPatterns': None},
+               {'cue': 'How he/she shows happiness',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'He shows happiness by smiling a lot, talking in a light way, and '
+                          'joining simple plans',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'He shows happiness by smiling a lot, talking in a light way, '
+                                   'and joining simple plans',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': "In the morning, he'll smile and say something funny about the "
+                                   'weather. Then in the evening, if someone suggests cooking '
+                                   "together, he's always up for it",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：He shows happiness by smiling a lot, talking in a light way, '
+                              'and joining simple plans',
+                              "时间线+行为描述：In the morning, he'll smile and say something funny about "
+                              'the weather. Then in the evening, if someone suggests cooking '
+                              "together, he's always up for it"],
+                'hooks': [],
+                'zh': '正面回答：He shows happiness by smiling a lot, talking in a light way, and '
+                      "joining simple plans → 时间线+行为描述：In the morning, he'll smile and say "
+                      'something funny about the weather. Then in the evening, if someone suggests '
+                      "cooking together, he's always up for it",
+                'en': 'He shows happiness by smiling a lot, talking in a light way, and joining '
+                      "simple plans. In the morning, he'll smile and say something funny about the "
+                      "weather. Then in the evening, if someone suggests cooking together, he's "
+                      'always up for it.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you think he/she is a happy person',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I think he's a happy person because that's just how he usually is, not "
+                          'only at a party or a special event',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I think he's a happy person because that's just how he usually "
+                                   'is, not only at a party or a special event',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "He's like that on normal days too, even when he has a lot of "
+                                   'work. So it feels like his natural way of being',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I think he's a happy person because that's just how he usually "
+                              'is, not only at a party or a special event',
+                              "原因：He's like that on normal days too, even when he has a lot of "
+                              'work. So it feels like his natural way of being'],
+                'hooks': [],
+                'zh': "正面回答：I think he's a happy person because that's just how he usually is, not "
+                      "only at a party or a special event → 原因：He's like that on normal days too, "
+                      'even when he has a lot of work. So it feels like his natural way of being',
+                'en': "I think he's a happy person because that's just how he usually is, not only "
+                      "at a party or a special event. He's like that on normal days too, even when "
+                      'he has a lot of work. So it feels like his natural way of being.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：This person is a roommate of mine from the place where I live '
+                            "now → 来源或举例：We share the same flat, so I see him every day. He's not "
+                            'a family member, just someone I live with',
+                    'cue': 'Who this person is'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：He's really easy to talk to, often greets people, and doesn't "
+                            'stay upset for long → 来源或举例：For example, if something goes wrong, '
+                            "he'll complain for a minute and then move on. He always says hi to "
+                            'everyone in the hallway',
+                    'cue': 'What he/she is like'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：He shows happiness by smiling a lot, talking in a light way, and '
+                            "joining simple plans → 时间线+行为描述：In the morning, he'll smile and say "
+                            'something funny about the weather. Then in the evening, if someone '
+                            "suggests cooking together, he's always up for it",
+                    'cue': 'How he/she shows happiness'},
+                   {'label': '观点',
+                    'line': "正面回答：I think he's a happy person because that's just how he usually "
+                            "is, not only at a party or a special event → 原因：He's like that on "
+                            'normal days too, even when he has a lot of work. So it feels like his '
+                            'natural way of being',
+                    'cue': 'And explain why you think he/she is a happy person'}]},
+ {'id': 35,
+  'title': '对结果开心的重要决定',
+  'q': 'Describe an important decision you made and were happy with the result',
+  'cuePoints': ['What the decision was',
+                'Why you made the decision',
+                'How easy it was for you to make the decision',
+                'And explain why you were happy with the result'],
+  'tag': '新增',
+  'recentCount': 6800,
+  'heatRank': 35,
+  'heatLevel': 'star3',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about an important decision I was happy with.",
+  'openingZh': '认真学课、不只为考试，结果满意',
+  'sampleEn': "I'd like to talk about an important decision I was happy with. The decision was to "
+              'take my course seriously, not just study for exams. So I started to focus on '
+              'understanding the ideas, not only on passing. That meant more time on the parts I '
+              'found hard. I made it because I wanted to be more interested in what I was learning '
+              "and also more practical. I didn't want my learning to stop at the exam, so I went "
+              'deeper. It was not very easy for me to make the decision. I hesitated for a while '
+              'and talked with my parents and a teacher. They helped me see it was worth it. I was '
+              'happy with the result because I could see I was learning in a more useful way, and '
+              "I didn't regret the time. I felt proud that I kept going even when it was hard. I'm "
+              'happy with the result. It felt worth it, because I used to worry about it a lot, '
+              "and I wasn't sure it would work out. Now I feel more settled, and I don't regret "
+              'the time I spent on it. When I look back, I can see it was the right thing to do. '
+              "That's how I feel about it. After that, I felt I could handle this kind of thing a "
+              'bit better. I became more careful, and I also learned to deal with it instead of '
+              "just getting stuck. That's what I got from this experience.",
+  'sampleZh': '认真学课、不只为考试，结果满意；What the decision was（正面回答 → 来源或举例）；Why you made the decision（正面回答 '
+              '→ 原因）；How easy it was for you to make the decision（正面回答 → 原因或特点）；And explain why '
+              'you were happy with the result（正面回答 → '
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'materialHint': '',
+  'directionId': 'group-C',
+  'directionName': '认真学课、不只为考试，结果满意',
+  'directionGroup': '学习日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-C',
+  'spiritNum': 3,
+  'spiritName': '满意、放心、觉得值得',
+  'spiritNote': '第3类',
+  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
+              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
+              'regret the time I spent on it. When I look back, I can see it was the right thing '
+              "to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
+                  {'id': 'spirit-3-en',
+                   'zh': '口说英文',
+                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
+                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
+                         "settled, and I don't regret the time I spent on it. When I look back, I "
+                         "can see it was the right thing to do. That's how I feel about it."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-3'],
+  'cueSteps': [{'cue': 'What the decision was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The decision was to take my course seriously, not just study for exams',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The decision was to take my course seriously, not just study '
+                                   'for exams',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'So I started to focus on understanding the ideas, not only on '
+                                   'passing. That meant more time on the parts I found hard',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The decision was to take my course seriously, not just study '
+                              'for exams',
+                              '来源或举例：So I started to focus on understanding the ideas, not only on '
+                              'passing. That meant more time on the parts I found hard'],
+                'hooks': [],
+                'zh': '正面回答：The decision was to take my course seriously, not just study for exams '
+                      '→ 来源或举例：So I started to focus on understanding the ideas, not only on '
+                      'passing. That meant more time on the parts I found hard',
+                'en': 'The decision was to take my course seriously, not just study for exams. So '
+                      'I started to focus on understanding the ideas, not only on passing. That '
+                      'meant more time on the parts I found hard.',
+                'expandPatterns': None},
+               {'cue': 'Why you made the decision',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I made it because I wanted to be more interested in what I was learning '
+                          'and also more practical',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I made it because I wanted to be more interested in what I was '
+                                   'learning and also more practical',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I didn't want my learning to stop at the exam, so I went "
+                                   'deeper',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I made it because I wanted to be more interested in what I was '
+                              'learning and also more practical',
+                              "原因：I didn't want my learning to stop at the exam, so I went deeper"],
+                'hooks': [],
+                'zh': '正面回答：I made it because I wanted to be more interested in what I was '
+                      "learning and also more practical → 原因：I didn't want my learning to stop at "
+                      'the exam, so I went deeper',
+                'en': 'I made it because I wanted to be more interested in what I was learning and '
+                      "also more practical. I didn't want my learning to stop at the exam, so I "
+                      'went deeper.',
+                'expandPatterns': None},
+               {'cue': 'How easy it was for you to make the decision',
+                'label': '对比或选边',
+                'role': '',
+                'lineEn': 'It was not very easy for me to make the decision',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was not very easy for me to make the decision',
+                             'zh': ''},
+                            {'k': '原因或特点',
+                             'en': 'I hesitated for a while and talked with my parents and a '
+                                   'teacher. They helped me see it was worth it',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was not very easy for me to make the decision',
+                              '原因或特点：I hesitated for a while and talked with my parents and a '
+                              'teacher. They helped me see it was worth it'],
+                'hooks': [],
+                'zh': '正面回答：It was not very easy for me to make the decision → 原因或特点：I hesitated '
+                      'for a while and talked with my parents and a teacher. They helped me see it '
+                      'was worth it',
+                'en': 'It was not very easy for me to make the decision. I hesitated for a while '
+                      'and talked with my parents and a teacher. They helped me see it was worth '
+                      'it.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you were happy with the result',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I was happy with the result because I could see I was learning in a '
+                          "more useful way, and I didn't regret the time",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I was happy with the result because I could see I was learning '
+                                   "in a more useful way, and I didn't regret the time",
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'I felt proud that I kept going even when it was hard',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I was happy with the result because I could see I was learning '
+                              "in a more useful way, and I didn't regret the time",
+                              '原因：I felt proud that I kept going even when it was hard'],
+                'hooks': [],
+                'zh': '正面回答：I was happy with the result because I could see I was learning in a '
+                      "more useful way, and I didn't regret the time → 原因：I felt proud that I kept "
+                      'going even when it was hard',
+                'en': 'I was happy with the result because I could see I was learning in a more '
+                      "useful way, and I didn't regret the time. I felt proud that I kept going "
+                      'even when it was hard.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：The decision was to take my course seriously, not just study for '
+                            'exams → 来源或举例：So I started to focus on understanding the ideas, not '
+                            'only on passing. That meant more time on the parts I found hard',
+                    'cue': 'What the decision was'},
+                   {'label': '观点',
+                    'line': '正面回答：I made it because I wanted to be more interested in what I was '
+                            "learning and also more practical → 原因：I didn't want my learning to "
+                            'stop at the exam, so I went deeper',
+                    'cue': 'Why you made the decision'},
+                   {'label': '对比或选边',
+                    'line': '正面回答：It was not very easy for me to make the decision → 原因或特点：I '
+                            'hesitated for a while and talked with my parents and a teacher. They '
+                            'helped me see it was worth it',
+                    'cue': 'How easy it was for you to make the decision'},
+                   {'label': '喜好',
+                    'line': '正面回答：I was happy with the result because I could see I was learning '
+                            "in a more useful way, and I didn't regret the time → 原因：I felt proud "
+                            'that I kept going even when it was hard',
+                    'cue': 'And explain why you were happy with the result'}]},
+ {'id': 36,
+  'title': '做困难事情并成功的人',
+  'q': 'Describe a person you know who did something difficult and was successful',
+  'cuePoints': ['Who this person is',
+                'What difficult thing this person did',
+                'Why this person was successful',
+                'And explain how you feel about this person'],
+  'tag': '新增',
+  'recentCount': 6750,
+  'heatRank': 36,
+  'heatLevel': 'star3',
+  'materialId': 'sun',
+  'openingEn': "I'd like to talk about a person who did a difficult thing and was successful.",
+  'openingZh': '做成一件难事的人（如补考过关、跑完校园跑）',
+  'sampleEn': "I'd like to talk about a person who did a difficult thing and was successful. This "
+              "person is a classmate of mine, and I've known him since we started the same course. "
+              "We're not super close, but we've worked on a couple of group projects together, so "
+              'I know him fairly well. He had to retake a really hard course that he failed the '
+              'first time, and he finally passed it after months of hard work. He told me he spent '
+              'almost every evening reviewing the material and doing practice questions, and he '
+              'even got a tutor for a while. I think he was successful because he kept reviewing '
+              "and practising, and he didn't stop after the first failure. He treated the retake "
+              'as a fresh start and stayed consistent, which made a big difference in the end. I '
+              'really respect him for not giving up, and it makes me feel that sticking with '
+              "something difficult is worth it. It's inspiring to see someone turn a failure into "
+              "a success like that. I really admire him/her, and I'm grateful for what he/she did "
+              'for me. When I think about this person, I feel I was lucky to meet him/her, not '
+              'just because of one moment, but because of the way he/she treats people. I still '
+              'look up to him/her, and I often remember the things I learned from this person. '
+              "That's how I feel about him/her.",
+  'sampleZh': '做成一件难事的人（如补考过关、跑完校园跑）；Who this person is（正面回答 → 来源或举例）；What difficult thing this '
+              'person did（正面回答 → 来源或举例）；Why this person was successful（正面回答 → 原因）；And explain how '
+              'you feel about this person（正面回答 → '
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'materialHint': '',
+  'directionId': 'group-G',
+  'directionName': '做成一件难事的人（如补考过关、跑完校园跑）',
+  'directionGroup': '人物',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-G',
+  'spiritNum': 2,
+  'spiritName': '佩服、感激、有好感',
+  'spiritNote': '第2类',
+  'spiritZhSteps': ['佩服他，也感激他对我的帮助',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
+                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '这就是我对他的感觉'],
+  'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
+              'about this person, I feel I was lucky to meet him/her, not just because of one '
+              'moment, but because of the way he/she treats people. I still look up to him/her, '
+              "and I often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
+                  {'id': 'spirit-2-en',
+                   'zh': '口说英文',
+                   'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
+                         'When I think about this person, I feel I was lucky to meet him/her, not '
+                         'just because of one moment, but because of the way he/she treats people. '
+                         'I still look up to him/her, and I often remember the things I learned '
+                         "from this person. That's how I feel about him/her."}],
+  'gainEn': '',
+  'feelIds': ['spirit-2'],
+  'cueSteps': [{'cue': 'Who this person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "This person is a classmate of mine, and I've known him since we started "
+                          'the same course',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "This person is a classmate of mine, and I've known him since "
+                                   'we started the same course',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "We're not super close, but we've worked on a couple of group "
+                                   'projects together, so I know him fairly well',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：This person is a classmate of mine, and I've known him since "
+                              'we started the same course',
+                              "来源或举例：We're not super close, but we've worked on a couple of group "
+                              'projects together, so I know him fairly well'],
+                'hooks': [],
+                'zh': "正面回答：This person is a classmate of mine, and I've known him since we "
+                      "started the same course → 来源或举例：We're not super close, but we've worked on "
+                      'a couple of group projects together, so I know him fairly well',
+                'en': "This person is a classmate of mine, and I've known him since we started the "
+                      "same course. We're not super close, but we've worked on a couple of group "
+                      'projects together, so I know him fairly well.',
+                'expandPatterns': None},
+               {'cue': 'What difficult thing this person did',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'He had to retake a really hard course that he failed the first time, '
+                          'and he finally passed it after months of hard work',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'He had to retake a really hard course that he failed the first '
+                                   'time, and he finally passed it after months of hard work',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'He told me he spent almost every evening reviewing the '
+                                   'material and doing practice questions, and he even got a tutor '
+                                   'for a while',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：He had to retake a really hard course that he failed the first '
+                              'time, and he finally passed it after months of hard work',
+                              '来源或举例：He told me he spent almost every evening reviewing the '
+                              'material and doing practice questions, and he even got a tutor for '
+                              'a while'],
+                'hooks': [],
+                'zh': '正面回答：He had to retake a really hard course that he failed the first time, '
+                      'and he finally passed it after months of hard work → 来源或举例：He told me he '
+                      'spent almost every evening reviewing the material and doing practice '
+                      'questions, and he even got a tutor for a while',
+                'en': 'He had to retake a really hard course that he failed the first time, and he '
+                      'finally passed it after months of hard work. He told me he spent almost '
+                      'every evening reviewing the material and doing practice questions, and he '
+                      'even got a tutor for a while.',
+                'expandPatterns': None},
+               {'cue': 'Why this person was successful',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I think he was successful because he kept reviewing and practising, and '
+                          "he didn't stop after the first failure",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I think he was successful because he kept reviewing and '
+                                   "practising, and he didn't stop after the first failure",
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'He treated the retake as a fresh start and stayed consistent, '
+                                   'which made a big difference in the end',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I think he was successful because he kept reviewing and '
+                              "practising, and he didn't stop after the first failure",
+                              '原因：He treated the retake as a fresh start and stayed consistent, '
+                              'which made a big difference in the end'],
+                'hooks': [],
+                'zh': '正面回答：I think he was successful because he kept reviewing and practising, '
+                      "and he didn't stop after the first failure → 原因：He treated the retake as a "
+                      'fresh start and stayed consistent, which made a big difference in the end',
+                'en': 'I think he was successful because he kept reviewing and practising, and he '
+                      "didn't stop after the first failure. He treated the retake as a fresh start "
+                      'and stayed consistent, which made a big difference in the end.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about this person',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I really respect him for not giving up, and it makes me feel that '
+                          'sticking with something difficult is worth it',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I really respect him for not giving up, and it makes me feel '
+                                   'that sticking with something difficult is worth it',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "It's inspiring to see someone turn a failure into a success "
+                                   'like that',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I really respect him for not giving up, and it makes me feel '
+                              'that sticking with something difficult is worth it',
+                              "原因：It's inspiring to see someone turn a failure into a success like "
+                              'that'],
+                'hooks': [],
+                'zh': '正面回答：I really respect him for not giving up, and it makes me feel that '
+                      "sticking with something difficult is worth it → 原因：It's inspiring to see "
+                      'someone turn a failure into a success like that',
+                'en': 'I really respect him for not giving up, and it makes me feel that sticking '
+                      "with something difficult is worth it. It's inspiring to see someone turn a "
+                      'failure into a success like that.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：This person is a classmate of mine, and I've known him since we "
+                            "started the same course → 来源或举例：We're not super close, but we've "
+                            'worked on a couple of group projects together, so I know him fairly '
+                            'well',
+                    'cue': 'Who this person is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：He had to retake a really hard course that he failed the first '
+                            'time, and he finally passed it after months of hard work → 来源或举例：He '
+                            'told me he spent almost every evening reviewing the material and '
+                            'doing practice questions, and he even got a tutor for a while',
+                    'cue': 'What difficult thing this person did'},
+                   {'label': '观点',
+                    'line': '正面回答：I think he was successful because he kept reviewing and '
+                            "practising, and he didn't stop after the first failure → 原因：He "
+                            'treated the retake as a fresh start and stayed consistent, which made '
+                            'a big difference in the end',
+                    'cue': 'Why this person was successful'},
+                   {'label': '喜好',
+                    'line': '正面回答：I really respect him for not giving up, and it makes me feel '
+                            "that sticking with something difficult is worth it → 原因：It's "
+                            'inspiring to see someone turn a failure into a success like that',
+                    'cue': 'And explain how you feel about this person'}]},
+ {'id': 37,
   'title': '近期改变',
   'q': 'Describe a change that you made recently',
   'cuePoints': ['What the change was',
                 'What caused the change',
                 'What you did for the change',
                 'And explain how you feel about the change'],
-  'tag': '新增',
-  'recentCount': 7994,
-  'heatRank': 1,
-  'heatLevel': 'star3',
-  'openingEn': "I'd like to talk about a recent change that looks small but helped me a lot: I "
-               'started playing badminton regularly.',
-  'openingZh': '我想说一个看起来很小、但对我帮助很大的近期改变：我开始固定打羽毛球。',
-  'materialId': 'badminton',
-  'materialHint': '本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。',
-  'endingTip': '挥拍那一会儿压力先放一边，打完脑子会清一点。',
-  'sampleEn': "I'd like to talk about a recent change that looks small but helped me a lot: I "
-              'started playing badminton regularly. About three months ago I was busy with '
-              "master's applications and English study. I always felt tired, and sometimes I sat "
-              'at my desk but my mind would not work. A friend noticed and said I should go out '
-              'and sweat a little, and that was what caused the change. What I did was book a '
-              'court about twice a week and force myself to show up even when I felt busy. '
-              'Badminton needs a partner, so I often team up with strangers; later we started '
-              'meeting on weekends, and I became more outgoing. When I swing the racket, I mostly '
-              'hear its sound and the wind, so I can forget study pressure for a while. Looking '
-              'back, I feel genuinely happy about this change because it rebuilt both my energy '
-              'and my social life.',
-  'sampleZh': '近期因申请和英语太累，朋友劝我运动，于是固定打羽毛球；约场、组队、变外向，挥拍时能把压力先放一边，我对这个改变很满意。',
-  'applyOutline': [{'label': '改变是什么', 'line': '我想说的改变很简单：我开始固定打羽毛球；一周大概两次，不再三天打鱼两天晒网'},
-                   {'label': '为什么改', 'line': '那阵子申请硕士又学英语，人又累又难集中；朋友看我状态差，劝我出门出出汗'},
-                   {'label': '我具体做了什么', 'line': '我先约好固定场地，逼自己到场；羽毛球常要找搭档，我就和不太熟的人一组'},
-                   {'label': '我对这个改变的感受', 'line': '打的时候我只管眼前的球，压力会先放一边；我对这个改变很满意，人也更外向了一点'}],
-  'cueSteps': [{'cue': 'What the change was',
-                'label': '改变是什么',
-                'zhOutline': ['我想说的改变很简单：我开始固定打羽毛球', '一周大概两次，不再三天打鱼两天晒网'],
-                'hooks': [{'hook': '我想说的改变很简单：我开始固定打羽毛球',
-                           'pattern': 'explain',
-                           's1': '不是突然成为运动员',
-                           's2': '就是把运动写进周计划'},
-                          {'hook': '一周大概两次，不再三天打鱼两天晒网',
-                           'pattern': 'explain',
-                           's1': '有课也尽量去',
-                           's2': '忙的时候至少去一小时'}],
-                'zh': '我想说的改变很简单：我开始固定打羽毛球。说白了，不是突然成为运动员，比如就是把运动写进周计划。一周大概两次，不再三天打鱼两天晒网。说白了，有课也尽量去，比如忙的时候至少去一小时。',
-                'en': 'The change I want to talk about is simple: I started playing badminton on a '
-                      'fixed schedule. In plain words, I did not suddenly become an athlete—for '
-                      'example, I just put sport into my weekly plan. About twice a week, not on '
-                      'and off. In plain words, I still go when I have classes—for example, even '
-                      'on busy days I try for at least one hour.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'What caused the change',
-                'label': '为什么改',
-                'zhOutline': ['那阵子申请硕士又学英语，人又累又难集中', '朋友看我状态差，劝我出门出出汗'],
-                'hooks': [{'hook': '那阵子申请硕士又学英语，人又累又难集中',
-                           'pattern': 'explain',
-                           's1': '事情堆在一起',
-                           's2': '有时坐在桌前脑子转不动'},
-                          {'hook': '朋友看我状态差，劝我出门出出汗',
-                           'pattern': 'explain',
-                           's1': '他们说老闷着会更慌',
-                           's2': '我想试试便宜又好坚持的运动'}],
-                'zh': '那阵子申请硕士又学英语，人又累又难集中。说白了，事情堆在一起，比如有时坐在桌前脑子转不动。朋友看我状态差，劝我出门出出汗。说白了，他们说老闷着会更慌，比如我想试试便宜又好坚持的运动。',
-                'en': "Around that time I was applying for a master's and studying English, so I "
-                      'was tired and could not focus. In plain words, everything piled up—for '
-                      'example, sometimes I sat at my desk and my mind would not work. Friends saw '
-                      'I looked bad and told me to go out and sweat. In plain words, they said '
-                      'staying inside would make me more anxious—for example, I wanted something '
-                      'cheap that I could keep doing.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'What you did for the change',
-                'label': '我具体做了什么',
-                'zhOutline': ['我先约好固定场地，逼自己到场', '羽毛球常要找搭档，我就和不太熟的人一组'],
-                'hooks': [{'hook': '我先约好固定场地，逼自己到场',
-                           'pattern': 'explain',
-                           's1': '不想去的日子也去',
-                           's2': '到了场地再想别的'},
-                          {'hook': '羽毛球常要找搭档，我就和不太熟的人一组',
-                           'pattern': 'explain',
-                           's1': '周末也会约球',
-                           's2': '慢慢认识了一些爱运动的朋友'}],
-                'zh': '我先约好固定场地，逼自己到场。说白了，不想去的日子也去，比如到了场地再想别的。羽毛球常要找搭档，我就和不太熟的人一组。说白了，周末也会约球，比如慢慢认识了一些爱运动的朋友。',
-                'en': 'First I booked a regular court and forced myself to show up. In plain '
-                      'words, I went even on days I did not feel like it—for example, once I '
-                      'arrived I could think about the rest later. Badminton needs a partner, so I '
-                      'often teamed up with people I barely knew. In plain words, we also met on '
-                      'weekends—for example, I slowly made friends who like sport.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'And explain how you feel about the change',
-                'label': '我对这个改变的感受',
-                'zhOutline': ['打的时候我只管眼前的球，压力会先放一边', '我对这个改变很满意，人也更外向了一点'],
-                'hooks': [{'hook': '打的时候我只管眼前的球，压力会先放一边',
-                           'pattern': 'explain',
-                           's1': '耳朵里差不多只有球拍和风声',
-                           's2': '打完再学，脑子会清一点'},
-                          {'hook': '我对这个改变很满意，人也更外向了一点',
-                           'pattern': 'explain',
-                           's1': '以前不太敢主动打招呼',
-                           's2': '现在约球、说话都自然多了'}],
-                'zh': '打的时候我只管眼前的球，压力会先放一边。说白了，耳朵里差不多只有球拍和风声，比如打完再学，脑子会清一点。我对这个改变很满意，人也更外向了一点。说白了，以前不太敢主动打招呼，比如现在约球、说话都自然多了。',
-                'en': 'When I play I only watch the shuttle, so pressure is put aside for a while. '
-                      'In plain words, I mostly hear the racket and the wind—for example, when I '
-                      'study afterwards my head feels clearer. I feel really positive about this '
-                      'change, and I became a bit more outgoing. In plain words, I used to be slow '
-                      'to say hi—for example, booking games and talking now feel much more '
-                      'natural.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}}]},
- {'id': 2,
-  'title': '为家人骄傲',
-  'q': 'Describe a time when you felt proud of a family member',
-  'cuePoints': ['When it happened',
-                'Who the person is',
-                'What the person did',
-                'And explain why you felt proud of him/her'],
   'tag': '沿用',
-  'recentCount': 5222,
-  'heatRank': 2,
-  'heatLevel': 'star3',
-  'openingEn': 'I still remember how proud I felt last spring when my cousin turned heavy stress '
-               'into a healthier routine.',
-  'openingZh': '我仍记得去年春天，表弟把很大的压力变成更健康的习惯时，我有多骄傲。',
+  'recentCount': 2200,
+  'heatRank': 37,
+  'heatLevel': 'star1',
   'materialId': 'badminton',
-  'materialHint': '本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。',
-  'endingTip': '骄傲在于他没被压垮，还用行动把自己拉回来。',
-  'sampleEn': 'I still remember how proud I felt last spring when my cousin turned heavy stress '
-              'into a healthier routine. He is two years younger than me, quiet but serious, and '
-              'during application season he looked exhausted from late nights. Family meals became '
-              'quiet, and we were all worried because the pressure lasted for weeks, not just one '
-              "bad day. What he did next impressed me: following a friend's advice, he started "
-              'badminton twice a week, booked courts himself, and even teamed up with strangers. '
-              'He went even on days he did not feel like it, and weekend by weekend he smiled more '
-              'and talked more. I felt proud because he did not only complain—he chose a positive '
-              'way to handle difficulty and pulled himself back. Watching a family member change '
-              'like that made me respect him even more, and the whole home felt lighter.',
-  'sampleZh': '去年春天表弟申请压力很大；他坚持打球、约场组队，人开朗了。我骄傲的是他没被压垮，还用积极办法把自己拉回来。',
-  'applyOutline': [{'label': '何时', 'line': '大概是去年春天，申请季最难熬的那几周；全家都看得出来他状态不好'},
-                   {'label': '是谁', 'line': '我想说的是我表弟；比我小两岁，平时话不多但很较真'},
-                   {'label': '他做了什么', 'line': '朋友劝他运动后，他开始一周打两次羽毛球；主动约场，还跟不太熟的人组队'},
-                   {'label': '为何骄傲', 'line': '我骄傲的不是他球技变好，而是他没被压力压垮；他选了积极的办法，整个人也开朗了'}],
-  'cueSteps': [{'cue': 'When it happened',
-                'label': '何时',
-                'zhOutline': ['大概是去年春天，申请季最难熬的那几周', '全家都看得出来他状态不好'],
-                'hooks': [{'hook': '大概是去年春天，申请季最难熬的那几周',
-                           'pattern': 'explain',
-                           's1': '他熬夜多，话也少',
-                           's2': '家里吃饭都有点安静'},
-                          {'hook': '全家都看得出来他状态不好',
-                           'pattern': 'explain',
-                           's1': '不是一天两天',
-                           's2': '持续好一阵才让人担心'}],
-                'zh': '大概是去年春天，申请季最难熬的那几周。说白了，他熬夜多，话也少，比如家里吃饭都有点安静。全家都看得出来他状态不好。说白了，不是一天两天，比如持续好一阵才让人担心。',
-                'en': 'It was around last spring, during the hardest weeks of application season. '
-                      'In plain words, he stayed up late and talked less—for example, family meals '
-                      'felt quiet. The whole family could see he was not okay. In plain words, it '
-                      'was not just one or two days—for example, it went on long enough to worry '
-                      'us.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'Who the person is',
-                'label': '是谁',
-                'zhOutline': ['我想说的是我表弟', '比我小两岁，平时话不多但很较真'],
-                'hooks': [{'hook': '我想说的是我表弟',
-                           'pattern': 'explain',
-                           's1': '我们常一起吃饭',
-                           's2': '他一压力大，家里人最先发现'},
-                          {'hook': '比我小两岁，平时话不多但很较真',
-                           'pattern': 'explain',
-                           's1': '学习上不肯糊弄',
-                           's2': '所以一卡住就容易跟自己较劲'}],
-                'zh': '我想说的是我表弟。说白了，我们常一起吃饭，比如他一压力大，家里人最先发现。比我小两岁，平时话不多但很较真。说白了，学习上不肯糊弄，比如所以一卡住就容易跟自己较劲。',
-                'en': 'The person is my cousin. In plain words, we often eat together—for example, '
-                      'when he is stressed the family notices first. He is two years younger, '
-                      'quiet but serious. In plain words, he will not half-do his study—for '
-                      'example, when he gets stuck he pushes himself hard.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'What the person did',
-                'label': '他做了什么',
-                'zhOutline': ['朋友劝他运动后，他开始一周打两次羽毛球', '主动约场，还跟不太熟的人组队'],
-                'hooks': [{'hook': '朋友劝他运动后，他开始一周打两次羽毛球',
-                           'pattern': 'explain',
-                           's1': '不想去的日子也去',
-                           's2': '把打球当成固定安排而不是心情好才去'},
-                          {'hook': '主动约场，还跟不太熟的人组队',
-                           'pattern': 'explain',
-                           's1': '以前他很少主动约人',
-                           's2': '后来周末也能见到他在球馆笑'}],
-                'zh': '朋友劝他运动后，他开始一周打两次羽毛球。说白了，不想去的日子也去，比如把打球当成固定安排而不是心情好才去。主动约场，还跟不太熟的人组队。说白了，以前他很少主动约人，比如后来周末也能见到他在球馆笑。',
-                'en': 'After a friend suggested exercise, he started playing badminton twice a '
-                      'week. In plain words, he went even on low days—for example, he treated it '
-                      'as a fixed plan, not only when he felt good. He booked courts himself and '
-                      'teamed up with people he barely knew. In plain words, he rarely made plans '
-                      'before—for example, later I saw him laughing at the sports hall on '
-                      'weekends.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'And explain why you felt proud of him/her',
-                'label': '为何骄傲',
-                'zhOutline': ['我骄傲的不是他球技变好，而是他没被压力压垮', '他选了积极的办法，整个人也开朗了'],
-                'hooks': [{'hook': '我骄傲的不是他球技变好，而是他没被压力压垮',
-                           'pattern': 'explain',
-                           's1': '他没有只抱怨',
-                           's2': '而是找一件能坚持的小事把自己拉回来'},
-                          {'hook': '他选了积极的办法，整个人也开朗了',
-                           'pattern': 'explain',
-                           's1': '家里气氛也松了',
-                           's2': '看着家人往好的方向走，我会真心替他高兴'}],
-                'zh': '我骄傲的不是他球技变好，而是他没被压力压垮。说白了，他没有只抱怨，比如而是找一件能坚持的小事把自己拉回来。他选了积极的办法，整个人也开朗了。说白了，家里气氛也松了，比如看着家人往好的方向走，我会真心替他高兴。',
-                'en': 'I felt proud not because his skills got better, but because he was not '
-                      'crushed by pressure. In plain words, he did not only complain—for example, '
-                      'he found one small habit that could pull him back. He chose a positive way, '
-                      'and he became more open. In plain words, the family atmosphere relaxed '
-                      'too—for example, watching a family member move in a better direction made '
-                      'me genuinely happy for him.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}}]},
- {'id': 3,
-  'title': '擅长学习和说语言的人',
-  'q': 'Describe a person who is good at learning and speaking new languages',
-  'cuePoints': ['How you got to know him/her',
-                'How he/she learns a new language',
-                'What languages he/she can speak',
-                'And explain how you feel about him/her'],
-  'tag': '新增',
-  'recentCount': 3178,
-  'heatRank': 3,
-  'heatLevel': 'star2',
-  'openingEn': 'The person I want to talk about is Yumeng — she picks up languages really fast, '
-               'especially English.',
-  'openingZh': '我想说的人是雨萌：她学新语言特别快，尤其是英语。',
-  'materialId': 'yumeng',
-  'materialHint': '本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。',
-  'endingTip': '佩服她敢开口、肯坚持；跟她聊我会更敢说。',
-  'sampleEn': 'The person I want to talk about is Yumeng — she picks up languages really fast, '
-              'especially English. We grew up in the same neighbourhood and went to the same '
-              'school, so I have watched her learning style for years. She learns in a practical '
-              'way: podcasts while walking, shadowing at night, and forcing herself to explain '
-              'ideas out loud. She is not afraid of mistakes when she talks with international '
-              'students; she corrects herself and tries again the next day. Her mother tongue is '
-              'Chinese, her English is already smooth for study and daily life, and she is '
-              'starting basic Japanese for fun. What I admire is not magic talent but patience: '
-              'she keeps practising and she is not afraid to open her mouth. After talking with '
-              'her I always feel a bit braver speaking English myself.',
-  'sampleZh': '雨萌从小一起长大；学英语靠听、跟读、敢说；中文母语，英语已能讨论学习和生活。佩服她肯练敢开口。',
-  'applyOutline': [{'label': '怎么认识', 'line': '她叫雨萌，是我从小一起长大的朋友；以前住得近，后来又上了同一所学校'},
-                   {'label': '怎么学语言', 'line': '她学英语很实际：听、跟读、逼自己说出来；不是只背单词表，而是用起来'},
-                   {'label': '会说什么', 'line': '中文是母语，英语已经能比较顺地讨论学习和生活；最近还出于兴趣碰一点日语入门'},
-                   {'label': '我的感受', 'line': '我佩服的不是天赋，而是她肯练也敢开口；跟她聊天，我会更敢说英语'}],
-  'cueSteps': [{'cue': 'How you got to know him/her',
-                'label': '怎么认识',
-                'zhOutline': ['她叫雨萌，是我从小一起长大的朋友', '以前住得近，后来又上了同一所学校'],
-                'hooks': [{'hook': '她叫雨萌，是我从小一起长大的朋友',
-                           'pattern': 'explain',
-                           's1': '不是普通同学那种关系',
-                           's2': '大事我常第一个找她'},
-                          {'hook': '以前住得近，后来又上了同一所学校',
-                           'pattern': 'explain',
-                           's1': '一起放学、一起聊天',
-                           's2': '所以我很清楚她怎么学东西'}],
-                'zh': '她叫雨萌，是我从小一起长大的朋友。说白了，不是普通同学那种关系，比如大事我常第一个找她。以前住得近，后来又上了同一所学校。说白了，一起放学、一起聊天，比如所以我很清楚她怎么学东西。',
-                'en': 'Her name is Yumeng, a friend I grew up with. In plain words, we are closer '
-                      'than ordinary classmates—for example, I often go to her first when '
-                      'something big happens. We lived nearby and later went to the same school. '
-                      'In plain words, we walked home and talked a lot—for example, that is why I '
-                      'know how she learns.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'How he/she learns a new language',
-                'label': '怎么学语言',
-                'zhOutline': ['她学英语很实际：听、跟读、逼自己说出来', '不是只背单词表，而是用起来'],
-                'hooks': [{'hook': '她学英语很实际：听、跟读、逼自己说出来',
-                           'pattern': 'explain',
-                           's1': '走路听播客',
-                           's2': '晚上花固定时间口头复述今天学的'},
-                          {'hook': '不是只背单词表，而是用起来',
-                           'pattern': 'explain',
-                           's1': '跟国际学生聊天也不怕错',
-                           's2': '错了就改，第二天再试'}],
-                'zh': '她学英语很实际：听、跟读、逼自己说出来。说白了，走路听播客，比如晚上花固定时间口头复述今天学的。不是只背单词表，而是用起来。说白了，跟国际学生聊天也不怕错，比如错了就改，第二天再试。',
-                'en': 'She learns English in a practical way: listen, shadow, and force herself to '
-                      'speak. In plain words, she plays podcasts while walking—for example, at '
-                      'night she spends fixed time retelling what she learned. She does not only '
-                      'memorize word lists; she uses the language. In plain words, she is not '
-                      'afraid of mistakes with international students—for example, she corrects '
-                      'them and tries again the next day.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'What languages he/she can speak',
-                'label': '会说什么',
-                'zhOutline': ['中文是母语，英语已经能比较顺地讨论学习和生活', '最近还出于兴趣碰一点日语入门'],
-                'hooks': [{'hook': '中文是母语，英语已经能比较顺地讨论学习和生活',
-                           'pattern': 'explain',
-                           's1': '申请相关的表达她练得最多',
-                           's2': '日常聊天也不用一句句翻译'},
-                          {'hook': '最近还出于兴趣碰一点日语入门',
-                           'pattern': 'explain',
-                           's1': '不贪多',
-                           's2': '先把发音和常用句拿稳'}],
-                'zh': '中文是母语，英语已经能比较顺地讨论学习和生活。说白了，申请相关的表达她练得最多，比如日常聊天也不用一句句翻译。最近还出于兴趣碰一点日语入门。说白了，不贪多，比如先把发音和常用句拿稳。',
-                'en': 'Chinese is her mother tongue, and her English is smooth enough for study '
-                      'and daily life. In plain words, she practises application phrases most—for '
-                      'example, casual chat no longer needs word-by-word translation. Lately she '
-                      'also started basic Japanese for fun. In plain words, she does not rush—for '
-                      'example, she first steadies pronunciation and useful sentences.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'And explain how you feel about him/her',
-                'label': '我的感受',
-                'zhOutline': ['我佩服的不是天赋，而是她肯练也敢开口', '跟她聊天，我会更敢说英语'],
-                'hooks': [{'hook': '我佩服的不是天赋，而是她肯练也敢开口',
-                           'pattern': 'explain',
-                           's1': '她不装懂',
-                           's2': '进度慢也继续'},
-                          {'hook': '跟她聊天，我会更敢说英语',
-                           'pattern': 'explain',
-                           's1': '她不急着打断',
-                           's2': '这种耐心很有感染力'}],
-                'zh': '我佩服的不是天赋，而是她肯练也敢开口。说白了，她不装懂，比如进度慢也继续。跟她聊天，我会更敢说英语。说白了，她不急着打断，比如这种耐心很有感染力。',
-                'en': 'What I admire is not talent, but that she keeps practising and dares to '
-                      'open her mouth. In plain words, she never pretends to know—for example, '
-                      'even when progress is slow she continues. When I talk with her I feel '
-                      'braver speaking English. In plain words, she does not cut me off—for '
-                      'example, that patience is contagious.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}}]},
- {'id': 4,
+  'openingEn': "I'd like to talk about a change I made recently.",
+  'openingZh': '晚饭后开始走一小段路',
+  'sampleEn': "I'd like to talk about a change I made recently. I started taking a short walk "
+              "after dinner. It's a simple thing, but it's different from how I used to spend my "
+              'evenings. I often sat too long in the evening and felt tired, and a family member '
+              'suggested a short walk. They said even ten minutes outside might help me feel less '
+              "sleepy, so I thought I'd try it. I began to go out for about 15 to 20 minutes after "
+              'dinner, on a path near where I live, a few times a week. At first I only went twice '
+              'a week, then after a couple of weeks I started going more often. It is a small '
+              'change, but I feel better and I want to keep it. I sleep a bit better, and I like '
+              "that it doesn't take much time. I'm happy with the result. It felt worth it, "
+              "because I used to worry about it a lot, and I wasn't sure it would work out. Now I "
+              "feel more settled, and I don't regret the time I spent on it. When I look back, I "
+              "can see it was the right thing to do. That's how I feel about it. After that, I "
+              'felt I could handle this kind of thing a bit better. I became more careful, and I '
+              "also learned to deal with it instead of just getting stuck. That's what I got from "
+              'this experience.',
+  'sampleZh': '晚饭后开始走一小段路；What the change was（正面回答 → 来源或举例）；What caused the change（正面回答 → 原因）；What '
+              'you did for the change（正面回答 → 时间线+行为描述）；And explain how you feel about the '
+              'change（正面回答 → 原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'materialHint': '',
+  'directionId': 'group-H',
+  'directionName': '晚饭后开始走一小段路',
+  'directionGroup': '经历',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-H',
+  'spiritNum': 3,
+  'spiritName': '满意、放心、觉得值得',
+  'spiritNote': '第3类',
+  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
+              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
+              'regret the time I spent on it. When I look back, I can see it was the right thing '
+              "to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
+                  {'id': 'spirit-3-en',
+                   'zh': '口说英文',
+                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
+                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
+                         "settled, and I don't regret the time I spent on it. When I look back, I "
+                         "can see it was the right thing to do. That's how I feel about it."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-3'],
+  'cueSteps': [{'cue': 'What the change was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I started taking a short walk after dinner',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I started taking a short walk after dinner',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "It's a simple thing, but it's different from how I used to "
+                                   'spend my evenings',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I started taking a short walk after dinner',
+                              "来源或举例：It's a simple thing, but it's different from how I used to "
+                              'spend my evenings'],
+                'hooks': [],
+                'zh': "正面回答：I started taking a short walk after dinner → 来源或举例：It's a simple "
+                      "thing, but it's different from how I used to spend my evenings",
+                'en': "I started taking a short walk after dinner. It's a simple thing, but it's "
+                      'different from how I used to spend my evenings.',
+                'expandPatterns': None},
+               {'cue': 'What caused the change',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I often sat too long in the evening and felt tired, and a family member '
+                          'suggested a short walk',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I often sat too long in the evening and felt tired, and a '
+                                   'family member suggested a short walk',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'They said even ten minutes outside might help me feel less '
+                                   "sleepy, so I thought I'd try it",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I often sat too long in the evening and felt tired, and a '
+                              'family member suggested a short walk',
+                              '原因：They said even ten minutes outside might help me feel less '
+                              "sleepy, so I thought I'd try it"],
+                'hooks': [],
+                'zh': '正面回答：I often sat too long in the evening and felt tired, and a family '
+                      'member suggested a short walk → 原因：They said even ten minutes outside might '
+                      "help me feel less sleepy, so I thought I'd try it",
+                'en': 'I often sat too long in the evening and felt tired, and a family member '
+                      'suggested a short walk. They said even ten minutes outside might help me '
+                      "feel less sleepy, so I thought I'd try it.",
+                'expandPatterns': None},
+               {'cue': 'What you did for the change',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I began to go out for about 15 to 20 minutes after dinner, on a path '
+                          'near where I live, a few times a week',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I began to go out for about 15 to 20 minutes after dinner, on '
+                                   'a path near where I live, a few times a week',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'At first I only went twice a week, then after a couple of '
+                                   'weeks I started going more often',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I began to go out for about 15 to 20 minutes after dinner, on '
+                              'a path near where I live, a few times a week',
+                              '时间线+行为描述：At first I only went twice a week, then after a couple of '
+                              'weeks I started going more often'],
+                'hooks': [],
+                'zh': '正面回答：I began to go out for about 15 to 20 minutes after dinner, on a path '
+                      'near where I live, a few times a week → 时间线+行为描述：At first I only went twice '
+                      'a week, then after a couple of weeks I started going more often',
+                'en': 'I began to go out for about 15 to 20 minutes after dinner, on a path near '
+                      'where I live, a few times a week. At first I only went twice a week, then '
+                      'after a couple of weeks I started going more often.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about the change',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'It is a small change, but I feel better and I want to keep it',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It is a small change, but I feel better and I want to keep it',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I sleep a bit better, and I like that it doesn't take much "
+                                   'time',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It is a small change, but I feel better and I want to keep it',
+                              "原因：I sleep a bit better, and I like that it doesn't take much time"],
+                'hooks': [],
+                'zh': '正面回答：It is a small change, but I feel better and I want to keep it → 原因：I '
+                      "sleep a bit better, and I like that it doesn't take much time",
+                'en': 'It is a small change, but I feel better and I want to keep it. I sleep a '
+                      "bit better, and I like that it doesn't take much time.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：I started taking a short walk after dinner → 来源或举例：It's a simple "
+                            "thing, but it's different from how I used to spend my evenings",
+                    'cue': 'What the change was'},
+                   {'label': '观点',
+                    'line': '正面回答：I often sat too long in the evening and felt tired, and a family '
+                            'member suggested a short walk → 原因：They said even ten minutes outside '
+                            "might help me feel less sleepy, so I thought I'd try it",
+                    'cue': 'What caused the change'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I began to go out for about 15 to 20 minutes after dinner, on a '
+                            'path near where I live, a few times a week → 时间线+行为描述：At first I only '
+                            'went twice a week, then after a couple of weeks I started going more '
+                            'often',
+                    'cue': 'What you did for the change'},
+                   {'label': '喜好',
+                    'line': '正面回答：It is a small change, but I feel better and I want to keep it → '
+                            "原因：I sleep a bit better, and I like that it doesn't take much time",
+                    'cue': 'And explain how you feel about the change'}]},
+ {'id': 38,
   'title': '改变重要想法',
   'q': 'Describe a time when you changed an important opinion of yours',
   'cuePoints': ['When you changed your opinion',
                 'What the original opinion was',
                 'Why you changed it',
                 'And explain how you felt about the experience'],
-  'tag': '新增',
-  'recentCount': 3122,
-  'heatRank': 4,
-  'heatLevel': 'star2',
-  'openingEn': 'A few years ago I changed an important opinion about what I should do after '
-               'graduation.',
-  'openingZh': '几年前，我改变了毕业后该做什么这个重要想法。',
+  'tag': '沿用',
+  'recentCount': 2145,
+  'heatRank': 38,
+  'heatLevel': 'star1',
   'materialId': 'yumeng',
-  'materialHint': '本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。',
-  'endingTip': '先怕后松：想清楚后再行动，至今感激那次谈话。',
-  'sampleEn': 'A few years ago I changed an important opinion about what I should do after '
-              'graduation. My original plan was to start working quickly to reduce pressure on my '
-              "family, because a master's felt expensive and uncertain. In my third year I felt "
-              'stuck between further study and a job, so I walked around campus with Yumeng, a '
-              'friend I grew up with. She listened patiently and said I should first ask what kind '
-              'of life I wanted, not only what felt safest in the short term. That talk made me '
-              'realize I had been choosing from fear, not from interest. I changed my mind, '
-              'prepared applications step by step, and felt scared at first but freer later. I '
-              'still appreciate that conversation because it helped me take responsibility for my '
-              'own path instead of being pushed around.',
-  'sampleZh': '大三时我原想赶紧工作；雨萌让我先问自己想过什么生活。我改成准备读硕，先怕后松，至今感激。',
-  'applyOutline': [{'label': '何时改变', 'line': '大三那年，毕业后到底读硕还是工作，我天天纠结；转折是和朋友雨萌的一次校园长谈'},
-                   {'label': '原来怎么想', 'line': '我原来觉得应该赶紧工作；想先减轻家里的经济压力'},
-                   {'label': '为何改变', 'line': '她让我先问自己想过什么样的生活；别先被找工作的焦虑带着走'},
-                   {'label': '事后感受', 'line': '一开始改想法其实有点怕；后来觉得解脱，也更敢为自己的选择负责'}],
+  'openingEn': "I'd like to talk about a time I changed an important opinion.",
+  'openingZh': '以前觉得短走不算锻炼，后来改了看法',
+  'sampleEn': "I'd like to talk about a time I changed an important opinion. It happened recently, "
+              'after I had tried evening walks for a few weeks. A friend suggested it, so I tried '
+              'it after dinner, and then my view started to change. I used to think a short daily '
+              'walk was useless, and only a gym session counted as real exercise. I picked that '
+              'idea up from people around me who talked about the gym. After evening walks I was '
+              'less tired, so my old idea was too narrow. It fit into my day and I could stick '
+              'with it. I was glad I changed my mind, and I did not feel I had wasted the time. It '
+              "was a small change, but it made my evenings feel better. I'm happy with the result. "
+              "It felt worth it, because I used to worry about it a lot, and I wasn't sure it "
+              "would work out. Now I feel more settled, and I don't regret the time I spent on it. "
+              "When I look back, I can see it was the right thing to do. That's how I feel about "
+              'it. After that, I felt I could handle this kind of thing a bit better. I became '
+              'more careful, and I also learned to deal with it instead of just getting stuck. '
+              "That's what I got from this experience.",
+  'sampleZh': '以前觉得短走不算锻炼，后来改了看法；When you changed your opinion（正面回答 → 来源或举例）；What the original '
+              'opinion was（正面回答 → 来源或举例）；Why you changed it（正面回答 → 原因）；And explain how you felt '
+              'about the experience（正面回答 → '
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'materialHint': '',
+  'directionId': 'group-H',
+  'directionName': '以前觉得短走不算锻炼，后来改了看法',
+  'directionGroup': '经历',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-H',
+  'spiritNum': 3,
+  'spiritName': '满意、放心、觉得值得',
+  'spiritNote': '第3类',
+  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
+              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
+              'regret the time I spent on it. When I look back, I can see it was the right thing '
+              "to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
+                  {'id': 'spirit-3-en',
+                   'zh': '口说英文',
+                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
+                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
+                         "settled, and I don't regret the time I spent on it. When I look back, I "
+                         "can see it was the right thing to do. That's how I feel about it."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-3'],
   'cueSteps': [{'cue': 'When you changed your opinion',
-                'label': '何时改变',
-                'zhOutline': ['大三那年，毕业后到底读硕还是工作，我天天纠结', '转折是和朋友雨萌的一次校园长谈'],
-                'hooks': [{'hook': '大三那年，毕业后到底读硕还是工作，我天天纠结',
-                           'pattern': 'explain',
-                           's1': '两边都有人劝',
-                           's2': '我自己越想越乱'},
-                          {'hook': '转折是和朋友雨萌的一次校园长谈',
-                           'pattern': 'explain',
-                           's1': '我们慢慢走',
-                           's2': '她先听完再说话'}],
-                'zh': '大三那年，毕业后到底读硕还是工作，我天天纠结。说白了，两边都有人劝，比如我自己越想越乱。转折是和朋友雨萌的一次校园长谈。说白了，我们慢慢走，比如她先听完再说话。',
-                'en': "In my third year I kept worrying about a master's versus a job after "
-                      'graduation. In plain words, people pushed both sides—for example, the more '
-                      'I thought, the more mixed up I felt. The turning point was a long campus '
-                      'walk with my friend Yumeng. In plain words, we walked slowly—for example, '
-                      'she listened fully before she spoke.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It happened recently, after I had tried evening walks for a few weeks',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It happened recently, after I had tried evening walks for a '
+                                   'few weeks',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'A friend suggested it, so I tried it after dinner, and then my '
+                                   'view started to change',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It happened recently, after I had tried evening walks for a '
+                              'few weeks',
+                              '来源或举例：A friend suggested it, so I tried it after dinner, and then '
+                              'my view started to change'],
+                'hooks': [],
+                'zh': '正面回答：It happened recently, after I had tried evening walks for a few weeks '
+                      '→ 来源或举例：A friend suggested it, so I tried it after dinner, and then my view '
+                      'started to change',
+                'en': 'It happened recently, after I had tried evening walks for a few weeks. A '
+                      'friend suggested it, so I tried it after dinner, and then my view started '
+                      'to change.',
+                'expandPatterns': None},
                {'cue': 'What the original opinion was',
-                'label': '原来怎么想',
-                'zhOutline': ['我原来觉得应该赶紧工作', '想先减轻家里的经济压力'],
-                'hooks': [{'hook': '我原来觉得应该赶紧工作',
-                           'pattern': 'explain',
-                           's1': '读硕又贵又不确定',
-                           's2': '工作好像更“稳”'},
-                          {'hook': '想先减轻家里的经济压力',
-                           'pattern': 'explain',
-                           's1': '怕自己太理想化',
-                           's2': '所以优先想短线'}],
-                'zh': '我原来觉得应该赶紧工作。说白了，读硕又贵又不确定，比如工作好像更“稳”。想先减轻家里的经济压力。说白了，怕自己太理想化，比如所以优先想短线。',
-                'en': 'My original opinion was that I should start working as soon as possible. In '
-                      "plain words, a master's felt expensive and uncertain—for example, a job "
-                      'looked safer. I wanted to reduce financial pressure on my family. In plain '
-                      'words, I was afraid of being too idealistic—for example, I put the short '
-                      'term first.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I used to think a short daily walk was useless, and only a gym session '
+                          'counted as real exercise',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I used to think a short daily walk was useless, and only a gym '
+                                   'session counted as real exercise',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I picked that idea up from people around me who talked about '
+                                   'the gym',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I used to think a short daily walk was useless, and only a gym '
+                              'session counted as real exercise',
+                              '来源或举例：I picked that idea up from people around me who talked about '
+                              'the gym'],
+                'hooks': [],
+                'zh': '正面回答：I used to think a short daily walk was useless, and only a gym session '
+                      'counted as real exercise → 来源或举例：I picked that idea up from people around '
+                      'me who talked about the gym',
+                'en': 'I used to think a short daily walk was useless, and only a gym session '
+                      'counted as real exercise. I picked that idea up from people around me who '
+                      'talked about the gym.',
+                'expandPatterns': None},
                {'cue': 'Why you changed it',
-                'label': '为何改变',
-                'zhOutline': ['她让我先问自己想过什么样的生活', '别先被找工作的焦虑带着走'],
-                'hooks': [{'hook': '她让我先问自己想过什么样的生活',
-                           'pattern': 'explain',
-                           's1': '不是给我标准答案',
-                           's2': '是帮我把恐惧和热情分开'},
-                          {'hook': '别先被找工作的焦虑带着走',
-                           'pattern': 'explain',
-                           's1': '如果确定想继续读，就认真准备',
-                           's2': '听完我清楚多了'}],
-                'zh': '她让我先问自己想过什么样的生活。说白了，不是给我标准答案，比如是帮我把恐惧和热情分开。别先被找工作的焦虑带着走。说白了，如果确定想继续读，就认真准备，比如听完我清楚多了。',
-                'en': 'She told me to ask what kind of life I really wanted. In plain words, it '
-                      'was not a perfect answer—for example, she helped me separate fear from '
-                      'passion. Do not let job anxiety lead first. In plain words, if I was sure '
-                      'about further study, I should prepare seriously—for example, after that '
-                      'talk I felt much clearer.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
+                'label': '观点',
+                'role': '',
+                'lineEn': 'After evening walks I was less tired, so my old idea was too narrow',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'After evening walks I was less tired, so my old idea was too '
+                                   'narrow',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'It fit into my day and I could stick with it',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：After evening walks I was less tired, so my old idea was too '
+                              'narrow',
+                              '原因：It fit into my day and I could stick with it'],
+                'hooks': [],
+                'zh': '正面回答：After evening walks I was less tired, so my old idea was too narrow → '
+                      '原因：It fit into my day and I could stick with it',
+                'en': 'After evening walks I was less tired, so my old idea was too narrow. It fit '
+                      'into my day and I could stick with it.',
+                'expandPatterns': None},
                {'cue': 'And explain how you felt about the experience',
-                'label': '事后感受',
-                'zhOutline': ['一开始改想法其实有点怕', '后来觉得解脱，也更敢为自己的选择负责'],
-                'hooks': [{'hook': '一开始改想法其实有点怕',
-                           'pattern': 'explain',
-                           's1': '等于否定自己原来的安全牌',
-                           's2': '家里也要再沟通'},
-                          {'hook': '后来觉得解脱，也更敢为自己的选择负责',
-                           'pattern': 'explain',
-                           's1': '我开始按步骤准备申请',
-                           's2': '至今仍感激那次谈话'}],
-                'zh': '一开始改想法其实有点怕。说白了，等于否定自己原来的安全牌，比如家里也要再沟通。后来觉得解脱，也更敢为自己的选择负责。说白了，我开始按步骤准备申请，比如至今仍感激那次谈话。',
-                'en': 'At first, changing my opinion felt scary. In plain words, it meant dropping '
-                      'my safe card—for example, I also needed to talk with my family again. Later '
-                      'it felt freeing, and I became braver about owning my choice. In plain '
-                      'words, I started preparing applications step by step—for example, I am '
-                      'still grateful for that conversation.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}}]},
- {'id': 5,
-  'title': '长久目标/抱负',
-  'q': 'Describe a long-term goal/ambition you would like to achieve',
-  'cuePoints': ['How long you have had this goal/ambition',
-                'What it is',
-                'How you will achieve it',
-                'And explain why you set it'],
-  'tag': '新增',
-  'recentCount': 2555,
-  'heatRank': 5,
-  'heatLevel': 'star2',
-  'openingEn': "The long-term ambition I keep coming back to is finishing a master's degree in a "
-               'field I truly care about.',
-  'openingZh': '我反复想起的长期目标，是读完自己真正喜欢领域的硕士。',
-  'materialId': 'yumeng',
-  'materialHint': '本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。',
-  'endingTip': '目标是为了日常有方向，不是为了听起来漂亮。',
-  'sampleEn': "The long-term ambition I keep coming back to is finishing a master's degree in a "
-              'field I truly care about. I have had this goal for about three years, ever since my '
-              'third year when I felt lost between further study and work. It is not only about a '
-              'diploma; I want a base built on interest so my future job can grow from the same '
-              'direction. To achieve it, I improve English every week, collect research ideas, '
-              'prepare documents, and move applications step by step. I do not try to finish three '
-              'years in one night; I only ask which small part moved this week. I set this goal '
-              'because I do not want short-term salary anxiety to decide my whole path. On tired '
-              'days I still feel unsteady, but remembering why I started keeps me moving.',
-  'sampleZh': '三年前大三迷茫时定下读完热爱领域硕士的目标；拆成每周英语与申请步骤；为的是不被短期焦虑推着走。',
-  'applyOutline': [{'label': '想了多久', 'line': '这个目标我想了大概三年；从大三卡住读硕还是工作时开始清晰起来'},
-                   {'label': '目标是什么', 'line': '我想读完自己真正喜欢领域的硕士；不是只为了一张文凭好看'},
-                   {'label': '怎么实现', 'line': '我把目标拆成每周能做的小事；英语、材料、研究想法，一步一步推'},
-                   {'label': '为何设定', 'line': '我不想只被短期薪水推着走；想把热情当成长期老师'}],
-  'cueSteps': [{'cue': 'How long you have had this goal/ambition',
-                'label': '想了多久',
-                'zhOutline': ['这个目标我想了大概三年', '从大三卡住读硕还是工作时开始清晰起来'],
-                'hooks': [{'hook': '这个目标我想了大概三年',
-                           'pattern': 'explain',
-                           's1': '不是某一天突然立的 flag',
-                           's2': '是反复想、反复确认'},
-                          {'hook': '从大三卡住读硕还是工作时开始清晰起来',
-                           'pattern': 'explain',
-                           's1': '那时候特别迷茫',
-                           's2': '后来才变成长期方向'}],
-                'zh': '这个目标我想了大概三年。说白了，不是某一天突然立的 '
-                      'flag，比如是反复想、反复确认。从大三卡住读硕还是工作时开始清晰起来。说白了，那时候特别迷茫，比如后来才变成长期方向。',
-                'en': 'I have had this goal for about three years. In plain words, it was not a '
-                      'sudden slogan—for example, I kept thinking and checking it. It became clear '
-                      "in my third year when I was stuck between a master's and a job. In plain "
-                      'words, I felt lost then—for example, later it turned into a long-term '
-                      'direction.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'What it is',
-                'label': '目标是什么',
-                'zhOutline': ['我想读完自己真正喜欢领域的硕士', '不是只为了一张文凭好看'],
-                'hooks': [{'hook': '我想读完自己真正喜欢领域的硕士',
-                           'pattern': 'explain',
-                           's1': '和兴趣相关',
-                           's2': '以后工作也想建在这个基础上'},
-                          {'hook': '不是只为了一张文凭好看',
-                           'pattern': 'explain',
-                           's1': '我想要的是能沉下心学一阵',
-                           's2': '再决定更细的方向'}],
-                'zh': '我想读完自己真正喜欢领域的硕士。说白了，和兴趣相关，比如以后工作也想建在这个基础上。不是只为了一张文凭好看。说白了，我想要的是能沉下心学一阵，比如再决定更细的方向。',
-                'en': "I want to finish a master's in a field I truly care about. In plain words, "
-                      'it should match my interest—for example, I also want my future work to grow '
-                      'from that base. It is not only about a nice diploma. In plain words, I want '
-                      'time to study properly—for example, then decide the finer direction.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'How you will achieve it',
-                'label': '怎么实现',
-                'zhOutline': ['我把目标拆成每周能做的小事', '英语、材料、研究想法，一步一步推'],
-                'hooks': [{'hook': '我把目标拆成每周能做的小事',
-                           'pattern': 'explain',
-                           's1': '不一次想完三年',
-                           's2': '只问这周推进了哪一块'},
-                          {'hook': '英语、材料、研究想法，一步一步推',
-                           'pattern': 'explain',
-                           's1': '进度慢也记录',
-                           's2': '累的时候就回顾为什么开始'}],
-                'zh': '我把目标拆成每周能做的小事。说白了，不一次想完三年，比如只问这周推进了哪一块。英语、材料、研究想法，一步一步推。说白了，进度慢也记录，比如累的时候就回顾为什么开始。',
-                'en': 'I break the goal into small weekly tasks. In plain words, I do not try to '
-                      'finish three years in one night—for example, I only ask which part moved '
-                      'this week. English, documents, and research ideas go step by step. In plain '
-                      'words, I note progress even when it is slow—for example, when I am tired I '
-                      'recall why I started.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'And explain why you set it',
-                'label': '为何设定',
-                'zhOutline': ['我不想只被短期薪水推着走', '想把热情当成长期老师'],
-                'hooks': [{'hook': '我不想只被短期薪水推着走',
-                           'pattern': 'explain',
-                           's1': '那会很容易后悔',
-                           's2': '也容易被别人的焦虑带着跑'},
-                          {'hook': '想把热情当成长期老师',
-                           'pattern': 'explain',
-                           's1': '朋友说过类似的话',
-                           's2': '我设定目标就是为了让日常选择有方向'}],
-                'zh': '我不想只被短期薪水推着走。说白了，那会很容易后悔，比如也容易被别人的焦虑带着跑。想把热情当成长期老师。说白了，朋友说过类似的话，比如我设定目标就是为了让日常选择有方向。',
-                'en': 'I do not want to be pushed only by short-term salary. In plain words, that '
-                      "often leads to regret—for example, it also makes you follow other people's "
-                      'anxiety. I want passion to be my long-term teacher. In plain words, a '
-                      'friend once said something similar—for example, I set this goal so daily '
-                      'choices have a direction.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}}]},
- {'id': 6,
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I was glad I changed my mind, and I did not feel I had wasted the time',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I was glad I changed my mind, and I did not feel I had wasted '
+                                   'the time',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'It was a small change, but it made my evenings feel better',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I was glad I changed my mind, and I did not feel I had wasted '
+                              'the time',
+                              '原因：It was a small change, but it made my evenings feel better'],
+                'hooks': [],
+                'zh': '正面回答：I was glad I changed my mind, and I did not feel I had wasted the time '
+                      '→ 原因：It was a small change, but it made my evenings feel better',
+                'en': 'I was glad I changed my mind, and I did not feel I had wasted the time. It '
+                      'was a small change, but it made my evenings feel better.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It happened recently, after I had tried evening walks for a few '
+                            'weeks → 来源或举例：A friend suggested it, so I tried it after dinner, and '
+                            'then my view started to change',
+                    'cue': 'When you changed your opinion'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I used to think a short daily walk was useless, and only a gym '
+                            'session counted as real exercise → 来源或举例：I picked that idea up from '
+                            'people around me who talked about the gym',
+                    'cue': 'What the original opinion was'},
+                   {'label': '观点',
+                    'line': '正面回答：After evening walks I was less tired, so my old idea was too '
+                            'narrow → 原因：It fit into my day and I could stick with it',
+                    'cue': 'Why you changed it'},
+                   {'label': '喜好',
+                    'line': '正面回答：I was glad I changed my mind, and I did not feel I had wasted '
+                            'the time → 原因：It was a small change, but it made my evenings feel '
+                            'better',
+                    'cue': 'And explain how you felt about the experience'}]},
+ {'id': 39,
   'title': '保护环境的法律',
   'q': 'Describe a law on environmental protection',
   'cuePoints': ['What it is',
                 'How you first learned about it',
                 'Who benefits from it',
                 'And explain how you feel about this law'],
-  'tag': '新增',
-  'recentCount': 2513,
-  'heatRank': 6,
+  'tag': '沿用',
+  'recentCount': 2090,
+  'heatRank': 39,
   'heatLevel': 'star2',
-  'openingEn': 'One environmental rule I really support is the protection law for nature reserves: '
-               'no littering and no unauthorized building.',
-  'openingZh': '我很支持自然保护区那类规定：禁乱扔垃圾，也禁私搭乱建。',
   'materialId': 'tianchi',
-  'materialHint': '本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。',
-  'endingTip': '规矩能护住登顶时那份干净的震撼。',
-  'sampleEn': 'One environmental rule I really support is the protection law for nature reserves: '
-              'no littering and no unauthorized building. I first understood it clearly when I '
-              'visited Tianchi on Changbai Mountain, not only from the news. At the entrance and '
-              'along the long staircase, signs and guides kept reminding us to stay on the path, '
-              'take trash out, and not drop even a cigarette butt. Visitors, wildlife, and future '
-              'travellers all benefit, because a lake that looks like jade can be spoiled quickly '
-              'by plastic and noisy buildings. Without these rules, convenience would slowly eat '
-              'the view. When I finally saw the lake, all the sweat felt worth it, and that clean '
-              'moment made me respect the concrete rules even more.',
-  'sampleZh': '保护区禁扔垃圾、禁私搭；去天池时在入口和步道反复看到。游客和后续来的人都受益，我很支持。',
-  'applyOutline': [{'label': '什么法', 'line': '我想说的是景区/自然保护区里的保护规定；核心很简单：禁乱扔垃圾，也禁私搭乱建'},
-                   {'label': '怎么知道', 'line': '我是去长白山天池时真正注意到的；入口和步道反复提醒，讲解员也会说'},
-                   {'label': '谁受益', 'line': '游客能看到更干净的湖和天；当地生态和以后来的人也能受益'},
-                   {'label': '我的看法', 'line': '我很支持这类规定；没有它，美景很容易被方便毁掉'}],
+  'openingEn': "I'd like to talk about a law that protects the environment.",
+  'openingZh': '已有的垃圾分类规定',
+  'sampleEn': "I'd like to talk about a law that protects the environment. It's a waste-sorting "
+              'rule that already exists, and it asks people to separate rubbish into different '
+              'bins. There are usually three bins: one for food waste, one for recyclable things, '
+              "and one for other waste. So it's simple, but you have to pay attention. I first "
+              'learned about it when I saw the bins in my building, and a notice explained what '
+              'goes where. A family member also showed me which bin to use for what. So I picked '
+              'it up quickly. People in the community benefit, and also the people who have to '
+              'deal with the waste. If more people follow it, the place can be a bit cleaner, and '
+              "the waste workers have an easier job. So it's good for everyone nearby. I think the "
+              "rule is useful and necessary, even if it's not always convenient. Sometimes I'm in "
+              "a hurry and it takes a few extra seconds to sort things, but I still think it's "
+              "worth it. I think this law is useful. It's not always convenient, and some people "
+              'may find it hard at first, but I still think it matters. If more people followed '
+              "it, things could be a bit better organised, though I don't think it would solve "
+              "everything overnight. Even so, I still think we need this kind of rule. That's how "
+              'I feel about this law.',
+  'sampleZh': '已有的垃圾分类规定；What it is（正面回答 → 来源或举例）；How you first learned about it（正面回答 → 来源或举例）；Who '
+              'benefits from it（正面回答 → 来源或举例）；And explain how you feel about this law（正面回答 → '
+              '原因）；精神：觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+  'endingTip': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+  'materialHint': '',
+  'directionId': 'group-J',
+  'directionName': '已有的垃圾分类规定',
+  'directionGroup': '说理',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-J',
+  'spiritNum': 6,
+  'spiritName': '支持、觉得有必要（只用于法律题）',
+  'spiritNote': '第6类',
+  'spiritZhSteps': ['觉得这条法有用，有必要',
+                    '不是处处方便，开始也可能不习惯，但我仍觉得重要',
+                    '不说能立刻解决所有问题，但会好一点',
+                    '即便如此，还是需要这样的规定'],
+  'spiritEn': "I think this law is useful. It's not always convenient, and some people may find it "
+              'hard at first, but I still think it matters. If more people followed it, things '
+              "could be a bit better organised, though I don't think it would solve everything "
+              "overnight. Even so, I still think we need this kind of rule. That's how I feel "
+              'about this law.',
+  'spiritZh': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+  'spiritItems': [{'id': 'spirit-6', 'zh': '觉得这条法有用，有必要', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不是处处方便，开始也可能不习惯，但我仍觉得重要', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不说能立刻解决所有问题，但会好一点', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '即便如此，还是需要这样的规定', 'en': ''},
+                  {'id': 'spirit-6-en',
+                   'zh': '口说英文',
+                   'en': "I think this law is useful. It's not always convenient, and some people "
+                         'may find it hard at first, but I still think it matters. If more people '
+                         "followed it, things could be a bit better organised, though I don't "
+                         'think it would solve everything overnight. Even so, I still think we '
+                         "need this kind of rule. That's how I feel about this law."}],
+  'gainEn': '',
+  'feelIds': ['spirit-6'],
   'cueSteps': [{'cue': 'What it is',
-                'label': '什么法',
-                'zhOutline': ['我想说的是景区/自然保护区里的保护规定', '核心很简单：禁乱扔垃圾，也禁私搭乱建'],
-                'hooks': [{'hook': '我想说的是景区/自然保护区里的保护规定',
-                           'pattern': 'explain',
-                           's1': '不是抽象口号',
-                           's2': '是进门就能看到的警示和罚款提示'},
-                          {'hook': '核心很简单：禁乱扔垃圾，也禁私搭乱建',
-                           'pattern': 'explain',
-                           's1': '游客要带走垃圾',
-                           's2': '不能在湖边随便开店开旅馆'}],
-                'zh': '我想说的是景区/自然保护区里的保护规定。说白了，不是抽象口号，比如是进门就能看到的警示和罚款提示。核心很简单：禁乱扔垃圾，也禁私搭乱建。说白了，游客要带走垃圾，比如不能在湖边随便开店开旅馆。',
-                'en': 'I want to talk about protection rules in scenic areas and nature reserves. '
-                      'In plain words, they are not empty slogans—for example, you see warnings '
-                      'and fine notices at the entrance. The core is simple: no littering, and no '
-                      'unauthorized building. In plain words, visitors must take trash out—for '
-                      'example, people cannot open shops or hotels beside a protected lake.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's a waste-sorting rule that already exists, and it asks people to "
+                          'separate rubbish into different bins',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's a waste-sorting rule that already exists, and it asks "
+                                   'people to separate rubbish into different bins',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'There are usually three bins: one for food waste, one for '
+                                   "recyclable things, and one for other waste. So it's simple, "
+                                   'but you have to pay attention',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's a waste-sorting rule that already exists, and it asks "
+                              'people to separate rubbish into different bins',
+                              '来源或举例：There are usually three bins: one for food waste, one for '
+                              "recyclable things, and one for other waste. So it's simple, but you "
+                              'have to pay attention'],
+                'hooks': [],
+                'zh': "正面回答：It's a waste-sorting rule that already exists, and it asks people to "
+                      'separate rubbish into different bins → 来源或举例：There are usually three bins: '
+                      'one for food waste, one for recyclable things, and one for other waste. So '
+                      "it's simple, but you have to pay attention",
+                'en': "It's a waste-sorting rule that already exists, and it asks people to "
+                      'separate rubbish into different bins. There are usually three bins: one for '
+                      "food waste, one for recyclable things, and one for other waste. So it's "
+                      'simple, but you have to pay attention.',
+                'expandPatterns': None},
                {'cue': 'How you first learned about it',
-                'label': '怎么知道',
-                'zhOutline': ['我是去长白山天池时真正注意到的', '入口和步道反复提醒，讲解员也会说'],
-                'hooks': [{'hook': '我是去长白山天池时真正注意到的',
-                           'pattern': 'explain',
-                           's1': '以前只在新闻里听过',
-                           's2': '现场才觉得规定很具体'},
-                          {'hook': '入口和步道反复提醒，讲解员也会说',
-                           'pattern': 'explain',
-                           's1': '为什么不能抄近路',
-                           's2': '为什么烟头也不能随手扔'}],
-                'zh': '我是去长白山天池时真正注意到的。说白了，以前只在新闻里听过，比如现场才觉得规定很具体。入口和步道反复提醒，讲解员也会说。说白了，为什么不能抄近路，比如为什么烟头也不能随手扔。',
-                'en': 'I first really noticed these rules when I visited Tianchi on Changbai '
-                      'Mountain. In plain words, I had only heard about them in the news—for '
-                      'example, on site they felt concrete. Entrances and trails repeated the '
-                      'reminders, and guides explained them too. In plain words, why you should '
-                      'not take shortcuts—for example, why even a cigarette butt cannot be '
-                      'dropped.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I first learned about it when I saw the bins in my building, and a '
+                          'notice explained what goes where',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I first learned about it when I saw the bins in my building, '
+                                   'and a notice explained what goes where',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'A family member also showed me which bin to use for what. So I '
+                                   'picked it up quickly',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I first learned about it when I saw the bins in my building, '
+                              'and a notice explained what goes where',
+                              '来源或举例：A family member also showed me which bin to use for what. So '
+                              'I picked it up quickly'],
+                'hooks': [],
+                'zh': '正面回答：I first learned about it when I saw the bins in my building, and a '
+                      'notice explained what goes where → 来源或举例：A family member also showed me '
+                      'which bin to use for what. So I picked it up quickly',
+                'en': 'I first learned about it when I saw the bins in my building, and a notice '
+                      'explained what goes where. A family member also showed me which bin to use '
+                      'for what. So I picked it up quickly.',
+                'expandPatterns': None},
                {'cue': 'Who benefits from it',
-                'label': '谁受益',
-                'zhOutline': ['游客能看到更干净的湖和天', '当地生态和以后来的人也能受益'],
-                'hooks': [{'hook': '游客能看到更干净的湖和天',
-                           'pattern': 'explain',
-                           's1': '爬那么长阶梯，值得看到未被糟蹋的景色',
-                           's2': '而不是瓶瓶罐罐'},
-                          {'hook': '当地生态和以后来的人也能受益',
-                           'pattern': 'explain',
-                           's1': '湖水不被一点点啃坏',
-                           's2': '下一批人还能有同样的震撼'}],
-                'zh': '游客能看到更干净的湖和天。说白了，爬那么长阶梯，值得看到未被糟蹋的景色，比如而不是瓶瓶罐罐。当地生态和以后来的人也能受益。说白了，湖水不被一点点啃坏，比如下一批人还能有同样的震撼。',
-                'en': 'Visitors benefit because they can still see a clean lake and sky. In plain '
-                      'words, after such a long climb you deserve an unspoiled view—for example, '
-                      'not bottles everywhere. Local nature and future visitors benefit too. In '
-                      'plain words, the water is not nibbled away bit by bit—for example, the next '
-                      'group can feel the same wow moment.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'People in the community benefit, and also the people who have to deal '
+                          'with the waste',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'People in the community benefit, and also the people who have '
+                                   'to deal with the waste',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'If more people follow it, the place can be a bit cleaner, and '
+                                   "the waste workers have an easier job. So it's good for "
+                                   'everyone nearby',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：People in the community benefit, and also the people who have '
+                              'to deal with the waste',
+                              '来源或举例：If more people follow it, the place can be a bit cleaner, and '
+                              "the waste workers have an easier job. So it's good for everyone "
+                              'nearby'],
+                'hooks': [],
+                'zh': '正面回答：People in the community benefit, and also the people who have to deal '
+                      'with the waste → 来源或举例：If more people follow it, the place can be a bit '
+                      "cleaner, and the waste workers have an easier job. So it's good for "
+                      'everyone nearby',
+                'en': 'People in the community benefit, and also the people who have to deal with '
+                      'the waste. If more people follow it, the place can be a bit cleaner, and '
+                      "the waste workers have an easier job. So it's good for everyone nearby.",
+                'expandPatterns': None},
                {'cue': 'And explain how you feel about this law',
-                'label': '我的看法',
-                'zhOutline': ['我很支持这类规定', '没有它，美景很容易被方便毁掉'],
-                'hooks': [{'hook': '我很支持这类规定',
-                           'pattern': 'explain',
-                           's1': '规矩看起来烦',
-                           's2': '但能把短视行为拦住'},
-                          {'hook': '没有它，美景很容易被方便毁掉',
-                           'pattern': 'explain',
-                           's1': '登顶那一刻的干净感',
-                           's2': '值得用规则护住'}],
-                'zh': '我很支持这类规定。说白了，规矩看起来烦，比如但能把短视行为拦住。没有它，美景很容易被方便毁掉。说白了，登顶那一刻的干净感，比如值得用规则护住。',
-                'en': 'I strongly support this kind of law. In plain words, rules can feel '
-                      'annoying—for example, but they stop short-sighted behaviour. Without them, '
-                      'beauty is easy to ruin for convenience. In plain words, that clean feeling '
-                      'at the top—for example, is worth protecting with clear rules.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}}]},
- {'id': 7,
+                'label': '观点',
+                'role': '',
+                'lineEn': "I think the rule is useful and necessary, even if it's not always "
+                          'convenient',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I think the rule is useful and necessary, even if it's not "
+                                   'always convenient',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "Sometimes I'm in a hurry and it takes a few extra seconds to "
+                                   "sort things, but I still think it's worth it",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I think the rule is useful and necessary, even if it's not "
+                              'always convenient',
+                              "原因：Sometimes I'm in a hurry and it takes a few extra seconds to "
+                              "sort things, but I still think it's worth it"],
+                'hooks': [],
+                'zh': "正面回答：I think the rule is useful and necessary, even if it's not always "
+                      "convenient → 原因：Sometimes I'm in a hurry and it takes a few extra seconds "
+                      "to sort things, but I still think it's worth it",
+                'en': "I think the rule is useful and necessary, even if it's not always "
+                      "convenient. Sometimes I'm in a hurry and it takes a few extra seconds to "
+                      "sort things, but I still think it's worth it.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It's a waste-sorting rule that already exists, and it asks "
+                            'people to separate rubbish into different bins → 来源或举例：There are '
+                            'usually three bins: one for food waste, one for recyclable things, '
+                            "and one for other waste. So it's simple, but you have to pay "
+                            'attention',
+                    'cue': 'What it is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I first learned about it when I saw the bins in my building, and '
+                            'a notice explained what goes where → 来源或举例：A family member also '
+                            'showed me which bin to use for what. So I picked it up quickly',
+                    'cue': 'How you first learned about it'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：People in the community benefit, and also the people who have to '
+                            'deal with the waste → 来源或举例：If more people follow it, the place can '
+                            "be a bit cleaner, and the waste workers have an easier job. So it's "
+                            'good for everyone nearby',
+                    'cue': 'Who benefits from it'},
+                   {'label': '观点',
+                    'line': "正面回答：I think the rule is useful and necessary, even if it's not "
+                            "always convenient → 原因：Sometimes I'm in a hurry and it takes a few "
+                            "extra seconds to sort things, but I still think it's worth it",
+                    'cue': 'And explain how you feel about this law'}]},
+ {'id': 40,
+  'title': '想颁布的环保法律',
+  'q': 'Describe an environmental law you would like your country to introduce',
+  'cuePoints': ['What law it should be',
+                'Why people should follow the law',
+                'Whether the law will be popular',
+                'And explain how you feel about this law'],
+  'tag': '沿用',
+  'recentCount': 2035,
+  'heatRank': 40,
+  'heatLevel': 'star1',
+  'materialId': 'tianchi',
+  'openingEn': "I'd like to talk about an environmental law I would like to have.",
+  'openingZh': '希望超市不再免费提供很薄塑料袋',
+  'sampleEn': "I'd like to talk about an environmental law I would like to have. It should be a "
+              "rule that large supermarkets don't give out free thin plastic bags. People would "
+              'bring their own bag or buy a stronger reusable one. For example, at the checkout, '
+              "they'd ask if you need a bag, and you'd pay a small fee for a reusable one. People "
+              'should follow it because it could cut down on bags that are used only once and then '
+              "thrown away. It's a small daily change, not a promise to fix all pollution. So "
+              "every time we shop, we'd make a tiny choice that adds up over time. Some people may "
+              'accept it, especially if they already carry a bag, but others may find it '
+              'inconvenient at first. People who plan their shopping might not mind, while those '
+              'who shop on the way home might need time to get used to it. I think we need this '
+              "kind of rule, even though it wouldn't solve everything overnight. It's a simple "
+              "step that's easy to follow, and I'd be glad to see it happen. I think this law is "
+              "useful. It's not always convenient, and some people may find it hard at first, but "
+              'I still think it matters. If more people followed it, things could be a bit better '
+              "organised, though I don't think it would solve everything overnight. Even so, I "
+              "still think we need this kind of rule. That's how I feel about this law.",
+  'sampleZh': '希望超市不再免费提供很薄塑料袋；What law it should be（正面回答 → 来源或举例）；Why people should follow the '
+              'law（正面回答 → 原因）；Whether the law will be popular（正面回答 → 原因或特点）；And explain how you '
+              'feel about this law（正面回答 → '
+              '原因）；精神：觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+  'endingTip': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+  'materialHint': '',
+  'directionId': 'group-J',
+  'directionName': '希望超市不再免费提供很薄塑料袋',
+  'directionGroup': '说理',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-J',
+  'spiritNum': 6,
+  'spiritName': '支持、觉得有必要（只用于法律题）',
+  'spiritNote': '第6类',
+  'spiritZhSteps': ['觉得这条法有用，有必要',
+                    '不是处处方便，开始也可能不习惯，但我仍觉得重要',
+                    '不说能立刻解决所有问题，但会好一点',
+                    '即便如此，还是需要这样的规定'],
+  'spiritEn': "I think this law is useful. It's not always convenient, and some people may find it "
+              'hard at first, but I still think it matters. If more people followed it, things '
+              "could be a bit better organised, though I don't think it would solve everything "
+              "overnight. Even so, I still think we need this kind of rule. That's how I feel "
+              'about this law.',
+  'spiritZh': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+  'spiritItems': [{'id': 'spirit-6', 'zh': '觉得这条法有用，有必要', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不是处处方便，开始也可能不习惯，但我仍觉得重要', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不说能立刻解决所有问题，但会好一点', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '即便如此，还是需要这样的规定', 'en': ''},
+                  {'id': 'spirit-6-en',
+                   'zh': '口说英文',
+                   'en': "I think this law is useful. It's not always convenient, and some people "
+                         'may find it hard at first, but I still think it matters. If more people '
+                         "followed it, things could be a bit better organised, though I don't "
+                         'think it would solve everything overnight. Even so, I still think we '
+                         "need this kind of rule. That's how I feel about this law."}],
+  'gainEn': '',
+  'feelIds': ['spirit-6'],
+  'cueSteps': [{'cue': 'What law it should be',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It should be a rule that large supermarkets don't give out free thin "
+                          'plastic bags. People would bring their own bag or buy a stronger '
+                          'reusable one',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It should be a rule that large supermarkets don't give out "
+                                   'free thin plastic bags. People would bring their own bag or '
+                                   'buy a stronger reusable one',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "For example, at the checkout, they'd ask if you need a bag, "
+                                   "and you'd pay a small fee for a reusable one",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It should be a rule that large supermarkets don't give out "
+                              'free thin plastic bags. People would bring their own bag or buy a '
+                              'stronger reusable one',
+                              "来源或举例：For example, at the checkout, they'd ask if you need a bag, "
+                              "and you'd pay a small fee for a reusable one"],
+                'hooks': [],
+                'zh': "正面回答：It should be a rule that large supermarkets don't give out free thin "
+                      'plastic bags. People would bring their own bag or buy a stronger reusable '
+                      "one → 来源或举例：For example, at the checkout, they'd ask if you need a bag, and "
+                      "you'd pay a small fee for a reusable one",
+                'en': "It should be a rule that large supermarkets don't give out free thin "
+                      'plastic bags. People would bring their own bag or buy a stronger reusable '
+                      "one. For example, at the checkout, they'd ask if you need a bag, and you'd "
+                      'pay a small fee for a reusable one.',
+                'expandPatterns': None},
+               {'cue': 'Why people should follow the law',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'People should follow it because it could cut down on bags that are used '
+                          "only once and then thrown away. It's a small daily change, not a "
+                          'promise to fix all pollution',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'People should follow it because it could cut down on bags that '
+                                   "are used only once and then thrown away. It's a small daily "
+                                   'change, not a promise to fix all pollution',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "So every time we shop, we'd make a tiny choice that adds up "
+                                   'over time',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：People should follow it because it could cut down on bags that '
+                              "are used only once and then thrown away. It's a small daily change, "
+                              'not a promise to fix all pollution',
+                              "原因：So every time we shop, we'd make a tiny choice that adds up over "
+                              'time'],
+                'hooks': [],
+                'zh': '正面回答：People should follow it because it could cut down on bags that are '
+                      "used only once and then thrown away. It's a small daily change, not a "
+                      "promise to fix all pollution → 原因：So every time we shop, we'd make a tiny "
+                      'choice that adds up over time',
+                'en': 'People should follow it because it could cut down on bags that are used '
+                      "only once and then thrown away. It's a small daily change, not a promise to "
+                      "fix all pollution. So every time we shop, we'd make a tiny choice that adds "
+                      'up over time.',
+                'expandPatterns': None},
+               {'cue': 'Whether the law will be popular',
+                'label': '对比或选边',
+                'role': '',
+                'lineEn': 'Some people may accept it, especially if they already carry a bag, but '
+                          'others may find it inconvenient at first',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'Some people may accept it, especially if they already carry a '
+                                   'bag, but others may find it inconvenient at first',
+                             'zh': ''},
+                            {'k': '原因或特点',
+                             'en': 'People who plan their shopping might not mind, while those who '
+                                   'shop on the way home might need time to get used to it',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：Some people may accept it, especially if they already carry a '
+                              'bag, but others may find it inconvenient at first',
+                              '原因或特点：People who plan their shopping might not mind, while those '
+                              'who shop on the way home might need time to get used to it'],
+                'hooks': [],
+                'zh': '正面回答：Some people may accept it, especially if they already carry a bag, but '
+                      'others may find it inconvenient at first → 原因或特点：People who plan their '
+                      'shopping might not mind, while those who shop on the way home might need '
+                      'time to get used to it',
+                'en': 'Some people may accept it, especially if they already carry a bag, but '
+                      'others may find it inconvenient at first. People who plan their shopping '
+                      'might not mind, while those who shop on the way home might need time to get '
+                      'used to it.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about this law',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I think we need this kind of rule, even though it wouldn't solve "
+                          'everything overnight',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I think we need this kind of rule, even though it wouldn't "
+                                   'solve everything overnight',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "It's a simple step that's easy to follow, and I'd be glad to "
+                                   'see it happen',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I think we need this kind of rule, even though it wouldn't "
+                              'solve everything overnight',
+                              "原因：It's a simple step that's easy to follow, and I'd be glad to see "
+                              'it happen'],
+                'hooks': [],
+                'zh': "正面回答：I think we need this kind of rule, even though it wouldn't solve "
+                      "everything overnight → 原因：It's a simple step that's easy to follow, and I'd "
+                      'be glad to see it happen',
+                'en': "I think we need this kind of rule, even though it wouldn't solve everything "
+                      "overnight. It's a simple step that's easy to follow, and I'd be glad to see "
+                      'it happen.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It should be a rule that large supermarkets don't give out free "
+                            'thin plastic bags. People would bring their own bag or buy a stronger '
+                            "reusable one → 来源或举例：For example, at the checkout, they'd ask if you "
+                            "need a bag, and you'd pay a small fee for a reusable one",
+                    'cue': 'What law it should be'},
+                   {'label': '观点',
+                    'line': '正面回答：People should follow it because it could cut down on bags that '
+                            "are used only once and then thrown away. It's a small daily change, "
+                            "not a promise to fix all pollution → 原因：So every time we shop, we'd "
+                            'make a tiny choice that adds up over time',
+                    'cue': 'Why people should follow the law'},
+                   {'label': '对比或选边',
+                    'line': '正面回答：Some people may accept it, especially if they already carry a '
+                            'bag, but others may find it inconvenient at first → 原因或特点：People who '
+                            'plan their shopping might not mind, while those who shop on the way '
+                            'home might need time to get used to it',
+                    'cue': 'Whether the law will be popular'},
+                   {'label': '观点',
+                    'line': "正面回答：I think we need this kind of rule, even though it wouldn't solve "
+                            "everything overnight → 原因：It's a simple step that's easy to follow, "
+                            "and I'd be glad to see it happen",
+                    'cue': 'And explain how you feel about this law'}]},
+ {'id': 41,
   'title': '包含动物的故事或书',
   'q': 'Describe a story/book with animals in it',
   'cuePoints': ['What animals are in it',
                 'What the story/book is about',
                 'Why you read the story/book',
                 'And explain what you think of this story/book'],
-  'tag': '新增',
-  'recentCount': 2324,
-  'heatRank': 7,
-  'heatLevel': 'star2',
-  'openingEn': "I'd like to talk about a children's storybook about a little bear that a friend "
-               'gave me with a gift.',
-  'openingZh': '我想谈一本关于小熊的儿童故事书，朋友送礼时一起给的。',
+  'tag': '沿用',
+  'recentCount': 1980,
+  'heatRank': 41,
+  'heatLevel': 'star1',
   'materialId': 'bear',
-  'materialHint': '本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。',
-  'endingTip': '简单但暖，像有人轻轻说没事的。',
-  'sampleEn': "I'd like to talk about a children's storybook about a little bear that a friend "
-              'gave me with a gift. The main animal is a talking teddy who helps a nervous child '
-              'by teaching slow breathing and saying fears out loud. The pictures are '
-              'simple—brown, soft, almost with a red-ribbon feeling—but the emotions are accurate. '
-              'I often read it before big exams because ten quiet minutes feel lighter than '
-              'scrolling my phone, and the book also reminds me of that friendship. The plot is '
-              'simple, but the feeling is clear: someone is with you when you panic. I think it is '
-              'warm rather than childish, so I still keep it on my desk and sometimes recommend it '
-              'to stressed friends.',
-  'sampleZh': '熊主角童书；陪紧张孩子呼吸、说出害怕；压力大时翻几页。简单但暖。',
-  'applyOutline': [{'label': '什么动物', 'line': '主角是一只会说话的小熊；棕色，软软的，故事里常带着红丝带的感觉'},
-                   {'label': '故事讲什么', 'line': '小熊陪一个紧张的孩子度过难关；教他慢慢呼吸，把害怕说出来'},
-                   {'label': '为什么读', 'line': '好友送礼物时附上这本书；压力大的晚上我会翻几页'},
-                   {'label': '我觉得怎样', 'line': '我觉得它简单但很暖；像有人轻轻拍拍你说没事的'}],
+  'openingEn': "I'd like to talk about a story or a book that has animals in it.",
+  'openingZh': '一本关于狗或猫和主人的故事',
+  'sampleEn': "I'd like to talk about a story or a book that has animals in it. There is a dog in "
+              'it, and the story is about the dog and its owner. The dog is a normal family pet, '
+              'not a hero or anything like that. It just follows the owner around and shares '
+              "everyday moments with them. It's about how the dog and the owner spend ordinary "
+              'days, and how the dog matters to the family. They go for walks, eat together, and '
+              'have small routines at home. The story shows the dog as part of the family, not as '
+              'a science topic. I read it because I like animal stories, and a friend also said it '
+              'was good. I usually enjoy stories with pets, so I picked it up when I saw it. My '
+              "friend's recommendation made me start it sooner. I enjoy it because it is warm and "
+              'easy to follow. The language is simple, and the story moves at a gentle pace. I can '
+              "read it before bed and feel relaxed. I really like it. Whenever I'm there, I feel "
+              "relaxed, and I can forget about my usual stress for a while. I don't have to rush, "
+              'and my mind feels clearer than it does on a normal day. When I leave, I already '
+              "want to go again, because that easy feeling stays with me for a bit. That's why I "
+              "enjoy it, and that's why I'd like to go back.",
+  'sampleZh': '一本关于狗或猫和主人的故事；What animals are in it（正面回答 → 来源或举例）；What the story/book is '
+              'about（正面回答 → 来源或举例）；Why you read the story/book（正面回答 → 原因）；And explain what you '
+              'think of this story/book（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'materialHint': '',
+  'directionId': 'group-I',
+  'directionName': '一本关于狗或猫和主人的故事',
+  'directionGroup': '书影音',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-I',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
+              'go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         "why I enjoy it, and that's why I'd like to go back."}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'What animals are in it',
-                'label': '什么动物',
-                'zhOutline': ['主角是一只会说话的小熊', '棕色，软软的，故事里常带着红丝带的感觉'],
-                'hooks': [{'hook': '主角是一只会说话的小熊',
-                           'pattern': 'explain',
-                           's1': '不是恐怖故事',
-                           's2': '是安慰小孩的温柔角色'},
-                          {'hook': '棕色，软软的，故事里常带着红丝带的感觉',
-                           'pattern': 'explain',
-                           's1': '画面很简单',
-                           's2': '但一看就想抱一下'}],
-                'zh': '主角是一只会说话的小熊。说白了，不是恐怖故事，比如是安慰小孩的温柔角色。棕色，软软的，故事里常带着红丝带的感觉。说白了，画面很简单，比如但一看就想抱一下。',
-                'en': 'The main animal is a talking little bear. In plain words, it is not a scary '
-                      'story—for example, it is a gentle character that comforts a child. It is '
-                      'brown and soft, and in the pictures it often feels like it wears a red '
-                      'ribbon. In plain words, the art is simple—for example, but you immediately '
-                      'want to hug it.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'There is a dog in it, and the story is about the dog and its owner',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'There is a dog in it, and the story is about the dog and its '
+                                   'owner',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'The dog is a normal family pet, not a hero or anything like '
+                                   'that. It just follows the owner around and shares everyday '
+                                   'moments with them',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：There is a dog in it, and the story is about the dog and its '
+                              'owner',
+                              '来源或举例：The dog is a normal family pet, not a hero or anything like '
+                              'that. It just follows the owner around and shares everyday moments '
+                              'with them'],
+                'hooks': [],
+                'zh': '正面回答：There is a dog in it, and the story is about the dog and its owner → '
+                      '来源或举例：The dog is a normal family pet, not a hero or anything like that. It '
+                      'just follows the owner around and shares everyday moments with them',
+                'en': 'There is a dog in it, and the story is about the dog and its owner. The dog '
+                      'is a normal family pet, not a hero or anything like that. It just follows '
+                      'the owner around and shares everyday moments with them.',
+                'expandPatterns': None},
                {'cue': 'What the story/book is about',
-                'label': '故事讲什么',
-                'zhOutline': ['小熊陪一个紧张的孩子度过难关', '教他慢慢呼吸，把害怕说出来'],
-                'hooks': [{'hook': '小熊陪一个紧张的孩子度过难关',
-                           'pattern': 'explain',
-                           's1': '孩子睡不着、心里慌',
-                           's2': '小熊不讲大道理，就陪着'},
-                          {'hook': '教他慢慢呼吸，把害怕说出来',
-                           'pattern': 'explain',
-                           's1': '情节不复杂',
-                           's2': '可是情绪写得很准'}],
-                'zh': '小熊陪一个紧张的孩子度过难关。说白了，孩子睡不着、心里慌，比如小熊不讲大道理，就陪着。教他慢慢呼吸，把害怕说出来。说白了，情节不复杂，比如可是情绪写得很准。',
-                'en': 'The story is about the bear helping a nervous child through a hard time. In '
-                      'plain words, the child cannot sleep and feels panicky—for example, the bear '
-                      'does not lecture, it just stays. It teaches slow breathing and saying fears '
-                      'out loud. In plain words, the plot is simple—for example, but the feelings '
-                      'are accurate.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's about how the dog and the owner spend ordinary days, and how the "
+                          'dog matters to the family',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's about how the dog and the owner spend ordinary days, and "
+                                   'how the dog matters to the family',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'They go for walks, eat together, and have small routines at '
+                                   'home. The story shows the dog as part of the family, not as a '
+                                   'science topic',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's about how the dog and the owner spend ordinary days, and "
+                              'how the dog matters to the family',
+                              '来源或举例：They go for walks, eat together, and have small routines at '
+                              'home. The story shows the dog as part of the family, not as a '
+                              'science topic'],
+                'hooks': [],
+                'zh': "正面回答：It's about how the dog and the owner spend ordinary days, and how the "
+                      'dog matters to the family → 来源或举例：They go for walks, eat together, and have '
+                      'small routines at home. The story shows the dog as part of the family, not '
+                      'as a science topic',
+                'en': "It's about how the dog and the owner spend ordinary days, and how the dog "
+                      'matters to the family. They go for walks, eat together, and have small '
+                      'routines at home. The story shows the dog as part of the family, not as a '
+                      'science topic.',
+                'expandPatterns': None},
                {'cue': 'Why you read the story/book',
-                'label': '为什么读',
-                'zhOutline': ['好友送礼物时附上这本书', '压力大的晚上我会翻几页'],
-                'hooks': [{'hook': '好友送礼物时附上这本书',
-                           'pattern': 'explain',
-                           's1': '和一只小熊玩偶一起',
-                           's2': '所以书对我有纪念意义'},
-                          {'hook': '压力大的晚上我会翻几页',
-                           'pattern': 'explain',
-                           's1': '比刷手机更安静',
-                           's2': '十分钟就能把心放慢'}],
-                'zh': '好友送礼物时附上这本书。说白了，和一只小熊玩偶一起，比如所以书对我有纪念意义。压力大的晚上我会翻几页。说白了，比刷手机更安静，比如十分钟就能把心放慢。',
-                'en': 'I read it because a friend gave it with a gift. In plain words, it came '
-                      'with a stuffed bear—for example, so the book also feels like a memory. On '
-                      'stressed nights I turn a few pages. In plain words, it is quieter than '
-                      'scrolling my phone—for example, ten minutes can slow my heart down.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I read it because I like animal stories, and a friend also said it was '
+                          'good',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I read it because I like animal stories, and a friend also '
+                                   'said it was good',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'I usually enjoy stories with pets, so I picked it up when I '
+                                   "saw it. My friend's recommendation made me start it sooner",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I read it because I like animal stories, and a friend also '
+                              'said it was good',
+                              '原因：I usually enjoy stories with pets, so I picked it up when I saw '
+                              "it. My friend's recommendation made me start it sooner"],
+                'hooks': [],
+                'zh': '正面回答：I read it because I like animal stories, and a friend also said it was '
+                      'good → 原因：I usually enjoy stories with pets, so I picked it up when I saw '
+                      "it. My friend's recommendation made me start it sooner",
+                'en': 'I read it because I like animal stories, and a friend also said it was '
+                      'good. I usually enjoy stories with pets, so I picked it up when I saw it. '
+                      "My friend's recommendation made me start it sooner.",
+                'expandPatterns': None},
                {'cue': 'And explain what you think of this story/book',
-                'label': '我觉得怎样',
-                'zhOutline': ['我觉得它简单但很暖', '像有人轻轻拍拍你说没事的'],
-                'hooks': [{'hook': '我觉得它简单但很暖', 'pattern': 'explain', 's1': '不靠刺激情节', 's2': '靠陪伴感'},
-                          {'hook': '像有人轻轻拍拍你说没事的',
-                           'pattern': 'explain',
-                           's1': '所以我仍会重读',
-                           's2': '也愿意推荐给紧张的朋友'}],
-                'zh': '我觉得它简单但很暖。说白了，不靠刺激情节，比如靠陪伴感。像有人轻轻拍拍你说没事的。说白了，所以我仍会重读，比如也愿意推荐给紧张的朋友。',
-                'en': 'I think it is simple but warm. In plain words, it does not rely on exciting '
-                      'plot twists—for example, it relies on company. It feels like someone gently '
-                      'tapping your shoulder and saying you will be fine. In plain words, that is '
-                      'why I still reread it—for example, and why I recommend it to nervous '
-                      'friends.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}}]},
- {'id': 8,
-  'title': '很久没收到回复的信息',
-  'q': 'Describe a time when you sent a message or an email to someone but received no reply for a '
-       'long time',
-  'cuePoints': ['Who you sent it to',
-                'What the message/email was about',
-                'Whether you finally received the reply',
-                'And explain how you felt about the experience'],
-  'tag': '新增',
-  'recentCount': 2093,
-  'heatRank': 8,
-  'heatLevel': 'star2',
-  'openingEn': 'I once sent a long message to my friend Yumeng and then received no reply for a '
-               'long time.',
-  'openingZh': '我曾给朋友雨萌发了一条很长的消息，却很久没收到回复。',
-  'materialId': 'yumeng',
-  'materialHint': '本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。',
-  'endingTip': '先急后懂：她忙完后当面说透，更显认真。',
-  'sampleEn': 'I once sent a long message to my friend Yumeng and then received no reply for a '
-              "long time. It was about whether I should do a master's or start working, so every "
-              'hour of silence felt heavy and I kept refreshing my phone. She normally replies '
-              'fast, which made the wait worse and made me invent bad stories in my head. Finally '
-              'she explained she had been buried in her own application documents, not ignoring me '
-              'on purpose. She also asked me to walk and talk on campus so we could go through it '
-              'properly. I felt hurt at first, then relieved, because she chose to respond '
-              'carefully instead of sending a rushed line. That experience taught me not to read '
-              'the worst story into a delay.',
-  'sampleZh': '给雨萌发读硕纠结长消息却久等；她因申请忙迟回，后约见面说透。先急后理解。',
-  'applyOutline': [{'label': '发给谁', 'line': '我发给雨萌，从小一起长大的朋友；平时她回消息通常很快'},
-                   {'label': '信息说什么', 'line': '内容是我卡在读硕还是工作；写得很长，把自己的担心都摊开了'},
-                   {'label': '后来有没有回', 'line': '后来她回了，解释那段时间申请材料特别忙；还约我见面把话说清楚'},
-                   {'label': '感受', 'line': '等待时又急又委屈；弄清原因后能理解，也更珍惜她认真回应的方式'}],
-  'cueSteps': [{'cue': 'Who you sent it to',
-                'label': '发给谁',
-                'zhOutline': ['我发给雨萌，从小一起长大的朋友', '平时她回消息通常很快'],
-                'hooks': [{'hook': '我发给雨萌，从小一起长大的朋友',
-                           'pattern': 'explain',
-                           's1': '大事我习惯先找她',
-                           's2': '所以那条信息对我很重要'},
-                          {'hook': '平时她回消息通常很快',
-                           'pattern': 'explain',
-                           's1': '这次却迟了很久',
-                           's2': '反差让我更慌'}],
-                'zh': '我发给雨萌，从小一起长大的朋友。说白了，大事我习惯先找她，比如所以那条信息对我很重要。平时她回消息通常很快。说白了，这次却迟了很久，比如反差让我更慌。',
-                'en': 'I sent it to Yumeng, a friend I grew up with. In plain words, I usually go '
-                      'to her first when something big happens—for example, so that message '
-                      'mattered to me. She normally replies quickly. In plain words, this time she '
-                      'was much later—for example, the contrast made me more anxious.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'What the message/email was about',
-                'label': '信息说什么',
-                'zhOutline': ['内容是我卡在读硕还是工作', '写得很长，把自己的担心都摊开了'],
-                'hooks': [{'hook': '内容是我卡在读硕还是工作',
-                           'pattern': 'explain',
-                           's1': '不是闲聊',
-                           's2': '是想听一句靠谱的话'},
-                          {'hook': '写得很长，把自己的担心都摊开了',
-                           'pattern': 'explain',
-                           's1': '发完就一直刷新',
-                           's2': '越等越觉得自己是不是太矫情'}],
-                'zh': '内容是我卡在读硕还是工作。说白了，不是闲聊，比如是想听一句靠谱的话。写得很长，把自己的担心都摊开了。说白了，发完就一直刷新，比如越等越觉得自己是不是太矫情。',
-                'en': "The message was about being stuck between a master's and a job. In plain "
-                      'words, it was not casual chat—for example, I wanted one solid piece of '
-                      'advice. I wrote a long note and laid out all my worries. In plain words, '
-                      'after sending it I kept refreshing—for example, the longer I waited the '
-                      'more I doubted myself.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'Whether you finally received the reply',
-                'label': '后来有没有回',
-                'zhOutline': ['后来她回了，解释那段时间申请材料特别忙', '还约我见面把话说清楚'],
-                'hooks': [{'hook': '后来她回了，解释那段时间申请材料特别忙',
-                           'pattern': 'explain',
-                           's1': '不是故意已读不回',
-                           's2': '只是手头事堆满了'},
-                          {'hook': '还约我见面把话说清楚',
-                           'pattern': 'explain',
-                           's1': '校园边走边听',
-                           's2': '比线上几句更安心'}],
-                'zh': '后来她回了，解释那段时间申请材料特别忙。说白了，不是故意已读不回，比如只是手头事堆满了。还约我见面把话说清楚。说白了，校园边走边听，比如比线上几句更安心。',
-                'en': 'She did reply later and explained she had been buried in application '
-                      'documents. In plain words, it was not intentional silence—for example, her '
-                      'hands were simply full. She also asked to meet and talk it through. In '
-                      'plain words, we walked on campus—for example, that felt safer than a few '
-                      'lines online.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'And explain how you felt about the experience',
-                'label': '感受',
-                'zhOutline': ['等待时又急又委屈', '弄清原因后能理解，也更珍惜她认真回应的方式'],
-                'hooks': [{'hook': '等待时又急又委屈',
-                           'pattern': 'explain',
-                           's1': '大事没回音特别空',
-                           's2': '会胡思乱想'},
-                          {'hook': '弄清原因后能理解，也更珍惜她认真回应的方式',
-                           'pattern': 'explain',
-                           's1': '她宁可见面说透',
-                           's2': '也不敷衍两句'}],
-                'zh': '等待时又急又委屈。说白了，大事没回音特别空，比如会胡思乱想。弄清原因后能理解，也更珍惜她认真回应的方式。说白了，她宁可见面说透，比如也不敷衍两句。',
-                'en': 'While waiting I felt anxious and a bit hurt. In plain words, silence on a '
-                      'big topic feels empty—for example, your mind invents stories. After I '
-                      'understood why, I could accept it, and I valued how carefully she replied. '
-                      'In plain words, she would rather meet and talk it through—for example, than '
-                      'send two casual lines.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}}]},
- {'id': 9,
-  'title': '名人出演的广告',
-  'q': 'Describe an advertisement with a famous person in it',
-  'cuePoints': ['Who the person is',
-                'Where you can see it',
-                'What the advertisement is about',
-                'And explain how you feel about the advertisement'],
-  'tag': '新增',
-  'recentCount': 1883,
-  'heatRank': 9,
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I enjoy it because it is warm and easy to follow',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I enjoy it because it is warm and easy to follow',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'The language is simple, and the story moves at a gentle pace. '
+                                   'I can read it before bed and feel relaxed',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I enjoy it because it is warm and easy to follow',
+                              '原因：The language is simple, and the story moves at a gentle pace. I '
+                              'can read it before bed and feel relaxed'],
+                'hooks': [],
+                'zh': '正面回答：I enjoy it because it is warm and easy to follow → 原因：The language is '
+                      'simple, and the story moves at a gentle pace. I can read it before bed and '
+                      'feel relaxed',
+                'en': 'I enjoy it because it is warm and easy to follow. The language is simple, '
+                      'and the story moves at a gentle pace. I can read it before bed and feel '
+                      'relaxed.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：There is a dog in it, and the story is about the dog and its '
+                            'owner → 来源或举例：The dog is a normal family pet, not a hero or anything '
+                            'like that. It just follows the owner around and shares everyday '
+                            'moments with them',
+                    'cue': 'What animals are in it'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：It's about how the dog and the owner spend ordinary days, and "
+                            'how the dog matters to the family → 来源或举例：They go for walks, eat '
+                            'together, and have small routines at home. The story shows the dog as '
+                            'part of the family, not as a science topic',
+                    'cue': 'What the story/book is about'},
+                   {'label': '观点',
+                    'line': '正面回答：I read it because I like animal stories, and a friend also said '
+                            'it was good → 原因：I usually enjoy stories with pets, so I picked it up '
+                            "when I saw it. My friend's recommendation made me start it sooner",
+                    'cue': 'Why you read the story/book'},
+                   {'label': '喜好',
+                    'line': '正面回答：I enjoy it because it is warm and easy to follow → 原因：The '
+                            'language is simple, and the story moves at a gentle pace. I can read '
+                            'it before bed and feel relaxed',
+                    'cue': 'And explain what you think of this story/book'}]},
+ {'id': 42,
+  'title': '喜欢拜访但不想住的家',
+  'q': 'Describe a home that you like to visit but do not want to live in',
+  'cuePoints': ['Where it is',
+                'What it is like',
+                'Why you like to visit it',
+                'And explain why you would not like to live there'],
+  'tag': '沿用',
+  'recentCount': 1925,
+  'heatRank': 42,
   'heatLevel': 'star1',
-  'openingEn': 'The advertisement that sticks in my mind stars table tennis player Sun Yingsha '
-               'promoting a sports drink.',
-  'openingZh': '我印象最深的广告，是孙颖莎代言的运动饮料。',
-  'materialId': 'sun',
-  'materialHint': '本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。',
-  'endingTip': '自然有活力，看完更想动一动。',
-  'sampleEn': 'The advertisement that sticks in my mind stars table tennis player Sun Yingsha '
-              'promoting a sports drink. After the Olympics she became extremely familiar in '
-              'China, so the brand borrows that warm recognition. You can see the ad on subway '
-              'screens, short-video apps, and even chat sticker packs, not only once on TV. In the '
-              'commercial she finishes a training rally, smiles with her dimples, and drinks the '
-              'product to show energy and recovery. It does not oversell magic technology; it '
-              'feels like a simple refill after you sweat. I like it because it feels natural '
-              'rather than fake, and after watching it I want to exercise a little, not only to '
-              'buy a bottle. That is why this celebrity ad stayed in my mind longer than most '
-              'commercials.',
-  'sampleZh': '孙颖莎运动饮料广告见于地铁与短视频；训练后带酒窝笑容喝一口。自然不假，看完更想运动。',
-  'applyOutline': [{'label': '是谁', 'line': '广告里的人是乒乓球运动员孙颖莎；奥运后在国内特别有热度'},
-                   {'label': '在哪看到', 'line': '地铁屏、短视频、朋友圈贴纸里都有；不是只在电视正片里出现一次'},
-                   {'label': '广告讲什么', 'line': '她代言一款运动饮料；训练后微笑喝一口，强调活力和恢复'},
-                   {'label': '我的感受', 'line': '我觉得它自然，不假；看完我会更想动一动，而不是只想买'}],
-  'cueSteps': [{'cue': 'Who the person is',
-                'label': '是谁',
-                'zhOutline': ['广告里的人是乒乓球运动员孙颖莎', '奥运后在国内特别有热度'],
-                'hooks': [{'hook': '广告里的人是乒乓球运动员孙颖莎',
-                           'pattern': 'explain',
-                           's1': '很多人认得她的酒窝笑容',
-                           's2': '不只是球迷才知道'},
-                          {'hook': '奥运后在国内特别有热度',
-                           'pattern': 'explain',
-                           's1': '混双夺金印象深',
-                           's2': '品牌也爱借这份熟悉感'}],
-                'zh': '广告里的人是乒乓球运动员孙颖莎。说白了，很多人认得她的酒窝笑容，比如不只是球迷才知道。奥运后在国内特别有热度。说白了，混双夺金印象深，比如品牌也爱借这份熟悉感。',
-                'en': 'The person in the ad is table tennis player Sun Yingsha. In plain words, '
-                      'many people know her dimple smile—for example, not only sports fans. After '
-                      'the Olympics she became especially popular in China. In plain words, the '
-                      "mixed-doubles gold stuck in people's minds—for example, brands like that "
-                      'familiar warmth.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'Where you can see it',
-                'label': '在哪看到',
-                'zhOutline': ['地铁屏、短视频、朋友圈贴纸里都有', '不是只在电视正片里出现一次'],
-                'hooks': [{'hook': '地铁屏、短视频、朋友圈贴纸里都有',
-                           'pattern': 'explain',
-                           's1': '通勤时一抬头就看见',
-                           's2': '刷手机也会反复碰到'},
-                          {'hook': '不是只在电视正片里出现一次',
-                           'pattern': 'explain',
-                           's1': '传播很碎、很密',
-                           's2': '所以印象反而深'}],
-                'zh': '地铁屏、短视频、朋友圈贴纸里都有。说白了，通勤时一抬头就看见，比如刷手机也会反复碰到。不是只在电视正片里出现一次。说白了，传播很碎、很密，比如所以印象反而深。',
-                'en': 'You can see it on subway screens, short-video apps, and even sticker packs '
-                      'in chats. In plain words, you look up on the commute and there it is—for '
-                      'example, scrolling your phone you hit it again. It is not a one-time TV '
-                      'spot. In plain words, the spread is small pieces everywhere—for example, '
-                      'that is why it sticks.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'What the advertisement is about',
-                'label': '广告讲什么',
-                'zhOutline': ['她代言一款运动饮料', '训练后微笑喝一口，强调活力和恢复'],
-                'hooks': [{'hook': '她代言一款运动饮料',
-                           'pattern': 'explain',
-                           's1': '画面不复杂',
-                           's2': '就是训练感+笑容'},
-                          {'hook': '训练后微笑喝一口，强调活力和恢复',
-                           'pattern': 'explain',
-                           's1': '不硬吹黑科技',
-                           's2': '更像“出完汗可以补一下”'}],
-                'zh': '她代言一款运动饮料。说白了，画面不复杂，比如就是训练感+笑容。训练后微笑喝一口，强调活力和恢复。说白了，不硬吹黑科技，比如更像“出完汗可以补一下”。',
-                'en': 'She promotes a sports drink. In plain words, the images are simple—for '
-                      'example, training energy plus her smile. After a rally she drinks with a '
-                      'smile, stressing energy and recovery. In plain words, it does not oversell '
-                      'magic tech—for example, it feels like “after you sweat, you can refill a '
-                      'bit.”',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'And explain how you feel about the advertisement',
-                'label': '我的感受',
-                'zhOutline': ['我觉得它自然，不假', '看完我会更想动一动，而不是只想买'],
-                'hooks': [{'hook': '我觉得它自然，不假',
-                           'pattern': 'explain',
-                           's1': '人和产品贴合',
-                           's2': '酒窝笑容也让人放松'},
-                          {'hook': '看完我会更想动一动，而不是只想买',
-                           'pattern': 'explain',
-                           's1': '广告有时烦人',
-                           's2': '这条至少传递了活力'}],
-                'zh': '我觉得它自然，不假。说白了，人和产品贴合，比如酒窝笑容也让人放松。看完我会更想动一动，而不是只想买。说白了，广告有时烦人，比如这条至少传递了活力。',
-                'en': 'I feel the ad is natural, not fake. In plain words, the person fits the '
-                      'product—for example, the dimple smile also relaxes people. After watching '
-                      'it I want to move more, not only buy. In plain words, ads are often '
-                      'annoying—for example, this one at least passes on energy.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}}]},
- {'id': 10,
-  'title': '拥有成功商业的人',
-  'q': 'Describe a person you know who has a successful business',
-  'cuePoints': ['Who this person is',
-                'How you got to know him/her',
-                'Why and how he/she started the business',
-                'What business he/she does',
-                'And explain why you think the business is successful'],
-  'tag': '新增',
-  'recentCount': 1869,
-  'heatRank': 10,
-  'heatLevel': 'star1',
-  'openingEn': "I'd like to talk about my aunt, who runs a small but steady gift boutique.",
-  'openingZh': '我想说的是姨妈：她开了一家不大但很稳的精品礼品店。',
-  'materialId': 'bear',
-  'materialIds': ['bear', 'basketball'],
-  'materialHint': '本题按题卡小问编写，直接背 cueSteps；不套用旧九套故事。',
-  'openingById': {'bear': {'en': 'The successful business owner I know best is my aunt, who runs a '
-                                 'small boutique that sells carefully chosen soft toys and gifts.',
-                           'zh': '我最熟悉的成功生意人是姨妈，她经营一家精选毛绒玩具与礼品的小店。'},
-                  'basketball': {'en': 'The successful business owner I know best is my uncle, who '
-                                       'runs a compact sports shop that sells quality balls and '
-                                       'training gear.',
-                                 'zh': '我最熟悉的成功生意人是叔叔，他经营一家卖优质球类与训练装备的小体育店。'}},
-  'endingTip': '小店靠懂情绪和回头客，也算真成功。',
-  'sampleEn': "I'd like to talk about my aunt, who runs a small but steady gift boutique. I have "
-              'known her all my life as a relative, but I really understood her work when I helped '
-              'unpack and display stock in the holidays. She started the shop because she felt '
-              'many people only buy expensive gifts and ignore whether the gift comforts someone. '
-              'Now she sells soft comforting gifts, especially little bears that sell well in exam '
-              'season, and she asks about occasion and budget before recommending anything. '
-              'Customers feel respected, so they come back. I call the business successful because '
-              'regulars return and trust her taste. It shows a small shop can grow on patience and '
-              'understanding, not only on size or loud discounts.',
-  'sampleZh': '姨妈开精品礼品店；假期帮拆货才懂她有多细。主打安慰型礼物，考试季小熊好卖；靠耐心和回头客算成功。',
-  'sampleEnById': {'bear': 'The successful business owner I know best is my aunt, who runs a small '
-                           'boutique that sells carefully chosen soft toys and gifts. I got to '
-                           'know the shop simply because she is family, and I often helped her '
-                           'unpack boxes during school holidays. She started the business after '
-                           'noticing how many young people wanted comforting gifts during '
-                           'stressful exam seasons. Her best-selling item is a stuffed teddy bear '
-                           'from Jellycat: small and brown, with very soft fur and a red ribbon '
-                           'around its neck. Customers tell her that before the college entrance '
-                           'exam they feel calmer when they hold it, and that it really feels like '
-                           'an old friend, which creates loyal repeat buyers. I think the business '
-                           'is successful because she understands emotion, not only price: the '
-                           'shop is tidy, advice is patient, and people leave smiling with a gift '
-                           'that actually matters. That mix of warmth and professionalism keeps '
-                           'the boutique busy every weekend.',
-                   'basketball': 'The successful business owner I know best is my uncle, who runs '
-                                 'a compact sports shop that sells quality balls and training '
-                                 'gear. I got to know the place because he is family, and I used '
-                                 'to sweep the floor there after school. He started the business '
-                                 'when he saw students nearby needing a healthy way to release '
-                                 'pressure. His signature product is a solid orange basketball '
-                                 'with a nice grip, similar to the one my father gave me years '
-                                 'ago. Many customers say that before the college entrance exam '
-                                 'they shot some hoops and felt calmer and their minds became much '
-                                 'clearer, so the ball feels like an old friend. I think the '
-                                 'business succeeds because he recommends gear patiently, prices '
-                                 'fairly, and builds a community of regular players who keep '
-                                 'coming back. Weekend evenings the shop is always lively with '
-                                 'people comparing bounce and grip.'},
-  'sampleZhById': {'bear': '姨妈开礼品店主打Jellycat小熊，高考季安慰属性带来回头客，生意成功。',
-                   'basketball': '叔叔开体育店主打手感好的篮球，学生投篮减压成回头客，生意成功。'},
-  'applyOutline': [{'label': '是谁', 'line': '我想说的是我姨妈；亲戚里做事最稳的一个'},
-                   {'label': '怎么认识', 'line': '她是亲戚，我从小看着她忙碌；真正了解是假期帮她拆货摆架之后'},
-                   {'label': '为何/如何开店', 'line': '她觉得很多人送礼只看贵，不看是否安慰到人；于是租了个不大的铺面，先从选品和陈列做起'},
-                   {'label': '做什么生意', 'line': '店主打软萌、能安慰人的小礼物；尤其是考试季卖得好的小熊一类'},
-                   {'label': '为何算成功', 'line': '我觉得成功在于懂情绪、服务耐心、回头客稳；小店也能靠信任活得好'}],
-  'materialOptions': ['bear', 'basketball'],
-  'cueSteps': [{'cue': 'Who this person is',
-                'label': '是谁',
-                'zhOutline': ['我想说的是我姨妈', '亲戚里做事最稳的一个'],
-                'hooks': [{'hook': '我想说的是我姨妈',
-                           'pattern': 'explain',
-                           's1': '不是网红老板',
-                           's2': '就是身边一个把小店做踏实的人'},
-                          {'hook': '亲戚里做事最稳的一个',
-                           'pattern': 'explain',
-                           's1': '不爱吹牛',
-                           's2': '但事情一件件落地'}],
-                'zh': '我想说的是我姨妈。说白了，不是网红老板，比如就是身边一个把小店做踏实的人。亲戚里做事最稳的一个。说白了，不爱吹牛，比如但事情一件件落地。',
-                'en': 'The person is my aunt. In plain words, she is not an internet-famous '
-                      'boss—for example, she is someone nearby who runs a small shop steadily. She '
-                      'is one of the steadiest people in the family. In plain words, she does not '
-                      'boast—for example, she just gets things done one by one.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'How you got to know him/her',
-                'label': '怎么认识',
-                'zhOutline': ['她是亲戚，我从小看着她忙碌', '真正了解是假期帮她拆货摆架之后'],
-                'hooks': [{'hook': '她是亲戚，我从小看着她忙碌',
-                           'pattern': 'explain',
-                           's1': '过年送礼常经过她的店',
-                           's2': '大家会夸她会挑东西'},
-                          {'hook': '真正了解是假期帮她拆货摆架之后',
-                           'pattern': 'explain',
-                           's1': '才看见日常有多细',
-                           's2': '不是只会微笑收钱'}],
-                'zh': '她是亲戚，我从小看着她忙碌。说白了，过年送礼常经过她的店，比如大家会夸她会挑东西。真正了解是假期帮她拆货摆架之后。说白了，才看见日常有多细，比如不是只会微笑收钱。',
-                'en': 'She is a relative, and I watched her busy from childhood. In plain words, '
-                      'we often passed her shop when buying festival gifts—for example, people '
-                      'praised her eye for presents. I really understood her work after helping '
-                      'unpack and display stock in the holidays. In plain words, that is when I '
-                      'saw how careful the daily work is—for example, it is not only smiling at '
-                      'the till.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'Why and how he/she started the business',
-                'label': '为何/如何开店',
-                'zhOutline': ['她觉得很多人送礼只看贵，不看是否安慰到人', '于是租了个不大的铺面，先从选品和陈列做起'],
-                'hooks': [{'hook': '她觉得很多人送礼只看贵，不看是否安慰到人',
-                           'pattern': 'explain',
-                           's1': '考试季尤其明显',
-                           's2': '她想做「买得安心、送得出手」的小店'},
-                          {'hook': '于是租了个不大的铺面，先从选品和陈列做起',
-                           'pattern': 'explain',
-                           's1': '自己进货、自己摆',
-                           's2': '假期亲戚帮忙，慢慢攒回头客'}],
-                'zh': '她觉得很多人送礼只看贵，不看是否安慰到人。说白了，考试季尤其明显，比如她想做「买得安心、送得出手」的小店。于是租了个不大的铺面，先从选品和陈列做起。说白了，自己进货、自己摆，比如假期亲戚帮忙，慢慢攒回头客。',
-                'en': 'She felt many people only buy expensive gifts and ignore whether the gift '
-                      'really comforts someone. In plain words, that is obvious in exam season—for '
-                      'example, she wanted a shop where buying feels safe and gifting feels right. '
-                      'So she rented a small unit and started with stock and display. In plain '
-                      'words, she sourced and arranged things herself—for example, relatives '
-                      'helped in holidays while she slowly built regulars.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'What business he/she does',
-                'label': '做什么生意',
-                'zhOutline': ['店主打软萌、能安慰人的小礼物', '尤其是考试季卖得好的小熊一类'],
-                'hooks': [{'hook': '店主打软萌、能安慰人的小礼物',
-                           'pattern': 'explain',
-                           's1': '货不在多，在选得准',
-                           's2': '会问场合和预算再推荐'},
-                          {'hook': '尤其是考试季卖得好的小熊一类',
-                           'pattern': 'explain',
-                           's1': '客人常说抱着心定一点',
-                           's2': '回头客就这样来了'}],
-                'zh': '店主打软萌、能安慰人的小礼物。说白了，货不在多，在选得准，比如会问场合和预算再推荐。尤其是考试季卖得好的小熊一类。说白了，客人常说抱着心定一点，比如回头客就这样来了。',
-                'en': 'The shop focuses on soft, comforting little gifts. In plain words, stock is '
-                      'not about quantity but careful choosing—for example, she asks about '
-                      'occasion and budget before recommending. Soft bears sell especially well in '
-                      'exam season. In plain words, customers say holding one settles them—for '
-                      'example, that is how regulars return.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}},
-               {'cue': 'And explain why you think the business is successful',
-                'label': '为何算成功',
-                'zhOutline': ['我觉得成功在于懂情绪、服务耐心、回头客稳', '小店也能靠信任活得好'],
-                'hooks': [{'hook': '我觉得成功在于懂情绪、服务耐心、回头客稳',
-                           'pattern': 'explain',
-                           's1': '不靠喊打折砸人',
-                           's2': '靠客人愿意再来'},
-                          {'hook': '小店也能靠信任活得好',
-                           'pattern': 'explain',
-                           's1': '假期看着流水和熟客名字',
-                           's2': '我会觉得这份生意很踏实'}],
-                'zh': '我觉得成功在于懂情绪、服务耐心、回头客稳。说白了，不靠喊打折砸人，比如靠客人愿意再来。小店也能靠信任活得好。说白了，假期看着流水和熟客名字，比如我会觉得这份生意很踏实。',
-                'en': 'I think the business is successful because she understands emotions, serves '
-                      'patiently, and keeps regulars. In plain words, she does not only shout '
-                      'discounts—for example, people come back because they trust her. A small '
-                      'shop can still do well on trust. In plain words, in the holidays I see '
-                      'steady sales and familiar names—for example, the business feels solid.',
-                'expandPatterns': {'explain': {'id': 'explain',
-                                               'slogan': '说白了 → 比如',
-                                               'q1': '说白了？',
-                                               'q2': '比如？'}}}]},
- {'id': 11,
+  'materialId': 'tianchi',
+  'openingEn': "I'd like to talk about a home I like to visit but would not like to live in.",
+  'openingZh': '朋友的家：暖和好去，但地方小、离课远',
+  'sampleEn': "I'd like to talk about a home I like to visit but would not like to live in. It's "
+              "her home, not far from a busy street, in a rented flat near some shops, but it's a "
+              'bit far from my classes. I usually get there by bus, and the ride takes about half '
+              "an hour because traffic is often slow. It's warm, but quite small, and she often "
+              'has craft materials on the table. When I walk in, I often see paper, glue and bits '
+              "of cloth spread out, because she's usually making something. I like to visit "
+              'because it feels warm, and she is often making something by hand, so a short visit '
+              'is pleasant. I enjoy watching her work on a small project, and we chat while she '
+              "cuts and glues things. I wouldn't like to live there because it's small, noisy at "
+              'night, and far from my classes. The flat is too cramped for daily life, traffic and '
+              "neighbours keep me awake, and the long trip would make daily study hard. I wouldn't "
+              "like to live there because it doesn't feel comfortable for daily life. A short "
+              "visit is fine, but if I stayed there, I don't think I could really relax or get "
+              "things done in my own way. I'd keep feeling it wasn't quite right for me, even "
+              "after a few days. That's why I like to visit, but I wouldn't like to live there.",
+  'sampleZh': '朋友的家：暖和好去，但地方小、离课远；Where it is（正面回答 → 来源或举例）；What it is like（正面回答 → 来源或举例）；Why you '
+              'like to visit it（正面回答 → 原因）；And explain why you would not like to live there（正面回答 → '
+              '原因）；精神：不想住，因为不适合日常；短住可以，长住就放松不了，也难按自己的方式做事；住几天也会一直觉得不对劲；所以我喜欢去，但不想住',
+  'endingTip': '不想住，因为不适合日常；短住可以，长住就放松不了，也难按自己的方式做事；住几天也会一直觉得不对劲；所以我喜欢去，但不想住',
+  'materialHint': '',
+  'directionId': 'group-A',
+  'directionName': '朋友的家：暖和好去，但地方小、离课远',
+  'directionGroup': '会动手的朋友',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-A',
+  'spiritNum': 4,
+  'spiritName': '着急、卡住、无奈',
+  'spiritNote': '第4类',
+  'spiritZhSteps': ['不想住，因为不适合日常', '短住可以，长住就放松不了，也难按自己的方式做事', '住几天也会一直觉得不对劲', '所以我喜欢去，但不想住'],
+  'spiritEn': "I wouldn't like to live there because it doesn't feel comfortable for daily life. A "
+              "short visit is fine, but if I stayed there, I don't think I could really relax or "
+              "get things done in my own way. I'd keep feeling it wasn't quite right for me, even "
+              "after a few days. That's why I like to visit, but I wouldn't like to live there.",
+  'spiritZh': '不想住，因为不适合日常；短住可以，长住就放松不了，也难按自己的方式做事；住几天也会一直觉得不对劲；所以我喜欢去，但不想住',
+  'spiritItems': [{'id': 'spirit-4', 'zh': '不想住，因为不适合日常', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '短住可以，长住就放松不了，也难按自己的方式做事', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '住几天也会一直觉得不对劲', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '所以我喜欢去，但不想住', 'en': ''},
+                  {'id': 'spirit-4-en',
+                   'zh': '口说英文',
+                   'en': "I wouldn't like to live there because it doesn't feel comfortable for "
+                         "daily life. A short visit is fine, but if I stayed there, I don't think "
+                         "I could really relax or get things done in my own way. I'd keep feeling "
+                         "it wasn't quite right for me, even after a few days. That's why I like "
+                         "to visit, but I wouldn't like to live there."}],
+  'gainEn': '',
+  'feelIds': ['spirit-4'],
+  'cueSteps': [{'cue': 'Where it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's her home, not far from a busy street, in a rented flat near some "
+                          "shops, but it's a bit far from my classes",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's her home, not far from a busy street, in a rented flat "
+                                   "near some shops, but it's a bit far from my classes",
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I usually get there by bus, and the ride takes about half an '
+                                   'hour because traffic is often slow',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's her home, not far from a busy street, in a rented flat "
+                              "near some shops, but it's a bit far from my classes",
+                              '来源或举例：I usually get there by bus, and the ride takes about half an '
+                              'hour because traffic is often slow'],
+                'hooks': [],
+                'zh': "正面回答：It's her home, not far from a busy street, in a rented flat near some "
+                      "shops, but it's a bit far from my classes → 来源或举例：I usually get there by "
+                      'bus, and the ride takes about half an hour because traffic is often slow',
+                'en': "It's her home, not far from a busy street, in a rented flat near some "
+                      "shops, but it's a bit far from my classes. I usually get there by bus, and "
+                      'the ride takes about half an hour because traffic is often slow.',
+                'expandPatterns': None},
+               {'cue': 'What it is like',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's warm, but quite small, and she often has craft materials on the "
+                          'table',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's warm, but quite small, and she often has craft materials "
+                                   'on the table',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'When I walk in, I often see paper, glue and bits of cloth '
+                                   "spread out, because she's usually making something",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's warm, but quite small, and she often has craft materials "
+                              'on the table',
+                              '来源或举例：When I walk in, I often see paper, glue and bits of cloth '
+                              "spread out, because she's usually making something"],
+                'hooks': [],
+                'zh': "正面回答：It's warm, but quite small, and she often has craft materials on the "
+                      'table → 来源或举例：When I walk in, I often see paper, glue and bits of cloth '
+                      "spread out, because she's usually making something",
+                'en': "It's warm, but quite small, and she often has craft materials on the table. "
+                      'When I walk in, I often see paper, glue and bits of cloth spread out, '
+                      "because she's usually making something.",
+                'expandPatterns': None},
+               {'cue': 'Why you like to visit it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I like to visit because it feels warm, and she is often making '
+                          'something by hand, so a short visit is pleasant',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I like to visit because it feels warm, and she is often making '
+                                   'something by hand, so a short visit is pleasant',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'I enjoy watching her work on a small project, and we chat '
+                                   'while she cuts and glues things',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I like to visit because it feels warm, and she is often making '
+                              'something by hand, so a short visit is pleasant',
+                              '原因：I enjoy watching her work on a small project, and we chat while '
+                              'she cuts and glues things'],
+                'hooks': [],
+                'zh': '正面回答：I like to visit because it feels warm, and she is often making '
+                      'something by hand, so a short visit is pleasant → 原因：I enjoy watching her '
+                      'work on a small project, and we chat while she cuts and glues things',
+                'en': 'I like to visit because it feels warm, and she is often making something by '
+                      'hand, so a short visit is pleasant. I enjoy watching her work on a small '
+                      'project, and we chat while she cuts and glues things.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you would not like to live there',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I wouldn't like to live there because it's small, noisy at night, and "
+                          'far from my classes',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I wouldn't like to live there because it's small, noisy at "
+                                   'night, and far from my classes',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'The flat is too cramped for daily life, traffic and neighbours '
+                                   'keep me awake, and the long trip would make daily study hard',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I wouldn't like to live there because it's small, noisy at "
+                              'night, and far from my classes',
+                              '原因：The flat is too cramped for daily life, traffic and neighbours '
+                              'keep me awake, and the long trip would make daily study hard'],
+                'hooks': [],
+                'zh': "正面回答：I wouldn't like to live there because it's small, noisy at night, and "
+                      'far from my classes → 原因：The flat is too cramped for daily life, traffic '
+                      'and neighbours keep me awake, and the long trip would make daily study hard',
+                'en': "I wouldn't like to live there because it's small, noisy at night, and far "
+                      'from my classes. The flat is too cramped for daily life, traffic and '
+                      'neighbours keep me awake, and the long trip would make daily study hard.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It's her home, not far from a busy street, in a rented flat near "
+                            "some shops, but it's a bit far from my classes → 来源或举例：I usually get "
+                            'there by bus, and the ride takes about half an hour because traffic '
+                            'is often slow',
+                    'cue': 'Where it is'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：It's warm, but quite small, and she often has craft materials on "
+                            'the table → 来源或举例：When I walk in, I often see paper, glue and bits of '
+                            "cloth spread out, because she's usually making something",
+                    'cue': 'What it is like'},
+                   {'label': '喜好',
+                    'line': '正面回答：I like to visit because it feels warm, and she is often making '
+                            'something by hand, so a short visit is pleasant → 原因：I enjoy watching '
+                            'her work on a small project, and we chat while she cuts and glues '
+                            'things',
+                    'cue': 'Why you like to visit it'},
+                   {'label': '观点',
+                    'line': "正面回答：I wouldn't like to live there because it's small, noisy at "
+                            'night, and far from my classes → 原因：The flat is too cramped for daily '
+                            'life, traffic and neighbours keep me awake, and the long trip would '
+                            'make daily study hard',
+                    'cue': 'And explain why you would not like to live there'}]},
+ {'id': 43,
   'title': '推荐旅行过的地方',
   'q': 'Describe a place you have travelled to that you would like to recommend to others',
   'cuePoints': ['What it is',
                 'Where it is',
                 'What you saw and did there',
                 'And explain why you would like to recommend it to others'],
-  'tag': '新增',
-  'recentCount': 1813,
-  'heatRank': 11,
+  'tag': '沿用',
+  'recentCount': 1870,
+  'heatRank': 43,
   'heatLevel': 'star1',
-  'openingEn': 'If I could recommend only one trip, it would be Changbai Mountain and its famous '
-               'Tianchi lake.',
-  'openingZh': '如果只能推荐一次旅行，我会选长白山和著名的天池。',
   'materialId': 'tianchi',
-  'materialHint': '按天池素材讲东北未开发自然、极长阶梯、碧玉般湖面；推荐理由落在登顶震撼。',
-  'endingTip': '一看到天池，攀登的所有汗水都值得了',
-  'sampleEn': 'If I could recommend only one trip, it would be Changbai Mountain and its famous '
-              'Tianchi lake. It is a remote area in the northeast part of China which is famous '
-              'for its untouched nature and a lake located at the peak of a hill called Tianchi, '
-              'which means the pond of heaven. When I went there, the first challenge was an '
-              'extremely long staircase leading to the hilltop. The climb was tough, but the '
-              'scenery was truly breathtaking: you can overlook the entire mountain, see the most '
-              "clear blue sky you've ever seen, and breathe extremely fresh air. When we finally "
-              'reached the top, the lake looked huge and pure like jade, shining like a huge '
-              'diamond under the sunlight. I would recommend it because the view is unforgettable, '
-              'and as soon as I saw Tianchi, all the sweat from the climbing was worth it. Friends '
-              'who need a break from city noise would love this place.',
-  'sampleZh': '推荐长白山天池：东北未开发自然、极长阶梯与清澈湖面；登顶那一刻所有汗水都值得。',
-  'applyOutline': [{'label': '是什么 / 在哪', 'line': '长白山天池；中国东北偏远自然区'},
-                   {'label': '看到/做了什么', 'line': '爬极长阶梯，登顶看碧玉般湖面、极清的天'},
-                   {'label': '为何推荐', 'line': '未过度开发，一看到湖，爬阶的汗都值了'},
-                   {'label': '感受', 'line': '累但震撼，适合想躲开城市噪音的朋友'}]},
- {'id': 12,
-  'title': '去过的无聊地方',
-  'q': 'Describe a boring place',
-  'cuePoints': ['Where it is',
-                'Who you went there with',
-                'What you did there',
-                'And explain why you think it is a boring place'],
-  'tag': '新增',
-  'recentCount': 1638,
-  'heatRank': 12,
-  'heatLevel': 'star1',
-  'openingEn': 'The most boring place I visited recently was a quiet library corner where I tried '
-               'to force myself to study all weekend.',
-  'openingZh': '我最近去过最无聊的地方，是周末硬逼自己待着的安静图书馆角落。',
-  'materialId': 'badminton',
-  'materialHint': '主体是无聊的图书馆角落：做什么、为何闷。羽毛球只作对比一句，别把打球经历讲成主线。',
-  'endingTip': '正因为太闷，我后来才更珍惜能真正活动起来的地方。',
-  'sampleEn': 'The most boring place I visited recently was a quiet library corner where I tried '
-              'to force myself to study all weekend. I went there with a classmate because we were '
-              "occupied with applying for master's programs and studying English, and we thought "
-              'sitting still for ten hours would help. What we did was stare at the same pages, '
-              'check phones secretly, and whisper complaints. Nothing moved, nothing changed, and '
-              'I felt my brain freeze. That boredom actually pushed me to leave and start to play '
-              'badminton later that afternoon. At the court I could team up with strangers, hear '
-              'the sound of the racket and the wind, and suddenly feel alive again. Compared with '
-              'swinging my racket and becoming more outgoing with sports friends, that library '
-              'corner was painfully dull. I call it boring not because libraries are bad, but '
-              'because forcing focus without movement made the pressure worse instead of helping '
-              'me forget it for a while.',
-  'sampleZh': '周末图书馆硬坐学习极无聊；后来去打羽毛球组队、挥拍，才感到清醒，反衬那个角落多么沉闷。',
-  'applyOutline': [{'label': '在哪', 'line': '学校图书馆最里侧靠窗的角落'},
-                   {'label': '和谁', 'line': '多半自己一人，有时室友也闷坐旁边'},
-                   {'label': '做什么', 'line': '假装复习，实际刷题刷不进去，只听得到翻书声'},
-                   {'label': '为何无聊', 'line': '空气沉、不能大声说话，越坐越困；后来去打球才觉得人活过来了'}],
-  'applyMaterialAngle': '图书馆'},
- {'id': 13,
+  'openingEn': "I'd like to talk about a place I have travelled to and would recommend to others.",
+  'openingZh': '同一次出行，愿意推荐给别人',
+  'sampleEn': "I'd like to talk about a place I have travelled to and would recommend to others. "
+              "It's a city I visited, not my hometown. I went there on a short trip, and it was "
+              "the same trip where I spent a few days just walking around. It's a city I travelled "
+              "to, and it's not a made-up famous capital. I found it through a friend's "
+              'suggestion, and I checked it on a map before I went. I walked around a lot, saw a '
+              'park or public place, and tried some local food. First I walked through the '
+              'streets, then I sat in a park for a while, and after that I had a simple meal at a '
+              "small local place. I'd recommend it because it's not too hard to walk around, and a "
+              "short trip there feels worthwhile. You don't need to plan too much, and you can see "
+              "the main things in a day or two. That's why I would recommend it to others. I "
+              "really like it. Whenever I'm there, I feel relaxed, and I can forget about my usual "
+              "stress for a while. I don't have to rush, and my mind feels clearer than it does on "
+              'a normal day. When I leave, I already want to go again, because that easy feeling '
+              "stays with me for a bit. That's why I would recommend it to others.",
+  'sampleZh': '同一次出行，愿意推荐给别人；What it is（正面回答 → 来源或举例）；Where it is（正面回答 → 来源或举例）；What you saw and '
+              'did there（正面回答 → 时间线+行为描述）；And explain why you would like to recommend it to '
+              'others（正面回答 → 原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我愿意把它推荐给别人',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我愿意把它推荐给别人',
+  'materialHint': '',
+  'directionId': 'group-E',
+  'directionName': '同一次出行，愿意推荐给别人',
+  'directionGroup': '一次出行',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-E',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我愿意把它推荐给别人'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why I would recommend it to others.",
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我愿意把它推荐给别人',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以我愿意把它推荐给别人', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         'why I would recommend it to others.'}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'What it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's a city I visited, not my hometown",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': "It's a city I visited, not my hometown", 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I went there on a short trip, and it was the same trip where I '
+                                   'spent a few days just walking around',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's a city I visited, not my hometown",
+                              '来源或举例：I went there on a short trip, and it was the same trip where '
+                              'I spent a few days just walking around'],
+                'hooks': [],
+                'zh': "正面回答：It's a city I visited, not my hometown → 来源或举例：I went there on a short "
+                      'trip, and it was the same trip where I spent a few days just walking around',
+                'en': "It's a city I visited, not my hometown. I went there on a short trip, and "
+                      'it was the same trip where I spent a few days just walking around.',
+                'expandPatterns': None},
+               {'cue': 'Where it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's a city I travelled to, and it's not a made-up famous capital",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's a city I travelled to, and it's not a made-up famous "
+                                   'capital',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I found it through a friend's suggestion, and I checked it on "
+                                   'a map before I went',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's a city I travelled to, and it's not a made-up famous "
+                              'capital',
+                              "来源或举例：I found it through a friend's suggestion, and I checked it on "
+                              'a map before I went'],
+                'hooks': [],
+                'zh': "正面回答：It's a city I travelled to, and it's not a made-up famous capital → "
+                      "来源或举例：I found it through a friend's suggestion, and I checked it on a map "
+                      'before I went',
+                'en': "It's a city I travelled to, and it's not a made-up famous capital. I found "
+                      "it through a friend's suggestion, and I checked it on a map before I went.",
+                'expandPatterns': None},
+               {'cue': 'What you saw and did there',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I walked around a lot, saw a park or public place, and tried some local '
+                          'food',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I walked around a lot, saw a park or public place, and tried '
+                                   'some local food',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'First I walked through the streets, then I sat in a park for a '
+                                   'while, and after that I had a simple meal at a small local '
+                                   'place',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I walked around a lot, saw a park or public place, and tried '
+                              'some local food',
+                              '时间线+行为描述：First I walked through the streets, then I sat in a park '
+                              'for a while, and after that I had a simple meal at a small local '
+                              'place'],
+                'hooks': [],
+                'zh': '正面回答：I walked around a lot, saw a park or public place, and tried some '
+                      'local food → 时间线+行为描述：First I walked through the streets, then I sat in a '
+                      'park for a while, and after that I had a simple meal at a small local place',
+                'en': 'I walked around a lot, saw a park or public place, and tried some local '
+                      'food. First I walked through the streets, then I sat in a park for a while, '
+                      'and after that I had a simple meal at a small local place.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you would like to recommend it to others',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I'd recommend it because it's not too hard to walk around, and a short "
+                          'trip there feels worthwhile',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I'd recommend it because it's not too hard to walk around, and "
+                                   'a short trip there feels worthwhile',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "You don't need to plan too much, and you can see the main "
+                                   "things in a day or two. That's why I would recommend it to "
+                                   'others',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I'd recommend it because it's not too hard to walk around, and "
+                              'a short trip there feels worthwhile',
+                              "原因：You don't need to plan too much, and you can see the main things "
+                              "in a day or two. That's why I would recommend it to others"],
+                'hooks': [],
+                'zh': "正面回答：I'd recommend it because it's not too hard to walk around, and a short "
+                      "trip there feels worthwhile → 原因：You don't need to plan too much, and you "
+                      "can see the main things in a day or two. That's why I would recommend it to "
+                      'others',
+                'en': "I'd recommend it because it's not too hard to walk around, and a short trip "
+                      "there feels worthwhile. You don't need to plan too much, and you can see "
+                      "the main things in a day or two. That's why I would recommend it to others.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It's a city I visited, not my hometown → 来源或举例：I went there on a "
+                            'short trip, and it was the same trip where I spent a few days just '
+                            'walking around',
+                    'cue': 'What it is'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：It's a city I travelled to, and it's not a made-up famous "
+                            "capital → 来源或举例：I found it through a friend's suggestion, and I "
+                            'checked it on a map before I went',
+                    'cue': 'Where it is'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I walked around a lot, saw a park or public place, and tried '
+                            'some local food → 时间线+行为描述：First I walked through the streets, then I '
+                            'sat in a park for a while, and after that I had a simple meal at a '
+                            'small local place',
+                    'cue': 'What you saw and did there'},
+                   {'label': '观点',
+                    'line': "正面回答：I'd recommend it because it's not too hard to walk around, and a "
+                            "short trip there feels worthwhile → 原因：You don't need to plan too "
+                            "much, and you can see the main things in a day or two. That's why I "
+                            'would recommend it to others',
+                    'cue': 'And explain why you would like to recommend it to others'}]},
+ {'id': 44,
   'title': '遇到的科技问题',
   'q': 'Describe a challenging technological problem you faced',
   'cuePoints': ['What the problem was',
                 'When and where you faced it',
                 'How challenging it was',
                 'And explain how you solved it'],
-  'tag': '新增',
-  'recentCount': 1575,
-  'heatRank': 13,
+  'tag': '沿用',
+  'recentCount': 1815,
+  'heatRank': 44,
   'heatLevel': 'star1',
-  'openingEn': 'The toughest tech problem I faced was getting my new robot vacuum to map the house '
-               'properly while two cats kept confusing it.',
-  'openingZh': '我遇到最棘手的科技问题，是新扫地机器人在两只猫干扰下无法正确建图。',
   'materialId': 'robot',
-  'materialHint': '猫毛满地买扫地机；首次连App建图失败；最终设禁区与定时清扫，省时收尾。',
-  'endingTip': '它帮我节省大量时间，打扫不再是问题',
-  'sampleEn': 'The toughest tech problem I faced was getting my new robot vacuum to map the house '
-              'properly while two cats kept confusing it. I bought the robot vacuum cleaner '
-              'several years ago mainly because I have two cats at home and there is cat fur all '
-              'over the place, yet I was busy with studies and had no time to tidy. The first '
-              'night I tried to connect it to an app on my phone, but the mapping kept failing: '
-              'the cats sat on the robot, blocked doorways, and made it restart again and again. '
-              'It was more challenging than I expected because every failed loop left fur in new '
-              'corners. I solved it by closing the cats in another room for twenty minutes, '
-              'updating the firmware, and setting no-go zones around their bowls. After that, a '
-              'few clicks in the app were enough for daily cleaning, and the device could even '
-              'reach corners I could not clean by hand. Thanks to that fix, cleaning is no longer '
-              'an issue and it saves me so much time.',
-  'sampleZh': '因两只猫到处是毛买了扫地机，首次连App建图被猫干扰失败；隔离猫咪并设禁区后终于省下大量打扫时间。',
-  'applyOutline': [{'label': '问题是什么', 'line': '新扫地机建图老失败'},
-                   {'label': '何时何地', 'line': '刚买回家那周，猫毛满地的公寓'},
-                   {'label': '有多难 / 怎么解决', 'line': '两只猫挡路捣乱；关猫、升级固件、设禁区后才稳住'},
-                   {'label': '结果', 'line': '能定时清扫后真省时间'}]},
- {'id': 14,
+  'openingEn': "I'd like to talk about a time I had a problem with technology.",
+  'openingZh': '课程文件打不开，后来用小组备份解决',
+  'sampleEn': "I'd like to talk about a time I had a problem with technology. The problem was that "
+              'a coursework file on my computer or tablet would not open properly. It seemed '
+              'broken when I needed it for a group presentation. I faced it one afternoon at home, '
+              'before the group work was due. I was working on my part of the presentation and '
+              'needed that file to check my notes. It was quite hard at that moment. Restarting '
+              'did not help, and time was tight because the group work was due soon. I restarted '
+              'first, but it still did not work. So I asked a group member, used the backup in the '
+              'group folder, then could go on. At the time I felt quite frustrated, and a bit '
+              "helpless. I kept thinking I should be able to handle it, but I just couldn't, and "
+              "that made me more anxious. I didn't know how long it would take, so I just wanted "
+              'the situation to be over. Later I felt a bit better, but I still remember how stuck '
+              "I was. That's how I felt about it. After that, I felt I could handle this kind of "
+              'thing a bit better. I became more careful, and I also learned to deal with it '
+              "instead of just getting stuck. That's what I got from this experience.",
+  'sampleZh': '课程文件打不开，后来用小组备份解决；What the problem was（正面回答 → 来源或举例）；When and where you faced '
+              'it（正面回答 → 来源或举例）；How challenging it was（正面回答 → 原因或特点）；And explain how you solved '
+              'it（正面回答 → '
+              '时间线+行为描述）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住；可选收获一句',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'materialHint': '',
+  'directionId': 'group-C',
+  'directionName': '课程文件打不开，后来用小组备份解决',
+  'directionGroup': '学习日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-C',
+  'spiritNum': 4,
+  'spiritName': '着急、卡住、无奈',
+  'spiritNote': '第4类',
+  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
+              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
+              'know how long it would take, so I just wanted the situation to be over. Later I '
+              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
+              'it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
+                  {'id': 'spirit-4-en',
+                   'zh': '口说英文',
+                   'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
+                         "I should be able to handle it, but I just couldn't, and that made me "
+                         "more anxious. I didn't know how long it would take, so I just wanted the "
+                         'situation to be over. Later I felt a bit better, but I still remember '
+                         "how stuck I was. That's how I felt about it."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-4'],
+  'cueSteps': [{'cue': 'What the problem was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The problem was that a coursework file on my computer or tablet would '
+                          'not open properly',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The problem was that a coursework file on my computer or '
+                                   'tablet would not open properly',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'It seemed broken when I needed it for a group presentation',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The problem was that a coursework file on my computer or '
+                              'tablet would not open properly',
+                              '来源或举例：It seemed broken when I needed it for a group presentation'],
+                'hooks': [],
+                'zh': '正面回答：The problem was that a coursework file on my computer or tablet would '
+                      'not open properly → 来源或举例：It seemed broken when I needed it for a group '
+                      'presentation',
+                'en': 'The problem was that a coursework file on my computer or tablet would not '
+                      'open properly. It seemed broken when I needed it for a group presentation.',
+                'expandPatterns': None},
+               {'cue': 'When and where you faced it',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I faced it one afternoon at home, before the group work was due',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I faced it one afternoon at home, before the group work was '
+                                   'due',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I was working on my part of the presentation and needed that '
+                                   'file to check my notes',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I faced it one afternoon at home, before the group work was '
+                              'due',
+                              '来源或举例：I was working on my part of the presentation and needed that '
+                              'file to check my notes'],
+                'hooks': [],
+                'zh': '正面回答：I faced it one afternoon at home, before the group work was due → '
+                      '来源或举例：I was working on my part of the presentation and needed that file to '
+                      'check my notes',
+                'en': 'I faced it one afternoon at home, before the group work was due. I was '
+                      'working on my part of the presentation and needed that file to check my '
+                      'notes.',
+                'expandPatterns': None},
+               {'cue': 'How challenging it was',
+                'label': '对比或选边',
+                'role': '',
+                'lineEn': 'It was quite hard at that moment',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'It was quite hard at that moment', 'zh': ''},
+                            {'k': '原因或特点',
+                             'en': 'Restarting did not help, and time was tight because the group '
+                                   'work was due soon',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was quite hard at that moment',
+                              '原因或特点：Restarting did not help, and time was tight because the group '
+                              'work was due soon'],
+                'hooks': [],
+                'zh': '正面回答：It was quite hard at that moment → 原因或特点：Restarting did not help, and '
+                      'time was tight because the group work was due soon',
+                'en': 'It was quite hard at that moment. Restarting did not help, and time was '
+                      'tight because the group work was due soon.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you solved it',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I restarted first, but it still did not work',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I restarted first, but it still did not work',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'So I asked a group member, used the backup in the group '
+                                   'folder, then could go on',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I restarted first, but it still did not work',
+                              '时间线+行为描述：So I asked a group member, used the backup in the group '
+                              'folder, then could go on'],
+                'hooks': [],
+                'zh': '正面回答：I restarted first, but it still did not work → 时间线+行为描述：So I asked a '
+                      'group member, used the backup in the group folder, then could go on',
+                'en': 'I restarted first, but it still did not work. So I asked a group member, '
+                      'used the backup in the group folder, then could go on.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：The problem was that a coursework file on my computer or tablet '
+                            'would not open properly → 来源或举例：It seemed broken when I needed it for '
+                            'a group presentation',
+                    'cue': 'What the problem was'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I faced it one afternoon at home, before the group work was due '
+                            '→ 来源或举例：I was working on my part of the presentation and needed that '
+                            'file to check my notes',
+                    'cue': 'When and where you faced it'},
+                   {'label': '对比或选边',
+                    'line': '正面回答：It was quite hard at that moment → 原因或特点：Restarting did not '
+                            'help, and time was tight because the group work was due soon',
+                    'cue': 'How challenging it was'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I restarted first, but it still did not work → 时间线+行为描述：So I '
+                            'asked a group member, used the backup in the group folder, then could '
+                            'go on',
+                    'cue': 'And explain how you solved it'}]},
+ {'id': 45,
+  'title': '长时间未收到回复',
+  'q': 'Describe a time when you sent a message or an email to someone but received no reply for a '
+       'long time',
+  'cuePoints': ['Who you sent it to',
+                'What the message/email was about',
+                'Whether you finally received the reply',
+                'And explain how you felt about the experience'],
+  'tag': '沿用',
+  'recentCount': 1760,
+  'heatRank': 45,
+  'heatLevel': 'star1',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about a message I sent and did not get a reply to for a long "
+               'time.',
+  'openingZh': '问小组进度，等了约一周才收到短回复',
+  'sampleEn': "I'd like to talk about a message I sent and did not get a reply to for a long time. "
+              'I sent it to a classmate of mine. We were in the same group for a course project. I '
+              'had his number from a group chat, so I just sent him a quick message. The message '
+              'was about borrowing his notes from a lecture I missed. I asked if he could send me '
+              'a photo of his notes or tell me what I missed. It was a simple request, and I '
+              'thought he would reply quickly. Yes, I finally received the reply after about a '
+              'week. It was a very short message, just a few words saying he was busy and would '
+              'send the notes later. While I was waiting, I felt anxious and a bit helpless. I '
+              "needed the reply to go on with the work, and I didn't want to keep asking. So I "
+              'just kept checking my phone and hoping he would answer. At the time I felt quite '
+              'frustrated, and a bit helpless. I kept thinking I should be able to handle it, but '
+              "I just couldn't, and that made me more anxious. I didn't know how long it would "
+              'take, so I just wanted the situation to be over. Later I felt a bit better, but I '
+              "still remember how stuck I was. That's how I felt about it.",
+  'sampleZh': '问小组进度，等了约一周才收到短回复；Who you sent it to（正面回答 → 来源或举例）；What the message/email was '
+              'about（正面回答 → 来源或举例）；Whether you finally received the reply（正面回答 → 原因或特点）；And '
+              'explain how you felt about the experience（正面回答 → '
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'materialHint': '',
+  'directionId': 'group-H',
+  'directionName': '问小组进度，等了约一周才收到短回复',
+  'directionGroup': '经历',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-H',
+  'spiritNum': 4,
+  'spiritName': '着急、卡住、无奈',
+  'spiritNote': '第4类',
+  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
+              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
+              'know how long it would take, so I just wanted the situation to be over. Later I '
+              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
+              'it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
+                  {'id': 'spirit-4-en',
+                   'zh': '口说英文',
+                   'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
+                         "I should be able to handle it, but I just couldn't, and that made me "
+                         "more anxious. I didn't know how long it would take, so I just wanted the "
+                         'situation to be over. Later I felt a bit better, but I still remember '
+                         "how stuck I was. That's how I felt about it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-4'],
+  'cueSteps': [{'cue': 'Who you sent it to',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I sent it to a classmate of mine',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'I sent it to a classmate of mine', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'We were in the same group for a course project. I had his '
+                                   'number from a group chat, so I just sent him a quick message',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I sent it to a classmate of mine',
+                              '来源或举例：We were in the same group for a course project. I had his '
+                              'number from a group chat, so I just sent him a quick message'],
+                'hooks': [],
+                'zh': '正面回答：I sent it to a classmate of mine → 来源或举例：We were in the same group for '
+                      'a course project. I had his number from a group chat, so I just sent him a '
+                      'quick message',
+                'en': 'I sent it to a classmate of mine. We were in the same group for a course '
+                      'project. I had his number from a group chat, so I just sent him a quick '
+                      'message.',
+                'expandPatterns': None},
+               {'cue': 'What the message/email was about',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The message was about borrowing his notes from a lecture I missed',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The message was about borrowing his notes from a lecture I '
+                                   'missed',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I asked if he could send me a photo of his notes or tell me '
+                                   'what I missed. It was a simple request, and I thought he would '
+                                   'reply quickly',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The message was about borrowing his notes from a lecture I '
+                              'missed',
+                              '来源或举例：I asked if he could send me a photo of his notes or tell me '
+                              'what I missed. It was a simple request, and I thought he would '
+                              'reply quickly'],
+                'hooks': [],
+                'zh': '正面回答：The message was about borrowing his notes from a lecture I missed → '
+                      '来源或举例：I asked if he could send me a photo of his notes or tell me what I '
+                      'missed. It was a simple request, and I thought he would reply quickly',
+                'en': 'The message was about borrowing his notes from a lecture I missed. I asked '
+                      'if he could send me a photo of his notes or tell me what I missed. It was a '
+                      'simple request, and I thought he would reply quickly.',
+                'expandPatterns': None},
+               {'cue': 'Whether you finally received the reply',
+                'label': '对比或选边',
+                'role': '',
+                'lineEn': 'Yes, I finally received the reply after about a week',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'Yes, I finally received the reply after about a week',
+                             'zh': ''},
+                            {'k': '原因或特点',
+                             'en': 'It was a very short message, just a few words saying he was '
+                                   'busy and would send the notes later',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：Yes, I finally received the reply after about a week',
+                              '原因或特点：It was a very short message, just a few words saying he was '
+                              'busy and would send the notes later'],
+                'hooks': [],
+                'zh': '正面回答：Yes, I finally received the reply after about a week → 原因或特点：It was a '
+                      'very short message, just a few words saying he was busy and would send the '
+                      'notes later',
+                'en': 'Yes, I finally received the reply after about a week. It was a very short '
+                      'message, just a few words saying he was busy and would send the notes '
+                      'later.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you felt about the experience',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'While I was waiting, I felt anxious and a bit helpless',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'While I was waiting, I felt anxious and a bit helpless',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I needed the reply to go on with the work, and I didn't want "
+                                   'to keep asking. So I just kept checking my phone and hoping he '
+                                   'would answer',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：While I was waiting, I felt anxious and a bit helpless',
+                              "原因：I needed the reply to go on with the work, and I didn't want to "
+                              'keep asking. So I just kept checking my phone and hoping he would '
+                              'answer'],
+                'hooks': [],
+                'zh': '正面回答：While I was waiting, I felt anxious and a bit helpless → 原因：I needed '
+                      "the reply to go on with the work, and I didn't want to keep asking. So I "
+                      'just kept checking my phone and hoping he would answer',
+                'en': 'While I was waiting, I felt anxious and a bit helpless. I needed the reply '
+                      "to go on with the work, and I didn't want to keep asking. So I just kept "
+                      'checking my phone and hoping he would answer.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：I sent it to a classmate of mine → 来源或举例：We were in the same '
+                            'group for a course project. I had his number from a group chat, so I '
+                            'just sent him a quick message',
+                    'cue': 'Who you sent it to'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：The message was about borrowing his notes from a lecture I '
+                            'missed → 来源或举例：I asked if he could send me a photo of his notes or '
+                            'tell me what I missed. It was a simple request, and I thought he '
+                            'would reply quickly',
+                    'cue': 'What the message/email was about'},
+                   {'label': '对比或选边',
+                    'line': '正面回答：Yes, I finally received the reply after about a week → 原因或特点：It '
+                            'was a very short message, just a few words saying he was busy and '
+                            'would send the notes later',
+                    'cue': 'Whether you finally received the reply'},
+                   {'label': '喜好',
+                    'line': '正面回答：While I was waiting, I felt anxious and a bit helpless → 原因：I '
+                            "needed the reply to go on with the work, and I didn't want to keep "
+                            'asking. So I just kept checking my phone and hoping he would answer',
+                    'cue': 'And explain how you felt about the experience'}]},
+ {'id': 46,
+  'title': '擅长学习和说语言的人',
+  'q': 'Describe a person who is good at learning and speaking new languages',
+  'cuePoints': ['How you got to know him/her',
+                'How he/she learns a new language',
+                'What languages he/she can speak',
+                'And explain how you feel about him/her'],
+  'tag': '沿用',
+  'recentCount': 1705,
+  'heatRank': 46,
+  'heatLevel': 'star1',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about a person who is good at learning and speaking languages.",
+  'openingZh': '会两三种语言、每天短练的人',
+  'sampleEn': "I'd like to talk about a person who is good at learning and speaking languages. I "
+              'got to know him because we were classmates at school. We sat near each other in one '
+              "of our courses, so we talked quite a lot during breaks. That's how I first noticed "
+              'he was picking up new words really fast, even back then. He learns by doing short '
+              'daily practice and repeating useful sentences. Every day he spends maybe ten or '
+              'fifteen minutes going over a few phrases, and then he actually uses them in class '
+              "or with people around him. So he's not just memorizing, he's speaking from day one, "
+              "and that's why it sticks. He can speak two or three languages. It's his first "
+              "language, then English, and one more that he's been working on for a while. I've "
+              "heard him switch between them pretty smoothly, and he doesn't seem to get stuck "
+              'much. I look up to this habit. I like how he keeps it small and steady instead of '
+              "cramming everything at once. That's something I'd like to copy, because it looks "
+              "easy to start. I really admire him/her, and I'm grateful for what he/she did for "
+              'me. When I think about this person, I feel I was lucky to meet him/her, not just '
+              'because of one moment, but because of the way he/she treats people. I still look up '
+              "to him/her, and I often remember the things I learned from this person. That's how "
+              'I feel about him/her.',
+  'sampleZh': '会两三种语言、每天短练的人；How you got to know him/her（正面回答 → 来源或举例）；How he/she learns a new '
+              'language（正面回答 → 时间线+行为描述）；What languages he/she can speak（正面回答 → 来源或举例）；And explain '
+              'how you feel about him/her（正面回答 → '
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'materialHint': '',
+  'directionId': 'group-G',
+  'directionName': '会两三种语言、每天短练的人',
+  'directionGroup': '人物',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-G',
+  'spiritNum': 2,
+  'spiritName': '佩服、感激、有好感',
+  'spiritNote': '第2类',
+  'spiritZhSteps': ['佩服他，也感激他对我的帮助',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
+                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '这就是我对他的感觉'],
+  'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
+              'about this person, I feel I was lucky to meet him/her, not just because of one '
+              'moment, but because of the way he/she treats people. I still look up to him/her, '
+              "and I often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
+                  {'id': 'spirit-2-en',
+                   'zh': '口说英文',
+                   'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
+                         'When I think about this person, I feel I was lucky to meet him/her, not '
+                         'just because of one moment, but because of the way he/she treats people. '
+                         'I still look up to him/her, and I often remember the things I learned '
+                         "from this person. That's how I feel about him/her."}],
+  'gainEn': '',
+  'feelIds': ['spirit-2'],
+  'cueSteps': [{'cue': 'How you got to know him/her',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I got to know him because we were classmates at school',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I got to know him because we were classmates at school',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'We sat near each other in one of our courses, so we talked '
+                                   "quite a lot during breaks. That's how I first noticed he was "
+                                   'picking up new words really fast, even back then',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I got to know him because we were classmates at school',
+                              '来源或举例：We sat near each other in one of our courses, so we talked '
+                              "quite a lot during breaks. That's how I first noticed he was "
+                              'picking up new words really fast, even back then'],
+                'hooks': [],
+                'zh': '正面回答：I got to know him because we were classmates at school → 来源或举例：We sat '
+                      'near each other in one of our courses, so we talked quite a lot during '
+                      "breaks. That's how I first noticed he was picking up new words really fast, "
+                      'even back then',
+                'en': 'I got to know him because we were classmates at school. We sat near each '
+                      "other in one of our courses, so we talked quite a lot during breaks. That's "
+                      'how I first noticed he was picking up new words really fast, even back '
+                      'then.',
+                'expandPatterns': None},
+               {'cue': 'How he/she learns a new language',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'He learns by doing short daily practice and repeating useful sentences',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'He learns by doing short daily practice and repeating useful '
+                                   'sentences',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'Every day he spends maybe ten or fifteen minutes going over a '
+                                   'few phrases, and then he actually uses them in class or with '
+                                   "people around him. So he's not just memorizing, he's speaking "
+                                   "from day one, and that's why it sticks",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：He learns by doing short daily practice and repeating useful '
+                              'sentences',
+                              '时间线+行为描述：Every day he spends maybe ten or fifteen minutes going '
+                              'over a few phrases, and then he actually uses them in class or with '
+                              "people around him. So he's not just memorizing, he's speaking from "
+                              "day one, and that's why it sticks"],
+                'hooks': [],
+                'zh': '正面回答：He learns by doing short daily practice and repeating useful sentences '
+                      '→ 时间线+行为描述：Every day he spends maybe ten or fifteen minutes going over a '
+                      'few phrases, and then he actually uses them in class or with people around '
+                      "him. So he's not just memorizing, he's speaking from day one, and that's "
+                      'why it sticks',
+                'en': 'He learns by doing short daily practice and repeating useful sentences. '
+                      'Every day he spends maybe ten or fifteen minutes going over a few phrases, '
+                      "and then he actually uses them in class or with people around him. So he's "
+                      "not just memorizing, he's speaking from day one, and that's why it sticks.",
+                'expandPatterns': None},
+               {'cue': 'What languages he/she can speak',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'He can speak two or three languages',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'He can speak two or three languages', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "It's his first language, then English, and one more that he's "
+                                   "been working on for a while. I've heard him switch between "
+                                   "them pretty smoothly, and he doesn't seem to get stuck much",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：He can speak two or three languages',
+                              "来源或举例：It's his first language, then English, and one more that he's "
+                              "been working on for a while. I've heard him switch between them "
+                              "pretty smoothly, and he doesn't seem to get stuck much"],
+                'hooks': [],
+                'zh': "正面回答：He can speak two or three languages → 来源或举例：It's his first language, "
+                      "then English, and one more that he's been working on for a while. I've "
+                      "heard him switch between them pretty smoothly, and he doesn't seem to get "
+                      'stuck much',
+                'en': "He can speak two or three languages. It's his first language, then English, "
+                      "and one more that he's been working on for a while. I've heard him switch "
+                      "between them pretty smoothly, and he doesn't seem to get stuck much.",
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about him/her',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I look up to this habit',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'I look up to this habit', 'zh': ''},
+                            {'k': '原因',
+                             'en': 'I like how he keeps it small and steady instead of cramming '
+                                   "everything at once. That's something I'd like to copy, because "
+                                   'it looks easy to start',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I look up to this habit',
+                              '原因：I like how he keeps it small and steady instead of cramming '
+                              "everything at once. That's something I'd like to copy, because it "
+                              'looks easy to start'],
+                'hooks': [],
+                'zh': '正面回答：I look up to this habit → 原因：I like how he keeps it small and steady '
+                      "instead of cramming everything at once. That's something I'd like to copy, "
+                      'because it looks easy to start',
+                'en': 'I look up to this habit. I like how he keeps it small and steady instead of '
+                      "cramming everything at once. That's something I'd like to copy, because it "
+                      'looks easy to start.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：I got to know him because we were classmates at school → '
+                            '来源或举例：We sat near each other in one of our courses, so we talked '
+                            "quite a lot during breaks. That's how I first noticed he was picking "
+                            'up new words really fast, even back then',
+                    'cue': 'How you got to know him/her'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：He learns by doing short daily practice and repeating useful '
+                            'sentences → 时间线+行为描述：Every day he spends maybe ten or fifteen minutes '
+                            'going over a few phrases, and then he actually uses them in class or '
+                            "with people around him. So he's not just memorizing, he's speaking "
+                            "from day one, and that's why it sticks",
+                    'cue': 'How he/she learns a new language'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：He can speak two or three languages → 来源或举例：It's his first "
+                            "language, then English, and one more that he's been working on for a "
+                            "while. I've heard him switch between them pretty smoothly, and he "
+                            "doesn't seem to get stuck much",
+                    'cue': 'What languages he/she can speak'},
+                   {'label': '喜好',
+                    'line': '正面回答：I look up to this habit → 原因：I like how he keeps it small and '
+                            "steady instead of cramming everything at once. That's something I'd "
+                            'like to copy, because it looks easy to start',
+                    'cue': 'And explain how you feel about him/her'}]},
+ {'id': 47,
+  'title': '重要决定',
+  'q': 'Describe an important decision that you made',
+  'cuePoints': ['What the decision was',
+                'How you made your decision',
+                'What the results of the decision were',
+                'And explain why it was important'],
+  'tag': '沿用',
+  'recentCount': 1650,
+  'heatRank': 47,
+  'heatLevel': 'star1',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about an important decision I made.",
+  'openingZh': '决定认真学这门课，不只为考试',
+  'sampleEn': "I'd like to talk about an important decision I made. I decided to take this course "
+              'seriously and really learn it, not only study for the exam. The subject seemed more '
+              'useful that way, and also more practical for later. I hesitated at first, and I '
+              'talked with my parents and a teacher before I decided. I asked them what they '
+              'thought, then I made my choice. I started to spend more regular time on the course, '
+              "and I was clearer about what to do. It wasn't suddenly perfect, but I did a little "
+              'each day instead of cramming. It was important because it changed how I used my '
+              'study time, and it is also linked to my longer goal. Before, I studied only for '
+              'tests, but now I plan my time around learning. I would go with this because it '
+              'actually fits the situation, and it would be useful, not just something that looks '
+              "good at first. I also think it matters in the long run, so it wouldn't be forgotten "
+              'after a short time. When I compare it with other options, this one still makes more '
+              "sense to me. That's why it was important. After that, I felt I could handle this "
+              'kind of thing a bit better. I became more careful, and I also learned to deal with '
+              "it instead of just getting stuck. That's what I got from this experience.",
+  'sampleZh': '决定认真学这门课，不只为考试；What the decision was（正面回答 → 来源或举例）；How you made your decision（正面回答 '
+              '→ 时间线+行为描述）；What the results of the decision were（正面回答 → 来源或举例）；And explain why it '
+              'was important（正面回答 → '
+              '原因）；精神：我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以这件事才重要；可选收获一句',
+  'endingTip': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以这件事才重要',
+  'materialHint': '',
+  'directionId': 'group-C',
+  'directionName': '决定认真学这门课，不只为考试',
+  'directionGroup': '学习日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-C',
+  'spiritNum': 8,
+  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
+  'spiritNote': '8A',
+  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用', '不是只图一时好看', '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', '所以这件事才重要'],
+  'spiritEn': 'I would go with this because it actually fits the situation, and it would be '
+              'useful, not just something that looks good at first. I also think it matters in the '
+              "long run, so it wouldn't be forgotten after a short time. When I compare it with "
+              "other options, this one still makes more sense to me. That's why it was important.",
+  'spiritZh': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以这件事才重要',
+  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '不是只图一时好看', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '所以这件事才重要', 'en': ''},
+                  {'id': 'spirit-8-en',
+                   'zh': '口说英文',
+                   'en': 'I would go with this because it actually fits the situation, and it '
+                         'would be useful, not just something that looks good at first. I also '
+                         "think it matters in the long run, so it wouldn't be forgotten after a "
+                         'short time. When I compare it with other options, this one still makes '
+                         "more sense to me. That's why it was important."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-8'],
+  'cueSteps': [{'cue': 'What the decision was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I decided to take this course seriously and really learn it, not only '
+                          'study for the exam',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I decided to take this course seriously and really learn it, '
+                                   'not only study for the exam',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'The subject seemed more useful that way, and also more '
+                                   'practical for later',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I decided to take this course seriously and really learn it, '
+                              'not only study for the exam',
+                              '来源或举例：The subject seemed more useful that way, and also more '
+                              'practical for later'],
+                'hooks': [],
+                'zh': '正面回答：I decided to take this course seriously and really learn it, not only '
+                      'study for the exam → 来源或举例：The subject seemed more useful that way, and '
+                      'also more practical for later',
+                'en': 'I decided to take this course seriously and really learn it, not only study '
+                      'for the exam. The subject seemed more useful that way, and also more '
+                      'practical for later.',
+                'expandPatterns': None},
+               {'cue': 'How you made your decision',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I hesitated at first, and I talked with my parents and a teacher before '
+                          'I decided',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I hesitated at first, and I talked with my parents and a '
+                                   'teacher before I decided',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'I asked them what they thought, then I made my choice',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I hesitated at first, and I talked with my parents and a '
+                              'teacher before I decided',
+                              '时间线+行为描述：I asked them what they thought, then I made my choice'],
+                'hooks': [],
+                'zh': '正面回答：I hesitated at first, and I talked with my parents and a teacher '
+                      'before I decided → 时间线+行为描述：I asked them what they thought, then I made my '
+                      'choice',
+                'en': 'I hesitated at first, and I talked with my parents and a teacher before I '
+                      'decided. I asked them what they thought, then I made my choice.',
+                'expandPatterns': None},
+               {'cue': 'What the results of the decision were',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I started to spend more regular time on the course, and I was clearer '
+                          'about what to do',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I started to spend more regular time on the course, and I was '
+                                   'clearer about what to do',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "It wasn't suddenly perfect, but I did a little each day "
+                                   'instead of cramming',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I started to spend more regular time on the course, and I was '
+                              'clearer about what to do',
+                              "来源或举例：It wasn't suddenly perfect, but I did a little each day "
+                              'instead of cramming'],
+                'hooks': [],
+                'zh': '正面回答：I started to spend more regular time on the course, and I was clearer '
+                      "about what to do → 来源或举例：It wasn't suddenly perfect, but I did a little "
+                      'each day instead of cramming',
+                'en': 'I started to spend more regular time on the course, and I was clearer about '
+                      "what to do. It wasn't suddenly perfect, but I did a little each day instead "
+                      'of cramming.',
+                'expandPatterns': None},
+               {'cue': 'And explain why it was important',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'It was important because it changed how I used my study time, and it is '
+                          'also linked to my longer goal',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was important because it changed how I used my study time, '
+                                   'and it is also linked to my longer goal',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'Before, I studied only for tests, but now I plan my time '
+                                   'around learning',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was important because it changed how I used my study time, '
+                              'and it is also linked to my longer goal',
+                              '原因：Before, I studied only for tests, but now I plan my time around '
+                              'learning'],
+                'hooks': [],
+                'zh': '正面回答：It was important because it changed how I used my study time, and it '
+                      'is also linked to my longer goal → 原因：Before, I studied only for tests, but '
+                      'now I plan my time around learning',
+                'en': 'It was important because it changed how I used my study time, and it is '
+                      'also linked to my longer goal. Before, I studied only for tests, but now I '
+                      'plan my time around learning.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：I decided to take this course seriously and really learn it, not '
+                            'only study for the exam → 来源或举例：The subject seemed more useful that '
+                            'way, and also more practical for later',
+                    'cue': 'What the decision was'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I hesitated at first, and I talked with my parents and a teacher '
+                            'before I decided → 时间线+行为描述：I asked them what they thought, then I '
+                            'made my choice',
+                    'cue': 'How you made your decision'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I started to spend more regular time on the course, and I was '
+                            "clearer about what to do → 来源或举例：It wasn't suddenly perfect, but I "
+                            'did a little each day instead of cramming',
+                    'cue': 'What the results of the decision were'},
+                   {'label': '观点',
+                    'line': '正面回答：It was important because it changed how I used my study time, '
+                            'and it is also linked to my longer goal → 原因：Before, I studied only '
+                            'for tests, but now I plan my time around learning',
+                    'cue': 'And explain why it was important'}]},
+ {'id': 48,
+  'title': '当地新闻',
+  'q': 'Describe a piece of local news that people are interested in',
+  'cuePoints': ['What it was about',
+                'Where you saw/heard it',
+                'Who was involved',
+                'And explain why people were interested in it'],
+  'tag': '沿用',
+  'recentCount': 1595,
+  'heatRank': 48,
+  'heatLevel': 'star0',
+  'materialId': 'sun',
+  'openingEn': "I'd like to talk about a piece of local news I saw or heard.",
+  'openingZh': '附近公交线路调整的消息',
+  'sampleEn': "I'd like to talk about a piece of local news I saw or heard. It was about a new bus "
+              "route that's going to open near where I live. The route connects my neighbourhood "
+              "to the town centre, and it's supposed to start next month. So it's a practical "
+              'change for people around here. I saw it on a local news page online. I check that '
+              'page most mornings, and there was a short article with a map of the new route. A '
+              'friend of mine also sent me the link. Local residents were involved, and also the '
+              'people who run the bus service and the local office. The residents had asked for a '
+              'better connection for a while, and the bus company worked with the local office to '
+              'plan it. So it was a joint thing. People were interested because it would change '
+              'how they travel every day, so they had a real reason to care. For some, it means a '
+              "shorter walk to the bus stop, and for others it's about getting to work or school "
+              "more easily. That's why the news spread quickly. I think they do it because it "
+              "means something to them, and it fits that situation or that occasion. It isn't just "
+              'a random choice; people have a reason to care about it. When you look at it that '
+              "way, it feels natural that they would do this, and it isn't hard to understand. "
+              "That's why people care about it.",
+  'sampleZh': '附近公交线路调整的消息；What it was about（正面回答 → 来源或举例）；Where you saw/heard it（正面回答 → '
+              '来源或举例）；Who was involved（正面回答 → 来源或举例）；And explain why people were interested in '
+              'it（正面回答 → 原因）；精神：他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+  'endingTip': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+  'materialHint': '',
+  'directionId': 'group-I',
+  'directionName': '附近公交线路调整的消息',
+  'directionGroup': '书影音',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-I',
+  'spiritNum': 8,
+  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
+  'spiritNote': '8B',
+  'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合', '不是随便做的，人们有理由在意', '这么看就很自然，也不难理解', '所以人们才会关心'],
+  'spiritEn': 'I think they do it because it means something to them, and it fits that situation '
+              "or that occasion. It isn't just a random choice; people have a reason to care about "
+              'it. When you look at it that way, it feels natural that they would do this, and it '
+              "isn't hard to understand. That's why people care about it.",
+  'spiritZh': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+  'spiritItems': [{'id': 'spirit-8', 'zh': '他们这样做，是因为这对他们有意义，也适合那个场合', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '不是随便做的，人们有理由在意', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '这么看就很自然，也不难理解', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '所以人们才会关心', 'en': ''},
+                  {'id': 'spirit-8-en',
+                   'zh': '口说英文',
+                   'en': 'I think they do it because it means something to them, and it fits that '
+                         "situation or that occasion. It isn't just a random choice; people have a "
+                         'reason to care about it. When you look at it that way, it feels natural '
+                         "that they would do this, and it isn't hard to understand. That's why "
+                         'people care about it.'}],
+  'gainEn': '',
+  'feelIds': ['spirit-8'],
+  'cueSteps': [{'cue': 'What it was about',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It was about a new bus route that's going to open near where I live",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It was about a new bus route that's going to open near where I "
+                                   'live',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'The route connects my neighbourhood to the town centre, and '
+                                   "it's supposed to start next month. So it's a practical change "
+                                   'for people around here',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It was about a new bus route that's going to open near where I "
+                              'live',
+                              '来源或举例：The route connects my neighbourhood to the town centre, and '
+                              "it's supposed to start next month. So it's a practical change for "
+                              'people around here'],
+                'hooks': [],
+                'zh': "正面回答：It was about a new bus route that's going to open near where I live → "
+                      "来源或举例：The route connects my neighbourhood to the town centre, and it's "
+                      "supposed to start next month. So it's a practical change for people around "
+                      'here',
+                'en': "It was about a new bus route that's going to open near where I live. The "
+                      "route connects my neighbourhood to the town centre, and it's supposed to "
+                      "start next month. So it's a practical change for people around here.",
+                'expandPatterns': None},
+               {'cue': 'Where you saw/heard it',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I saw it on a local news page online',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'I saw it on a local news page online', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I check that page most mornings, and there was a short article '
+                                   'with a map of the new route. A friend of mine also sent me the '
+                                   'link',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I saw it on a local news page online',
+                              '来源或举例：I check that page most mornings, and there was a short '
+                              'article with a map of the new route. A friend of mine also sent me '
+                              'the link'],
+                'hooks': [],
+                'zh': '正面回答：I saw it on a local news page online → 来源或举例：I check that page most '
+                      'mornings, and there was a short article with a map of the new route. A '
+                      'friend of mine also sent me the link',
+                'en': 'I saw it on a local news page online. I check that page most mornings, and '
+                      'there was a short article with a map of the new route. A friend of mine '
+                      'also sent me the link.',
+                'expandPatterns': None},
+               {'cue': 'Who was involved',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'Local residents were involved, and also the people who run the bus '
+                          'service and the local office',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'Local residents were involved, and also the people who run the '
+                                   'bus service and the local office',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'The residents had asked for a better connection for a while, '
+                                   'and the bus company worked with the local office to plan it. '
+                                   'So it was a joint thing',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：Local residents were involved, and also the people who run the '
+                              'bus service and the local office',
+                              '来源或举例：The residents had asked for a better connection for a while, '
+                              'and the bus company worked with the local office to plan it. So it '
+                              'was a joint thing'],
+                'hooks': [],
+                'zh': '正面回答：Local residents were involved, and also the people who run the bus '
+                      'service and the local office → 来源或举例：The residents had asked for a better '
+                      'connection for a while, and the bus company worked with the local office to '
+                      'plan it. So it was a joint thing',
+                'en': 'Local residents were involved, and also the people who run the bus service '
+                      'and the local office. The residents had asked for a better connection for a '
+                      'while, and the bus company worked with the local office to plan it. So it '
+                      'was a joint thing.',
+                'expandPatterns': None},
+               {'cue': 'And explain why people were interested in it',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'People were interested because it would change how they travel every '
+                          'day, so they had a real reason to care',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'People were interested because it would change how they travel '
+                                   'every day, so they had a real reason to care',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'For some, it means a shorter walk to the bus stop, and for '
+                                   "others it's about getting to work or school more easily. "
+                                   "That's why the news spread quickly",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：People were interested because it would change how they travel '
+                              'every day, so they had a real reason to care',
+                              '原因：For some, it means a shorter walk to the bus stop, and for '
+                              "others it's about getting to work or school more easily. That's why "
+                              'the news spread quickly'],
+                'hooks': [],
+                'zh': '正面回答：People were interested because it would change how they travel every '
+                      'day, so they had a real reason to care → 原因：For some, it means a shorter '
+                      "walk to the bus stop, and for others it's about getting to work or school "
+                      "more easily. That's why the news spread quickly",
+                'en': 'People were interested because it would change how they travel every day, '
+                      'so they had a real reason to care. For some, it means a shorter walk to the '
+                      "bus stop, and for others it's about getting to work or school more easily. "
+                      "That's why the news spread quickly.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It was about a new bus route that's going to open near where I "
+                            'live → 来源或举例：The route connects my neighbourhood to the town centre, '
+                            "and it's supposed to start next month. So it's a practical change for "
+                            'people around here',
+                    'cue': 'What it was about'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I saw it on a local news page online → 来源或举例：I check that page '
+                            'most mornings, and there was a short article with a map of the new '
+                            'route. A friend of mine also sent me the link',
+                    'cue': 'Where you saw/heard it'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：Local residents were involved, and also the people who run the '
+                            'bus service and the local office → 来源或举例：The residents had asked for '
+                            'a better connection for a while, and the bus company worked with the '
+                            'local office to plan it. So it was a joint thing',
+                    'cue': 'Who was involved'},
+                   {'label': '观点',
+                    'line': '正面回答：People were interested because it would change how they travel '
+                            'every day, so they had a real reason to care → 原因：For some, it means '
+                            "a shorter walk to the bus stop, and for others it's about getting to "
+                            "work or school more easily. That's why the news spread quickly",
+                    'cue': 'And explain why people were interested in it'}]},
+ {'id': 49,
+  'title': '名人广告',
+  'q': 'Describe an advertisement with a famous person in it',
+  'cuePoints': ['Who the person is',
+                'Where you can see it',
+                'What the advertisement is about',
+                'And explain how you feel about the advertisement'],
+  'tag': '沿用',
+  'recentCount': 1540,
+  'heatRank': 49,
+  'heatLevel': 'star0',
+  'materialId': 'sun',
+  'openingEn': "I'd like to talk about an advertisement that a famous person appeared in.",
+  'openingZh': '演员出演的饮料/日用品广告',
+  'sampleEn': "I'd like to talk about an advertisement that a famous person appeared in. The "
+              "person is a well-known actor. I've seen this actor in a few films, so the face is "
+              'very familiar to me. This is a different person from the athlete in the interview I '
+              'just talked about. I can see it on TV, and also on a screen in a station near my '
+              "office. It comes on during the ad break in the evening, and I've also noticed it on "
+              "a big screen while I was waiting for a train. It's a short advert for a drink. The "
+              "actor appears, says a few lines about how refreshing it is, and then it's over. "
+              "There's no big story, just the person and the product. I remember the ad mainly "
+              "because of the person, and I don't mind watching it, though I know it is just an "
+              "advert. The actor makes it more fun than the usual ones, so I don't reach for the "
+              "remote. I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+              "about my usual stress for a while. I don't have to rush, and my mind feels clearer "
+              'than it does on a normal day. When I leave, I already want to go again, because '
+              "that easy feeling stays with me for a bit. That's why I enjoy it, and that's why "
+              "I'd like to go back.",
+  'sampleZh': '演员出演的饮料/日用品广告；Who the person is（正面回答 → 来源或举例）；Where you can see it（正面回答 → '
+              '来源或举例）；What the advertisement is about（正面回答 → 来源或举例）；And explain how you feel about '
+              'the advertisement（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'materialHint': '',
+  'directionId': 'group-I',
+  'directionName': '演员出演的饮料/日用品广告',
+  'directionGroup': '书影音',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-I',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
+              'go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         "why I enjoy it, and that's why I'd like to go back."}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'Who the person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The person is a well-known actor',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'The person is a well-known actor', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I've seen this actor in a few films, so the face is very "
+                                   'familiar to me. This is a different person from the athlete in '
+                                   'the interview I just talked about',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The person is a well-known actor',
+                              "来源或举例：I've seen this actor in a few films, so the face is very "
+                              'familiar to me. This is a different person from the athlete in the '
+                              'interview I just talked about'],
+                'hooks': [],
+                'zh': "正面回答：The person is a well-known actor → 来源或举例：I've seen this actor in a few "
+                      'films, so the face is very familiar to me. This is a different person from '
+                      'the athlete in the interview I just talked about',
+                'en': "The person is a well-known actor. I've seen this actor in a few films, so "
+                      'the face is very familiar to me. This is a different person from the '
+                      'athlete in the interview I just talked about.',
+                'expandPatterns': None},
+               {'cue': 'Where you can see it',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I can see it on TV, and also on a screen in a station near my office',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I can see it on TV, and also on a screen in a station near my '
+                                   'office',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "It comes on during the ad break in the evening, and I've also "
+                                   'noticed it on a big screen while I was waiting for a train',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I can see it on TV, and also on a screen in a station near my '
+                              'office',
+                              "来源或举例：It comes on during the ad break in the evening, and I've also "
+                              'noticed it on a big screen while I was waiting for a train'],
+                'hooks': [],
+                'zh': '正面回答：I can see it on TV, and also on a screen in a station near my office → '
+                      "来源或举例：It comes on during the ad break in the evening, and I've also noticed "
+                      'it on a big screen while I was waiting for a train',
+                'en': 'I can see it on TV, and also on a screen in a station near my office. It '
+                      "comes on during the ad break in the evening, and I've also noticed it on a "
+                      'big screen while I was waiting for a train.',
+                'expandPatterns': None},
+               {'cue': 'What the advertisement is about',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's a short advert for a drink",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': "It's a short advert for a drink", 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'The actor appears, says a few lines about how refreshing it '
+                                   "is, and then it's over. There's no big story, just the person "
+                                   'and the product',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's a short advert for a drink",
+                              '来源或举例：The actor appears, says a few lines about how refreshing it '
+                              "is, and then it's over. There's no big story, just the person and "
+                              'the product'],
+                'hooks': [],
+                'zh': "正面回答：It's a short advert for a drink → 来源或举例：The actor appears, says a few "
+                      "lines about how refreshing it is, and then it's over. There's no big story, "
+                      'just the person and the product',
+                'en': "It's a short advert for a drink. The actor appears, says a few lines about "
+                      "how refreshing it is, and then it's over. There's no big story, just the "
+                      'person and the product.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about the advertisement',
+                'label': '喜好',
+                'role': '',
+                'lineEn': "I remember the ad mainly because of the person, and I don't mind "
+                          'watching it, though I know it is just an advert',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I remember the ad mainly because of the person, and I don't "
+                                   'mind watching it, though I know it is just an advert',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "The actor makes it more fun than the usual ones, so I don't "
+                                   'reach for the remote',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I remember the ad mainly because of the person, and I don't "
+                              'mind watching it, though I know it is just an advert',
+                              "原因：The actor makes it more fun than the usual ones, so I don't "
+                              'reach for the remote'],
+                'hooks': [],
+                'zh': "正面回答：I remember the ad mainly because of the person, and I don't mind "
+                      'watching it, though I know it is just an advert → 原因：The actor makes it '
+                      "more fun than the usual ones, so I don't reach for the remote",
+                'en': "I remember the ad mainly because of the person, and I don't mind watching "
+                      'it, though I know it is just an advert. The actor makes it more fun than '
+                      "the usual ones, so I don't reach for the remote.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：The person is a well-known actor → 来源或举例：I've seen this actor in "
+                            'a few films, so the face is very familiar to me. This is a different '
+                            'person from the athlete in the interview I just talked about',
+                    'cue': 'Who the person is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I can see it on TV, and also on a screen in a station near my '
+                            'office → 来源或举例：It comes on during the ad break in the evening, and '
+                            "I've also noticed it on a big screen while I was waiting for a train",
+                    'cue': 'Where you can see it'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：It's a short advert for a drink → 来源或举例：The actor appears, says "
+                            "a few lines about how refreshing it is, and then it's over. There's "
+                            'no big story, just the person and the product',
+                    'cue': 'What the advertisement is about'},
+                   {'label': '喜好',
+                    'line': "正面回答：I remember the ad mainly because of the person, and I don't mind "
+                            'watching it, though I know it is just an advert → 原因：The actor makes '
+                            "it more fun than the usual ones, so I don't reach for the remote",
+                    'cue': 'And explain how you feel about the advertisement'}]},
+ {'id': 50,
+  'title': '看过的现场比赛',
+  'q': 'Describe a live sports event you watched and liked',
+  'cuePoints': ['What it was',
+                'When and where you watched it',
+                'Who you watched it with',
+                'And explain why you liked it'],
+  'tag': '沿用',
+  'recentCount': 1485,
+  'heatRank': 50,
+  'heatLevel': 'star0',
+  'materialId': 'sun',
+  'openingEn': "I'd like to talk about a live sports event I liked.",
+  'openingZh': '看过的一场校园或本地球赛',
+  'sampleEn': "I'd like to talk about a live sports event I liked. It was a real football match I "
+              'watched at my school field. It was a proper game between two classes, with real '
+              'players and a referee. I was standing right by the side of the field, so I could '
+              'see everything clearly. I watched it on a Saturday afternoon during a school sports '
+              'event. It was at our school field, and the whole place was packed with students and '
+              'a few parents. The game started around two and went on for about an hour. I watched '
+              'it with a classmate of mine. We stood together near the goal and kept cheering for '
+              'our friends on the team. He knew some of the players, so he told me who was who. I '
+              'liked it because the atmosphere was really lively. People were shouting and '
+              'clapping, and every goal made the crowd go wild. It was way more exciting than '
+              'watching alone at home on my phone. I felt really happy and caught up in the energy '
+              "of the crowd. I really like it. Whenever I'm there, I feel relaxed, and I can "
+              "forget about my usual stress for a while. I don't have to rush, and my mind feels "
+              'clearer than it does on a normal day. When I leave, I already want to go again, '
+              "because that easy feeling stays with me for a bit. That's why I enjoy it, and "
+              "that's why I'd like to go back.",
+  'sampleZh': '看过的一场校园或本地球赛；What it was（正面回答 → 来源或举例）；When and where you watched it（正面回答 → '
+              '来源或举例）；Who you watched it with（正面回答 → 来源或举例）；And explain why you liked it（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'materialHint': '',
+  'directionId': 'group-G',
+  'directionName': '看过的一场校园或本地球赛',
+  'directionGroup': '人物',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-G',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
+              'go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         "why I enjoy it, and that's why I'd like to go back."}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'What it was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was a real football match I watched at my school field',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was a real football match I watched at my school field',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'It was a proper game between two classes, with real players '
+                                   'and a referee. I was standing right by the side of the field, '
+                                   'so I could see everything clearly',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was a real football match I watched at my school field',
+                              '来源或举例：It was a proper game between two classes, with real players '
+                              'and a referee. I was standing right by the side of the field, so I '
+                              'could see everything clearly'],
+                'hooks': [],
+                'zh': '正面回答：It was a real football match I watched at my school field → 来源或举例：It '
+                      'was a proper game between two classes, with real players and a referee. I '
+                      'was standing right by the side of the field, so I could see everything '
+                      'clearly',
+                'en': 'It was a real football match I watched at my school field. It was a proper '
+                      'game between two classes, with real players and a referee. I was standing '
+                      'right by the side of the field, so I could see everything clearly.',
+                'expandPatterns': None},
+               {'cue': 'When and where you watched it',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I watched it on a Saturday afternoon during a school sports event',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I watched it on a Saturday afternoon during a school sports '
+                                   'event',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'It was at our school field, and the whole place was packed '
+                                   'with students and a few parents. The game started around two '
+                                   'and went on for about an hour',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I watched it on a Saturday afternoon during a school sports '
+                              'event',
+                              '来源或举例：It was at our school field, and the whole place was packed '
+                              'with students and a few parents. The game started around two and '
+                              'went on for about an hour'],
+                'hooks': [],
+                'zh': '正面回答：I watched it on a Saturday afternoon during a school sports event → '
+                      '来源或举例：It was at our school field, and the whole place was packed with '
+                      'students and a few parents. The game started around two and went on for '
+                      'about an hour',
+                'en': 'I watched it on a Saturday afternoon during a school sports event. It was '
+                      'at our school field, and the whole place was packed with students and a few '
+                      'parents. The game started around two and went on for about an hour.',
+                'expandPatterns': None},
+               {'cue': 'Who you watched it with',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I watched it with a classmate of mine',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'I watched it with a classmate of mine', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'We stood together near the goal and kept cheering for our '
+                                   'friends on the team. He knew some of the players, so he told '
+                                   'me who was who',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I watched it with a classmate of mine',
+                              '来源或举例：We stood together near the goal and kept cheering for our '
+                              'friends on the team. He knew some of the players, so he told me who '
+                              'was who'],
+                'hooks': [],
+                'zh': '正面回答：I watched it with a classmate of mine → 来源或举例：We stood together near '
+                      'the goal and kept cheering for our friends on the team. He knew some of the '
+                      'players, so he told me who was who',
+                'en': 'I watched it with a classmate of mine. We stood together near the goal and '
+                      'kept cheering for our friends on the team. He knew some of the players, so '
+                      'he told me who was who.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you liked it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I liked it because the atmosphere was really lively',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I liked it because the atmosphere was really lively',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'People were shouting and clapping, and every goal made the '
+                                   'crowd go wild. It was way more exciting than watching alone at '
+                                   'home on my phone. I felt really happy and caught up in the '
+                                   'energy of the crowd',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I liked it because the atmosphere was really lively',
+                              '原因：People were shouting and clapping, and every goal made the crowd '
+                              'go wild. It was way more exciting than watching alone at home on my '
+                              'phone. I felt really happy and caught up in the energy of the '
+                              'crowd'],
+                'hooks': [],
+                'zh': '正面回答：I liked it because the atmosphere was really lively → 原因：People were '
+                      'shouting and clapping, and every goal made the crowd go wild. It was way '
+                      'more exciting than watching alone at home on my phone. I felt really happy '
+                      'and caught up in the energy of the crowd',
+                'en': 'I liked it because the atmosphere was really lively. People were shouting '
+                      'and clapping, and every goal made the crowd go wild. It was way more '
+                      'exciting than watching alone at home on my phone. I felt really happy and '
+                      'caught up in the energy of the crowd.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It was a real football match I watched at my school field → '
+                            '来源或举例：It was a proper game between two classes, with real players and '
+                            'a referee. I was standing right by the side of the field, so I could '
+                            'see everything clearly',
+                    'cue': 'What it was'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I watched it on a Saturday afternoon during a school sports '
+                            'event → 来源或举例：It was at our school field, and the whole place was '
+                            'packed with students and a few parents. The game started around two '
+                            'and went on for about an hour',
+                    'cue': 'When and where you watched it'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I watched it with a classmate of mine → 来源或举例：We stood together '
+                            'near the goal and kept cheering for our friends on the team. He knew '
+                            'some of the players, so he told me who was who',
+                    'cue': 'Who you watched it with'},
+                   {'label': '喜好',
+                    'line': '正面回答：I liked it because the atmosphere was really lively → 原因：People '
+                            'were shouting and clapping, and every goal made the crowd go wild. It '
+                            'was way more exciting than watching alone at home on my phone. I felt '
+                            'really happy and caught up in the energy of the crowd',
+                    'cue': 'And explain why you liked it'}]},
+ {'id': 51,
+  'title': '特殊场合下吃的食物',
+  'q': 'Describe a food that people eat on special occasions/events',
+  'cuePoints': ['What it is',
+                'What the special event/occasion is',
+                'How it is cooked/made',
+                'And explain why people eat it on that special occasion/event'],
+  'tag': '沿用',
+  'recentCount': 1430,
+  'heatRank': 51,
+  'heatLevel': 'star0',
+  'materialId': 'bear',
+  'openingEn': "I'd like to talk about a kind of food people eat on a special occasion.",
+  'openingZh': '过节在家包饺子',
+  'sampleEn': "I'd like to talk about a kind of food people eat on a special occasion. It's "
+              "dumplings. They're a common food in my family, and we usually have them during "
+              'festivals or family get-togethers. A lot of families I know do the same thing. The '
+              'special occasion is a family festival or a family get-together at home. For '
+              'example, during the Spring Festival or when relatives come over, we always make '
+              "dumplings together. It's never a restaurant thing for us. Family members make the "
+              'filling, wrap the dumplings, and then boil or steam them. First, everyone sits '
+              'around the table and wraps them, then we cook them in a big pot, and after that we '
+              "eat them hot. People chat while they wrap, so it doesn't feel long. People eat them "
+              "on that occasion because it fits the family event, it's a food they always have at "
+              "that time, and it means something to the family. So it's not just about the taste; "
+              "it's about keeping the tradition and being together. I think they do it because it "
+              "means something to them, and it fits that situation or that occasion. It isn't just "
+              'a random choice; people have a reason to care about it. When you look at it that '
+              "way, it feels natural that they would do this, and it isn't hard to understand. "
+              "That's why people care about it.",
+  'sampleZh': '过节在家包饺子；What it is（正面回答 → 来源或举例）；What the special event/occasion is（正面回答 → '
+              '来源或举例）；How it is cooked/made（正面回答 → 时间线+行为描述）；And explain why people eat it on that '
+              'special occasion/event（正面回答 → '
+              '原因）；精神：他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+  'endingTip': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+  'materialHint': '',
+  'directionId': 'group-B',
+  'directionName': '过节在家包饺子',
+  'directionGroup': '家里长辈',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-B',
+  'spiritNum': 8,
+  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
+  'spiritNote': '8B',
+  'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合', '不是随便做的，人们有理由在意', '这么看就很自然，也不难理解', '所以人们才会关心'],
+  'spiritEn': 'I think they do it because it means something to them, and it fits that situation '
+              "or that occasion. It isn't just a random choice; people have a reason to care about "
+              'it. When you look at it that way, it feels natural that they would do this, and it '
+              "isn't hard to understand. That's why people care about it.",
+  'spiritZh': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+  'spiritItems': [{'id': 'spirit-8', 'zh': '他们这样做，是因为这对他们有意义，也适合那个场合', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '不是随便做的，人们有理由在意', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '这么看就很自然，也不难理解', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '所以人们才会关心', 'en': ''},
+                  {'id': 'spirit-8-en',
+                   'zh': '口说英文',
+                   'en': 'I think they do it because it means something to them, and it fits that '
+                         "situation or that occasion. It isn't just a random choice; people have a "
+                         'reason to care about it. When you look at it that way, it feels natural '
+                         "that they would do this, and it isn't hard to understand. That's why "
+                         'people care about it.'}],
+  'gainEn': '',
+  'feelIds': ['spirit-8'],
+  'cueSteps': [{'cue': 'What it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's dumplings",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': "It's dumplings", 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "They're a common food in my family, and we usually have them "
+                                   'during festivals or family get-togethers. A lot of families I '
+                                   'know do the same thing',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's dumplings",
+                              "来源或举例：They're a common food in my family, and we usually have them "
+                              'during festivals or family get-togethers. A lot of families I know '
+                              'do the same thing'],
+                'hooks': [],
+                'zh': "正面回答：It's dumplings → 来源或举例：They're a common food in my family, and we "
+                      'usually have them during festivals or family get-togethers. A lot of '
+                      'families I know do the same thing',
+                'en': "It's dumplings. They're a common food in my family, and we usually have "
+                      'them during festivals or family get-togethers. A lot of families I know do '
+                      'the same thing.',
+                'expandPatterns': None},
+               {'cue': 'What the special event/occasion is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The special occasion is a family festival or a family get-together at '
+                          'home',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The special occasion is a family festival or a family '
+                                   'get-together at home',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'For example, during the Spring Festival or when relatives come '
+                                   "over, we always make dumplings together. It's never a "
+                                   'restaurant thing for us',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The special occasion is a family festival or a family '
+                              'get-together at home',
+                              '来源或举例：For example, during the Spring Festival or when relatives '
+                              "come over, we always make dumplings together. It's never a "
+                              'restaurant thing for us'],
+                'hooks': [],
+                'zh': '正面回答：The special occasion is a family festival or a family get-together at '
+                      'home → 来源或举例：For example, during the Spring Festival or when relatives come '
+                      "over, we always make dumplings together. It's never a restaurant thing for "
+                      'us',
+                'en': 'The special occasion is a family festival or a family get-together at home. '
+                      'For example, during the Spring Festival or when relatives come over, we '
+                      "always make dumplings together. It's never a restaurant thing for us.",
+                'expandPatterns': None},
+               {'cue': 'How it is cooked/made',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'Family members make the filling, wrap the dumplings, and then boil or '
+                          'steam them',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'Family members make the filling, wrap the dumplings, and then '
+                                   'boil or steam them',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'First, everyone sits around the table and wraps them, then we '
+                                   'cook them in a big pot, and after that we eat them hot. People '
+                                   "chat while they wrap, so it doesn't feel long",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：Family members make the filling, wrap the dumplings, and then '
+                              'boil or steam them',
+                              '时间线+行为描述：First, everyone sits around the table and wraps them, then '
+                              'we cook them in a big pot, and after that we eat them hot. People '
+                              "chat while they wrap, so it doesn't feel long"],
+                'hooks': [],
+                'zh': '正面回答：Family members make the filling, wrap the dumplings, and then boil or '
+                      'steam them → 时间线+行为描述：First, everyone sits around the table and wraps them, '
+                      'then we cook them in a big pot, and after that we eat them hot. People chat '
+                      "while they wrap, so it doesn't feel long",
+                'en': 'Family members make the filling, wrap the dumplings, and then boil or steam '
+                      'them. First, everyone sits around the table and wraps them, then we cook '
+                      'them in a big pot, and after that we eat them hot. People chat while they '
+                      "wrap, so it doesn't feel long.",
+                'expandPatterns': None},
+               {'cue': 'And explain why people eat it on that special occasion/event',
+                'label': '观点',
+                'role': '',
+                'lineEn': "People eat them on that occasion because it fits the family event, it's "
+                          'a food they always have at that time, and it means something to the '
+                          'family',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'People eat them on that occasion because it fits the family '
+                                   "event, it's a food they always have at that time, and it means "
+                                   'something to the family',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "So it's not just about the taste; it's about keeping the "
+                                   'tradition and being together',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：People eat them on that occasion because it fits the family '
+                              "event, it's a food they always have at that time, and it means "
+                              'something to the family',
+                              "原因：So it's not just about the taste; it's about keeping the "
+                              'tradition and being together'],
+                'hooks': [],
+                'zh': '正面回答：People eat them on that occasion because it fits the family event, '
+                      "it's a food they always have at that time, and it means something to the "
+                      "family → 原因：So it's not just about the taste; it's about keeping the "
+                      'tradition and being together',
+                'en': "People eat them on that occasion because it fits the family event, it's a "
+                      'food they always have at that time, and it means something to the family. '
+                      "So it's not just about the taste; it's about keeping the tradition and "
+                      'being together.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It's dumplings → 来源或举例：They're a common food in my family, and "
+                            'we usually have them during festivals or family get-togethers. A lot '
+                            'of families I know do the same thing',
+                    'cue': 'What it is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：The special occasion is a family festival or a family '
+                            'get-together at home → 来源或举例：For example, during the Spring Festival '
+                            "or when relatives come over, we always make dumplings together. It's "
+                            'never a restaurant thing for us',
+                    'cue': 'What the special event/occasion is'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：Family members make the filling, wrap the dumplings, and then '
+                            'boil or steam them → 时间线+行为描述：First, everyone sits around the table '
+                            'and wraps them, then we cook them in a big pot, and after that we eat '
+                            "them hot. People chat while they wrap, so it doesn't feel long",
+                    'cue': 'How it is cooked/made'},
+                   {'label': '观点',
+                    'line': '正面回答：People eat them on that occasion because it fits the family '
+                            "event, it's a food they always have at that time, and it means "
+                            "something to the family → 原因：So it's not just about the taste; it's "
+                            'about keeping the tradition and being together',
+                    'cue': 'And explain why people eat it on that special occasion/event'}]},
+ {'id': 52,
+  'title': '长期追求/目标',
+  'q': 'Describe a long-term goal/ambition you would like to achieve',
+  'cuePoints': ['How long you have had this goal/ambition',
+                'What it is',
+                'How you will achieve it',
+                'And explain why you set it'],
+  'tag': '沿用',
+  'recentCount': 1375,
+  'heatRank': 52,
+  'heatLevel': 'star0',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about a long-term goal I have.",
+  'openingZh': '把课真正学好，不让学习停在考试',
+  'sampleEn': "I'd like to talk about a long-term goal I have. I've had this goal for about a "
+              'year, since I started this stage of study. The goal is to really learn my course '
+              "well and not let my learning stop at exams. For me, it's more interesting and also "
+              'more practical. I want to use what I learn, not just memorize it. I keep regular '
+              "notes, I review after class, and I ask the teacher when I'm stuck. After each "
+              'class, I spend ten minutes going over my notes. Then, if something is unclear, I '
+              'ask the teacher the next day. I set it because it fits what I want to do now, and '
+              'it will still matter later, not just for one test. So I keep working on it because '
+              'I know it will help me in the future. I would go with this because it actually fits '
+              'the situation, and it would be useful, not just something that looks good at first. '
+              "I also think it matters in the long run, so it wouldn't be forgotten after a short "
+              'time. When I compare it with other options, this one still makes more sense to me. '
+              "That's why I set this goal. After that, I felt I could handle this kind of thing a "
+              'bit better. I became more careful, and I also learned to deal with it instead of '
+              "just getting stuck. That's what I got from this experience.",
+  'sampleZh': '把课真正学好，不让学习停在考试；How long you have had this goal/ambition（正面回答）；What it is（正面回答 → '
+              '来源或举例）；How you will achieve it（正面回答 → 时间线+行为描述）；And explain why you set it（正面回答 → '
+              '原因）；精神：我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才定了这个目标；可选收获一句',
+  'endingTip': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才定了这个目标',
+  'materialHint': '',
+  'directionId': 'group-C',
+  'directionName': '把课真正学好，不让学习停在考试',
+  'directionGroup': '学习日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-C',
+  'spiritNum': 8,
+  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
+  'spiritNote': '8A',
+  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用', '不是只图一时好看', '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', '所以我才定了这个目标'],
+  'spiritEn': 'I would go with this because it actually fits the situation, and it would be '
+              'useful, not just something that looks good at first. I also think it matters in the '
+              "long run, so it wouldn't be forgotten after a short time. When I compare it with "
+              "other options, this one still makes more sense to me. That's why I set this goal.",
+  'spiritZh': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才定了这个目标',
+  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '不是只图一时好看', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '所以我才定了这个目标', 'en': ''},
+                  {'id': 'spirit-8-en',
+                   'zh': '口说英文',
+                   'en': 'I would go with this because it actually fits the situation, and it '
+                         'would be useful, not just something that looks good at first. I also '
+                         "think it matters in the long run, so it wouldn't be forgotten after a "
+                         'short time. When I compare it with other options, this one still makes '
+                         "more sense to me. That's why I set this goal."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-8'],
+  'cueSteps': [{'cue': 'How long you have had this goal/ambition',
+                'label': '事实陈述／频次',
+                'role': '',
+                'lineEn': "I've had this goal for about a year, since I started this stage of "
+                          'study',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I've had this goal for about a year, since I started this "
+                                   'stage of study',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I've had this goal for about a year, since I started this "
+                              'stage of study'],
+                'hooks': [],
+                'zh': "正面回答：I've had this goal for about a year, since I started this stage of "
+                      'study',
+                'en': "I've had this goal for about a year, since I started this stage of study.",
+                'expandPatterns': None},
+               {'cue': 'What it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The goal is to really learn my course well and not let my learning stop '
+                          'at exams',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The goal is to really learn my course well and not let my '
+                                   'learning stop at exams',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "For me, it's more interesting and also more practical. I want "
+                                   'to use what I learn, not just memorize it',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The goal is to really learn my course well and not let my '
+                              'learning stop at exams',
+                              "来源或举例：For me, it's more interesting and also more practical. I want "
+                              'to use what I learn, not just memorize it'],
+                'hooks': [],
+                'zh': '正面回答：The goal is to really learn my course well and not let my learning '
+                      "stop at exams → 来源或举例：For me, it's more interesting and also more "
+                      'practical. I want to use what I learn, not just memorize it',
+                'en': 'The goal is to really learn my course well and not let my learning stop at '
+                      "exams. For me, it's more interesting and also more practical. I want to use "
+                      'what I learn, not just memorize it.',
+                'expandPatterns': None},
+               {'cue': 'How you will achieve it',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I keep regular notes, I review after class, and I ask the teacher when '
+                          "I'm stuck",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I keep regular notes, I review after class, and I ask the '
+                                   "teacher when I'm stuck",
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'After each class, I spend ten minutes going over my notes. '
+                                   'Then, if something is unclear, I ask the teacher the next day',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I keep regular notes, I review after class, and I ask the '
+                              "teacher when I'm stuck",
+                              '时间线+行为描述：After each class, I spend ten minutes going over my notes. '
+                              'Then, if something is unclear, I ask the teacher the next day'],
+                'hooks': [],
+                'zh': '正面回答：I keep regular notes, I review after class, and I ask the teacher when '
+                      "I'm stuck → 时间线+行为描述：After each class, I spend ten minutes going over my "
+                      'notes. Then, if something is unclear, I ask the teacher the next day',
+                'en': "I keep regular notes, I review after class, and I ask the teacher when I'm "
+                      'stuck. After each class, I spend ten minutes going over my notes. Then, if '
+                      'something is unclear, I ask the teacher the next day.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you set it',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I set it because it fits what I want to do now, and it will still '
+                          'matter later, not just for one test',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I set it because it fits what I want to do now, and it will '
+                                   'still matter later, not just for one test',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'So I keep working on it because I know it will help me in the '
+                                   'future',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I set it because it fits what I want to do now, and it will '
+                              'still matter later, not just for one test',
+                              '原因：So I keep working on it because I know it will help me in the '
+                              'future'],
+                'hooks': [],
+                'zh': '正面回答：I set it because it fits what I want to do now, and it will still '
+                      'matter later, not just for one test → 原因：So I keep working on it because I '
+                      'know it will help me in the future',
+                'en': 'I set it because it fits what I want to do now, and it will still matter '
+                      'later, not just for one test. So I keep working on it because I know it '
+                      'will help me in the future.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述／频次',
+                    'line': "正面回答：I've had this goal for about a year, since I started this stage "
+                            'of study',
+                    'cue': 'How long you have had this goal/ambition'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：The goal is to really learn my course well and not let my '
+                            "learning stop at exams → 来源或举例：For me, it's more interesting and also "
+                            'more practical. I want to use what I learn, not just memorize it',
+                    'cue': 'What it is'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I keep regular notes, I review after class, and I ask the '
+                            "teacher when I'm stuck → 时间线+行为描述：After each class, I spend ten "
+                            'minutes going over my notes. Then, if something is unclear, I ask the '
+                            'teacher the next day',
+                    'cue': 'How you will achieve it'},
+                   {'label': '观点',
+                    'line': '正面回答：I set it because it fits what I want to do now, and it will '
+                            'still matter later, not just for one test → 原因：So I keep working on '
+                            'it because I know it will help me in the future',
+                    'cue': 'And explain why you set it'}]},
+ {'id': 53,
+  'title': '在团队中工作',
+  'q': 'Describe a time when you worked in a group',
+  'cuePoints': ['What you did',
+                'Who you worked with',
+                'What problems you faced',
+                'And explain why you worked in the group'],
+  'tag': '沿用',
+  'recentCount': 1320,
+  'heatRank': 53,
+  'heatLevel': 'star0',
+  'materialId': 'badminton',
+  'openingEn': "I'd like to talk about a time I worked in a group.",
+  'openingZh': '小组作业：选题不统一、有人交得晚',
+  'sampleEn': "I'd like to talk about a time I worked in a group. We had to do a group "
+              'presentation for one of my courses. We met after class to put the slides together. '
+              "I worked with a few classmates from that course. We didn't know each other very "
+              "well at first. So we just split the work. We didn't agree on the topic at first, "
+              "and someone handed in their part late. We didn't agree at first, then one person "
+              'sent slides late. I worked in the group because it was part of the course, and we '
+              "needed different people to finish different parts. Working alone wouldn't have met "
+              'the task, because the teacher wanted us to show we could work as a team. I would go '
+              'with this because it actually fits the situation, and it would be useful, not just '
+              'something that looks good at first. I also think it matters in the long run, so it '
+              "wouldn't be forgotten after a short time. When I compare it with other options, "
+              "this one still makes more sense to me. That's why I worked in the group. After "
+              'that, I felt I could handle this kind of thing a bit better. I became more careful, '
+              "and I also learned to deal with it instead of just getting stuck. That's what I got "
+              'from this experience.',
+  'sampleZh': '小组作业：选题不统一、有人交得晚；What you did（正面回答 → 来源或举例）；Who you worked with（正面回答 → 来源或举例）；What '
+              'problems you faced（正面回答 → 来源或举例）；And explain why you worked in the group（正面回答 → '
+              '原因）；精神：我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才会在这个小组里做；可选收获一句',
+  'endingTip': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才会在这个小组里做',
+  'materialHint': '',
+  'directionId': 'group-C',
+  'directionName': '小组作业：选题不统一、有人交得晚',
+  'directionGroup': '学习日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-C',
+  'spiritNum': 8,
+  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
+  'spiritNote': '8A',
+  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用',
+                    '不是只图一时好看',
+                    '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通',
+                    '所以我才会在这个小组里做'],
+  'spiritEn': 'I would go with this because it actually fits the situation, and it would be '
+              'useful, not just something that looks good at first. I also think it matters in the '
+              "long run, so it wouldn't be forgotten after a short time. When I compare it with "
+              "other options, this one still makes more sense to me. That's why I worked in the "
+              'group.',
+  'spiritZh': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才会在这个小组里做',
+  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '不是只图一时好看', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '所以我才会在这个小组里做', 'en': ''},
+                  {'id': 'spirit-8-en',
+                   'zh': '口说英文',
+                   'en': 'I would go with this because it actually fits the situation, and it '
+                         'would be useful, not just something that looks good at first. I also '
+                         "think it matters in the long run, so it wouldn't be forgotten after a "
+                         'short time. When I compare it with other options, this one still makes '
+                         "more sense to me. That's why I worked in the group."}],
+  'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
+            "careful, and I also learned to deal with it instead of just getting stuck. That's "
+            'what I got from this experience.',
+  'feelIds': ['spirit-8'],
+  'cueSteps': [{'cue': 'What you did',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'We had to do a group presentation for one of my courses',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'We had to do a group presentation for one of my courses',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'We met after class to put the slides together',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：We had to do a group presentation for one of my courses',
+                              '来源或举例：We met after class to put the slides together'],
+                'hooks': [],
+                'zh': '正面回答：We had to do a group presentation for one of my courses → 来源或举例：We met '
+                      'after class to put the slides together',
+                'en': 'We had to do a group presentation for one of my courses. We met after class '
+                      'to put the slides together.',
+                'expandPatterns': None},
+               {'cue': 'Who you worked with',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I worked with a few classmates from that course',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I worked with a few classmates from that course',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "We didn't know each other very well at first. So we just split "
+                                   'the work',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I worked with a few classmates from that course',
+                              "来源或举例：We didn't know each other very well at first. So we just "
+                              'split the work'],
+                'hooks': [],
+                'zh': "正面回答：I worked with a few classmates from that course → 来源或举例：We didn't know "
+                      'each other very well at first. So we just split the work',
+                'en': "I worked with a few classmates from that course. We didn't know each other "
+                      'very well at first. So we just split the work.',
+                'expandPatterns': None},
+               {'cue': 'What problems you faced',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "We didn't agree on the topic at first, and someone handed in their part "
+                          'late',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "We didn't agree on the topic at first, and someone handed in "
+                                   'their part late',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "We didn't agree at first, then one person sent slides late",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：We didn't agree on the topic at first, and someone handed in "
+                              'their part late',
+                              "来源或举例：We didn't agree at first, then one person sent slides late"],
+                'hooks': [],
+                'zh': "正面回答：We didn't agree on the topic at first, and someone handed in their "
+                      "part late → 来源或举例：We didn't agree at first, then one person sent slides "
+                      'late',
+                'en': "We didn't agree on the topic at first, and someone handed in their part "
+                      "late. We didn't agree at first, then one person sent slides late.",
+                'expandPatterns': None},
+               {'cue': 'And explain why you worked in the group',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I worked in the group because it was part of the course, and we needed '
+                          'different people to finish different parts',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I worked in the group because it was part of the course, and '
+                                   'we needed different people to finish different parts',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "Working alone wouldn't have met the task, because the teacher "
+                                   'wanted us to show we could work as a team',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I worked in the group because it was part of the course, and '
+                              'we needed different people to finish different parts',
+                              "原因：Working alone wouldn't have met the task, because the teacher "
+                              'wanted us to show we could work as a team'],
+                'hooks': [],
+                'zh': '正面回答：I worked in the group because it was part of the course, and we needed '
+                      "different people to finish different parts → 原因：Working alone wouldn't have "
+                      'met the task, because the teacher wanted us to show we could work as a team',
+                'en': 'I worked in the group because it was part of the course, and we needed '
+                      "different people to finish different parts. Working alone wouldn't have met "
+                      'the task, because the teacher wanted us to show we could work as a team.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：We had to do a group presentation for one of my courses → '
+                            '来源或举例：We met after class to put the slides together',
+                    'cue': 'What you did'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I worked with a few classmates from that course → 来源或举例：We '
+                            "didn't know each other very well at first. So we just split the work",
+                    'cue': 'Who you worked with'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：We didn't agree on the topic at first, and someone handed in "
+                            "their part late → 来源或举例：We didn't agree at first, then one person "
+                            'sent slides late',
+                    'cue': 'What problems you faced'},
+                   {'label': '观点',
+                    'line': '正面回答：I worked in the group because it was part of the course, and we '
+                            'needed different people to finish different parts → 原因：Working alone '
+                            "wouldn't have met the task, because the teacher wanted us to show we "
+                            'could work as a team',
+                    'cue': 'And explain why you worked in the group'}]},
+ {'id': 54,
+  'title': '近期改变的计划',
+  'q': 'Describe a plan that you had to change recently',
+  'cuePoints': ['When this happened',
+                'What made you change the plan',
+                'What the new plan was',
+                'And how you felt about the change'],
+  'tag': '沿用',
+  'recentCount': 1265,
+  'heatRank': 54,
+  'heatLevel': 'star0',
+  'materialId': 'yumeng',
+  'openingEn': "I'd like to talk about a time I had to change my plan recently.",
+  'openingZh': '本想周日看展，家里临时需要留下',
+  'sampleEn': "I'd like to talk about a time I had to change my plan recently. It happened one "
+              "recent weekend, on a Sunday. I remember the day because I'd already checked the "
+              'opening times of a museum near my place. My classmate and I had agreed to meet in '
+              'the afternoon. I had planned to go to a museum or a cinema with a classmate, but my '
+              'family needed me to stay at home and help. So I had to change the plan. Nobody was '
+              'angry, but the timing was bad, because everything was already set for that '
+              'afternoon. I stayed in and helped at home, and I told my classmate we would find '
+              "another day. I sent her a quick message that morning so she wouldn't wait for me. "
+              'Then I spent the afternoon helping my family, and we agreed to look at another '
+              "weekend. At the time I felt frustrated and a bit helpless. I'd already planned the "
+              'whole day, so it was hard to drop it. I knew staying home was right, but I still '
+              'felt a bit stuck. At the time I felt quite frustrated, and a bit helpless. I kept '
+              "thinking I should be able to handle it, but I just couldn't, and that made me more "
+              "anxious. I didn't know how long it would take, so I just wanted the situation to be "
+              "over. Later I felt a bit better, but I still remember how stuck I was. That's how I "
+              'felt about it.',
+  'sampleZh': '本想周日看展，家里临时需要留下；When this happened（正面回答 → 来源或举例）；What made you change the plan（正面回答 '
+              '→ 原因）；What the new plan was（正面回答 → 来源或举例）；And how you felt about the change（正面回答 → '
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'materialHint': '',
+  'directionId': 'group-H',
+  'directionName': '本想周日看展，家里临时需要留下',
+  'directionGroup': '经历',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-H',
+  'spiritNum': 4,
+  'spiritName': '着急、卡住、无奈',
+  'spiritNote': '第4类',
+  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
+              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
+              'know how long it would take, so I just wanted the situation to be over. Later I '
+              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
+              'it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
+                  {'id': 'spirit-4-en',
+                   'zh': '口说英文',
+                   'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
+                         "I should be able to handle it, but I just couldn't, and that made me "
+                         "more anxious. I didn't know how long it would take, so I just wanted the "
+                         'situation to be over. Later I felt a bit better, but I still remember '
+                         "how stuck I was. That's how I felt about it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-4'],
+  'cueSteps': [{'cue': 'When this happened',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It happened one recent weekend, on a Sunday',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It happened one recent weekend, on a Sunday',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I remember the day because I'd already checked the opening "
+                                   'times of a museum near my place. My classmate and I had agreed '
+                                   'to meet in the afternoon',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It happened one recent weekend, on a Sunday',
+                              "来源或举例：I remember the day because I'd already checked the opening "
+                              'times of a museum near my place. My classmate and I had agreed to '
+                              'meet in the afternoon'],
+                'hooks': [],
+                'zh': '正面回答：It happened one recent weekend, on a Sunday → 来源或举例：I remember the day '
+                      "because I'd already checked the opening times of a museum near my place. My "
+                      'classmate and I had agreed to meet in the afternoon',
+                'en': "It happened one recent weekend, on a Sunday. I remember the day because I'd "
+                      'already checked the opening times of a museum near my place. My classmate '
+                      'and I had agreed to meet in the afternoon.',
+                'expandPatterns': None},
+               {'cue': 'What made you change the plan',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I had planned to go to a museum or a cinema with a classmate, but my '
+                          'family needed me to stay at home and help',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I had planned to go to a museum or a cinema with a classmate, '
+                                   'but my family needed me to stay at home and help',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'So I had to change the plan. Nobody was angry, but the timing '
+                                   'was bad, because everything was already set for that afternoon',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I had planned to go to a museum or a cinema with a classmate, '
+                              'but my family needed me to stay at home and help',
+                              '原因：So I had to change the plan. Nobody was angry, but the timing '
+                              'was bad, because everything was already set for that afternoon'],
+                'hooks': [],
+                'zh': '正面回答：I had planned to go to a museum or a cinema with a classmate, but my '
+                      'family needed me to stay at home and help → 原因：So I had to change the plan. '
+                      'Nobody was angry, but the timing was bad, because everything was already '
+                      'set for that afternoon',
+                'en': 'I had planned to go to a museum or a cinema with a classmate, but my family '
+                      'needed me to stay at home and help. So I had to change the plan. Nobody was '
+                      'angry, but the timing was bad, because everything was already set for that '
+                      'afternoon.',
+                'expandPatterns': None},
+               {'cue': 'What the new plan was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I stayed in and helped at home, and I told my classmate we would find '
+                          'another day',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I stayed in and helped at home, and I told my classmate we '
+                                   'would find another day',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "I sent her a quick message that morning so she wouldn't wait "
+                                   'for me. Then I spent the afternoon helping my family, and we '
+                                   'agreed to look at another weekend',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I stayed in and helped at home, and I told my classmate we '
+                              'would find another day',
+                              "来源或举例：I sent her a quick message that morning so she wouldn't wait "
+                              'for me. Then I spent the afternoon helping my family, and we agreed '
+                              'to look at another weekend'],
+                'hooks': [],
+                'zh': '正面回答：I stayed in and helped at home, and I told my classmate we would find '
+                      "another day → 来源或举例：I sent her a quick message that morning so she wouldn't "
+                      'wait for me. Then I spent the afternoon helping my family, and we agreed to '
+                      'look at another weekend',
+                'en': 'I stayed in and helped at home, and I told my classmate we would find '
+                      "another day. I sent her a quick message that morning so she wouldn't wait "
+                      'for me. Then I spent the afternoon helping my family, and we agreed to look '
+                      'at another weekend.',
+                'expandPatterns': None},
+               {'cue': 'And how you felt about the change',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'At the time I felt frustrated and a bit helpless',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'At the time I felt frustrated and a bit helpless',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I'd already planned the whole day, so it was hard to drop it. "
+                                   'I knew staying home was right, but I still felt a bit stuck',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：At the time I felt frustrated and a bit helpless',
+                              "原因：I'd already planned the whole day, so it was hard to drop it. I "
+                              'knew staying home was right, but I still felt a bit stuck'],
+                'hooks': [],
+                'zh': "正面回答：At the time I felt frustrated and a bit helpless → 原因：I'd already "
+                      'planned the whole day, so it was hard to drop it. I knew staying home was '
+                      'right, but I still felt a bit stuck',
+                'en': "At the time I felt frustrated and a bit helpless. I'd already planned the "
+                      'whole day, so it was hard to drop it. I knew staying home was right, but I '
+                      'still felt a bit stuck.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It happened one recent weekend, on a Sunday → 来源或举例：I remember '
+                            "the day because I'd already checked the opening times of a museum "
+                            'near my place. My classmate and I had agreed to meet in the afternoon',
+                    'cue': 'When this happened'},
+                   {'label': '观点',
+                    'line': '正面回答：I had planned to go to a museum or a cinema with a classmate, '
+                            'but my family needed me to stay at home and help → 原因：So I had to '
+                            'change the plan. Nobody was angry, but the timing was bad, because '
+                            'everything was already set for that afternoon',
+                    'cue': 'What made you change the plan'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I stayed in and helped at home, and I told my classmate we would '
+                            'find another day → 来源或举例：I sent her a quick message that morning so '
+                            "she wouldn't wait for me. Then I spent the afternoon helping my "
+                            'family, and we agreed to look at another weekend',
+                    'cue': 'What the new plan was'},
+                   {'label': '喜好',
+                    'line': "正面回答：At the time I felt frustrated and a bit helpless → 原因：I'd "
+                            'already planned the whole day, so it was hard to drop it. I knew '
+                            'staying home was right, but I still felt a bit stuck',
+                    'cue': 'And how you felt about the change'}]},
+ {'id': 55,
+  'title': '商业上很成功的人',
+  'q': 'Describe a person you know who has a successful business',
+  'cuePoints': ['Who this person is',
+                'How you got to know him/her',
+                'Why and how he/she started the business',
+                'What business he/she does',
+                'And explain why you think the business is successful'],
+  'tag': '沿用',
+  'recentCount': 1210,
+  'heatRank': 55,
+  'heatLevel': 'star0',
+  'materialId': 'bear',
+  'openingEn': "I'd like to talk about a person who has a successful business.",
+  'openingZh': '经营小店的熟人',
+  'sampleEn': "I'd like to talk about a person who has a successful business. The person is a "
+              "family friend of ours, and he runs a small shop in my neighbourhood. We've known "
+              "him for years because he's close to my parents. I got to know him through my "
+              'family, since my parents have been shopping at his shop for a long time. Sometimes '
+              "I go with them, so I've talked to him a few times. He started the business in a "
+              'small way, because he saw that people nearby needed a grocery shop that stayed open '
+              'later. At first he just sold a few basic things, but then he learned by doing it '
+              'day after day and slowly added more stock. He runs a small local grocery shop, the '
+              "kind that sells everyday things like rice, oil, snacks and drinks. It's just a "
+              "simple shop on our street, and he's there almost every day. I think it's successful "
+              "because he has regular customers and he's careful about quality and opening hours. "
+              'People trust him, so they keep coming back, and for now it works well. I think so '
+              'because this is how he/she usually is, not just once. You can see it in the way '
+              "he/she does things, and it doesn't feel like a show for other people. Over time, "
+              "that same quality keeps showing up, so it isn't a lucky moment. I didn't come to "
+              "this idea after only one day. That's why I think the business is successful.",
+  'sampleZh': '经营小店的熟人；Who this person is（正面回答 → 来源或举例）；How you got to know him/her（正面回答 → '
+              '来源或举例）；Why and how he/she started the business（正面回答 → 时间线+行为描述）；What business '
+              'he/she does（正面回答 → 来源或举例）；And explain why you think the business is successful（正面回答 '
+              '→ '
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这门生意是成功的',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这门生意是成功的',
+  'materialHint': '',
+  'directionId': 'group-G',
+  'directionName': '经营小店的熟人',
+  'directionGroup': '人物',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-G',
+  'spiritNum': 7,
+  'spiritName': '为什么觉得是这样（判断，不是心情）',
+  'spiritNote': '第7类',
+  'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
+                    '从他做事的方式能看出来，不像做给别人看',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '所以我才觉得这门生意是成功的'],
+  'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
+              "the way he/she does things, and it doesn't feel like a show for other people. Over "
+              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
+              "to this idea after only one day. That's why I think the business is successful.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这门生意是成功的',
+  'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '所以我才觉得这门生意是成功的', 'en': ''},
+                  {'id': 'spirit-7-en',
+                   'zh': '口说英文',
+                   'en': 'I think so because this is how he/she usually is, not just once. You can '
+                         "see it in the way he/she does things, and it doesn't feel like a show "
+                         'for other people. Over time, that same quality keeps showing up, so it '
+                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         "That's why I think the business is successful."}],
+  'gainEn': '',
+  'feelIds': ['spirit-7'],
+  'cueSteps': [{'cue': 'Who this person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'The person is a family friend of ours, and he runs a small shop in my '
+                          'neighbourhood',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'The person is a family friend of ours, and he runs a small '
+                                   'shop in my neighbourhood',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "We've known him for years because he's close to my parents",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：The person is a family friend of ours, and he runs a small '
+                              'shop in my neighbourhood',
+                              "来源或举例：We've known him for years because he's close to my parents"],
+                'hooks': [],
+                'zh': '正面回答：The person is a family friend of ours, and he runs a small shop in my '
+                      "neighbourhood → 来源或举例：We've known him for years because he's close to my "
+                      'parents',
+                'en': 'The person is a family friend of ours, and he runs a small shop in my '
+                      "neighbourhood. We've known him for years because he's close to my parents.",
+                'expandPatterns': None},
+               {'cue': 'How you got to know him/her',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I got to know him through my family, since my parents have been '
+                          'shopping at his shop for a long time',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I got to know him through my family, since my parents have '
+                                   'been shopping at his shop for a long time',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "Sometimes I go with them, so I've talked to him a few times",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I got to know him through my family, since my parents have '
+                              'been shopping at his shop for a long time',
+                              "来源或举例：Sometimes I go with them, so I've talked to him a few times"],
+                'hooks': [],
+                'zh': '正面回答：I got to know him through my family, since my parents have been '
+                      'shopping at his shop for a long time → 来源或举例：Sometimes I go with them, so '
+                      "I've talked to him a few times",
+                'en': 'I got to know him through my family, since my parents have been shopping at '
+                      "his shop for a long time. Sometimes I go with them, so I've talked to him a "
+                      'few times.',
+                'expandPatterns': None},
+               {'cue': 'Why and how he/she started the business',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'He started the business in a small way, because he saw that people '
+                          'nearby needed a grocery shop that stayed open later',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'He started the business in a small way, because he saw that '
+                                   'people nearby needed a grocery shop that stayed open later',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'At first he just sold a few basic things, but then he learned '
+                                   'by doing it day after day and slowly added more stock',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：He started the business in a small way, because he saw that '
+                              'people nearby needed a grocery shop that stayed open later',
+                              '时间线+行为描述：At first he just sold a few basic things, but then he '
+                              'learned by doing it day after day and slowly added more stock'],
+                'hooks': [],
+                'zh': '正面回答：He started the business in a small way, because he saw that people '
+                      'nearby needed a grocery shop that stayed open later → 时间线+行为描述：At first he '
+                      'just sold a few basic things, but then he learned by doing it day after day '
+                      'and slowly added more stock',
+                'en': 'He started the business in a small way, because he saw that people nearby '
+                      'needed a grocery shop that stayed open later. At first he just sold a few '
+                      'basic things, but then he learned by doing it day after day and slowly '
+                      'added more stock.',
+                'expandPatterns': None},
+               {'cue': 'What business he/she does',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'He runs a small local grocery shop, the kind that sells everyday things '
+                          'like rice, oil, snacks and drinks',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'He runs a small local grocery shop, the kind that sells '
+                                   'everyday things like rice, oil, snacks and drinks',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "It's just a simple shop on our street, and he's there almost "
+                                   'every day',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：He runs a small local grocery shop, the kind that sells '
+                              'everyday things like rice, oil, snacks and drinks',
+                              "来源或举例：It's just a simple shop on our street, and he's there almost "
+                              'every day'],
+                'hooks': [],
+                'zh': '正面回答：He runs a small local grocery shop, the kind that sells everyday '
+                      "things like rice, oil, snacks and drinks → 来源或举例：It's just a simple shop on "
+                      "our street, and he's there almost every day",
+                'en': 'He runs a small local grocery shop, the kind that sells everyday things '
+                      "like rice, oil, snacks and drinks. It's just a simple shop on our street, "
+                      "and he's there almost every day.",
+                'expandPatterns': None},
+               {'cue': 'And explain why you think the business is successful',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I think it's successful because he has regular customers and he's "
+                          'careful about quality and opening hours',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I think it's successful because he has regular customers and "
+                                   "he's careful about quality and opening hours",
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'People trust him, so they keep coming back, and for now it '
+                                   'works well',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I think it's successful because he has regular customers and "
+                              "he's careful about quality and opening hours",
+                              '原因：People trust him, so they keep coming back, and for now it works '
+                              'well'],
+                'hooks': [],
+                'zh': "正面回答：I think it's successful because he has regular customers and he's "
+                      'careful about quality and opening hours → 原因：People trust him, so they keep '
+                      'coming back, and for now it works well',
+                'en': "I think it's successful because he has regular customers and he's careful "
+                      'about quality and opening hours. People trust him, so they keep coming '
+                      'back, and for now it works well.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：The person is a family friend of ours, and he runs a small shop '
+                            "in my neighbourhood → 来源或举例：We've known him for years because he's "
+                            'close to my parents',
+                    'cue': 'Who this person is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I got to know him through my family, since my parents have been '
+                            'shopping at his shop for a long time → 来源或举例：Sometimes I go with '
+                            "them, so I've talked to him a few times",
+                    'cue': 'How you got to know him/her'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：He started the business in a small way, because he saw that '
+                            'people nearby needed a grocery shop that stayed open later → '
+                            '时间线+行为描述：At first he just sold a few basic things, but then he '
+                            'learned by doing it day after day and slowly added more stock',
+                    'cue': 'Why and how he/she started the business'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：He runs a small local grocery shop, the kind that sells everyday '
+                            "things like rice, oil, snacks and drinks → 来源或举例：It's just a simple "
+                            "shop on our street, and he's there almost every day",
+                    'cue': 'What business he/she does'},
+                   {'label': '观点',
+                    'line': "正面回答：I think it's successful because he has regular customers and "
+                            "he's careful about quality and opening hours → 原因：People trust him, "
+                            'so they keep coming back, and for now it works well',
+                    'cue': 'And explain why you think the business is successful'}]},
+ {'id': 56,
   'title': '想从事医疗行业的人',
   'q': 'Describe a person you know who would like to choose a career in the medical field (e.g. a '
        'doctor, a nurse)',
@@ -1328,562 +10444,199 @@ QUESTIONS = [{'id': 1,
                 'When he/she started to think about that',
                 'What he/she would like to do',
                 'And explain why he/she would like to choose this career'],
-  'tag': '新增',
-  'recentCount': 1568,
-  'heatRank': 14,
-  'heatLevel': 'star1',
-  'openingEn': 'The person closest to a future medical career in my life is my friend Yumeng, who '
-               'has always been the one who cares for others first.',
-  'openingZh': '我想说的是表妹琳琳：她很明确想走医疗方向，以后做护士或相关工作。',
+  'tag': '沿用',
+  'recentCount': 1155,
+  'heatRank': 56,
+  'heatLevel': 'star0',
   'materialId': 'linlin',
-  'materialHint': '主线就是表妹琳琳想当护士。去背补充素材「琳琳」即可；不要再套雨萌考研故事。',
-  'endingTip': '我支持她：她真的适合照顾人，也愿意为这事长期投入。',
-  'sampleEn': 'The person closest to a future medical career in my life is my friend Yumeng, who '
-              'has always been the one who cares for others first. Yumeng is one of my most '
-              'important friends. We grew up in the same neighborhood and went to the same school, '
-              'so I have known her for most of my life. She started thinking seriously about '
-              'nursing during our third year at university, when many of us faced crossroads about '
-              "master's degrees or jobs. She is really smart and optimistic, and whether in study "
-              'or personal life she is always willing to listen and support people. I still '
-              'remember we walked around the campus while she listened very patiently to my '
-              'worries, then told me to think about what I want to do for the rest of my life. '
-              'That same empathy is why she wants to become a nurse: she believes calm words and '
-              'careful care can give patients strength the way her advice gave me strength. Her '
-              'passion feels genuine, and I still appreciate how wisely she connects caring with a '
-              'real career path.',
-  'sampleZh': '雨萌从小同街区长大，大学时认真考虑护理；她总是耐心倾听支持他人，这份共情让她想用专业照顾病人。',
-  'applyOutline': [{'label': '何时认识', 'line': '她是表妹，从小亲戚聚会就熟'},
-                   {'label': '何时动念', 'line': '高中志愿者去医院帮忙后，她说想正式学护理'},
-                   {'label': '想做什么', 'line': '先考护理相关专业，以后做病房护士，再慢慢看要不要深造'},
-                   {'label': '为什么', 'line': '她耐心、不怕琐碎，看到病人被好好照顾会特别有成就感'}]},
- {'id': 15,
-  'title': '喜欢或不喜欢的高建筑',
-  'q': 'Describe a tall building you like or dislike',
-  'cuePoints': ['What it is used for',
-                'Where it is',
-                'What it looks like',
-                'And explain why you like/dislike it'],
-  'tag': '新增',
-  'recentCount': 1540,
-  'heatRank': 15,
-  'heatLevel': 'star1',
-  'openingEn': 'The tall building I like most is not a glass tower in a city center, but the '
-               'observation structure near Tianchi on Changbai Mountain.',
-  'openingZh': '我最喜欢的高建筑不是市中心玻璃楼，而是长白山天池附近的观景建筑。',
-  'materialId': 'tianchi',
-  'materialHint': '把天池附近观景台/高阶建筑当作 tall building：用途、外观、为何喜欢。不要只讲爬山不讲建筑。',
-  'endingTip': '站在那座观景建筑往下看，山脉和天池一起进来，我反而喜欢这种「高」。',
-  'sampleEn': 'The tall building I like most is not a glass tower in a city center, but the '
-              'observation structure near Tianchi on Changbai Mountain. It is used for visitors to '
-              'rest and look out after climbing, and it sits in a remote area in the northeast '
-              'part of China famous for untouched nature. From below it looks simple, almost '
-              'plain, but reaching it means walking an extremely long staircase that leads toward '
-              'the hilltop. When I finally stood there, the scenery was truly breathtaking: I '
-              'could overlook the entire mountain, see the most clear blue sky, and feel extremely '
-              'fresh air. Beyond the platform, Tianchi appeared like pure jade, shining like a '
-              'huge diamond under the sunlight. I like this tall building because its height '
-              'serves nature rather than blocking it, and as soon as I saw the pond of heaven, all '
-              'the sweat from the climbing was worth it.',
-  'sampleZh': '喜欢天池附近观景高台：需爬极长阶梯，俯瞰山脉与碧玉般天池；高度服务于自然，登顶汗水都值得。',
-  'applyOutline': [{'label': '用途', 'line': '观景与休息，方便游客登高看天池方向'},
-                   {'label': '在哪', 'line': '长白山景区靠近天池一侧的观景建筑'},
-                   {'label': '长什么样', 'line': '挑高、大玻璃或开阔平台，风很大，阶梯连着上去'},
-                   {'label': '为何喜欢', 'line': '高度带来视野，让未开发的山湖一眼看清，比城里玻璃楼有意思'}]},
- {'id': 16,
-  'title': '发小',
-  'q': 'Describe a friend from your childhood',
-  'cuePoints': ['Who he/she is',
-                'Where and how you met each other',
-                'What you often did together',
-                'And explain what made you like him/her'],
-  'tag': '新增',
-  'recentCount': 1512,
-  'heatRank': 16,
-  'heatLevel': 'star1',
-  'openingEn': 'My childhood friend is still the same person I trust most today: Yumeng.',
-  'openingZh': '我的发小至今仍是我最信任的人：雨萌。',
-  'materialId': 'yumeng',
-  'materialHint': '同街区同学校长大；一起玩到大学仍倾听支持；喜欢她因聪明乐观与睿智建议。',
-  'endingTip': '她的话给了我巨大的力量，至今仍感激她睿智的建议',
-  'sampleEn': 'My childhood friend is still the same person I trust most today: Yumeng. Yumeng is '
-              'one of my most important friends. We grew up in the same neighborhood and went to '
-              "the same school, so we basically met by living next to each other's lives. As kids "
-              'we rode bikes after class, shared snacks, and studied side by side; later we still '
-              'walked around the campus when life got complicated. I like her because she is '
-              'really smart and optimistic, and whether in study or personal life she is always '
-              'willing to listen and support me. When I was in my third year at university and '
-              "faced a crossroads about a master's degree or work, she listened very patiently and "
-              'said, "Your passion is your best teacher. Just go for it." Those childhood roots '
-              'plus adult wisdom are rare. Her words gave me so much strength, and I still '
-              'appreciate her wise advice to this day.',
-  'sampleZh': '雨萌是同街区同学校的发小，一起长大到大学仍互相支持；她聪明乐观，关键建议给了我力量。',
-  'applyOutline': [{'label': '是谁 / 怎么认识', 'line': '雨萌；同街区、同学校一起长大'},
-                   {'label': '常一起做什么', 'line': '小时候骑车分享零食；大学仍校园边走边聊大事'},
-                   {'label': '为何喜欢', 'line': '聪明乐观，肯听，关键时刻给靠谱建议'},
-                   {'label': '感受', 'line': '发小变成至今最信任的人'}]},
- {'id': 17,
-  'title': '有趣视频',
-  'q': 'Describe an interesting video',
-  'cuePoints': ['When and where you watched it',
-                'What it is about',
-                'Why you watched it',
-                'And explain how you feel about it'],
-  'tag': '新增',
-  'recentCount': 1498,
-  'heatRank': 17,
-  'heatLevel': 'star1',
-  'openingEn': 'Last weekend on my phone I watched a short clip that made me laugh and then think: '
-               'a highlight reel from the movie Xialuotefannao.',
-  'openingZh': '上周末我在手机上看了一段又好笑又引人思考的短视频：《夏洛特烦恼》的精彩剪辑。',
-  'materialId': 'movie',
-  'materialHint': '用夏洛特烦恼时间旅行片段作有趣视频；沈腾马丽、追秋雅、梦醒悟到爱最宝贵。',
-  'endingTip': '领悟到爱才是生命中最宝贵的东西',
-  'sampleEn': 'Last weekend on my phone I watched a short clip that made me laugh and then think: '
-              'a highlight reel from the movie Xialuotefannao. I watched it at home before sleep '
-              'because a friend said the editing was hilarious. The video is about a man who can '
-              "travel in time, starring Shen Teng and Ma Li, China's most famous comedians and the "
-              'funniest couple on screen. In a few minutes it shows how Xialuo goes back to high '
-              'school, chooses a different path to pursue his dream girl Qiuya, becomes a famous '
-              'musician, and then faces a cruel twist. I watched it mainly for comedy, yet the '
-              'ending still hit me: when everything turns out to be a long dream, he realizes that '
-              'love was the most valuable thing in his life. That mix of jokes and meaning is why '
-              'I find the video interesting, not just entertaining.',
-  'sampleZh': '手机上看《夏洛特烦恼》剪辑：时间旅行、沈腾马丽搞笑；笑完仍悟到爱才是最宝贵的东西。',
-  'applyOutline': [{'label': '何时何地看', 'line': '上周末睡前，在手机上看'},
-                   {'label': '讲什么', 'line': '《夏洛特烦恼》剪辑：时间旅行、追梦、梦醒'},
-                   {'label': '为何看', 'line': '朋友说剪辑好笑，我想放松一下'},
-                   {'label': '感受', 'line': '又笑又能想一想：爱才是最宝贵的'}]},
- {'id': 18,
-  'title': '喜欢在家/花园种植物的人',
-  'q': 'Describe a person who loves to grow plants (e.g. vegetables, flowers) at home or in the '
-       'garden',
-  'cuePoints': ['Who this person is',
-                'What plants he/she grows',
-                'How he/she grows the plants',
-                'And explain why he/she loves growing plants'],
-  'tag': '新增',
-  'recentCount': 1484,
-  'heatRank': 18,
-  'heatLevel': 'star1',
-  'openingEn': 'My uncle is the biggest plant lover in our family — his balcony and yard are '
-               'almost fully occupied by what he grows.',
-  'openingZh': '叔叔是家里最爱种植物的人，阳台和院子几乎被他占满了。',
-  'materialId': 'tianchi',
-  'materialHint': '主线是叔叔种菜养花。长白山天池只作「他为何更爱自然」的一次触发，不要整段爬山阶梯当主体。',
-  'endingTip': '看他侍弄植物很安心，也让我觉得把一点自然带回家很值得。',
-  'sampleEn': 'My uncle is the plant lover in our family, and his hobby grew even stronger after a '
-              'trip to Changbai Mountain. He grows herbs, tomatoes, and a few wildflowers on the '
-              'balcony, watering them every morning and talking to them as if they were quiet '
-              'friends. The way he grows plants is careful and patient: he checks sunlight, mixes '
-              'soil himself, and refuses chemical sprays. Why does he love it? After visiting a '
-              'remote area in the northeast famous for untouched nature and Tianchi, the pond of '
-              'heaven, he said city air felt heavy. He still remembers the extremely long '
-              'staircase, the breathtaking clear blue sky, and the lake shining like a huge '
-              'diamond. Growing plants is his way of keeping a piece of that fresh world at home. '
-              'Whenever the seedlings turn green, he smiles the same way he did when he said all '
-              'the sweat from the climbing was worth it.',
-  'sampleZh': '叔叔阳台种菜养花，灵感来自长白山未开发自然与天池清新空气；种植是把那份自然感带回家。',
-  'applyOutline': [{'label': '是谁', 'line': '叔叔，退休后时间更多，整天围着花草转'},
-                   {'label': '种什么', 'line': '阳台番茄、香菜，院子里月季和一点小葱'},
-                   {'label': '怎么种', 'line': '自己配土、看天气预报浇水，还用手机记浇水周期'},
-                   {'label': '为何热爱', 'line': '去长白山看过未开发的自然后更上瘾；种植是把那份清新感带回家'}],
-  'applyMaterialAngle': '种菜'},
- {'id': 19,
-  'title': '特别场合的食物',
-  'q': 'Describe a food that people eat on special occasions/events',
-  'cuePoints': ['What it is',
-                'What the special event/occasion is',
-                'How it is cooked/made',
-                'And explain why people eat it on that special occasion/event'],
-  'tag': '新增',
-  'recentCount': 1309,
-  'heatRank': 19,
-  'heatLevel': 'star1',
-  'openingEn': 'The special-occasion food I think of first is homemade birthday cake, especially '
-               'the one we shared when I received my Jellycat bear.',
-  'openingZh': '我首先想到的特别场合食物是自制生日蛋糕，尤其是收到Jellycat小熊那天一起吃的那块。',
-  'materialId': 'bear',
-  'materialHint': '主线是生日蛋糕（场合、怎么来的、为什么吃）。小熊只是「某次生日顺带收到的礼物」，别把玩偶讲成食物。',
-  'endingTip': '蛋糕本身不复杂，但切开分享的那一刻，场合就有了仪式感。',
-  'sampleEn': 'The special-occasion food I think of first is homemade birthday cake, especially '
-              'the one we shared when I received my Jellycat bear. In my family we eat this soft '
-              'cream cake on birthdays and a few graduation days. My mother bakes a simple sponge, '
-              'whips cream, and lets us decorate the top with fruit. That particular birthday '
-              'stands out because my best friend gave me a stuffed teddy bear from Jellycat along '
-              'with the cake: it was small and brown, with soft fur and a red ribbon around its '
-              'neck. We cut the cake, laughed, and I hugged the bear between bites. People eat '
-              'cake on birthdays to mark care and celebration, and for me the sweetness is tied to '
-              'that gift. Years later, before the college entrance exam when I felt calmer holding '
-              'the bear, I still remembered the cake-and-bear birthday. The toy feels like an old '
-              'friend, and the cake is the taste of that beginning.',
-  'sampleZh': '生日吃自制蛋糕；那天好友还送了Jellycat小熊。蛋糕的甜蜜与这只像老朋友的熊连在一起。',
-  'applyOutline': [{'label': '是什么', 'line': '奶油生日蛋糕，通常是草莓或巧克力口味'},
-                   {'label': '什么场合', 'line': '家人过生日，尤其是我高考前夕那次'},
-                   {'label': '怎么来的', 'line': '妈妈预订或自己简单裱花；好友那天还带来礼物（一只小熊）'},
-                   {'label': '为何这时吃', 'line': '蜡烛、许愿、一起分着吃，是我们标记「又长大一岁」的方式'}]},
- {'id': 20,
-  'title': '喜欢的现场体育赛事',
-  'q': 'Describe a live sports event you watched and liked',
-  'cuePoints': ['What it was',
-                'When and where you watched it',
-                'Who you watched it with',
-                'And explain why you liked it'],
-  'tag': '新增',
-  'recentCount': 1309,
-  'heatRank': 20,
-  'heatLevel': 'star1',
-  'openingEn': 'The live sports event I enjoyed most was watching Sun Yingsha play on a big screen '
-               'with a noisy crowd around me.',
-  'openingZh': '我最喜欢的现场体育体验，是和人群一起在大屏前看孙颖莎比赛。',
-  'materialId': 'sun',
-  'materialHint': '体育酒吧/奥运转播现场气氛；混双夺金高压表现；酒窝与欢呼说明为何喜欢。',
-  'endingTip': '她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象',
-  'sampleEn': 'The live sports event I enjoyed most was watching Sun Yingsha play on a big screen '
-              'with a noisy crowd around me. It was during the Paris Olympic Games period, in a '
-              'sports bar downtown, and I went with two classmates. Although we were not inside '
-              'the arena, the room felt live: people shouted every rally. She is a famous table '
-              'tennis player and probably the most popular one in China right now. That night she '
-              'played mixed doubles with Wang Chuqin and gave her best performance under enormous '
-              'pressure before winning the gold medal. I liked it because the tension was real, '
-              'yet when she smiled you could see her adorable dimples and chubby cheeks, and '
-              'strangers high-fived like old friends. Afterward fans shared stickers of her image '
-              'on social media to lighten the mood. The mix of excellence and warmth made the live '
-              'atmosphere unforgettable.',
-  'sampleZh': '在体育酒吧和大屏前看孙颖莎巴黎奥运混双夺金，气氛热烈；她的实力与可爱酒窝让现场难忘。',
-  'applyOutline': [{'label': '是什么', 'line': '大屏转播孙颖莎奥运混双'},
-                   {'label': '何时何地 / 和谁', 'line': '巴黎奥运期间，市区体育酒吧，和两个同学'},
-                   {'label': '为何喜欢', 'line': '高压表现+全场喊比分，比一个人看更燃'},
-                   {'label': '感受', 'line': '实力与酒窝笑容叠在一起，那晚很难忘'}]},
- {'id': 21,
-  'title': '擅长做计划的人',
-  'q': 'Describe a person who makes plans a lot and is good at planning',
-  'cuePoints': ['Who he/she is',
-                'How you knew him/her',
-                'What plans he/she makes',
-                'And explain how you feel about this person'],
-  'tag': '沿用',
-  'recentCount': 1218,
-  'heatRank': 21,
-  'heatLevel': 'star1',
-  'openingEn': 'When I need a planning expert, I always think of Yumeng first.',
-  'openingZh': '需要计划高手时，我总是先想到雨萌。',
-  'materialId': 'yumeng',
-  'materialHint': '雨萌把考研/工作抉择规划清晰；校园散步倾听后给出条理建议；你佩服她的规划力。',
-  'endingTip': '她的话给了我巨大的力量，至今仍感激她睿智的建议',
-  'sampleEn': 'When I need a planning expert, I always think of Yumeng first. Yumeng is one of my '
-              'most important friends. We grew up in the same neighborhood and went to the same '
-              'school, so I have seen how organized she is for years. She is really smart and '
-              'optimistic, and she makes plans for study timelines, internship goals, and even '
-              'weekend reading lists without sounding rigid. The clearest example was when I was '
-              "in my third year at university and faced a crossroads: whether to pursue a master's "
-              'degree or start working after graduation. I felt quite at a loss, so we walked '
-              'around the campus, she listened very patiently, then helped me map options instead '
-              'of panicking. She said, "Don\'t worry about the pressure of finding a job. Think '
-              'about what you want to do for the rest of your life," and broke the decision into '
-              'steps I could actually follow, from language tests to application deadlines. I feel '
-              'lucky to know someone who plans with both logic and heart, because her structure '
-              'turned my anxiety into action. Her words gave me so much strength, and I still '
-              'appreciate her wise advice to this day.',
-  'sampleZh': '雨萌从小一起长大，擅长把人生抉择拆成可执行计划；校园散步中帮我理清读硕路径，我很感激。',
-  'applyOutline': [{'label': '是谁 / 怎么认识', 'line': '雨萌；同街区长大的挚友'},
-                   {'label': '她做什么计划', 'line': '申请时间表、实习目标、周末阅读清单，拆成一步步'},
-                   {'label': '例子', 'line': '大三迷茫时她帮我把读硕路径排成可执行步骤'},
-                   {'label': '感受', 'line': '有逻辑也有人情味，跟着她做计划我不那么慌'}]},
- {'id': 22,
-  'title': '去过且喜欢的城市',
-  'q': 'Describe a city you enjoyed visiting',
-  'cuePoints': ['Where it is',
-                'When you visited it',
-                'How long you stayed there',
-                'What you did there',
-                'And explain why you enjoyed visiting it'],
-  'tag': '沿用',
-  'recentCount': 1218,
-  'heatRank': 22,
-  'heatLevel': 'star1',
-  'openingEn': 'The city trip I enjoyed most was a short stay in Yanji as the gateway before '
-               'climbing Changbai Mountain.',
-  'openingZh': '我最喜欢的城市之旅，是登长白山前在延吉作门户的短暂停留。',
-  'materialId': 'tianchi',
-  'materialHint': '城市主线（延吉/长春门户）：住几天、吃什么、再出发。天池是行程高潮，但题面要先把城市说够。',
-  'endingTip': '这座城本身不夸张，但作为去天池的门户，它留给我很清晰的旅行记忆。',
-  'sampleEn': 'The city trip I enjoyed most was a short stay in Yanji as the gateway before '
-              'climbing Changbai Mountain. Yanji sits in the northeast, and I visited last summer '
-              'for two nights with friends. We tried local food, walked lively streets, and '
-              'prepared gear for the mountain the next day. What made the city special was the '
-              'contrast: busy lights at night, then a journey into a remote area famous for '
-              'untouched nature and Tianchi, the pond of heaven. From the city we headed to an '
-              'extremely long staircase, breathed fresh air under a clear blue sky, and finally '
-              'saw the lake shining like a huge diamond. I enjoyed Yanji because it was warm and '
-              'practical, and it led to a view where all the sweat from the climbing was worth it. '
-              'Without that city stop, the mountain adventure would have felt rushed.',
-  'sampleZh': '喜欢延吉作门户城市：停留两晚尝美食，再去天池；城市因通往未开发自然而更难忘。',
-  'applyOutline': [{'label': '在哪', 'line': '东北，去长白山前停留的门户城市（如延吉）'},
-                   {'label': '何时多久', 'line': '秋天去，城里住一到两晚再进山'},
-                   {'label': '做了什么', 'line': '吃当地餐、逛不太商业的街区，为爬山养足精神'},
-                   {'label': '为何喜欢', 'line': '节奏慢、离自然近；它让整个天池行程不那么赶'}]},
- {'id': 23,
-  'title': '近期看过且享受的电影',
-  'q': 'Describe a movie you watched and enjoyed recently',
-  'cuePoints': ['When and where you watched it',
-                'Who you watched it with',
-                'What it was about',
-                'And explain why you watched this movie'],
-  'tag': '沿用',
-  'recentCount': 1113,
-  'heatRank': 23,
-  'heatLevel': 'star1',
-  'openingEn': 'I am a big fan of movies, and the most enjoyable one I watched recently is the '
-               'Chinese comedy Xialuotefannao.',
-  'openingZh': '我是影迷，最近最享受的是中国喜剧《夏洛特烦恼》。',
-  'materialId': 'movie',
-  'materialHint': '直接套用夏洛特烦恼：沈腾马丽、时间旅行、追秋雅、梦醒悟爱。',
-  'endingTip': '领悟到爱才是生命中最宝贵的东西',
-  'sampleEn': 'I am a big fan of movies, and the most enjoyable one I watched recently is the '
-              'Chinese comedy Xialuotefannao. I watched it at home on a Friday night with my '
-              'roommate, mainly because we needed something funny after a stressful week. '
-              'Xialuotefannao is a Chinese movie about a man who can travel in time, starring Shen '
-              "Teng and Ma Li, who are the funniest couple and among China's most famous "
-              'comedians. In the story, Xialuo goes back to his high school days and chooses a '
-              'different life path to pursue his dream girl Qiuya instead of his real wife Ma Li. '
-              'After ten years he becomes a famous musician and marries Qiuya, until a cruel twist '
-              'teaches him what truly matters. I watched it for laughter, but I stayed for the '
-              'ending: he realizes that love was the most valuable thing in his life, and that all '
-              'of this was a long dream. That balance of comedy and meaning is why I enjoyed it so '
-              'much.',
-  'sampleZh': '周五在家和室友看《夏洛特烦恼》：沈腾马丽时间旅行喜剧；笑完悟到爱才是最宝贵的。',
-  'applyOutline': [{'label': '何时何地 / 和谁', 'line': '最近在家重温；有时和室友一起'},
-                   {'label': '讲什么', 'line': '夏洛特时间旅行：追秋雅、成名，最后发现是梦'},
-                   {'label': '为何看 / 为何享受', 'line': '沈腾马丽搞笑，又落到「爱最宝贵」'},
-                   {'label': '感受', 'line': '笑完心里暖，想再安利给朋友'}]},
- {'id': 24,
-  'title': '喜欢拜访但不想住的家',
-  'q': 'Describe a home that you like to visit but do not want to live in',
-  'cuePoints': ['Where it is',
-                'What it is like',
-                'Why you like to visit it',
-                'And explain why you would not like to live there'],
-  'tag': '新增',
-  'recentCount': 1085,
-  'heatRank': 24,
-  'heatLevel': 'star1',
-  'openingEn': 'There is a mountain lodge near Changbai Mountain that I love to visit for a '
-               'weekend but would never choose as a permanent home.',
-  'openingZh': '长白山附近有一座山间小屋，我喜欢周末去，但绝不想长期住在那里。',
-  'materialId': 'tianchi',
-  'materialHint': '主线是「山间小屋」：什么样、为何爱拜访、为何不想住。天池风景是加分项，不是把整段登山当住房描述。',
-  'endingTip': '拜访很爽，但长期住太偏、生活不便，我还是更适合城里。',
-  'sampleEn': 'There is a mountain lodge near Changbai Mountain that I love to visit for a weekend '
-              'but would never choose as a permanent home. It sits in a remote area in the '
-              'northeast part of China, close to untouched nature and the path toward Tianchi, the '
-              'pond of heaven. The lodge is wooden, quiet, and filled with fresh air; from the '
-              'window you can see mist over the hills. I like to visit because after an extremely '
-              'long staircase climb, the scenery is breathtaking, the sky is clear blue, and the '
-              'lake shines like a huge diamond. As soon as I see Tianchi, all the sweat is worth '
-              'it, and returning to the lodge for hot soup feels perfect. Still, I would not live '
-              'there: shops are far, winters are harsh, and daily commuting would be exhausting. '
-              'It is a wonderful guest house for nature, not a practical forever home.',
-  'sampleZh': '喜欢拜访天池附近山间小屋看未开发自然，但不想住：太偏远、冬天难熬，只适合周末充电。',
-  'applyOutline': [{'label': '在哪', 'line': '长白山附近一间亲戚能借用的山间小屋'},
-                   {'label': '什么样', 'line': '木结构、窗景好，晚上很静，离景区车程不远'},
-                   {'label': '为何爱去', 'line': '周末能喘气，清晨出门就能靠近未开发的自然'},
-                   {'label': '为何不想住', 'line': '买菜就医不方便，冬天更难；适合短住不适适合家'}]},
- {'id': 25,
-  'title': '早起经历',
-  'q': 'Describe a time when you got up early',
-  'cuePoints': ['When it was', 'What you did', 'Why you got up early', 'And how you felt about it'],
-  'tag': '新增',
-  'recentCount': 1071,
-  'heatRank': 25,
-  'heatLevel': 'star1',
-  'openingEn': 'One early morning I still remember clearly was when I got up at six to claim a '
-               'badminton court before the rush.',
-  'openingZh': '我仍清楚记得那天六点起床，只为赶在高峰前订下羽毛球场。',
-  'materialId': 'badminton',
-  'materialHint': '早起为打球：申请压力大需要运动；清晨组队挥拍，身心专注忘压。',
-  'endingTip': '全神贯注于身心，暂时忘却学业压力',
-  'sampleEn': 'One early morning I still remember clearly was when I got up at six to claim a '
-              'badminton court before the rush. It was during a month when I was occupied with '
-              "applying for master's programs and studying English, so I always got tired and "
-              'could not focus well. Friends advised me to exercise, and I had started to play '
-              'badminton, but evening courts were always full. That is why I got up early: to '
-              'practice while the hall was quiet. I met two regular partners, we warmed up, and '
-              'soon I was swinging my racket with only its sound and the wind in my ears. The '
-              'early start felt hard at first, yet it let me focus solely on my mind and body and '
-              'forget the pressure from my studies for a while. By breakfast I felt more outgoing '
-              'and awake than after any late-night cramming session.',
-  'sampleZh': '申请季六点起床抢球场；清晨挥拍只听见球拍与风声，能暂时忘却学业压力，反而更清醒。',
-  'applyOutline': [{'label': '何时', 'line': '申请季压力最大那个月，早上六点'},
-                   {'label': '做什么', 'line': '抢羽毛球场，清晨组队挥拍'},
-                   {'label': '为何早起', 'line': '需要运动把脑子清空，再回去学'},
-                   {'label': '感受', 'line': '虽困，但整天更清醒，压力小了'}]},
- {'id': 26,
-  'title': '在团队中工作',
-  'q': 'Describe a time when you worked in a group',
-  'cuePoints': ['What you did',
-                'Who you worked with',
-                'What problems you faced',
-                'And explain why you worked in the group'],
-  'tag': '新增',
-  'recentCount': 1071,
-  'heatRank': 26,
-  'heatLevel': 'star1',
-  'openingEn': 'A recent group experience that taught me a lot was organizing weekend badminton '
-               'matches with people I barely knew.',
-  'openingZh': '最近一次很有收获的团队经历，是和不熟的人一起组织周末羽毛球局。',
-  'materialId': 'badminton',
-  'materialHint': '球场与陌生人组队即团队工作；协调时间、水平差异；为减压与交友而合作。',
-  'endingTip': '全神贯注于身心，暂时忘却学业压力',
-  'sampleEn': 'A recent group experience that taught me a lot was organizing weekend badminton '
-              'matches with people I barely knew. After I started to play badminton to escape the '
-              "stress of applying for master's programs and studying English, I often team up with "
-              'strangers at the court. One month we formed a small group of six to book courts, '
-              'rotate partners, and share shuttlecocks. The problem was obvious: different skill '
-              'levels and busy schedules caused arguments about timing. We solved it by making a '
-              'simple chat plan and letting stronger players coach newcomers for ten minutes '
-              'first. I worked in that group because badminton requires a partner, and cooperation '
-              'made practice possible. Soon we became more outgoing friends who meet every '
-              'weekend. When I swing my racket there, I hear only its sound and the wind, and I '
-              'can forget study pressure for a while—something I could never achieve alone at a '
-              'desk.',
-  'sampleZh': '为减压在球场与陌生人组队约球，协调时间与水平差异；团队合作让我更外向，挥拍时可忘却压力。',
-  'applyOutline': [{'label': '做什么', 'line': '组织周末羽毛球组队局'},
-                   {'label': '和谁 / 问题', 'line': '不太熟的球友；时间难齐、水平差大'},
-                   {'label': '为何组队', 'line': '羽毛球要搭档，也为减压交友'},
-                   {'label': '感受', 'line': '磨合后更外向，体会到团队合作'}]},
- {'id': 27,
-  'title': '想拥有的科技产品',
-  'q': 'Describe a piece of technology (not a phone) that you would like to own',
-  'cuePoints': ['What it is',
-                'How much it costs',
-                'How you knew it',
-                'And explain why you would like to own it'],
-  'tag': '沿用',
-  'recentCount': 1008,
-  'heatRank': 27,
-  'heatLevel': 'star1',
-  'openingEn': 'The piece of technology I most want to own is a newer, quieter robot vacuum '
-               'cleaner with better app control.',
-  'openingZh': '我最想拥有的科技产品是一台更安静、App控制更好的新款扫地机器人。',
-  'materialId': 'robot',
-  'materialHint': '想要更强扫地机：两只猫猫毛、连App几键搞定、省时；可提价格与熟人推荐。',
-  'endingTip': '它帮我节省大量时间，打扫不再是问题',
-  'sampleEn': 'The piece of technology I most want to own is a newer, quieter robot vacuum cleaner '
-              'with better app control. The model I am eyeing costs around three thousand yuan, '
-              'which is not cheap for a student, but friends say it lasts for years. I first knew '
-              'this kind of device when I bought a basic robot vacuum several years ago because I '
-              'have two cats and cat fur is everywhere, while I was busy with studies. The old one '
-              'already helps: I connect it to an app, tap a few clicks, and it cleans corners I '
-              'cannot reach by hand. I want a better version because it maps faster, avoids cables '
-              'smarter, and runs more quietly at night. With exams and part-time work, time '
-              'matters. If cleaning is no longer an issue and the machine saves me so much time, '
-              'that cost feels reasonable for daily peace.',
-  'sampleZh': '想买更强扫地机器人：家里两只猫毛多，连App几键清理角落；虽然贵，但能节省大量时间。',
-  'applyOutline': [{'label': '是什么 / 大概价', 'line': '更聪明的扫地机器人；比入门款贵一截'},
-                   {'label': '怎么知道', 'line': '家里两只猫毛太多，用过基础款后想升级'},
-                   {'label': '为何想要', 'line': '更好建图、更稳清扫，省出学习时间'},
-                   {'label': '感受', 'line': '不是炫技，是真想把琐事交给机器'}]},
- {'id': 28,
-  'title': '想见的名人',
-  'q': 'Describe a famous person you would like to meet',
-  'cuePoints': ['Who he/she is',
-                'How you knew him/her',
-                'How/where you would like to meet him/her',
-                'And explain why you would like to meet him/her'],
-  'tag': '沿用',
-  'recentCount': 994,
-  'heatRank': 28,
-  'heatLevel': 'star0',
-  'openingEn': 'If I could meet one famous person, I would choose the table tennis star Sun '
-               'Yingsha.',
-  'openingZh': '如果能见一位名人，我会选乒乓球明星孙颖莎。',
-  'materialId': 'sun',
-  'materialHint': '想见孙颖莎：巴黎奥运混双夺金、酒窝亲和力；想在赛后签名会或训练馆见面。',
-  'endingTip': '她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象',
-  'sampleEn': 'If I could meet one famous person, I would choose the table tennis star Sun '
-              'Yingsha. She is a famous table tennis player and probably the most popular one in '
-              'China right now. I knew her through Olympic broadcasts, especially when she played '
-              'mixed doubles with Wang Chuqin at the Paris Olympic Games and won gold under '
-              "enormous pressure. I would love to meet her at a post-match fans' event or near the "
-              'training hall, somewhere casual enough to say thank you without freezing. Why her? '
-              'She is young, talented, and still approachable: people are fascinated by her '
-              'adorable dimples and chubby cheeks, and fans even make stickers of her image to '
-              'lighten the mood on social media. Meeting her would let me see how she stays calm '
-              'under pressure, which is a skill I need in my own exams and applications.',
-  'sampleZh': '想见孙颖莎：巴黎奥运混双夺金、酒窝亲和；想在赛后活动见面，学习她高压下的冷静。',
-  'applyOutline': [{'label': '是谁 / 怎么知道', 'line': '孙颖莎；奥运混双夺金后刷到她的采访与比赛'},
-                   {'label': '想见在哪', 'line': '公开见面会或表演赛后签名区'},
-                   {'label': '为何想见', 'line': '想当面问高压下怎么稳住，也想见酒窝笑容'},
-                   {'label': '感受', 'line': '她既强又接地气，见一面会更有动力练'}]},
- {'id': 29,
-  'title': '当地新闻',
-  'q': 'Describe a piece of local news that people are interested in',
-  'cuePoints': ['What it was about',
-                'Where you saw/heard it',
-                'Who was involved',
-                'And explain why people were interested in it'],
-  'tag': '新增',
-  'recentCount': 966,
-  'heatRank': 29,
-  'heatLevel': 'star0',
-  'openingEn': 'The local news that got everyone talking last month was about a table tennis '
-               'exhibition match featuring Sun Yingsha in our city.',
-  'openingZh': '上个月全城热议的本地新闻，是孙颖莎将来我市参加乒乓球表演赛。',
-  'materialId': 'sun',
-  'materialHint': '本地体育新闻：孙颖莎表演赛；人们因奥运金牌与可爱形象而关注。',
-  'endingTip': '她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象',
-  'sampleEn': 'The local news that got everyone talking last month was about a table tennis '
-              'exhibition match featuring Sun Yingsha in our city. I saw it first on a community '
-              'WeChat account, then on local TV. The story involved city sports officials and the '
-              'famous table tennis player Sun Yingsha, who is probably the most popular one in '
-              'China right now after winning gold in mixed doubles with Wang Chuqin at the Paris '
-              'Olympic Games under enormous pressure. People were interested because a world-class '
-              'athlete rarely comes here, and fans love her adorable dimples and chubby cheeks as '
-              'much as her skills. Overnight, stickers of her image flooded group chats to lighten '
-              'the mood while tickets sold out. The news mixed pride, excitement, and a bit of '
-              'celebrity gossip, which is why even classmates who never watch sports kept '
-              'refreshing updates.',
-  'sampleZh': '本地新闻说孙颖莎将来我市表演赛；人们因奥运金牌与可爱形象疯传，群聊贴纸刷屏。',
-  'applyOutline': [{'label': '新闻讲什么', 'line': '孙颖莎来本市表演赛'},
-                   {'label': '在哪看到 / 谁相关', 'line': '本地媒体和朋友圈；运动员与市民'},
-                   {'label': '为何大家关心', 'line': '奥运热度+可爱形象，想现场看'},
-                   {'label': '感受', 'line': '本地也能沾上国际赛事热，很兴奋'}]},
- {'id': 30,
-  'title': '重要决定',
-  'q': 'Describe an important decision that you made',
-  'cuePoints': ['What the decision was',
-                'How you made your decision',
-                'What the results of the decision were',
-                'And explain why it was important'],
-  'tag': '新增',
-  'recentCount': 896,
-  'heatRank': 30,
-  'heatLevel': 'star0',
-  'openingEn': "The most important decision I made in university was to pursue a master's degree "
-               'instead of rushing into a job.',
-  'openingZh': '大学里我做过的最重要决定，是攻读硕士而不是匆忙工作。',
-  'materialId': 'yumeng',
-  'materialHint': '决定过程：找雨萌聊、校园倾听、热情是最好的老师；结果读硕，决定重要因影响一生。',
-  'endingTip': '她的话给了我巨大的力量，至今仍感激她睿智的建议',
-  'sampleEn': "The most important decision I made in university was to pursue a master's degree "
-              'instead of rushing into a job. When I was in my third year, I faced that crossroads '
-              'and felt quite at a loss, because family expectations and money worries pulled me '
-              'toward work. I made the decision by talking with Yumeng, one of my most important '
-              'friends. We grew up in the same neighborhood and went to the same school, so she '
-              'knows how I think when I am scared. We walked around the campus, she listened very '
-              'patiently, then said, "Don\'t worry about the pressure of finding a job. Think '
-              'about what you want to do for the rest of your life. If you are sure you want to '
-              'further your studies, just go for it." She also reminded me, "Your passion is your '
-              'best teacher." The result is that I applied carefully, received offers, and now '
-              'feel more aligned with my long-term goals instead of drifting. It was important '
-              'because it shaped my next decade and taught me to choose with intention. Her words '
-              'gave me so much strength, and I still appreciate her wise advice to this day.',
-  'sampleZh': '大三决定读硕而非匆忙工作；雨萌校园倾听并鼓励我想一生想做什么；这个决定影响长远。',
-  'applyOutline': [{'label': '什么决定', 'line': '申请读硕，而不是立刻工作'},
-                   {'label': '怎么决定', 'line': '找雨萌长谈，先问自己想过什么生活，再行动'},
-                   {'label': '结果', 'line': '申请推进更顺，方向更清晰'},
-                   {'label': '为何重要', 'line': '影响未来几年路径，且结果让我安心'}]},
- {'id': 31,
+  'openingEn': "I'd like to talk about a person who would like to work in the medical field.",
+  'openingZh': '想走医疗方向的同学或亲友',
+  'sampleEn': "I'd like to talk about a person who would like to work in the medical field. I've "
+              "known her for a few years because she's a classmate of mine. We've taken a couple "
+              "of courses together, so I've heard her talk about her plans more than once. She's "
+              'the kind of person who brings it up in normal conversation, not just in class. She '
+              'started to think about it after she visited a clinic with a family member. She told '
+              'me that seeing how the staff helped people made her curious. After that, she began '
+              'looking into what the job actually involves, and she asked a lot of questions about '
+              "it. She would like to become a nurse. She's been checking what courses she needs "
+              "and talking to people who already do that kind of work. So she's taking it "
+              "seriously, and she's already planning which subjects to focus on next year. She "
+              'wants to help people who are ill, and she feels the work is meaningful. For her, '
+              "it's not just a job; it's a way to do something useful every day. That's why she's "
+              'set on this career. I think they do it because it means something to them, and it '
+              "fits that situation or that occasion. It isn't just a random choice; people have a "
+              'reason to care about it. When you look at it that way, it feels natural that they '
+              "would do this, and it isn't hard to understand. That's why people care about it.",
+  'sampleZh': '想走医疗方向的同学或亲友；When you knew him/her（正面回答 → 来源或举例）；When he/she started to think about '
+              'that（正面回答 → 来源或举例）；What he/she would like to do（正面回答 → 来源或举例）；And explain why '
+              'he/she would like to choose this career（正面回答 → '
+              '原因）；精神：他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+  'endingTip': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+  'materialHint': '',
+  'directionId': 'group-G',
+  'directionName': '想走医疗方向的同学或亲友',
+  'directionGroup': '人物',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-G',
+  'spiritNum': 8,
+  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
+  'spiritNote': '8B',
+  'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合', '不是随便做的，人们有理由在意', '这么看就很自然，也不难理解', '所以人们才会关心'],
+  'spiritEn': 'I think they do it because it means something to them, and it fits that situation '
+              "or that occasion. It isn't just a random choice; people have a reason to care about "
+              'it. When you look at it that way, it feels natural that they would do this, and it '
+              "isn't hard to understand. That's why people care about it.",
+  'spiritZh': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+  'spiritItems': [{'id': 'spirit-8', 'zh': '他们这样做，是因为这对他们有意义，也适合那个场合', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '不是随便做的，人们有理由在意', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '这么看就很自然，也不难理解', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '所以人们才会关心', 'en': ''},
+                  {'id': 'spirit-8-en',
+                   'zh': '口说英文',
+                   'en': 'I think they do it because it means something to them, and it fits that '
+                         "situation or that occasion. It isn't just a random choice; people have a "
+                         'reason to care about it. When you look at it that way, it feels natural '
+                         "that they would do this, and it isn't hard to understand. That's why "
+                         'people care about it.'}],
+  'gainEn': '',
+  'feelIds': ['spirit-8'],
+  'cueSteps': [{'cue': 'When you knew him/her',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "I've known her for a few years because she's a classmate of mine",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I've known her for a few years because she's a classmate of "
+                                   'mine',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "We've taken a couple of courses together, so I've heard her "
+                                   "talk about her plans more than once. She's the kind of person "
+                                   'who brings it up in normal conversation, not just in class',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I've known her for a few years because she's a classmate of "
+                              'mine',
+                              "来源或举例：We've taken a couple of courses together, so I've heard her "
+                              "talk about her plans more than once. She's the kind of person who "
+                              'brings it up in normal conversation, not just in class'],
+                'hooks': [],
+                'zh': "正面回答：I've known her for a few years because she's a classmate of mine → "
+                      "来源或举例：We've taken a couple of courses together, so I've heard her talk "
+                      "about her plans more than once. She's the kind of person who brings it up "
+                      'in normal conversation, not just in class',
+                'en': "I've known her for a few years because she's a classmate of mine. We've "
+                      "taken a couple of courses together, so I've heard her talk about her plans "
+                      "more than once. She's the kind of person who brings it up in normal "
+                      'conversation, not just in class.',
+                'expandPatterns': None},
+               {'cue': 'When he/she started to think about that',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'She started to think about it after she visited a clinic with a family '
+                          'member',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'She started to think about it after she visited a clinic with '
+                                   'a family member',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'She told me that seeing how the staff helped people made her '
+                                   'curious. After that, she began looking into what the job '
+                                   'actually involves, and she asked a lot of questions about it',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She started to think about it after she visited a clinic with '
+                              'a family member',
+                              '来源或举例：She told me that seeing how the staff helped people made her '
+                              'curious. After that, she began looking into what the job actually '
+                              'involves, and she asked a lot of questions about it'],
+                'hooks': [],
+                'zh': '正面回答：She started to think about it after she visited a clinic with a family '
+                      'member → 来源或举例：She told me that seeing how the staff helped people made her '
+                      'curious. After that, she began looking into what the job actually involves, '
+                      'and she asked a lot of questions about it',
+                'en': 'She started to think about it after she visited a clinic with a family '
+                      'member. She told me that seeing how the staff helped people made her '
+                      'curious. After that, she began looking into what the job actually involves, '
+                      'and she asked a lot of questions about it.',
+                'expandPatterns': None},
+               {'cue': 'What he/she would like to do',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'She would like to become a nurse',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'She would like to become a nurse', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "She's been checking what courses she needs and talking to "
+                                   "people who already do that kind of work. So she's taking it "
+                                   "seriously, and she's already planning which subjects to focus "
+                                   'on next year',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She would like to become a nurse',
+                              "来源或举例：She's been checking what courses she needs and talking to "
+                              "people who already do that kind of work. So she's taking it "
+                              "seriously, and she's already planning which subjects to focus on "
+                              'next year'],
+                'hooks': [],
+                'zh': "正面回答：She would like to become a nurse → 来源或举例：She's been checking what "
+                      'courses she needs and talking to people who already do that kind of work. '
+                      "So she's taking it seriously, and she's already planning which subjects to "
+                      'focus on next year',
+                'en': "She would like to become a nurse. She's been checking what courses she "
+                      "needs and talking to people who already do that kind of work. So she's "
+                      "taking it seriously, and she's already planning which subjects to focus on "
+                      'next year.',
+                'expandPatterns': None},
+               {'cue': 'And explain why he/she would like to choose this career',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'She wants to help people who are ill, and she feels the work is '
+                          'meaningful',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'She wants to help people who are ill, and she feels the work '
+                                   'is meaningful',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "For her, it's not just a job; it's a way to do something "
+                                   "useful every day. That's why she's set on this career",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She wants to help people who are ill, and she feels the work '
+                              'is meaningful',
+                              "原因：For her, it's not just a job; it's a way to do something useful "
+                              "every day. That's why she's set on this career"],
+                'hooks': [],
+                'zh': '正面回答：She wants to help people who are ill, and she feels the work is '
+                      "meaningful → 原因：For her, it's not just a job; it's a way to do something "
+                      "useful every day. That's why she's set on this career",
+                'en': 'She wants to help people who are ill, and she feels the work is meaningful. '
+                      "For her, it's not just a job; it's a way to do something useful every day. "
+                      "That's why she's set on this career.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：I've known her for a few years because she's a classmate of mine "
+                            "→ 来源或举例：We've taken a couple of courses together, so I've heard her "
+                            "talk about her plans more than once. She's the kind of person who "
+                            'brings it up in normal conversation, not just in class',
+                    'cue': 'When you knew him/her'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：She started to think about it after she visited a clinic with a '
+                            'family member → 来源或举例：She told me that seeing how the staff helped '
+                            'people made her curious. After that, she began looking into what the '
+                            'job actually involves, and she asked a lot of questions about it',
+                    'cue': 'When he/she started to think about that'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：She would like to become a nurse → 来源或举例：She's been checking "
+                            'what courses she needs and talking to people who already do that kind '
+                            "of work. So she's taking it seriously, and she's already planning "
+                            'which subjects to focus on next year',
+                    'cue': 'What he/she would like to do'},
+                   {'label': '观点',
+                    'line': '正面回答：She wants to help people who are ill, and she feels the work is '
+                            "meaningful → 原因：For her, it's not just a job; it's a way to do "
+                            "something useful every day. That's why she's set on this career",
+                    'cue': 'And explain why he/she would like to choose this career'}]},
+ {'id': 57,
   'title': '想颁布的新法律',
   'q': 'Describe a new law you would like to introduce in your country',
   'cuePoints': ['What law it is',
@@ -1891,950 +10644,1352 @@ QUESTIONS = [{'id': 1,
                 'Whether this new law will be popular',
                 'How you came up with the new law',
                 'And explain how you feel about this new law'],
-  'tag': '新增',
-  'recentCount': 868,
-  'heatRank': 31,
-  'heatLevel': 'star0',
-  'openingEn': 'If I could introduce a new law, it would require stronger visitor limits and '
-               'litter fines in fragile mountain reserves.',
-  'openingZh': '如果能颁布新法，我会要求对脆弱山地保护区实行更严格的限流与乱扔垃圾罚款。',
-  'materialId': 'tianchi',
-  'materialHint': '灵感来自天池：未开发自然易被破坏；法律限流禁垃圾；登顶震撼说明为何值得保护。',
-  'endingTip': '我希望新法能少争议、多执行，别等景致坏了再补救。',
-  'sampleEn': 'If I could introduce a new law, it would require stronger visitor limits and litter '
-              'fines in fragile mountain reserves. The law would change daily quotas, ban '
-              'disposable plastics on trails, and fund clean-up teams. I think young travelers '
-              'would support it, though some tour companies might complain at first. I came up '
-              'with it after visiting Changbai Mountain, a remote area in the northeast famous for '
-              'untouched nature and Tianchi, the pond of heaven. Climbing the extremely long '
-              'staircase, I saw breathtaking views and a clear blue sky, but also tissues left by '
-              'careless hikers. When the lake finally appeared like pure jade shining as a huge '
-              'diamond, I realized places like this need legal teeth, not only slogans. I feel '
-              'strongly positive about this law because as soon as I saw Tianchi, all the sweat '
-              'was worth it, and that beauty should remain for the next generation.',
-  'sampleZh': '想立山地保护区限流与反 litter 法；灵感来自天池未开发自然，登顶震撼让我更坚信该立法。',
-  'applyOutline': [{'label': '什么法', 'line': '对脆弱山地保护区更严的限流 + 乱扔垃圾重罚'},
-                   {'label': '带来什么变化', 'line': '高峰少拥挤，步道更干净，生态压力下降'},
-                   {'label': '会不会受欢迎', 'line': '当地商户可能嫌限流，但多数游客其实吃过「人挤人」的亏'},
-                   {'label': '灵感与感受', 'line': '灵感来自登天池：那么美更该护住；我觉得严一点是值得的'}]},
- {'id': 32,
-  'title': '完美工作',
-  'q': 'Describe a perfect job you would like to have in the future',
-  'cuePoints': ['What it is',
-                'How you knew it',
-                'What you need to learn to get this job',
-                'And explain why you think it is a perfect job for you'],
   'tag': '沿用',
-  'recentCount': 847,
-  'heatRank': 32,
+  'recentCount': 1100,
+  'heatRank': 57,
   'heatLevel': 'star0',
-  'openingEn': 'My idea of a perfect job is becoming a professional athlete, or at least working '
-               'closely with elite sports teams.',
-  'openingZh': '我认为的完美工作是成为职业运动员，或至少与顶尖运动队密切合作。',
-  'materialId': 'sun',
-  'materialHint': '以孙颖莎为榜样：年轻才华、高压夺金、受欢迎；说明为何完美及需学习的抗压与技术。',
-  'endingTip': '她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象',
-  'sampleEn': 'My idea of a perfect job is becoming a professional athlete, or at least working '
-              'closely with elite sports teams. I knew this path by following the famous table '
-              'tennis player Sun Yingsha, probably the most popular one in China right now. Just '
-              'last year she played mixed doubles with Wang Chuqin at the Paris Olympic Games and '
-              'gave her best performance under enormous pressure to win gold. To get near that '
-              'world I would need advanced training, sports science knowledge, and mental '
-              'coaching. Why is it perfect for me? I love clear goals, teamwork, and the honest '
-              'feedback of winning or losing. Watching her stay sharp yet approachable—with '
-              'adorable dimples that fans turn into stickers on social media to lighten the '
-              'mood—shows that excellence can still feel human. That balance of grit and warmth is '
-              'exactly the career energy I want.',
-  'sampleZh': '完美工作是职业运动员路线；以孙颖莎高压夺金又亲和受欢迎为榜样，需要技术与心理训练。',
-  'applyOutline': [{'label': '是什么', 'line': '体育内容/运动员运营类工作，能靠近孙颖莎这样的榜样'},
-                   {'label': '怎么知道', 'line': '看奥运与采访后发现：讲清训练故事也很有价值'},
-                   {'label': '要学什么', 'line': '沟通、基础媒体技能、懂一点运动心理'},
-                   {'label': '为何合适', 'line': '我喜欢把高压表现讲成人话，激励普通人动起来'}]},
- {'id': 33,
-  'title': '安静的地方',
-  'q': 'Describe a quiet place you like to go',
-  'cuePoints': ['Where it is',
-                'How you knew it',
-                'How often you go there',
-                'What you do there',
-                'And explain how you feel about the place'],
-  'tag': '沿用',
-  'recentCount': 812,
-  'heatRank': 33,
-  'heatLevel': 'star0',
-  'openingEn': 'When I need real quiet, I think of the trails around Tianchi rather than any cafe '
-               'in town.',
-  'openingZh': '需要真正安静时，我想的是天池周边步道，而不是城里任何咖啡馆。',
   'materialId': 'tianchi',
-  'materialHint': '天池周边：未开发自然、清新空气；偶去一次；静坐看湖，登顶值得收尾。',
-  'endingTip': '一看到天池，攀登的所有汗水都值得了',
-  'sampleEn': 'When I need real quiet, I think of the trails around Tianchi rather than any cafe '
-              'in town. It is in a remote area in the northeast part of China, famous for '
-              'untouched nature and a lake called Tianchi, the pond of heaven. I knew it through a '
-              'family trip, and I can only go there once every year or two because of the '
-              'distance. What I do there is walk the extremely long staircase slowly, breathe the '
-              'fresh air, and sit near the top looking at water that looks like pure jade. The '
-              'scenery is breathtaking under a clear blue sky, and there is almost no traffic '
-              'noise. I feel deeply restored in that quiet. As soon as I see the lake shining like '
-              'a huge diamond, all the sweat from the climbing is worth it, and the silence feels '
-              'richer than any city park.',
-  'sampleZh': '安静之处是天池步道：一年难得去一次，爬极长阶梯后看碧玉般湖面，那份安静让一切汗水值得。',
-  'applyOutline': [{'label': '在哪 / 怎么知道', 'line': '天池附近观景平台一侧；爬长阶后朋友带我发现'},
-                   {'label': '多久去', 'line': '旅行时去过，回城后偶尔会想起那静'},
-                   {'label': '做什么', 'line': '不说话，看湖面与天，把喘匀'},
-                   {'label': '感受', 'line': '比城市任何角落都静，心会慢慢落下'}]},
- {'id': 34,
-  'title': '喜欢画画的孩子',
-  'q': 'Describe a child who loves drawing/painting',
+  'openingEn': "I'd like to talk about a new law I would like to have.",
+  'openingZh': '希望限制外卖一次性包装',
+  'sampleEn': "I'd like to talk about a new law I would like to have. It's a rule about takeaway "
+              "packaging. Shops shouldn't give extra plastic bags and unnecessary boxes by "
+              'default, and they should offer a simpler option. They would ask if I need a bag, '
+              'not use extra plastic. There would be less unnecessary packaging, and people might '
+              'need to bring a bag or choose a simple set. It may not be as convenient as before. '
+              'Some may find it a bit annoying. Some people may welcome it, but some may find it '
+              'inconvenient. People who care about waste might like it, while others might feel '
+              "it's a hassle. I often see a lot of takeaway packaging after meals, and I thought a "
+              'clearer rule might help. Like leftover boxes and bags in the bin. I think this kind '
+              "of rule is useful, even if it's not always convenient. I'd support it, though it "
+              "might be a hassle sometimes. I think this law is useful. It's not always "
+              'convenient, and some people may find it hard at first, but I still think it '
+              'matters. If more people followed it, things could be a bit better organised, though '
+              "I don't think it would solve everything overnight. Even so, I still think we need "
+              "this kind of rule. That's how I feel about this law.",
+  'sampleZh': '希望限制外卖一次性包装；What law it is（正面回答 → 来源或举例）；What changes this law brings（正面回答 → '
+              '来源或举例）；Whether this new law will be popular（正面回答 → 原因或特点）；How you came up with the '
+              'new law（正面回答 → 来源或举例）；And explain how you feel about this new law（正面回答 → '
+              '原因）；精神：觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+  'endingTip': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+  'materialHint': '',
+  'directionId': 'group-J',
+  'directionName': '希望限制外卖一次性包装',
+  'directionGroup': '说理',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-J',
+  'spiritNum': 6,
+  'spiritName': '支持、觉得有必要（只用于法律题）',
+  'spiritNote': '第6类',
+  'spiritZhSteps': ['觉得这条法有用，有必要',
+                    '不是处处方便，开始也可能不习惯，但我仍觉得重要',
+                    '不说能立刻解决所有问题，但会好一点',
+                    '即便如此，还是需要这样的规定'],
+  'spiritEn': "I think this law is useful. It's not always convenient, and some people may find it "
+              'hard at first, but I still think it matters. If more people followed it, things '
+              "could be a bit better organised, though I don't think it would solve everything "
+              "overnight. Even so, I still think we need this kind of rule. That's how I feel "
+              'about this law.',
+  'spiritZh': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+  'spiritItems': [{'id': 'spirit-6', 'zh': '觉得这条法有用，有必要', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不是处处方便，开始也可能不习惯，但我仍觉得重要', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不说能立刻解决所有问题，但会好一点', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '即便如此，还是需要这样的规定', 'en': ''},
+                  {'id': 'spirit-6-en',
+                   'zh': '口说英文',
+                   'en': "I think this law is useful. It's not always convenient, and some people "
+                         'may find it hard at first, but I still think it matters. If more people '
+                         "followed it, things could be a bit better organised, though I don't "
+                         'think it would solve everything overnight. Even so, I still think we '
+                         "need this kind of rule. That's how I feel about this law."}],
+  'gainEn': '',
+  'feelIds': ['spirit-6'],
+  'cueSteps': [{'cue': 'What law it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's a rule about takeaway packaging. Shops shouldn't give extra "
+                          'plastic bags and unnecessary boxes by default, and they should offer a '
+                          'simpler option',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's a rule about takeaway packaging. Shops shouldn't give "
+                                   'extra plastic bags and unnecessary boxes by default, and they '
+                                   'should offer a simpler option',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'They would ask if I need a bag, not use extra plastic',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's a rule about takeaway packaging. Shops shouldn't give "
+                              'extra plastic bags and unnecessary boxes by default, and they '
+                              'should offer a simpler option',
+                              '来源或举例：They would ask if I need a bag, not use extra plastic'],
+                'hooks': [],
+                'zh': "正面回答：It's a rule about takeaway packaging. Shops shouldn't give extra "
+                      'plastic bags and unnecessary boxes by default, and they should offer a '
+                      'simpler option → 来源或举例：They would ask if I need a bag, not use extra '
+                      'plastic',
+                'en': "It's a rule about takeaway packaging. Shops shouldn't give extra plastic "
+                      'bags and unnecessary boxes by default, and they should offer a simpler '
+                      'option. They would ask if I need a bag, not use extra plastic.',
+                'expandPatterns': None},
+               {'cue': 'What changes this law brings',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'There would be less unnecessary packaging, and people might need to '
+                          'bring a bag or choose a simple set. It may not be as convenient as '
+                          'before',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'There would be less unnecessary packaging, and people might '
+                                   'need to bring a bag or choose a simple set. It may not be as '
+                                   'convenient as before',
+                             'zh': ''},
+                            {'k': '来源或举例', 'en': 'Some may find it a bit annoying', 'zh': ''}],
+                'zhOutline': ['正面回答：There would be less unnecessary packaging, and people might '
+                              'need to bring a bag or choose a simple set. It may not be as '
+                              'convenient as before',
+                              '来源或举例：Some may find it a bit annoying'],
+                'hooks': [],
+                'zh': '正面回答：There would be less unnecessary packaging, and people might need to '
+                      'bring a bag or choose a simple set. It may not be as convenient as before → '
+                      '来源或举例：Some may find it a bit annoying',
+                'en': 'There would be less unnecessary packaging, and people might need to bring a '
+                      'bag or choose a simple set. It may not be as convenient as before. Some may '
+                      'find it a bit annoying.',
+                'expandPatterns': None},
+               {'cue': 'Whether this new law will be popular',
+                'label': '对比或选边',
+                'role': '',
+                'lineEn': 'Some people may welcome it, but some may find it inconvenient',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'Some people may welcome it, but some may find it inconvenient',
+                             'zh': ''},
+                            {'k': '原因或特点',
+                             'en': 'People who care about waste might like it, while others might '
+                                   "feel it's a hassle",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：Some people may welcome it, but some may find it inconvenient',
+                              '原因或特点：People who care about waste might like it, while others might '
+                              "feel it's a hassle"],
+                'hooks': [],
+                'zh': '正面回答：Some people may welcome it, but some may find it inconvenient → '
+                      '原因或特点：People who care about waste might like it, while others might feel '
+                      "it's a hassle",
+                'en': 'Some people may welcome it, but some may find it inconvenient. People who '
+                      "care about waste might like it, while others might feel it's a hassle.",
+                'expandPatterns': None},
+               {'cue': 'How you came up with the new law',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I often see a lot of takeaway packaging after meals, and I thought a '
+                          'clearer rule might help',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I often see a lot of takeaway packaging after meals, and I '
+                                   'thought a clearer rule might help',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'Like leftover boxes and bags in the bin',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I often see a lot of takeaway packaging after meals, and I '
+                              'thought a clearer rule might help',
+                              '来源或举例：Like leftover boxes and bags in the bin'],
+                'hooks': [],
+                'zh': '正面回答：I often see a lot of takeaway packaging after meals, and I thought a '
+                      'clearer rule might help → 来源或举例：Like leftover boxes and bags in the bin',
+                'en': 'I often see a lot of takeaway packaging after meals, and I thought a '
+                      'clearer rule might help. Like leftover boxes and bags in the bin.',
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about this new law',
+                'label': '观点',
+                'role': '',
+                'lineEn': "I think this kind of rule is useful, even if it's not always convenient",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I think this kind of rule is useful, even if it's not always "
+                                   'convenient',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I'd support it, though it might be a hassle sometimes",
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I think this kind of rule is useful, even if it's not always "
+                              'convenient',
+                              "原因：I'd support it, though it might be a hassle sometimes"],
+                'hooks': [],
+                'zh': "正面回答：I think this kind of rule is useful, even if it's not always "
+                      "convenient → 原因：I'd support it, though it might be a hassle sometimes",
+                'en': "I think this kind of rule is useful, even if it's not always convenient. "
+                      "I'd support it, though it might be a hassle sometimes.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It's a rule about takeaway packaging. Shops shouldn't give extra "
+                            'plastic bags and unnecessary boxes by default, and they should offer '
+                            'a simpler option → 来源或举例：They would ask if I need a bag, not use '
+                            'extra plastic',
+                    'cue': 'What law it is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：There would be less unnecessary packaging, and people might need '
+                            'to bring a bag or choose a simple set. It may not be as convenient as '
+                            'before → 来源或举例：Some may find it a bit annoying',
+                    'cue': 'What changes this law brings'},
+                   {'label': '对比或选边',
+                    'line': '正面回答：Some people may welcome it, but some may find it inconvenient → '
+                            '原因或特点：People who care about waste might like it, while others might '
+                            "feel it's a hassle",
+                    'cue': 'Whether this new law will be popular'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I often see a lot of takeaway packaging after meals, and I '
+                            'thought a clearer rule might help → 来源或举例：Like leftover boxes and '
+                            'bags in the bin',
+                    'cue': 'How you came up with the new law'},
+                   {'label': '观点',
+                    'line': "正面回答：I think this kind of rule is useful, even if it's not always "
+                            "convenient → 原因：I'd support it, though it might be a hassle sometimes",
+                    'cue': 'And explain how you feel about this new law'}]},
+ {'id': 58,
+  'title': '喜欢在家/花园种菜的人',
+  'q': 'Describe a person who loves to grow plants (e.g. vegetables, flowers) at home or in the '
+       'garden',
+  'cuePoints': ['Who this person is',
+                'What plants he/she grows',
+                'How he/she grows the plants',
+                'And explain why he/she loves growing plants'],
+  'tag': '沿用',
+  'recentCount': 1045,
+  'heatRank': 58,
+  'heatLevel': 'star0',
+  'materialId': 'tianchi',
+  'openingEn': "I'd like to talk about a person who likes growing plants at home.",
+  'openingZh': '奶奶在家或院子里种花种菜',
+  'sampleEn': "I'd like to talk about a person who likes growing plants at home. This person is my "
+              'grandma. She lives in a small house with a little garden, and I visit her quite '
+              'often, so I see her plants all the time. She grows some easy flowers and a few '
+              'vegetables in pots or in a small garden at home. For example, she has a few pots of '
+              'flowers on the windowsill and some tomatoes and herbs in the garden. She waters '
+              'them regularly, checks the leaves, and keeps the pots in order. Every morning she '
+              'walks around with a small watering can, then she looks at each plant and moves the '
+              "pots if they need more sun. She's really organised about it. She loves growing "
+              'plants because it gives her something regular to do, and she likes seeing them '
+              'grow. It also fits her quiet daily routine, so she can enjoy it without any stress. '
+              'I think so because this is how he/she usually is, not just once. You can see it in '
+              "the way he/she does things, and it doesn't feel like a show for other people. Over "
+              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
+              "to this idea after only one day. That's why I think he/she loves growing plants.",
+  'sampleZh': '奶奶在家或院子里种花种菜；Who this person is（正面回答 → 来源或举例）；What plants he/she grows（正面回答 → '
+              '来源或举例）；How he/she grows the plants（正面回答 → 时间线+行为描述）；And explain why he/she loves '
+              'growing plants（正面回答 → '
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她爱种植物',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她爱种植物',
+  'materialHint': '',
+  'directionId': 'group-B',
+  'directionName': '奶奶在家或院子里种花种菜',
+  'directionGroup': '家里长辈',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-B',
+  'spiritNum': 7,
+  'spiritName': '为什么觉得是这样（判断，不是心情）',
+  'spiritNote': '第7类',
+  'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
+                    '从他做事的方式能看出来，不像做给别人看',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '所以我才觉得她爱种植物'],
+  'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
+              "the way he/she does things, and it doesn't feel like a show for other people. Over "
+              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
+              "to this idea after only one day. That's why I think he/she loves growing plants.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她爱种植物',
+  'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '所以我才觉得她爱种植物', 'en': ''},
+                  {'id': 'spirit-7-en',
+                   'zh': '口说英文',
+                   'en': 'I think so because this is how he/she usually is, not just once. You can '
+                         "see it in the way he/she does things, and it doesn't feel like a show "
+                         'for other people. Over time, that same quality keeps showing up, so it '
+                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         "That's why I think he/she loves growing plants."}],
+  'gainEn': '',
+  'feelIds': ['spirit-7'],
+  'cueSteps': [{'cue': 'Who this person is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'This person is my grandma',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'This person is my grandma', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'She lives in a small house with a little garden, and I visit '
+                                   'her quite often, so I see her plants all the time',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：This person is my grandma',
+                              '来源或举例：She lives in a small house with a little garden, and I visit '
+                              'her quite often, so I see her plants all the time'],
+                'hooks': [],
+                'zh': '正面回答：This person is my grandma → 来源或举例：She lives in a small house with a '
+                      'little garden, and I visit her quite often, so I see her plants all the '
+                      'time',
+                'en': 'This person is my grandma. She lives in a small house with a little garden, '
+                      'and I visit her quite often, so I see her plants all the time.',
+                'expandPatterns': None},
+               {'cue': 'What plants he/she grows',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'She grows some easy flowers and a few vegetables in pots or in a small '
+                          'garden at home',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'She grows some easy flowers and a few vegetables in pots or in '
+                                   'a small garden at home',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'For example, she has a few pots of flowers on the windowsill '
+                                   'and some tomatoes and herbs in the garden',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She grows some easy flowers and a few vegetables in pots or in '
+                              'a small garden at home',
+                              '来源或举例：For example, she has a few pots of flowers on the windowsill '
+                              'and some tomatoes and herbs in the garden'],
+                'hooks': [],
+                'zh': '正面回答：She grows some easy flowers and a few vegetables in pots or in a small '
+                      'garden at home → 来源或举例：For example, she has a few pots of flowers on the '
+                      'windowsill and some tomatoes and herbs in the garden',
+                'en': 'She grows some easy flowers and a few vegetables in pots or in a small '
+                      'garden at home. For example, she has a few pots of flowers on the '
+                      'windowsill and some tomatoes and herbs in the garden.',
+                'expandPatterns': None},
+               {'cue': 'How he/she grows the plants',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'She waters them regularly, checks the leaves, and keeps the pots in '
+                          'order',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'She waters them regularly, checks the leaves, and keeps the '
+                                   'pots in order',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'Every morning she walks around with a small watering can, then '
+                                   'she looks at each plant and moves the pots if they need more '
+                                   "sun. She's really organised about it",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She waters them regularly, checks the leaves, and keeps the '
+                              'pots in order',
+                              '时间线+行为描述：Every morning she walks around with a small watering can, '
+                              'then she looks at each plant and moves the pots if they need more '
+                              "sun. She's really organised about it"],
+                'hooks': [],
+                'zh': '正面回答：She waters them regularly, checks the leaves, and keeps the pots in '
+                      'order → 时间线+行为描述：Every morning she walks around with a small watering can, '
+                      'then she looks at each plant and moves the pots if they need more sun. '
+                      "She's really organised about it",
+                'en': 'She waters them regularly, checks the leaves, and keeps the pots in order. '
+                      'Every morning she walks around with a small watering can, then she looks at '
+                      "each plant and moves the pots if they need more sun. She's really organised "
+                      'about it.',
+                'expandPatterns': None},
+               {'cue': 'And explain why he/she loves growing plants',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'She loves growing plants because it gives her something regular to do, '
+                          'and she likes seeing them grow',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'She loves growing plants because it gives her something '
+                                   'regular to do, and she likes seeing them grow',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'It also fits her quiet daily routine, so she can enjoy it '
+                                   'without any stress',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：She loves growing plants because it gives her something '
+                              'regular to do, and she likes seeing them grow',
+                              '原因：It also fits her quiet daily routine, so she can enjoy it '
+                              'without any stress'],
+                'hooks': [],
+                'zh': '正面回答：She loves growing plants because it gives her something regular to do, '
+                      'and she likes seeing them grow → 原因：It also fits her quiet daily routine, '
+                      'so she can enjoy it without any stress',
+                'en': 'She loves growing plants because it gives her something regular to do, and '
+                      'she likes seeing them grow. It also fits her quiet daily routine, so she '
+                      'can enjoy it without any stress.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：This person is my grandma → 来源或举例：She lives in a small house '
+                            'with a little garden, and I visit her quite often, so I see her '
+                            'plants all the time',
+                    'cue': 'Who this person is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：She grows some easy flowers and a few vegetables in pots or in a '
+                            'small garden at home → 来源或举例：For example, she has a few pots of '
+                            'flowers on the windowsill and some tomatoes and herbs in the garden',
+                    'cue': 'What plants he/she grows'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：She waters them regularly, checks the leaves, and keeps the pots '
+                            'in order → 时间线+行为描述：Every morning she walks around with a small '
+                            'watering can, then she looks at each plant and moves the pots if they '
+                            "need more sun. She's really organised about it",
+                    'cue': 'How he/she grows the plants'},
+                   {'label': '观点',
+                    'line': '正面回答：She loves growing plants because it gives her something regular '
+                            'to do, and she likes seeing them grow → 原因：It also fits her quiet '
+                            'daily routine, so she can enjoy it without any stress',
+                    'cue': 'And explain why he/she loves growing plants'}]},
+ {'id': 59,
+  'title': '发小',
+  'q': 'Describe a friend from your childhood',
   'cuePoints': ['Who he/she is',
-                'How/when you knew him/her',
-                'How often he/she draws/paints',
-                'And explain why you think he/she loves drawing/painting'],
+                'Where and how you met each other',
+                'What you often did together',
+                'And explain what made you like him/her'],
   'tag': '沿用',
-  'recentCount': 798,
-  'heatRank': 34,
+  'recentCount': 990,
+  'heatRank': 59,
   'heatLevel': 'star0',
-  'openingEn': 'The child I want to talk about is my younger cousin — she loves drawing and can '
-               'stay focused for a whole hour.',
-  'openingZh': '我表妹是个能画一小时不抬头的孩子，最爱画的主题是孙颖莎。',
-  'materialId': 'sun',
-  'materialHint': '主线是「爱画画的孩子」。孙颖莎只是她常画的主题之一，不要把奥运夺金故事当成主体。',
-  'endingTip': '我喜欢看她画：认真、开心，画完还主动送我一张。',
-  'sampleEn': 'My little cousin is a child who can draw for an hour without looking up, and her '
-              'favorite subject is Sun Yingsha. I know her well because she is family, and every '
-              'Spring Festival she shows me a new sketchbook. She draws almost every evening after '
-              'homework. Why does she love it? She is fascinated by the famous table tennis player '
-              'who is probably the most popular one in China right now. After watching Olympic '
-              'highlights of Sun Yingsha winning gold in mixed doubles with Wang Chuqin under '
-              'pressure, my cousin started sketching her adorable dimples and chubby cheeks again '
-              'and again. She even cuts her drawings into stickers, just like fans who use '
-              'stickers on social media to lighten the mood. Drawing lets her copy what she '
-              'admires and invent cute outfits for her hero. That mix of idol energy and creative '
-              'play keeps her pencils busy.',
-  'sampleZh': '表妹天天画孙颖莎：酒窝、脸颊和贴纸风卡通；偶像热爱加上创作乐趣让她停不下来。',
-  'applyOutline': [{'label': '是谁', 'line': '表妹，小学中年级，亲戚里最小的'},
-                   {'label': '怎么认识', 'line': '每年过年见面，后来视频里也常展示新画'},
-                   {'label': '画得有多勤', 'line': '放学后几乎每天画；书桌抽屉里塞满彩铅和贴纸'},
-                   {'label': '为何爱画', 'line': '她觉得把喜欢的人画出来很满足，最近常画乒乓球运动员孙颖莎的笑脸和贴纸风'}]},
- {'id': 35,
-  'title': '爱护自然之人',
-  'q': 'Describe a person who likes to look after the natural world',
-  'cuePoints': ['Who this person is',
-                'What he or she does',
-                'How he or she does it',
-                'How often he or she does it',
-                'And explain how you feel about this person'],
-  'tag': '沿用',
-  'recentCount': 777,
-  'heatRank': 35,
-  'heatLevel': 'star0',
-  'openingEn': 'The person who looks after nature most carefully in my life is a volunteer guide I '
-               'met on the way to Tianchi.',
-  'openingZh': '我生命中最认真爱护自然的人，是去天池路上遇到的一位志愿者向导。',
-  'materialId': 'tianchi',
-  'materialHint': '人物是天池路上的志愿者向导：做什么、多频繁。景色只用来解释你为何敬佩他。',
-  'endingTip': '有他这种人在，景点才不只是打卡，而是真的被照看。',
-  'sampleEn': 'The person who looks after nature most carefully in my life is a volunteer guide I '
-              'met on the way to Tianchi. He works in a remote area in the northeast famous for '
-              'untouched nature and the pond of heaven. What he does is simple but tough: he picks '
-              'up litter on the extremely long staircase, reminds tourists not to feed wildlife, '
-              'and explains why the clear blue sky and fresh air depend on small habits. He does '
-              'this almost every weekend. I feel deep respect for him because without people like '
-              'him, the lake that looks like pure jade and shines like a huge diamond would be '
-              'spoiled. When I finally saw Tianchi and felt that all the sweat was worth it, I '
-              'also understood his quiet mission. Caring for nature is how he protects that '
-              'feeling for strangers like me.',
-  'sampleZh': '天池志愿者向导周末捡垃圾、劝游客；正因有他，碧玉般天池才能让攀登的汗水值得。',
-  'applyOutline': [{'label': '是谁', 'line': '去天池路上遇到的志愿者向导'},
-                   {'label': '做什么', 'line': '捡垃圾、提醒别抄近路踩植被、给游客讲保护规矩'},
-                   {'label': '怎么做/多常', 'line': '穿志愿马甲、边走边劝；他说几乎每周末都来'},
-                   {'label': '我的感受', 'line': '辛苦却不抱怨，让我觉得爱护自然是具体行动，不是口号'}],
-  'applyMaterialAngle': '志愿者'},
- {'id': 36,
-  'title': '微笑的场合',
-  'q': 'Describe an occasion when many people were smiling',
-  'cuePoints': ['When it happened',
-                'Who you were with',
-                'What happened',
-                'And explain why most people were smiling'],
-  'tag': '沿用',
-  'recentCount': 749,
-  'heatRank': 36,
-  'heatLevel': 'star0',
-  'openingEn': 'I can still picture the moment at the top of Changbai Mountain when almost '
-               'everyone around me broke into smiles.',
-  'openingZh': '我仍能想起在长白山顶，周围几乎所有人突然露出微笑的那一刻。',
-  'materialId': 'tianchi',
-  'materialHint': '登顶见天池瞬间全员微笑；与朋友同行；因湖如钻石、汗水值得。',
-  'endingTip': '一看到天池，攀登的所有汗水都值得了',
-  'sampleEn': 'I can still picture the moment at the top of Changbai Mountain when almost everyone '
-              'around me broke into smiles. It happened last summer after a long climb with three '
-              'friends through a remote area famous for untouched nature. We had struggled up an '
-              'extremely long staircase, sweating and half-complaining. Then Tianchi, the pond of '
-              'heaven, appeared: huge, pure like jade, shining like a huge diamond under the '
-              'sunlight against a clear blue sky. Strangers, guides, and my friends all smiled at '
-              'the same time, some even laughing in relief. People were smiling because the view '
-              'was breathtaking and because as soon as they saw it, all the sweat from the '
-              'climbing was worth it. Shared hard work plus sudden beauty is a powerful formula '
-              'for smiles.',
-  'sampleZh': '去年夏天和朋友爬极长阶梯后见到天池，所有人同时微笑：湖如钻石，攀登的汗水瞬间值得。',
-  'applyOutline': [{'label': '何时 / 和谁', 'line': '去年夏天，和三个朋友爬完长白山长阶'},
-                   {'label': '发生了什么', 'line': '登顶看见天池，陌生人、向导、我们同时笑出来'},
-                   {'label': '为何微笑', 'line': '湖如碧玉钻石，前面的累一下子值了'},
-                   {'label': '感受', 'line': '共患难再看见美，笑容最齐'}]},
- {'id': 37,
-  'title': '发挥想象力',
-  'q': 'Describe a time you needed to use your imagination',
-  'cuePoints': ['When it was',
-                'Why you needed to use imagination',
-                'How difficult or easy it was',
-                'And explain how you felt about it'],
-  'tag': '沿用',
-  'recentCount': 749,
-  'heatRank': 37,
-  'heatLevel': 'star0',
-  'openingEn': 'I needed imagination most when my film club asked me to rewrite the ending of '
-               'Xialuotefannao for a short stage sketch.',
-  'openingZh': '最需要想象力的一次，是电影社让我为《夏洛特烦恼》短剧重写结局。',
-  'materialId': 'movie',
-  'materialHint': '改写夏洛特烦恼结局：时间旅行、追秋雅、梦与爱；需要脑补情感转折。',
-  'endingTip': '领悟到爱才是生命中最宝贵的东西',
-  'sampleEn': 'I needed imagination most when my film club asked me to rewrite the ending of '
-              'Xialuotefannao for a short stage sketch. It was last semester, and I had to invent '
-              'dialogue that kept the time-travel joke but made the theme clearer for classmates '
-              'who had not seen the film. Xialuotefannao stars Shen Teng and Ma Li and follows a '
-              'man who travels in time to pursue his dream girl Qiuya, becomes a famous musician, '
-              'then discovers what truly matters. Imagining a new final scene was harder than I '
-              'expected: I had to show that love was the most valuable thing without copying the '
-              'movie line by line, and still hint that it might be a long dream. After several '
-              'drafts I felt proud rather than stuck. Stretching the story helped me understand '
-              'why the original ending hits so hard.',
-  'sampleZh': '为电影社改写《夏洛特烦恼》结局，需想象时间旅行与情感转折，最终仍落在爱才是最宝贵的。',
-  'applyOutline': [{'label': '何时', 'line': '重温《夏洛特烦恼》后，朋友让我改写结局作业/闲聊'},
-                   {'label': '为何需要想象', 'line': '要把「如果不是梦」的另一条人生线编圆'},
-                   {'label': '难不难', 'line': '开头好玩，中间要把因果接住才费劲'},
-                   {'label': '感受', 'line': '想象力让笑话背后的「爱最宝贵」更立体'}]},
- {'id': 38,
-  'title': '近期改变的计划',
-  'q': 'Describe a plan that you had to change recently',
-  'cuePoints': ['When this happened',
-                'What made you change the plan',
-                'What the new plan was',
-                'And how you felt about the change'],
-  'tag': '新增',
-  'recentCount': 742,
-  'heatRank': 38,
-  'heatLevel': 'star0',
-  'openingEn': 'Earlier this year I had to change my plan of starting work immediately after '
-               'graduation.',
-  'openingZh': '今年早些时候，我不得不改变毕业后立刻工作的计划。',
   'materialId': 'yumeng',
-  'materialHint': '原计划工作；雨萌倾听后新计划读硕；感受从忐忑到坚定。',
-  'endingTip': '她的话给了我巨大的力量，至今仍感激她睿智的建议',
-  'sampleEn': 'Earlier this year I had to change my plan of starting work immediately after '
-              'graduation. This happened in my third year at university, when deadlines for both '
-              "jobs and master's applications overlapped and my calendar suddenly looked "
-              'impossible. What made me change was a long talk with Yumeng, one of my most '
-              'important friends. We grew up in the same neighborhood, and that day we walked '
-              'around the campus while she listened very patiently to my half-finished '
-              'spreadsheets and fears. She said, "Don\'t worry about the pressure of finding a '
-              'job. Think about what you want to do for the rest of your life," and "Your passion '
-              'is your best teacher. Just go for it." The new plan was to prepare for a master\'s '
-              'program first, delay full-time work, and treat employment as a later chapter once I '
-              'felt ready. At first I felt unsettled and even guilty toward my family, but soon I '
-              'felt clearer and braver because the path matched what I actually wanted. Her words '
-              'gave me so much strength, and I still appreciate her wise advice to this day.',
-  'sampleZh': '原计划毕业工作，雨萌劝我想一生想做什么后改为先读硕；起初忐忑，后来更坚定。',
-  'applyOutline': [{'label': '何时 / 原计划', 'line': '大三；原计划毕业立刻工作'},
-                   {'label': '为何改', 'line': '雨萌听完后让我先问自己想过什么生活'},
-                   {'label': '新计划', 'line': '申请读硕，按步骤准备英语与材料'},
-                   {'label': '感受', 'line': '从忐忑到坚定'}]},
- {'id': 39,
-  'title': '乐于助人的人',
-  'q': 'Describe a person who often helps others',
-  'cuePoints': ['Who this person is',
-                'How often he/she helps others',
-                'How/why he/she helps others',
-                'And how you feel about this person'],
-  'tag': '沿用',
-  'recentCount': 686,
-  'heatRank': 39,
-  'heatLevel': 'star0',
-  'openingEn': 'For this topic I can think of no one else but my closest friend, Yumeng.',
-  'openingZh': '这个话题除了我最亲的朋友雨萌，我想不到别人。',
-  'materialId': 'yumeng',
-  'materialHint': '雨萌常倾听支持；校园帮你做人生抉择；你感激她乐于助人。',
-  'endingTip': '她的话给了我巨大的力量，至今仍感激她睿智的建议',
-  'sampleEn': 'For this topic I can think of no one else but my closest friend, Yumeng. Yumeng is '
-              'one of my most important friends. We grew up in the same neighborhood and went to '
-              'the same school. She helps others often—classmates with notes, neighbors with '
-              'errands, and me whenever I panic about the future. She helps by listening first; '
-              'she is really smart and optimistic, and whether in study or personal life she is '
-              "always willing to support people. When I faced a master's-or-job crossroads in my "
-              'third year, we walked around the campus, she listened very patiently, and she '
-              'offered clear advice instead of empty comfort: think about the rest of your life, '
-              'and let passion be your teacher. I feel lucky and inspired by her. Her words gave '
-              'me so much strength, and I still appreciate her wise advice to this day.',
-  'sampleZh': '雨萌经常帮助别人：先倾听再给建议；大三抉择时她的话给了我巨大力量。',
-  'applyOutline': [{'label': '是谁', 'line': '雨萌'},
-                   {'label': '多常帮 / 怎么帮', 'line': '同学有事常找她；先听后说，帮理清选择'},
-                   {'label': '例子', 'line': '我读硕纠结时她陪走校园，给出可执行建议'},
-                   {'label': '感受', 'line': '助人不喧哗，但特别靠得住，我很佩服'}]},
- {'id': 40,
-  'title': '想从事的短期海外工作',
-  'q': 'Describe a short-term job you want to have in a foreign country',
+  'openingEn': "I'd like to talk about a friend from my childhood.",
+  'openingZh': '发小：从小一起在公园或小区骑车、玩耍',
+  'sampleEn': "I'd like to talk about a friend from my childhood. He's a childhood friend of mine. "
+              "We grew up in the same area, and I've known him since we were kids. He's one of the "
+              "people I've known the longest, and we still keep in touch now and then. We met as "
+              'children, in the same neighbourhood or at the same primary school. We often played '
+              "outside after school, and our parents knew each other a bit. That's how we started "
+              'spending time together, because we lived close and saw each other almost every day. '
+              'We often rode bikes, walked in a nearby park, or played simple games. After school '
+              "we'd ride around the neighbourhood, then walk to the park, and sometimes we just "
+              'played games outside until it got dark. It was simple stuff, but we did it almost '
+              "every day. I like him because we've known each other for a long time, and it's easy "
+              "to spend time together. We don't need to plan much, and we can just meet and talk. "
+              "It feels comfortable to have a friend like that. I really admire him/her, and I'm "
+              'grateful for what he/she did for me. When I think about this person, I feel I was '
+              'lucky to meet him/her, not just because of one moment, but because of the way '
+              'he/she treats people. I still look up to him/her, and I often remember the things I '
+              "learned from this person. That's how I feel about him/her.",
+  'sampleZh': '发小：从小一起在公园或小区骑车、玩耍；Who he/she is（正面回答 → 来源或举例）；Where and how you met each '
+              'other（正面回答 → 来源或举例）；What you often did together（正面回答 → 时间线+行为描述）；And explain what '
+              'made you like him/her（正面回答 → '
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'materialHint': '',
+  'directionId': 'group-F',
+  'directionName': '发小：从小一起在公园或小区骑车、玩耍',
+  'directionGroup': '发小与骑车',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-F',
+  'spiritNum': 2,
+  'spiritName': '佩服、感激、有好感',
+  'spiritNote': '第2类',
+  'spiritZhSteps': ['佩服他，也感激他对我的帮助',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
+                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '这就是我对他的感觉'],
+  'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
+              'about this person, I feel I was lucky to meet him/her, not just because of one '
+              'moment, but because of the way he/she treats people. I still look up to him/her, '
+              "and I often remember the things I learned from this person. That's how I feel about "
+              'him/her.',
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+  'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
+                  {'id': 'spirit-2-en',
+                   'zh': '口说英文',
+                   'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
+                         'When I think about this person, I feel I was lucky to meet him/her, not '
+                         'just because of one moment, but because of the way he/she treats people. '
+                         'I still look up to him/her, and I often remember the things I learned '
+                         "from this person. That's how I feel about him/her."}],
+  'gainEn': '',
+  'feelIds': ['spirit-2'],
+  'cueSteps': [{'cue': 'Who he/she is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "He's a childhood friend of mine",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': "He's a childhood friend of mine", 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "We grew up in the same area, and I've known him since we were "
+                                   "kids. He's one of the people I've known the longest, and we "
+                                   'still keep in touch now and then',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：He's a childhood friend of mine",
+                              "来源或举例：We grew up in the same area, and I've known him since we were "
+                              "kids. He's one of the people I've known the longest, and we still "
+                              'keep in touch now and then'],
+                'hooks': [],
+                'zh': "正面回答：He's a childhood friend of mine → 来源或举例：We grew up in the same area, "
+                      "and I've known him since we were kids. He's one of the people I've known "
+                      'the longest, and we still keep in touch now and then',
+                'en': "He's a childhood friend of mine. We grew up in the same area, and I've "
+                      "known him since we were kids. He's one of the people I've known the "
+                      'longest, and we still keep in touch now and then.',
+                'expandPatterns': None},
+               {'cue': 'Where and how you met each other',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'We met as children, in the same neighbourhood or at the same primary '
+                          'school',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'We met as children, in the same neighbourhood or at the same '
+                                   'primary school',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'We often played outside after school, and our parents knew '
+                                   "each other a bit. That's how we started spending time "
+                                   'together, because we lived close and saw each other almost '
+                                   'every day',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：We met as children, in the same neighbourhood or at the same '
+                              'primary school',
+                              '来源或举例：We often played outside after school, and our parents knew '
+                              "each other a bit. That's how we started spending time together, "
+                              'because we lived close and saw each other almost every day'],
+                'hooks': [],
+                'zh': '正面回答：We met as children, in the same neighbourhood or at the same primary '
+                      'school → 来源或举例：We often played outside after school, and our parents knew '
+                      "each other a bit. That's how we started spending time together, because we "
+                      'lived close and saw each other almost every day',
+                'en': 'We met as children, in the same neighbourhood or at the same primary '
+                      'school. We often played outside after school, and our parents knew each '
+                      "other a bit. That's how we started spending time together, because we lived "
+                      'close and saw each other almost every day.',
+                'expandPatterns': None},
+               {'cue': 'What you often did together',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'We often rode bikes, walked in a nearby park, or played simple games',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'We often rode bikes, walked in a nearby park, or played simple '
+                                   'games',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': "After school we'd ride around the neighbourhood, then walk to "
+                                   'the park, and sometimes we just played games outside until it '
+                                   'got dark. It was simple stuff, but we did it almost every day',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：We often rode bikes, walked in a nearby park, or played simple '
+                              'games',
+                              "时间线+行为描述：After school we'd ride around the neighbourhood, then walk "
+                              'to the park, and sometimes we just played games outside until it '
+                              'got dark. It was simple stuff, but we did it almost every day'],
+                'hooks': [],
+                'zh': '正面回答：We often rode bikes, walked in a nearby park, or played simple games → '
+                      "时间线+行为描述：After school we'd ride around the neighbourhood, then walk to the "
+                      'park, and sometimes we just played games outside until it got dark. It was '
+                      'simple stuff, but we did it almost every day',
+                'en': 'We often rode bikes, walked in a nearby park, or played simple games. After '
+                      "school we'd ride around the neighbourhood, then walk to the park, and "
+                      'sometimes we just played games outside until it got dark. It was simple '
+                      'stuff, but we did it almost every day.',
+                'expandPatterns': None},
+               {'cue': 'And explain what made you like him/her',
+                'label': '喜好',
+                'role': '',
+                'lineEn': "I like him because we've known each other for a long time, and it's "
+                          'easy to spend time together',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I like him because we've known each other for a long time, and "
+                                   "it's easy to spend time together",
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "We don't need to plan much, and we can just meet and talk. It "
+                                   'feels comfortable to have a friend like that',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I like him because we've known each other for a long time, and "
+                              "it's easy to spend time together",
+                              "原因：We don't need to plan much, and we can just meet and talk. It "
+                              'feels comfortable to have a friend like that'],
+                'hooks': [],
+                'zh': "正面回答：I like him because we've known each other for a long time, and it's "
+                      "easy to spend time together → 原因：We don't need to plan much, and we can "
+                      'just meet and talk. It feels comfortable to have a friend like that',
+                'en': "I like him because we've known each other for a long time, and it's easy to "
+                      "spend time together. We don't need to plan much, and we can just meet and "
+                      'talk. It feels comfortable to have a friend like that.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：He's a childhood friend of mine → 来源或举例：We grew up in the same "
+                            "area, and I've known him since we were kids. He's one of the people "
+                            "I've known the longest, and we still keep in touch now and then",
+                    'cue': 'Who he/she is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：We met as children, in the same neighbourhood or at the same '
+                            'primary school → 来源或举例：We often played outside after school, and our '
+                            "parents knew each other a bit. That's how we started spending time "
+                            'together, because we lived close and saw each other almost every day',
+                    'cue': 'Where and how you met each other'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：We often rode bikes, walked in a nearby park, or played simple '
+                            "games → 时间线+行为描述：After school we'd ride around the neighbourhood, "
+                            'then walk to the park, and sometimes we just played games outside '
+                            'until it got dark. It was simple stuff, but we did it almost every '
+                            'day',
+                    'cue': 'What you often did together'},
+                   {'label': '喜好',
+                    'line': "正面回答：I like him because we've known each other for a long time, and "
+                            "it's easy to spend time together → 原因：We don't need to plan much, and "
+                            'we can just meet and talk. It feels comfortable to have a friend like '
+                            'that',
+                    'cue': 'And explain what made you like him/her'}]},
+ {'id': 60,
+  'title': '无聊的地方',
+  'q': 'Describe a boring place',
   'cuePoints': ['Where it is',
-                'How you know of it',
-                'What the job is',
-                'And explain why you want to do it'],
+                'Who you went there with',
+                'What you did there',
+                'And explain why you think it is a boring place'],
   'tag': '沿用',
-  'recentCount': 672,
-  'heatRank': 40,
+  'recentCount': 935,
+  'heatRank': 60,
   'heatLevel': 'star0',
-  'openingEn': 'The short-term overseas job I want is a research assistant role in the UK linked '
-               "to my master's plan.",
-  'openingZh': '我想要的短期海外工作，是与读硕计划相关的英国科研助理岗位。',
-  'materialId': 'yumeng',
-  'materialHint': '主线是海外短工本身（地点、岗位、为何想做）。雨萌建议读研只作「你如何知道这个方向」的一句背景。',
-  'endingTip': '我想用短期海外工作练英语、验证自己是不是真喜欢这个方向。',
-  'sampleEn': 'The short-term overseas job I want is a research assistant role in the UK linked to '
-              "my master's plan. I know of it through university notices and through conversations "
-              'with Yumeng, one of my most important friends. We grew up in the same neighborhood, '
-              'and when I was lost in my third year about studying further or working, we walked '
-              'around the campus and she listened very patiently. She told me not to worry only '
-              'about finding a job and to think about what I want for the rest of my life, adding '
-              'that passion is the best teacher. That advice pushed me toward graduate study '
-              'abroad, and a short research post would let me practice English, test the field, '
-              'and earn a bit of experience. I want it because it turns her wise encouragement '
-              'into a concrete next step. Her words still give me strength whenever applications '
-              'feel heavy.',
-  'sampleZh': '想做英国短期科研助理；灵感来自雨萌鼓励读硕与追随热情，用以练英语并验证方向。',
-  'applyOutline': [{'label': '在哪', 'line': '英国（或英语国家）高校/实验室的短期科研助理'},
-                   {'label': '怎么知道', 'line': '和雨萌聊读研方向时搜到相关项目，她鼓励我先短试'},
-                   {'label': '工作内容', 'line': '帮忙整理数据、参与组会、用英语写简单报告'},
-                   {'label': '为何想做', 'line': '短、能练英语，也检验热情是不是真的，再决定要不要长读'}]},
- {'id': 41,
-  'title': 'App/程序',
-  'q': 'Describe a program or app on your computer or phone',
-  'cuePoints': ['What it is',
-                'How often you use it',
-                'When/how you use it',
-                'When/how you found it',
+  'materialId': 'badminton',
+  'openingEn': "I'd like to talk about a boring place I have been to.",
+  'openingZh': '和家人逛大型家具市场',
+  'sampleEn': "I'd like to talk about a boring place I have been to. It was a large furniture or "
+              'home-goods market. I went there with a family member. It was a big warehouse-style '
+              'place with lots of sofas and tables, and the whole space felt huge and a bit empty. '
+              'I went there with a family member. We went together because they needed to look for '
+              "something for the house. I just tagged along, and I didn't really have anything of "
+              'my own to buy. We walked around for a long time, looked at things I did not need, '
+              'and I mostly waited. After that, we went through different sections, and I just '
+              'followed and looked at the same kind of stuff. Then I sat on a sofa and waited '
+              'while they kept looking, and that part felt really long. I think it is boring '
+              'because there was little for me to do, and time felt slow. I would not really want '
+              "to go again. It was just not interesting for me. I'm often bored, and I wouldn't "
+              "really want to do this again. I keep looking at the time, and it feels like it's "
+              "going on forever, even when it isn't actually that long. I start thinking about "
+              "other things I'd rather do, and I just want it to be over. Afterwards I usually "
+              "feel it wasn't worth my time. That's why I don't really like it.",
+  'sampleZh': '和家人逛大型家具市场；Where it is（正面回答 → 来源或举例）；Who you went there with（正面回答 → 来源或举例）；What you '
+              'did there（正面回答 → 时间线+行为描述）；And explain why you think it is a boring place（正面回答 → '
+              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'materialHint': '',
+  'directionId': 'group-H',
+  'directionName': '和家人逛大型家具市场',
+  'directionGroup': '经历',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-H',
+  'spiritNum': 5,
+  'spiritName': '无聊、失望、不想再来',
+  'spiritNote': '第5类',
+  'spiritZhSteps': ['觉得无聊，不想再来一次', '老看时间，感觉没完没了，其实时间并没有那么长', '满脑子想做别的，只想快点结束', '事后也觉得不值，所以不喜欢'],
+  'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep looking at the "
+              "time, and it feels like it's going on forever, even when it isn't actually that "
+              "long. I start thinking about other things I'd rather do, and I just want it to be "
+              "over. Afterwards I usually feel it wasn't worth my time. That's why I don't really "
+              'like it.',
+  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'spiritItems': [{'id': 'spirit-5', 'zh': '觉得无聊，不想再来一次', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '事后也觉得不值，所以不喜欢', 'en': ''},
+                  {'id': 'spirit-5-en',
+                   'zh': '口说英文',
+                   'en': "I'm often bored, and I wouldn't really want to do this again. I keep "
+                         "looking at the time, and it feels like it's going on forever, even when "
+                         "it isn't actually that long. I start thinking about other things I'd "
+                         'rather do, and I just want it to be over. Afterwards I usually feel it '
+                         "wasn't worth my time. That's why I don't really like it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-5'],
+  'cueSteps': [{'cue': 'Where it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was a large furniture or home-goods market',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was a large furniture or home-goods market',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I went there with a family member. It was a big '
+                                   'warehouse-style place with lots of sofas and tables, and the '
+                                   'whole space felt huge and a bit empty',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was a large furniture or home-goods market',
+                              '来源或举例：I went there with a family member. It was a big '
+                              'warehouse-style place with lots of sofas and tables, and the whole '
+                              'space felt huge and a bit empty'],
+                'hooks': [],
+                'zh': '正面回答：It was a large furniture or home-goods market → 来源或举例：I went there '
+                      'with a family member. It was a big warehouse-style place with lots of sofas '
+                      'and tables, and the whole space felt huge and a bit empty',
+                'en': 'It was a large furniture or home-goods market. I went there with a family '
+                      'member. It was a big warehouse-style place with lots of sofas and tables, '
+                      'and the whole space felt huge and a bit empty.',
+                'expandPatterns': None},
+               {'cue': 'Who you went there with',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I went there with a family member',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'I went there with a family member', 'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'We went together because they needed to look for something for '
+                                   "the house. I just tagged along, and I didn't really have "
+                                   'anything of my own to buy',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I went there with a family member',
+                              '来源或举例：We went together because they needed to look for something '
+                              "for the house. I just tagged along, and I didn't really have "
+                              'anything of my own to buy'],
+                'hooks': [],
+                'zh': '正面回答：I went there with a family member → 来源或举例：We went together because '
+                      'they needed to look for something for the house. I just tagged along, and I '
+                      "didn't really have anything of my own to buy",
+                'en': 'I went there with a family member. We went together because they needed to '
+                      "look for something for the house. I just tagged along, and I didn't really "
+                      'have anything of my own to buy.',
+                'expandPatterns': None},
+               {'cue': 'What you did there',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'We walked around for a long time, looked at things I did not need, and '
+                          'I mostly waited',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'We walked around for a long time, looked at things I did not '
+                                   'need, and I mostly waited',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': 'After that, we went through different sections, and I just '
+                                   'followed and looked at the same kind of stuff. Then I sat on a '
+                                   'sofa and waited while they kept looking, and that part felt '
+                                   'really long',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：We walked around for a long time, looked at things I did not '
+                              'need, and I mostly waited',
+                              '时间线+行为描述：After that, we went through different sections, and I just '
+                              'followed and looked at the same kind of stuff. Then I sat on a sofa '
+                              'and waited while they kept looking, and that part felt really long'],
+                'hooks': [],
+                'zh': '正面回答：We walked around for a long time, looked at things I did not need, and '
+                      'I mostly waited → 时间线+行为描述：After that, we went through different sections, '
+                      'and I just followed and looked at the same kind of stuff. Then I sat on a '
+                      'sofa and waited while they kept looking, and that part felt really long',
+                'en': 'We walked around for a long time, looked at things I did not need, and I '
+                      'mostly waited. After that, we went through different sections, and I just '
+                      'followed and looked at the same kind of stuff. Then I sat on a sofa and '
+                      'waited while they kept looking, and that part felt really long.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you think it is a boring place',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I think it is boring because there was little for me to do, and time '
+                          'felt slow',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I think it is boring because there was little for me to do, '
+                                   'and time felt slow',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'I would not really want to go again. It was just not '
+                                   'interesting for me',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I think it is boring because there was little for me to do, '
+                              'and time felt slow',
+                              '原因：I would not really want to go again. It was just not interesting '
+                              'for me'],
+                'hooks': [],
+                'zh': '正面回答：I think it is boring because there was little for me to do, and time '
+                      'felt slow → 原因：I would not really want to go again. It was just not '
+                      'interesting for me',
+                'en': 'I think it is boring because there was little for me to do, and time felt '
+                      'slow. I would not really want to go again. It was just not interesting for '
+                      'me.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It was a large furniture or home-goods market → 来源或举例：I went '
+                            'there with a family member. It was a big warehouse-style place with '
+                            'lots of sofas and tables, and the whole space felt huge and a bit '
+                            'empty',
+                    'cue': 'Where it is'},
+                   {'label': '事实陈述',
+                    'line': '正面回答：I went there with a family member → 来源或举例：We went together '
+                            'because they needed to look for something for the house. I just '
+                            "tagged along, and I didn't really have anything of my own to buy",
+                    'cue': 'Who you went there with'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：We walked around for a long time, looked at things I did not '
+                            'need, and I mostly waited → 时间线+行为描述：After that, we went through '
+                            'different sections, and I just followed and looked at the same kind '
+                            'of stuff. Then I sat on a sofa and waited while they kept looking, '
+                            'and that part felt really long',
+                    'cue': 'What you did there'},
+                   {'label': '观点',
+                    'line': '正面回答：I think it is boring because there was little for me to do, and '
+                            'time felt slow → 原因：I would not really want to go again. It was just '
+                            'not interesting for me',
+                    'cue': 'And explain why you think it is a boring place'}]},
+ {'id': 61,
+  'title': '早起经历',
+  'q': 'Describe a time when you got up early',
+  'cuePoints': ['When it was', 'What you did', 'Why you got up early', 'And how you felt about it'],
+  'tag': '沿用',
+  'recentCount': 880,
+  'heatRank': 61,
+  'heatLevel': 'star0',
+  'materialId': 'badminton',
+  'openingEn': "I'd like to talk about a time I got up early.",
+  'openingZh': '周六早起赶火车去看家人',
+  'sampleEn': "I'd like to talk about a time I got up early. It was a Saturday morning, when I had "
+              'to take the early train to visit my grandparents in a nearby town. That was the '
+              "same short trip I didn't really enjoy. I remember it was still dark outside when I "
+              'left my room. I got up around six, got ready quickly, and went to the station. I '
+              "didn't have much time, so I just washed my face, put on some clothes, and grabbed "
+              'my bag. Then I walked to the station and waited for the train. I needed to catch '
+              'that train so I could arrive before lunch. My family wanted me to visit, and the '
+              'next train would have been too late. So I had no choice but to get up early. I felt '
+              'tired and a bit helpless. Because it was so early and I would rather have stayed in '
+              "bed. I just wanted to sleep more, but I couldn't. At the time I felt quite "
+              'frustrated, and a bit helpless. I kept thinking I should be able to handle it, but '
+              "I just couldn't, and that made me more anxious. I didn't know how long it would "
+              'take, so I just wanted the situation to be over. Later I felt a bit better, but I '
+              "still remember how stuck I was. That's how I felt about it.",
+  'sampleZh': '周六早起赶火车去看家人；When it was（正面回答 → 来源或举例）；What you did（正面回答 → 时间线+行为描述）；Why you got up '
+              'early（正面回答 → 原因）；And how you felt about it（正面回答 → '
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'materialHint': '',
+  'directionId': 'group-H',
+  'directionName': '周六早起赶火车去看家人',
+  'directionGroup': '经历',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-H',
+  'spiritNum': 4,
+  'spiritName': '着急、卡住、无奈',
+  'spiritNote': '第4类',
+  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
+              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
+              'know how long it would take, so I just wanted the situation to be over. Later I '
+              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
+              'it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+  'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
+                  {'id': 'spirit-4-en',
+                   'zh': '口说英文',
+                   'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
+                         "I should be able to handle it, but I just couldn't, and that made me "
+                         "more anxious. I didn't know how long it would take, so I just wanted the "
+                         'situation to be over. Later I felt a bit better, but I still remember '
+                         "how stuck I was. That's how I felt about it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-4'],
+  'cueSteps': [{'cue': 'When it was',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'It was a Saturday morning, when I had to take the early train to visit '
+                          'my grandparents in a nearby town',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'It was a Saturday morning, when I had to take the early train '
+                                   'to visit my grandparents in a nearby town',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "That was the same short trip I didn't really enjoy. I remember "
+                                   'it was still dark outside when I left my room',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：It was a Saturday morning, when I had to take the early train '
+                              'to visit my grandparents in a nearby town',
+                              "来源或举例：That was the same short trip I didn't really enjoy. I "
+                              'remember it was still dark outside when I left my room'],
+                'hooks': [],
+                'zh': '正面回答：It was a Saturday morning, when I had to take the early train to visit '
+                      'my grandparents in a nearby town → 来源或举例：That was the same short trip I '
+                      "didn't really enjoy. I remember it was still dark outside when I left my "
+                      'room',
+                'en': 'It was a Saturday morning, when I had to take the early train to visit my '
+                      "grandparents in a nearby town. That was the same short trip I didn't really "
+                      'enjoy. I remember it was still dark outside when I left my room.',
+                'expandPatterns': None},
+               {'cue': 'What you did',
+                'label': '行为习惯',
+                'role': '',
+                'lineEn': 'I got up around six, got ready quickly, and went to the station',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I got up around six, got ready quickly, and went to the '
+                                   'station',
+                             'zh': ''},
+                            {'k': '时间线+行为描述',
+                             'en': "I didn't have much time, so I just washed my face, put on some "
+                                   'clothes, and grabbed my bag. Then I walked to the station and '
+                                   'waited for the train',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I got up around six, got ready quickly, and went to the '
+                              'station',
+                              "时间线+行为描述：I didn't have much time, so I just washed my face, put on "
+                              'some clothes, and grabbed my bag. Then I walked to the station and '
+                              'waited for the train'],
+                'hooks': [],
+                'zh': '正面回答：I got up around six, got ready quickly, and went to the station → '
+                      "时间线+行为描述：I didn't have much time, so I just washed my face, put on some "
+                      'clothes, and grabbed my bag. Then I walked to the station and waited for '
+                      'the train',
+                'en': "I got up around six, got ready quickly, and went to the station. I didn't "
+                      'have much time, so I just washed my face, put on some clothes, and grabbed '
+                      'my bag. Then I walked to the station and waited for the train.',
+                'expandPatterns': None},
+               {'cue': 'Why you got up early',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I needed to catch that train so I could arrive before lunch',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I needed to catch that train so I could arrive before lunch',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'My family wanted me to visit, and the next train would have '
+                                   'been too late. So I had no choice but to get up early',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I needed to catch that train so I could arrive before lunch',
+                              '原因：My family wanted me to visit, and the next train would have been '
+                              'too late. So I had no choice but to get up early'],
+                'hooks': [],
+                'zh': '正面回答：I needed to catch that train so I could arrive before lunch → 原因：My '
+                      'family wanted me to visit, and the next train would have been too late. So '
+                      'I had no choice but to get up early',
+                'en': 'I needed to catch that train so I could arrive before lunch. My family '
+                      'wanted me to visit, and the next train would have been too late. So I had '
+                      'no choice but to get up early.',
+                'expandPatterns': None},
+               {'cue': 'And how you felt about it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I felt tired and a bit helpless',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答', 'en': 'I felt tired and a bit helpless', 'zh': ''},
+                            {'k': '原因',
+                             'en': 'Because it was so early and I would rather have stayed in bed. '
+                                   "I just wanted to sleep more, but I couldn't",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I felt tired and a bit helpless',
+                              '原因：Because it was so early and I would rather have stayed in bed. I '
+                              "just wanted to sleep more, but I couldn't"],
+                'hooks': [],
+                'zh': '正面回答：I felt tired and a bit helpless → 原因：Because it was so early and I '
+                      'would rather have stayed in bed. I just wanted to sleep more, but I '
+                      "couldn't",
+                'en': 'I felt tired and a bit helpless. Because it was so early and I would rather '
+                      "have stayed in bed. I just wanted to sleep more, but I couldn't.",
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：It was a Saturday morning, when I had to take the early train to '
+                            'visit my grandparents in a nearby town → 来源或举例：That was the same '
+                            "short trip I didn't really enjoy. I remember it was still dark "
+                            'outside when I left my room',
+                    'cue': 'When it was'},
+                   {'label': '行为习惯',
+                    'line': '正面回答：I got up around six, got ready quickly, and went to the station '
+                            "→ 时间线+行为描述：I didn't have much time, so I just washed my face, put on "
+                            'some clothes, and grabbed my bag. Then I walked to the station and '
+                            'waited for the train',
+                    'cue': 'What you did'},
+                   {'label': '观点',
+                    'line': '正面回答：I needed to catch that train so I could arrive before lunch → '
+                            '原因：My family wanted me to visit, and the next train would have been '
+                            'too late. So I had no choice but to get up early',
+                    'cue': 'Why you got up early'},
+                   {'label': '喜好',
+                    'line': '正面回答：I felt tired and a bit helpless → 原因：Because it was so early and '
+                            'I would rather have stayed in bed. I just wanted to sleep more, but I '
+                            "couldn't",
+                    'cue': 'And how you felt about it'}]},
+ {'id': 62,
+  'title': '有趣视频',
+  'q': 'Describe an interesting video',
+  'cuePoints': ['When and where you watched it',
+                'What it is about',
+                'Why you watched it',
                 'And explain how you feel about it'],
   'tag': '沿用',
-  'recentCount': 665,
-  'heatRank': 41,
+  'recentCount': 825,
+  'heatRank': 62,
   'heatLevel': 'star0',
-  'openingEn': 'The app I open without thinking is a social messaging app packed with stickers, '
-               'including dozens of Sun Yingsha faces.',
-  'openingZh': '我下意识打开的App是社交聊天软件，里面塞满贴纸，包括许多孙颖莎表情。',
-  'materialId': 'sun',
-  'materialHint': '聊天App里用孙颖莎酒窝贴纸活跃气氛；高频使用；感受轻松有趣。',
-  'endingTip': '她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象',
-  'sampleEn': 'The app I open without thinking is a social messaging app packed with stickers, '
-              'including dozens of Sun Yingsha faces. I use it every day to chat with classmates '
-              'and family, usually on the bus or between classes. I found it years ago because '
-              'everyone in school already had it. What makes it fun for me is the sticker culture '
-              'around the famous table tennis player Sun Yingsha, probably the most popular one in '
-              'China right now after her Paris Olympic gold in mixed doubles with Wang Chuqin. '
-              'People are fascinated by her adorable dimples and chubby cheeks, so they make '
-              'stickers of her image and use them on social media to lighten the mood in a '
-              'conversation. I feel the app is more than utility: those little images turn '
-              'stressful group chats into something warmer and funnier.',
-  'sampleZh': '最常用聊天App；孙颖莎酒窝贴纸在对话里活跃气氛，让压力群聊轻松许多。',
-  'applyOutline': [{'label': '是什么', 'line': '常用聊天 App（贴纸和群聊功能）'},
-                   {'label': '多常 / 何时用', 'line': '每天；压力大时用孙颖莎酒窝贴纸活跃气氛'},
-                   {'label': '怎么发现', 'line': '奥运后粉丝贴纸火了，同学拉我进贴纸群'},
-                   {'label': '感受', 'line': '小功能也能把沉闷对话点亮'}],
-  'applyMaterialAngle': '贴纸'},
- {'id': 42,
-  'title': '花费超过预期的物品',
-  'q': 'Describe an item on which you spent more than expected',
-  'cuePoints': ['What it is',
-                'How much you spent on it',
-                'Why you bought it',
-                'And explain why you think you spent more than expected'],
-  'tag': '沿用',
-  'recentCount': 651,
-  'heatRank': 42,
-  'heatLevel': 'star0',
-  'openingEn': 'The item I overspent on was a limited Jellycat teddy bear that cost far more than '
-               'my usual birthday budget.',
-  'openingZh': '我超支买的是一只限量Jellycat泰迪熊，远超平时生日预算。',
-  'materialId': 'bear',
-  'materialIds': ['bear', 'basketball'],
-  'materialHint': '限量Jellycat价格超预期；为安慰与纪念而买；软毛红丝带、高考平静说明为何仍值得。',
-  'materialHintById': {'bear': '限量Jellycat泰迪熊价格超预期；软毛红丝带，高考压力时抱着更平静，像老朋友。',
-                       'basketball': '专业篮球价格超预期；父亲同款手感，高考前投篮让人平静头脑清晰，像老朋友。'},
-  'openingById': {'bear': {'en': 'The item I overspent on was a limited Jellycat teddy bear that '
-                                 'cost far more than my usual birthday budget.',
-                           'zh': '我超支买的是一只限量Jellycat泰迪熊，远超平时生日预算。'},
-                  'basketball': {'en': 'The item I overspent on was a pro-quality basketball that '
-                                       'cost more than I planned for a simple sports gift.',
-                                 'zh': '我超支买的是一个专业手感篮球，比原计划的简单运动礼物贵不少。'}},
-  'endingTip': '它真的就像一个老朋友一样',
-  'sampleEn': 'The item I overspent on was a limited Jellycat teddy bear that cost far more than '
-              'my usual birthday budget. I paid nearly twice what I expected because the store '
-              'only had the softest version left. I bought it after remembering how a stuffed '
-              'teddy bear from Jellycat—with soft fur and a red ribbon—had once helped a friend '
-              'feel calmer before exams, and I wanted the same comfort. Why more than expected? '
-              'Collectors had raised demand, and I refused to leave with a cheaper stiff toy. '
-              'Before my own college entrance exam period I held it when I could not sleep and '
-              'somehow felt calmer. It has been with me through many tense nights, so it really '
-              'feels like an old friend. Looking back, the extra money bought emotional value, not '
-              'just fabric.',
-  'sampleZh': '超预算买限量Jellycat小熊；软毛红丝带在压力时带来平静，像老朋友，贵得有理由。',
-  'sampleEnById': {'bear': 'The item I overspent on was a limited Jellycat teddy bear that cost '
-                           'far more than my usual birthday budget. I paid nearly twice what I '
-                           'expected because the store only had the softest version left. I bought '
-                           'it after remembering how a stuffed teddy bear from Jellycat—with soft '
-                           'fur and a red ribbon—had once helped a friend feel calmer before '
-                           'exams, and I wanted the same comfort. Why more than expected? '
-                           'Collectors had raised demand, and I refused to leave with a cheaper '
-                           'stiff toy. Before my own college entrance exam period I held it when I '
-                           'could not sleep and somehow felt calmer. It has been with me through '
-                           'many tense nights, so it really feels like an old friend. Looking '
-                           'back, the extra money bought emotional value, not just fabric.',
-                   'basketball': 'The item I overspent on was a pro-quality basketball that cost '
-                                 'more than I planned for a simple sports gift. The price jumped '
-                                 'because of the grip and brand, almost double my budget. I bought '
-                                 'it because my father once gave me a basketball that helped me a '
-                                 'lot, and I wanted an upgrade with the same feeling. Before the '
-                                 'college entrance exam I was so stressed I could not focus, so I '
-                                 'went downstairs and shot some hoops; every clean shot made me '
-                                 'feel calmer and my mind became much clearer. That is why I '
-                                 'accepted the higher price. The ball has been with me in many '
-                                 'tense seasons, so it really feels like an old friend rather than '
-                                 'overpriced rubber.'},
-  'sampleZhById': {'bear': '超预算买限量Jellycat小熊，压力时更平静，像老朋友。',
-                   'basketball': '超预算买专业篮球，投篮减压头脑清晰，像老朋友。'},
-  'applyOutline': [{'label': '是什么 / 花多少', 'line': '一只 Jellycat 小熊；比预算贵一截'},
-                   {'label': '为何买', 'line': '高考压力大，想要软软能抱的安慰物'},
-                   {'label': '为何超预期', 'line': '品牌溢价+限定款，结账才发现贵'},
-                   {'label': '感受', 'line': '贵是贵，但后来真帮我睡着，不后悔'}],
-  'materialOptions': ['bear', 'basketball']},
- {'id': 43,
-  'title': '想要颁布的环保法律',
-  'q': 'Describe an environmental law you would like your country to introduce',
-  'cuePoints': ['What law it should be',
-                'Why people should follow the law',
-                'Whether the law will be popular',
-                'And explain how you feel about this law'],
-  'tag': '新增',
-  'recentCount': 637,
-  'heatRank': 43,
-  'heatLevel': 'star0',
-  'openingEn': 'The environmental law I want introduced is a strict anti-litter and '
-               'trail-protection rule for national mountain parks.',
-  'openingZh': '我想推动的环保法，是针对国家山地公园的严格反 litter 与步道保护规则。',
-  'materialId': 'tianchi',
-  'materialHint': '与天池体验挂钩：未开发自然需法律保护；限流罚款；登顶感受收尾。',
-  'endingTip': '规则严一点没关系，关键是山和湖还在。',
-  'sampleEn': 'The environmental law I want introduced is a strict anti-litter and '
-              'trail-protection rule for national mountain parks. People should follow it because '
-              'untouched places disappear quickly once trash and illegal shortcuts arrive. I '
-              'believe most hikers would find it popular, though a minority may call it '
-              'inconvenient. My feeling comes from climbing toward Tianchi in a remote northeast '
-              'area famous for untouched nature. On the extremely long staircase the air was fresh '
-              'and the sky breathtakingly clear, yet I still saw bottles left behind. When the '
-              'pond of heaven appeared like pure jade shining as a huge diamond, I knew beauty '
-              'alone cannot protect itself. As soon as I saw Tianchi, all the sweat was worth it, '
-              'and that is exactly why I want a law with real penalties and education, not only '
-              'posters.',
-  'sampleZh': '想立山地公园反 litter 保护法；天池未开发之美需要法律牙齿，登顶震撼让我更坚持。',
-  'applyOutline': [{'label': '什么法', 'line': '国家山地公园反 litter + 步道保护的专门环保规则'},
-                   {'label': '为何遵守', 'line': '垃圾和抄近道会一点点毁掉未开发自然'},
-                   {'label': '是否受欢迎', 'line': '年轻人多半支持；关键是罚款要执行、标识要清楚'},
-                   {'label': '感受', 'line': '登过天池后更坚定：美景配得上被认真保护'}]},
- {'id': 44,
-  'title': '自行车/摩托车/汽车旅行',
-  'q': 'Describe a bicycle/motorcycle/car trip you would like to go',
-  'cuePoints': ['Who you would like to go with',
-                'Where you would like to go',
-                'When you would like to go',
-                'And explain why you would like to go by bicycle/motorcycle/car'],
-  'tag': '沿用',
-  'recentCount': 623,
-  'heatRank': 44,
-  'heatLevel': 'star0',
-  'openingEn': 'If I could plan one road trip, I would take a car journey to Changbai Mountain '
-               'with my parents.',
-  'openingZh': '如果能计划一次公路旅行，我会和父母开车去长白山。',
-  'materialId': 'tianchi',
-  'materialHint': '自驾去天池：与父母、秋天出发；开车灵活停靠，再爬阶梯看湖。',
-  'endingTip': '一看到天池，攀登的所有汗水都值得了',
-  'sampleEn': 'If I could plan one road trip, I would take a car journey to Changbai Mountain with '
-              'my parents. We would go in early autumn when the air is cool and clear. The '
-              'destination is a remote area in the northeast famous for untouched nature and '
-              'Tianchi, the pond of heaven. I prefer a car because trains cannot stop at small '
-              'viewpoints, and we could rest whenever my parents feel tired before the extremely '
-              'long staircase. After parking we would climb, overlook the mountain under a clear '
-              'blue sky, and finally see the lake like pure jade shining as a huge diamond. I want '
-              'this car trip because shared effort ends in a shared wow: as soon as we see '
-              'Tianchi, all the sweat from the climbing will be worth it, and the drive itself '
-              'becomes part of the memory.',
-  'sampleZh': '想和父母秋天自驾去长白山天池；开车灵活停靠，登顶见湖时一切汗水都值得。',
-  'applyOutline': [{'label': '和谁 / 去哪', 'line': '想和朋友自驾或骑行去长白山天池一带'},
-                   {'label': '何时', 'line': '天气稳的夏末，避开最拥挤周末'},
-                   {'label': '为何这种交通', 'line': '路上能停能看，比跟团自由'},
-                   {'label': '感受', 'line': '用自己的节奏靠近未开发自然，更期待登顶'}]},
- {'id': 45,
-  'title': '给别人建议',
-  'q': 'Describe a time when you gave advice to others',
-  'cuePoints': ['When it was',
-                'To whom you gave the advice',
-                'What the advice was',
-                'And explain why you gave the advice'],
-  'tag': '沿用',
-  'recentCount': 616,
-  'heatRank': 45,
-  'heatLevel': 'star0',
-  'openingEn': 'Last spring the roles were reversed for once — Yumeng was stuck, and I was the one '
-               'who gave her advice.',
-  'openingZh': '去年春天有一次角色对调：雨萌卡住了，反而是我给她提了建议。',
-  'materialId': 'yumeng',
-  'materialHint': '主线是「你建议她」。场景仍可用校园散步；内容可借用「先想清楚自己真正想要什么」，但主语必须是你在帮她。',
-  'endingTip': '能帮到她我挺高兴，也更明白倾听本身就是一种帮助。',
-  'sampleEn': 'Last spring I found myself giving advice to Yumeng for once, reversing our usual '
-              'roles. Yumeng is one of my most important friends. We grew up in the same '
-              'neighborhood and went to the same school, and she usually listens to my problems '
-              'with endless patience, but that week she was the one torn between a safe internship '
-              "and a harder master's track. We walked around the campus as always; this time I "
-              'listened first, then borrowed the wisdom she had once given me when I faced the '
-              'same crossroads in my third year. I told her, "Don\'t worry about the pressure of '
-              'finding a job. Think about what you want to do for the rest of your life," and '
-              '"Your passion is your best teacher. Just go for it." I gave the advice because I '
-              'had lived through that fear and knew it can disguise itself as practicality. She '
-              'later said my words gave her strength—the same strength her wise advice still gives '
-              'me today whenever I doubt a big choice.',
-  'sampleZh': '雨萌纠结实习与读硕时，我把她曾给我的话送回：想一生想做什么，热情是最好的老师。',
-  'applyOutline': [{'label': '何时', 'line': '大三下学期，春暖时我们在校园边走边聊'},
-                   {'label': '建议给谁', 'line': '给雨萌——平时总是她听我讲'},
-                   {'label': '建议是什么', 'line': '她纠结实习城市；我让她先列「一年后想变成什么样」，再倒推选哪座城'},
-                   {'label': '为何提这建议', 'line': '她听别人太多反而乱；我用她常对我说的办法还给她，帮她抓重点'}]},
- {'id': 46,
-  'title': '喜欢的电视/网络节目',
-  'q': 'Describe a TV or online program you like to watch',
-  'cuePoints': ['What it is',
-                'What it is about',
-                'Who you watch it with',
-                'And explain why you like to watch it'],
-  'tag': '沿用',
-  'recentCount': 581,
-  'heatRank': 46,
-  'heatLevel': 'star0',
-  'openingEn': 'The online program I replay most is a comedy talk show that often invites actors '
-               'like Shen Teng and Ma Li.',
-  'openingZh': '我最常回看的网络节目，是常请沈腾、马丽这类演员的喜剧脱口秀。',
   'materialId': 'movie',
-  'materialHint': '节目聊夏洛特烦恼幕后：时间旅行、追梦与爱；和室友一起看，笑中有感悟。',
-  'endingTip': '领悟到爱才是生命中最宝贵的东西',
-  'sampleEn': 'The online program I replay most is a comedy talk show that often invites actors '
-              'like Shen Teng and Ma Li. It is about movie stories behind the scenes, and one '
-              'episode focused on Xialuotefannao, the film where a man can travel in time. I '
-              'usually watch it with my roommate on weekend nights. In that episode they joke '
-              'about pursuing the dream girl Qiuya, becoming a famous musician, and then waking '
-              'from a long dream. I like the program because it mixes laughter with a soft '
-              'landing: even while joking, they return to the idea that love was the most valuable '
-              'thing in life. After stressful study days, that blend of humor and meaning feels '
-              'better than empty scrolling. It also makes me want to rewatch the movie with '
-              'fresher eyes.',
-  'sampleZh': '爱看请沈腾马丽的喜剧访谈；聊《夏洛特烦恼》时间旅行，笑完仍回到爱最宝贵。',
-  'applyOutline': [{'label': '是什么 / 讲什么', 'line': '重温《夏洛特烦恼》及相关访谈剪辑'},
-                   {'label': '和谁看', 'line': '常和室友一起笑'},
-                   {'label': '为何喜欢', 'line': '笑点稳，又落到爱与选择'},
-                   {'label': '感受', 'line': '比无脑刷短视频更解压'}]},
- {'id': 47,
-  'title': '机智解决问题的人',
-  'q': 'Describe a person who solved a problem in a smart way',
-  'cuePoints': ['Who this person is',
-                'What the problem was',
-                'How he/she solved it',
-                'And explain why you think he/she did it in a smart way'],
-  'tag': '沿用',
-  'recentCount': 546,
-  'heatRank': 47,
-  'heatLevel': 'star0',
-  'openingEn': 'When I think of someone who solves problems smartly, Yumeng is the first name that '
-               'comes up.',
-  'openingZh': '想到机智解决问题的人，我第一个会想到雨萌。',
-  'materialId': 'yumeng',
-  'materialHint': '问题是你考研/工作迷茫；她用热情是最好的老师一句话拆开焦虑；机智在于抓住核心。',
-  'endingTip': '她的话给了我巨大的力量，至今仍感激她睿智的建议',
-  'sampleEn': 'When I think of someone who solves problems smartly, Yumeng is the first name that '
-              'comes up. Yumeng is one of my most important friends. We grew up in the same '
-              'neighborhood and went to the same school, and she is really smart and optimistic '
-              'without showing off. The problem was mine: in my third year at university I was '
-              "stuck between a master's degree and starting work, and anxiety made every option "
-              'look wrong. She solved it not by choosing for me, but by reframing the question. We '
-              'walked around the campus, she listened very patiently, then said, "Don\'t worry '
-              'about the pressure of finding a job. Think about what you want to do for the rest '
-              'of your life," and "Your passion is your best teacher. Just go for it." After that, '
-              'she helped me list practical next steps so the decision felt manageable instead of '
-              'endless. I call it smart because she attacked the fear underneath the dilemma, not '
-              'only the surface choices. Her words gave me so much strength, and I still '
-              'appreciate her wise advice to this day.',
-  'sampleZh': '雨萌机智化解我的读硕/工作焦虑：不替我选，而用热情与长远目标重构问题。',
-  'applyOutline': [{'label': '是谁', 'line': '雨萌'},
-                   {'label': '什么问题', 'line': '我在读硕/工作间卡住，越想越乱'},
-                   {'label': '怎么机智解决', 'line': '不硬给答案，先听，再把选择拆成小问题'},
-                   {'label': '感受', 'line': '机智在提问方式，不在炫技'}]},
- {'id': 48,
-  'title': '商店',
-  'q': 'Describe a shop/store you enjoy visiting',
-  'cuePoints': ["What the shop's name is",
+  'openingEn': "I'd like to talk about an interesting video I watched.",
+  'openingZh': '同学推荐的一条家常菜短视频',
+  'sampleEn': "I'd like to talk about an interesting video I watched. I watched it one evening on "
+              'my phone, at home in my room. I was relaxing after dinner and scrolling through my '
+              'phone when I found it. It popped up in my feed, so I stopped and watched the whole '
+              "thing. It's a short video where someone shows how to cook a simple everyday dish, "
+              'step by step. The person explains each step clearly, from preparing the ingredients '
+              "to the final dish. There's no fancy equipment, just a normal kitchen. I watched it "
+              'because a classmate recommended it, and I wanted to see how the dish was made. She '
+              "said it was easy to follow, so I thought I'd give it a try. I'd never cooked that "
+              'dish before, so I was curious. I found it clear and interesting, and I would watch '
+              'this kind of video again. It was useful, so I saved it to watch later. I even tried '
+              'the dish myself the next weekend, and it turned out pretty well. I really like it. '
+              "Whenever I'm there, I feel relaxed, and I can forget about my usual stress for a "
+              "while. I don't have to rush, and my mind feels clearer than it does on a normal "
+              'day. When I leave, I already want to go again, because that easy feeling stays with '
+              "me for a bit. That's why I enjoy it, and that's why I'd like to go back.",
+  'sampleZh': '同学推荐的一条家常菜短视频；When and where you watched it（正面回答 → 来源或举例）；What it is about（正面回答 → '
+              '来源或举例）；Why you watched it（正面回答 → 原因）；And explain how you feel about it（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'materialHint': '',
+  'directionId': 'group-I',
+  'directionName': '同学推荐的一条家常菜短视频',
+  'directionGroup': '书影音',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-I',
+  'spiritNum': 1,
+  'spiritName': '喜欢、放松、还想再来',
+  'spiritNote': '第1类',
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
+              "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
+              'does on a normal day. When I leave, I already want to go again, because that easy '
+              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
+              'go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+  'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
+                  {'id': 'spirit-1-en',
+                   'zh': '口说英文',
+                   'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
+                         "about my usual stress for a while. I don't have to rush, and my mind "
+                         'feels clearer than it does on a normal day. When I leave, I already want '
+                         "to go again, because that easy feeling stays with me for a bit. That's "
+                         "why I enjoy it, and that's why I'd like to go back."}],
+  'gainEn': '',
+  'feelIds': ['spirit-1'],
+  'cueSteps': [{'cue': 'When and where you watched it',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': 'I watched it one evening on my phone, at home in my room',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I watched it one evening on my phone, at home in my room',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'I was relaxing after dinner and scrolling through my phone '
+                                   'when I found it. It popped up in my feed, so I stopped and '
+                                   'watched the whole thing',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I watched it one evening on my phone, at home in my room',
+                              '来源或举例：I was relaxing after dinner and scrolling through my phone '
+                              'when I found it. It popped up in my feed, so I stopped and watched '
+                              'the whole thing'],
+                'hooks': [],
+                'zh': '正面回答：I watched it one evening on my phone, at home in my room → 来源或举例：I was '
+                      'relaxing after dinner and scrolling through my phone when I found it. It '
+                      'popped up in my feed, so I stopped and watched the whole thing',
+                'en': 'I watched it one evening on my phone, at home in my room. I was relaxing '
+                      'after dinner and scrolling through my phone when I found it. It popped up '
+                      'in my feed, so I stopped and watched the whole thing.',
+                'expandPatterns': None},
+               {'cue': 'What it is about',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's a short video where someone shows how to cook a simple everyday "
+                          'dish, step by step',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's a short video where someone shows how to cook a simple "
+                                   'everyday dish, step by step',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'The person explains each step clearly, from preparing the '
+                                   "ingredients to the final dish. There's no fancy equipment, "
+                                   'just a normal kitchen',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's a short video where someone shows how to cook a simple "
+                              'everyday dish, step by step',
+                              '来源或举例：The person explains each step clearly, from preparing the '
+                              "ingredients to the final dish. There's no fancy equipment, just a "
+                              'normal kitchen'],
+                'hooks': [],
+                'zh': "正面回答：It's a short video where someone shows how to cook a simple everyday "
+                      'dish, step by step → 来源或举例：The person explains each step clearly, from '
+                      "preparing the ingredients to the final dish. There's no fancy equipment, "
+                      'just a normal kitchen',
+                'en': "It's a short video where someone shows how to cook a simple everyday dish, "
+                      'step by step. The person explains each step clearly, from preparing the '
+                      "ingredients to the final dish. There's no fancy equipment, just a normal "
+                      'kitchen.',
+                'expandPatterns': None},
+               {'cue': 'Why you watched it',
+                'label': '观点',
+                'role': '',
+                'lineEn': 'I watched it because a classmate recommended it, and I wanted to see '
+                          'how the dish was made',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I watched it because a classmate recommended it, and I wanted '
+                                   'to see how the dish was made',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "She said it was easy to follow, so I thought I'd give it a "
+                                   "try. I'd never cooked that dish before, so I was curious",
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I watched it because a classmate recommended it, and I wanted '
+                              'to see how the dish was made',
+                              "原因：She said it was easy to follow, so I thought I'd give it a try. "
+                              "I'd never cooked that dish before, so I was curious"],
+                'hooks': [],
+                'zh': '正面回答：I watched it because a classmate recommended it, and I wanted to see '
+                      "how the dish was made → 原因：She said it was easy to follow, so I thought I'd "
+                      "give it a try. I'd never cooked that dish before, so I was curious",
+                'en': 'I watched it because a classmate recommended it, and I wanted to see how '
+                      "the dish was made. She said it was easy to follow, so I thought I'd give it "
+                      "a try. I'd never cooked that dish before, so I was curious.",
+                'expandPatterns': None},
+               {'cue': 'And explain how you feel about it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': 'I found it clear and interesting, and I would watch this kind of video '
+                          'again',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': 'I found it clear and interesting, and I would watch this kind '
+                                   'of video again',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': 'It was useful, so I saved it to watch later. I even tried the '
+                                   'dish myself the next weekend, and it turned out pretty well',
+                             'zh': ''}],
+                'zhOutline': ['正面回答：I found it clear and interesting, and I would watch this kind '
+                              'of video again',
+                              '原因：It was useful, so I saved it to watch later. I even tried the '
+                              'dish myself the next weekend, and it turned out pretty well'],
+                'hooks': [],
+                'zh': '正面回答：I found it clear and interesting, and I would watch this kind of video '
+                      'again → 原因：It was useful, so I saved it to watch later. I even tried the '
+                      'dish myself the next weekend, and it turned out pretty well',
+                'en': 'I found it clear and interesting, and I would watch this kind of video '
+                      'again. It was useful, so I saved it to watch later. I even tried the dish '
+                      'myself the next weekend, and it turned out pretty well.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': '正面回答：I watched it one evening on my phone, at home in my room → '
+                            '来源或举例：I was relaxing after dinner and scrolling through my phone when '
+                            'I found it. It popped up in my feed, so I stopped and watched the '
+                            'whole thing',
+                    'cue': 'When and where you watched it'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：It's a short video where someone shows how to cook a simple "
+                            'everyday dish, step by step → 来源或举例：The person explains each step '
+                            "clearly, from preparing the ingredients to the final dish. There's no "
+                            'fancy equipment, just a normal kitchen',
+                    'cue': 'What it is about'},
+                   {'label': '观点',
+                    'line': '正面回答：I watched it because a classmate recommended it, and I wanted to '
+                            'see how the dish was made → 原因：She said it was easy to follow, so I '
+                            "thought I'd give it a try. I'd never cooked that dish before, so I "
+                            'was curious',
+                    'cue': 'Why you watched it'},
+                   {'label': '喜好',
+                    'line': '正面回答：I found it clear and interesting, and I would watch this kind of '
+                            'video again → 原因：It was useful, so I saved it to watch later. I even '
+                            'tried the dish myself the next weekend, and it turned out pretty well',
+                    'cue': 'And explain how you feel about it'}]},
+ {'id': 63,
+  'title': '喜欢或不喜欢的高建筑',
+  'q': 'Describe a tall building you like or dislike',
+  'cuePoints': ['What it is used for',
                 'Where it is',
-                'How often you visit it',
-                'And explain why you like to visit it'],
-  'tag': '沿用',
-  'recentCount': 539,
-  'heatRank': 48,
-  'heatLevel': 'star0',
-  'openingEn': 'The shop I enjoy most is a soft-toy boutique in the mall where I once chose a '
-               'Jellycat bear for a friend.',
-  'openingZh': '我最爱逛的店是商场里的毛绒礼品店，我曾在那里为朋友挑Jellycat小熊。',
-  'materialId': 'bear',
-  'materialIds': ['bear', 'basketball'],
-  'materialHint': '礼品店挑Jellycat：软毛红丝带、店员耐心；喜欢因礼物有温度。男生版体育店挑篮球。',
-  'materialHintById': {'bear': '商场毛绒店精选Jellycat泰迪熊；软毛红丝带，店员耐心，适合挑有温度的礼物。',
-                       'basketball': '体育用品店挑选手感好的篮球；店员讲解专业，适合买减压陪伴的“老朋友”。'},
-  'openingById': {'bear': {'en': 'The shop I enjoy most is a soft-toy boutique in the mall where I '
-                                 'once chose a Jellycat bear for a friend.',
-                           'zh': '我最爱逛的店是商场里的毛绒礼品店，我曾在那里为朋友挑Jellycat小熊。'},
-                  'basketball': {'en': 'The shop I enjoy most is a compact sports store where I '
-                                       'once spent an afternoon choosing the right basketball.',
-                                 'zh': '我最爱逛的店是一家小体育用品店，我曾在那里花一下午挑合适的篮球。'}},
-  'endingTip': '它真的就像一个老朋友一样',
-  'sampleEn': 'The shop I enjoy most is a soft-toy boutique in the mall where I once chose a '
-              'Jellycat bear for a friend. It sits on the third floor next to a bookstore, and I '
-              'visit every month or whenever I need a careful gift. I like it because the staff '
-              'never rush you. That day I picked a stuffed teddy bear from Jellycat with soft fur '
-              'and a red ribbon around its neck, imagining how it might help someone feel calmer '
-              'before exams. The shelves smell faintly clean, the lighting is warm, and other '
-              'customers smile at the silly displays. Later my friend said the bear felt like an '
-              'old friend during stressful weeks, which made me love the shop even more. It sells '
-              'comfort, not only products.',
-  'sampleZh': '爱逛商场毛绒店，曾为朋友精选Jellycat小熊；店员耐心，礼物后来成了像老朋友的安慰。',
-  'sampleEnById': {'bear': 'The shop I enjoy most is a soft-toy boutique in the mall where I once '
-                           'chose a Jellycat bear for a friend. It sits on the third floor next to '
-                           'a bookstore, and I visit every month or whenever I need a careful '
-                           'gift. I like it because the staff never rush you. That day I picked a '
-                           'stuffed teddy bear from Jellycat with soft fur and a red ribbon around '
-                           'its neck, imagining how it might help someone feel calmer before '
-                           'exams. The shelves smell faintly clean, the lighting is warm, and '
-                           'other customers smile at the silly displays. Later my friend said the '
-                           'bear felt like an old friend during stressful weeks, which made me '
-                           'love the shop even more. It sells comfort, not only products.',
-                   'basketball': 'The shop I enjoy most is a compact sports store where I once '
-                                 'spent an afternoon choosing the right basketball. It is near my '
-                                 'school gate, and I drop in almost every other week. I like it '
-                                 'because the owner lets you test the grip and bounce patiently. I '
-                                 'was looking for a ball like the one my father gave me, something '
-                                 'I could use when I need to shoot some hoops and feel calmer with '
-                                 'a clearer mind. He explained materials without pushing the '
-                                 'expensive option. That honesty keeps me coming back. The '
-                                 'basketball I finally bought has been through many tense evenings '
-                                 'and really feels like an old friend, so the shop feels like part '
-                                 'of that story.'},
-  'sampleZhById': {'bear': '爱逛毛绒店精选Jellycat，礼物成了像老朋友的安慰。', 'basketball': '爱逛体育店挑篮球，投篮减压，球像老朋友。'},
-  'applyOutline': [{'label': '什么店', 'line': '姨妈的精品礼品店，主打软萌小熊'},
-                   {'label': '在哪 / 卖什么', 'line': '小区附近；安慰型礼物，选得准不堆货'},
-                   {'label': '为何特别', 'line': '懂考试季情绪，问场合预算再推荐'},
-                   {'label': '感受', 'line': '小店靠耐心也能成，我常帮拆货'}],
-  'applyMaterialAngle': '店',
-  'materialOptions': ['bear', 'basketball']},
- {'id': 49,
-  'title': '不享受的音乐活动',
-  'q': "Describe an event you attended in which you didn't enjoy the music played",
-  'cuePoints': ['What it was',
-                'Who you went with',
-                'Why you decided to go there',
-                "And explain why you didn't enjoy it"],
-  'tag': '沿用',
-  'recentCount': 497,
-  'heatRank': 49,
-  'heatLevel': 'star0',
-  'openingEn': 'Honestly I usually like music, but a karaoke night after badminton left me wishing '
-               'I had gone straight home.',
-  'openingZh': '平时我挺喜欢音乐，但有一次打球后的KTV让我直想回家。',
-  'materialId': 'badminton',
-  'materialHint': '主体是不喜欢的KTV/音乐活动。羽毛球局只是「为何会去」的前因，别把打球讲成主线。',
-  'endingTip': '那晚的音乐让我更确认：我放松的方式是挥拍，不是硬嗨。',
-  'sampleEn': 'Honestly I usually like music, but a karaoke night after badminton left me wishing '
-              'I had gone straight home. It was a weekend gathering with the people I often team '
-              'up with at the court after I started to play badminton to escape application '
-              'stress. I decided to go because they had become friends and I was becoming more '
-              'outgoing; saying no felt rude. The music, however, was painfully loud and off-key, '
-              'and the room was packed with smoke and shouted choruses. I could not hear myself '
-              'think, let alone relax. What I missed was the opposite feeling I get when I swing '
-              'my racket: only its sound and the wind, focusing on mind and body, forgetting study '
-              'pressure for a while. That night taught me that not every social plan fits me, even '
-              'with good people.',
-  'sampleZh': '球友拉去KTV又吵又跑调；远不如球场挥拍时能专注身心、暂时忘却压力。',
-  'applyOutline': [{'label': '什么活动', 'line': '打球结束后队友拉去的KTV'},
-                   {'label': '和谁去', 'line': '球友几人，我不太好意思拒绝'},
-                   {'label': '为何去', 'line': '大家说庆祝打得开心，顺路聚一下'},
-                   {'label': '为何不喜欢', 'line': '歌单吵、跑调起哄，我听着更累；对比球场专注，这里完全放松不了'}]},
- {'id': 50,
-  'title': '对家庭重要的东西',
-  'q': 'Describe something important that has been kept in your family for a long time',
-  'cuePoints': ['What it is',
-                'When your family had it',
-                'How your family got it',
-                'And explain why it is important to your family'],
-  'tag': '沿用',
-  'recentCount': 469,
-  'heatRank': 50,
-  'heatLevel': 'star0',
-  'openingEn': 'We do not keep jewelry as a family treasure; we keep a stuffed teddy bear that has '
-               'traveled with me for years.',
-  'openingZh': '家里珍藏的不是珠宝，而是一只陪伴我多年的毛绒泰迪熊。',
-  'materialId': 'bear',
-  'materialIds': ['bear', 'basketball'],
-  'materialHint': '小学好友送的Jellycat成家庭纪念物；高考平静；像老朋友。男生版父亲送的篮球。',
-  'materialHintById': {'bear': '小学好友送的Jellycat泰迪熊保存多年；软毛红丝带，高考时带来平静，像老朋友。',
-                       'basketball': '父亲送的篮球保存多年；高考前投篮减压头脑清晰，像老朋友。'},
-  'openingById': {'bear': {'en': 'We do not keep jewelry as a family treasure; we keep a stuffed '
-                                 'teddy bear that has traveled with me for years.',
-                           'zh': '家里珍藏的不是珠宝，而是一只陪伴我多年的毛绒泰迪熊。'},
-                  'basketball': {'en': 'We do not keep antiques as a family treasure; we keep a '
-                                       'basketball my father gave me years ago.',
-                                 'zh': '家里珍藏的不是古董，而是父亲多年前送我的一个篮球。'}},
-  'endingTip': '它真的就像一个老朋友一样',
-  'sampleEn': 'We do not keep jewelry as a family treasure; we keep a stuffed teddy bear that has '
-              'traveled with me for years. My family has had it since primary school, when my best '
-              'friend gave me a stuffed teddy bear from Jellycat for my birthday. She knew I loved '
-              'soft cute things, so she chose it carefully: small and brown, with soft fur and a '
-              'red ribbon around its neck. It became important because before the college entrance '
-              'exam I was so stressed I could not sleep, yet holding it made me feel calmer. Mum '
-              'even jokes that the bear guarded our exam season. Since then, whenever anyone at '
-              'home feels nervous, we treat it as a quiet comfort object. It has been with me '
-              'during many important moments, so it really feels like an old friend—and that is '
-              'why the family refuses to throw it away.',
-  'sampleZh': '家庭珍藏小学好友送的Jellycat小熊；高考压力时带来平静，像老朋友，谁也不肯扔。',
-  'sampleEnById': {'bear': 'We do not keep jewelry as a family treasure; we keep a stuffed teddy '
-                           'bear that has traveled with me for years. My family has had it since '
-                           'primary school, when my best friend gave me a stuffed teddy bear from '
-                           'Jellycat for my birthday. She knew I loved soft cute things, so she '
-                           'chose it carefully: small and brown, with soft fur and a red ribbon '
-                           'around its neck. It became important because before the college '
-                           'entrance exam I was so stressed I could not sleep, yet holding it made '
-                           'me feel calmer. Mum even jokes that the bear guarded our exam season. '
-                           'Since then, whenever anyone at home feels nervous, we treat it as a '
-                           'quiet comfort object. It has been with me during many important '
-                           'moments, so it really feels like an old friend—and that is why the '
-                           'family refuses to throw it away.',
-                   'basketball': 'We do not keep antiques as a family treasure; we keep a '
-                                 'basketball my father gave me years ago. He gave it to me in '
-                                 'middle school as a birthday gift, knowing I loved sports, and '
-                                 'chose an orange ball with a solid grip. It became important '
-                                 'before the college entrance exam, when I was too stressed to '
-                                 'focus at my desk. I went downstairs and shot some hoops; every '
-                                 'time the ball went through, I felt calmer and my mind became '
-                                 'much clearer. Dad still asks if I have been practicing. The ball '
-                                 'has been with me during many important moments, so it really '
-                                 'feels like an old friend, which is why it stays in our hallway '
-                                 'instead of a dusty box.'},
-  'sampleZhById': {'bear': '家庭珍藏Jellycat小熊，高考平静，像老朋友。', 'basketball': '家庭珍藏父亲送的篮球，投篮减压，像老朋友。'},
-  'applyOutline': [{'label': '是什么', 'line': '小学好友送的 Jellycat 小熊（男生版：父亲送的篮球）'},
-                   {'label': '何时有的', 'line': '小学生日那时起，家里一直留着'},
-                   {'label': '怎么来的', 'line': '好友知道我喜欢软萌特意挑的；全家当纪念物'},
-                   {'label': '为何重要', 'line': '高考压力时抱着能平静；像老朋友，谁也不许扔'}],
-  'materialOptions': ['bear', 'basketball']},
- {'id': 51,
-  'title': '禁用手机的场合',
-  'q': 'Describe an occasion when you were not allowed to use your mobile phone',
-  'cuePoints': ['When it was',
-                'Where it was',
-                'Why you were not allowed to use your mobile phone',
-                'And how you felt about it'],
-  'tag': '沿用',
-  'recentCount': 455,
-  'heatRank': 51,
-  'heatLevel': 'star0',
-  'openingEn': 'The strictest no-phone rule I met recently was at a badminton training session my '
-               'coach ran.',
-  'openingZh': '我最近遇到最严的禁手机规则，是教练组织的羽毛球训练课。',
-  'materialId': 'badminton',
-  'materialHint': '球场禁手机为专注挥拍与组队；起初不习惯，后来体会忘压好处。',
-  'endingTip': '全神贯注于身心，暂时忘却学业压力',
-  'sampleEn': 'The strictest no-phone rule I met recently was at a badminton training session my '
-              'coach ran. It was on a Saturday morning at the campus sports hall, during the '
-              "months when I was occupied with applying for master's programs and studying "
-              'English. Phones had to stay in lockers because the coach wanted us to focus and to '
-              'team up with partners without scrolling between rallies. At first I felt restless, '
-              'worried about messages. Then I started to play, swinging my racket until all I '
-              'heard was its sound and the wind. Without the phone, I became more outgoing with '
-              'strangers at the court and could forget the pressure from my studies for a while. '
-              'Looking back I felt grateful for the ban: it forced the mental reset I had come '
-              'for.',
-  'sampleZh': '羽毛球课禁手机，起初不安；挥拍专注后反而更能忘却申请压力，后来觉得感激。',
-  'applyOutline': [{'label': '什么场合', 'line': '羽毛球场上对打的那一小时'},
-                   {'label': '为何不能玩手机', 'line': '要盯球、换边、组队，一摸手机节奏就断'},
-                   {'label': '你怎么做', 'line': '包里静音，打完再回消息'},
-                   {'label': '感受', 'line': '强制离线反而让脑子清一点'}]},
- {'id': 52,
-  'title': '鼓励别人做不愿做的事',
-  'q': "Describe a time when you encouraged someone to do something that he/she didn't want to do",
-  'cuePoints': ['Who he or she is',
-                'What you encouraged him/her to do',
-                'How he/she reacted',
-                'And explain why you encouraged him/her to do it'],
-  'tag': '沿用',
-  'recentCount': 385,
-  'heatRank': 52,
-  'heatLevel': 'star0',
-  'openingEn': 'I once encouraged my shy roommate to try badminton even though he insisted sports '
-               'were not for him.',
-  'openingZh': '我曾鼓励害羞的室友去试羽毛球，尽管他坚持运动不适合自己。',
-  'materialId': 'badminton',
-  'materialHint': '鼓励室友打球减压：他抗拒→组队后外向；你因自身受益而鼓励。',
-  'endingTip': '全神贯注于身心，暂时忘却学业压力',
-  'sampleEn': 'I once encouraged my shy roommate to try badminton even though he insisted sports '
-              'were not for him. He was buried in the same stress of applications and English '
-              'study that had exhausted me before I started to play badminton. At first he reacted '
-              'with excuses: no talent, no time, fear of looking silly. I dragged him to the court '
-              'anyway, promising just one hour. Because badminton requires a partner, we team up '
-              'with strangers, and soon he was laughing between points. He became more outgoing '
-              'week by week. I encouraged him because I knew how swinging a racket—hearing only '
-              'its sound and the wind—helps you focus on mind and body and forget study pressure '
-              'for a while. Watching his mood lift confirmed the push was worth the awkward start.',
-  'sampleZh': '鼓励害羞室友试羽毛球；他从抗拒到组队变外向；因挥拍能忘压，我坚持拉他去。',
-  'applyOutline': [{'label': '是谁', 'line': '害羞的室友'},
-                   {'label': '鼓励他做什么', 'line': '去试羽毛球，哪怕只打一小时'},
-                   {'label': '他反应', 'line': '先找借口；下场组队后开始笑、渐渐外向'},
-                   {'label': '为何鼓励', 'line': '我自己靠挥拍减压，想把这办法推给他'}],
-  'applyMaterialAngle': '室友'},
- {'id': 53,
-  'title': '朋友自学',
-  'q': 'Describe one of your friends who learned something without a teacher',
-  'cuePoints': ['Who he/she is',
-                'What he/she learned',
-                'Why he/she learned this',
-                'And explain whether it would be easier to learn from a teacher'],
-  'tag': '沿用',
-  'recentCount': 371,
-  'heatRank': 53,
-  'heatLevel': 'star0',
-  'openingEn': 'One friend taught himself badminton through videos and court practice, without '
-               'ever hiring a coach.',
-  'openingZh': '有个朋友完全靠视频和下场练习自学羽毛球，从未请教练。',
-  'materialId': 'badminton',
-  'materialHint': '朋友自学打球减压：看视频、与陌生人组队；教师或许更快，但自学让他更外向。',
-  'endingTip': '全神贯注于身心，暂时忘却学业压力',
-  'sampleEn': 'One friend taught himself badminton through videos and court practice, without ever '
-              "hiring a coach. He is a classmate who was occupied with applying for master's "
-              'programs and studying English, always tired and unable to focus. He learned '
-              'footwork and serves from online clips, then started to play badminton at the public '
-              'court. Why? He needed a cheap way to reset. He often team up with strangers, became '
-              'more and more outgoing, and now meets friends every weekend. Would a teacher be '
-              'easier? Probably for clean technique, yes. But self-learning forced him to observe, '
-              'fail, and adjust, which built confidence. When he swings his racket he says all he '
-              'hears is its sound and the wind, letting him forget study pressure for a while. '
-              'That result matters more to him than perfect form from day one.',
-  'sampleZh': '朋友看视频自学羽毛球来减压，与陌生人组队变外向；有教练或许更快，但自学带来自信与忘压。',
-  'applyOutline': [{'label': '是谁 / 学什么', 'line': '一位同学；自学羽毛球（视频+下场）'},
-                   {'label': '为何学', 'line': '申请压力大，想找便宜方式清空脑子'},
-                   {'label': '有无老师更好', 'line': '有教练动作更快；但自学逼他观察试错，更自信'},
-                   {'label': '感受', 'line': '自学让他更外向，挥拍也能忘压'}],
-  'applyMaterialAngle': '自学'},
- {'id': 54,
-  'title': '有趣的建筑',
-  'q': 'Describe an interesting building',
-  'cuePoints': ['Where it is',
                 'What it looks like',
-                'What function it has',
-                'And explain why you think it is interesting'],
+                'And explain why you like/dislike it'],
   'tag': '沿用',
-  'recentCount': 364,
-  'heatRank': 54,
+  'recentCount': 770,
+  'heatRank': 63,
   'heatLevel': 'star0',
-  'openingEn': 'An interesting building I keep describing to friends is the viewing pavilion near '
-               'Tianchi after the long climb.',
-  'openingZh': '我常向朋友描述的有趣建筑，是爬完长阶后天池附近的观景亭。',
   'materialId': 'tianchi',
-  'materialHint': '观景亭外观简朴却功能强大：休息与眺望天池；因位置与视野而有趣。',
-  'endingTip': '一看到天池，攀登的所有汗水都值得了',
-  'sampleEn': 'An interesting building I keep describing to friends is the viewing pavilion near '
-              'Tianchi after the long climb. It stands in a remote northeast area famous for '
-              'untouched nature, right after an extremely long staircase. The building looks '
-              'simple—wood and stone, open windows, no flashy glass—but its function is perfect: '
-              'shelter from wind, a place to drink water, and a frame for the view. From there you '
-              'overlook the mountain, see a clear blue sky, and then the pond of heaven appears '
-              'like pure jade shining as a huge diamond. I find it interesting because '
-              'architecture usually tries to impress alone, yet this pavilion becomes meaningful '
-              'only with the landscape. As soon as I saw Tianchi from its edge, all the sweat from '
-              'the climbing was worth it.',
-  'sampleZh': '天池观景亭外观朴素，却把未开发自然与碧玉湖面框进视野；登顶后一切汗水都值得。',
-  'applyOutline': [{'label': '在哪 / 什么样', 'line': '天池附近观景亭；木石简单、开敞'},
-                   {'label': '功能', 'line': '避风喝水、框住湖景'},
-                   {'label': '为何有趣', 'line': '建筑本身不炫，和自然绑在一起才有意义'},
-                   {'label': '感受', 'line': '从亭边看见天池时，爬阶的汗都值了'}]},
- {'id': 55,
-  'title': '遇到困难终成功的人',
-  'q': 'Describe a person who met difficulties but succeeded',
-  'cuePoints': ['Who this person is',
-                'What difficulties he met',
-                'How he overcame the difficulties',
-                'And explain how you feel about him'],
-  'tag': '新增',
-  'recentCount': 0,
-  'heatRank': 55,
-  'heatLevel': 'star0',
-  'openingEn': 'A person who met huge difficulties yet succeeded is the table tennis player Sun '
-               'Yingsha.',
-  'openingZh': '一个遇困难终成功的人，是乒乓球运动员孙颖莎。',
-  'materialId': 'sun',
-  'materialHint': '高压大赛、伤病或舆论困难；巴黎奥运混双夺金克服；感受敬佩与她的受欢迎。',
-  'endingTip': '她在中国极其受欢迎，人们着迷于她可爱的酒窝和贴纸形象',
-  'sampleEn': 'A person who met huge difficulties yet succeeded is the table tennis player Sun '
-              'Yingsha. She is famous and probably the most popular one in China right now, but '
-              'popularity does not erase pressure. The difficulties she met include relentless '
-              'competition, public expectation, and the mental weight of representing a nation in '
-              'every rally. She overcame them through disciplined training and by giving her best '
-              'performance under enormous pressure, especially when she played mixed doubles with '
-              'Wang Chuqin at the Paris Olympic Games and won the gold medal. I feel inspired '
-              'watching someone so young stay sharp without losing warmth: fans still adore her '
-              'adorable dimples and chubby cheeks and make stickers to lighten the mood online. '
-              'Her path shows that success can coexist with approachable humanity, which is why I '
-              'respect her beyond the medals.',
-  'sampleZh': '孙颖莎面对高压与期待，巴黎奥运混双夺金；年轻却亲和受欢迎，令人敬佩。',
-  'applyOutline': [{'label': '是谁', 'line': '孙颖莎'},
-                   {'label': '遇到什么难', 'line': '奥运混双高压、关键分、外界噪音'},
-                   {'label': '如何克服', 'line': '基本功扎实、稳住呼吸、专注每一分'},
-                   {'label': '感受', 'line': '强不是没怕，是怕了还能打好；我很佩服'}]},
- {'id': 56,
-  'title': '别人帮助解决问题',
-  'q': 'Describe a time when a person did something to help you solve a problem',
-  'cuePoints': ['Who the person is',
-                'What the problem was',
-                'How he/she helped you',
-                'And explain how you felt about the experience'],
-  'tag': '新增',
-  'recentCount': 0,
-  'heatRank': 56,
-  'heatLevel': 'star0',
-  'openingEn': 'The clearest time someone helped me solve a problem was when Yumeng talked me '
-               'through my graduation panic.',
-  'openingZh': '别人帮我解决问题最清楚的一次，是雨萌带我走出毕业恐慌。',
-  'materialId': 'yumeng',
-  'materialHint': '问题是读硕/工作纠结；雨萌校园倾听并给建议；感受感激与力量。',
-  'endingTip': '她的话给了我巨大的力量，至今仍感激她睿智的建议',
-  'sampleEn': 'The clearest time someone helped me solve a problem was when Yumeng talked me '
-              'through my graduation panic. Yumeng is one of my most important friends. We grew up '
-              'in the same neighborhood and went to the same school, so she noticed my stress '
-              'before I admitted it. The problem was that in my third year at university I could '
-              "not decide between a master's degree and starting work; every night felt heavier "
-              'and I kept changing my mind. She helped by meeting me, walking around the campus, '
-              'and listening very patiently before offering direction: "Don\'t worry about the '
-              'pressure of finding a job. Think about what you want to do for the rest of your '
-              'life. If you are sure you want to further your studies, just go for it." She added '
-              'that passion is the best teacher and reminded me I would find work I love '
-              'eventually. I felt relief, clarity, and deep gratitude because the fog finally '
-              'lifted. Her words gave me so much strength, and I still appreciate her wise advice '
-              'to this day whenever a new problem appears.',
-  'sampleZh': '大三读硕/工作恐慌时，雨萌校园倾听并建议追随热情；我感到解脱并至今感激。',
-  'applyOutline': [{'label': '谁帮 / 什么问题', 'line': '雨萌；我卡在读硕还是工作'},
-                   {'label': '怎么帮', 'line': '校园边走边听，帮我把恐惧和热情分开'},
-                   {'label': '结果', 'line': '我决定申请读硕并开始准备'},
-                   {'label': '感受', 'line': '被认真听过一次，问题就没那么大了'}]}]
+  'openingEn': "I'd like to talk about a tall building I don't really like.",
+  'openingZh': '不太喜欢的高办公楼',
+  'sampleEn': "I'd like to talk about a tall building I don't really like. It's a tall office "
+              "building, so it's used for offices and companies. It's not a library and not a "
+              "shopping mall. People go there for work, not for fun, so it's busy on weekdays and "
+              "quiet at the weekend. It's in a business area of the city I live in now. That area "
+              'has a lot of offices and not many homes. I pass it when I go to that part of town, '
+              "and there's always traffic around it. It's very tall, with glass walls, and it "
+              'looks a bit plain and cold from the street. The glass just reflects the sky, so '
+              "there's not much to look at. From below, it's just a big grey shape, and it looks "
+              "the same on every side. I don't really like standing under it because it feels "
+              "heavy and not friendly. I wouldn't go there unless I had to. It just makes me feel "
+              "a bit small and uncomfortable. I'm often bored, and I wouldn't really want to do "
+              "this again. I keep looking at the time, and it feels like it's going on forever, "
+              "even when it isn't actually that long. I start thinking about other things I'd "
+              "rather do, and I just want it to be over. Afterwards I usually feel it wasn't worth "
+              "my time. That's why I don't really like it.",
+  'sampleZh': '不太喜欢的高办公楼；What it is used for（正面回答 → 来源或举例）；Where it is（正面回答 → 来源或举例）；What it looks '
+              'like（正面回答 → 来源或举例）；And explain why you like/dislike it（正面回答 → '
+              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'materialHint': '',
+  'directionId': 'group-D',
+  'directionName': '不太喜欢的高办公楼',
+  'directionGroup': '居住日常',
+  'directionReuse': '',
+  'studentTip': '',
+  'anchorId': 'group-D',
+  'spiritNum': 5,
+  'spiritName': '无聊、失望、不想再来',
+  'spiritNote': '第5类',
+  'spiritZhSteps': ['觉得无聊，不想再来一次', '老看时间，感觉没完没了，其实时间并没有那么长', '满脑子想做别的，只想快点结束', '事后也觉得不值，所以不喜欢'],
+  'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep looking at the "
+              "time, and it feels like it's going on forever, even when it isn't actually that "
+              "long. I start thinking about other things I'd rather do, and I just want it to be "
+              "over. Afterwards I usually feel it wasn't worth my time. That's why I don't really "
+              'like it.',
+  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+  'spiritItems': [{'id': 'spirit-5', 'zh': '觉得无聊，不想再来一次', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '事后也觉得不值，所以不喜欢', 'en': ''},
+                  {'id': 'spirit-5-en',
+                   'zh': '口说英文',
+                   'en': "I'm often bored, and I wouldn't really want to do this again. I keep "
+                         "looking at the time, and it feels like it's going on forever, even when "
+                         "it isn't actually that long. I start thinking about other things I'd "
+                         'rather do, and I just want it to be over. Afterwards I usually feel it '
+                         "wasn't worth my time. That's why I don't really like it."}],
+  'gainEn': '',
+  'feelIds': ['spirit-5'],
+  'cueSteps': [{'cue': 'What it is used for',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's a tall office building, so it's used for offices and companies",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's a tall office building, so it's used for offices and "
+                                   'companies',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "It's not a library and not a shopping mall. People go there "
+                                   "for work, not for fun, so it's busy on weekdays and quiet at "
+                                   'the weekend',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's a tall office building, so it's used for offices and "
+                              'companies',
+                              "来源或举例：It's not a library and not a shopping mall. People go there "
+                              "for work, not for fun, so it's busy on weekdays and quiet at the "
+                              'weekend'],
+                'hooks': [],
+                'zh': "正面回答：It's a tall office building, so it's used for offices and companies → "
+                      "来源或举例：It's not a library and not a shopping mall. People go there for work, "
+                      "not for fun, so it's busy on weekdays and quiet at the weekend",
+                'en': "It's a tall office building, so it's used for offices and companies. It's "
+                      'not a library and not a shopping mall. People go there for work, not for '
+                      "fun, so it's busy on weekdays and quiet at the weekend.",
+                'expandPatterns': None},
+               {'cue': 'Where it is',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's in a business area of the city I live in now",
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's in a business area of the city I live in now",
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': 'That area has a lot of offices and not many homes. I pass it '
+                                   "when I go to that part of town, and there's always traffic "
+                                   'around it',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's in a business area of the city I live in now",
+                              '来源或举例：That area has a lot of offices and not many homes. I pass it '
+                              "when I go to that part of town, and there's always traffic around "
+                              'it'],
+                'hooks': [],
+                'zh': "正面回答：It's in a business area of the city I live in now → 来源或举例：That area "
+                      'has a lot of offices and not many homes. I pass it when I go to that part '
+                      "of town, and there's always traffic around it",
+                'en': "It's in a business area of the city I live in now. That area has a lot of "
+                      'offices and not many homes. I pass it when I go to that part of town, and '
+                      "there's always traffic around it.",
+                'expandPatterns': None},
+               {'cue': 'What it looks like',
+                'label': '事实陈述',
+                'role': '',
+                'lineEn': "It's very tall, with glass walls, and it looks a bit plain and cold "
+                          'from the street',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "It's very tall, with glass walls, and it looks a bit plain and "
+                                   'cold from the street',
+                             'zh': ''},
+                            {'k': '来源或举例',
+                             'en': "The glass just reflects the sky, so there's not much to look "
+                                   "at. From below, it's just a big grey shape, and it looks the "
+                                   'same on every side',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：It's very tall, with glass walls, and it looks a bit plain and "
+                              'cold from the street',
+                              "来源或举例：The glass just reflects the sky, so there's not much to look "
+                              "at. From below, it's just a big grey shape, and it looks the same "
+                              'on every side'],
+                'hooks': [],
+                'zh': "正面回答：It's very tall, with glass walls, and it looks a bit plain and cold "
+                      "from the street → 来源或举例：The glass just reflects the sky, so there's not "
+                      "much to look at. From below, it's just a big grey shape, and it looks the "
+                      'same on every side',
+                'en': "It's very tall, with glass walls, and it looks a bit plain and cold from "
+                      "the street. The glass just reflects the sky, so there's not much to look "
+                      "at. From below, it's just a big grey shape, and it looks the same on every "
+                      'side.',
+                'expandPatterns': None},
+               {'cue': 'And explain why you like/dislike it',
+                'label': '喜好',
+                'role': '',
+                'lineEn': "I don't really like standing under it because it feels heavy and not "
+                          'friendly',
+                'lineZh': '正面回答',
+                'p1Steps': [{'k': '正面回答',
+                             'en': "I don't really like standing under it because it feels heavy "
+                                   'and not friendly',
+                             'zh': ''},
+                            {'k': '原因',
+                             'en': "I wouldn't go there unless I had to. It just makes me feel a "
+                                   'bit small and uncomfortable',
+                             'zh': ''}],
+                'zhOutline': ["正面回答：I don't really like standing under it because it feels heavy "
+                              'and not friendly',
+                              "原因：I wouldn't go there unless I had to. It just makes me feel a bit "
+                              'small and uncomfortable'],
+                'hooks': [],
+                'zh': "正面回答：I don't really like standing under it because it feels heavy and not "
+                      "friendly → 原因：I wouldn't go there unless I had to. It just makes me feel a "
+                      'bit small and uncomfortable',
+                'en': "I don't really like standing under it because it feels heavy and not "
+                      "friendly. I wouldn't go there unless I had to. It just makes me feel a bit "
+                      'small and uncomfortable.',
+                'expandPatterns': None}],
+  'applyOutline': [{'label': '事实陈述',
+                    'line': "正面回答：It's a tall office building, so it's used for offices and "
+                            "companies → 来源或举例：It's not a library and not a shopping mall. People "
+                            "go there for work, not for fun, so it's busy on weekdays and quiet at "
+                            'the weekend',
+                    'cue': 'What it is used for'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：It's in a business area of the city I live in now → 来源或举例：That "
+                            'area has a lot of offices and not many homes. I pass it when I go to '
+                            "that part of town, and there's always traffic around it",
+                    'cue': 'Where it is'},
+                   {'label': '事实陈述',
+                    'line': "正面回答：It's very tall, with glass walls, and it looks a bit plain and "
+                            'cold from the street → 来源或举例：The glass just reflects the sky, so '
+                            "there's not much to look at. From below, it's just a big grey shape, "
+                            'and it looks the same on every side',
+                    'cue': 'What it looks like'},
+                   {'label': '喜好',
+                    'line': "正面回答：I don't really like standing under it because it feels heavy and "
+                            "not friendly → 原因：I wouldn't go there unless I had to. It just makes "
+                            'me feel a bit small and uncomfortable',
+                    'cue': 'And explain why you like/dislike it'}]}]

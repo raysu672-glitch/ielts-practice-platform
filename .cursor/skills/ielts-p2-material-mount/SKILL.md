@@ -1,70 +1,41 @@
 ---
 name: ielts-p2-material-mount
 description: >-
-  雅思口语 Part 2：按题卡每个小问（cue）直接编写可背素材；口语化、中文逻辑强好背、能说满约 2 分钟、Band 6。
+  雅思口语 Part 2：先定方向，小问按分步示范，事实说完再挂精神层面补充（约30秒）。
   当要写/改 P2 题目素材、答题线、示范或套题页时使用。
-  文件：p2-data.js、scripts/p2_cue_materials.py、scripts/merge_p2_cue_materials.py、p2-app.js。
+  文件：p2-anchors-data.js、p2-data.js、scripts/p2_demo_bank.py、scripts/p2_spirit_bank.py、scripts/rebuild_p2_p1_system.py、p2-app.js。
 ---
 
-# 雅思口语 Part 2（按小问编素材）
+# 雅思口语 Part 2（方向 → 小问分步 → 精神层面补充）
 
 ## 总纲（现行）
 
-**先不参考旧九套串题素材。**  
-每一道 P2 题：对着题卡 `cuePoints` **逐条写本题可背素材**（`cueSteps`），一条小问对应一段；整段串起来口语化、中文逻辑清楚好背，英文 Band 6，**能说满约 2 分钟**。
+**背素材 = 精神层面补充（约 8 类 + 可选收获），不是旧短核，也不是 8 个生活锚点包。**
 
-旧 `materials`（yumeng/badminton…）仅作历史备份，**新内容与挂载不以它们为准**。
+套题答题：
 
-## 四条质量标准
+1. **先锁具体方向**（方向组 A–J；可复用，对不上不硬挂）  
+2. **开头 hook** + **每小问分步**（正面 + 展开；中途小问不说感受；频次类只回一句）  
+3. **事实说完若还差约 30 秒**，再挂本题标明的**精神层面补充**（中文四步记忆，开口说英文标准段）  
+4. **可选收获**只在对得上时短补一句；本题写「无」的不要硬挂
 
-1. **小问全覆盖** — 每个 cue 有一段 `cueSteps`；不许跳问、不许答成别题。  
-2. **口语化 + Band 6** — 短句、说白了→比如、日常词；`sampleEn` ≥ 120 词，宜能撑满约 2 分钟。  
-3. **中文强逻辑、好背** — 一段一个意思：钩子 → 说白了 → 比如；因果时间清楚，读两遍能复述。  
-4. **展开即要背的话** — 套题中间区 /「去背」看到的就是本题 `cueSteps`，不要再跳去无关旧素材。
+真源文档（解析入库）：`G:\口语\雅思P2-精神层面补充.md`、`G:\口语\雅思P2-小问分步示范.md`
 
-## 产品怎么练
+## 硬约束
 
-| 环节 | 做什么 |
-|---|---|
-| 背素材 | 按题背：本题 `cueSteps`（一问一段） |
-| 套题 | 展示题卡小问 → 按答题线/cueSteps 说满两分钟 → 感受收尾 |
-| 示范 | `sampleEn` / `sampleZh` 与 cueSteps 同事件同顺序 |
+- 精神段不要用来顶替「怎么解决」等事实过程。  
+- he/she 按本题方向换成实际性别。  
+- 背素材页只展示精神库，**不挂 63 题 cuePoints**。  
+- 当季题量对齐雅思哥 `oral_season`（2026.9–12 = 63：新题 36 + 保留 27）。  
+- 不拆男生版/女生版。
 
-## 题目字段
+## 改/写流程
 
-```text
-cuePoints      题卡小问（必须展示）
-cueSteps[]     本题素材：与 cue 逐条对齐
-  cue / label / zhOutline / hooks / zh / en
-applyOutline   可背提纲（可从 cueSteps 生成）
-sampleEn/Zh    完整示范（≈2 分钟）
-opening*       开头扣题
-endingTip      收尾
-```
-
-`materialId` / 旧角度字段：新题可不填；有 `cueSteps` 时 UI 优先用本题素材。
-
-## 写一段（中英）
-
-**中文：** 一段一个意思；提纲可当记忆骨架；人名地点因果少跳。  
-**英文：** 对齐中文逻辑；busy / tired / clear / walk 这类词；少书面腔。
-
-## 改一题流程
-
-1. 列出每个 cue。  
-2. **不参考旧九套**，按小问写 `cueSteps`（含说白了→比如）。  
-3. 串成 `sampleEn`（≥120 词）+ 中文提纲/示范。  
-4. 套题页核对：题卡可见；展开 = 要背内容。  
-5. 写入 `scripts/p2_cue_materials.py` → `merge_p2_cue_materials.py` → bump `?v=`。
-
-## 进度
-
-| 状态 | 说明 |
-|---|---|
-| 策略 | 按小问编本题素材（停用旧九套串题） |
-| 已写 | 热度 #1–#10 本题 `cueSteps`（`p2_cue_materials.py`） |
-| 线上 | 仅当用户明确要求 P2 上线 |
+1. 改 md 后跑 `python scripts/parse_p2_demo_mds.py` → 更新 `p2_demo_bank.py` / `p2_spirit_bank.py`。  
+2. 跑 `python scripts/rebuild_p2_p1_system.py`。  
+3. 跑 `python scripts/audit_p2_p1_anchor.py`（HIGH 须为 0）。  
+4. 本地抽查：背素材=精神类；套题=方向+小问分步+精神段+可选收获。
 
 ## 仓库入口
 
-`sources/kouyulianxi/p2-data.js` · `scripts/p2_cue_materials.py` · `scripts/merge_p2_cue_materials.py` · `sources/kouyulianxi/p2-app.js`
+`scripts/parse_p2_demo_mds.py` · `scripts/p2_demo_bank.py` · `scripts/p2_spirit_bank.py` · `scripts/rebuild_p2_p1_system.py` · `scripts/audit_p2_p1_anchor.py` · `sources/kouyulianxi/p2-anchors-data.js` · `sources/kouyulianxi/p2-data.js` · `sources/kouyulianxi/p2-app.js`

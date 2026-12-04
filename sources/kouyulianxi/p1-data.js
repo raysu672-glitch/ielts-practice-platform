@@ -3,7 +3,7 @@ const P1_DATA = {
   "meta": {
     "season": "2026年9-12月",
     "heatSource": "帅付老师考场回忆热度 2026-11-24",
-    "note": "当季删旧补新；素材库对齐课堂《P1素材》PDF（衣食住行/行为爱好/时间线/感受/同义替换/万能句）；按五大题型原步骤填槽；先扣题再套料；同题可切换、同素材可串多题",
+    "note": "当季删旧补新",
     "totalQuestions": 201,
     "wordSourceStats": {
       "derived": 170,
@@ -37,7 +37,7 @@ const P1_DATA = {
           "heatRank": 1,
           "tip": "【万年·热度#1·近40000人】①正面：我是学生 ②举例：上课+图书馆 ③频次：工作日 ④感受：忙有时累。",
           "logic": "①正面：我是学生 ②举例：上课+图书馆 ③频次：工作日 ④感受：忙有时累。",
-          "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+          "material": "上课与图书馆",
           "words": {
             "正面回答": [
               "I'm a student",
@@ -127,7 +127,7 @@ const P1_DATA = {
             "business_major_path"
           ],
           "kitNameZh": "上课与图书馆",
-          "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+          "kitSummary": "",
           "kitHint": "身份题只答学生；图书馆是日常学习场景。",
           "kitSlice": [
             "go to classes",
@@ -167,10 +167,10 @@ const P1_DATA = {
               "sampleZh": "我是学生，还没有工作。白天上课，晚上和朋友在图书馆学。多数周一到周五都这样。觉得忙，有时也有点累。",
               "sampleOk": true,
               "logic": "①正面：我是学生 ②举例：上课+图书馆 ③频次：工作日 ④感受：忙有时累。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "身份题只答学生；图书馆是日常学习场景。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "every weekday after lunch",
@@ -579,10 +579,10 @@ const P1_DATA = {
               "sampleZh": "选这个专业因为适合我——我喜欢看书、慢慢学。图书馆的书比只看幻灯片更帮得上我。大一定的，现在还这么想。对这门课觉得确定，也还喜欢。",
               "sampleOk": true,
               "logic": "①正面：喜欢慢慢学、查资料 ②举例：图书馆看书比只看幻灯片 ③频次：大一定 ④感受：现在还喜欢。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "主因是喜欢这种学法；图书馆是举例。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "every weekday after lunch",
@@ -665,7 +665,7 @@ const P1_DATA = {
           "heatRank": 1,
           "tip": "【万年·热度#1·近40000人】①正面：阅读最难 ②举例：厚书要在图书馆看很久 ③频次：考试周 ④感受：累但值得。",
           "logic": "①正面：阅读最难 ②举例：厚书要在图书馆看很久 ③频次：考试周 ④感受：累但值得。",
-          "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+          "material": "上课与图书馆",
           "words": {
             "正面回答": [
               "Heavy reading",
@@ -755,7 +755,7 @@ const P1_DATA = {
             "business_major_path"
           ],
           "kitNameZh": "上课与图书馆",
-          "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+          "kitSummary": "",
           "kitHint": "挑战=阅读多；图书馆是学习地点。",
           "kitSlice": [
             "go to classes",
@@ -795,10 +795,10 @@ const P1_DATA = {
               "sampleZh": "对我来说最难的是阅读量大。书很厚，我要在图书馆待很久、做笔记。考前和写论文周更明显。老实说，又累又有压力，但看懂了就觉得值得。",
               "sampleOk": true,
               "logic": "①正面：阅读最难 ②举例：厚书要在图书馆看很久 ③频次：考试周 ④感受：累但值得。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "挑战=阅读多；图书馆是学习地点。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "every weekday after lunch",
@@ -1601,7 +1601,7 @@ const P1_DATA = {
           "heatRank": 3,
           "tip": "【沿用·热度#3·近37630人】先点名学习/搜索类网站，再举查作业、考研资料场景，补工作日频率与方便感受。",
           "logic": "先点名学习/搜索类网站，再举查作业、考研资料场景，补工作日频率与方便感受。",
-          "material": "查资料网站：PDF学习+网站：search / study resources。",
+          "material": "查资料网站",
           "words": {
             "正面回答": [
               "Search engines",
@@ -1692,7 +1692,7 @@ const P1_DATA = {
             "phone_xiaohongshu_wechat"
           ],
           "kitNameZh": "查资料网站",
-          "kitSummary": "PDF学习+网站：search / study resources。",
+          "kitSummary": "",
           "kitHint": "查资料套装：必须写出具体网站用途（搜索、课程），不是社交媒体 app。",
           "kitSlice": [
             "study websites",
@@ -1733,10 +1733,10 @@ const P1_DATA = {
               "sampleZh": "我最常访问搜索引擎和几个学习网站，用于完成课程作业。我使用百度或图书馆门户网站来查找文章，有时还会打开慕课页面以获取更多示例。几乎每个工作日，在我开始做作业之前，我都会这样做。我觉得使用这些网站非常方便，如果链接可靠，它们还能帮我节省时间。",
               "sampleOk": true,
               "logic": "先点名学习/搜索类网站，再举查作业、考研资料场景，补工作日频率与方便感受。",
-              "material": "查资料网站：PDF学习+网站：search / study resources。",
+              "material": "查资料网站",
               "kitHint": "查资料套装：必须写出具体网站用途（搜索、课程），不是社交媒体 app。",
               "kitNameZh": "查资料网站",
-              "kitSummary": "PDF学习+网站：search / study resources。",
+              "kitSummary": "",
               "kitSlice": [
                 "study websites",
                 "every weekday before assignments",
@@ -1832,10 +1832,10 @@ const P1_DATA = {
               "sampleZh": "我常在电脑浏览器上逛小红书，也比价几家购物网站。老师还会发微信文章链接，点开是校园资讯网页。多在晚上或收到购物链接时打开。浏览方便、信息多，但也容易耽误学习。",
               "sampleOk": true,
               "logic": "先答常逛的网页端/小程序对应站点，再举小红书网页、购物页，补频率与休闲感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "社交套装答「网站」：小红书/电商网页版或微信内 H5，不是只说 app 聊天。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -1918,7 +1918,7 @@ const P1_DATA = {
           "heatRank": 3,
           "tip": "【沿用·热度#3·近37630人】先答搜索框与可靠分类，再举图书馆门户、学术搜索，补写作业场景。",
           "logic": "先答搜索框与可靠分类，再举图书馆门户、学术搜索，补写作业场景。",
-          "material": "查资料网站：PDF学习+网站：search / study resources。",
+          "material": "查资料网站",
           "words": {
             "正面回答": [
               "Obvious search bar",
@@ -2009,7 +2009,7 @@ const P1_DATA = {
             "phone_xiaohongshu_wechat"
           ],
           "kitNameZh": "查资料网站",
-          "kitSummary": "PDF学习+网站：search / study resources。",
+          "kitSummary": "",
           "kitHint": "学习站：想找的信息几步到达、少广告弹窗。",
           "kitSlice": [
             "study websites",
@@ -2050,10 +2050,10 @@ const P1_DATA = {
               "sampleZh": "学习类网站最重要的是显眼搜索框和干净分类。图书馆站把期刊和 PDF 菜单摆得清楚，也没什么弹窗。几乎每周写作业、考前都会用。结构靠谱能省时间，临近截止日期也没那么慌。",
               "sampleOk": true,
               "logic": "先答搜索框与可靠分类，再举图书馆门户、学术搜索，补写作业场景。",
-              "material": "查资料网站：PDF学习+网站：search / study resources。",
+              "material": "查资料网站",
               "kitHint": "学习站：想找的信息几步到达、少广告弹窗。",
               "kitNameZh": "查资料网站",
-              "kitSummary": "PDF学习+网站：search / study resources。",
+              "kitSummary": "",
               "kitSlice": [
                 "study websites",
                 "every weekday before assignments",
@@ -2149,10 +2149,10 @@ const P1_DATA = {
               "sampleZh": "网站好用要布局清楚、加载快、筛选也好懂。小红书网页版标签和大图，在手机电脑上都能用。宿舍网速慢时，卡几秒我就关了。我觉得速度和简洁菜单比花哨设计更重要。",
               "sampleOk": true,
               "logic": "先答清晰导航与手机适配，再举社交/种草站加载快的例子，补使用场景感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "社交站角度：加载快、少弹窗、搜索清楚。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -2460,10 +2460,10 @@ const P1_DATA = {
               "sampleZh": "第一副无线耳塞大概是两年前生日收到的。地铁太吵，我想要路上听歌更清楚就向家人要了这个。从那以后几乎每天通勤都戴，偶尔健身也用。比起手机附赠耳塞，明显感觉升了一档。",
               "sampleOk": true,
               "logic": "先答第一次入耳式或蓝牙耳机时间，举听歌通勤场景，补频次与印象。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "地铁听歌素材：为通勤降噪买耳塞，时间线清晰扣第一副耳机。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "every day on the subway",
@@ -2771,10 +2771,10 @@ const P1_DATA = {
               "sampleZh": "当然用，坐地铁几乎都会戴无线耳塞。连上手机放歌，等车乘车都在听。上学日一天两次，周末路程更长也戴。听着放松，时间过得快。",
               "sampleOk": true,
               "logic": "先答用耳塞听歌通勤，描述何时戴与听什么，感受轻松。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "地铁降噪听歌：日常出行必戴，扣「是否使用耳机」。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "every day on the subway",
@@ -3713,10 +3713,10 @@ const P1_DATA = {
               "sampleZh": "小时候在家唱简单的儿歌和那些好记的童谣。学校也有几首班上常唱的歌。后来和朋友去 KTV 才唱流行歌，但最早还是那些小儿歌。不是天天认真练，但就算没天赋唱着也开心。",
               "sampleOk": true,
               "logic": "先直接列举童年唱的歌，再扩展到后来 KTV，补频率与开心感受。",
-              "material": "唱歌KTV：PDF：sing a song；童年儿歌到KTV。",
+              "material": "唱歌KTV童年儿歌到KTV。",
               "kitHint": "KTV 套装：童年从儿歌讲起，再 lightly 连到朋友唱歌。",
               "kitNameZh": "唱歌KTV",
-              "kitSummary": "PDF：sing a song；童年儿歌到KTV。",
+              "kitSummary": "童年儿歌到KTV。",
               "kitSlice": [
                 "sing a song",
                 "most weekends with friends",
@@ -4027,10 +4027,10 @@ const P1_DATA = {
               "sampleZh": "算学过一点，但不是专业那种。主要是和同学去 KTV，盯着屏幕歌词、模仿别人怎么唱。大部分周末会去，放假前更勤。好玩也社交，还能减压。",
               "sampleOk": true,
               "logic": "先正面答是否学过，说明主要是自学和 KTV 练出来的，补频率与放松影响。",
-              "material": "唱歌KTV：PDF：sing a song；童年儿歌到KTV。",
+              "material": "唱歌KTV童年儿歌到KTV。",
               "kitHint": "没正经声乐课也合法：KTV 与自我练习算「学过一点」。",
               "kitNameZh": "唱歌KTV",
-              "kitSummary": "PDF：sing a song；童年儿歌到KTV。",
+              "kitSummary": "童年儿歌到KTV。",
               "kitSlice": [
                 "sing a song",
                 "most weekends with friends",
@@ -6866,10 +6866,10 @@ const P1_DATA = {
               "sampleZh": "会，尤其是学习用的纸。本子写满时我会撕掉无用草稿，把整齐的送去校园回收点。每学期一次，抽屉太满也会整理。包轻了，书桌清爽也更方便学。",
               "sampleOk": true,
               "logic": "先答会回收讲义和草稿，再写期末整理进回收的步骤，说频率与整洁影响。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "笔记回收角：在家回收=旧笔记纸张进可回收。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "every weekday in class",
@@ -7177,10 +7177,10 @@ const P1_DATA = {
               "sampleZh": "当学生最常扔的是草稿和过期打印资料。作业涂改、过时的课件堆起来，考前更明显。每月清一次，学期末更彻底。挺正常，纸能回收更好。",
               "sampleOk": true,
               "logic": "先答草稿纸、过期的打印材料最多，再写誊抄后清理习惯，说学期频率。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "学习废纸：最常扔=草稿与过期讲义。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "every weekday in class",
@@ -7493,10 +7493,10 @@ const P1_DATA = {
               "sampleZh": "我们这片区同学常把纸送到图书馆旁的专用桶，塑料则去楼层点。大量快递后能看到一摞摞纸盒等着收。学期里都会这样，购物周更明显。整体挺有序，大家配合，但规则还能更严一点。",
               "sampleOk": true,
               "logic": "先答纸类常单独丢回收点，再补充塑料等其他类别由物业统一，说观察频率。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "第二角度：区域分类强调学习纸类回收点。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "every weekday in class",
@@ -7807,10 +7807,10 @@ const P1_DATA = {
               "sampleZh": "小时候觉得无聊时，我通常会出门。家附近有公园，我会和朋友在那里跑着玩。放学后或周末常去。现在回想起来觉得快乐又自由。",
               "sampleOk": true,
               "logic": "先说童年解闷方式，再举去公园玩，补当时频率与快乐感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "本题切「童年公园」：回答童年如何解闷，散步/户外是合法细节。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -7893,7 +7893,7 @@ const P1_DATA = {
           "heatRank": 10,
           "tip": "【沿用·热度#10·近29336人】先给原因：短视频让人习惯快速刺激，再举例刷手机，补日常频率与影响感受。",
           "logic": "先给原因：短视频让人习惯快速刺激，再举例刷手机，补日常频率与影响感受。",
-          "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+          "material": "刷抖音短视频",
           "words": {
             "正面回答": [
               "Because of short videos",
@@ -7983,7 +7983,7 @@ const P1_DATA = {
             "yellow_bike_gift"
           ],
           "kitNameZh": "刷抖音短视频",
-          "kitSummary": "PDF：browse videos / obsessed with short videos。",
+          "kitSummary": "",
           "kitHint": "本题切「短视频习惯」：解释为何更容易无聊，短视频是核心原因，不是跑题。",
           "kitSlice": [
             "Douyin short videos",
@@ -8023,10 +8023,10 @@ const P1_DATA = {
               "sampleZh": "我认为人们更容易感到无聊，因为短视频提供了源源不断的新片段。当没有新内容出现时，等待的感觉比以前更漫长。大多数时候，很多人每天晚上都会刷手机。我觉得这个习惯让我们变得没那么有耐心了。",
               "sampleOk": true,
               "logic": "先给原因：短视频让人习惯快速刺激，再举例刷手机，补日常频率与影响感受。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "本题切「短视频习惯」：解释为何更容易无聊，短视频是核心原因，不是跑题。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -8207,7 +8207,7 @@ const P1_DATA = {
           "heatRank": 10,
           "tip": "【沿用·热度#10·近29336人】先说不太容易无聊，再举例短视频/聚会，补上晚上或周末与放松感受。",
           "logic": "先说不太容易无聊，再举例短视频/聚会，补上晚上或周末与放松感受。",
-          "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+          "material": "刷抖音短视频",
           "words": {
             "正面回答": [
               "Not really",
@@ -8297,7 +8297,7 @@ const P1_DATA = {
             "yellow_bike_gift"
           ],
           "kitNameZh": "刷抖音短视频",
-          "kitSummary": "PDF：browse videos / obsessed with short videos。",
+          "kitSummary": "",
           "kitHint": "短视频或朋友聚会是另一套合法 freestyle；别硬套到无关话题。",
           "kitSlice": [
             "Douyin short videos",
@@ -8336,10 +8336,10 @@ const P1_DATA = {
               "sampleZh": "说实话不太会。忙完一天后我常刷短视频或和朋友出去，所以不太容易无聊。多数在晚上，周末有空也会。这能让我切换状态、更放松。",
               "sampleOk": true,
               "logic": "先说不太容易无聊，再举例短视频/聚会，补上晚上或周末与放松感受。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "短视频或朋友聚会是另一套合法 freestyle；别硬套到无关话题。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -8434,10 +8434,10 @@ const P1_DATA = {
               "sampleZh": "不常。学习后觉得有点无聊时，我会去附近公园走走。新鲜空气和简单路线能让我缓过来，也不用刷太久手机。天气好的傍晚我常去。我觉得这种散步实用又平静。",
               "sampleOk": true,
               "logic": "先正面回答是否常无聊，再用公园散步举例，补上频次与感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
-              "kitHint": "换素材=换一套生活细节；四步名称不变，只换步骤下面的料。",
+              "material": "附近公园散步：",
+              "kitHint": "",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -8532,7 +8532,7 @@ const P1_DATA = {
               "sampleOk": true,
               "logic": "承认有时无聊，再落到骑车去公园，说明周末频率与放松效果。",
               "material": "黄色小自行车：可控 Freestyle 核心套装：童年新活动/开学日/公园/疲倦放松/出行；不挂名字折纸拾金。",
-              "kitHint": "同一辆黄自行车也可挂到童年机会、开学日、公园等题；这里用来「解闷」。",
+              "kitHint": "",
               "kitNameZh": "黄色小自行车",
               "kitSummary": "可控 Freestyle 核心套装：童年新活动/开学日/公园/疲倦放松/出行；不挂名字折纸拾金。",
               "kitSlice": [
@@ -8617,7 +8617,7 @@ const P1_DATA = {
           "heatRank": 11,
           "tip": "【万年·热度#11·近28151人】先直接说住宿舍还是租房，再举例说明位置与室友，补居住多久与踏实感受。",
           "logic": "先直接说住宿舍还是租房，再举例说明位置与室友，补居住多久与踏实感受。",
-          "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+          "material": "宿舍租房生活",
           "words": {
             "正面回答": [
               "a flat",
@@ -8707,7 +8707,7 @@ const P1_DATA = {
             "parents_tidy_home"
           ],
           "kitNameZh": "宿舍租房生活",
-          "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+          "kitSummary": "",
           "kitHint": "本题切「居所类型」：dorm 或 rented flat，不要跑去聊整洁习惯。",
           "kitSlice": [
             "campus dorms",
@@ -8747,10 +8747,10 @@ const P1_DATA = {
               "sampleZh": "我住宿舍，跟小平层差不多，和室友一起住。在居民区，离地铁走大概十分钟。上大学后就一直住那儿，快两年了。所以我觉得下课后住着挺实用，也蛮舒服。",
               "sampleOk": true,
               "logic": "先直接说住宿舍还是租房，再举例说明位置与室友，补居住多久与踏实感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "本题切「居所类型」：dorm 或 rented flat，不要跑去聊整洁习惯。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -8931,7 +8931,7 @@ const P1_DATA = {
           "heatRank": 11,
           "tip": "【万年·热度#11·近28151人】直接点明室友姓名/关系，再补是否曾与校外租房同伴，最后说平时相处频率与感受。",
           "logic": "直接点明室友姓名/关系，再补是否曾与校外租房同伴，最后说平时相处频率与感受。",
-          "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+          "material": "宿舍租房生活",
           "words": {
             "正面回答": [
               "my roommate",
@@ -9022,7 +9022,7 @@ const P1_DATA = {
             "parents_tidy_home"
           ],
           "kitNameZh": "宿舍租房生活",
-          "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+          "kitSummary": "",
           "kitHint": "必须点名「和谁」：室友、父母等人物，不能只描述宿舍家具。",
           "kitSlice": [
             "campus dorms",
@@ -9062,10 +9062,10 @@ const P1_DATA = {
               "sampleZh": "我和我的室友李伟住在一起——他和我学的是同一个专业，我们共用一间宿舍。大多数时候，我们有时会在晚课后一起煮简单的面条。学期期间，我们大多数晚上都在校园里一起度过。我们相处得很融洽，我并不感到孤独。",
               "sampleOk": true,
               "logic": "直接点明室友姓名/关系，再补是否曾与校外租房同伴，最后说平时相处频率与感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "必须点名「和谁」：室友、父母等人物，不能只描述宿舍家具。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -9246,7 +9246,7 @@ const P1_DATA = {
           "heatRank": 12,
           "tip": "【新增·热度#12·近26966人】直接点名讨厌的蔬菜（如苦瓜、芹菜），再举例、频次、现在感受。",
           "logic": "直接点名讨厌的蔬菜（如苦瓜、芹菜），再举例、频次、现在感受。",
-          "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+          "material": "水果生鲜水果维生素。",
           "words": {
             "正面回答": [
               "Bitter melon",
@@ -9336,7 +9336,7 @@ const P1_DATA = {
             "canteen_and_takeaways"
           ],
           "kitNameZh": "水果生鲜",
-          "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+          "kitSummary": "水果维生素。",
           "kitHint": "必须说出具体蔬菜名；买菜记忆可轻点。",
           "kitSlice": [
             "fresh fruit",
@@ -9376,10 +9376,10 @@ const P1_DATA = {
               "sampleZh": "小时候，我真的很不喜欢晚饭盘子里的苦瓜和芹菜。苦味和浓烈的气味让我把它们拨到一边。直到初中，大多数时候都是这样。我觉得这很有帮助：我现在可以吃一点了，但这仍然是一段有趣的记忆。",
               "sampleOk": true,
               "logic": "直接点名讨厌的蔬菜（如苦瓜、芹菜），再举例、频次、现在感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "必须说出具体蔬菜名；买菜记忆可轻点。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -9474,10 +9474,10 @@ const P1_DATA = {
               "sampleZh": "我讨厌食堂里水煮芹菜和一大堆胡萝卜。跟同学排队打饭，样子健康但味道寡淡。上学日常吃，周末在家妈妈做会好点。还是对芹菜无感，但能理解学校用意。",
               "sampleOk": true,
               "logic": "点名校食堂出现的光杆芹菜、过多胡萝卜；外卖不是问题核心。",
-              "material": "食堂与外卖：PDF食：breakfast / the school canteen / takeaways / street food。",
+              "material": "食堂与外卖",
               "kitHint": "食堂托盘蔬菜为主，外卖只作偶尔对比。",
               "kitNameZh": "食堂与外卖",
-              "kitSummary": "PDF食：breakfast / the school canteen / takeaways / street food。",
+              "kitSummary": "",
               "kitSlice": [
                 "the school canteen",
                 "every weekday after classes",
@@ -9560,7 +9560,7 @@ const P1_DATA = {
           "heatRank": 12,
           "tip": "【新增·热度#12·近26966人】先答有的人种、城市年轻人少买；举例长辈阳台；频次；感受。",
           "logic": "先答有的人种、城市年轻人少买；举例长辈阳台；频次；感受。",
-          "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+          "material": "水果生鲜水果维生素。",
           "words": {
             "正面回答": [
               "Some do",
@@ -9650,7 +9650,7 @@ const P1_DATA = {
             "canteen_and_takeaways"
           ],
           "kitNameZh": "水果生鲜",
-          "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+          "kitSummary": "水果维生素。",
           "kitHint": "自种=阳台小葱，买生鲜仍是主流。",
           "kitSlice": [
             "fresh fruit",
@@ -9690,10 +9690,10 @@ const P1_DATA = {
               "sampleZh": "有人会种，多是长辈在阳台种小葱、生菜。城里学生像我这样还是几天买一买市场生鲜。自种要看季节，也没那么多时间。佩服会种菜的人，但我买着吃更现实。",
               "sampleOk": true,
               "logic": "先答有的人种、城市年轻人少买；举例长辈阳台；频次；感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "自种=阳台小葱，买生鲜仍是主流。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -9788,10 +9788,10 @@ const P1_DATA = {
               "sampleZh": "城里不常见——食堂和供应商大宗供菜。老家表兄妹还有小块地，宿舍没土可种。一年回乡能见一两次自家菜。天天买也行，也理解农村还会自种。",
               "sampleOk": true,
               "logic": "自种不多；食堂供菜为主；偶尔家乡土产；感受。",
-              "material": "食堂与外卖：PDF食：breakfast / the school canteen / takeaways / street food。",
+              "material": "食堂与外卖",
               "kitHint": "食堂供餐视角，不单讲外卖。",
               "kitNameZh": "食堂与外卖",
-              "kitSummary": "PDF食：breakfast / the school canteen / takeaways / street food。",
+              "kitSummary": "",
               "kitSlice": [
                 "the school canteen",
                 "every weekday after classes",
@@ -10808,7 +10808,7 @@ const P1_DATA = {
           "heatRank": 14,
           "tip": "【沿用·热度#14·近24596人】先肯定有/没有，再描述步行距离与常在园内做什么，频次感受。",
           "logic": "先肯定有/没有，再描述步行距离与常在园内做什么，频次感受。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "Yes, quite near",
@@ -10898,7 +10898,7 @@ const P1_DATA = {
             "yellow_bike_gift"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "附近公园散步：10分钟步行+傍晚透气为主线。",
           "kitSlice": [
             "a nearby park",
@@ -10938,10 +10938,10 @@ const P1_DATA = {
               "sampleZh": "是的，我家步行约十分钟就有一个小公园。只要有时间，我就会在学习后去那里呼吸新鲜空气，通常是沿着林荫小道走。大多数晚上，只要不是太忙，我都会去那里。我觉得这个公园很方便，也很宁静。",
               "sampleOk": true,
               "logic": "先肯定有/没有，再描述步行距离与常在园内做什么，频次感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "附近公园散步：10分钟步行+傍晚透气为主线。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -11122,7 +11122,7 @@ const P1_DATA = {
           "heatRank": 14,
           "tip": "【沿用·热度#14·近24596人】童年公园活动优先：跑玩、踢球、散步；再频次与怀旧感受。",
           "logic": "童年公园活动优先：跑玩、踢球、散步；再频次与怀旧感受。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "Ran around",
@@ -11213,7 +11213,7 @@ const P1_DATA = {
             "light_sports_walk"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "公园玩耍记忆：朋友、草坪、傍晚散步。",
           "kitSlice": [
             "a nearby park",
@@ -11253,10 +11253,10 @@ const P1_DATA = {
               "sampleZh": "小时候，我放学后大多是在草地上跑来跑去，和朋友们玩捉迷藏。有时，父母会带我去那里喂小池塘里的鱼。我工作日和周末都经常去。我发现这对我很有用：我对那个公园有着快乐、无忧无虑的回忆。",
               "sampleOk": true,
               "logic": "童年公园活动优先：跑玩、踢球、散步；再频次与怀旧感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "公园玩耍记忆：朋友、草坪、傍晚散步。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -11449,10 +11449,10 @@ const P1_DATA = {
               "sampleZh": "我常和同学在公园空地踢球、跳绳。有时还在小跑道上练运动会项目。放学大概一周两次，夏天更频繁。虽累但开心，也和好友养成了运动习惯。",
               "sampleOk": true,
               "logic": "童年在公园慢跑、踢球、跳绳等活动，再时间频次与感受。",
-              "material": "散步慢跑运动：PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "material": "散步慢跑运动",
               "kitHint": "运动向童年公园：踢毽子、慢跑，不是谈健身房为主。",
               "kitNameZh": "散步慢跑运动",
-              "kitSummary": "PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "kitSummary": "",
               "kitSlice": [
                 "go for a walk",
                 "twice a week after class",
@@ -11535,7 +11535,7 @@ const P1_DATA = {
           "heatRank": 15,
           "tip": "【沿用·热度#15·近23412人】先点明主要是父母选，再举例 T 恤外套，补频率与当时感受。",
           "logic": "先点明主要是父母选，再举例 T 恤外套，补频率与当时感受。",
-          "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "material": "T恤外套穿搭出门 get dressed。",
           "words": {
             "正面回答": [
               "My parents",
@@ -11625,7 +11625,7 @@ const P1_DATA = {
             "campus_sweatshirt"
           ],
           "kitNameZh": "T恤外套穿搭",
-          "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "kitSummary": "出门 get dressed。",
           "kitHint": "童年谁选衣：必须先出现 parents/mum。",
           "kitSlice": [
             "a simple t-shirt",
@@ -11665,10 +11665,10 @@ const P1_DATA = {
               "sampleZh": "主要是父母选，尤其是我妈。她给我挑简单的 T 恤，天冷再加外套上学。每个新学期或长高要换码时都会买。很实用也够暖和，就是没什么发言权。",
               "sampleOk": true,
               "logic": "先点明主要是父母选，再举例 T 恤外套，补频率与当时感受。",
-              "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "material": "T恤外套穿搭出门 get dressed。",
               "kitHint": "童年谁选衣：必须先出现 parents/mum。",
               "kitNameZh": "T恤外套穿搭",
-              "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "kitSummary": "出门 get dressed。",
               "kitSlice": [
                 "a simple t-shirt",
                 "from time to time",
@@ -11763,10 +11763,10 @@ const P1_DATA = {
               "sampleZh": "父母选的——我爸看尺码，我妈看款式。上初中时给我买卫衣和厚一点的外套。天冷的时候衣服小了就会换。暖和、宽松，出门前也好穿。",
               "sampleOk": true,
               "logic": "先答父母做主，再举例卫衣外套，补换衣频率与舒服感受。",
-              "material": "卫衣外套：PDF衣：sweatshirt / coat；冷天校园穿。",
+              "material": "卫衣外套冷天校园穿。",
               "kitHint": "卫衣套装仍先 parents 出场。",
               "kitNameZh": "卫衣外套",
-              "kitSummary": "PDF衣：sweatshirt / coat；冷天校园穿。",
+              "kitSummary": "冷天校园穿。",
               "kitSlice": [
                 "a sweatshirt",
                 "every weekday in cool weather",
@@ -11849,7 +11849,7 @@ const P1_DATA = {
           "heatRank": 15,
           "tip": "【沿用·热度#15·近23412人】先正面答耗时多少，再讲 T 恤外套固定搭配，补出门前频率与省事感受。",
           "logic": "先正面答耗时多少，再讲 T 恤外套固定搭配，补出门前频率与省事感受。",
-          "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "material": "T恤外套穿搭出门 get dressed。",
           "words": {
             "正面回答": [
               "Not really",
@@ -11939,7 +11939,7 @@ const P1_DATA = {
             "dressing_mirror_home"
           ],
           "kitNameZh": "T恤外套穿搭",
-          "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "kitSummary": "出门 get dressed。",
           "kitHint": "舒适校园穿搭 → 选择时间短。",
           "kitSlice": [
             "a simple t-shirt",
@@ -11978,10 +11978,10 @@ const P1_DATA = {
               "sampleZh": "不一定——工作日可能花几分钟。大多数时候，我通常会穿一件T恤和一件外套，如果天气凉爽，就穿一件卫衣，这样就足够了。每天早上上学前，我都会做同样的快速检查。我觉得这样很实用，既省时，又足够体面，适合上课穿。",
               "sampleOk": true,
               "logic": "先正面答耗时多少，再讲 T 恤外套固定搭配，补出门前频率与省事感受。",
-              "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "material": "T恤外套穿搭出门 get dressed。",
               "kitHint": "舒适校园穿搭 → 选择时间短。",
               "kitNameZh": "T恤外套穿搭",
-              "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "kitSummary": "出门 get dressed。",
               "kitSlice": [
                 "a simple t-shirt",
                 "loose and comfortable"
@@ -12161,7 +12161,7 @@ const P1_DATA = {
           "heatRank": 16,
           "tip": "【沿用·热度#16·近22227人】先答最近买的食物杂货，再细节、多久买一次、感受。",
           "logic": "先答最近买的食物杂货，再细节、多久买一次、感受。",
-          "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+          "material": "水果生鲜水果维生素。",
           "words": {
             "正面回答": [
               "Some apples",
@@ -12251,7 +12251,7 @@ const P1_DATA = {
             "mall_street_market"
           ],
           "kitNameZh": "水果生鲜",
-          "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+          "kitSummary": "水果维生素。",
           "kitHint": "水果生鲜：最近一次买苹果香蕉等。",
           "kitSlice": [
             "fresh fruit",
@@ -12291,10 +12291,10 @@ const P1_DATA = {
               "sampleZh": "我买的最后一件东西是在校园附近的一家商店买的一袋苹果和几根香蕉。我想吃点新鲜的零食，而不是只有方便面。我就是昨天顺路买的。我觉得这个选择很实用，值得走这么一小段路。",
               "sampleOk": true,
               "logic": "先答最近买的食物杂货，再细节、多久买一次、感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "水果生鲜：最近一次买苹果香蕉等。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -12389,10 +12389,10 @@ const P1_DATA = {
               "sampleZh": "我最近买的是地铁口商场里的一根手机充电线。原来的坏了，就在小柜台用手机付款。上周末下课顺路买的。又快又方便，质量日常够用。",
               "sampleOk": true,
               "logic": "先答最近买的日用品或衣服，商超或街市场景，频次感受。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "商超街市：手机支付、日用杂物。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "most weekends in the evening",
@@ -12475,7 +12475,7 @@ const P1_DATA = {
           "heatRank": 16,
           "tip": "【沿用·热度#16·近22227人】点名童年陪购者（父母），再写去哪儿买、频次、感受。",
           "logic": "点名童年陪购者（父母），再写去哪儿买、频次、感受。",
-          "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+          "material": "商超与街市",
           "words": {
             "正面回答": [
               "My parents",
@@ -12565,7 +12565,7 @@ const P1_DATA = {
             "fruit_groceries"
           ],
           "kitNameZh": "商超与街市",
-          "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+          "kitSummary": "",
           "kitHint": "必须点明 parents；商超或街市购物场景。",
           "kitSlice": [
             "shopping malls",
@@ -12605,10 +12605,10 @@ const P1_DATA = {
               "sampleZh": "小时候我通常和父母一起逛，尤其是妈妈。周末去商场买衣服，过节前有时去街市买小吃。多是周六，或者春节前。觉得很安心亲切，就是等试衣时小孩觉得有点闷。",
               "sampleOk": true,
               "logic": "点名童年陪购者（父母），再写去哪儿买、频次、感受。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "必须点明 parents；商超或街市购物场景。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "most weekends in the evening",
@@ -12703,10 +12703,10 @@ const P1_DATA = {
               "sampleZh": "一般是妈妈带我去，东西多的时候爸爸也会跟去。她教我在菜场或超市挑橘子、挑青菜。一周大概两次买生鲜，很多是周日上午。虽吵但热闹，也成了家里的小习惯。",
               "sampleOk": true,
               "logic": "童年和妈妈（或父母）买蔬菜水果，点名人物，频次感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "生鲜购物=和 parents 去菜场或超市果蔬区。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -13419,7 +13419,7 @@ const P1_DATA = {
           "heatRank": 18,
           "tip": "【新增·热度#18·近19857人】先答最常见广告位，再举小红书/短视频信息流广告，补刷手机频率与烦/有用感受。",
           "logic": "先答最常见广告位，再举小红书/短视频信息流广告，补刷手机频率与烦/有用感受。",
-          "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "material": "手机刷短视频微信",
           "words": {
             "正面回答": [
               "In app feeds",
@@ -13510,7 +13510,7 @@ const P1_DATA = {
             "subway_screen_ads"
           ],
           "kitNameZh": "手机刷短视频微信",
-          "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "kitSummary": "",
           "kitHint": "微信/小红书=看见广告的地方，不是回答「我最爱微信」。",
           "kitSlice": [
             "WeChat",
@@ -13551,10 +13551,10 @@ const P1_DATA = {
               "sampleZh": "我最常在手机信息流里看到广告。小红书赞助笔记夹在真帖子中间，短视频 app 播放前还有广告卡片。几乎每天课后刷手机都会遇到。有的挺有用，但只想放松时会觉得吵。",
               "sampleOk": true,
               "logic": "先答最常见广告位，再举小红书/短视频信息流广告，补刷手机频率与烦/有用感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "微信/小红书=看见广告的地方，不是回答「我最爱微信」。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -13736,7 +13736,7 @@ const P1_DATA = {
           "heatRank": 18,
           "tip": "【新增·热度#18·近19857人】先承认偶尔被种草，再举小红书/直播优惠信息，补频率与实用/后悔感受。",
           "logic": "先承认偶尔被种草，再举小红书/直播优惠信息，补频率与实用/后悔感受。",
-          "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "material": "手机刷短视频微信",
           "words": {
             "正面回答": [
               "Yes, once or twice",
@@ -13827,7 +13827,7 @@ const P1_DATA = {
             "subway_screen_ads"
           ],
           "kitNameZh": "手机刷短视频微信",
-          "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "kitSummary": "",
           "kitHint": "购买因广告——信息流推荐促成下单，不是夸 app 好用。",
           "kitSlice": [
             "WeChat",
@@ -13868,10 +13868,10 @@ const P1_DATA = {
               "sampleZh": "是的，我有几次因为信息流广告推送了我已经想要的东西的折扣，所以买了些小东西。有一次，小红书上的一条护肤品推广帖正好符合我的预算，我读了评论后就下单了。大多数时候，这种情况一年只发生几次，通常是在考试结束后，我会多浏览一下。这样做感觉很方便，但我还是会查看评价，以免浪费钱。",
               "sampleOk": true,
               "logic": "先承认偶尔被种草，再举小红书/直播优惠信息，补频率与实用/后悔感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "购买因广告——信息流推荐促成下单，不是夸 app 好用。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -14284,10 +14284,10 @@ const P1_DATA = {
               "sampleZh": "我记得小时候周末动画片前播的糖果广告，配了很傻的歌。全家晚饭后一起看，我会下意识跟着唱口号。小时候多数周末都会出现。旋律至今还洗脑，虽然产品都换代了。",
               "sampleOk": true,
               "logic": "先答童年电视/手机屏幕广告，再举零食或饮料短片，补晚上看见与难忘旋律感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "童年记忆的广告内容，不是现在爱刷微信。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -14370,7 +14370,7 @@ const P1_DATA = {
           "heatRank": 19,
           "tip": "【沿用·热度#19·近18672人】先点耐心与讲清楚，再举课后答疑例子，说常见场景与感激感受。",
           "logic": "先点耐心与讲清楚，再举课后答疑例子，说常见场景与感激感受。",
-          "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+          "material": "耐心的老师老师帮助。",
           "words": {
             "正面回答": [
               "Patience",
@@ -14460,7 +14460,7 @@ const P1_DATA = {
             "study_library_classes"
           ],
           "kitNameZh": "耐心的老师",
-          "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+          "kitSummary": "老师帮助。",
           "kitHint": "耐心老师：好老师=讲解+鼓励，library 料勿硬套。",
           "kitSlice": [
             "a patient teacher",
@@ -14500,10 +14500,10 @@ const P1_DATA = {
               "sampleZh": "我觉得耐心和讲清楚是好老师的关键。中学有一位老师课后留下来，一步一步讲，不催我们。难题多、考前尤其常见。压力小了很多，也更有动力——我很敬重那位老师。",
               "sampleOk": true,
               "logic": "先点耐心与讲清楚，再举课后答疑例子，说常见场景与感激感受。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "耐心老师：好老师=讲解+鼓励，library 料勿硬套。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "every week in that class",
@@ -14598,10 +14598,10 @@ const P1_DATA = {
               "sampleZh": "好老师还会引导自学、用好图书馆。有一位老师开短书单，让我们翻实体书，不全靠幻灯片。写论文前每周都会这样安排。我更独立了，也很感激这习惯。",
               "sampleOk": true,
               "logic": "先答会引导自学与用好图书馆的老师好，再举借书、翻实体书例子，说频率与成长感受。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "图书馆料=好老师鼓励阅读习惯，扣老师品质非只讲自己学习。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "every weekday after lunch",
@@ -14684,7 +14684,7 @@ const P1_DATA = {
           "heatRank": 19,
           "tip": "【沿用·热度#19·近18672人】先如实答短暂想过/没坚定想过，再连受到耐心老师影响的例子，说当年情境与感受。",
           "logic": "先如实答短暂想过/没坚定想过，再连受到耐心老师影响的例子，说当年情境与感受。",
-          "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+          "material": "耐心的老师老师帮助。",
           "words": {
             "正面回答": [
               "Briefly",
@@ -14774,7 +14774,7 @@ const P1_DATA = {
             "study_library_classes"
           ],
           "kitNameZh": "耐心的老师",
-          "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+          "kitSummary": "老师帮助。",
           "kitHint": "耐心榜样：是否想过当老师=被好老师触动，非图书馆主线。",
           "kitSlice": [
             "a patient teacher",
@@ -14814,10 +14814,10 @@ const P1_DATA = {
               "sampleZh": "简而言之，在我年轻的时候——不是认真地长期考虑过。一位课后给予帮助的耐心老师让我觉得教学可能很有意义。初中时，我甚至有过一段短暂的经历，尝试向同学解释作业。我觉得这很有用：我羡慕这份工作，但很快就意识到它有多么辛苦，于是选择了另一条道路。",
               "sampleOk": true,
               "logic": "先如实答短暂想过/没坚定想过，再连受到耐心老师影响的例子，说当年情境与感受。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "耐心榜样：是否想过当老师=被好老师触动，非图书馆主线。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "every week in that class",
@@ -14912,10 +14912,10 @@ const P1_DATA = {
               "sampleZh": "没有特别想——我更喜欢自己当学生。但我佩服会带大家去图书馆、教查资料的老师。大作业前一学期会碰到几次。他们是榜样，我也很感激，可从没想过全职当老师。",
               "sampleOk": true,
               "logic": "先答没特别想当，但欣赏会带学生去图书馆的老师，再举例，说频率与尊重感受。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "图书馆视角：不想当老师但佩服引路型老师。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "every weekday after lunch",
@@ -14998,7 +14998,7 @@ const P1_DATA = {
           "heatRank": 19,
           "tip": "【沿用·热度#19·近18672人】先答从耐心、愿意复述的老师学得最好，再举课堂例子，说频率与轻松感受。",
           "logic": "先答从耐心、愿意复述的老师学得最好，再举课堂例子，说频率与轻松感受。",
-          "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+          "material": "耐心的老师老师帮助。",
           "words": {
             "正面回答": [
               "Patient",
@@ -15088,7 +15088,7 @@ const P1_DATA = {
             "study_library_classes"
           ],
           "kitNameZh": "耐心的老师",
-          "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+          "kitSummary": "老师帮助。",
           "kitHint": "学习偏好=耐心讲解型老师。",
           "kitSlice": [
             "a patient teacher",
@@ -15128,10 +15128,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢向有耐心的老师学习，他们会冷静地重复讲解知识点，并检查我们是否理解。我的数学老师用简单的例子来讲课，下课后还会多留几分钟来回答问题。这种教学风格贯穿了整个中学阶段，尤其是在数学课上。说实话，我不太害怕提问，而且跟上得更快——我感觉更有信心了。",
               "sampleOk": true,
               "logic": "先答从耐心、愿意复述的老师学得最好，再举课堂例子，说频率与轻松感受。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "学习偏好=耐心讲解型老师。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "every week in that class",
@@ -15226,10 +15226,10 @@ const P1_DATA = {
               "sampleZh": "我最适应会带查资料、真把我们带进图书馆的老师。他们教怎么翻书、做笔记，把阅读变成作文反馈。大论文、展示前常常会这样。想得深，技能也更持久——我更喜欢这类课。",
               "sampleOk": true,
               "logic": "先答喜欢会布置深度阅读、带队进图书馆的老师，再举例，说频率与钻研感受。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "学习偏好=引导查阅、自学型老师。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "every weekday after lunch",
@@ -15541,10 +15541,10 @@ const P1_DATA = {
               "sampleZh": "新机会主要靠微信班群和同学转的小红书帖。竞赛、兼职广告很多，抖音短片也会刷到。我每天快扫一遍，但报名前会去官网核实。信息吵但快——核实了就挺省事。",
               "sampleOk": true,
               "logic": "先答微信班群与小红书种草帖，再说明筛选信息习惯，说每天刷的频率。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "社媒渠道：机会=微信群+小红书，但要说如何甄别。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -15639,10 +15639,10 @@ const P1_DATA = {
               "sampleZh": "主动规划时会去搜官网和论坛。在学校门户、青年政策站打实习之类关键词。比群聊慢，一般一个月一两次在规划时做。更清楚，广告少，信息也更靠谱。",
               "sampleOk": true,
               "logic": "先答主动搜索官网与论坛，再举留学实习关键词例子，说需要时的频率。",
-              "material": "查资料网站：PDF学习+网站：search / study resources。",
+              "material": "查资料网站",
               "kitHint": "查资料网站：找机会=主动 search，不全靠推送。",
               "kitNameZh": "查资料网站",
-              "kitSummary": "PDF学习+网站：search / study resources。",
+              "kitSummary": "",
               "kitSlice": [
                 "study websites",
                 "every weekday before assignments",
@@ -16039,7 +16039,7 @@ const P1_DATA = {
           "heatRank": 20,
           "tip": "【新增·热度#20·近17487人】先答信息太多反而忽略，再举群消息刷屏例子，说每天现象与个人对策。",
           "logic": "先答信息太多反而忽略，再举群消息刷屏例子，说每天现象与个人对策。",
-          "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "material": "手机刷短视频微信",
           "words": {
             "正面回答": [
               "Too many posts",
@@ -16130,7 +16130,7 @@ const P1_DATA = {
             "business_major_path"
           ],
           "kitNameZh": "手机刷短视频微信",
-          "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "kitSummary": "",
           "kitHint": "社媒噪音：错过=刷太快没细看官方信息。",
           "kitSlice": [
             "WeChat",
@@ -16170,10 +16170,10 @@ const P1_DATA = {
               "sampleZh": "信息流更新速度太快，真正的机会淹没在笑话和广告中。一条有用的微信通知被数百个表情包淹没，或者一条小红书帖子看起来像“标题党”。这种情况每天都在发生，尤其是在夜间人们懒洋洋地刷屏时。说实话，人们会感到不知所措，除非置顶或经过验证，否则就会忽视有价值的内容。",
               "sampleOk": true,
               "logic": "先答信息太多反而忽略，再举群消息刷屏例子，说每天现象与个人对策。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "社媒噪音：错过=刷太快没细看官方信息。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -16268,10 +16268,10 @@ const P1_DATA = {
               "sampleZh": "有人从不查官网，只等别人转链接就错过了。打两个关键词，截止日和 PDF 指南网上常有。每季招生都有人没点开就以为来不及。挺懊恼，其实养成搜一下就能避免。",
               "sampleOk": true,
               "logic": "先答懒得查官网、只等别人转发，再举搜索关键词就能找到却没人做，说反思感受。",
-              "material": "查资料网站：PDF学习+网站：search / study resources。",
+              "material": "查资料网站",
               "kitHint": "主动搜索：错过=不主动查，只被动等。",
               "kitNameZh": "查资料网站",
-              "kitSummary": "PDF学习+网站：search / study resources。",
+              "kitSummary": "",
               "kitSlice": [
                 "study websites",
                 "every weekday before assignments",
@@ -16452,7 +16452,7 @@ const P1_DATA = {
           "heatRank": 21,
           "tip": "【新增·热度#21·近16303人】先答去了哪里度假，再写爸爸开车、后座看风景，频次与感受扣童年假期。",
           "logic": "先答去了哪里度假，再写爸爸开车、后座看风景，频次与感受扣童年假期。",
-          "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+          "material": "全家开车出行假期当乘客。",
           "words": {
             "正面回答": [
               "Grandparents' town",
@@ -16543,7 +16543,7 @@ const P1_DATA = {
             "hometown_local_food"
           ],
           "kitNameZh": "全家开车出行",
-          "kitSummary": "PDF行：drive a car；假期当乘客。",
+          "kitSummary": "假期当乘客。",
           "kitHint": "全家开车：目的地是亲戚家或周边城市，材质是假期乘客视角。",
           "kitSlice": [
             "a family car",
@@ -16583,10 +16583,10 @@ const P1_DATA = {
               "sampleZh": "假期常去爷爷奶奶那边或不太远的湖区。爸爸开车，我在后座看漫画、吃妈妈带的零食。每年春节基本都会去，夏天偶尔再开远一趟。很安心放松，那种慢悠悠的车旅现在想起来仍很暖。",
               "sampleOk": true,
               "logic": "先答去了哪里度假，再写爸爸开车、后座看风景，频次与感受扣童年假期。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "全家开车：目的地是亲戚家或周边城市，材质是假期乘客视角。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -16681,10 +16681,10 @@ const P1_DATA = {
               "sampleZh": "小时候暑假常和父母去附近一座海边城市。我们先坐地铁到火车站，再转高铁。每年暑假大概一两次。行程不复杂但很温馨，我还记得海风。",
               "sampleOk": true,
               "logic": "先答童年假期去的具体地方，再写怎么去；地铁只是去那里的交通，不是假期本身。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "海边或近郊小城为主轴；地铁只出现在「怎么到目的地」里。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -16779,10 +16779,10 @@ const P1_DATA = {
               "sampleZh": "小时候假期常回老家跟爷爷奶奶住。总会去老街口那家早餐摊，特别爱吃家乡小吃。每年春节必去，夏天偶尔再回去。觉得很亲切，现在还想念那些味道。",
               "sampleOk": true,
               "logic": "先答回老家过节，再写熟悉小吃摊与家人，频次与想念感受。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "童年假期=回乡吃本地小吃；目的地是家乡，不是骑车故事。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -16865,7 +16865,7 @@ const P1_DATA = {
           "heatRank": 21,
           "tip": "【新增·热度#21·近16303人】先表态更喜靠窗，再对比窗边看景与过道位起身方便；地铁火车适用。",
           "logic": "先表态更喜靠窗，再对比窗边看景与过道位起身方便；地铁火车适用。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "Yes, the window",
@@ -16955,7 +16955,7 @@ const P1_DATA = {
             "family_car_passenger"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "出行通勤素材用于长途轨交；必须写出窗位和过道/其他座的差别。",
           "kitSlice": [
             "the subway",
@@ -16995,10 +16995,10 @@ const P1_DATA = {
               "sampleZh": "喜欢，坐火车或长途大巴我更想靠窗。能看窗外风景，路程也显得短一点。过道位起身方便，但更吵、也更挤。长途我还是觉得窗位更舒服。",
               "sampleOk": true,
               "logic": "先表态更喜靠窗，再对比窗边看景与过道位起身方便；地铁火车适用。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "出行通勤素材用于长途轨交；必须写出窗位和过道/其他座的差别。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -17093,10 +17093,10 @@ const P1_DATA = {
               "sampleZh": "喜欢，家里开车出游时我常坐后座靠窗。能看田野和桥，也比坐中间不那么晕车。中间视野被挡，前面要留给爸爸专心开车。我觉得靠窗更安静，也更适合欣赏路程。",
               "sampleOk": true,
               "logic": "先答喜欢后座靠窗，再对比中间位被挡视野与驾驶位要专心路况。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "假期车上：后座窗位看桥和路牌，中间座视野差。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -17179,7 +17179,7 @@ const P1_DATA = {
           "heatRank": 22,
           "tip": "【万年·热度#22·近15118人】先答住了多久，再举搬进宿舍/租房时间与地点特征，补日常习惯与踏实感受。",
           "logic": "先答住了多久，再举搬进宿舍/租房时间与地点特征，补日常习惯与踏实感受。",
-          "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+          "material": "宿舍租房生活",
           "words": {
             "正面回答": [
               "about two years",
@@ -17270,7 +17270,7 @@ const P1_DATA = {
             "subway_bus_commute"
           ],
           "kitNameZh": "宿舍租房生活",
-          "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+          "kitSummary": "",
           "kitHint": "居所素材：从入学搬家说起，扣居住时长。",
           "kitSlice": [
             "campus dorms",
@@ -17310,10 +17310,10 @@ const P1_DATA = {
               "sampleZh": "大概两年——大一下半年搬进这个居民区里的宿舍。换宿之后还是同一栋楼、同一个室友。学期多半都在，暑假有时不住这儿。习惯了，也觉得是城里实实在在的落脚点。",
               "sampleOk": true,
               "logic": "先答住了多久，再举搬进宿舍/租房时间与地点特征，补日常习惯与踏实感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "居所素材：从入学搬家说起，扣居住时长。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -17408,10 +17408,10 @@ const P1_DATA = {
               "sampleZh": "快两年——我选这片就是因为走十分钟能到地铁。工作日早上坐2号线，大雨偶尔改公交。天天高峰期通勤，说明我一直住在这儿。方便、靠谱，多走几步也值。",
               "sampleOk": true,
               "logic": "先答时长，再以「因地铁搬来」说明选址，补每天通勤印证住得久。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "地铁素材：择居因通勤，时长与路线一致。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -17494,7 +17494,7 @@ const P1_DATA = {
           "heatRank": 22,
           "tip": "【万年·热度#22·近15118人】先总述附近设施，公园作主设施，再补便利店/地铁等，补使用频率与便利感受。",
           "logic": "先总述附近设施，公园作主设施，再补便利店/地铁等，补使用频率与便利感受。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "a park",
@@ -17585,7 +17585,7 @@ const P1_DATA = {
             "subway_bus_commute"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "公园_walk主答：facilities 包含绿地与步道。",
           "kitSlice": [
             "a nearby park",
@@ -17625,10 +17625,10 @@ const P1_DATA = {
               "sampleZh": "步行十分钟有个公园，旁边还有便利店和地铁口。公园有跑道、长椅和不少树。多数晚上和周末会去，考前尤为常去透气。很方便，也健康，还不用花钱放松。",
               "sampleOk": true,
               "logic": "先总述附近设施，公园作主设施，再补便利店/地铁等，补使用频率与便利感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "公园_walk主答：facilities 包含绿地与步道。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -17723,10 +17723,10 @@ const P1_DATA = {
               "sampleZh": "宿舍附近有食堂、洗衣房、快递柜，小区里还有小健身房。二楼有自习室，同学常去。我每天在食堂吃，一周洗一次衣服。省时间，对学生也挺够用。",
               "sampleOk": true,
               "logic": "先列举生活设施，宿舍/小区里食堂、洗衣、快递点等，补学生日常使用频率。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "居所：宿舍区配套是合法 facilities。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -17821,10 +17821,10 @@ const P1_DATA = {
               "sampleZh": "我住的附近，主要设施是出行——走十分钟地铁，楼下公交站，门口还有共享单车。2号线换10号线去学校，泡图书馆晚了公交也还开。工作日天天用。很方便，去学校快，也相对靠谱。",
               "sampleOk": true,
               "logic": "先答交通设施为主，地铁站、公交站、共享单车，补通勤日使用频率与省时感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "通勤套：facilities=出行配套。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -17907,7 +17907,7 @@ const P1_DATA = {
           "heatRank": 22,
           "tip": "【万年·热度#22·近15118人】先点最想改进处（如隔音/快递），再举具体例子，补学生受影响频率与烦恼感受。",
           "logic": "先点最想改进处（如隔音/快递），再举具体例子，补学生受影响频率与烦恼感受。",
-          "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+          "material": "宿舍租房生活",
           "words": {
             "正面回答": [
               "sound insulation",
@@ -17998,7 +17998,7 @@ const P1_DATA = {
             "nearby_park_walk"
           ],
           "kitNameZh": "宿舍租房生活",
-          "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+          "kitSummary": "",
           "kitHint": "宿舍区痛点：噪音、空间、管理等。",
           "kitSlice": [
             "campus dorms",
@@ -18038,10 +18038,10 @@ const P1_DATA = {
               "sampleZh": "我会改善隔音效果——宿舍墙壁很薄，考试周期间，深夜的聊天声会吵醒大家。只要我有能力，我还会增设更大的自习室，因为每天晚上走廊上都会排起长长的快递柜取件队伍。在学期期间，这几乎每天都会困扰我。这会让人分心，但如果邻居们能配合，还是可以应付的。",
               "sampleOk": true,
               "logic": "先点最想改进处（如隔音/快递），再举具体例子，补学生受影响频率与烦恼感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "宿舍区痛点：噪音、空间、管理等。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -18136,10 +18136,10 @@ const P1_DATA = {
               "sampleZh": "我想改进住的片区，先缓解地铁早高峰拥挤——车厢挤、站台排长队，工作日早上天天如此。多几班车、出口指示牌更清楚就好了，下雨天尤其需要。挺累的，但总比路面堵车强。",
               "sampleOk": true,
               "logic": "先说想缓解地铁高峰拥挤，再举排队与换乘例子，补工作日影响与期待感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "通勤套：改进=交通拥挤/班次。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -18234,10 +18234,10 @@ const P1_DATA = {
               "sampleZh": "我想改进这片区：把公园灯弄亮一点，跑道也修好——附近有的角落九点后偏暗，跑道也不平。多想多设几个垃圾桶，周末外卖盒老堆在长椅上。多数傍晚散步都会注意到。有点不放心，但还是喜欢这公园，希望市政赶紧修。",
               "sampleOk": true,
               "logic": "先说公园灯光/跑道维护，再举晚间散步例子，补使用频率与安全感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "公园套：改进绿地照明或设施。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -18320,7 +18320,7 @@ const P1_DATA = {
           "heatRank": 23,
           "tip": "【沿用·热度#23·近13933人】先直接点名最常用 App，再分微信与小红书用途，补每天频率与实用感受。",
           "logic": "先直接点名最常用 App，再分微信与小红书用途，补每天频率与实用感受。",
-          "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "material": "手机刷短视频微信",
           "words": {
             "正面回答": [
               "WeChat and Xiaohongshu",
@@ -18411,7 +18411,7 @@ const P1_DATA = {
             "douyin_scroll_habit"
           ],
           "kitNameZh": "手机刷短视频微信",
-          "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "kitSummary": "",
           "kitHint": "WeChat=通知聊天，小红书=浏览；本题答「用哪些」，不是广告或网站总览。",
           "kitSlice": [
             "WeChat",
@@ -18452,10 +18452,10 @@ const P1_DATA = {
               "sampleZh": "在校园的日常生活中，我最常使用微信和小红书。微信用于聊天、查看班级群通知和家人消息，而小红书则用于浏览短小精悍的攻略和视频。我几乎每天课后都会打开这两个应用，有时在地铁上也会打开。我觉得它们对于保持联系很实用，不过我会尽量不刷到太晚。",
               "sampleOk": true,
               "logic": "先直接点名最常用 App，再分微信与小红书用途，补每天频率与实用感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "WeChat=通知聊天，小红书=浏览；本题答「用哪些」，不是广告或网站总览。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -18551,10 +18551,10 @@ const P1_DATA = {
               "sampleZh": "手机里社交媒体我最常用抖音。学习后想歇口气或无聊时会刷短视频。说实话几乎每天睡前都会。能放松，但我也知道容易上瘾，所以会给自己设个限度。",
               "sampleOk": true,
               "logic": "先答抖音为主，再说明晚上浏览习惯，补频率与心情/上瘾平衡感受。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "抖音套装：本题只谈社交媒体 App，不展开广告主题。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -18637,7 +18637,7 @@ const P1_DATA = {
           "heatRank": 23,
           "tip": "【沿用·热度#23·近13933人】先给大致时长，再分微信与小红书各用多久，补场景与是否过多感受。",
           "logic": "先给大致时长，再分微信与小红书各用多久，补场景与是否过多感受。",
-          "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "material": "手机刷短视频微信",
           "words": {
             "正面回答": [
               "About one hour",
@@ -18728,7 +18728,7 @@ const P1_DATA = {
             "douyin_scroll_habit"
           ],
           "kitNameZh": "手机刷短视频微信",
-          "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "kitSummary": "",
           "kitHint": "估时即可：上课后微信多，碎片时间小红书。",
           "kitSlice": [
             "WeChat",
@@ -18769,10 +18769,10 @@ const P1_DATA = {
               "sampleZh": "在普通的学习日，我会在社交媒体上花大约一个小时，周末有时会多花一点时间，以便更高效地学习。大约一半的时间花在微信上回复消息和查看通知，剩下的时间则用于浏览小红书。大部分时间是在上完课后和睡前。我觉得这对于校园生活来说是可以接受的，不过我可以减少深夜使用的时间。",
               "sampleOk": true,
               "logic": "先给大致时长，再分微信与小红书各用多久，补场景与是否过多感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "估时即可：上课后微信多，碎片时间小红书。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -18868,10 +18868,10 @@ const P1_DATA = {
               "sampleZh": "社交媒体我每天大概一小时，抖音占大头。学习后点开一条，睡前不知不觉半小时就没了。几乎每晚如此，地铁上有时也会。当下挺放松，但我也知道得更自律。",
               "sampleOk": true,
               "logic": "先承认抖音占时较长，再描述晚上连着刷的行为，补频率与自控感受。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "抖音套装可诚实答偏多，但要提到节制。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -19182,10 +19182,10 @@ const P1_DATA = {
               "sampleZh": "没有，童年没学过乐器。但我喜欢听——家里常放流行歌，后来我也在手机上做简单歌单。放学后和周末听得挺多。对我来说是轻松又放松的习惯。",
               "sampleOk": true,
               "logic": "先答童年没学乐器，再转到爱听歌的习惯来源，补听得多少与放松感受。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "耳机听歌套装：乐器题答「听」不答「戴」，童年以听歌习惯带入。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "every day on the subway",
@@ -19268,7 +19268,7 @@ const P1_DATA = {
           "heatRank": 24,
           "tip": "【沿用·热度#24·近12748人】先正面答是否边做边听，再举例地铁/自习场景与耳机用途，补频率与减压感受。",
           "logic": "先正面答是否边做边听，再举例地铁/自习场景与耳机用途，补频率与减压感受。",
-          "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+          "material": "耳机听歌地铁降噪。",
           "words": {
             "正面回答": [
               "Yes, often",
@@ -19358,7 +19358,7 @@ const P1_DATA = {
             "school_choir_songs"
           ],
           "kitNameZh": "耳机听歌",
-          "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+          "kitSummary": "地铁降噪。",
           "kitHint": "音乐为主：耳机只说明「怎么听」，不写成只聊耳塞。",
           "kitSlice": [
             "wireless earbuds",
@@ -19398,10 +19398,10 @@ const P1_DATA = {
               "sampleZh": "是的，经常。我通常听流行音乐或轻摇滚，在地铁上我会戴上无线耳机，这样噪音就不会打扰到我。我几乎每个工作日都会这样做，有时在打扫房间时也会这样做。我觉得这样做很有帮助，因为它能帮助我缓解压力，保持更平和的心情。",
               "sampleOk": true,
               "logic": "先正面答是否边做边听，再举例地铁/自习场景与耳机用途，补频率与减压感受。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "音乐为主：耳机只说明「怎么听」，不写成只聊耳塞。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "every day on the subway",
@@ -19582,7 +19582,7 @@ const P1_DATA = {
           "heatRank": 25,
           "tip": "【沿用·热度#25·近11563人】先答没有自己的车，说明日常地铁公交通勤，再对比以后想开车的想法。",
           "logic": "先答没有自己的车，说明日常地铁公交通勤，再对比以后想开车的想法。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "No, not my own",
@@ -19671,7 +19671,7 @@ const P1_DATA = {
             "family_car_passenger"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "地铁通勤素材：诚实无车，出行靠轨交与公交，仍完整回答「有车吗」。",
           "kitSlice": [
             "the subway",
@@ -19710,10 +19710,10 @@ const P1_DATA = {
               "sampleZh": "没有，我还没自己的车，还是学生。平时先坐地铁，再换一小段公交到学校。工作日每天往返，高峰有时很挤。省钱也准时，不过几年后想学开车。",
               "sampleOk": true,
               "logic": "先答没有自己的车，说明日常地铁公交通勤，再对比以后想开车的想法。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "地铁通勤素材：诚实无车，出行靠轨交与公交，仍完整回答「有车吗」。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -19807,10 +19807,10 @@ const P1_DATA = {
               "sampleZh": "我自己没车，但家里有一辆，大多是爸爸开。周末去超市或走亲戚我常坐后座。夏天偶尔会开更远的高速几次。当乘客挺舒服，以后也想考驾照。",
               "sampleOk": true,
               "logic": "先答家里有车但非自己的，再讲假期当乘客出行，顺带说暂无驾照。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "全家开车：父亲或家人有车，本人坐车多，区分「家里有」和「我有」。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -19893,7 +19893,7 @@ const P1_DATA = {
           "heatRank": 25,
           "tip": "【沿用·热度#25·近11563人】聚焦家人开车出游的具体画面：谁开车、去哪、车上玩什么。",
           "logic": "聚焦家人开车出游的具体画面：谁开车、去哪、车上玩什么。",
-          "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+          "material": "全家开车出行假期当乘客。",
           "words": {
             "正面回答": [
               "Back seat view",
@@ -19982,7 +19982,7 @@ const P1_DATA = {
             "hometown_local_food"
           ],
           "kitNameZh": "全家开车出行",
-          "kitSummary": "PDF行：drive a car；假期当乘客。",
+          "kitSummary": "假期当乘客。",
           "kitHint": "假期乘客视角：后座看风景、父亲放歌，天然适合「童年车程」。",
           "kitSlice": [
             "a family car",
@@ -20021,10 +20021,10 @@ const P1_DATA = {
               "sampleZh": "印象最深是夏天爸爸开车带我们周边城市玩，我坐在后面。车里放着老歌，我看漫画或数桥。每个假期大概一两次。觉得很安心开心，也怀念那种慢悠悠的路途。",
               "sampleOk": true,
               "logic": "聚焦家人开车出游的具体画面：谁开车、去哪、车上玩什么。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "假期乘客视角：后座看风景、父亲放歌，天然适合「童年车程」。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -20118,10 +20118,10 @@ const P1_DATA = {
               "sampleZh": "记得小时候坐车回老家。爸爸开车，妈妈带零食，到老街口那家早餐摊总会停一下。每年春节一次，夏天偶尔再去。路有点长，但想到家乡小吃就开心。",
               "sampleOk": true,
               "logic": "先回忆坐车回乡，再写路上细节与到家吃小吃，频率与感受跟车程走。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "回乡小吃线：爸妈开车回老家、服务区零食、到家吃熟悉摊位——必须是 car，不能改答大巴。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -20204,7 +20204,7 @@ const P1_DATA = {
           "heatRank": 26,
           "tip": "【新增·热度#26·近10378人】先答纸质笔记和作业为主，再举课堂笔记本与翻阅课本例子，说几乎每天用与顺手感受。",
           "logic": "先答纸质笔记和作业为主，再举课堂笔记本与翻阅课本例子，说几乎每天用与顺手感受。",
-          "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+          "material": "手写纸质笔记",
           "words": {
             "正面回答": [
               "Notes and homework",
@@ -20294,7 +20294,7 @@ const P1_DATA = {
             "recycle_bins_floor"
           ],
           "kitNameZh": "手写纸质笔记",
-          "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+          "kitSummary": "",
           "kitHint": "手写笔记：学校用纸=记笔记写作业，不是垃圾分类题硬套。",
           "kitSlice": [
             "handwritten notes",
@@ -20334,10 +20334,10 @@ const P1_DATA = {
               "sampleZh": "在学校里，我最常使用纸张来记笔记和做作业。我为每门学科都准备了笔记本，并且喜欢在下课后翻阅真正的教科书。几乎每节课都是如此，每天晚上做作业也是如此。我觉得这样做很有用：在纸上写字有助于我记忆，现在仍然觉得很有用。",
               "sampleOk": true,
               "logic": "先答纸质笔记和作业为主，再举课堂笔记本与翻阅课本例子，说几乎每天用与顺手感受。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "手写笔记：学校用纸=记笔记写作业，不是垃圾分类题硬套。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "every weekday in class",
@@ -20517,7 +20517,7 @@ const P1_DATA = {
           "heatRank": 26,
           "tip": "【新增·热度#26·近10378人】先答旧笔记保留有用的、其余回收，再描述期末整理步骤与频率。",
           "logic": "先答旧笔记保留有用的、其余回收，再描述期末整理步骤与频率。",
-          "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+          "material": "手写纸质笔记",
           "words": {
             "正面回答": [
               "Keep key notes",
@@ -20607,7 +20607,7 @@ const P1_DATA = {
             "recycle_bins_floor"
           ],
           "kitNameZh": "手写纸质笔记",
-          "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+          "kitSummary": "",
           "kitHint": "笔记整理：不再需要的纸=留精华、丢草稿。",
           "kitSlice": [
             "handwritten notes",
@@ -20647,10 +20647,10 @@ const P1_DATA = {
               "sampleZh": "有用的笔记留着，不要的纸拿去回收。每学期末我会撕掉零散草稿，干净些的投进可回收桶。每学期一次，换宿舍前也会整理。少占地方，也觉得是对的起的一次新开始。",
               "sampleOk": true,
               "logic": "先答旧笔记保留有用的、其余回收，再描述期末整理步骤与频率。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "笔记整理：不再需要的纸=留精华、丢草稿。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "every weekday in class",
@@ -21062,10 +21062,10 @@ const P1_DATA = {
               "sampleZh": "大家通过向老师问好、说请和谢谢来表现礼貌。上课举手，课后向留下来辅导的老师道谢。校园里每个上学日都这样。我觉得这是尊重，课堂也更安静。",
               "sampleOk": true,
               "logic": "先答礼貌表现，再举老师学生互敬例子，补校园频率与尊重感受。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "老师耐心线：校园礼貌=问好、举手、课后道谢，不硬扯昵称。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "every week in that class",
@@ -21379,10 +21379,10 @@ const P1_DATA = {
               "sampleZh": "小时候老师在学校也教我有礼貌。有一位很有耐心的老师常提醒我们说请、谢谢，说话前先等一等。每个上学日都这样，考前多问问题时尤其明显。我很感激——这些校园习惯现在仍很自然。",
               "sampleOk": true,
               "logic": "先答老师也教礼貌，再举课后耐心纠正例子，补学校频率与习惯感受。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "耐心老师：谁教礼貌=老师强化请、谢谢与排队。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "every week in that class",
@@ -21696,10 +21696,10 @@ const P1_DATA = {
               "sampleZh": "我觉得打断老师、盖过同学说话很没礼貌。对老师打招呼装作没听见，或者辅导后不道谢，也让我反感。考前忙的时候课堂里偶尔会有。特别对耐心的老师，这样很不尊重。",
               "sampleOk": true,
               "logic": "先答无礼行为，再举打断老师、不道谢，补课堂场景与不适感。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "老师线：无礼=打断讲解、无视老师问好。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "every week in that class",
@@ -22509,7 +22509,7 @@ const P1_DATA = {
           "heatRank": 29,
           "tip": "【新增·热度#29·近6824人】先答疲倦如何拖累课堂与图书馆学习，再举例错题与犯困，频次与挫败感。",
           "logic": "先答疲倦如何拖累课堂与图书馆学习，再举例错题与犯困，频次与挫败感。",
-          "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+          "material": "上课与图书馆",
           "words": {
             "正面回答": [
               "Hurts my focus",
@@ -22599,7 +22599,7 @@ const P1_DATA = {
             "nearby_park_walk"
           ],
           "kitNameZh": "上课与图书馆",
-          "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+          "kitSummary": "",
           "kitHint": "影响学习题：用上课/图书馆场景扣题，不要改成骑车或公园故事。",
           "kitSlice": [
             "go to classes",
@@ -22639,10 +22639,10 @@ const P1_DATA = {
               "sampleZh": "在图书馆学习或赶作业时，疲倦会拉低专注。看书变慢，笔记里也更多小错。任务多的那几周尤其明显。我觉得挺烦的，硬撑不如好好休息。",
               "sampleOk": true,
               "logic": "先答疲倦如何拖累课堂与图书馆学习，再举例错题与犯困，频次与挫败感。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "影响学习题：用上课/图书馆场景扣题，不要改成骑车或公园故事。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "every weekday after lunch",
@@ -22737,10 +22737,10 @@ const P1_DATA = {
               "sampleZh": "累的时候很难集中注意力，上课也会打哈欠。睡得差时晚上复习容易忘细节。课排得满的学期常有这种情况。学后去公园走走略好一点，但睡眠还是最关键。",
               "sampleOk": true,
               "logic": "疲倦让效率下降，再写傍晚散步如何帮恢复一点清醒，频次感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "公园散步是恢复手段的侧面提及，答题轴仍是疲倦对学习的影响。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -23052,10 +23052,10 @@ const P1_DATA = {
               "sampleZh": "夏天午后在公园玩太久会特别累。走回家还得写作业，基本不午睡。小学考前那段日子经常如此。又开心又困，早早睡着也觉得值。",
               "sampleOk": true,
               "logic": "童年累因：疯玩后仍要写作业、走很远回家，频次感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "公园疯跑玩累≠公园题跑偏，这里是童年为何疲倦。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -23150,10 +23150,10 @@ const P1_DATA = {
               "sampleZh": "体育课和运动会集训常常把我练累。教练让我们在公园跑道跑到腿酸，回家还得背沉书包。一周大概两次，比赛前更密集。虽然很累但也有成就感，晚上睡得特别香。",
               "sampleOk": true,
               "logic": "童年运动量大、体育课后腿酸仍是疲倦原因，频次感受。",
-              "material": "散步慢跑运动：PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "material": "散步慢跑运动",
               "kitHint": "体育课、社团练跑导致累，合理扣题。",
               "kitNameZh": "散步慢跑运动",
-              "kitSummary": "PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "kitSummary": "",
               "kitSlice": [
                 "go for a walk",
                 "twice a week after class",
@@ -23236,7 +23236,7 @@ const P1_DATA = {
           "heatRank": 29,
           "tip": "【新增·热度#29·近6824人】是否常累+久坐学习原因+傍晚散步稍解乏，频次感受。",
           "logic": "是否常累+久坐学习原因+傍晚散步稍解乏，频次感受。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "Fairly often",
@@ -23326,7 +23326,7 @@ const P1_DATA = {
             "light_sports_walk"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "散步是轻恢复举例，主题仍是疲倦频率。",
           "kitSlice": [
             "a nearby park",
@@ -23366,10 +23366,10 @@ const P1_DATA = {
               "sampleZh": "还挺常，尤其一整天坐着学习的时候。睡得差就更明显，傍晚公园走走能缓一缓。忙的学期一周有好几个晚上会这样。老实说，有时仍觉得透支，也知道该早点睡。",
               "sampleOk": true,
               "logic": "是否常累+久坐学习原因+傍晚散步稍解乏，频次感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "散步是轻恢复举例，主题仍是疲倦频率。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -23464,10 +23464,10 @@ const P1_DATA = {
               "sampleZh": "有时会——好几天不运动会觉得发沉。有意思的是，跑猛了再加上没睡好，第二天也会累。考试压力大的几周两种情况的更多。保持慢跑习惯有帮助，但也要听身体信号。",
               "sampleOk": true,
               "logic": "常累因缺少运动或运动过度；慢跑调节；频次感受。",
-              "material": "散步慢跑运动：PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "material": "散步慢跑运动",
               "kitHint": "疲倦与运动量的关系，仍答「是否常累」。",
               "kitNameZh": "散步慢跑运动",
-              "kitSummary": "PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "kitSummary": "",
               "kitSlice": [
                 "go for a walk",
                 "twice a week after class",
@@ -23550,7 +23550,7 @@ const P1_DATA = {
           "heatRank": 30,
           "tip": "【沿用·热度#30·近5639人】先答具体的人，再举看喜剧、聚会的细节，补周末频率与温暖感受。",
           "logic": "先答具体的人，再举看喜剧、聚会的细节，补周末频率与温暖感受。",
-          "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+          "material": "看喜剧和朋友玩",
           "words": {
             "正面回答": [
               "My roommate",
@@ -23641,7 +23641,7 @@ const P1_DATA = {
             "douyin_scroll_habit"
           ],
           "kitNameZh": "看喜剧和朋友玩",
-          "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+          "kitSummary": "",
           "kitHint": "喜剧片/聚会是这位朋友逗笑你的方式；主角仍是这个人。",
           "kitSlice": [
             "watch comedies",
@@ -23682,10 +23682,10 @@ const P1_DATA = {
               "sampleZh": "我室友是我认识里最搞笑的人。他和朋友看轻松喜剧，还把宿舍小事讲得好笑。周末一起出去吃饭时常常如此。我觉得忙一周后，这种幽默温暖又好接受。",
               "sampleOk": true,
               "logic": "先答具体的人，再举看喜剧、聚会的细节，补周末频率与温暖感受。",
-              "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+              "material": "看喜剧和朋友玩",
               "kitHint": "喜剧片/聚会是这位朋友逗笑你的方式；主角仍是这个人。",
               "kitNameZh": "看喜剧和朋友玩",
-              "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+              "kitSummary": "",
               "kitSlice": [
                 "watch comedies",
                 "most weekends in the dorm",
@@ -23781,10 +23781,10 @@ const P1_DATA = {
               "sampleZh": "我宿舍室友是我认识里最搞笑的人。他会收藏轻松的抖音片段，学习后在宿舍讲短笑话逗大家笑。多数晚上睡前都会这样。我觉得大家在累的时候，他的幽默很解压。",
               "sampleOk": true,
               "logic": "先点名认识的人，再说明他如何用短视频逗笑你，补上频率与解压感受。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "本题必须答「人」：抖音只是他分享好笑片段的方式，不是把抖音说成最搞笑。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -23867,7 +23867,7 @@ const P1_DATA = {
           "heatRank": 30,
           "tip": "【沿用·热度#30·近5639人】先说童年易被逗笑的事，再举和家人看喜剧或朋友打闹，补频率与快乐回忆。",
           "logic": "先说童年易被逗笑的事，再举和家人看喜剧或朋友打闹，补频率与快乐回忆。",
-          "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+          "material": "看喜剧和朋友玩",
           "words": {
             "正面回答": [
               "Family comedies",
@@ -23958,7 +23958,7 @@ const P1_DATA = {
             "douyin_scroll_habit"
           ],
           "kitNameZh": "看喜剧和朋友玩",
-          "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+          "kitSummary": "",
           "kitHint": "素材=喜剧片/聚会回忆版：童年看轻松喜剧、家人朋友一起笑。",
           "kitSlice": [
             "watch comedies",
@@ -23999,10 +23999,10 @@ const P1_DATA = {
               "sampleZh": "小时候晚饭后全家看轻松喜剧时我最爱笑。假期和表兄妹聚会时，他们也会讲好笑的小事。学校放假在家时挺常见。我觉得那些回忆很暖，现在想起来还会笑。",
               "sampleOk": true,
               "logic": "先说童年易被逗笑的事，再举和家人看喜剧或朋友打闹，补频率与快乐回忆。",
-              "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+              "material": "看喜剧和朋友玩",
               "kitHint": "素材=喜剧片/聚会回忆版：童年看轻松喜剧、家人朋友一起笑。",
               "kitNameZh": "看喜剧和朋友玩",
-              "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+              "kitSummary": "",
               "kitSlice": [
                 "watch comedies",
                 "most weekends in the dorm",
@@ -24098,10 +24098,10 @@ const P1_DATA = {
               "sampleZh": "小时候我笑简单动画片和同学在操场上的傻笑话。写完作业看电视里短搞笑片段，能开心一整晚。放学后和周末挺常见。现在想起来那种笑很真实、好记。",
               "sampleOk": true,
               "logic": "先点童年笑源，再举动画片/同学笑话（非抖音童年硬套），补当时频率与诚实感受。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "童年题用校园/卡通；成年刷抖音的梗别当成小时候的主线。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -24184,7 +24184,7 @@ const P1_DATA = {
           "heatRank": 30,
           "tip": "【沿用·热度#30·近5639人】先诚实说水平，再说明更爱听/看喜剧而非正式讲段子，补朋友场合与轻松影响。",
           "logic": "先诚实说水平，再说明更爱听/看喜剧而非正式讲段子，补朋友场合与轻松影响。",
-          "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+          "material": "看喜剧和朋友玩",
           "words": {
             "正面回答": [
               "Not really",
@@ -24275,7 +24275,7 @@ const P1_DATA = {
             "douyin_scroll_habit"
           ],
           "kitNameZh": "看喜剧和朋友玩",
-          "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+          "kitSummary": "",
           "kitHint": "「不擅长讲笑话」合法；重点在和朋友看喜剧、自然幽默。",
           "kitSlice": [
             "watch comedies",
@@ -24316,10 +24316,10 @@ const P1_DATA = {
               "sampleZh": "不太行——我不太会讲那种完整段子。我更擅长和朋友看轻松喜剧，或在宿舍聊好笑的小事。周末或考完试需要放松时常见。老实说，我觉得这种幽默更自然，也让我放松。",
               "sampleOk": true,
               "logic": "先诚实说水平，再说明更爱听/看喜剧而非正式讲段子，补朋友场合与轻松影响。",
-              "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+              "material": "看喜剧和朋友玩",
               "kitHint": "「不擅长讲笑话」合法；重点在和朋友看喜剧、自然幽默。",
               "kitNameZh": "看喜剧和朋友玩",
-              "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+              "kitSummary": "",
               "kitSlice": [
                 "watch comedies",
                 "most weekends in the dorm",
@@ -24415,10 +24415,10 @@ const P1_DATA = {
               "sampleZh": "不太会。我讲不好长笑话，但会把好笑的抖音片段转给室友。学习后十几秒的片段就够活跃气氛。多数晚上睡前在宿舍会这样。我觉得这种快速共享的幽默对咱俩都是简单解压。",
               "sampleOk": true,
               "logic": "先否定或弱化讲笑话能力，再说明会转发好笑短视频逗朋友，补晚上频率与气氛影响。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "讲笑话弱项时，可用分享搞笑短视频带动宿舍气氛。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "rarely",
@@ -24501,7 +24501,7 @@ const P1_DATA = {
           "heatRank": 31,
           "tip": "【万年·热度#31·近4454人】先直接报名字与省份/区域，再轻轻带到老城小吃街作地标，补回去频率与亲切感受。",
           "logic": "先直接报名字与省份/区域，再轻轻带到老城小吃街作地标，补回去频率与亲切感受。",
-          "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+          "material": "家乡本地小吃记忆与情感。",
           "words": {
             "正面回答": [
               "a medium-sized city",
@@ -24592,7 +24592,7 @@ const P1_DATA = {
             "family_car_passenger"
           ],
           "kitNameZh": "家乡本地小吃",
-          "kitSummary": "PDF：street food / local food；记忆与情感。",
+          "kitSummary": "记忆与情感。",
           "kitHint": "地点必须在前：城镇名+方位；小吃只是举例地标，不能整段只聊吃的。",
           "kitSlice": [
             "local street food",
@@ -24632,10 +24632,10 @@ const P1_DATA = {
               "sampleZh": "家乡是江苏一座中等城市，在华东。靠着河边，有条大家都熟悉的老早茶街，离我上大学的城市不算远。一年大概回去两三次，逢长假期。总是很亲切，人也放松。",
               "sampleOk": true,
               "logic": "先直接报名字与省份/区域，再轻轻带到老城小吃街作地标，补回去频率与亲切感受。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "地点必须在前：城镇名+方位；小吃只是举例地标，不能整段只聊吃的。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -24730,10 +24730,10 @@ const P1_DATA = {
               "sampleZh": "家乡是大学所在城市西南方向的一座县城，开车大约三小时，高铁一个半小时左右。假期爸妈常开车带我去附近水乡走亲戚。每个长假期基本坐车回，票紧时就坐火车。很安宁，离家人近，路上也挺多回忆。",
               "sampleOk": true,
               "logic": "先答家乡在哪个市/县与大概方向，再举例爸妈开车去周边古镇作地理补充，补假期探望频率。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "汽车出行作「周边地名」补充，主答仍是 hometown 位置。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -24816,7 +24816,7 @@ const P1_DATA = {
           "heatRank": 31,
           "tip": "【万年·热度#31·近4454人】先直接说最有名的（如小吃/早茶），再举具体店舖例子，补游客或当地人频率与自豪感受。",
           "logic": "先直接说最有名的（如小吃/早茶），再举具体店舖例子，补游客或当地人频率与自豪感受。",
-          "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+          "material": "家乡本地小吃记忆与情感。",
           "words": {
             "正面回答": [
               "local street food",
@@ -24906,7 +24906,7 @@ const P1_DATA = {
             "canteen_and_takeaways"
           ],
           "kitNameZh": "家乡本地小吃",
-          "kitSummary": "PDF：street food / local food；记忆与情感。",
+          "kitSummary": "记忆与情感。",
           "kitHint": "本地小吃是主素材：最出名可直接答 food。",
           "kitSlice": [
             "local street food",
@@ -24946,10 +24946,10 @@ const P1_DATA = {
               "sampleZh": "家乡最有名的是街头小吃，尤其那碗米粉汤。老早点街上周日一早要排队，游客也爱拍热气腾腾的照片。本地人几乎天天吃；我每次回去必吃。我为这味道自豪，觉得像我们的名片。",
               "sampleOk": true,
               "logic": "先直接说最有名的（如小吃/早茶），再举具体店舖例子，补游客或当地人频率与自豪感受。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "本地小吃是主素材：最出名可直接答 food。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -25044,10 +25044,10 @@ const P1_DATA = {
               "sampleZh": "家乡最有名的是便宜好吃的：热闹的夜市，还有大家还在聊的高中食堂。晚上九点后人打电话叫外卖，周末街上到处是小吃香味。每周末晚上都挤，过节更挤。很有人情味，味道也让人忘不了。",
               "sampleOk": true,
               "logic": "先答出名的是平价美食与夜市，再对比学校食堂与街边小摊，补周末或晚间热闹频率。",
-              "material": "食堂与外卖：PDF食：breakfast / the school canteen / takeaways / street food。",
+              "material": "食堂与外卖",
               "kitHint": "食堂外卖套装：家乡以「吃得实惠热闹」闻名。",
               "kitNameZh": "食堂与外卖",
-              "kitSummary": "PDF食：breakfast / the school canteen / takeaways / street food。",
+              "kitSummary": "",
               "kitSlice": [
                 "the school canteen",
                 "every weekday after classes",
@@ -25130,7 +25130,7 @@ const P1_DATA = {
           "heatRank": 32,
           "tip": "【新增·热度#32·近3269人】先答上次时间，再写买什么、和谁；频次式补充；感受。",
           "logic": "先答上次时间，再写买什么、和谁；频次式补充；感受。",
-          "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+          "material": "商超与街市",
           "words": {
             "正面回答": [
               "Last weekend",
@@ -25221,7 +25221,7 @@ const P1_DATA = {
             "fruit_groceries"
           ],
           "kitNameZh": "商超与街市",
-          "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+          "kitSummary": "",
           "kitHint": "街市最近一次：扫码买早餐或小零食。",
           "kitSlice": [
             "shopping malls",
@@ -25261,10 +25261,10 @@ const P1_DATA = {
               "sampleZh": "上次是上周六早上，和妈妈去小区门口早市。买了煎饼当早餐和几个橙子，我手机扫码付的。不是每周都去，大节前有时去。我觉得挺热闹，适合短逛，不适合大宗采购。",
               "sampleOk": true,
               "logic": "先答上次时间，再写买什么、和谁；频次式补充；感受。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "街市最近一次：扫码买早餐或小零食。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "most weekends in the evening",
@@ -25359,10 +25359,10 @@ const P1_DATA = {
               "sampleZh": "寒假回家那次逛了老城夜市。在小时候记得的摊子吃了家乡米粉。每个长假回家大概会有一次。又挤又怀旧，排队也值得。",
               "sampleOk": true,
               "logic": "上次回家乡逛老市场吃小吃；时间地点；感受记忆。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "家乡美食=街市场景，扣「什么时候去过街市」。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -25457,10 +25457,10 @@ const P1_DATA = {
               "sampleZh": "十来天前周日上午，地铁出来顺路去了蔬菜街市。挑了苹果、称了一把青菜，环保袋拎着走。两三周补一次货。生鲜味儿很踏实，出站走几步就到。",
               "sampleOk": true,
               "logic": "上周去菜场买水果最近时间；细节行为；感受实用。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "果蔬街市=最近一次买水果。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -25543,7 +25543,7 @@ const P1_DATA = {
           "heatRank": 32,
           "tip": "【新增·热度#32·近3269人】先答多，再举社区早市、夜市例子，频次观察，感受。",
           "logic": "先答多，再举社区早市、夜市例子，频次观察，感受。",
-          "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+          "material": "商超与街市",
           "words": {
             "正面回答": [
               "Yes, quite many",
@@ -25634,7 +25634,7 @@ const P1_DATA = {
             "fruit_groceries"
           ],
           "kitNameZh": "商超与街市",
-          "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+          "kitSummary": "",
           "kitHint": "国家层面仍有许多街市与夜市。",
           "kitSlice": [
             "shopping malls",
@@ -25674,10 +25674,10 @@ const P1_DATA = {
               "sampleZh": "挺多的，住宅区附近尤其常见。有清晨买菜集，周末夜市更闹。有的城镇天天有，有的固定星期几。是生活一部分，和商场并存没消失。",
               "sampleOk": true,
               "logic": "先答多，再举社区早市、夜市例子，频次观察，感受。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "国家层面仍有许多街市与夜市。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "most weekends in the evening",
@@ -25772,10 +25772,10 @@ const P1_DATA = {
               "sampleZh": "有，老家就有出名的小吃街，像常驻市集。本地人买日用，游客排同款地方菜。晚上一直很旺，假期人更多。有文化自信，嘈杂但味道地道。",
               "sampleOk": true,
               "logic": "家乡小吃街市作为例证说明国内街市多；感受文化。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "家乡美食街=证明街市仍然存在。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -25870,10 +25870,10 @@ const P1_DATA = {
               "sampleZh": "多数城区都有露天菜摊，街市仍然普遍。天亮前货车带着青菜和手写价签来。老街区有的缩小，地铁口也有新集。虽乱但真实，价钱实惠，大家也离不开。",
               "sampleOk": true,
               "logic": "从蔬果露天摊数量说明街市多；对比超市；感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "菜农摊贩=街市数量例证。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -25956,7 +25956,7 @@ const P1_DATA = {
           "heatRank": 32,
           "tip": "【新增·热度#32·近3269人】同 country 题但更具体：城管规范、保留早市夜市；感受。",
           "logic": "同 country 题但更具体：城管规范、保留早市夜市；感受。",
-          "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+          "material": "商超与街市",
           "words": {
             "正面回答": [
               "Yes, still many",
@@ -26047,7 +26047,7 @@ const P1_DATA = {
             "fruit_groceries"
           ],
           "kitNameZh": "商超与街市",
-          "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+          "kitSummary": "",
           "kitHint": "中国街市规范化但仍多。",
           "kitSlice": [
             "shopping malls",
@@ -26087,10 +26087,10 @@ const P1_DATA = {
               "sampleZh": "中国城乡仍有大量街市，只是比过去整齐些。摊位有固定编号，大城市还常见卫生扫码信息。清晨买菜、周末夜宵都撑得住人流。从大城市到县城都还挺热闹。",
               "sampleOk": true,
               "logic": "同 country 题但更具体：城管规范、保留早市夜市；感受。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "中国街市规范化但仍多。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "most weekends in the evening",
@@ -26185,10 +26185,10 @@ const P1_DATA = {
               "sampleZh": "当然有——去过不少城市都有小吃街或早集。老家巷子卖祖传口味的家乡菜，价钱亲民。晚上和假期本地人游客混在一起。为家乡味自豪，也高兴还没贵到吃不起。",
               "sampleOk": true,
               "logic": "以中国家乡小吃街为例肯定数量；政策与烟火气；感受。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "地方小吃街说明中国街市仍多。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -26283,10 +26283,10 @@ const P1_DATA = {
               "sampleZh": "中国街坊十五分钟圈里菜市场很常见。农家车、社区菜点每天服务老人和学生。黎明最忙，过会儿价会有变化。这景象熟悉，养着小摊生计，菜也更新鲜。",
               "sampleOk": true,
               "logic": "中国菜市密度高；便民服务点；感受生计。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "菜市场网点= China 街市多。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -26369,7 +26369,7 @@ const P1_DATA = {
           "heatRank": 33,
           "tip": "【沿用·热度#33·近2084人】先答镜子让空间显大、方便整理仪容，再举自己出门前照镜习惯作类比，补常见场景与理解感受。",
           "logic": "先答镜子让空间显大、方便整理仪容，再举自己出门前照镜习惯作类比，补常见场景与理解感受。",
-          "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+          "material": "出门照镜子",
           "words": {
             "正面回答": [
               "To look bigger",
@@ -26460,7 +26460,7 @@ const P1_DATA = {
             "dressing_mirror_home"
           ],
           "kitNameZh": "出门照镜子",
-          "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+          "kitSummary": "",
           "kitHint": "出门照镜习惯：用「检查仪容」理解商铺镜子，不是只讲穿衣。",
           "kitSlice": [
             "look at myself in the mirror",
@@ -26501,10 +26501,10 @@ const P1_DATA = {
               "sampleZh": "我觉得是用镜子让店面看起来更开阔、更亮。顾客也能快速看看头发或衣服，有点像我每天出门前在门口检查一下。商场和咖啡馆里挺常见的。我能理解，因为大家都想得体一点。",
               "sampleOk": true,
               "logic": "先答镜子让空间显大、方便整理仪容，再举自己出门前照镜习惯作类比，补常见场景与理解感受。",
-              "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+              "material": "出门照镜子",
               "kitHint": "出门照镜习惯：用「检查仪容」理解商铺镜子，不是只讲穿衣。",
               "kitNameZh": "出门照镜子",
-              "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+              "kitSummary": "",
               "kitSlice": [
                 "look at myself in the mirror",
                 "from time to time",
@@ -26686,7 +26686,7 @@ const P1_DATA = {
           "heatRank": 33,
           "tip": "【沿用·热度#33·近2084人】先答青少年时略在意形象，再述出门前快照镜细节，补每天频率与别扭又正常的感受。",
           "logic": "先答青少年时略在意形象，再述出门前快照镜细节，补每天频率与别扭又正常的感受。",
-          "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+          "material": "出门照镜子",
           "words": {
             "正面回答": [
               "A bit self-conscious",
@@ -26776,7 +26776,7 @@ const P1_DATA = {
             "dressing_mirror_home"
           ],
           "kitNameZh": "出门照镜子",
-          "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+          "kitSummary": "",
           "kitHint": "出门照镜：谈青春期对镜子的感觉，落脚在检查外表而非只聊衣服。",
           "kitSlice": [
             "look at myself in the mirror",
@@ -26816,10 +26816,10 @@ const P1_DATA = {
               "sampleZh": "青少年时我对自己的形象有点在意。上学前常在门口镜子前快看一眼，尤其是头发和衣领。多数早上都会，见朋友前也是。有点别扭，但那个年纪挺正常的。",
               "sampleOk": true,
               "logic": "先答青少年时略在意形象，再述出门前快照镜细节，补每天频率与别扭又正常的感受。",
-              "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+              "material": "出门照镜子",
               "kitHint": "出门照镜：谈青春期对镜子的感觉，落脚在检查外表而非只聊衣服。",
               "kitNameZh": "出门照镜子",
-              "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+              "kitSummary": "",
               "kitSlice": [
                 "look at myself in the mirror",
                 "from time to time",
@@ -27000,7 +27000,7 @@ const P1_DATA = {
           "heatRank": 34,
           "tip": "【万年·热度#34·近900人】先直接报城市名与角色（上大学），再举地铁通勤细节，补居住时长与融入感受。",
           "logic": "先直接报城市名与角色（上大学），再举地铁通勤细节，补居住时长与融入感受。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "a large eastern city",
@@ -27090,7 +27090,7 @@ const P1_DATA = {
             "dorm_apartment_life"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "城市+地铁通勤：主答城市名与生活，不跑题到广告。",
           "kitSlice": [
             "the subway",
@@ -27130,10 +27130,10 @@ const P1_DATA = {
               "sampleZh": "我现在住在一座华东大城市，在这里上大学，快两年了。工作日大多坐2号线去学校，穿过早高峰，老城巷弄和高楼混在一起。每天通勤，很快熟悉城市节奏。我觉得热闹也有意思，对学生方便，我也在慢慢适应。",
               "sampleOk": true,
               "logic": "先直接报城市名与角色（上大学），再举地铁通勤细节，补居住时长与融入感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "城市+地铁通勤：主答城市名与生活，不跑题到广告。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -27228,10 +27228,10 @@ const P1_DATA = {
               "sampleZh": "我现在住在一座大学城，为念书搬来，不是家乡。住校内宿舍，一片比较安静的居民区，楼下有食堂。大概两年了，学期里基本都在。忙但方便学习，也在慢慢适应。",
               "sampleOk": true,
               "logic": "先报大学城/现居城市，再写宿舍生活与周边，补住了多久与适应感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "宿舍生活：城市身份=求学城市；不要扯广告屏。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -27314,7 +27314,7 @@ const P1_DATA = {
           "heatRank": 34,
           "tip": "【万年·热度#34·近900人】先明确地铁（+公交补充）最佳，再举线路与换乘例子，补使用频率与省时感受。",
           "logic": "先明确地铁（+公交补充）最佳，再举线路与换乘例子，补使用频率与省时感受。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "the subway",
@@ -27404,7 +27404,7 @@ const P1_DATA = {
             "nearby_park_walk"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "get-around 题优先地铁公交套装，正面答交通方式。",
           "kitSlice": [
             "the subway",
@@ -27444,10 +27444,10 @@ const P1_DATA = {
               "sampleZh": "地铁最好，公交和共享单车补最后一程。平日用2号线和10号线，大雨改公交。每天去学校，周末进城也这样。我觉得很方便，学生便宜，时间也好估。",
               "sampleOk": true,
               "logic": "先明确地铁（+公交补充）最佳，再举线路与换乘例子，补使用频率与省时感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "get-around 题优先地铁公交套装，正面答交通方式。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -27542,10 +27542,10 @@ const P1_DATA = {
               "sampleZh": "短途我走路，远一点就坐地铁。宿舍附近公园和小店步行就到，进城坐2号线。多数晚上走路，上学日每天地铁。省钱，也活动一下，还能避开堵车。",
               "sampleOk": true,
               "logic": "先答短途走路/骑共享，长途仍靠地铁；举例公园周边，频次与感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "第二套：短距离步行+地铁组合，不讲广告。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -27628,7 +27628,7 @@ const P1_DATA = {
           "heatRank": 34,
           "tip": "【万年·热度#34·近900人】先点目的地（老城/江景/校园），再说地铁怎么去，补一日游安排与好客感受。",
           "logic": "先点目的地（老城/江景/校园），再说地铁怎么去，补一日游安排与好客感受。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "old town by the river",
@@ -27718,7 +27718,7 @@ const P1_DATA = {
             "nearby_park_walk"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "带朋友游城：地铁串联景点。",
           "kitSlice": [
             "the subway",
@@ -27758,10 +27758,10 @@ const P1_DATA = {
               "sampleZh": "我会带去江边老城——地铁加走一段，夜市吃点小吃。下午可逛学校片区，晚上看灯光。一日游就能走完，每个朋友来都能照用。有城市味道，也好玩，公交好安排。",
               "sampleOk": true,
               "logic": "先点目的地（老城/江景/校园），再说地铁怎么去，补一日游安排与好客感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "带朋友游城：地铁串联景点。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -27856,10 +27856,10 @@ const P1_DATA = {
               "sampleZh": "我会带他们去江边公园，沿树荫步道走走。地铁出来大概十分钟，附近也有便宜小吃。半日够逛，天气好还能看日落。轻松好聊天，我也挺愿意当向导。",
               "sampleOk": true,
               "logic": "先推荐公园与江边步道，再说轻松好逛，补一天安排与好客感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "带朋友：公园绿地与步道，不扯广告。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -27954,7 +27954,7 @@ const P1_DATA = {
           "heatRank": 1,
           "tip": "【万年·热度#1·近40000人】①正面：最喜欢图书馆安静看书 ②原因：比宿舍安静 ③频次：一周两次 ④感受：平静。",
           "logic": "①正面：最喜欢图书馆安静看书 ②原因：比宿舍安静 ③频次：一周两次 ④感受：平静。",
-          "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+          "material": "上课与图书馆",
           "words": {
             "正面回答": [
               "Quiet library time",
@@ -28044,7 +28044,7 @@ const P1_DATA = {
             "business_major_path"
           ],
           "kitNameZh": "上课与图书馆",
-          "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+          "kitSummary": "",
           "kitHint": "先答喜欢什么；图书馆是场景。",
           "kitSlice": [
             "go to classes",
@@ -28084,10 +28084,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢在图书馆安静待着。比宿舍安静，更容易专心。大概一周两次，考前会更多。我觉得平静，待在那儿更开心。",
               "sampleOk": true,
               "logic": "①正面：最喜欢图书馆安静看书 ②原因：比宿舍安静 ③频次：一周两次 ④感受：平静。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "先答喜欢什么；图书馆是场景。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "every weekday after lunch",
@@ -28268,7 +28268,7 @@ const P1_DATA = {
           "heatRank": 1,
           "tip": "【万年·热度#1·近40000人】①正面：早上上课下午图书馆 ②时间：午饭后去 ③频次：多数工作日 ④感受：忙但还行。",
           "logic": "①正面：早上上课下午图书馆 ②时间：午饭后去 ③频次：多数工作日 ④感受：忙但还行。",
-          "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+          "material": "上课与图书馆",
           "words": {
             "正面回答": [
               "Morning classes",
@@ -28358,7 +28358,7 @@ const P1_DATA = {
             "business_major_path"
           ],
           "kitNameZh": "上课与图书馆",
-          "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+          "kitSummary": "",
           "kitHint": "先描一天；图书馆是一环。",
           "kitSlice": [
             "go to classes",
@@ -28398,10 +28398,10 @@ const P1_DATA = {
               "sampleZh": "典型上学日是早上上课、下午去图书馆。午饭后过去，常常待到九点左右。多数工作日这样，周五短一点。忙，有点累，但还行。",
               "sampleOk": true,
               "logic": "①正面：早上上课下午图书馆 ②时间：午饭后去 ③频次：多数工作日 ④感受：忙但还行。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "先描一天；图书馆是一环。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "every weekday after lunch",
@@ -29516,7 +29516,7 @@ const P1_DATA = {
           "heatRank": 3,
           "tip": "【沿用·热度#3·近37630人】先答最爱的学习搜索站，再说明查资料效率，补工作日频率与信赖感受。",
           "logic": "先答最爱的学习搜索站，再说明查资料效率，补工作日频率与信赖感受。",
-          "material": "查资料网站：PDF学习+网站：search / study resources。",
+          "material": "查资料网站",
           "words": {
             "正面回答": [
               "The library portal",
@@ -29607,7 +29607,7 @@ const P1_DATA = {
             "phone_xiaohongshu_wechat"
           ],
           "kitNameZh": "查资料网站",
-          "kitSummary": "PDF学习+网站：search / study resources。",
+          "kitSummary": "",
           "kitHint": "最爱=学习/搜索站，与社交站明显不同。",
           "kitSlice": [
             "study websites",
@@ -29648,10 +29648,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢的是图书馆门户，可信学习链接都集中在一处。写论文找不到期刊 PDF 时老师推荐的。工作日常用，复习周尤其依赖。我觉得效率高，也比乱开社交信息流分心少。",
               "sampleOk": true,
               "logic": "先答最爱的学习搜索站，再说明查资料效率，补工作日频率与信赖感受。",
-              "material": "查资料网站：PDF学习+网站：search / study resources。",
+              "material": "查资料网站",
               "kitHint": "最爱=学习/搜索站，与社交站明显不同。",
               "kitNameZh": "查资料网站",
-              "kitSummary": "PDF学习+网站：search / study resources。",
+              "kitSummary": "",
               "kitSlice": [
                 "study websites",
                 "every weekday before assignments",
@@ -29747,10 +29747,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢的网站大概是小红书，生活方式信息扫一眼就有。上大学后常用它比对咖啡馆、看别人怎么整理笔记。一周打开几次，出门前或安静晚上。挺有用也实用，但我还是会看时间别刷太久。",
               "sampleOk": true,
               "logic": "先点名最爱网站及原因，再说明浏览生活方式内容，补频率与放松感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "社交向最爱站：小红书类生活方式+购物参考，不是只说微信聊天。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -29833,7 +29833,7 @@ const P1_DATA = {
           "heatRank": 3,
           "tip": "【沿用·热度#3·近37630人】先答也许想建学习笔记站，再说明整理资料动机，补未来计划感受。",
           "logic": "先答也许想建学习笔记站，再说明整理资料动机，补未来计划感受。",
-          "material": "查资料网站：PDF学习+网站：search / study resources。",
+          "material": "查资料网站",
           "words": {
             "正面回答": [
               "Maybe a study site",
@@ -29924,7 +29924,7 @@ const P1_DATA = {
             "phone_xiaohongshu_wechat"
           ],
           "kitNameZh": "查资料网站",
-          "kitSummary": "PDF学习+网站：search / study resources。",
+          "kitSummary": "",
           "kitHint": "学习套装：个人知识库/作品集网站，与社交不同。",
           "kitSlice": [
             "study websites",
@@ -29965,10 +29965,10 @@ const P1_DATA = {
               "sampleZh": "也许以后想要个小站整理学习笔记和项目。实习申请可能用得上，但认真搭建现在没时间。每个大项目结束后会想一下，可能毕业那年再弄。当作品集挺有用，但还是费时。",
               "sampleOk": true,
               "logic": "先答也许想建学习笔记站，再说明整理资料动机，补未来计划感受。",
-              "material": "查资料网站：PDF学习+网站：search / study resources。",
+              "material": "查资料网站",
               "kitHint": "学习套装：个人知识库/作品集网站，与社交不同。",
               "kitNameZh": "查资料网站",
-              "kitSummary": "PDF学习+网站：search / study resources。",
+              "kitSummary": "",
               "kitSlice": [
                 "study websites",
                 "every weekday before assignments",
@@ -30064,10 +30064,10 @@ const P1_DATA = {
               "sampleZh": "不着急——学业忙，想让人看见时在小红书发一点就够了。自己建站得维护设计、服务器，旅个小游也要更新。毕业以后若有爱好也许会开简单博客。眼下我觉得平台更省事，虽然广告多些。",
               "sampleOk": true,
               "logic": "先表态兴趣一般或想建生活记录站，再说明已有社交账号够用，补时间与维护感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "社交素材：可能更想用小红书等平台而非独立建站。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -30464,7 +30464,7 @@ const P1_DATA = {
           "heatRank": 6,
           "tip": "【沿用·热度#6·近34075人】先正面答喜不喜欢，再讲 KTV 与朋友原因，补频率与快乐感受。",
           "logic": "先正面答喜不喜欢，再讲 KTV 与朋友原因，补频率与快乐感受。",
-          "material": "唱歌KTV：PDF：sing a song；童年儿歌到KTV。",
+          "material": "唱歌KTV童年儿歌到KTV。",
           "words": {
             "正面回答": [
               "Yes, I do",
@@ -30553,7 +30553,7 @@ const P1_DATA = {
             "school_choir_songs"
           ],
           "kitNameZh": "唱歌KTV",
-          "kitSummary": "PDF：sing a song；童年儿歌到KTV。",
+          "kitSummary": "童年儿歌到KTV。",
           "kitHint": "喜欢的是「唱」和社交氛围，不是炫技。",
           "kitSlice": [
             "sing a song",
@@ -30592,10 +30592,10 @@ const P1_DATA = {
               "sampleZh": "喜欢，尤其和朋友在 KTV——唱得一般但好玩。高中同学常周末聚会后就更爱去了。大部分周末会唱，考完试想放松时也会。开心，大家总能笑成一团。",
               "sampleOk": true,
               "logic": "先正面答喜不喜欢，再讲 KTV 与朋友原因，补频率与快乐感受。",
-              "material": "唱歌KTV：PDF：sing a song；童年儿歌到KTV。",
+              "material": "唱歌KTV童年儿歌到KTV。",
               "kitHint": "喜欢的是「唱」和社交氛围，不是炫技。",
               "kitNameZh": "唱歌KTV",
-              "kitSummary": "PDF：sing a song；童年儿歌到KTV。",
+              "kitSummary": "童年儿歌到KTV。",
               "kitSlice": [
                 "sing a song",
                 "most weekends with friends",
@@ -31816,7 +31816,7 @@ const P1_DATA = {
           "heatRank": 9,
           "tip": "【新增·热度#9·近30521人】先答纸类先整理再送回收，塑料瓶冲洗后归类，说固定习惯与方便感受。",
           "logic": "先答纸类先整理再送回收，塑料瓶冲洗后归类，说固定习惯与方便感受。",
-          "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+          "material": "手写纸质笔记",
           "words": {
             "正面回答": [
               "Sort first",
@@ -31905,7 +31905,7 @@ const P1_DATA = {
             "recycle_bins_floor"
           ],
           "kitNameZh": "手写纸质笔记",
-          "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+          "kitSummary": "",
           "kitHint": "纸塑回收步骤：先答怎么回收，再写具体动作。",
           "kitSlice": [
             "handwritten notes",
@@ -31944,10 +31944,10 @@ const P1_DATA = {
               "sampleZh": "纸和塑料我会先分好类再回收。讲义和纸盒压扁，奶茶瓶冲一下再进塑料那边。一般一周两次，下楼丢垃圾前做。熟了很快，房间也干净。",
               "sampleOk": true,
               "logic": "先答纸类先整理再送回收，塑料瓶冲洗后归类，说固定习惯与方便感受。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "纸塑回收步骤：先答怎么回收，再写具体动作。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "every weekday in class",
@@ -32128,7 +32128,7 @@ const P1_DATA = {
           "heatRank": 11,
           "tip": "【万年·热度#11·近28151人】先点名最喜欢的房间/角落，再讲原因与常用时间，补频率与放松感受。",
           "logic": "先点名最喜欢的房间/角落，再讲原因与常用时间，补频率与放松感受。",
-          "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+          "material": "宿舍租房生活",
           "words": {
             "正面回答": [
               "the desk corner",
@@ -32219,7 +32219,7 @@ const P1_DATA = {
             "parents_tidy_home"
           ],
           "kitNameZh": "宿舍租房生活",
-          "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+          "kitSummary": "",
           "kitHint": "必须答具体房间：书桌角、阳台等，不能把「整栋宿舍」当房间名。",
           "kitSlice": [
             "campus dorms",
@@ -32259,10 +32259,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢窗边的书桌角，在宿舍里算我的小天地。傍晚课后光线适合看书，能有点自己的时间。不出去的话大多数晚上都在那儿。松弛舒服，也能缓一缓。",
               "sampleOk": true,
               "logic": "先点名最喜欢的房间/角落，再讲原因与常用时间，补频率与放松感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "必须答具体房间：书桌角、阳台等，不能把「整栋宿舍」当房间名。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -32456,7 +32456,7 @@ const P1_DATA = {
               "sampleOk": true,
               "logic": "先说童年家里最喜欢的房间（如客厅/自己卧室），再讲妈妈收拾得干干净净的原因，补周末与温馨感受。",
               "material": "父母整理房间：童年父母整理；整洁题第二套。",
-              "kitHint": " childhood 家的具体房间；整洁父母素材可作背景，房间名仍要清楚。",
+              "kitHint": "childhood 家的具体房间；整洁父母素材可作背景，房间名仍要清楚。",
               "kitNameZh": "父母整理房间",
               "kitSummary": "童年父母整理；整洁题第二套。",
               "kitSlice": [
@@ -32541,7 +32541,7 @@ const P1_DATA = {
           "heatRank": 11,
           "tip": "【万年·热度#11·近28151人】先描述理想住所类型与位置，再讲安静、近地铁等原因，补毕业后设想与期待感受。",
           "logic": "先描述理想住所类型与位置，再讲安静、近地铁等原因，补毕业后设想与期待感受。",
-          "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+          "material": "宿舍租房生活",
           "words": {
             "正面回答": [
               "a small rented flat",
@@ -32631,7 +32631,7 @@ const P1_DATA = {
             "parents_tidy_home"
           ],
           "kitNameZh": "宿舍租房生活",
-          "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+          "kitSummary": "",
           "kitHint": "未来家：租房/小公寓近地铁，从 dorm 生活自然延伸。",
           "kitSlice": [
             "campus dorms",
@@ -32671,10 +32671,10 @@ const P1_DATA = {
               "sampleZh": "希望以后租一间离地铁近的小公寓，在安静的居民区。毕业后通勤很重要，也想比宿舍宽敞一点。大概几年后工作时会考虑。那样会更独立、实用也舒服。",
               "sampleOk": true,
               "logic": "先描述理想住所类型与位置，再讲安静、近地铁等原因，补毕业后设想与期待感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "未来家：租房/小公寓近地铁，从 dorm 生活自然延伸。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -32855,7 +32855,7 @@ const P1_DATA = {
           "heatRank": 12,
           "tip": "【新增·热度#12·近26966人】喜好：最爱水果名，原因口感营养，频次，感受。",
           "logic": "喜好：最爱水果名，原因口感营养，频次，感受。",
-          "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+          "material": "水果生鲜水果维生素。",
           "words": {
             "正面回答": [
               "Apples",
@@ -32945,7 +32945,7 @@ const P1_DATA = {
             "mall_street_market"
           ],
           "kitNameZh": "水果生鲜",
-          "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+          "kitSummary": "水果维生素。",
           "kitHint": "苹果香蕉等超市常买水果。",
           "kitSlice": [
             "fresh fruit",
@@ -32985,10 +32985,10 @@ const P1_DATA = {
               "sampleZh": "我最爱苹果，清甜爽脆，课后吃也不腻。要运动前香蕉也算第二爱。校园店里几乎天天或每周都会买。便宜省心，当零食也吃不厌。",
               "sampleOk": true,
               "logic": "喜好：最爱水果名，原因口感营养，频次，感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "苹果香蕉等超市常买水果。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -33083,10 +33083,10 @@ const P1_DATA = {
               "sampleZh": "最爱看季节——初夏街市的荔枝最难取代。摊上熟了就香气很足，爸妈以前成袋买。只在当季周日去街市买。多汁，排队也值得，还有童年记忆。",
               "sampleOk": true,
               "logic": "最爱市集时令水果，原因新鲜，频次，感受。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "街市荔枝、草莓等时令。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "most weekends in the evening",
@@ -33169,7 +33169,7 @@ const P1_DATA = {
           "heatRank": 12,
           "tip": "【新增·热度#12·近26966人】是否喜欢蔬菜，原因健康炒菜，频次，感受。",
           "logic": "是否喜欢蔬菜，原因健康炒菜，频次，感受。",
-          "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+          "material": "水果生鲜水果维生素。",
           "words": {
             "正面回答": [
               "Yes, more than before",
@@ -33259,7 +33259,7 @@ const P1_DATA = {
             "canteen_and_takeaways"
           ],
           "kitNameZh": "水果生鲜",
-          "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+          "kitSummary": "水果维生素。",
           "kitHint": "在家清淡炒蔬菜。",
           "kitSlice": [
             "fresh fruit",
@@ -33299,10 +33299,10 @@ const P1_DATA = {
               "sampleZh": "喜欢，比小时候接受度高，尤其清炒青菜。配米饭也健康，比光吃肉好。宿舍做饭时多数晚餐会有。苦的还不行，但总体上挺实在也有益。",
               "sampleOk": true,
               "logic": "是否喜欢蔬菜，原因健康炒菜，频次，感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "在家清淡炒蔬菜。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -33397,10 +33397,10 @@ const P1_DATA = {
               "sampleZh": "我喜欢食堂套餐里的蔬菜——清蒸青菜配豆腐，不要厚芡。比天天点油腻外卖便宜也清爽。工作日午饭大多和同学排队吃。卖相普通，但荤素均衡又省钱。",
               "sampleOk": true,
               "logic": "喜欢食堂青菜盒饭里的蔬菜，不是只吃外卖。",
-              "material": "食堂与外卖：PDF食：breakfast / the school canteen / takeaways / street food。",
+              "material": "食堂与外卖",
               "kitHint": "食堂荤素窗口、少油蔬菜。",
               "kitNameZh": "食堂与外卖",
-              "kitSummary": "PDF食：breakfast / the school canteen / takeaways / street food。",
+              "kitSummary": "",
               "kitSlice": [
                 "the school canteen",
                 "every weekday after classes",
@@ -33483,7 +33483,7 @@ const P1_DATA = {
           "heatRank": 14,
           "tip": "【沿用·热度#14·近24596人】喜好类：先说喜欢在公园散步听鸟声，原因、频次、感受。",
           "logic": "喜好类：先说喜欢在公园散步听鸟声，原因、频次、感受。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "Take a walk",
@@ -33574,7 +33574,7 @@ const P1_DATA = {
             "light_sports_walk"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "现行习惯：傍晚散步解压。",
           "kitSlice": [
             "a nearby park",
@@ -33614,10 +33614,10 @@ const P1_DATA = {
               "sampleZh": "下课后我喜欢在公园里慢走，听听鸟叫。安静、不用门票，离宿舍也近。多数晚上会去，周日有时待久一点。我觉得很平静，能让我把脑子清空一下。",
               "sampleOk": true,
               "logic": "喜好类：先说喜欢在公园散步听鸟声，原因、频次、感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "现行习惯：傍晚散步解压。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -33810,10 +33810,10 @@ const P1_DATA = {
               "sampleZh": "我喜欢在公园空地上慢跑和做拉伸。课上坐久了腿发僵，公园又近又不用花钱。一周两三天，多在晚饭前去。人会精神些，脑子也更清醒。",
               "sampleOk": true,
               "logic": "先说喜欢慢跑或拉伸，再写原因时间和频次感受。",
-              "material": "散步慢跑运动：PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "material": "散步慢跑运动",
               "kitHint": "园内运动：慢跑、拉伸、简单体能。",
               "kitNameZh": "散步慢跑运动",
-              "kitSummary": "PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "kitSummary": "",
               "kitSlice": [
                 "go for a walk",
                 "twice a week after class",
@@ -33896,7 +33896,7 @@ const P1_DATA = {
           "heatRank": 14,
           "tip": "【沿用·热度#14·近24596人】喜好童年公园：喜欢、原因有朋友和草地、频次、美好回忆。",
           "logic": "喜好童年公园：喜欢、原因有朋友和草地、频次、美好回忆。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "Yes, really",
@@ -33986,7 +33986,7 @@ const P1_DATA = {
             "yellow_bike_gift"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "步行逛公园童年喜好，黄车不抢戏。",
           "kitSlice": [
             "a nearby park",
@@ -34026,10 +34026,10 @@ const P1_DATA = {
               "sampleZh": "喜欢，小时候很喜欢去公园。有大草地能跑，爸妈有时放学后会陪我走走。周末经常去。回忆很暖，现在我也仍爱去公园。",
               "sampleOk": true,
               "logic": "喜好童年公园：喜欢、原因有朋友和草地、频次、美好回忆。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "步行逛公园童年喜好，黄车不抢戏。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -34210,7 +34210,7 @@ const P1_DATA = {
           "heatRank": 15,
           "tip": "【沿用·热度#15·近23412人】先答喜欢的类型（休闲舒适），再讲 T 恤外套原因，补穿着频率与感受。",
           "logic": "先答喜欢的类型（休闲舒适），再讲 T 恤外套原因，补穿着频率与感受。",
-          "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "material": "T恤外套穿搭出门 get dressed。",
           "words": {
             "正面回答": [
               "Casual clothes",
@@ -34299,7 +34299,7 @@ const P1_DATA = {
             "campus_sweatshirt"
           ],
           "kitNameZh": "T恤外套穿搭",
-          "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "kitSummary": "出门 get dressed。",
           "kitHint": "喜好紧扣 casual campus。",
           "kitSlice": [
             "a simple t-shirt",
@@ -34338,10 +34338,10 @@ const P1_DATA = {
               "sampleZh": "喜欢休闲的——简单 T 恤，冷天加外套或卫衣。校园走路多，舒适和能叠穿比名牌重要。工作日几乎天天这样穿。宽松舒服，上课也够得体。",
               "sampleOk": true,
               "logic": "先答喜欢的类型（休闲舒适），再讲 T 恤外套原因，补穿着频率与感受。",
-              "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "material": "T恤外套穿搭出门 get dressed。",
               "kitHint": "喜好紧扣 casual campus。",
               "kitNameZh": "T恤外套穿搭",
-              "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "kitSummary": "出门 get dressed。",
               "kitSlice": [
                 "a simple t-shirt",
                 "every day",
@@ -34435,10 +34435,10 @@ const P1_DATA = {
               "sampleZh": "喜欢卫衣之类宽松上衣，风大再加外套。校园早晨凉，上课也方便增减。秋天几乎天天穿，熬夜复习后也常穿。暖和、放松，有点居家那种舒服。",
               "sampleOk": true,
               "logic": "先答偏爱卫衣类，再讲保暖方便，补冷天频率与舒服感受。",
-              "material": "卫衣外套：PDF衣：sweatshirt / coat；冷天校园穿。",
+              "material": "卫衣外套冷天校园穿。",
               "kitHint": "卫衣+外套是喜好核心。",
               "kitNameZh": "卫衣外套",
-              "kitSummary": "PDF衣：sweatshirt / coat；冷天校园穿。",
+              "kitSummary": "冷天校园穿。",
               "kitSlice": [
                 "a sweatshirt",
                 "every weekday in cool weather",
@@ -34521,7 +34521,7 @@ const P1_DATA = {
           "heatRank": 15,
           "tip": "【沿用·热度#15·近23412人】先正面答喜不喜欢 T 恤，再讲校园与搭配原因，补频率与舒服感受。",
           "logic": "先正面答喜不喜欢 T 恤，再讲校园与搭配原因，补频率与舒服感受。",
-          "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "material": "T恤外套穿搭出门 get dressed。",
           "words": {
             "正面回答": [
               "Yes, I do",
@@ -34610,7 +34610,7 @@ const P1_DATA = {
             "campus_sweatshirt"
           ],
           "kitNameZh": "T恤外套穿搭",
-          "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "kitSummary": "出门 get dressed。",
           "kitHint": "T 恤是 campus_tee_coat 主轴。",
           "kitSlice": [
             "a simple t-shirt",
@@ -34649,10 +34649,10 @@ const P1_DATA = {
               "sampleZh": "喜欢——全年大部分时间在学校都靠 T 恤打底。教室有时热，外面加外套也好搭。工作日几乎天天穿，春天有时再套薄夹克。透气省事，早上也不用想太久。",
               "sampleOk": true,
               "logic": "先正面答喜不喜欢 T 恤，再讲校园与搭配原因，补频率与舒服感受。",
-              "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "material": "T恤外套穿搭出门 get dressed。",
               "kitHint": "T 恤是 campus_tee_coat 主轴。",
               "kitNameZh": "T恤外套穿搭",
-              "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "kitSummary": "出门 get dressed。",
               "kitSlice": [
                 "a simple t-shirt",
                 "in summer",
@@ -34746,10 +34746,10 @@ const P1_DATA = {
               "sampleZh": "喜欢，天热时穿——夏天和初秋在校园。冬天改卫衣更暖和，但健身还会穿几件 T。热天 T 恤，冬天平日多卫衣。都实用——透气凉快，或叠穿保暖。",
               "sampleOk": true,
               "logic": "先答是否喜欢 T 恤，并与卫衣对比偏好场景，补频率与舒适感受。",
-              "material": "卫衣外套：PDF衣：sweatshirt / coat；冷天校园穿。",
+              "material": "卫衣外套冷天校园穿。",
               "kitHint": "可承认天冷更爱卫衣，但夏天仍爱 T 恤。",
               "kitNameZh": "卫衣外套",
-              "kitSummary": "PDF衣：sweatshirt / coat；冷天校园穿。",
+              "kitSummary": "冷天校园穿。",
               "kitSlice": [
                 "a sweatshirt",
                 "every weekday in cool weather",
@@ -34832,7 +34832,7 @@ const P1_DATA = {
           "heatRank": 16,
           "tip": "【沿用·热度#16·近22227人】喜好：是否享受，原因可短逛不长按，频次，感受。",
           "logic": "喜好：是否享受，原因可短逛不长按，频次，感受。",
-          "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+          "material": "商超与街市",
           "words": {
             "正面回答": [
               "Sometimes",
@@ -34922,7 +34922,7 @@ const P1_DATA = {
             "fruit_groceries"
           ],
           "kitNameZh": "商超与街市",
-          "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+          "kitSummary": "",
           "kitHint": "商超街市：喜欢边逛边吃小吃、用手机付钱。",
           "kitSlice": [
             "shopping malls",
@@ -34962,10 +34962,10 @@ const P1_DATA = {
               "sampleZh": "有时候挺享受，尤其是和朋友短途逛商场或街市。喜欢小吃香味，也喜欢手机快付、不用排长队。一个月一两次吧。短逛轻松又有社交感，太久还是会累。",
               "sampleOk": true,
               "logic": "喜好：是否享受，原因可短逛不长按，频次，感受。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "商超街市：喜欢边逛边吃小吃、用手机付钱。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "most weekends in the evening",
@@ -35060,10 +35060,10 @@ const P1_DATA = {
               "sampleZh": "比起买衣服，我更享受轻量的买菜。挑水果、想一顿简单饭，让人觉得踏实健康。每周都会去，有时下课后顺路。不算刺激，但有实在的满足感。",
               "sampleOk": true,
               "logic": "喜不喜欢买菜挑水果；原因健康；频次；实用感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "买菜享受=挑蔬果的烟火气，不是买衣服。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -35146,7 +35146,7 @@ const P1_DATA = {
           "heatRank": 16,
           "tip": "【沿用·热度#16·近22227人】同 enjoy 结构略换表述：喜不喜欢购物，原因、频次、感受。",
           "logic": "同 enjoy 结构略换表述：喜不喜欢购物，原因、频次、感受。",
-          "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+          "material": "商超与街市",
           "words": {
             "正面回答": [
               "Generally yes",
@@ -35236,7 +35236,7 @@ const P1_DATA = {
             "fruit_groceries"
           ],
           "kitNameZh": "商超与街市",
-          "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+          "kitSummary": "",
           "kitHint": "街市夜市闲逛 vs 网购对比可轻点。",
           "kitSlice": [
             "shopping malls",
@@ -35276,10 +35276,10 @@ const P1_DATA = {
               "sampleZh": "总体来说喜欢适度逛，尤其夜市有音乐灯光很热闹。能摸实物、跟摊主聊两句，扫码也快。一个月几次，节前更勤。钱包会管住，但心情还挺不错。",
               "sampleOk": true,
               "logic": "同 enjoy 结构略换表述：喜不喜欢购物，原因、频次、感受。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "街市夜市闲逛 vs 网购对比可轻点。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "most weekends in the evening",
@@ -35374,10 +35374,10 @@ const P1_DATA = {
               "sampleZh": "买菜我还是喜欢的——地铁口附近短清单买点果蔬。自己煮省钱，学习零食也健康些。一周大概两次，很快买完。高效，也比天天外卖少点负罪感。",
               "sampleOk": true,
               "logic": "喜欢买菜胜过长时间逛街；原因新鲜实惠；频次感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "like shopping = 果蔬区短购。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -36088,7 +36088,7 @@ const P1_DATA = {
           "heatRank": 18,
           "tip": "【新增·热度#18·近19857人】先答喜欢哪类广告，再举搞笑短片或故事型信息流广告，补观看频率与轻松感受。",
           "logic": "先答喜欢哪类广告，再举搞笑短片或故事型信息流广告，补观看频率与轻松感受。",
-          "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "material": "手机刷短视频微信",
           "words": {
             "正面回答": [
               "Short funny ones",
@@ -36179,7 +36179,7 @@ const P1_DATA = {
             "subway_screen_ads"
           ],
           "kitNameZh": "手机刷短视频微信",
-          "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "kitSummary": "",
           "kitHint": "享受看的=广告类型（短、有趣、有剧情），不是说「我爱用微信」。",
           "kitSlice": [
             "WeChat",
@@ -36220,10 +36220,10 @@ const P1_DATA = {
               "sampleZh": "我喜欢短、好笑的广告，不爱长篇硬推销。小红书视频前若十五秒小故事有点幽默，我能接受。本来就要刷的话，一周可能看几次。轻松又快，喊太凶的我直接划走。",
               "sampleOk": true,
               "logic": "先答喜欢哪类广告，再举搞笑短片或故事型信息流广告，补观看频率与轻松感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "享受看的=广告类型（短、有趣、有剧情），不是说「我爱用微信」。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -36405,7 +36405,7 @@ const P1_DATA = {
           "heatRank": 19,
           "tip": "【沿用·热度#19·近18672人】先点名喜欢的耐心老师，再说明科目与课后帮助，说相处频率与感激感受。",
           "logic": "先点名喜欢的耐心老师，再说明科目与课后帮助，说相处频率与感激感受。",
-          "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+          "material": "耐心的老师老师帮助。",
           "words": {
             "正面回答": [
               "My maths teacher",
@@ -36495,7 +36495,7 @@ const P1_DATA = {
             "study_library_classes"
           ],
           "kitNameZh": "耐心的老师",
-          "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+          "kitSummary": "老师帮助。",
           "kitHint": "最喜欢的老师=耐心品质主线。",
           "kitSlice": [
             "a patient teacher",
@@ -36535,10 +36535,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢的是中学一位很有耐心的数学老师。她课后留下来用简单方式讲，我们犯错她也公平对待。考前一周能见她几次额外辅导。我信她，成绩也上去了，还记得她说话的样子。",
               "sampleOk": true,
               "logic": "先点名喜欢的耐心老师，再说明科目与课后帮助，说相处频率与感激感受。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "最喜欢的老师=耐心品质主线。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "every week in that class",
@@ -36633,10 +36633,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢的是一位爱阅读的语文老师，常带我们进图书馆。她开短书单，作文评语写得很细。初中每两周会有一节安静阅读时间。让我更爱看书，也觉得被关心。",
               "sampleOk": true,
               "logic": "先答最喜欢会带大家去图书馆的语文老师/通识老师，再举阅读任务，说频率与启发感受。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "最喜欢=引阅读习惯的老师，library 料作老师品质。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "every weekday after lunch",
@@ -36719,7 +36719,7 @@ const P1_DATA = {
           "heatRank": 19,
           "tip": "【沿用·热度#19·近18672人】先答帮我在难题前保持耐心与信心，再举课后辅导例子，说持续影响。",
           "logic": "先答帮我在难题前保持耐心与信心，再举课后辅导例子，说持续影响。",
-          "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+          "material": "耐心的老师老师帮助。",
           "words": {
             "正面回答": [
               "Built confidence",
@@ -36809,7 +36809,7 @@ const P1_DATA = {
             "study_library_classes"
           ],
           "kitNameZh": "耐心的老师",
-          "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+          "kitSummary": "老师帮助。",
           "kitHint": "老师帮助=耐心辅导带来的信心。",
           "kitSlice": [
             "a patient teacher",
@@ -36849,10 +36849,10 @@ const P1_DATA = {
               "sampleZh": "最喜欢的老师帮我在难题前保持耐心和信心。考前掉队时，她会一遍遍讲到点头为止。差不多一个学期，每周都有这种支持。我不那么怕数学了，学习习惯也好起来——一直很感激。",
               "sampleOk": true,
               "logic": "先答帮我在难题前保持耐心与信心，再举课后辅导例子，说持续影响。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "老师帮助=耐心辅导带来的信心。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "every week in that class",
@@ -36947,10 +36947,10 @@ const P1_DATA = {
               "sampleZh": "她教会我自己找资料、做有用的笔记。大作业前的图书馆任务逼着我翻实体书，不能只会抄幻灯片。每个学期写论文季都会这样。感觉更适应大学学习，不那么依赖 PPT——还是很感谢她。",
               "sampleOk": true,
               "logic": "先答教我自学查资料与做笔记，再举图书馆任务，说对大学学习的持续影响。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "老师帮助=阅读习惯与方法，非主课内容复述。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "every weekday after lunch",
@@ -37347,7 +37347,7 @@ const P1_DATA = {
           "heatRank": 21,
           "tip": "【新增·热度#21·近16303人】先答喜去的地方类型，再说轨交方便到的城市街区或海边，再频次与感受。",
           "logic": "先答喜去的地方类型，再说轨交方便到的城市街区或海边，再频次与感受。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "Historic districts",
@@ -37438,7 +37438,7 @@ const P1_DATA = {
             "hometown_local_food"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "地铁可达的街区、博物馆、海滨——目的地在前，交通在后。",
           "kitSlice": [
             "the subway",
@@ -37478,10 +37478,10 @@ const P1_DATA = {
               "sampleZh": "我喜欢能到了之后逛街的历史街区，还有海边城市。坐地铁和火车挺方便，也喜欢不用开车就能逛小吃街。一年会找机会去几次，多是小长假。觉得这种出行省心又放松。",
               "sampleOk": true,
               "logic": "先答喜去的地方类型，再说轨交方便到的城市街区或海边，再频次与感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "地铁可达的街区、博物馆、海滨——目的地在前，交通在后。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -37576,10 +37576,10 @@ const P1_DATA = {
               "sampleZh": "我喜欢湖泊、山景，还有有亲戚的小城，节奏慢又亲切。家里开车去这些地方不用抢车票。每个大假期大概去一两次。当乘客出游我觉得开心也不赶。",
               "sampleOk": true,
               "logic": "先答喜自然或亲戚城市，再因家人开车适合近郊湖泊山地，频次感受跟上。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "全家自驾：湖泊、山地、走亲戚适合当乘客。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -37674,10 +37674,10 @@ const P1_DATA = {
               "sampleZh": "我喜欢有本地小吃街和小市集的地方。味道熟悉，边吃边跟家人聊天也轻松。能赶上的长假期我都会去。又开心又放松，光是吃就值了。",
               "sampleOk": true,
               "logic": "先答喜欢能吃本地小吃的地方，再讲回乡或市集原因，频次与感受。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "喜好目的地=有熟悉街头食物的小城/家乡，不是通勤地铁主线。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -37760,7 +37760,7 @@ const P1_DATA = {
           "heatRank": 21,
           "tip": "【新增·热度#21·近16303人】先答想和家人自驾的目的地，原因时间、多久去一次、感受。",
           "logic": "先答想和家人自驾的目的地，原因时间、多久去一次、感受。",
-          "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+          "material": "全家开车出行假期当乘客。",
           "words": {
             "正面回答": [
               "Grassland or high lake",
@@ -37851,7 +37851,7 @@ const P1_DATA = {
             "yellow_bike_gift"
           ],
           "kitNameZh": "全家开车出行",
-          "kitSummary": "PDF行：drive a car；假期当乘客。",
+          "kitSummary": "假期当乘客。",
           "kitHint": "未来仍可用全家公路旅行：草原、高原湖等适合坐后座梦想。",
           "kitSlice": [
             "a family car",
@@ -37891,10 +37891,10 @@ const P1_DATA = {
               "sampleZh": "希望以后能和家人自驾去西部草原或高原湖泊。爸爸开车，我们一路停车拍照、散散步。工作后有一次长假就想实现。觉得是温馨又放松的共同回忆。",
               "sampleOk": true,
               "logic": "先答想和家人自驾的目的地，原因时间、多久去一次、感受。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "未来仍可用全家公路旅行：草原、高原湖等适合坐后座梦想。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -37989,10 +37989,10 @@ const P1_DATA = {
               "sampleZh": "毕业后我最想去西南一座以美食出名的城市。想靠当地地铁逛老街，不用租车。攒点钱后也许安排一次稍长的旅行。又期待又好奇，觉得值得提前规划。",
               "sampleOk": true,
               "logic": "先答最想去的地方，理由可含轨交发达易逛，频次设想与期待感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "未来目的地：西南小城或江南古镇等轨交+步行友好。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -38173,7 +38173,7 @@ const P1_DATA = {
           "heatRank": 22,
           "tip": "【万年·热度#22·近15118人】先描绘片区气质（安静、学生多），再举例设施与人群，补居住频率与舒适感受。",
           "logic": "先描绘片区气质（安静、学生多），再举例设施与人群，补居住频率与舒适感受。",
-          "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+          "material": "宿舍租房生活",
           "words": {
             "正面回答": [
               "quiet and student-heavy",
@@ -38264,7 +38264,7 @@ const P1_DATA = {
             "nearby_park_walk"
           ],
           "kitNameZh": "宿舍租房生活",
-          "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+          "kitSummary": "",
           "kitHint": "居所：居民区/宿舍区画像。",
           "kitSlice": [
             "campus dorms",
@@ -38304,10 +38304,10 @@ const P1_DATA = {
               "sampleZh": "这片离学校近，安静，学生多，居民和租客都有，门口有保安。图书馆晚归也觉得安全。每天都在这儿，常在路上遇到熟人。松弛舒服，也挺适合学习。",
               "sampleOk": true,
               "logic": "先描绘片区气质（安静、学生多），再举例设施与人群，补居住频率与舒适感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "居所：居民区/宿舍区画像。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -38402,10 +38402,10 @@ const P1_DATA = {
               "sampleZh": "热闹但方便——地铁商圈，上班上学的人流多。早高峰街面挤，周末安静些，夜里便利店也开着。工作日每天感受这个节奏。有烟火气也务实，噪音习惯了就好。",
               "sampleOk": true,
               "logic": "先答区域气质偏便利、略吵，再举地铁商圈与通勤人流，补工作日体验与务实感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "通勤视角： bustling but convenient.",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -38500,10 +38500,10 @@ const P1_DATA = {
               "sampleZh": "我住的片区绿化好、节奏舒缓，不在最市中心——新老楼围着附近公园，像绿肺。早上老人太极，晚上学生散步，我也常去。多数傍晚都在，周末偶尔野餐。住着舒服，透气，节奏刚好。",
               "sampleOk": true,
               "logic": "先答绿化好、生活节奏适中，再以公园为核心描述，补散步频率与舒缓感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "公园：片区=宜居+绿地。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -38586,7 +38586,7 @@ const P1_DATA = {
           "heatRank": 22,
           "tip": "【万年·热度#22·近15118人】先答最喜欢公园近，再讲散步解压原因，补傍晚频率与心情影响感受。",
           "logic": "先答最喜欢公园近，再讲散步解压原因，补傍晚频率与心情影响感受。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "the park nearby",
@@ -38677,7 +38677,7 @@ const P1_DATA = {
             "subway_bus_commute"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "公园：最喜欢 green escape.",
           "kitSlice": [
             "a nearby park",
@@ -38717,10 +38717,10 @@ const P1_DATA = {
               "sampleZh": "最喜欢附近的公园——走十分钟，学完傍晚就能逛。室友有时一起，比一直刷手机强多了。多数晚上去，考前更勤。心里静下来，也健康一点，觉得挺幸运。",
               "sampleOk": true,
               "logic": "先答最喜欢公园近，再讲散步解压原因，补傍晚频率与心情影响感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "公园：最喜欢 green escape.",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -38815,10 +38815,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢邻居和气——大家会互相帮拿快递，保安也认得我们。楼下食堂，学生要的都近。每天聊两句，快递多的时候尤其热络。有种被照顾、不孤单的小社区感。",
               "sampleOk": true,
               "logic": "先答最喜欢什么（邻里氛围/便利），再讲原因与日常接触，补频率与归属感感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "居所：最喜欢社区生活氛围。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -38913,10 +38913,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢这个社区的出行——地铁去学校快，夜里公交也补上。躲开堵车，车上还能看笔记，地铁延误就改公交。每天来回都靠它。很方便省力，整体也挺靠谱。",
               "sampleOk": true,
               "logic": "先答最喜欢出行方便，再举地铁与夜公交，补通勤日频率与省时感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "通勤：最喜欢 transport links.",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -38999,7 +38999,7 @@ const P1_DATA = {
           "heatRank": 24,
           "tip": "【沿用·热度#24·近12748人】先点明喜欢的曲风，再说明为何及何时听，补频率与心情感受。",
           "logic": "先点明喜欢的曲风，再说明为何及何时听，补频率与心情感受。",
-          "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+          "material": "耳机听歌地铁降噪。",
           "words": {
             "正面回答": [
               "Pop and light rock",
@@ -39088,7 +39088,7 @@ const P1_DATA = {
             "school_choir_songs"
           ],
           "kitNameZh": "耳机听歌",
-          "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+          "kitSummary": "地铁降噪。",
           "kitHint": "曲风与通勤听歌习惯一体，耳机仅作收听方式。",
           "kitSlice": [
             "wireless earbuds",
@@ -39127,10 +39127,10 @@ const P1_DATA = {
               "sampleZh": "我喜欢流行和轻摇滚——别太重，多是能跟唱的歌。上大学天天坐地铁后更爱听这些。几乎每天都听，通勤时多，睡前有时也会。能放松，也让人精神一点。",
               "sampleOk": true,
               "logic": "先点明喜欢的曲风，再说明为何及何时听，补频率与心情感受。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "曲风与通勤听歌习惯一体，耳机仅作收听方式。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "every day on the subway",
@@ -39310,7 +39310,7 @@ const P1_DATA = {
           "heatRank": 25,
           "tip": "【沿用·热度#25·近11563人】先描述理想车型，理由来自通勤痛点（挤、远），地铁经历作对比动机。",
           "logic": "先描述理想车型，理由来自通勤痛点（挤、远），地铁经历作对比动机。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "A small electric car",
@@ -39399,7 +39399,7 @@ const P1_DATA = {
             "family_car_passenger"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "地铁素材引出「以后想要小巧省油、好停车」的车，地铁仅作 contrast。",
           "kitSlice": [
             "the subway",
@@ -39438,10 +39438,10 @@ const P1_DATA = {
               "sampleZh": "我想要一辆好停放的小纯电动车。毕业后上班不想天天高峰挤地铁。平时通勤，周末短途也能开。更自由，值得攒钱买。",
               "sampleOk": true,
               "logic": "先描述理想车型，理由来自通勤痛点（挤、远），地铁经历作对比动机。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "地铁素材引出「以后想要小巧省油、好停车」的车，地铁仅作 contrast。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -39535,10 +39535,10 @@ const P1_DATA = {
               "sampleZh": "我想要一辆舒服的 SUV，能坐下家人还能装行李。全家出游让我觉得大后备箱特别省事。考完驾照后想每月家庭出门、假期跑远点。务实一点的梦想，我已经爱在地图上排路线了。",
               "sampleOk": true,
               "logic": "先答想要的家庭用车类型，联系假期全家出游经验说空间与舒适。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "全家出游经历支撑「大空间 SUV、能装行李」的喜好。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -39621,7 +39621,7 @@ const P1_DATA = {
           "heatRank": 26,
           "tip": "【新增·热度#26·近10378人】先答喜欢折便签、贴装饰或工整抄写，再举课外活动练字的例子，说课余频率。",
           "logic": "先答喜欢折便签、贴装饰或工整抄写，再举课外活动练字的例子，说课余频率。",
-          "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+          "material": "手写纸质笔记",
           "words": {
             "正面回答": [
               "Coloured notes",
@@ -39711,7 +39711,7 @@ const P1_DATA = {
             "recycle_bins_floor"
           ],
           "kitNameZh": "手写纸质笔记",
-          "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+          "kitSummary": "",
           "kitHint": "童年用纸喜好=折纸便签、练字，非环保题主角度。",
           "kitSlice": [
             "handwritten notes",
@@ -39751,10 +39751,10 @@ const P1_DATA = {
               "sampleZh": "小时候喜欢在彩纸上做整齐的笔记、练字。有时课后在封面上贴小贴纸，或折个书角书签。一周好几个下午，写作业前玩一下。好玩，页面整齐时还挺有成就感。",
               "sampleOk": true,
               "logic": "先答喜欢折便签、贴装饰或工整抄写，再举课外活动练字的例子，说课余频率。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "童年用纸喜好=折纸便签、练字，非环保题主角度。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "every weekday in class",
@@ -40662,7 +40662,7 @@ const P1_DATA = {
           "heatRank": 30,
           "tip": "【沿用·热度#30·近5639人】先表态有时喜欢轻松 humour，再说明原因在与朋友互动，补周末频率与减压感受。",
           "logic": "先表态有时喜欢轻松 humour，再说明原因在与朋友互动，补周末频率与减压感受。",
-          "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+          "material": "看喜剧和朋友玩",
           "words": {
             "正面回答": [
               "Sometimes",
@@ -40753,7 +40753,7 @@ const P1_DATA = {
             "douyin_scroll_habit"
           ],
           "kitNameZh": "看喜剧和朋友玩",
-          "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+          "kitSummary": "",
           "kitHint": "喜好题：喜欢的是和朋友一起笑，不是当脱口秀演员。",
           "kitSlice": [
             "watch comedies",
@@ -40794,10 +40794,10 @@ const P1_DATA = {
               "sampleZh": "有时喜欢，但也只和熟朋友轻松讲讲。忙完一周，我一边看喜剧一边把宿舍小事讲得好玩。一般在周末或周五晚上。我觉得这能让我开心，也让朋友相处更轻松。",
               "sampleOk": true,
               "logic": "先表态有时喜欢轻松 humour，再说明原因在与朋友互动，补周末频率与减压感受。",
-              "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+              "material": "看喜剧和朋友玩",
               "kitHint": "喜好题：喜欢的是和朋友一起笑，不是当脱口秀演员。",
               "kitNameZh": "看喜剧和朋友玩",
-              "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+              "kitSummary": "",
               "kitSlice": [
                 "watch comedies",
                 "most weekends in the dorm",
@@ -40893,10 +40893,10 @@ const P1_DATA = {
               "sampleZh": "算喜欢一点——我更爱分享搞笑短视频，不爱讲长笑话。同学下课后看着累，发个小片段很方便。几乎每天睡前都会。我觉得好玩又解压，也不费时间。",
               "sampleOk": true,
               "logic": "先说你更常分享好笑视频而非正式讲笑话，再补原因与晚间频率及心情影响。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "「喜欢」可落在分享搞笑短视频，不必硬说自己爱讲段子。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -40979,7 +40979,7 @@ const P1_DATA = {
           "heatRank": 30,
           "tip": "【沿用·热度#30·近5639人】先点明偏好轻松喜剧，再说明原因与时间场景，补周末频率与放松感受。",
           "logic": "先点明偏好轻松喜剧，再说明原因与时间场景，补周末频率与放松感受。",
-          "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+          "material": "看喜剧和朋友玩",
           "words": {
             "正面回答": [
               "Light comedies",
@@ -41070,7 +41070,7 @@ const P1_DATA = {
             "douyin_scroll_habit"
           ],
           "kitNameZh": "看喜剧和朋友玩",
-          "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+          "kitSummary": "",
           "kitHint": "偏好=轻喜剧+和朋友看；别答成只刷手机不互动。",
           "kitSlice": [
             "watch comedies",
@@ -41111,10 +41111,10 @@ const P1_DATA = {
               "sampleZh": "我喜欢轻松喜剧、温和幽默，不太听吵闹的脱口秀。考完试在宿舍和朋友看，因为不会太刺激。周末有空聚会时大多如此。我觉得这种风格放松、好接受。",
               "sampleOk": true,
               "logic": "先点明偏好轻松喜剧，再说明原因与时间场景，补周末频率与放松感受。",
-              "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+              "material": "看喜剧和朋友玩",
               "kitHint": "偏好=轻喜剧+和朋友看；别答成只刷手机不互动。",
               "kitNameZh": "看喜剧和朋友玩",
-              "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+              "kitSummary": "",
               "kitSlice": [
                 "watch comedies",
                 "most weekends in the dorm",
@@ -41210,10 +41210,10 @@ const P1_DATA = {
               "sampleZh": "我喜欢短搞笑片段和贴近生活的幽默，不太看长篇舞台喜剧。学习后会在手机上看快速小段子放松。多数晚上如此，地铁上有时也会。我觉得能快速笑一下、减压，但自己也得控制别刷太久。",
               "sampleOk": true,
               "logic": "先答喜欢短片/生活向搞笑内容，再说明晚上刷短视频的场景，补频率与解压感受。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "抖音=搞笑内容类型之一，答「何种喜剧」而非只说我爱刷抖音。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -41296,7 +41296,7 @@ const P1_DATA = {
           "heatRank": 31,
           "tip": "【万年·热度#31·近4454人】先答最喜欢家乡味道，再讲原因与儿时记忆，补回家吃的频率与幸福感。",
           "logic": "先答最喜欢家乡味道，再讲原因与儿时记忆，补回家吃的频率与幸福感。",
-          "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+          "material": "家乡本地小吃记忆与情感。",
           "words": {
             "正面回答": [
               "the food",
@@ -41386,7 +41386,7 @@ const P1_DATA = {
             "family_car_passenger"
           ],
           "kitNameZh": "家乡本地小吃",
-          "kitSummary": "PDF：street food / local food；记忆与情感。",
+          "kitSummary": "记忆与情感。",
           "kitHint": "喜欢什么：local food 可为主线。",
           "kitSlice": [
             "local street food",
@@ -41426,10 +41426,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢家乡的味道，尤其是父母常带我去的那家早点。那口味道连着成长记忆，冬天早晨喝着特别暖。每次回去第一餐往往就是那儿，一趟大概吃两次。开心又踏实，开学前能量也回来了。",
               "sampleOk": true,
               "logic": "先答最喜欢家乡味道，再讲原因与儿时记忆，补回家吃的频率与幸福感。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "喜欢什么：local food 可为主线。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -41524,10 +41524,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢家乡一家人开车出去玩，坐在窗边听爸妈车上开玩笑。去郊外转一圈能躲开作业压力，秋收颜色也好看。春节大多会出门，暑假至少一次。跟父母亲近，心里平静，都是很珍藏的回忆。",
               "sampleOk": true,
               "logic": "先答最喜欢和家人一起出门兜风，再讲车窗风景与聊天，补假期自驾频率与亲密感受。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "汽车套装：喜欢 family trips 氛围。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -41610,7 +41610,7 @@ const P1_DATA = {
           "heatRank": 31,
           "tip": "【万年·热度#31·近4454人】先表明想不想回，再谈工作机会与割舍不了的味道，补毕业后几年设想与纠结感受。",
           "logic": "先表明想不想回，再谈工作机会与割舍不了的味道，补毕业后几年设想与纠结感受。",
-          "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+          "material": "家乡本地小吃记忆与情感。",
           "words": {
             "正面回答": [
               "Maybe later",
@@ -41700,7 +41700,7 @@ const P1_DATA = {
             "family_car_passenger"
           ],
           "kitNameZh": "家乡本地小吃",
-          "kitSummary": "PDF：street food / local food；记忆与情感。",
+          "kitSummary": "记忆与情感。",
           "kitHint": "未来是否回乡：food 作情感砝码，但仍要答愿意/不愿意。",
           "kitSlice": [
             "local street food",
@@ -41740,10 +41740,10 @@ const P1_DATA = {
               "sampleZh": "以后也许吧，刚毕业应该不会——现在大学这边机会更多。不过我想家的早点，父母退休我也希望离他们近一些。反正会常回去，也许十年后真搬回去。纠结但理性，对家乡味道还是放不下。",
               "sampleOk": true,
               "logic": "先表明想不想回，再谈工作机会与割舍不了的味道，补毕业后几年设想与纠结感受。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "未来是否回乡：food 作情感砝码，但仍要答愿意/不愿意。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -41838,10 +41838,10 @@ const P1_DATA = {
               "sampleZh": "最终会想回吧，先在外面几年把事业站稳。离父母近，周末开车去水乡方便，他们年纪大我也好照顾。回去了能每月见他们，自驾出游也照旧。觉得有担当也温馨，值得先等几年。",
               "sampleOk": true,
               "logic": "先说愿意离父母近一些，但接受先在大城市打拼，再讲开车陪他们出游的愿望，补中长期计划与家庭感受。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "汽车套装：回乡动机含「离父母/家庭出行近」。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -41924,7 +41924,7 @@ const P1_DATA = {
           "heatRank": 33,
           "tip": "【沿用·热度#33·近2084人】先答不必太多，一处够用，再举门口快镜例子，说每天用途与轻松感受。",
           "logic": "先答不必太多，一处够用，再举门口快镜例子，说每天用途与轻松感受。",
-          "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+          "material": "出门照镜子",
           "words": {
             "正面回答": [
               "Not too many",
@@ -42014,7 +42014,7 @@ const P1_DATA = {
             "dressing_mirror_home"
           ],
           "kitNameZh": "出门照镜子",
-          "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+          "kitSummary": "",
           "kitHint": "门口镜：回答家里镜子数量，强调「够用即可」。",
           "kitSlice": [
             "look at myself in the mirror",
@@ -42054,10 +42054,10 @@ const P1_DATA = {
               "sampleZh": "不太需要——家里镜子不用太多。门口有一面，出门前快照一下就够了。一天用一两次，早上忙的时候居多。简单一点我更自在，也不显得乱。",
               "sampleOk": true,
               "logic": "先答不必太多，一处够用，再举门口快镜例子，说每天用途与轻松感受。",
-              "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+              "material": "出门照镜子",
               "kitHint": "门口镜：回答家里镜子数量，强调「够用即可」。",
               "kitNameZh": "出门照镜子",
-              "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+              "kitSummary": "",
               "kitSlice": [
                 "look at myself in the mirror",
                 "from time to time",
@@ -42238,7 +42238,7 @@ const P1_DATA = {
           "heatRank": 33,
           "tip": "【沿用·热度#33·近2084人】先答会用但不爱久盯，再描述出门前快扫一眼，补频次与自然感受。",
           "logic": "先答会用但不爱久盯，再描述出门前快扫一眼，补频次与自然感受。",
-          "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+          "material": "出门照镜子",
           "words": {
             "正面回答": [
               "Sometimes",
@@ -42328,7 +42328,7 @@ const P1_DATA = {
             "dressing_mirror_home"
           ],
           "kitNameZh": "出门照镜子",
-          "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+          "kitSummary": "",
           "kitHint": "快照习惯：喜欢程度=实用检查，非自恋。",
           "kitSlice": [
             "look at myself in the mirror",
@@ -42368,10 +42368,10 @@ const P1_DATA = {
               "sampleZh": "会看，但不久——不会一直盯着。出门前在门口镜子里快理一下头发。几乎每天都这样，晚上再出门可能再看一次。像日常习惯，没什么特别的。",
               "sampleOk": true,
               "logic": "先答会用但不爱久盯，再描述出门前快扫一眼，补频次与自然感受。",
-              "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+              "material": "出门照镜子",
               "kitHint": "快照习惯：喜欢程度=实用检查，非自恋。",
               "kitNameZh": "出门照镜子",
-              "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+              "kitSummary": "",
               "kitSlice": [
                 "look at myself in the mirror",
                 "from time to time",
@@ -42552,7 +42552,7 @@ const P1_DATA = {
           "heatRank": 34,
           "tip": "【万年·热度#34·近900人】先答最喜欢出行/机会，再讲地铁串联实习与校园，补平日频率与开放感受。",
           "logic": "先答最喜欢出行/机会，再讲地铁串联实习与校园，补平日频率与开放感受。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "mobility",
@@ -42642,7 +42642,7 @@ const P1_DATA = {
             "nearby_park_walk"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "城市喜好：地铁带来的便利与机会。",
           "kitSlice": [
             "the subway",
@@ -42682,10 +42682,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢这座城市的交通——地铁去学校、实习、进城都方便。工作日天天坐，周末有时去新地方。图书馆晚了还能坐公交回家。这种自由对学生特别方便。",
               "sampleOk": true,
               "logic": "先答最喜欢出行/机会，再讲地铁串联实习与校园，补平日频率与开放感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "城市喜好：地铁带来的便利与机会。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -42780,10 +42780,10 @@ const P1_DATA = {
               "sampleZh": "我最喜欢城里的公园——学完能傍晚走走。离宿舍近，免费，也比商场安静。晴天晚上多半去，周末会多逛一会儿。有这种空间，我觉得更平静、压力也小些。",
               "sampleOk": true,
               "logic": "先答最喜欢有公园透气，再讲忙完可散步，频次与放松感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "城市喜好第二套：绿地缓冲学习压力。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -42866,7 +42866,7 @@ const P1_DATA = {
           "heatRank": 34,
           "tip": "【万年·热度#34·近900人】先描述四季/雨热特点，再讲对地铁出行影响，补不同季节频率与适应感受。",
           "logic": "先描述四季/雨热特点，再讲对地铁出行影响，补不同季节频率与适应感受。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "humid summers",
@@ -42957,7 +42957,7 @@ const P1_DATA = {
             "weather_search_tools"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "天气+地铁：雨夏挤地铁、冬天室内站。",
           "kitSlice": [
             "the subway",
@@ -42997,10 +42997,10 @@ const P1_DATA = {
               "sampleZh": "夏天潮、冬天温和，六月梅雨是常态。早上看天气软件，暴雨就让我改地铁公交，不骑车。夏天站里有空调；冬天地上干冷风一吹很明显。安排好雨天就还撑得住，酷暑地铁帮大忙。",
               "sampleOk": true,
               "logic": "先描述四季/雨热特点，再讲对地铁出行影响，补不同季节频率与适应感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "天气+地铁：雨夏挤地铁、冬天室内站。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -43729,10 +43729,10 @@ const P1_DATA = {
               "sampleZh": "每天都用——早晚地铁，有时睡前听一会儿。早上放节奏快的醒神，回家选安静一点的。夜里大概十分钟放松，音量不大。心情好些，充电盒也方便，不用老插电。",
               "sampleOk": true,
               "logic": "先答高频（通勤+碎片时间），按一天时间线描述，再谈情绪影响。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "地铁听歌：每天往返必戴，偶尔睡前，频率高且好举例。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "every day on the subway",
@@ -44040,10 +44040,10 @@ const P1_DATA = {
               "sampleZh": "耳塞上常听流行和轻民谣，偶尔听很短播客。地铁上随机播放，回家把新歌收藏。有些英文播客就五分钟，两站之间能听完。解压，还能不知不觉学点口语表达。",
               "sampleOk": true,
               "logic": "先答流行与轻音乐为主，举通勤歌单习惯，说放松作用。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "地铁听歌：流行、民谣、播客片段，扣「听什么」。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "every day on the subway",
@@ -44357,10 +44357,10 @@ const P1_DATA = {
               "sampleZh": "大概每周大扫除一次，平时小收拾每天都有。宿舍规定加上厨房味道，我和室友就按表来。周三我值日厨房，每晚挂衣服，周六吸走廊。住着没异味，也方便请同学来玩。",
               "sampleOk": true,
               "logic": "先答每周固定一次大扫除、平日小收拾，再讲宿舍值日原因，补行为与室友相处影响。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "宿舍公共与私人区轮流，回答「多久一次」。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -44443,7 +44443,7 @@ const P1_DATA = {
           "heatRank": 6,
           "tip": "【沿用·热度#6·近34075人】先答通常何时唱，再讲 KTV 时间线与行为，补频率与社交影响。",
           "logic": "先答通常何时唱，再讲 KTV 时间线与行为，补频率与社交影响。",
-          "material": "唱歌KTV：PDF：sing a song；童年儿歌到KTV。",
+          "material": "唱歌KTV童年儿歌到KTV。",
           "words": {
             "正面回答": [
               "At weekends",
@@ -44532,7 +44532,7 @@ const P1_DATA = {
             "school_choir_songs"
           ],
           "kitNameZh": "唱歌KTV",
-          "kitSummary": "PDF：sing a song；童年儿歌到KTV。",
+          "kitSummary": "童年儿歌到KTV。",
           "kitHint": "行为习惯：周末 KTV 为主轴。",
           "kitSlice": [
             "sing a song",
@@ -44571,10 +44571,10 @@ const P1_DATA = {
               "sampleZh": "一般在周末和朋友唱，忙完一周尤其会。我们会订小包厢，吃点东西，轮流拿麦。周六大家有空时多半会去，周日晚上有时也会。能减压、心情变好，感情也保持着。",
               "sampleOk": true,
               "logic": "先答通常何时唱，再讲 KTV 时间线与行为，补频率与社交影响。",
-              "material": "唱歌KTV：PDF：sing a song；童年儿歌到KTV。",
+              "material": "唱歌KTV童年儿歌到KTV。",
               "kitHint": "行为习惯：周末 KTV 为主轴。",
               "kitNameZh": "唱歌KTV",
-              "kitSummary": "PDF：sing a song；童年儿歌到KTV。",
+              "kitSummary": "童年儿歌到KTV。",
               "kitSlice": [
                 "sing a song",
                 "most weekends with friends",
@@ -44985,10 +44985,10 @@ const P1_DATA = {
               "sampleZh": "街上看到垃圾我常捡纸张——校园周围传单、讲义随风跑。黏糊糊的厨余我不碰，平整的纸好拿。折一下，走路时扔进最近的可回收桶。公交站台没那么乱，心里也觉得该这么做。",
               "sampleOk": true,
               "logic": "先答会捡纸张类垃圾（熟动作），再写送去可回收桶，说对环境与心情影响。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "捡纸张：街上垃圾偏纸类捡起→回收桶。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "every weekday in class",
@@ -45071,7 +45071,7 @@ const P1_DATA = {
           "heatRank": 10,
           "tip": "【沿用·热度#10·近29336人】先点出通常何时无聊，再说明会去公园缓解，补频率与平静感受。",
           "logic": "先点出通常何时无聊，再说明会去公园缓解，补频率与平静感受。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "On quiet Sunday evenings",
@@ -45162,7 +45162,7 @@ const P1_DATA = {
             "douyin_scroll_habit"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "本题切「公园解闷」：先答无聊的时间点，再落到散步。",
           "kitSlice": [
             "a nearby park",
@@ -45202,10 +45202,10 @@ const P1_DATA = {
               "sampleZh": "我通常在安静的周日晚上、事情做完后会觉得无聊。那时我会去附近公园走走缓一缓。天气好时会去。我觉得这种散步平静又实用。",
               "sampleOk": true,
               "logic": "先点出通常何时无聊，再说明会去公园缓解，补频率与平静感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "本题切「公园解闷」：先答无聊的时间点，再落到散步。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -45396,10 +45396,10 @@ const P1_DATA = {
               "sampleZh": "我通常在学习后的晚上、周围很安静时会无聊。那时我会刷短视频或和朋友聊天。多数晚上如此，周末有空也会。这能让我切换状态、更放松。",
               "sampleOk": true,
               "logic": "先说晚上空闲时容易无聊，再说明会刷短视频或找朋友，补频率与切换状态感受。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "本题切「短视频/聚会」：无聊多在晚上空档，用刷手机或朋友填上。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -45482,7 +45482,7 @@ const P1_DATA = {
           "heatRank": 10,
           "tip": "【沿用·热度#10·近29336人】先说去公园走走，再补原因与傍晚行动，收束平静影响。",
           "logic": "先说去公园走走，再补原因与傍晚行动，收束平静影响。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "I go for a walk",
@@ -45574,7 +45574,7 @@ const P1_DATA = {
             "douyin_scroll_habit"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "本题切「公园散步」：无聊时的具体行动是出门透气。",
           "kitSlice": [
             "a nearby park",
@@ -45615,10 +45615,10 @@ const P1_DATA = {
               "sampleZh": "觉得无聊时，我通常去附近公园走走。闷在宿舍刷手机只会更无聊，所以需要新鲜空气。多数在学习后的傍晚，天气好就去。能让我缓过来，也比一直刷手机好。",
               "sampleOk": true,
               "logic": "先说去公园走走，再补原因与傍晚行动，收束平静影响。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "本题切「公园散步」：无聊时的具体行动是出门透气。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -45813,10 +45813,10 @@ const P1_DATA = {
               "sampleZh": "觉得无聊时，我通常刷短视频或和朋友聊天。轻松片段能让我学习后快速切换状态。多数在晚上，周末有空也会。能放松，也能打发空档。",
               "sampleOk": true,
               "logic": "先说刷短视频或找朋友，再说明轻松切换，补晚上频率与放松影响。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "本题切「短视频/聚会」：无聊时的行动是刷手机或聊天。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -45899,7 +45899,7 @@ const P1_DATA = {
           "heatRank": 11,
           "tip": "【万年·热度#11·近28151人】先概括晚上在家做什么，再讲原因与时间线（课后回宿舍），补习惯影响与放松感受。",
           "logic": "先概括晚上在家做什么，再讲原因与时间线（课后回宿舍），补习惯影响与放松感受。",
-          "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+          "material": "宿舍租房生活",
           "words": {
             "正面回答": [
               "stay in the dorm",
@@ -45990,7 +45990,7 @@ const P1_DATA = {
             "tidy_desk_habit"
           ],
           "kitNameZh": "宿舍租房生活",
-          "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+          "kitSummary": "",
           "kitHint": "晚间宿舍生活：作业、聊天、简单做饭，扣「在家」而非外出通勤。",
           "kitSlice": [
             "campus dorms",
@@ -46031,10 +46031,10 @@ const P1_DATA = {
               "sampleZh": "晚上我多半待在宿舍。上完课挺累，也想省点钱，就在宿舍安静待着。大概六点回来，洗澡吃饭，看看笔记，和室友聊几句。一天节奏稳，也为明天做好准备。",
               "sampleOk": true,
               "logic": "先概括晚上在家做什么，再讲原因与时间线（课后回宿舍），补习惯影响与放松感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "晚间宿舍生活：作业、聊天、简单做饭，扣「在家」而非外出通勤。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "every evening at home",
@@ -46216,7 +46216,7 @@ const P1_DATA = {
           "heatRank": 12,
           "tip": "【新增·热度#12·近26966人】行为习惯：几乎每天，原因自己买菜，流程，影响健康。",
           "logic": "行为习惯：几乎每天，原因自己买菜，流程，影响健康。",
-          "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+          "material": "水果生鲜水果维生素。",
           "words": {
             "正面回答": [
               "Almost daily",
@@ -46307,7 +46307,7 @@ const P1_DATA = {
             "canteen_and_takeaways"
           ],
           "kitNameZh": "水果生鲜",
-          "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+          "kitSummary": "水果维生素。",
           "kitHint": "frequency=with grocery habit。",
           "kitSlice": [
             "fresh fruit",
@@ -46348,10 +46348,10 @@ const P1_DATA = {
               "sampleZh": "几乎天天吃，因为买菜后会囤青菜。洗切快炒十来分钟就能吃。做两顿饭的话可能一天两顿都有菜。精力稳一些，油腻外卖也少点。",
               "sampleOk": true,
               "logic": "行为习惯：几乎每天，原因自己买菜，流程，影响健康。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "frequency=with grocery habit。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -46447,10 +46447,10 @@ const P1_DATA = {
               "sampleZh": "工作日几乎每天吃，靠午饭食堂套餐里的菜。晚饭懒得做就喝点青菜汤。点外卖会加个便宜素菜。在校还挺均衡，周末要多计划一下。",
               "sampleOk": true,
               "logic": "工作日食堂几乎每天有菜；外卖加餐时补沙拉或汤；影响。",
-              "material": "食堂与外卖：PDF食：breakfast / the school canteen / takeaways / street food。",
+              "material": "食堂与外卖",
               "kitHint": "食堂频率为主，外卖点菜加蔬菜。",
               "kitNameZh": "食堂与外卖",
-              "kitSummary": "PDF食：breakfast / the school canteen / takeaways / street food。",
+              "kitSummary": "",
               "kitSlice": [
                 "the school canteen",
                 "every weekday after classes",
@@ -46533,7 +46533,7 @@ const P1_DATA = {
           "heatRank": 14,
           "tip": "【沿用·热度#14·近24596人】行为习惯：频率+原因解压+傍晚散步行为+影响。",
           "logic": "行为习惯：频率+原因解压+傍晚散步行为+影响。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "Quite often",
@@ -46624,7 +46624,7 @@ const P1_DATA = {
             "yellow_bike_gift"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "学生晚饭后公园散步重置状态。",
           "kitSlice": [
             "a nearby park",
@@ -46665,10 +46665,10 @@ const P1_DATA = {
               "sampleZh": "一周会去附近公园好几次，多半是晚饭后。绕一小圈，把手机放下，让脑子从学习里出来。很近，所以习惯好坚持。睡眠好一点，压力也小些。",
               "sampleOk": true,
               "logic": "行为习惯：频率+原因解压+傍晚散步行为+影响。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "学生晚饭后公园散步重置状态。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -46850,7 +46850,7 @@ const P1_DATA = {
           "heatRank": 15,
           "tip": "【沿用·热度#15·近23412人】先答日常穿着类型，再讲起床到出门行为，补频率与高效影响。",
           "logic": "先答日常穿着类型，再讲起床到出门行为，补频率与高效影响。",
-          "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "material": "T恤外套穿搭出门 get dressed。",
           "words": {
             "正面回答": [
               "Casual campus wear",
@@ -46940,7 +46940,7 @@ const P1_DATA = {
             "dressing_mirror_home"
           ],
           "kitNameZh": "T恤外套穿搭",
-          "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "kitSummary": "出门 get dressed。",
           "kitHint": "行为习惯：get dressed 流程。",
           "kitSlice": [
             "a simple t-shirt",
@@ -46979,10 +46979,10 @@ const P1_DATA = {
               "sampleZh": "一般穿校园休闲——T 恤，冷天加外套或卫衣。早饭后很快穿好，因为课开得早。门口拿外套，步行或地铁走。这样不迟到，一整天也舒服，早上也不慌。",
               "sampleOk": true,
               "logic": "先答日常穿着类型，再讲起床到出门行为，补频率与高效影响。",
-              "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "material": "T恤外套穿搭出门 get dressed。",
               "kitHint": "行为习惯：get dressed 流程。",
               "kitNameZh": "T恤外套穿搭",
-              "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "kitSummary": "出门 get dressed。",
               "kitSlice": [
                 "a simple t-shirt",
                 "from time to time",
@@ -47076,10 +47076,10 @@ const P1_DATA = {
               "sampleZh": "凉天通常卫衣外套运动鞋。早晨冷，走廊和室外风又大。先套卫衣，走去上课前再加外套。楼与楼之间不挨冻，感冒少一点，上课也更专注。",
               "sampleOk": true,
               "logic": "先答平时穿卫衣类，再讲冷天出门行为，补频率与保暖影响。",
-              "material": "卫衣外套：PDF衣：sweatshirt / coat；冷天校园穿。",
+              "material": "卫衣外套冷天校园穿。",
               "kitHint": "冷天默认卫衣+外套。",
               "kitNameZh": "卫衣外套",
-              "kitSummary": "PDF衣：sweatshirt / coat；冷天校园穿。",
+              "kitSummary": "冷天校园穿。",
               "kitSlice": [
                 "a sweatshirt",
                 "every weekday in cool weather",
@@ -47259,7 +47259,7 @@ const P1_DATA = {
           "heatRank": 16,
           "tip": "【沿用·热度#16·近22227人】行为习惯：频率、原因、过程、影响。",
           "logic": "行为习惯：频率、原因、过程、影响。",
-          "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+          "material": "商超与街市",
           "words": {
             "正面回答": [
               "Once or twice a week",
@@ -47350,7 +47350,7 @@ const P1_DATA = {
             "fruit_groceries"
           ],
           "kitNameZh": "商超与街市",
-          "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+          "kitSummary": "",
           "kitHint": "一月几次商超街市补货。",
           "kitSlice": [
             "shopping malls",
@@ -47391,10 +47391,10 @@ const P1_DATA = {
               "sampleZh": "一周购物大概一两次，多是补日用品。下课后常绕去商场或街边摊，手机付钱，二十分钟以内走人。开销可控，也能离开书桌透口气。尽量不乱买用不上的东西。",
               "sampleOk": true,
               "logic": "行为习惯：频率、原因、过程、影响。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "一月几次商超街市补货。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "most weekends in the evening",
@@ -47490,10 +47490,10 @@ const P1_DATA = {
               "sampleZh": "买菜一周两三次，水果放不住。先看冰箱，买一轻袋苹果或青菜，简单做点饭。学习后傍晚去一趟刚好。维生素多些，也少泡方便面了。",
               "sampleOk": true,
               "logic": "买菜频率更高；原因吃饭；行为；饮食影响。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "果蔬采购频率=how often shopping 的合理解读。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -48228,10 +48228,10 @@ const P1_DATA = {
               "sampleZh": "看情况——微信小红书上的帖我会先核实再动。搜主办方、问去年参加的朋友，再决定报不报。假广告教会我：被骗一次比核查更费时。慢一点但安心，踩坑也少。",
               "sampleOk": true,
               "logic": "先答先核实再决定，再写看到群帖后的核对步骤，说被坑教训影响。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "社媒机会：行为=先 verify 再报名。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -48314,7 +48314,7 @@ const P1_DATA = {
           "heatRank": 21,
           "tip": "【新增·热度#21·近16303人】行为习惯：先答频率不高或偶尔，因学业忙；再写长假坐轨交出游的流程与影响。",
           "logic": "行为习惯：先答频率不高或偶尔，因学业忙；再写长假坐轨交出游的流程与影响。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "Not very often",
@@ -48405,7 +48405,7 @@ const P1_DATA = {
             "family_car_passenger"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "学生常态：平时少出游，寒暑假才坐火车地铁远门。",
           "kitSlice": [
             "the subway",
@@ -48446,10 +48446,10 @@ const P1_DATA = {
               "sampleZh": "说实话不常旅行，学校事情多。一般等寒暑假在手机订票，再坐地铁去火车站。一年大概两三次短途城市游。能缓口气，也不太超支。",
               "sampleOk": true,
               "logic": "行为习惯：先答频率不高或偶尔，因学业忙；再写长假坐轨交出游的流程与影响。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "学生常态：平时少出游，寒暑假才坐火车地铁远门。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -48545,10 +48545,10 @@ const P1_DATA = {
               "sampleZh": "一年也就和家人出门几次，多是春节和暑假。前一晚会收拾行李，长途路段爸爸开车。常去亲戚家或附近景区住两天。路上相处多，也能从学习里彻底休息一下。",
               "sampleOk": true,
               "logic": "先答一年几次家人自驾，原因学业紧，再写放假上车去亲戚或景区，影响是陪伴感。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "全家开车决定出游次数：春节、国庆为主要窗口。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -48631,7 +48631,7 @@ const P1_DATA = {
           "heatRank": 23,
           "tip": "【沿用·热度#23·近13933人】先答发什么类型内容，再描述朋友圈/小红书发帖场景，补原因与影响。",
           "logic": "先答发什么类型内容，再描述朋友圈/小红书发帖场景，补原因与影响。",
-          "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "material": "手机刷短视频微信",
           "words": {
             "正面回答": [
               "Photos sometimes",
@@ -48723,7 +48723,7 @@ const P1_DATA = {
             "comedy_hang_out"
           ],
           "kitNameZh": "手机刷短视频微信",
-          "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "kitSummary": "",
           "kitHint": "行为习惯四步：原因=为何发；时间线=课后拍照发笔记或动态。",
           "kitSlice": [
             "WeChat",
@@ -48764,10 +48764,10 @@ const P1_DATA = {
               "sampleZh": "我不怎么发，多半是散步或校园小瞬间的照片。同学会问某地在哪，发一张就够。晚饭后可能上传一张到小红书，忙就不发朋友圈。保持轻松联系，也没什么表现压力。",
               "sampleOk": true,
               "logic": "先答发什么类型内容，再描述朋友圈/小红书发帖场景，补原因与影响。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "行为习惯四步：原因=为何发；时间线=课后拍照发笔记或动态。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class",
@@ -48863,10 +48863,10 @@ const P1_DATA = {
               "sampleZh": "我多半是看，很少自己发，镜头前有点害羞。看到适合室友的会转发，不自己拍。晚上大多点赞，偶尔在宿舍群发一条链接。省时间，也能快速笑一下，不用经营公开主页。",
               "sampleOk": true,
               "logic": "先答很少自己发，以看为主，再说明偶尔转发或点赞，补原因与影响。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "抖音套装：多数时间是消费者，发帖少也合法。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -48962,10 +48962,10 @@ const P1_DATA = {
               "sampleZh": "周末聚会后偶尔会发合照或好笑截图。多半是为了分享欢乐、提醒没来的朋友。唱完 KTV 或看完轻喜剧，发一张图配短笑话。大家很快回复，下次约会也容易接着约。",
               "sampleOk": true,
               "logic": "先答偶尔发聚会/喜剧截图或文字，再说明与朋友互动的原因与时间线，补气氛影响。",
-              "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+              "material": "看喜剧和朋友玩",
               "kitHint": "发的是好笑截图或活动合照，不是严肃长文。",
               "kitNameZh": "看喜剧和朋友玩",
-              "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+              "kitSummary": "",
               "kitSlice": [
                 "watch comedies",
                 "most weekends in the dorm",
@@ -49048,7 +49048,7 @@ const P1_DATA = {
           "heatRank": 23,
           "tip": "【沿用·热度#23·近13933人】先概括常见行为，再举聊天、刷短视频、看推荐，补学生日常与双面感受。",
           "logic": "先概括常见行为，再举聊天、刷短视频、看推荐，补学生日常与双面感受。",
-          "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "material": "手机刷短视频微信",
           "words": {
             "正面回答": [
               "Chat and browse",
@@ -49139,7 +49139,7 @@ const P1_DATA = {
             "douyin_scroll_habit"
           ],
           "kitNameZh": "手机刷短视频微信",
-          "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "kitSummary": "",
           "kitHint": "描述「人们」行为，可带微信群与小红书浏览。",
           "kitSlice": [
             "WeChat",
@@ -49179,10 +49179,10 @@ const P1_DATA = {
               "sampleZh": "大家常在社交媒体上聊天、浏览短内容和转发链接。学生用群看通知，也有人刷推荐打发时间。每天下课后、深夜都很常见。能维系关系，但也容易过度用手机。",
               "sampleOk": true,
               "logic": "先概括常见行为，再举聊天、刷短视频、看推荐，补学生日常与双面感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "描述「人们」行为，可带微信群与小红书浏览。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "every day after class"
@@ -49277,10 +49277,10 @@ const P1_DATA = {
               "sampleZh": "大家常刷短视频、点赞，还把好笑片段转给朋友。算法一直推新片，很多学生下课就开抖音。睡前躺床上刷也常见，宿舍里链接传得很快。短期减压，但也容易睡得晚。",
               "sampleOk": true,
               "logic": "先答刷短视频最常见，再描述连刷与评论行为，补晚间场景与上瘾影响。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "抖音角度：刷、赞、评论、转发。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos"
               ],
@@ -49361,7 +49361,7 @@ const P1_DATA = {
           "heatRank": 24,
           "tip": "【沿用·热度#24·近12748人】先答通常何时听，再说明地铁等原因与行为，补频率与减压影响。",
           "logic": "先答通常何时听，再说明地铁等原因与行为，补频率与减压影响。",
-          "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+          "material": "耳机听歌地铁降噪。",
           "words": {
             "正面回答": [
               "On my commute",
@@ -49450,7 +49450,7 @@ const P1_DATA = {
             "school_choir_songs"
           ],
           "kitNameZh": "耳机听歌",
-          "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+          "kitSummary": "地铁降噪。",
           "kitHint": "行为习惯四步：时间线扣通勤听歌，耳机是细节。",
           "kitSlice": [
             "wireless earbuds",
@@ -49489,10 +49489,10 @@ const P1_DATA = {
               "sampleZh": "一般在通勤时听，尤其是去学校的地铁上。车厢很吵，音乐能让我放松、盖住噪音。我会戴上耳机打开歌单，一路听完。能平静背单词，到站心情也好些。",
               "sampleOk": true,
               "logic": "先答通常何时听，再说明地铁等原因与行为，补频率与减压影响。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "行为习惯四步：时间线扣通勤听歌，耳机是细节。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "every day on the subway",
@@ -49672,7 +49672,7 @@ const P1_DATA = {
           "heatRank": 24,
           "tip": "【沿用·热度#24·近12748人】先答发现新歌的渠道，再举例 app/朋友推荐，补频率与尝鲜感受。",
           "logic": "先答发现新歌的渠道，再举例 app/朋友推荐，补频率与尝鲜感受。",
-          "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+          "material": "耳机听歌地铁降噪。",
           "words": {
             "正面回答": [
               "Through apps",
@@ -49760,7 +49760,7 @@ const P1_DATA = {
             "school_choir_songs"
           ],
           "kitNameZh": "耳机听歌",
-          "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+          "kitSummary": "地铁降噪。",
           "kitHint": "discovery 走流媒体与社交推荐，耳机只在最后一步收听时出现。",
           "kitSlice": [
             "wireless earbuds",
@@ -49798,10 +49798,10 @@ const P1_DATA = {
               "sampleZh": "多半靠流媒体和朋友分享。每日推荐知道我爱流行，同学也常在微信发链接。地铁上我会刷推荐，喜欢的就加进歌单。通勤不那么闷，也不用花很大力气找新歌。",
               "sampleOk": true,
               "logic": "先答发现新歌的渠道，再举例 app/朋友推荐，补频率与尝鲜感受。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "discovery 走流媒体与社交推荐，耳机只在最后一步收听时出现。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "every day on the subway",
@@ -49980,7 +49980,7 @@ const P1_DATA = {
           "heatRank": 25,
           "tip": "【沿用·热度#25·近11563人】正面说主要交通方式，按时间线描述典型一天，再讲高峰影响。",
           "logic": "正面说主要交通方式，按时间线描述典型一天，再讲高峰影响。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "Subway first",
@@ -50070,8 +50070,8 @@ const P1_DATA = {
             "family_car_passenger"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
-          "kitHint": "地铁公交是本题主轴；措辞直接用 PDF 里的 subway / bus / rush hour。",
+          "kitSummary": "rush hour。",
+          "kitHint": "地铁公交是本题主轴；措辞直接用",
           "kitSlice": [
             "the subway",
             "every weekday in rush hour",
@@ -50110,10 +50110,10 @@ const P1_DATA = {
               "sampleZh": "我主要坐地铁，最后再换一段公交。家到站点步行十来分钟，学生卡也省钱。平常吃完早饭出门，换乘一次，赶在第一节课前到。高峰很挤，但比打车便宜也更可控。",
               "sampleOk": true,
               "logic": "正面说主要交通方式，按时间线描述典型一天，再讲高峰影响。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
-              "kitHint": "地铁公交是本题主轴；措辞直接用 PDF 里的 subway / bus / rush hour。",
+              "material": "地铁公交通勤rush hour。",
+              "kitHint": "地铁公交是本题主轴；措辞直接用",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "every weekday in rush hour",
@@ -50207,10 +50207,10 @@ const P1_DATA = {
               "sampleZh": "工作日我一个人还是坐地铁上学，比较快。周六买东西多或跨城走亲戚时常常爸爸开车。早上步行或骑车去站点，家里办事我就坐副驾驶。这样安排灵活，也不用提着大包挤地铁。",
               "sampleOk": true,
               "logic": "分场景：平日轨交，周末或采购时坐家里车，形成完整出行习惯。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "全家开车补「非日常」场景；平日仍可交代地铁，但车是补充细节。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -50293,7 +50293,7 @@ const P1_DATA = {
           "heatRank": 26,
           "tip": "【新增·热度#26·近10378人】先答仍较常用手写笔记，再写图书馆查书做摘录流程，说每周频率与安心感受。",
           "logic": "先答仍较常用手写笔记，再写图书馆查书做摘录流程，说每周频率与安心感受。",
-          "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+          "material": "手写纸质笔记",
           "words": {
             "正面回答": [
               "Several times a week",
@@ -50384,7 +50384,7 @@ const P1_DATA = {
             "recycle_bins_floor"
           ],
           "kitNameZh": "手写纸质笔记",
-          "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+          "kitSummary": "",
           "kitHint": "日常用纸频率=笔记摘录，偏学习用途。",
           "kitSlice": [
             "handwritten notes",
@@ -50425,10 +50425,10 @@ const P1_DATA = {
               "sampleZh": "一周还是会用好几次纸，当然不是每小时。手写备考记得牢，我会带薄笔记本。在图书馆翻实体书做摘录，晚上再整理摘要。手机少分心，复习更清楚，多带点重量也值得。",
               "sampleOk": true,
               "logic": "先答仍较常用手写笔记，再写图书馆查书做摘录流程，说每周频率与安心感受。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "日常用纸频率=笔记摘录，偏学习用途。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "every weekday in class",
@@ -50929,7 +50929,7 @@ const P1_DATA = {
           "heatRank": 29,
           "tip": "【新增·热度#29·近6824人】行为习惯：点出通常何时累，原因，行为（散步前夜作息），影响。",
           "logic": "行为习惯：点出通常何时累，原因，行为（散步前夜作息），影响。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "Late evenings",
@@ -51020,7 +51020,7 @@ const P1_DATA = {
             "yellow_bike_gift"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "晚上学习后、周日晚间等时间点。",
           "kitSlice": [
             "a nearby park",
@@ -51061,10 +51061,10 @@ const P1_DATA = {
               "sampleZh": "通常在傍晚上完课、图书馆学到九点左右会累得明显。要是躺床还刷手机，那种累会变成脑袋沉沉的。天气好我会先去公园走走平复一下。不散步就更晚睡，第二天早上更难受。",
               "sampleOk": true,
               "logic": "行为习惯：点出通常何时累，原因，行为（散步前夜作息），影响。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "晚上学习后、周日晚间等时间点。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -51246,7 +51246,7 @@ const P1_DATA = {
           "heatRank": 29,
           "tip": "【新增·热度#29·近6824人】疲倦时步行休息是主行为；原因不想继续硬学；时间线；影响清醒。",
           "logic": "疲倦时步行休息是主行为；原因不想继续硬学；时间线；影响清醒。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "Take a walk",
@@ -51338,7 +51338,7 @@ const P1_DATA = {
             "light_sports_walk"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "累→公园散步，核心恢复动作。",
           "kitSlice": [
             "a nearby park",
@@ -51379,10 +51379,10 @@ const P1_DATA = {
               "sampleZh": "累了我就离开书桌，去附近公园走十分钟左右。眼睛看屏幕发涩时，透气比刷手机管用。有时不听歌，回来接着做任务。脑子清楚些，脾气也好点，效率反而上来。",
               "sampleOk": true,
               "logic": "疲倦时步行休息是主行为；原因不想继续硬学；时间线；影响清醒。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "累→公园散步，核心恢复动作。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "most evenings after study",
@@ -51577,10 +51577,10 @@ const P1_DATA = {
               "sampleZh": "累了如果不头晕，我会慢跑或拉伸。坐久了身体僵，会更像累垮。先走几分钟热身，慢跑一刻钟左右，再放松拉伸。比再来一杯咖啡精神些，也不会练过头。",
               "sampleOk": true,
               "logic": "累时慢跑或拉伸；原因促循环；时间线；影响精力。",
-              "material": "散步慢跑运动：PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "material": "散步慢跑运动",
               "kitHint": "疲倦恢复=轻运动，答「做什么」。",
               "kitNameZh": "散步慢跑运动",
-              "kitSummary": "PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "kitSummary": "",
               "kitSlice": [
                 "go for a walk",
                 "twice a week after class",
@@ -51663,7 +51663,7 @@ const P1_DATA = {
           "heatRank": 31,
           "tip": "【万年·热度#31·近4454人】先概括周末活动，再讲原因与时间线（早茶、夜市），补对氛围的影响与本人喜爱感受。",
           "logic": "先概括周末活动，再讲原因与时间线（早茶、夜市），补对氛围的影响与本人喜爱感受。",
-          "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+          "material": "家乡本地小吃记忆与情感。",
           "words": {
             "正面回答": [
               "eat out",
@@ -51755,7 +51755,7 @@ const P1_DATA = {
             "canteen_and_takeaways"
           ],
           "kitNameZh": "家乡本地小吃",
-          "kitSummary": "PDF：street food / local food；记忆与情感。",
+          "kitSummary": "记忆与情感。",
           "kitHint": "行为习惯：本地人周末吃小吃、逛老街。",
           "kitSlice": [
             "local street food",
@@ -51796,10 +51796,10 @@ const P1_DATA = {
               "sampleZh": "大家周末多半会出去吃、逛逛。周六晚上逛夜市吃东西，周日早上在老街喝早茶见亲戚。饭后不少人沿河散步。社区氛围浓，游客也会来——我回家总觉得开心。",
               "sampleOk": true,
               "logic": "先概括周末活动，再讲原因与时间线（早茶、夜市），补对氛围的影响与本人喜爱感受。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "行为习惯：本地人周末吃小吃、逛老街。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -51895,10 +51895,10 @@ const P1_DATA = {
               "sampleZh": "很多家庭周末会开车短途出游，去水乡或郊外野餐。路好、孩子放假，爸妈往往周六早上出发、晚饭前回家。在村里吃午饭，孩子在河边玩。增进亲情，也带动旅游，周一精神好一些。",
               "sampleOk": true,
               "logic": "先答很多家庭周末开车短途出游，再讲原因与典型路线，补对休息与亲子时间的影响。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "汽车套装：周末短途自驾是 local routine。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "on short weekend trips",
@@ -51994,10 +51994,10 @@ const P1_DATA = {
               "sampleZh": "年轻人周末常叫外卖、逛夜市或和同学唱K。第二天不用上课，便宜吃喝也方便聚会、缓口气。周五外卖、周六商场吃、周日家里聚餐挺常见。友谊维系得住，小店生意也好。",
               "sampleOk": true,
               "logic": "先答周末逛街吃东西叫外卖，再讲年轻人聚会原因，补行为细节与热闹影响。",
-              "material": "食堂与外卖：PDF食：breakfast / the school canteen / takeaways / street food。",
+              "material": "食堂与外卖",
               "kitHint": "食堂外卖：周末=聚餐+外卖放松。",
               "kitNameZh": "食堂与外卖",
-              "kitSummary": "PDF食：breakfast / the school canteen / takeaways / street food。",
+              "kitSummary": "",
               "kitSlice": [
                 "the school canteen",
                 "every weekday after classes",
@@ -52080,7 +52080,7 @@ const P1_DATA = {
           "heatRank": 32,
           "tip": "【新增·热度#32·近3269人】先答常买生鲜零食日用品；举例；自己观察频次；感受实用。",
           "logic": "先答常买生鲜零食日用品；举例；自己观察频次；感受实用。",
-          "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+          "material": "商超与街市",
           "words": {
             "正面回答": [
               "Fresh produce",
@@ -52172,7 +52172,7 @@ const P1_DATA = {
             "hometown_local_food"
           ],
           "kitNameZh": "商超与街市",
-          "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+          "kitSummary": "",
           "kitHint": "街市主线：菜果、早点、小百货。",
           "kitSlice": [
             "shopping malls",
@@ -52213,10 +52213,10 @@ const P1_DATA = {
               "sampleZh": "大家通常买生鲜、早点和小日用品。早上闻着果香、跟摊主聊两句，袋子就沉甸甸了。很多人扫码付，不用超市排长队。让小摊有生意，包装也比大超市少。",
               "sampleOk": true,
               "logic": "先答常买生鲜零食日用品；举例；自己观察频次；感受实用。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "街市主线：菜果、早点、小百货。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "most weekends in the evening",
@@ -52312,10 +52312,10 @@ const P1_DATA = {
               "sampleZh": "篮子先装青菜、时令水果、根茎和豆腐，多来自附近农户。货比两家、拍瓜挑熟，便宜捆扎塞进环保袋。常当天炒掉，怕叶子蔫了。便宜把维生素带回家，也减少浪费。",
               "sampleOk": true,
               "logic": "常买蔬果为核心；称重讨价还价；行为影响健康饮食。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "买 fruit veg 是街市主品类。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "most weekdays after class",
@@ -52411,10 +52411,10 @@ const P1_DATA = {
               "sampleZh": "除了买菜，还会买麻辣串、卤鸭、鲜米粉等家乡小吃。名店要排队，热乎乎的拎回家或寄给亲戚当礼。周末夜撑着小城夜市经济。养活老牌子，也把味道变成共同记忆。",
               "sampleOk": true,
               "logic": "人们买家乡小吃、卤味、米面特产；扣 markets 不是只谈旅游。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "家乡食物=街市购买内容之一，合规则 8。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "every time I go home",
@@ -52497,7 +52497,7 @@ const P1_DATA = {
           "heatRank": 33,
           "tip": "【沿用·热度#33·近2084人】先给频率（一天一两次），再写固定出门前动作链，补晚间是否再看与习惯感受。",
           "logic": "先给频率（一天一两次），再写固定出门前动作链，补晚间是否再看与习惯感受。",
-          "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+          "material": "出门照镜子",
           "words": {
             "正面回答": [
               "Once or twice",
@@ -52589,7 +52589,7 @@ const P1_DATA = {
             "dressing_mirror_home"
           ],
           "kitNameZh": "出门照镜子",
-          "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+          "kitSummary": "",
           "kitHint": "行为习惯类：时间线=早起门口快镜+偶尔晚上出门前。",
           "kitSlice": [
             "look at myself in the mirror",
@@ -52631,10 +52631,10 @@ const P1_DATA = {
               "sampleZh": "一般一天一两次。想在别人面前得体一点，就变成小习惯。穿好衣服后在门口镜前理头发、拿包；晚上再出门可能再来一次。就几秒，能避免一些小尴尬。",
               "sampleOk": true,
               "logic": "先给频率（一天一两次），再写固定出门前动作链，补晚间是否再看与习惯感受。",
-              "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+              "material": "出门照镜子",
               "kitHint": "行为习惯类：时间线=早起门口快镜+偶尔晚上出门前。",
               "kitNameZh": "出门照镜子",
-              "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+              "kitSummary": "",
               "kitSlice": [
                 "look at myself in the mirror",
                 "from time to time",
@@ -53054,10 +53054,10 @@ const P1_DATA = {
               "sampleZh": "骑车或站在站台边缘时，别全开降噪。听不见报站或喇叭，小疏忽也可能出事。开车更不该戴耳塞，很多地方还违法。我在地铁有时只戴一边；安全时音乐可以等等。",
               "sampleOk": true,
               "logic": "从通勤经验谈地铁闸门、骑车与夜间跑步等不宜戴全降噪的情况。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "地铁听歌素材反向用：全降噪看不见车声、报站，举例更有力。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "blocks noise so I can review words",
@@ -53371,10 +53371,10 @@ const P1_DATA = {
               "sampleZh": "有必要保持整洁，尤其在大家挤在一起的宿舍。厨房垃圾、卫生间潮湿很快发霉也会被吐槽。收拾干净空气好，相处时间也更长。日常更尊重彼此，也没那么尴尬。",
               "sampleOk": true,
               "logic": "先答在宿舍尤其必要，以卫生与室友关系为例，说明公共区域影响与实用感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "宿舍狭小共用，论证整洁必要性。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "gives me some me time after classes",
@@ -53457,7 +53457,7 @@ const P1_DATA = {
           "heatRank": 6,
           "tip": "【沿用·热度#6·近34075人】先正面观点，再举 KTV 例子，说明作用与个人感受。",
           "logic": "先正面观点，再举 KTV 例子，说明作用与个人感受。",
-          "material": "唱歌KTV：PDF：sing a song；童年儿歌到KTV。",
+          "material": "唱歌KTV童年儿歌到KTV。",
           "words": {
             "正面回答": [
               "Yes, definitely",
@@ -53548,7 +53548,7 @@ const P1_DATA = {
             "school_choir_songs"
           ],
           "kitNameZh": "唱歌KTV",
-          "kitSummary": "PDF：sing a song；童年儿歌到KTV。",
+          "kitSummary": "童年儿歌到KTV。",
           "kitHint": "观点类：用聚会唱歌证明「带来快乐」。",
           "kitSlice": [
             "sing a song",
@@ -53589,10 +53589,10 @@ const P1_DATA = {
               "sampleZh": "当然能——一起唱特别容易让人开心。KTV 里唱砸了我们也会笑，唱好一首大家爱的歌会一起欢呼。能释放压力，备考苦一点的日子也会留下共同回忆。我出来情绪总是更好，跟朋友的联结也更紧。",
               "sampleOk": true,
               "logic": "先正面观点，再举 KTV 例子，说明作用与个人感受。",
-              "material": "唱歌KTV：PDF：sing a song；童年儿歌到KTV。",
+              "material": "唱歌KTV童年儿歌到KTV。",
               "kitHint": "观点类：用聚会唱歌证明「带来快乐」。",
               "kitNameZh": "唱歌KTV",
-              "kitSummary": "PDF：sing a song；童年儿歌到KTV。",
+              "kitSummary": "童年儿歌到KTV。",
               "kitSlice": [
                 "sing a song",
                 "helps me de-stress quickly",
@@ -53774,7 +53774,7 @@ const P1_DATA = {
           "heatRank": 10,
           "tip": "【沿用·热度#10·近29336人】先承认偶尔有益，再举例无聊会推自己出门散步，补作用与感受。",
           "logic": "先承认偶尔有益，再举例无聊会推自己出门散步，补作用与感受。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "Yes, sometimes",
@@ -53865,7 +53865,7 @@ const P1_DATA = {
             "yellow_bike_gift"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "本题切「无聊促使出门」：偶尔无聊可以推动去公园，仍正面回答「是否有益」。",
           "kitSlice": [
             "a nearby park",
@@ -53906,10 +53906,10 @@ const P1_DATA = {
               "sampleZh": "有时有一点点无聊是好事。那种空档会推我离开宿舍，去附近公园走走。偶尔能让我在户外真正缓过来。我觉得一点点无聊其实挺有用。",
               "sampleOk": true,
               "logic": "先承认偶尔有益，再举例无聊会推自己出门散步，补作用与感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "本题切「无聊促使出门」：偶尔无聊可以推动去公园，仍正面回答「是否有益」。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "beats endless scrolling on my phone",
@@ -55262,10 +55262,10 @@ const P1_DATA = {
               "sampleZh": "抓住机会很重要，但要小心——微信上不是每个链接都安全。有诈骗帖，也有值得花一晚上的免费讲座。先核实能避陷阱，也不错过好机会。我会小心，但也抱希望，看着真就会试试。",
               "sampleOk": true,
               "logic": "先答重要但别盲目，再举社媒真假混杂例子，说甄别后的正面影响与感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "观点：抓机会+社媒甄别并行。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "from time to time",
@@ -55361,10 +55361,10 @@ const P1_DATA = {
               "sampleZh": "重要——抓住机会有用，很多信息网上查得到。奖学金、交换项目躲在没人打开的页面里。提早规划更公平，少靠运气。觉得更有掌控、后悔也少，但要花功夫。",
               "sampleOk": true,
               "logic": "先肯定主动查信息再行动，再举官网信息易错过例子，说作用与踏实感受。",
-              "material": "查资料网站：PDF学习+网站：search / study resources。",
+              "material": "查资料网站",
               "kitHint": "观点：抓机会=先 search 再决定。",
               "kitNameZh": "查资料网站",
-              "kitSummary": "PDF学习+网站：search / study resources。",
+              "kitSummary": "",
               "kitSlice": [
                 "study websites",
                 "helps me understand faster",
@@ -55447,7 +55447,7 @@ const P1_DATA = {
           "heatRank": 23,
           "tip": "【沿用·热度#23·近13933人】先给观点，再举例 AI 推荐与购物结合，说作用与感受。",
           "logic": "先给观点，再举例 AI 推荐与购物结合，说作用与感受。",
-          "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "material": "手机刷短视频微信",
           "words": {
             "正面回答": [
               "More personal",
@@ -55538,7 +55538,7 @@ const P1_DATA = {
             "douyin_scroll_habit"
           ],
           "kitNameZh": "手机刷短视频微信",
-          "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "kitSummary": "",
           "kitHint": "观点题：可谈推荐更准、与微信生态整合，别空喊科技。",
           "kitSlice": [
             "WeChat",
@@ -55579,10 +55579,10 @@ const P1_DATA = {
               "sampleZh": "我觉得社交媒体会更个人化，也更难放下手机。微信、小红书一类可能把购物和校园通知揉在一个信息流里。信息更快，但私生活里广告也会更多。我觉得方便，也担心，除非自己界限划清楚。",
               "sampleOk": true,
               "logic": "先给观点，再举例 AI 推荐与购物结合，说作用与感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "观点题：可谈推荐更准、与微信生态整合，别空喊科技。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "from time to time",
@@ -55678,10 +55678,10 @@ const P1_DATA = {
               "sampleZh": "我觉得短视频社交媒体会更短、更容易上瘾。算法可能在同一屏里推几秒片子加热卖链接。年轻创作者会冒头，普通用户也可能不知不觉耗掉更多时间。内容有趣，但自控方面让我担心。",
               "sampleOk": true,
               "logic": "先答短视频更短更快，再举例算法与直播购物，说影响与感受。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "从抖音习惯推未来：更短、更碎、更商业。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -55764,7 +55764,7 @@ const P1_DATA = {
           "heatRank": 23,
           "tip": "【沿用·热度#23·近13933人】先承认抖音时间常超标，再举睡前连刷，说对学习睡眠影响与感受。",
           "logic": "先承认抖音时间常超标，再举睡前连刷，说对学习睡眠影响与感受。",
-          "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+          "material": "刷抖音短视频",
           "words": {
             "正面回答": [
               "Yes, often",
@@ -55855,7 +55855,7 @@ const P1_DATA = {
             "phone_xiaohongshu_wechat"
           ],
           "kitNameZh": "刷抖音短视频",
-          "kitSummary": "PDF：browse videos / obsessed with short videos。",
+          "kitSummary": "",
           "kitHint": "本题可明确说 Douyin 时间过长。",
           "kitSlice": [
             "Douyin short videos",
@@ -55896,10 +55896,10 @@ const P1_DATA = {
               "sampleZh": "嗯，我常常觉得太久，主要是抖音。学习后点开一条能变成二十条，睡前算法像关不完。当下心情好些，但熬夜第二天难集中。有时会有点内疚，我会用计时器逼自己停。",
               "sampleOk": true,
               "logic": "先承认抖音时间常超标，再举睡前连刷，说对学习睡眠影响与感受。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "本题可明确说 Douyin 时间过长。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "before bed",
@@ -55995,10 +55995,10 @@ const P1_DATA = {
               "sampleZh": "有时是的，尤其睡前刷小红书或回太多微信。群通知有用，但推荐流很容易再吃掉二十分钟。第二天上课会困，尽管消息没落下。我有意识地在减睡前那半小时。",
               "sampleOk": true,
               "logic": "先有时承认偏多，再举睡前沿小红书微信，说影响与打算。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "诚实答 sleep 前刷太久；观点四步用作用或影响=耽误睡眠。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "before bed",
@@ -56081,7 +56081,7 @@ const P1_DATA = {
           "heatRank": 25,
           "tip": "【沿用·热度#25·近11563人】先总述电动化与共享化，用本市地铁扩建造对比，谈对出行格局的影响。",
           "logic": "先总述电动化与共享化，用本市地铁扩建造对比，谈对出行格局的影响。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "More electric",
@@ -56170,7 +56170,7 @@ const P1_DATA = {
             "family_car_passenger"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "地铁视角看未来：车更绿、更少私有，轨交与小车分工更清。",
           "kitSlice": [
             "the subway",
@@ -56209,10 +56209,10 @@ const P1_DATA = {
               "sampleZh": "我觉得车会更电动、更智能，很多驾驶任务交给软件。我们城市地铁也在延长，部分出行会转到轨交。市中心空气和停车压力可能都会好转。我挺乐观，但公交地铁也得同步跟上。",
               "sampleOk": true,
               "logic": "先总述电动化与共享化，用本市地铁扩建造对比，谈对出行格局的影响。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "地铁视角看未来：车更绿、更少私有，轨交与小车分工更清。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "keeps my day reliable on busy mornings",
@@ -56306,10 +56306,10 @@ const P1_DATA = {
               "sampleZh": "以后家用车上高速应该更安全，系统能发现司机疲劳。我们度假自驾时导航和音乐已实时更新，以后会更顺。枯燥高速段可能交给辅助驾驶，乘客更能休息聊天。我很期待，但法规培训也得跟上，大家才信得过。",
               "sampleOk": true,
               "logic": "从家庭用车需求出发谈自动驾驶、安全与长途体验的变化。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "假期公路旅行经验用来举例未来车内娱乐与辅助驾驶。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "creates family time without rushing",
@@ -56392,7 +56392,7 @@ const P1_DATA = {
           "heatRank": 26,
           "tip": "【新增·热度#26·近10378人】先答总量会减少但笔记不会归零，再对比屏幕与纸质各自作用，说个人感受。",
           "logic": "先答总量会减少但笔记不会归零，再对比屏幕与纸质各自作用，说个人感受。",
-          "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+          "material": "手写纸质笔记",
           "words": {
             "正面回答": [
               "Less overall",
@@ -56483,7 +56483,7 @@ const P1_DATA = {
             "recycle_bins_floor"
           ],
           "kitNameZh": "手写纸质笔记",
-          "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+          "kitSummary": "",
           "kitHint": "观点：未来用纸=数字化减量化，手写仍留一席之地。",
           "kitSlice": [
             "handwritten notes",
@@ -56524,10 +56524,10 @@ const P1_DATA = {
               "sampleZh": "我觉得总量会变少，但不会完全没有。更多课可能用电子书，但考试前很多人还是靠手写集中注意力。能省树，也让线上分享更快。我有点矛盾但很现实——有时还是会选纸。",
               "sampleOk": true,
               "logic": "先答总量会减少但笔记不会归零，再对比屏幕与纸质各自作用，说个人感受。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "观点：未来用纸=数字化减量化，手写仍留一席之地。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "helps memory better than only screens",
@@ -56940,10 +56940,10 @@ const P1_DATA = {
               "sampleZh": "对陌生人礼貌很重要，因为第一印象来得很快。即便对新老师或来访嘉宾，问好和道谢也是基本尊重。以后求助更顺，公共场合也更平静。出了熟人圈我觉得这很重要，也很成熟。",
               "sampleOk": true,
               "logic": "先答重要性，再举对新老师或校外人员仍要礼貌，说作用与感受。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "老师线推到陌生人：第一次见面也要问好道谢。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "made me less afraid to ask questions",
@@ -57257,10 +57257,10 @@ const P1_DATA = {
               "sampleZh": "上课、向老师提问、在食堂都要有礼貌。问好，以及答疑后说谢谢，这些场合特别重要。课堂更安静，下次求助也更容易。我觉得有必要，也可以很友善。",
               "sampleOk": true,
               "logic": "先答上课与见老师等场合，再举问好道谢，说作用与感受。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "老师线：课堂、答疑、食堂都是该礼貌的场合。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "made me less afraid to ask questions",
@@ -57343,7 +57343,7 @@ const P1_DATA = {
           "heatRank": 29,
           "tip": "【新增·热度#29·近6824人】观点：先答晚刷短视频导致睡眠差，再说白天犯困影响，最后谈习惯该改。",
           "logic": "观点：先答晚刷短视频导致睡眠差，再说白天犯困影响，最后谈习惯该改。",
-          "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+          "material": "刷抖音短视频",
           "words": {
             "正面回答": [
               "Late-night phones",
@@ -57435,7 +57435,7 @@ const P1_DATA = {
             "light_sports_walk"
           ],
           "kitNameZh": "刷抖音短视频",
-          "kitSummary": "PDF：browse videos / obsessed with short videos。",
+          "kitSummary": "",
           "kitHint": "社会疲倦原因：短视频/熬夜刷屏；不要改成骑车故事。",
           "kitSlice": [
             "Douyin short videos",
@@ -57476,10 +57476,10 @@ const P1_DATA = {
               "sampleZh": "我觉得很多人累，是因为夜里还刷手机、躺着看短视频。总想再看一条，睡得少，早上昏沉。第二天上课学习都会变慢。现在很常见，早睡比多喝咖啡更管用。",
               "sampleOk": true,
               "logic": "观点：先答晚刷短视频导致睡眠差，再说白天犯困影响，最后谈习惯该改。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "社会疲倦原因：短视频/熬夜刷屏；不要改成骑车故事。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -57575,10 +57575,10 @@ const P1_DATA = {
               "sampleZh": "我觉得很多人累，是因为刷屏、熬夜加上久坐学习或工作。躺床还玩手机，连散个步都省了。时间长了会没劲，情绪也容易变差。希望大家多用公园、早点睡。",
               "sampleOk": true,
               "logic": "观点：先答原因屏幕久坐睡得晚，再作用影响，感受担忧。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "社会性疲倦原因，顺带说户外少。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "beats endless scrolling on my phone",
@@ -57674,10 +57674,10 @@ const P1_DATA = {
               "sampleZh": "我觉得大家累，是因为坐太久、睡眠也不规律。连简单散步或慢跑都省了，一周过半就发沉。上课或工作更难集中。每天一点点活动和睡好，比冲健身房计划更管用。",
               "sampleOk": true,
               "logic": "观点：健身焦虑却又不练；规律轻跑反而少；社会比较累人；感受。",
-              "material": "散步慢跑运动：PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "material": "散步慢跑运动",
               "kitHint": "运动文化与疲倦的社会原因。",
               "kitNameZh": "散步慢跑运动",
-              "kitSummary": "PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "kitSummary": "",
               "kitSlice": [
                 "go for a walk",
                 "helps me relieve stress",
@@ -57760,7 +57760,7 @@ const P1_DATA = {
           "heatRank": 30,
           "tip": "【沿用·热度#30·近5639人】先答短视频时代让人更易接触喜剧，再举例手机上看短段子，说影响与个人感受。",
           "logic": "先答短视频时代让人更易接触喜剧，再举例手机上看短段子，说影响与个人感受。",
-          "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+          "material": "刷抖音短视频",
           "words": {
             "正面回答": [
               "Short formats spread fast",
@@ -57851,7 +57851,7 @@ const P1_DATA = {
             "comedy_hang_out"
           ],
           "kitNameZh": "刷抖音短视频",
-          "kitSummary": "PDF：browse videos / obsessed with short videos。",
+          "kitSummary": "",
           "kitHint": "抖音可支撑「短、快、易传播」，但主题是喜剧为何流行，不是夸抖音本身。",
           "kitSlice": [
             "Douyin short videos",
@@ -57892,10 +57892,10 @@ const P1_DATA = {
               "sampleZh": "我觉得喜剧很受欢迎，很大程度上是因为手机里好笑的短内容传得特别快。下课后很多人用五分钟间隙看小段子。能调节心情，也是便宜的减压方式，还能转发。我觉得方便，但没节制的话也容易上瘾。",
               "sampleOk": true,
               "logic": "先答短视频时代让人更易接触喜剧，再举例手机上看短段子，说影响与个人感受。",
-              "material": "刷抖音短视频：PDF：browse videos / obsessed with short videos。",
+              "material": "刷抖音短视频",
               "kitHint": "抖音可支撑「短、快、易传播」，但主题是喜剧为何流行，不是夸抖音本身。",
               "kitNameZh": "刷抖音短视频",
-              "kitSummary": "PDF：browse videos / obsessed with short videos。",
+              "kitSummary": "",
               "kitSlice": [
                 "Douyin short videos",
                 "from time to time",
@@ -57991,10 +57991,10 @@ const P1_DATA = {
               "sampleZh": "我觉得大家需要轻松的放松方式，所以喜剧节目一直很受欢迎。很多学生有学业压力，周末和朋友看轻喜剧。一起笑能减压，暂时忘掉截止日期。我觉得这可以理解，适度也挺健康。",
               "sampleOk": true,
               "logic": "先给观点，再举压力与社交需求为例，说明喜剧的作用，补个人感受。",
-              "material": "看喜剧和朋友玩：PDF：watch movies / hang out / enjoy a good laugh。",
+              "material": "看喜剧和朋友玩",
               "kitHint": "观点题四步用「举例或原因/作用或影响」；可用周末看喜剧解压。",
               "kitNameZh": "看喜剧和朋友玩",
-              "kitSummary": "PDF：watch movies / hang out / enjoy a good laugh。",
+              "kitSummary": "",
               "kitSlice": [
                 "watch comedies",
                 "is a nice way to relieve stress",
@@ -58397,7 +58397,7 @@ const P1_DATA = {
           "heatRank": 3,
           "tip": "【沿用·热度#3·近37630人】对比过去简单静态页与现在移动适配、在线课，谈学习体验感受。",
           "logic": "对比过去简单静态页与现在移动适配、在线课，谈学习体验感受。",
-          "material": "查资料网站：PDF学习+网站：search / study resources。",
+          "material": "查资料网站",
           "words": {
             "正面回答": [
               "Much faster",
@@ -58488,7 +58488,7 @@ const P1_DATA = {
             "phone_xiaohongshu_wechat"
           ],
           "kitNameZh": "查资料网站",
-          "kitSummary": "PDF学习+网站：search / study resources。",
+          "kitSummary": "",
           "kitHint": "学习角度：资料搜索更快、在线课程普及。",
           "kitSlice": [
             "study websites",
@@ -58529,10 +58529,10 @@ const P1_DATA = {
               "sampleZh": "网站从慢腾腾电脑页变成手机也好用的学习平台。十年前多在机房看静态文字，现在在手机也能看网课。复习灵活了，但未核实链接也更多。我喜欢这速度，但还是会筛选再信来源。",
               "sampleOk": true,
               "logic": "对比过去简单静态页与现在移动适配、在线课，谈学习体验感受。",
-              "material": "查资料网站：PDF学习+网站：search / study resources。",
+              "material": "查资料网站",
               "kitHint": "学习角度：资料搜索更快、在线课程普及。",
               "kitNameZh": "查资料网站",
-              "kitSummary": "PDF学习+网站：search / study resources。",
+              "kitSummary": "",
               "kitSlice": [
                 "study websites",
                 "from time to time",
@@ -58628,10 +58628,10 @@ const P1_DATA = {
               "sampleZh": "生活方式网站从长博文变成短笔记加热卖和直播。十年前论坛很慢，现在小红书式页面几秒就推个性化 tips。好找，但赞助内容和广告也更吵。我觉得好玩，也比老论坛喧闹。",
               "sampleOk": true,
               "logic": "对比过去论坛博客与现在短视频种草站，谈社交购物网站感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "社交站变迁：从长博文到短图文+直播购物网页。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "from time to time",
@@ -58714,7 +58714,7 @@ const P1_DATA = {
           "heatRank": 3,
           "tip": "【沿用·热度#3·近37630人】对比网站搜索快与纸质书记忆深，先表态再分述两面，谈个人偏好。",
           "logic": "对比网站搜索快与纸质书记忆深，先表态再分述两面，谈个人偏好。",
-          "material": "查资料网站：PDF学习+网站：search / study resources。",
+          "material": "查资料网站",
           "words": {
             "正面回答": [
               "Usually websites",
@@ -58805,7 +58805,7 @@ const P1_DATA = {
             "phone_xiaohongshu_wechat"
           ],
           "kitNameZh": "查资料网站",
-          "kitSummary": "PDF学习+网站：search / study resources。",
+          "kitSummary": "",
           "kitHint": "学习套装：倾向网站快查，但纸质仍可补充。",
           "kitSlice": [
             "study websites",
@@ -58846,10 +58846,10 @@ const P1_DATA = {
               "sampleZh": "赶作业我更爱网站，搜索快、资料也新。想少分心、啃长章节时纸质书更好。写论文前网站胜在速度，深夜专注则书面更稳。我一般是两个一起用，不唯独一种。",
               "sampleOk": true,
               "logic": "对比网站搜索快与纸质书记忆深，先表态再分述两面，谈个人偏好。",
-              "material": "查资料网站：PDF学习+网站：search / study resources。",
+              "material": "查资料网站",
               "kitHint": "学习套装：倾向网站快查，但纸质仍可补充。",
               "kitNameZh": "查资料网站",
-              "kitSummary": "PDF学习+网站：search / study resources。",
+              "kitSummary": "",
               "kitSlice": [
                 "study websites",
                 "books are deeper",
@@ -58945,10 +58945,10 @@ const P1_DATA = {
               "sampleZh": "日常生活窍门我更爱网站，短文配图还有真人评论。要系统深入、旁边没赞助链接时，纸质书更好。去咖啡馆前刷生活方式站，写作业仍看书。轻量 tip 靠网，严肃安静学习靠书，我会搭配用。",
               "sampleOk": true,
               "logic": "对比生活方式类网页短贴士与书本系统知识，谈休闲 vs 深度学习偏好。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "社交/种草站=快 tip；书本=系统；网站偏向轻量信息。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "books are deeper",
@@ -59031,7 +59031,7 @@ const P1_DATA = {
           "heatRank": 4,
           "tip": "【沿用·热度#4·近36445人】对比题：先选耳塞，分别写大耳罩与耳塞优缺点，落在通勤方便。",
           "logic": "对比题：先选耳塞，分别写大耳罩与耳塞优缺点，落在通勤方便。",
-          "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+          "material": "耳机听歌地铁降噪。",
           "words": {
             "正面回答": [
               "Small earbuds",
@@ -59119,7 +59119,7 @@ const P1_DATA = {
             "focus_wired_headphones"
           ],
           "kitNameZh": "耳机听歌",
-          "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+          "kitSummary": "地铁降噪。",
           "kitHint": "地铁听歌偏耳塞：轻便、降噪够用，与大耳机对比鲜明。",
           "kitSlice": [
             "wireless earbuds",
@@ -59157,10 +59157,10 @@ const P1_DATA = {
               "sampleZh": "日常我更爱小耳塞。大头戴在家暖和舒服，但占地方夏天也闷。耳塞放口袋、连接快，坐地铁够用。在外面喜欢轻便，以后或许再买大头戴专门自习。",
               "sampleOk": true,
               "logic": "对比题：先选耳塞，分别写大耳罩与耳塞优缺点，落在通勤方便。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "地铁听歌偏耳塞：轻便、降噪够用，与大耳机对比鲜明。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "from time to time",
@@ -59656,7 +59656,7 @@ const P1_DATA = {
           "heatRank": 6,
           "tip": "【沿用·热度#6·近34075人】对比过去家庭/简单娱乐与现在 KTV 社交，说明各自特点与个人观感。",
           "logic": "对比过去家庭/简单娱乐与现在 KTV 社交，说明各自特点与个人观感。",
-          "material": "唱歌KTV：PDF：sing a song；童年儿歌到KTV。",
+          "material": "唱歌KTV童年儿歌到KTV。",
           "words": {
             "正面回答": [
               "More commercial now",
@@ -59744,7 +59744,7 @@ const P1_DATA = {
             "school_choir_songs"
           ],
           "kitNameZh": "唱歌KTV",
-          "kitSummary": "PDF：sing a song；童年儿歌到KTV。",
+          "kitSummary": "童年儿歌到KTV。",
           "kitHint": "个人从儿歌到周末 KTV 亲历对比。",
           "kitSlice": [
             "sing a song",
@@ -59782,10 +59782,10 @@ const P1_DATA = {
               "sampleZh": "我觉得现在更商业化了，但仍是社交生活很大一块。以前主要在家或学校唱简单的歌，选择少但更日常。现在朋友周末常订 KTV，歌多、音响也好。我外出唱歌比过去多，更像一件像样的活动。",
               "sampleOk": true,
               "logic": "对比过去家庭/简单娱乐与现在 KTV 社交，说明各自特点与个人观感。",
-              "material": "唱歌KTV：PDF：sing a song；童年儿歌到KTV。",
+              "material": "唱歌KTV童年儿歌到KTV。",
               "kitHint": "个人从儿歌到周末 KTV 亲历对比。",
               "kitNameZh": "唱歌KTV",
-              "kitSummary": "PDF：sing a song；童年儿歌到KTV。",
+              "kitSummary": "童年儿歌到KTV。",
               "kitSlice": [
                 "sing a song",
                 "from time to time",
@@ -60510,10 +60510,10 @@ const P1_DATA = {
               "sampleZh": "同学对垃圾的态度变了很多——扔纸前会先想一圈。现在有期末回收提醒，图书馆旁也有箱子。早年桶里塞满讲义，也没人说要分类。还不完美，但回收意识好不少，我挺高兴这变化。",
               "sampleOk": true,
               "logic": "先答学生更愿回收学习用纸，再对比过去随意丢弃讲义，说变化原因与感受。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "学习场景态度：纸张回收意识提升。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "from time to time",
@@ -60596,7 +60596,7 @@ const P1_DATA = {
           "heatRank": 11,
           "tip": "【万年·热度#11·近28151人】先总述现在宿舍与童年家的不同，再分述宿舍特点与父母家特点，补个人感受。",
           "logic": "先总述现在宿舍与童年家的不同，再分述宿舍特点与父母家特点，补个人感受。",
-          "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+          "material": "宿舍租房生活",
           "words": {
             "正面回答": [
               "quite different",
@@ -60687,7 +60687,7 @@ const P1_DATA = {
             "parents_tidy_home"
           ],
           "kitNameZh": "宿舍租房生活",
-          "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+          "kitSummary": "",
           "kitHint": "对比「现在 flat/dorm」与「童年 house/家」；人物与空间都要点到。",
           "kitSlice": [
             "campus dorms",
@@ -60728,10 +60728,10 @@ const P1_DATA = {
               "sampleZh": "很不一样——现在和室友住宿舍，小时候在父母家。宿舍更小、离课近，日常更自由独立。以前房子大，一家人经常一起吃饭。我还是会想家的温馨，但两个阶段都挺适合当时的我。",
               "sampleOk": true,
               "logic": "先总述现在宿舍与童年家的不同，再分述宿舍特点与父母家特点，补个人感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "对比「现在 flat/dorm」与「童年 house/家」；人物与空间都要点到。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "from time to time",
@@ -60913,7 +60913,7 @@ const P1_DATA = {
           "heatRank": 12,
           "tip": "【新增·热度#12·近26966人】对比：以前菜场如今手机生鲜+超市；各自特点；感受。",
           "logic": "对比：以前菜场如今手机生鲜+超市；各自特点；感受。",
-          "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+          "material": "水果生鲜水果维生素。",
           "words": {
             "正面回答": [
               "More apps",
@@ -61004,7 +61004,7 @@ const P1_DATA = {
             "mall_street_market"
           ],
           "kitNameZh": "水果生鲜",
-          "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+          "kitSummary": "水果维生素。",
           "kitHint": "buy groceries change 用手机单+社区店。",
           "kitSlice": [
             "fresh fruit",
@@ -61045,10 +61045,10 @@ const P1_DATA = {
               "sampleZh": "现在大家会手机买菜，也会去社区店挑水果。忙的时候冷链配送省事，买苹果很多人仍要亲手挑。早市还在，爱还价聊两句的人去那儿。兼顾方便，只要网购新鲜度靠谱我就接受。",
               "sampleOk": true,
               "logic": "对比：以前菜场如今手机生鲜+超市；各自特点；感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "buy groceries change 用手机单+社区店。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "from time to time",
@@ -61144,10 +61144,10 @@ const P1_DATA = {
               "sampleZh": "街市能扫码甚至直播卖货，商场楼上也有精品水果区。十年前不少摊只收现金，品种和溯源都弱些。社区团购会填满冰箱，但周日市集依旧热闹。我信口碑好的摊位，也高兴老传统换了新方式还在。",
               "sampleOk": true,
               "logic": "商场超市+街市线上线下并存；扫码付；对比早年现金-only市场。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "街市扫码、预售、社区团购并存。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "from time to time",
@@ -61230,7 +61230,7 @@ const P1_DATA = {
           "heatRank": 14,
           "tip": "【沿用·热度#14·近24596人】对比类：先总说变好，再写步道座椅等新设施，对比以前简陋，个人感受。",
           "logic": "对比类：先总说变好，再写步道座椅等新设施，对比以前简陋，个人感受。",
-          "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+          "material": "附近公园散步：",
           "words": {
             "正面回答": [
               "More user-friendly",
@@ -61321,7 +61321,7 @@ const P1_DATA = {
             "light_sports_walk"
           ],
           "kitNameZh": "附近公园散步",
-          "kitSummary": "PDF地点：park；万能句 10mins walk。",
+          "kitSummary": "",
           "kitHint": "近年公园改造：步道、栏杆、晚上照明。",
           "kitSlice": [
             "a nearby park",
@@ -61362,10 +61362,10 @@ const P1_DATA = {
               "sampleZh": "这几年我市的公园更人性化了。多了长椅、指示牌，晚上灯也更亮，傍晚散步更安全。以前有些角落尘土多，路也不太平。我现在更常去，不过少数老地方还得继续改。",
               "sampleOk": true,
               "logic": "对比类：先总说变好，再写步道座椅等新设施，对比以前简陋，个人感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "近年公园改造：步道、栏杆、晚上照明。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "from time to time",
@@ -61461,10 +61461,10 @@ const P1_DATA = {
               "sampleZh": "很多公园铺了塑胶跑道和简易户外健身器材。对膝盖友好，雨后也比以前泥路干爽。过去一下雨场地烂泥，我就懒得跑。更愿意动了，只是高峰时段人会挤一点。",
               "sampleOk": true,
               "logic": "新增健身步道或塑胶跑道；对比以前泥地；爱运动的人感受。",
-              "material": "散步慢跑运动：PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "material": "散步慢跑运动",
               "kitHint": "运动设施升级是公园变化主话题。",
               "kitNameZh": "散步慢跑运动",
-              "kitSummary": "PDF运动：go for a walk / go jogging / do some sports / gym。",
+              "kitSummary": "",
               "kitSlice": [
                 "go for a walk",
                 "from time to time",
@@ -61547,7 +61547,7 @@ const P1_DATA = {
           "heatRank": 15,
           "tip": "【沿用·热度#15·近23412人】先表态偏舒适，再分别描述舒适与时尚的作用，补个人感受。",
           "logic": "先表态偏舒适，再分别描述舒适与时尚的作用，补个人感受。",
-          "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "material": "T恤外套穿搭出门 get dressed。",
           "words": {
             "正面回答": [
               "Comfortable clothes",
@@ -61635,7 +61635,7 @@ const P1_DATA = {
             "dressing_mirror_home"
           ],
           "kitNameZh": "T恤外套穿搭",
-          "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+          "kitSummary": "出门 get dressed。",
           "kitHint": "对比类：舒适优先，时尚点到为止。",
           "kitSlice": [
             "a simple t-shirt",
@@ -61673,10 +61673,10 @@ const P1_DATA = {
               "sampleZh": "我更偏舒适，尤其是校园忙的日子。软料宽松，坐课、走路不会绑得难受。时髦款短时间活动好看，但紧身款很快累。所以平日放松穿舒服的，潮流不太在意。",
               "sampleOk": true,
               "logic": "先表态偏舒适，再分别描述舒适与时尚的作用，补个人感受。",
-              "material": "T恤外套穿搭：PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "material": "T恤外套穿搭出门 get dressed。",
               "kitHint": "对比类：舒适优先，时尚点到为止。",
               "kitNameZh": "T恤外套穿搭",
-              "kitSummary": "PDF衣：t-shirt / coat / sweatshirt；出门 get dressed。",
+              "kitSummary": "出门 get dressed。",
               "kitSlice": [
                 "a simple t-shirt",
                 "from time to time",
@@ -61855,7 +61855,7 @@ const P1_DATA = {
           "heatRank": 16,
           "tip": "【沿用·热度#16·近22227人】对比：倾向线下街市商超摸实物，线上快但品质不稳，感受。",
           "logic": "对比：倾向线下街市商超摸实物，线上快但品质不稳，感受。",
-          "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+          "material": "商超与街市",
           "words": {
             "正面回答": [
               "In shops for most things",
@@ -61946,7 +61946,7 @@ const P1_DATA = {
             "fruit_groceries"
           ],
           "kitNameZh": "商超与街市",
-          "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+          "kitSummary": "",
           "kitHint": "手机付实体店=偏线下但现代。",
           "kitSlice": [
             "shopping malls",
@@ -61987,10 +61987,10 @@ const P1_DATA = {
               "sampleZh": "衣服零食我更爱去店里或街市，能看颜色和尺码。照样手机付款，但能马上拎回家。买书或重物网购也行，就是退换麻烦。总体信眼睛，线上线下会搭配用。",
               "sampleOk": true,
               "logic": "对比：倾向线下街市商超摸实物，线上快但品质不稳，感受。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "手机付实体店=偏线下但现代。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "from time to time",
@@ -62086,10 +62086,10 @@ const P1_DATA = {
               "sampleZh": "果蔬我宁愿去店里，能闻能摸成熟度。校门小市场跟摊主聊两句，比网购盲盒踏实。米面油重物才用应用下单。每周亲手挑菜挺有仪式感，也保留了网购的方便。",
               "sampleOk": true,
               "logic": "生鲜偏线下挑；线上套餐偶尔；对比品质；感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "水果蔬菜必须线下，别把答题说成只网购。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "from time to time",
@@ -62172,7 +62172,7 @@ const P1_DATA = {
           "heatRank": 18,
           "tip": "【新增·热度#18·近19857人】对比题：过去电视长广告 vs 现在手机精准短视频广告，谈个人感受。",
           "logic": "对比题：过去电视长广告 vs 现在手机精准短视频广告，谈个人感受。",
-          "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "material": "手机刷短视频微信",
           "words": {
             "正面回答": [
               "More digital",
@@ -62263,7 +62263,7 @@ const P1_DATA = {
             "subway_screen_ads"
           ],
           "kitNameZh": "手机刷短视频微信",
-          "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+          "kitSummary": "",
           "kitHint": "对比类：手机信息流 vs 过去电视；微信只是投放渠道之一。",
           "kitSlice": [
             "WeChat",
@@ -62304,10 +62304,10 @@ const P1_DATA = {
               "sampleZh": "我觉得广告从全家人一起看的长电视片，变成手机里短而精准的推荐。过去一个大屏喊一句，现在小红书、短视频会给每个人不同优惠。小东西好买，但也更像被跟踪，网上躲不开。我个人觉得虽然更短，却更难躲开。",
               "sampleOk": true,
               "logic": "对比题：过去电视长广告 vs 现在手机精准短视频广告，谈个人感受。",
-              "material": "手机刷短视频微信：PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "material": "手机刷短视频微信",
               "kitHint": "对比类：手机信息流 vs 过去电视；微信只是投放渠道之一。",
               "kitNameZh": "手机刷短视频微信",
-              "kitSummary": "PDF：douyin / xiaohongshu / wechat / browse videos / shop online。",
+              "kitSummary": "",
               "kitSlice": [
                 "WeChat",
                 "from time to time",
@@ -62489,7 +62489,7 @@ const P1_DATA = {
           "heatRank": 19,
           "tip": "【沿用·热度#19·近18672人】先答现在更注重互动与个别关注，再对比小时候照本宣科，说个人感受。",
           "logic": "先答现在更注重互动与个别关注，再对比小时候照本宣科，说个人感受。",
-          "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+          "material": "耐心的老师老师帮助。",
           "words": {
             "正面回答": [
               "More interaction",
@@ -62580,7 +62580,7 @@ const P1_DATA = {
             "study_library_classes"
           ],
           "kitNameZh": "耐心的老师",
-          "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+          "kitSummary": "老师帮助。",
           "kitHint": "教学法对比：过去 lecturing vs 现在耐心互动。",
           "kitSlice": [
             "a patient teacher",
@@ -62621,10 +62621,10 @@ const P1_DATA = {
               "sampleZh": "现在上课互动更多——老师会放慢照顾落后的同学，课后也聊。有课堂小测、小组，不全是对着黑板听。小时候更像单向讲授，敢提问的人少。我觉得没那么枯燥了，不过好坏老师差距还是有。",
               "sampleOk": true,
               "logic": "先答现在更注重互动与个别关注，再对比小时候照本宣科，说个人感受。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "教学法对比：过去 lecturing vs 现在耐心互动。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "from time to time",
@@ -62717,10 +62717,10 @@ const P1_DATA = {
               "sampleZh": "老师现在更多用幻灯片和视频，好的仍会让我们读实体书。作业常在手机应用里交，小时候多半翻教材、抄板书。老师更多是引导，而不是整节课一直讲。方便，但也容易分心——我还是喜欢会带我们去图书馆的老师。",
               "sampleOk": true,
               "logic": "先答如今线上线下资料更多，但仍要进馆阅读；再对比童年只有纸质，说个人感受。",
-              "material": "上课与图书馆：PDF：go to classes / study / library / flip through real books。",
+              "material": "上课与图书馆",
               "kitHint": "对比：现在数字资源 vs 以前实体书，老师角色变引路人。",
               "kitNameZh": "上课与图书馆",
-              "kitSummary": "PDF：go to classes / study / library / flip through real books。",
+              "kitSummary": "",
               "kitSlice": [
                 "go to classes",
                 "from time to time",
@@ -62803,7 +62803,7 @@ const P1_DATA = {
           "heatRank": 21,
           "tip": "【新增·热度#21·近16303人】对比独自背包与与家人自驾：后座聊天 vs 自己订全部行程，谈个人感受。",
           "logic": "对比独自背包与与家人自驾：后座聊天 vs 自己订全部行程，谈个人感受。",
-          "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+          "material": "全家开车出行假期当乘客。",
           "words": {
             "正面回答": [
               "With family on road trips",
@@ -62895,7 +62895,7 @@ const P1_DATA = {
             "yellow_bike_gift"
           ],
           "kitNameZh": "全家开车出行",
-          "kitSummary": "PDF行：drive a car；假期当乘客。",
+          "kitSummary": "假期当乘客。",
           "kitHint": "全家车旅天然是「与他人同行」素材，也可坦诚说偶尔想独处。",
           "kitSlice": [
             "a family car",
@@ -62936,10 +62936,10 @@ const P1_DATA = {
               "sampleZh": "长途自驾我更喜欢和家人一起，车里气氛温馨。一起听歌、停车吃饭，也不用各自抢票。一个人城市短途能按自己节奏逛馆喝咖啡，但会想念车里聊天。多数时候爱合家出游，偶尔独行短途也可以。",
               "sampleOk": true,
               "logic": "对比独自背包与与家人自驾：后座聊天 vs 自己订全部行程，谈个人感受。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "全家车旅天然是「与他人同行」素材，也可坦诚说偶尔想独处。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "from time to time",
@@ -63035,10 +63035,10 @@ const P1_DATA = {
               "sampleZh": "我多数时候更喜欢和别人一起，坐火车时好一起商量行程。朋友可以分摊费用，路上聊天，晚上到新站也更安心。一个人时间自由，但坐久了会有点孤单。总的来说大部分旅程有伴我更开心。",
               "sampleOk": true,
               "logic": "对比类：先表态更喜结伴或独行，再分述各选项特点，最后个人感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "轨交出游：结伴拼车票攻略；独行灵活但略孤单。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "from time to time",
@@ -63220,7 +63220,7 @@ const P1_DATA = {
           "heatRank": 22,
           "tip": "【万年·热度#22·近15118人】先总说变化，再对比旧宿舍区与现在楼宇/配套，补个人感受。",
           "logic": "先总说变化，再对比旧宿舍区与现在楼宇/配套，补个人感受。",
-          "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+          "material": "宿舍租房生活",
           "words": {
             "正面回答": [
               "quite a bit",
@@ -63312,7 +63312,7 @@ const P1_DATA = {
             "nearby_park_walk"
           ],
           "kitNameZh": "宿舍租房生活",
-          "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+          "kitSummary": "",
           "kitHint": "居所：宿舍区翻新与配套升级。",
           "kitSlice": [
             "campus dorms",
@@ -63353,10 +63353,10 @@ const P1_DATA = {
               "sampleZh": "这几年变化不小。现在有翻新宿舍、快递柜、走廊也更亮；几年前楼旧、食堂小，还只能现金。房租涨了一点，但日子舒服多了。我觉得这升级值。",
               "sampleOk": true,
               "logic": "先总说变化，再对比旧宿舍区与现在楼宇/配套，补个人感受。",
-              "material": "宿舍租房生活：PDF住：dorms / renting an apartment / residential areas。",
+              "material": "宿舍租房生活",
               "kitHint": "居所：宿舍区翻新与配套升级。",
               "kitNameZh": "宿舍租房生活",
-              "kitSummary": "PDF住：dorms / renting an apartment / residential areas。",
+              "kitSummary": "",
               "kitSlice": [
                 "campus dorms",
                 "from time to time",
@@ -63452,10 +63452,10 @@ const P1_DATA = {
               "sampleZh": "交通变化最大。如今有新出站口、班次更密、手机过闸；以前只靠一条线，公交得绕远，纸质票也常见。通勤快了些，但还是挤。有进步挺感恩的。",
               "sampleOk": true,
               "logic": "先答交通改善最大，再对比新旧地铁客流与线路，补通勤体验感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "通勤：地铁延伸/新线对比。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "from time to time",
@@ -63551,10 +63551,10 @@ const P1_DATA = {
               "sampleZh": "公园翻新最显眼。现在有新灯、修好跑道、健身器材，周末还有活动；以前路暗、椅子少，也更安静。晚上安全多了，但也吵一点。仍是我最喜欢的角落。",
               "sampleOk": true,
               "logic": "先答公园翻新是主变化，再对比旧公园与现况，补散步体验感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "公园：绿地改造对比。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "from time to time",
@@ -63637,7 +63637,7 @@ const P1_DATA = {
           "heatRank": 24,
           "tip": "【沿用·热度#24·近12748人】对比过去与现在的曲风，分别说明特点，再谈个人更偏哪段与感受。",
           "logic": "对比过去与现在的曲风，分别说明特点，再谈个人更偏哪段与感受。",
-          "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+          "material": "耳机听歌地铁降噪。",
           "words": {
             "正面回答": [
               "It has changed",
@@ -63725,7 +63725,7 @@ const P1_DATA = {
             "school_choir_songs"
           ],
           "kitNameZh": "耳机听歌",
-          "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+          "kitSummary": "地铁降噪。",
           "kitHint": "对比类：童年简单流行 → 大学通勤重节奏一点的 pop，耳机只是后来习惯。",
           "kitSlice": [
             "wireless earbuds",
@@ -63763,10 +63763,10 @@ const P1_DATA = {
               "sampleZh": "变了不少。小时候只是儿歌和家里收音机上的歌，简单又熟。现在每天通勤会听流行、轻摇滚，用耳机挡噪音、提点精神。还是很不爱特别重的金属，但现在的口味更合生活节奏。",
               "sampleOk": true,
               "logic": "对比过去与现在的曲风，分别说明特点，再谈个人更偏哪段与感受。",
-              "material": "耳机听歌：PDF：listen to music / headphones；地铁降噪。",
+              "material": "耳机听歌地铁降噪。",
               "kitHint": "对比类：童年简单流行 → 大学通勤重节奏一点的 pop，耳机只是后来习惯。",
               "kitNameZh": "耳机听歌",
-              "kitSummary": "PDF：listen to music / headphones；地铁降噪。",
+              "kitSummary": "地铁降噪。",
               "kitSlice": [
                 "wireless earbuds",
                 "from time to time",
@@ -63945,7 +63945,7 @@ const P1_DATA = {
           "heatRank": 25,
           "tip": "【沿用·热度#25·近11563人】对比题：先亮明更爱当乘客，分别写开车与坐车特点，落在家庭出游感受。",
           "logic": "对比题：先亮明更爱当乘客，分别写开车与坐车特点，落在家庭出游感受。",
-          "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+          "material": "全家开车出行假期当乘客。",
           "words": {
             "正面回答": [
               "Passenger for now",
@@ -64032,7 +64032,7 @@ const P1_DATA = {
             "subway_bus_commute"
           ],
           "kitNameZh": "全家开车出行",
-          "kitSummary": "PDF行：drive a car；假期当乘客。",
+          "kitSummary": "假期当乘客。",
           "kitHint": "假期坐车舒服、不看路，是「乘客派」切口；开车留到选项对比。",
           "kitSlice": [
             "a family car",
@@ -64069,10 +64069,10 @@ const P1_DATA = {
               "sampleZh": "眼下我更喜欢当乘客，尤其是全家出游。开车得一直盯路、堵车也不能慌，很费神。坐车可以打盹、看风景，或帮忙导航、分零食。压力小很多，驾照练熟前我都愿坐后排。",
               "sampleOk": true,
               "logic": "对比题：先亮明更爱当乘客，分别写开车与坐车特点，落在家庭出游感受。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "假期坐车舒服、不看路，是「乘客派」切口；开车留到选项对比。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "driver has more control",
@@ -64164,10 +64164,10 @@ const P1_DATA = {
               "sampleZh": "目前我更愿意当乘客，坐地铁或坐朋友车都一样。开车看似自由选路线，但在大城市停车加油都烦。坐地铁我能看书休息，不用看路。以后有经验了，短途也想自己试开一开。",
               "sampleOk": true,
               "logic": "先表态短期偏好乘客/坐车，对比自己将来想开车的原因与地铁习惯。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "地铁通勤者：现阶段不爱开车堵路，但未来想自己握方向盘；选项对比要清晰。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "driver has more control",
@@ -64250,7 +64250,7 @@ const P1_DATA = {
           "heatRank": 26,
           "tip": "【新增·热度#26·近10378人】先表明更偏纸质深度阅读，再对比屏幕轻便与纸质翻页沉浸，收束个人感受。",
           "logic": "先表明更偏纸质深度阅读，再对比屏幕轻便与纸质翻页沉浸，收束个人感受。",
-          "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+          "material": "手写纸质笔记",
           "words": {
             "正面回答": [
               "Paper for deep reading",
@@ -64341,7 +64341,7 @@ const P1_DATA = {
             "recycle_bins_floor"
           ],
           "kitNameZh": "手写纸质笔记",
-          "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+          "kitSummary": "",
           "kitHint": "对比：纸质书翻阅 vs 屏幕，扣 paper 题。",
           "kitSlice": [
             "handwritten notes",
@@ -64382,10 +64382,10 @@ const P1_DATA = {
               "sampleZh": "深度阅读我更喜欢纸，快讯就还是屏幕。纸质能随手翻回，考前也更专注。平板轻，公交车上搜关键词方便。就我个人来说，正经学习用纸，随便看看就用屏。",
               "sampleOk": true,
               "logic": "先表明更偏纸质深度阅读，再对比屏幕轻便与纸质翻页沉浸，收束个人感受。",
-              "material": "手写纸质笔记：PDF：flip through the pages of real books / paper notes。",
+              "material": "手写纸质笔记",
               "kitHint": "对比：纸质书翻阅 vs 屏幕，扣 paper 题。",
               "kitNameZh": "手写纸质笔记",
-              "kitSummary": "PDF：flip through the pages of real books / paper notes。",
+              "kitSummary": "",
               "kitSlice": [
                 "handwritten notes",
                 "from time to time",
@@ -64798,10 +64798,10 @@ const P1_DATA = {
               "sampleZh": "跟过去比，现在课堂更开放。以前学生多半安静听讲，跟老师距离也更远。现在提问更多、也有课后辅导，但请和谢谢仍重要。我觉得只要尊重还在，这种变化大体是好的。",
               "sampleOk": true,
               "logic": "对比过去课堂更严与现在更互动但仍要礼貌，分述后谈感受。",
-              "material": "耐心的老师：PDF：explain concepts / mutually motivate；老师帮助。",
+              "material": "耐心的老师老师帮助。",
               "kitHint": "老师线对比：过去单向听讲 vs 现在可提问，礼貌底线仍在。",
               "kitNameZh": "耐心的老师",
-              "kitSummary": "PDF：explain concepts / mutually motivate；老师帮助。",
+              "kitSummary": "老师帮助。",
               "kitSlice": [
                 "a patient teacher",
                 "from time to time",
@@ -65199,7 +65199,7 @@ const P1_DATA = {
           "heatRank": 31,
           "tip": "【万年·热度#31·近4454人】先总说变化大，再对比老街小吃今昔，补个人感受。",
           "logic": "先总说变化大，再对比老街小吃今昔，补个人感受。",
-          "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+          "material": "家乡本地小吃记忆与情感。",
           "words": {
             "正面回答": [
               "quite a lot",
@@ -65291,7 +65291,7 @@ const P1_DATA = {
             "canteen_and_takeaways"
           ],
           "kitNameZh": "家乡本地小吃",
-          "kitSummary": "PDF：street food / local food；记忆与情感。",
+          "kitSummary": "记忆与情感。",
           "kitHint": "对比：传统小吃街 vs 现在更商化/干净。",
           "kitSlice": [
             "local street food",
@@ -65332,10 +65332,10 @@ const P1_DATA = {
               "sampleZh": "变化挺大的。如今老早茶街翻新了，夜里更亮，游客多，但汤的味道还算像。小时候那条街安静，多是本地人，价格也便宜些。自豪也怀旧，庆幸味道还在，就是现在挤了点。",
               "sampleOk": true,
               "logic": "先总说变化大，再对比老街小吃今昔，补个人感受。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "对比：传统小吃街 vs 现在更商化/干净。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "from time to time",
@@ -65431,10 +65431,10 @@ const P1_DATA = {
               "sampleZh": "路况和车子让周末生活变得最不一样。现在有高速直达水乡，停车场也大，很多家庭都有 SUV 出游。小时候家里就一辆车，走乡路坑坑洼洼，路程也短。我为发展自豪，但堵车是新烦恼——我还是爱坐在车窗边看风景。",
               "sampleOk": true,
               "logic": "先总说交通与自驾更容易，再对比儿时土路/现在高速，补周末出游方式变化感受。",
-              "material": "全家开车出行：PDF行：drive a car；假期当乘客。",
+              "material": "全家开车出行假期当乘客。",
               "kitHint": "汽车套装：路况与自驾频率对比。",
               "kitNameZh": "全家开车出行",
-              "kitSummary": "PDF行：drive a car；假期当乘客。",
+              "kitSummary": "假期当乘客。",
               "kitSlice": [
                 "a family car",
                 "from time to time",
@@ -65530,10 +65530,10 @@ const P1_DATA = {
               "sampleZh": "饮食变化最大——外卖软件、商场，连老高中食堂都翻新了。现在手机几分钟下单，美食广场开到很晚。小时候多是食堂加几家小摊，九点后用现金。方便、健康选择也多，但偶尔还是会想念那时简单的夜晚。",
               "sampleOk": true,
               "logic": "先答变化体现在外卖与商超增多，再对比儿时少量选择和现在手机下单，补感受。",
-              "material": "食堂与外卖：PDF食：breakfast / the school canteen / takeaways / street food。",
+              "material": "食堂与外卖",
               "kitHint": "食堂外卖：饮食选择数字化对比。",
               "kitNameZh": "食堂与外卖",
-              "kitSummary": "PDF食：breakfast / the school canteen / takeaways / street food。",
+              "kitSummary": "",
               "kitSlice": [
                 "the school canteen",
                 "from time to time",
@@ -65616,7 +65616,7 @@ const P1_DATA = {
           "heatRank": 32,
           "tip": "【新增·热度#32·近3269人】对比：日常街市 vs 商场买衣服电子产品；个人感受。",
           "logic": "对比：日常街市 vs 商场买衣服电子产品；个人感受。",
-          "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+          "material": "商超与街市",
           "words": {
             "正面回答": [
               "Depends on the item",
@@ -65708,7 +65708,7 @@ const P1_DATA = {
             "hometown_local_food"
           ],
           "kitNameZh": "商超与街市",
-          "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+          "kitSummary": "",
           "kitHint": "混合偏好：菜去街市，杂物去商场。",
           "kitSlice": [
             "shopping malls",
@@ -65749,10 +65749,10 @@ const P1_DATA = {
               "sampleZh": "买果子和早饭我爱街市，热闹便宜闻着真。买衣服鞋电器还是商场，尺码清楚还有空调。商场打折挤死人，市集乱点但有人情味。各干各的活我都挺喜欢。",
               "sampleOk": true,
               "logic": "对比：日常街市 vs 商场买衣服电子产品；个人感受。",
-              "material": "商超与街市：PDF：shopping malls / street market / pay with my phone。",
+              "material": "商超与街市",
               "kitHint": "混合偏好：菜去街市，杂物去商场。",
               "kitNameZh": "商超与街市",
-              "kitSummary": "PDF：shopping malls / street market / pay with my phone。",
+              "kitSummary": "",
               "kitSlice": [
                 "shopping malls",
                 "from time to time",
@@ -65848,10 +65848,10 @@ const P1_DATA = {
               "sampleZh": "果蔬我一定偏街市，能看熟度也能跟农户聊。洗发水洗衣液、会员积分才去商场。周日早市成了每周仪式，商场是补货快跑。手里挑菜信自己，重物用商场货架省力。",
               "sampleOk": true,
               "logic": "果蔬必街市；商场买洗护；对比新鲜度与价格；感受。",
-              "material": "水果生鲜：PDF食：groceries / food ingredients；水果维生素。",
+              "material": "水果生鲜水果维生素。",
               "kitHint": "生鲜选街市，是合理的 prefer 对比。",
               "kitNameZh": "水果生鲜",
-              "kitSummary": "PDF食：groceries / food ingredients；水果维生素。",
+              "kitSummary": "水果维生素。",
               "kitSlice": [
                 "fresh fruit",
                 "from time to time",
@@ -65947,10 +65947,10 @@ const P1_DATA = {
               "sampleZh": "要讲家乡味我一定站街市，摊主阿姨认得我，深夜串串滋啦响。赶时间买标品我会去商场，连锁齐全服务好。没那么有特色，但省时间。心里偏市集，因为胃诚实，可两边都会逛。",
               "sampleOk": true,
               "logic": "小吃家乡味选街市，买衣服仍商场；对比特点；情感偏好。",
-              "material": "家乡本地小吃：PDF：street food / local food；记忆与情感。",
+              "material": "家乡本地小吃记忆与情感。",
               "kitHint": "家乡味道牵引偏爱街市，但不否定商场。",
               "kitNameZh": "家乡本地小吃",
-              "kitSummary": "PDF：street food / local food；记忆与情感。",
+              "kitSummary": "记忆与情感。",
               "kitSlice": [
                 "local street food",
                 "from time to time",
@@ -66033,7 +66033,7 @@ const P1_DATA = {
           "heatRank": 33,
           "tip": "【沿用·热度#33·近2084人】先答手机自拍部分取代镜子，再对比实物镜快检与相机修图，说个人更偏哪边。",
           "logic": "先答手机自拍部分取代镜子，再对比实物镜快检与相机修图，说个人更偏哪边。",
-          "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+          "material": "出门照镜子",
           "words": {
             "正面回答": [
               "People check phones more",
@@ -66125,7 +66125,7 @@ const P1_DATA = {
             "dressing_mirror_home"
           ],
           "kitNameZh": "出门照镜子",
-          "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+          "kitSummary": "",
           "kitHint": "对比类：手机自拍 vs 门口实物镜，仍围绕镜子用途。",
           "kitSlice": [
             "look at myself in the mirror",
@@ -66167,10 +66167,10 @@ const P1_DATA = {
               "sampleZh": "我觉得大家更依赖手机镜头，尤其自拍和滤镜。手机能拍、能修、能马上发。实物镜出门前几秒就能看真实样子。我个人每天还是用门口镜，拍照才用手机。",
               "sampleOk": true,
               "logic": "先答手机自拍部分取代镜子，再对比实物镜快检与相机修图，说个人更偏哪边。",
-              "material": "出门照镜子：PDF日常：look at myself in the mirror / get dressed / head out。",
+              "material": "出门照镜子",
               "kitHint": "对比类：手机自拍 vs 门口实物镜，仍围绕镜子用途。",
               "kitNameZh": "出门照镜子",
-              "kitSummary": "PDF日常：look at myself in the mirror / get dressed / head out。",
+              "kitSummary": "",
               "kitSlice": [
                 "look at myself in the mirror",
                 "from time to time",
@@ -66352,7 +66352,7 @@ const P1_DATA = {
           "heatRank": 34,
           "tip": "【万年·热度#34·近900人】先总说交通变化最大，再对比新旧地铁网，补个人出行感受。",
           "logic": "先总说交通变化最大，再对比新旧地铁网，补个人出行感受。",
-          "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+          "material": "地铁公交通勤rush hour。",
           "words": {
             "正面回答": [
               "huge transport upgrades",
@@ -66443,7 +66443,7 @@ const P1_DATA = {
             "nearby_park_walk"
           ],
           "kitNameZh": "地铁公交通勤",
-          "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+          "kitSummary": "rush hour。",
           "kitHint": "十年变化：地铁线网扩张对比。",
           "kitSlice": [
             "the subway",
@@ -66484,10 +66484,10 @@ const P1_DATA = {
               "sampleZh": "十年里交通升级最大。如今五条地铁交汇、手机支付；十年前只有两条线、纸质票，公交绕更远。早高峰还是挤，但日子好过了。为有进步自豪，虽然高峰期仍在。",
               "sampleOk": true,
               "logic": "先总说交通变化最大，再对比新旧地铁网，补个人出行感受。",
-              "material": "地铁公交通勤：PDF行：use the subway / take a bus；rush hour。",
+              "material": "地铁公交通勤rush hour。",
               "kitHint": "十年变化：地铁线网扩张对比。",
               "kitNameZh": "地铁公交通勤",
-              "kitSummary": "PDF行：use the subway / take a bus；rush hour。",
+              "kitSummary": "rush hour。",
               "kitSlice": [
                 "the subway",
                 "from time to time",
@@ -66581,10 +66581,10 @@ const P1_DATA = {
               "sampleZh": "十年里公园和公共步道变化很大。现在有新跑道、更好的夜灯和更多长椅；以前角落更暗，也少地方坐。傍晚散步更安心。学完更愿意出去走，尽管城市依然很忙。",
               "sampleOk": true,
               "logic": "先总说公园与公共空间变化，再对比过去，补个人散步感受。",
-              "material": "附近公园散步：PDF地点：park；万能句 10mins walk。",
+              "material": "附近公园散步：",
               "kitHint": "城市十年变化第二套：绿地/步道升级，不讲广告。",
               "kitNameZh": "附近公园散步",
-              "kitSummary": "PDF地点：park；万能句 10mins walk。",
+              "kitSummary": "",
               "kitSlice": [
                 "a nearby park",
                 "from time to time",

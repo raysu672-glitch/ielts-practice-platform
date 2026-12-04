@@ -14,6 +14,9 @@ class P2Practice {
         this.hideEn = {}; // `${materialId}:${stepIndex}` -> true
         this.hideOpening = false;
         this.expandedMaterial = false;
+        /** @type {Set<string>} 套题已展开「另外两句」key = `${questionId}:${idx}` */
+        this.expandedCueKeys = new Set();
+        this.hideCueEnglish = false;
         this.returnQuestionIndex = null;
         this._ttsToken = 0;
         this._ttsAudio = null;
@@ -44,25 +47,78 @@ class P2Practice {
         this.loadBestScoresFromServer();
     }
 
-    /** 本题按小问编写的可背素材（优先于旧九套） */
+    /** 锚点包（按 anchorId / pack id） */
+    getAnchorPack(anchorId) {
+        if (!anchorId) return null;
+        const id = String(anchorId);
+        return this.corePacks().find((p) => p.anchorId === id || p.id === id || p.id === `anchor-${id}`) || null;
+    }
+
+    /** 套题小问 → 示范分步；末挂精神层面补充（约30秒） */
     cueMaterialFromQuestion(q) {
         if (!q || !Array.isArray(q.cueSteps) || !q.cueSteps.length) return null;
+        const cues = Array.isArray(q.cuePoints) ? q.cuePoints.filter(Boolean) : [];
+        const spiritId = q.spiritNum ? `spirit-${q.spiritNum}` : '';
+        const spiritPack = spiritId ? this.getMaterial(spiritId) : null;
         return {
             id: `q-${q.id}`,
             name: `题·${q.title}`,
-            type: '本题素材',
+            type: '本题·分步示范',
             summary: q.q || q.title || '',
-            steps: q.cueSteps.map((s) => ({
-                label: s.label || s.cue || '',
-                zhOutline: s.zhOutline || [],
-                hooks: s.hooks || [],
-                zh: s.zh || '',
-                en: s.en || '',
-                expandPatterns: s.expandPatterns || null
-            })),
-            endingTip: q.endingTip || '',
+            cuePoints: cues,
+            directionName: q.directionName || '',
+            directionGroup: q.directionGroup || '',
+            directionReuse: q.directionReuse || '',
+            studentTip: q.studentTip || '',
+            spiritNum: q.spiritNum || null,
+            spiritName: q.spiritName || (spiritPack && spiritPack.name) || '',
+            spiritZhSteps: Array.isArray(q.spiritZhSteps) ? q.spiritZhSteps : [],
+            spiritItems: Array.isArray(q.spiritItems) ? q.spiritItems : [],
+            spiritZh: q.spiritZh || q.endingTip || '',
+            spiritEn: q.spiritEn || '',
+            spiritNote: q.spiritNote || '',
+            gainEn: q.gainEn || '',
+            steps: q.cueSteps.map((s, i) => {
+                const p1Steps = Array.isArray(s.p1Steps) && s.p1Steps.length
+                    ? s.p1Steps
+                    : this.legacyP1Steps(s);
+                const lineZh = (p1Steps[0] && p1Steps[0].zh) || s.lineZh || '';
+                const lineEn = (p1Steps[0] && p1Steps[0].en) || s.lineEn || '';
+                return {
+                    cue: s.cue || cues[i] || '',
+                    label: s.label || s.cue || cues[i] || '',
+                    role: s.role || '',
+                    lineZh,
+                    lineEn,
+                    p1Steps,
+                    packId: spiritId,
+                    packName: q.spiritName || '',
+                    zhOutline: p1Steps.map((p) => (p.zh ? `${p.k}：${p.zh}` : p.k)),
+                    hooks: [],
+                    zh: s.zh || p1Steps.map((p) => p.k).join(' → '),
+                    en: s.en || p1Steps.map((p) => p.en).filter(Boolean).join(' '),
+                    expandPatterns: null
+                };
+            }),
+            endingTip: q.spiritZh || q.endingTip || '',
             _fromQuestionId: q.id
         };
+    }
+
+    /** 旧数据回退：line + hooks → 三步 */
+    legacyP1Steps(s) {
+        const hook = Array.isArray(s.hooks) && s.hooks[0] ? s.hooks[0] : {};
+        const out = [];
+        if (s.lineZh || s.lineEn) {
+            out.push({ k: '正面', en: s.lineEn || '', zh: s.lineZh || '' });
+        }
+        if (hook.s1 || hook.s1En) {
+            out.push({ k: '举例', en: hook.s1En || '', zh: hook.s1 || '' });
+        }
+        if (hook.s2 || hook.s2En) {
+            out.push({ k: '细节', en: hook.s2En || '', zh: hook.s2 || '' });
+        }
+        return out;
     }
 
     cueMaterials() {
@@ -71,9 +127,22 @@ class P2Practice {
             .filter(Boolean);
     }
 
+    corePacks() {
+        const raw = (typeof window !== 'undefined' && (window.P2_ANCHOR_BANK || window.P2_CORE_PACKS))
+            ? (window.P2_ANCHOR_BANK || window.P2_CORE_PACKS)
+            : null;
+        const packs = raw && Array.isArray(raw.packs) ? raw.packs : [];
+        return packs.map((p) => ({
+            ...p,
+            // 背素材：锚点/感受库，不挂 56 题小问
+            cuePoints: [],
+        }));
+    }
+
     mainMaterials() {
-        const cue = this.cueMaterials();
-        if (cue.length) return cue;
+        const packs = this.corePacks();
+        if (packs.length) return packs;
+        // 回退：旧九套（无短核数据时）
         return (this.data.materials || []).filter(m => !m.optional);
     }
 
@@ -84,6 +153,8 @@ class P2Practice {
             const q = (this.data.questions || []).find((x) => x.id === qid);
             return this.cueMaterialFromQuestion(q);
         }
+        const pack = this.corePacks().find((m) => m.id === id);
+        if (pack) return pack;
         return (this.data.materials || []).find(m => m.id === id) || null;
     }
 
@@ -458,8 +529,8 @@ class P2Practice {
         const box = document.getElementById('p2MaterialList');
         if (!box) return;
         const mains = this.mainMaterials();
-        const usingCue = this.cueMaterials().length > 0;
-        const optional = usingCue ? [] : (this.data.materials || []).filter(m => m.optional);
+        const usingPacks = this.corePacks().length > 0;
+        const optional = usingPacks ? [] : (this.data.materials || []).filter(m => m.optional);
         box.innerHTML = '';
 
         const renderItem = (m) => {
@@ -473,7 +544,7 @@ class P2Practice {
                     <span class="category-name">${this.escapeHtml(m.name)}</span>
                     <span class="category-count">${done}/${total}</span>
                 </div>
-                <div class="p2-side-type">${this.escapeHtml(m.type || '')}${m.audience === 'boy' ? ' · 男生向' : m.audience === 'girl' ? ' · 女生向' : ''}${m.optional ? ' · 补充' : ''}</div>
+                <div class="p2-side-type">${this.escapeHtml(m.type || '')}${m.optional ? ' · 补充' : ''}</div>
             `;
             return div;
         };
@@ -495,21 +566,51 @@ class P2Practice {
         this.materialId = id;
         this.progress.openedMaterial = true;
         this.saveProgress();
-        if (m.variants && m.variants.length && !m.variants.some(v => v.id === this.variantId)) {
+        if (m.isSpirit) {
+            // 精神库默认标准版；换词版手动点选
+            if (this.variantId && !(m.variants || []).some((v) => v.id === this.variantId)) {
+                this.variantId = null;
+            }
+        } else if (m.variants && m.variants.length && !m.variants.some(v => v.id === this.variantId)) {
             this.variantId = m.variants[0].id;
         }
         this.renderMaterialList();
         this.renderMaterialCard();
     }
 
+    activeSpiritSteps(m) {
+        if (!m) return [];
+        if (m.isSpirit && this.variantId && Array.isArray(m.variants)) {
+            const v = m.variants.find((x) => x.id === this.variantId);
+            if (v && Array.isArray(v.steps) && v.steps.length) return v.steps;
+        }
+        return m.steps || [];
+    }
+
     currentStepBody(m, stepIndex) {
-        const step = m.steps[stepIndex];
         const lib = (m && m.expandPatterns) || null;
-        if (!step) return { label: '', zh: '', en: '', zhOutline: [], hooks: [], expandPatterns: lib };
+        if (m && m.isSpirit) {
+            const steps = this.activeSpiritSteps(m);
+            const step = steps[stepIndex];
+            if (!step) return { cue: '', label: '', zh: '', en: '', zhOutline: [], hooks: [], expandPatterns: lib };
+            return {
+                cue: '',
+                label: step.label || `第 ${stepIndex + 1} 步`,
+                zh: step.zh || '',
+                en: step.en || '',
+                zhOutline: Array.isArray(step.zhOutline) ? step.zhOutline : (step.zh ? [step.zh] : []),
+                hooks: [],
+                expandPatterns: null,
+                spiritMode: true
+            };
+        }
+        const step = m.steps[stepIndex];
+        if (!step) return { cue: '', label: '', zh: '', en: '', zhOutline: [], hooks: [], expandPatterns: lib };
         // yumeng step1 (主体) uses variant
         if (stepIndex === 1 && m.variants && m.variants.length) {
             const v = m.variants.find(x => x.id === this.variantId) || m.variants[0];
             return {
+                cue: step.cue || '',
                 label: step.label,
                 zh: v.zh,
                 en: v.en,
@@ -520,6 +621,7 @@ class P2Practice {
             };
         }
         return {
+            cue: step.cue || '',
             label: step.label,
             zh: step.zh,
             en: step.en,
@@ -548,18 +650,42 @@ class P2Practice {
         return `<div class="p2-zh-outline"><div class="p2-zh-outline-title">中文思路（先背这条线）</div><ol>${items}</ol></div>`;
     }
 
+    /** 套题：库内另外两句（标签固定「说白了/比如」，不翻译；英文练 + 中文对照） */
+    renderCueBankExpand(hook, expandPatterns) {
+        if (!hook || !(hook.s1 || hook.s2 || hook.s1En || hook.s2En)) return '';
+        const p = this.resolveExpandPattern(hook, expandPatterns);
+        const q1 = p.q1 || '说白了？';
+        const q2 = p.q2 || '比如？';
+        const en1 = hook.s1En || '';
+        const en2 = hook.s2En || '';
+        const zh1 = hook.s1 || '';
+        const zh2 = hook.s2 || '';
+        return `
+            <div class="p2-cue-expand-box">
+                <div class="p2-expand-tags"><span class="p2-expand-tag">${this.escapeHtml(p.slogan || '说白了 → 比如')} · 锚点</span></div>
+                <div class="p2-expand-pair"><span class="p2-expand-q">${this.escapeHtml(q1)}</span> ${this.escapeHtml(en1 || zh1)}</div>
+                ${zh1 && en1 ? `<div class="p2-cue-expand-zh">对照：${this.escapeHtml(zh1)}</div>` : ''}
+                <div class="p2-expand-pair"><span class="p2-expand-q">${this.escapeHtml(q2)}</span> ${this.escapeHtml(en2 || zh2)}</div>
+                ${zh2 && en2 ? `<div class="p2-cue-expand-zh">对照：${this.escapeHtml(zh2)}</div>` : ''}
+            </div>
+        `;
+    }
+
     renderExpandHooks(hooks, expandPatterns) {
         const list = Array.isArray(hooks) ? hooks.filter(h => h && h.hook) : [];
         if (!list.length) return '';
         const blocks = list.map((h, i) => {
             if (h.s1 != null || h.s2 != null || h.pattern) {
                 const p = this.resolveExpandPattern(h, expandPatterns);
+                const hasEn = !!(h.s1En || h.s2En);
                 return `
                     <div class="p2-hook-item">
                         <div class="p2-hook-line"><span class="p2-hook-idx">${i + 1}</span>${this.escapeHtml(h.hook)}</div>
                         <div class="p2-expand-tags"><span class="p2-expand-tag">${this.escapeHtml(p.slogan)}</span></div>
-                        <div class="p2-expand-pair"><span class="p2-expand-q">${this.escapeHtml(p.q1)}</span> ${this.escapeHtml(h.s1 || '')}</div>
-                        <div class="p2-expand-pair"><span class="p2-expand-q">${this.escapeHtml(p.q2)}</span> ${this.escapeHtml(h.s2 || '')}</div>
+                        <div class="p2-expand-pair"><span class="p2-expand-q">${this.escapeHtml(p.q1)}</span> ${this.escapeHtml(hasEn ? (h.s1En || '') : (h.s1 || ''))}</div>
+                        ${hasEn && h.s1 ? `<div class="p2-cue-expand-zh">对照：${this.escapeHtml(h.s1)}</div>` : ''}
+                        <div class="p2-expand-pair"><span class="p2-expand-q">${this.escapeHtml(p.q2)}</span> ${this.escapeHtml(hasEn ? (h.s2En || '') : (h.s2 || ''))}</div>
+                        ${hasEn && h.s2 ? `<div class="p2-cue-expand-zh">对照：${this.escapeHtml(h.s2)}</div>` : ''}
                     </div>
                 `;
             }
@@ -628,11 +754,43 @@ class P2Practice {
             this.setMode('apply');
             if (idx != null) this.selectQuestion(idx);
         });
+        const memCueBox = document.getElementById('p2MemCueBox');
+        const memCueList = document.getElementById('p2MemCues');
+        const memCues = Array.isArray(m.cuePoints) && m.cuePoints.length
+            ? m.cuePoints
+            : (m.steps || []).map((s) => s.cue || s.label).filter(Boolean);
+        if (memCueBox && memCueList) {
+            if (memCues.length) {
+                memCueBox.hidden = false;
+                memCueList.innerHTML = memCues.map((c) => `<li>${this.escapeHtml(c)}</li>`).join('');
+            } else {
+                memCueBox.hidden = true;
+                memCueList.innerHTML = '';
+            }
+        }
+        const activeSteps = m.isSpirit ? this.activeSpiritSteps(m) : (m.steps || []);
         const done = this.materialDoneCount(m.id);
-        document.getElementById('p2MemStepProgress').textContent = `${done} / ${(m.steps || []).length} 段已过`;
+        document.getElementById('p2MemStepProgress').textContent = `${done} / ${activeSteps.length} 段已过`;
 
         const varBar = document.getElementById('p2VariantBar');
-        if (m.variants && m.variants.length) {
+        if (m.isSpirit && m.variants && m.variants.length) {
+            varBar.style.display = 'flex';
+            const mainActive = !this.variantId ? ' active' : '';
+            varBar.innerHTML = `
+                <button type="button" class="p2-variant-btn${mainActive}" data-variant="">标准版</button>
+                ${m.variants.map((v) => `
+                    <button type="button" class="p2-variant-btn${v.id === this.variantId ? ' active' : ''}" data-variant="${this.escapeHtml(v.id)}">
+                        ${this.escapeHtml(v.label)}
+                    </button>
+                `).join('')}
+            `;
+            varBar.querySelectorAll('[data-variant]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    this.variantId = btn.dataset.variant || null;
+                    this.renderMaterialCard();
+                });
+            });
+        } else if (!m.isSpirit && m.variants && m.variants.length) {
             varBar.style.display = 'flex';
             varBar.innerHTML = m.variants.map(v => `
                 <button type="button" class="p2-variant-btn${v.id === this.variantId ? ' active' : ''}" data-variant="${this.escapeHtml(v.id)}">
@@ -652,23 +810,28 @@ class P2Practice {
 
         const stepsBox = document.getElementById('p2MemSteps');
         stepsBox.innerHTML = '';
-        (m.steps || []).forEach((_, i) => {
+        activeSteps.forEach((_, i) => {
             const body = this.currentStepBody(m, i);
             const key = this.stepKey(m.id, i);
             const hidden = !!this.hideEn[key];
             const passed = !!this.progress.doneSteps[key];
             const div = document.createElement('div');
             div.className = 'step-item p2-step-item' + (passed ? ' passed' : '');
+            const stepTitle = body.cue || body.label || `第 ${i + 1} 段`;
+            const zhLabel = body.spiritMode ? '中文记忆' : '完整中文（示范）';
+            const enText = body.en
+                ? this.escapeHtml(body.en)
+                : '<span class="p2-en-placeholder">（暂无英文）</span>';
             div.innerHTML = `
                 <div class="step-header">
                     <div class="step-number">${i + 1}</div>
-                    <div class="step-title">${this.escapeHtml(body.label)}${body.variantLabel ? ` · ${this.escapeHtml(body.variantLabel)}` : ''}</div>
+                    <div class="step-title">${this.escapeHtml(stepTitle)}${body.variantLabel ? ` · ${this.escapeHtml(body.variantLabel)}` : ''}</div>
                 </div>
-                ${this.renderZhOutline(body.zhOutline)}
-                ${this.renderExpandHooks(body.hooks, body.expandPatterns)}
-                <div class="p2-step-zh"><span class="p2-zh-label">完整中文（示范）</span>${this.escapeHtml(body.zh)}</div>
+                ${body.spiritMode ? '' : this.renderZhOutline(body.zhOutline)}
+                ${body.spiritMode ? '' : this.renderExpandHooks(body.hooks, body.expandPatterns)}
+                <div class="p2-step-zh"><span class="p2-zh-label">${zhLabel}</span>${this.escapeHtml(body.zh || '')}</div>
                 <div class="p2-step-en${hidden ? ' is-hidden' : ''}" data-en-block="${i}">
-                    ${hidden ? '<span class="p2-en-placeholder">英文已遮挡 · 试着自己说出来</span>' : this.escapeHtml(body.en)}
+                    ${hidden ? '<span class="p2-en-placeholder">英文已遮挡 · 试着自己说出来</span>' : enText}
                 </div>
                 <div class="p2-step-actions">
                     <button type="button" class="btn btn-sm btn-secondary p2-listen-step" data-step="${i}">听本段</button>
@@ -1202,154 +1365,129 @@ class P2Practice {
         const matIds = cueMat ? [] : this.applyMaterialIds(q);
         const selectedId = cueMat ? cueMat.id : this.selectedApplyMaterialId(q);
         const primary = cueMat || this.getMaterial(selectedId);
-        const ending = q.endingTip || (primary && primary.endingTip) || '扣回本题感受收尾';
-        const hint = cueMat
-            ? (q.materialHint || '按上面题卡小问逐条说；展开即本题要背的内容。')
-            : ((q.materialHintById && q.materialHintById[selectedId]) || q.materialHint || '');
         const openingOverride = q.openingById && q.openingById[selectedId];
         const openingEn = (openingOverride && openingOverride.en) || q.openingEn || '';
         const openingZh = (openingOverride && openingOverride.zh) || q.openingZh || '';
 
         const blocks = document.getElementById('p2ApplyBlocks');
-        const switcher = (!cueMat && matIds.length > 1)
-            ? `<div class="p2-mat-switch" role="group" aria-label="选择物品素材版本">
-                ${matIds.map(id => {
-                    const m = this.getMaterial(id);
-                    const label = this.audienceLabel(m) || (m ? m.name : id);
-                    const short = m ? (m.id === 'basketball' ? '篮球' : m.id === 'bear' ? '小熊' : m.name) : id;
-                    const active = id === selectedId ? ' active' : '';
-                    return `<button type="button" class="p2-mat-opt${active}" data-apply-mat="${this.escapeHtml(id)}">${this.escapeHtml(label)} · ${this.escapeHtml(short)}</button>`;
-                }).join('')}
-               </div>`
-            : '';
+        const cueSteps = cueMat ? (cueMat.steps || []) : [];
+        const directionName = (cueMat && cueMat.directionName)
+            || q.directionName
+            || '';
+        const directionGroup = (cueMat && cueMat.directionGroup) || q.directionGroup || '';
+        const directionReuse = (cueMat && cueMat.directionReuse)
+            || q.directionReuse
+            || '';
+        const studentTip = (cueMat && cueMat.studentTip) || q.studentTip || '';
+        const spiritName = (cueMat && cueMat.spiritName) || q.spiritName || '';
+        const spiritNote = (cueMat && cueMat.spiritNote) || q.spiritNote || '';
+        const spiritZhSteps = (cueMat && cueMat.spiritZhSteps && cueMat.spiritZhSteps.length)
+            ? cueMat.spiritZhSteps
+            : (Array.isArray(q.spiritZhSteps) ? q.spiritZhSteps : []);
+        const spiritEn = (cueMat && cueMat.spiritEn) || q.spiritEn || '';
+        const gainEn = (cueMat && cueMat.gainEn) || q.gainEn || '';
+        const enHidden = this.hideCueEnglish;
 
-        const matTag = cueMat ? `本题·${q.title}` : (primary ? primary.name : (selectedId || ''));
-        const angleKey = cueMat ? '' : String(q.applyMaterialAngle || '').trim();
-        const angledSteps = cueMat ? [] : this.applyAngledSteps(primary, angleKey, selectedId);
-
-        // 本题答题线 / cueSteps 提纲
-        const applyOutline = Array.isArray(q.applyOutline) && q.applyOutline.length
-            ? q.applyOutline
-            : (cueMat ? cueMat.steps.map((s) => ({
-                label: s.label,
-                line: (s.zhOutline || []).join('；')
-            })) : null);
-        let stepSummaries = '';
-        let outlineLabel = '素材提纲（可直接串）';
-        if (applyOutline && applyOutline.length) {
-            outlineLabel = cueMat
-                ? '本题答题线（逐条对应上面题卡小问；展开=要背正文）'
-                : '答题线（逐条对应上面题卡小问）';
-            stepSummaries = applyOutline.map((item, i) => {
-                const cue = cues[i] || '';
-                const cueHtml = cue
-                    ? `<div class="p2-outline-cue">${this.escapeHtml(cue)}</div>`
-                    : '';
-                if (typeof item === 'string') {
-                    return `<li>${cueHtml}${this.escapeHtml(item)}</li>`;
-                }
-                const label = item.label || item.k || '';
-                const line = item.line || item.v || item.text || '';
-                if (label && line) {
-                    return `<li>${cueHtml}<strong>${this.escapeHtml(label)}</strong>：${this.escapeHtml(line)}</li>`;
-                }
-                return `<li>${cueHtml}${this.escapeHtml(label || line)}</li>`;
+        let cueCards = '';
+        if (cueSteps.length) {
+            cueCards = cueSteps.map((s, i) => {
+                const cue = s.cue || cues[i] || '';
+                const p1 = Array.isArray(s.p1Steps) && s.p1Steps.length
+                    ? s.p1Steps
+                    : this.legacyP1Steps(s);
+                const rows = p1.map((p, j) => {
+                    const enText = enHidden
+                        ? '<span class="p2-en-placeholder">英文已遮挡</span>'
+                        : this.escapeHtml(p.en || '');
+                    return `<div class="p2-p1-row">
+                        <div class="p2-p1-k">${this.escapeHtml(p.k || `${j + 1}`)}</div>
+                        <div class="p2-p1-body">
+                            <div class="p2-p1-en${enHidden ? ' is-hidden' : ''}">${enText}</div>
+                            ${p.zh ? `<div class="p2-p1-zh">${this.escapeHtml(p.zh)}</div>` : ''}
+                        </div>
+                    </div>`;
+                }).join('');
+                return `<section class="p2-cue-card" data-cue-idx="${i}">
+                    <header class="p2-cue-card-hd">
+                        <span class="p2-cue-card-num">小问 ${i + 1}</span>
+                        <span class="p2-cue-card-q">${this.escapeHtml(cue)}</span>
+                        ${s.label ? `<span class="p2-cue-card-tag">${this.escapeHtml(s.label)}</span>` : ''}
+                    </header>
+                    <div class="p2-p1-rows">${rows}</div>
+                    <div class="p2-cue-actions">
+                        <button type="button" class="btn btn-sm btn-secondary" data-listen-cue="${i}">听本问英文</button>
+                    </div>
+                </section>`;
             }).join('');
         } else {
-            stepSummaries = (primary?.steps || []).map((s, i) => {
-                const body = primary ? this.currentStepBodyForApply(primary, i) : s;
-                if (body.zhOutline && body.zhOutline.length) {
-                    return `<li><strong>${this.escapeHtml(s.label)}</strong>：${this.escapeHtml(body.zhOutline.join(' → '))}</li>`;
-                }
-                const short = (body.zh || '').slice(0, 36);
-                return `<li><strong>${this.escapeHtml(s.label)}</strong>：${this.escapeHtml(short)}${(body.zh || '').length > 36 ? '…' : ''}</li>`;
-            }).join('');
+            cueCards = '<p class="tip-empty">暂无分步答法</p>';
         }
-        const endingNote = cueMat
-            ? '收尾扣回本题感受；中间按小问说满，不要跳去别的旧故事。'
-            : (applyOutline && applyOutline.length
-                ? '收尾扣回本题感受即可。'
-                : '用素材感受自然收住即可。');
-        const matTagLabel = cueMat ? '背诵内容' : (applyOutline && applyOutline.length
-            ? (angledSteps.length ? '本题对应角度' : '可借用细节')
-            : '套用素材');
-        const matTagText = cueMat
-            ? matTag
-            : (applyOutline && applyOutline.length && angledSteps.length
-                ? `${matTag} · ${angledSteps.map((s) => s.label).join(' / ')}`
-                : matTag);
 
-        const stepsForExpand = cueMat
-            ? (cueMat.steps || [])
-            : ((applyOutline && angledSteps.length) ? angledSteps : (primary?.steps || []));
-        const fullSteps = stepsForExpand.map((s, idx) => {
-            const body = cueMat
-                ? {
-                    zh: s.zh || '',
-                    en: s.en || '',
-                    zhOutline: s.zhOutline || [],
-                    hooks: s.hooks || [],
-                    expandPatterns: s.expandPatterns || primary?.expandPatterns || null
-                }
-                : this.currentStepBodyForApply(primary, (primary?.steps || []).indexOf(s) >= 0
-                    ? (primary.steps.indexOf(s))
-                    : idx);
-            const cueLine = s.cue || cues[idx] || '';
-            return `
-                <div class="p2-full-step">
-                    <div class="p2-full-label">${idx + 1}. ${this.escapeHtml(s.label || '')}${cueLine ? ` <span class="p2-outline-cue">（${this.escapeHtml(cueLine)}）</span>` : ''}</div>
-                    ${this.renderZhOutline(body.zhOutline)}
-                    ${this.renderExpandHooks(body.hooks, body.expandPatterns)}
-                    <div class="p2-step-zh"><span class="p2-zh-label">完整中文（示范）</span>${this.escapeHtml(body.zh)}</div>
-                    <div class="p2-step-en">${this.escapeHtml(body.en)}</div>
-                </div>
-            `;
-        }).join('');
+        const spiritPack = q.spiritNum ? this.getMaterial(`spirit-${q.spiritNum}`) : null;
+        const spiritEnSteps = (spiritPack && Array.isArray(spiritPack.enSteps) && spiritPack.enSteps.length)
+            ? spiritPack.enSteps
+            : [];
+        const spiritMem = spiritZhSteps.length
+            ? `<ol class="p2-spirit-mem">${spiritZhSteps.map((z, i) => {
+                const enLine = spiritEnSteps[i] || '';
+                return `<li>
+                    <div class="p2-spirit-zh">${this.escapeHtml(z)}</div>
+                    ${enLine ? `<div class="p2-spirit-en${enHidden ? ' is-hidden' : ''}">${
+                        enHidden
+                            ? '<span class="p2-en-placeholder">英文已遮挡</span>'
+                            : this.escapeHtml(enLine)
+                    }</div>` : ''}
+                </li>`;
+            }).join('')}</ol>`
+            : '';
+        const spiritEnHtml = (!spiritEnSteps.length && spiritEn)
+            ? `<div class="p2-spirit-en-block${enHidden ? ' is-hidden' : ''}">${
+                enHidden
+                    ? '<span class="p2-en-placeholder">英文已遮挡 · 按中文四步开口</span>'
+                    : this.escapeHtml(spiritEn)
+            }</div>`
+            : '';
+        const gainHtml = gainEn
+            ? `<div class="p2-gain-box">
+                <div class="p2-gain-label">可选收获</div>
+                <div class="p2-gain-en${enHidden ? ' is-hidden' : ''}">${
+                    enHidden
+                        ? '<span class="p2-en-placeholder">英文已遮挡</span>'
+                        : this.escapeHtml(gainEn)
+                }</div>
+              </div>`
+            : '';
+
+        const memorizePackId = q.spiritNum ? `spirit-${q.spiritNum}` : (gainEn ? 'spirit-gain' : '');
 
         blocks.innerHTML = `
-            <div class="step-item p2-apply-block">
-                <div class="step-header">
-                    <div class="step-number">1</div>
-                    <div class="step-title">开头 · 扣题过渡（约 15 秒）</div>
-                </div>
-                ${openingZh ? `<div class="p2-step-zh">${this.escapeHtml(openingZh)}</div>` : ''}
-                <div class="p2-step-en${this.hideOpening ? ' is-hidden' : ''}">
-                    ${this.hideOpening ? '<span class="p2-en-placeholder">过渡句已遮挡 · 试着自己说</span>' : this.escapeHtml(openingEn)}
-                </div>
+            <section class="p2-dir-card">
+                <div class="p2-dir-label">具体方向${directionGroup ? ` · ${this.escapeHtml(directionGroup)}` : ''}</div>
+                <div class="p2-dir-name">${this.escapeHtml(directionName || '本题方向')}</div>
+                ${openingEn ? `<div class="p2-dir-open-en${this.hideOpening ? ' is-hidden' : ''}">${
+                    this.hideOpening
+                        ? '<span class="p2-en-placeholder">开口已遮挡</span>'
+                        : this.escapeHtml(openingEn)
+                }</div>` : ''}
                 <div class="p2-step-actions">
-                    <button type="button" class="btn btn-sm btn-secondary" id="p2ListenOpening">听过渡句</button>
+                    <button type="button" class="btn btn-sm btn-secondary" id="p2ListenOpening">听开口</button>
                     <button type="button" class="btn btn-sm btn-secondary" id="p2ToggleOpening">${this.hideOpening ? '显示英文' : '遮挡英文'}</button>
+                    <button type="button" class="btn btn-sm btn-secondary" id="p2ToggleCueEn">${this.hideCueEnglish ? '显示小问英文' : '遮挡小问英文'}</button>
+                    <button type="button" class="btn btn-sm btn-primary" id="p2GoMemorize">${memorizePackId ? '去背精神层面补充' : '去背素材'}</button>
                 </div>
+            </section>
+
+            <div class="p2-cue-stack">
+                <div class="p2-stack-label">题卡小问</div>
+                ${cueCards}
             </div>
 
-            <div class="step-item p2-apply-block">
-                <div class="step-header">
-                    <div class="step-number">2</div>
-                    <div class="step-title">${applyOutline && applyOutline.length ? '中间 · 答本题（约 1 分 30 秒）' : '中间 · 套素材（约 1 分 30 秒）'}</div>
-                </div>
-                ${switcher}
-                <div class="p2-material-tag">${matTagLabel}：【${this.escapeHtml(matTagText)}】</div>
-                <div class="p2-material-hint">${this.escapeHtml(hint)}</div>
-                <div class="p2-outline-label">${this.escapeHtml(outlineLabel)}</div>
-                <ul class="p2-step-summary-list">${stepSummaries}</ul>
-                <div class="p2-step-actions">
-                    <button type="button" class="btn btn-sm btn-secondary" id="p2ExpandMat">${this.expandedMaterial ? '收起本题素材' : (cueMat ? '展开本题要背正文' : (angledSteps.length ? '展开对应角度正文' : '展开相关素材（可选）'))}</button>
-                    <button type="button" class="btn btn-sm btn-primary" id="p2GoMemorize">${cueMat ? '去背本题' : '去背这篇'}</button>
-                </div>
-                <div class="p2-full-material" id="p2FullMaterial" style="display:${this.expandedMaterial ? 'block' : 'none'}">
-                    ${cueMat ? '<p class="tip-empty" style="margin-bottom:8px;">下面按题卡小问分段；这就是要背的内容，说白了→比如展开即可。</p>' : (angledSteps.length && applyOutline ? '<p class="tip-empty" style="margin-bottom:8px;">下面只显示本题要用的角度。</p>' : '')}
-                    ${fullSteps || '<p class="tip-empty">暂无本题素材（稍后按小问补齐）</p>'}
-                </div>
-            </div>
-
-            <div class="step-item p2-apply-block">
-                <div class="step-header">
-                    <div class="step-number">3</div>
-                    <div class="step-title">结尾 · 感受收尾（约 15 秒）</div>
-                </div>
-                <div class="p2-ending-tip">${this.escapeHtml(ending)}</div>
-                <p class="p2-ending-note">${this.escapeHtml(endingNote)}</p>
-            </div>
+            <section class="p2-spirit-card">
+                <div class="p2-spirit-label">精神层面补充${spiritName ? ` · ${this.escapeHtml(spiritName)}` : ''}${spiritNote ? ` · ${this.escapeHtml(spiritNote)}` : ''}</div>
+                ${spiritMem}
+                ${spiritEnHtml}
+                ${gainHtml}
+            </section>
         `;
 
         const sampleEn = (q.sampleEnById && q.sampleEnById[selectedId]) || q.sampleEn || '';
@@ -1358,7 +1496,7 @@ class P2Practice {
             ? `<details class="p2-sample-box">
                 <summary>参考答案 <span class="p2-sample-badge">6分+示例</span></summary>
                 <p class="p2-sample-text">${this.escapeHtml(sampleEn)}</p>
-                ${sampleZh ? `<p class="p2-sample-hint">${this.escapeHtml(sampleZh)}</p>` : '<p class="p2-sample-hint">按本题开头 + 素材细节 + 感受收尾组织；可对照练习，不必逐字背诵。</p>'}
+                ${sampleZh ? `<p class="p2-sample-hint">${this.escapeHtml(sampleZh)}</p>` : '<p class="p2-sample-hint">按「方向开口 → 小问 P1 三步 → 精神层面」串讲；可对照练习，不必逐字背。</p>'}
                </details>`
             : '';
         if (sampleHtml) {
@@ -1395,28 +1533,34 @@ class P2Practice {
             this.expandedMaterial = !this.expandedMaterial;
             this.renderApplyCard();
         });
-        blocks.querySelectorAll('[data-apply-mat]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const mid = btn.getAttribute('data-apply-mat');
-                if (!mid || mid === selectedId) return;
-                this.applyMaterialChoice[q.id] = mid;
-                this.hideOpening = false;
-                this.expandedMaterial = false;
-                this.renderQuestionList();
-                this.renderApplyCard();
+        document.getElementById('p2ToggleCueEn')?.addEventListener('click', () => {
+            this.hideCueEnglish = !this.hideCueEnglish;
+            this.renderApplyCard();
+        });
+        blocks.querySelectorAll('[data-listen-cue]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                const idx = Number(btn.getAttribute('data-listen-cue'));
+                const step = cueSteps[idx];
+                if (!step) return;
+                const p1 = Array.isArray(step.p1Steps) && step.p1Steps.length
+                    ? step.p1Steps
+                    : this.legacyP1Steps(step);
+                const text = p1.map((p) => p.en).filter(Boolean).join('. ')
+                    || step.lineEn
+                    || '';
+                if (!text) return;
+                const akey = q.id != null ? `question:${q.id}:cue:${idx}` : '';
+                this.speakText(text, e.currentTarget, akey);
             });
         });
         document.getElementById('p2GoMemorize')?.addEventListener('click', () => {
             this.returnQuestionIndex = this.questionIndex;
-            const mid = cueMat ? cueMat.id : (selectedId || q.materialId || matIds[0]);
-            if (!cueMat && angleKey) {
-                try {
-                    sessionStorage.setItem('p2FocusAngle', angleKey);
-                    sessionStorage.setItem('p2FocusMaterial', mid);
-                } catch (_) { /* ignore */ }
-            }
+            const mid = memorizePackId
+                || (q.directionId || q.anchorId ? `anchor-${q.directionId || q.anchorId}` : '')
+                || q.materialId
+                || '';
             this.setMode('memorize');
-            this.selectMaterial(mid);
+            if (mid) this.selectMaterial(mid);
         });
 
         const prev = document.getElementById('p2PrevQBtn');
