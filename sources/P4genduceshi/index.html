@@ -248,6 +248,50 @@
             display: none !important;
         }
 
+        .speed-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            margin: 0 0 18px;
+        }
+
+        .speed-controls-label {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-right: 4px;
+        }
+
+        .speed-btn {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+        }
+
+        .speed-btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            color: var(--accent-light);
+        }
+
+        .speed-btn.active {
+            border-color: var(--accent);
+            background: rgba(249, 115, 22, 0.16);
+            color: var(--accent-light);
+        }
+
+        .speed-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
         @keyframes pulse {
             0%, 100% { opacity: 1; }
             50% { opacity: 0.75; }
@@ -501,12 +545,16 @@
                     <strong>评分方式：</strong>后端将录音转成文字（DeepSeek ASR，超 2 分钟自动切段），再与原文逐词比对，用最长公共子序列（LCS）计算匹配度。<br>
                     <strong>任务计次：</strong>识别率 ≥30% 才计入当日练习次数；需有效完成 3 次才算当天任务完成。≥70% 可用于次日换篇。<br>
                     <strong>得分公式：</strong>得分 = 匹配单词数 ÷ 原文总单词数 × 100<br>
-                    <strong>请戴耳机：</strong>外放时原声会从喇叭进麦克风。录音里如果能对上原文，会先把这段原声减掉，再用剩下的声音打分。减完几乎没剩下你的声音，或录音本身几乎没声音，这次不计入成绩。没有耳机时可以选择把原文放轻后再录。识别需要一些时间，请耐心等待。
+                    <strong>请戴耳机：</strong>外放时原声会从喇叭进麦克风。录音里如果能对上原文，会先把这段原声减掉，再用剩下的声音打分。减完几乎没剩下你的声音，或录音本身几乎没声音，这次不计入成绩。没有耳机时可以选择把原文放轻后再录。识别需要一些时间，请耐心等待。<br>
+                    <strong>语速：</strong>开始前可选 0.8 / 0.9 / 1 / 1.1 / 1.2 倍速；测试进行中不可改。
                 </div>
             </section>
 
             <!-- 测试控制 -->
             <section>
+                <div class="speed-controls" id="speedControls" role="group" aria-label="原文语速">
+                    <span class="speed-controls-label">语速</span>
+                </div>
                 <div class="test-controls">
                     <button id="testBtn" class="test-btn">
                         <span>▶</span>
@@ -579,6 +627,7 @@
     <script src="upload-error.js?v=20261022a"></script>
     <script src="mic-constraints.js?v=20261120a"></script>
     <script src="playback-only.js?v=20261120c"></script>
+    <script src="playback-speed.js?v=20261204a"></script>
     <script>
         // ==================== 配置 ====================
         const API_BASE = (window.API_CONFIG && window.API_CONFIG.API_BASE) || '/api/p4';
@@ -622,7 +671,7 @@
                     url.searchParams.set(key, value);
                 });
             } catch (e) {}
-            url.searchParams.set('v', '20260904g');
+            url.searchParams.set('v', '20261204speed');
             return url.href;
         }
 
@@ -682,7 +731,8 @@
             trailTimer: null,
             trailTick: null,
             routePending: false,
-            playbackRoute: 'headphones'
+            playbackRoute: 'headphones',
+            playbackSpeed: 1
         };
 
         // 跟读会落后原文，原文结束后继续录几秒再收录音
@@ -935,10 +985,55 @@
             });
         }
 
+        function setSpeedControlsEnabled(enabled) {
+            var root = document.getElementById('speedControls');
+            if (!root) return;
+            root.querySelectorAll('.speed-btn').forEach(function(btn) {
+                btn.disabled = !enabled;
+            });
+        }
+
+        function syncSpeedButtons() {
+            var root = document.getElementById('speedControls');
+            if (!root) return;
+            root.querySelectorAll('.speed-btn').forEach(function(btn) {
+                var speed = normalizePlaybackSpeed(btn.dataset.speed);
+                btn.classList.toggle('active', Math.abs(speed - state.playbackSpeed) < 0.001);
+                btn.setAttribute('aria-pressed', Math.abs(speed - state.playbackSpeed) < 0.001 ? 'true' : 'false');
+            });
+        }
+
+        function renderSpeedControls() {
+            var root = document.getElementById('speedControls');
+            if (!root) return;
+            root.replaceChildren();
+            var span = document.createElement('span');
+            span.className = 'speed-controls-label';
+            span.textContent = '语速';
+            root.appendChild(span);
+            GENDU_SPEED_OPTIONS.forEach(function(speed) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'speed-btn';
+                btn.dataset.speed = String(speed);
+                btn.textContent = formatPlaybackSpeedLabel(speed);
+                btn.addEventListener('click', function() {
+                    if (state.isTesting || state.isScoring || state.routePending) return;
+                    state.playbackSpeed = savePlaybackSpeed(speed);
+                    applyPlaybackSpeed(state.audioPlayer, state.playbackSpeed);
+                    syncSpeedButtons();
+                });
+                root.appendChild(btn);
+            });
+            syncSpeedButtons();
+            setSpeedControlsEnabled(!(state.isTesting || state.isScoring));
+        }
+
         function createAudioPlayer() {
             state.audioPlayer = new Audio(currentLesson.audioUrl);
             state.audioPlayer.preload = 'auto';
             applyPlaybackVolume(state.audioPlayer);
+            applyPlaybackSpeed(state.audioPlayer, state.playbackSpeed);
             state.audioPlayer.addEventListener('timeupdate', handleTimeUpdate);
             state.audioPlayer.addEventListener('ended', handleAudioEnded);
             state.audioPlayer.addEventListener('loadedmetadata', () => {
@@ -1337,12 +1432,15 @@
                 elements.testBtnText.textContent = '测试中...';
                 elements.testBtn.classList.add('testing');
                 elements.testBtn.disabled = true;
+                setSpeedControlsEnabled(false);
             } else if (phase === 'scoring') {
                 elements.testBtnText.textContent = '正在评分...';
                 elements.testBtn.classList.add('scoring');
                 elements.testBtn.disabled = true;
+                setSpeedControlsEnabled(false);
             } else {
                 elements.testBtnText.textContent = '重新测试';
+                setSpeedControlsEnabled(true);
             }
         }
 
@@ -1356,6 +1454,7 @@
                 try {
                     state.audioPlayer.pause();
                     state.audioPlayer.currentTime = 0;
+                    applyPlaybackSpeed(state.audioPlayer, state.playbackSpeed);
                 } catch (e) {}
             }
 
@@ -1398,6 +1497,7 @@
                 createAudioPlayer();
             }
             applyPlaybackVolume(state.audioPlayer);
+            applyPlaybackSpeed(state.audioPlayer, state.playbackSpeed);
 
             state.isTesting = true;
             updateTestButton('testing');
@@ -1418,13 +1518,15 @@
                 await ensureMicStream();
                 await new Promise(function(r) { setTimeout(r, 400); });
                 await seekAudioToStart(state.audioPlayer);
+                applyPlaybackSpeed(state.audioPlayer, state.playbackSpeed);
 
                 elements.statusText.textContent = state.playbackRoute === 'speakers'
-                    ? '正在录音。原文已放轻，请靠近麦克风跟读'
-                    : '正在录音，请跟读原文...';
+                    ? ('正在录音（' + formatPlaybackSpeedLabel(state.playbackSpeed) + '）。原文已放轻，请靠近麦克风跟读')
+                    : ('正在录音（' + formatPlaybackSpeedLabel(state.playbackSpeed) + '），请跟读原文...');
                 // 此时只是 MediaRecorder.start，不再触发 getUserMedia 设备切换
                 await startRecording();
                 applyPlaybackVolume(state.audioPlayer);
+                applyPlaybackSpeed(state.audioPlayer, state.playbackSpeed);
                 await state.audioPlayer.play();
 
                 // 给进度条一点时间；若 2 秒内仍无推进，判定播放失败
@@ -1467,6 +1569,8 @@
             if (!currentLesson.text) {
                 showError('未找到该跟读课文，请返回目录重试');
             }
+            state.playbackSpeed = loadSavedPlaybackSpeed();
+            renderSpeedControls();
             renderText();
             renderHistory();
 
