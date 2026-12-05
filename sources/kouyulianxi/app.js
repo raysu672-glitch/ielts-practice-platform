@@ -525,6 +525,9 @@ class P1Practice {
             transcript,
             lastAsrResult: this.lastAsrResult,
             lastRecordingDurationS: this.lastRecordingDurationS || 0,
+            recordingBlob: this.recordingBlob
+                || (this.questionSessions[key] && this.questionSessions[key].recordingBlob)
+                || null,
             usedChips,
             feedbackText,
             feedbackVisible: !!(feedbackEl && feedbackEl.style.display !== 'none' && feedbackText),
@@ -542,6 +545,7 @@ class P1Practice {
         this.currentInterim = '';
         this.lastAsrResult = session.lastAsrResult || null;
         this.lastRecordingDurationS = session.lastRecordingDurationS || 0;
+        this.recordingBlob = session.recordingBlob || null;
 
         const chipSet = new Set((session.usedChips || []).map(x => String(x).toLowerCase()));
         document.querySelectorAll('.word-chip').forEach(chip => {
@@ -591,6 +595,7 @@ class P1Practice {
         this.currentInterim = '';
         this.lastAsrResult = null;
         this.lastRecordingDurationS = 0;
+        this.recordingBlob = null;
         this.setPracticeButtonMode('start');
         const aiBtn = document.getElementById('aiEvaluateBtn');
         if (aiBtn) aiBtn.disabled = true;
@@ -1652,6 +1657,7 @@ class P1Practice {
                         transcript,
                         lastAsrResult: data,
                         lastRecordingDurationS: this.lastRecordingDurationS || prev.lastRecordingDurationS || 0,
+                        recordingBlob: this.recordingBlob || prev.recordingBlob || null,
                         feedbackVisible: transcript.length > 5,
                         statusVisible: true,
                         statusText: transcript.length > 5 ? '✅ 识别完成' : '⚠️ 未识别到有效内容，请重试',
@@ -1985,6 +1991,7 @@ class P1Practice {
                 transcript: fullTranscript,
                 asrResult: this.lastAsrResult,
                 durationS: this.lastRecordingDurationS,
+                audioBlob: this.recordingBlob,
                 mount: { result: resultDiv, loading: loadingDiv, content: contentDiv }
             });
             this.renderAIResultFromParsed(parsed, evalKey);
@@ -2042,6 +2049,48 @@ class P1Practice {
      * mount: { result, loading, content } DOM 节点
      * 返回 parseAIEvaluation 结果；不负责写入 P1 会话缓存。
      */
+    /**
+     * 把这次练习刚录的原音解成 PCM。文字稿只用于 FC/LR/GRA；
+     * 解不出可听波形时返回 reliable:false，调用方不得靠文字稿编发音分。
+     */
+    async listenToPracticeRecording(blob) {
+        const engine = window.SpeakingScoreEngine;
+        if (!engine || !blob) return null;
+        let bytes = null;
+        try {
+            if (typeof blob.arrayBuffer === 'function') bytes = await blob.arrayBuffer();
+            else if (blob instanceof ArrayBuffer) bytes = blob;
+        } catch (err) {
+            console.warn('读取原音失败', err);
+            return { reliable: false, heard: false, reason: 'decode_failed', band: null };
+        }
+        if (!bytes) return { reliable: false, heard: false, reason: 'decode_failed', band: null };
+        const wav = typeof engine.decodeWavPcm === 'function' ? engine.decodeWavPcm(bytes) : null;
+        if (wav && wav.samples) return engine.analyzePronunciationPcm(wav.samples, wav.sampleRate);
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (typeof Ctx !== 'function' || typeof engine.analyzePronunciationPcm !== 'function') {
+            return { reliable: false, heard: false, reason: 'decode_failed', band: null };
+        }
+        const audioCtx = new Ctx();
+        try {
+            const copy = bytes.slice(0);
+            const decoded = await audioCtx.decodeAudioData(copy);
+            const channels = decoded.numberOfChannels || 1;
+            const length = decoded.length || 0;
+            const mono = new Float32Array(length);
+            for (let c = 0; c < channels; c++) {
+                const ch = decoded.getChannelData(c);
+                for (let i = 0; i < length; i++) mono[i] += ch[i] / channels;
+            }
+            return engine.analyzePronunciationPcm(mono, decoded.sampleRate);
+        } catch (err) {
+            console.warn('原音解码失败', err);
+            return { reliable: false, heard: false, reason: 'decode_failed', band: null };
+        } finally {
+            try { audioCtx.close(); } catch (_) { /* ignore */ }
+        }
+    }
+
     async evaluateSpeakingAnswer({
         part = 'p1',
         question,
@@ -2049,6 +2098,7 @@ class P1Practice {
         transcript,
         asrResult = null,
         durationS = 0,
+        audioBlob = null,
         mount = null
     } = {}) {
         await this.loadPublicConfig();
@@ -2071,10 +2121,13 @@ class P1Practice {
         this._evalContext = { cat, q, part, durationS: Number(durationS) || 0 };
 
         const metrics = this.extractSpeakingMetrics(fullTranscript, asrResult, durationS);
+        const attemptBlob = audioBlob || (part === 'p1' ? this.recordingBlob : null);
+        const originalAudio = await this.listenToPracticeRecording(attemptBlob);
         const prompt = this.buildEvaluationPrompt(cat, q, fullTranscript, metrics, {
             part,
             durationS: Number(durationS) || 0,
-            hasOriginalAudio: !!(asrResult || Number(durationS) > 0)
+            hasOriginalAudio: !!(attemptBlob || asrResult || Number(durationS) > 0),
+            originalAudio
         });
 
         try {
@@ -2529,15 +2582,17 @@ class P1Practice {
             examSignals.chinglish && examSignals.chinglish.length ? `疑似中式搭配: ${examSignals.chinglish.join('；')}` : '',
             examSignals.scoring_hint ? `预检提示: ${examSignals.scoring_hint}` : ''
         ].filter(Boolean).join('\n');
-        const ownAudio = !!(this.audioBlob || this.lastAudioBlob || (this.lastRecordingDurationS > 0));
-        const passedAudio = !!(opts.hasOriginalAudio || Number(opts.durationS) > 0);
-        // 文字模型听不到录音。只有本页自己持有录音时长时，才沿用原来的 degraded_audio
-        // （模考/旧练习路径）。Part 2/3 把时长从外面传进来时，仍按文字稿出分，不凭文字稿编发音分。
-        const listeningConditions = opts.listeningConditions || (ownAudio ? 'degraded_audio' : 'transcript_only');
+        const originalAudio = opts.originalAudio || null;
+        const heardThisAttempt = !!(originalAudio && originalAudio.reliable && originalAudio.band != null);
+        // 只看这次练习刚录、并且已经解出波形的原音。不看 Part 1 页面自己有没有录音时长，
+        // 也不把文字稿当成听过原音。
+        const listeningConditions = opts.listeningConditions
+            || (heardThisAttempt ? 'complete_audio' : 'transcript_only');
         this._scoreContext = {
-            listeningConditions,
-            hasOriginalAudio: ownAudio || passedAudio,
-            heardAudio: false,
+            listeningConditions: heardThisAttempt ? 'complete_audio' : listeningConditions,
+            hasOriginalAudio: !!(opts.hasOriginalAudio || heardThisAttempt),
+            heardAudio: heardThisAttempt,
+            originalAudio,
             material: `仅 ${partLabel} 练习作答`,
             topics: q.q || q.title || '',
             studentLabel: '练习考生',
@@ -2549,8 +2604,9 @@ class P1Practice {
         }
         return engine.buildUserPrompt({
             mode: 'practice',
-            listeningConditions,
+            listeningConditions: this._scoreContext.listeningConditions,
             hasOriginalAudio: this._scoreContext.hasOriginalAudio,
+            originalAudio: heardThisAttempt ? originalAudio : null,
             material: this._scoreContext.material,
             topics: this._scoreContext.topics,
             studentLabel: '练习考生',
@@ -2678,7 +2734,7 @@ class P1Practice {
     parseAIEvaluation(aiResponse) {
         const engine = window.SpeakingScoreEngine;
         const ctx = this._scoreContext || {
-            listeningConditions: 'degraded_audio',
+            listeningConditions: 'transcript_only',
             material: '练习作答',
             transcript: this.transcript || ''
         };

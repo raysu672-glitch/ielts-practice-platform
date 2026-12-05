@@ -377,12 +377,14 @@ class P3Practice {
         if (!saved || !saved.transcript) {
             this.transcript = '';
             this.lastAsrResult = null;
+            this.recordingBlob = null;
             this.resetEvalUI({ clearResult: true });
             return;
         }
         this.transcript = saved.transcript;
         this.lastAsrResult = saved.lastAsrResult || null;
         this.lastRecordingDurationS = saved.durationS || 0;
+        this.recordingBlob = saved.recordingBlob || null;
         if (status) status.style.display = 'block';
         if (indicator) indicator.textContent = '✅ 识别完成';
         if (preview) preview.textContent = saved.transcript;
@@ -594,6 +596,7 @@ class P3Practice {
                     transcript,
                     lastAsrResult: data,
                     durationS: this.lastRecordingDurationS,
+                    recordingBlob: this.recordingBlob || null,
                     aiHtml: '',
                     overall: null
                 };
@@ -639,6 +642,7 @@ class P3Practice {
             topicTitle: t ? (t.titleZh || t.titleEn) : ''
         };
         try {
+            const savedAttempt = this.evalByKey[this.evalKey(t, q)] || {};
             const parsed = await p1.evaluateSpeakingAnswer({
                 part: 'p3',
                 question: qForEval,
@@ -646,6 +650,7 @@ class P3Practice {
                 transcript: fullTranscript,
                 asrResult: this.lastAsrResult,
                 durationS: this.lastRecordingDurationS,
+                audioBlob: savedAttempt.recordingBlob || this.recordingBlob || null,
                 mount: { result: resultDiv, loading: loadingDiv, content: contentDiv }
             });
             const key = this.scoreKeyForQuestion(q);
@@ -660,6 +665,7 @@ class P3Practice {
                 transcript: fullTranscript,
                 lastAsrResult: this.lastAsrResult,
                 durationS: this.lastRecordingDurationS,
+                recordingBlob: (this.evalByKey[ek] && this.evalByKey[ek].recordingBlob) || this.recordingBlob || null,
                 aiHtml: contentDiv ? contentDiv.innerHTML : '',
                 overall: overall || null
             };

@@ -175,5 +175,222 @@ assert.ok(appSrc.includes("|| 'hang out with my friends'"));
 assert.ok(appSrc.includes("|| 'helps me chill out'"));
 assert.ok(appSrc.includes("|| 'unwind'"));
 assert.ok(appSrc.includes("|| 'the other option'"));
+assert.ok(appSrc.includes('listenToPracticeRecording'));
+assert.ok(appSrc.includes('audioBlob: this.recordingBlob'));
+assert.ok(appSrc.includes('analyzePronunciationPcm') || appSrc.includes('originalAudio'));
+assert.ok(!appSrc.includes('只有本页自己持有录音时长'));
+assert.ok(!appSrc.includes("listeningConditions: 'degraded_audio'"));
+
+const p2Src = require('fs').readFileSync(
+  path.join(__dirname, '..', 'sources', 'kouyulianxi', 'p2-app.js'),
+  'utf8'
+);
+assert.ok(p2Src.includes('audioBlob: savedAttempt.recordingBlob || this.recordingBlob'));
+assert.ok(p2Src.includes('recordingBlob: this.recordingBlob'));
+
+function pushSilence(chunks, sr, sec) {
+  chunks.push(new Float32Array(Math.max(1, Math.floor(sr * sec))));
+}
+function pushTone(chunks, sr, sec, freqStart, freqEnd, amp) {
+  const n = Math.max(2, Math.floor(sr * sec));
+  const a = new Float32Array(n);
+  let phase = 0;
+  for (let i = 0; i < n; i++) {
+    const p = i / (n - 1);
+    const f = freqStart + (freqEnd - freqStart) * p;
+    const edge = Math.min(1, i / (sr * 0.008), (n - i) / (sr * 0.008));
+    a[i] = amp * edge * Math.sin(phase);
+    phase += (2 * Math.PI * f) / sr;
+  }
+  chunks.push(a);
+}
+function concatPcm(chunks) {
+  let len = 0;
+  chunks.forEach((c) => { len += c.length; });
+  const out = new Float32Array(len);
+  let o = 0;
+  chunks.forEach((c) => { out.set(c, o); o += c.length; });
+  return out;
+}
+function clearPracticeRecording() {
+  const sr = 16000;
+  const chunks = [];
+  pushSilence(chunks, sr, 0.35);
+  [
+    { start: 130, end: 210 },
+    { start: 220, end: 120 },
+    { start: 140, end: 200 },
+    { start: 190, end: 115 }
+  ].forEach((ph) => {
+    for (let s = 0; s < 6; s++) {
+      const stressed = s % 2 === 0;
+      const f0 = ph.start + ((ph.end - ph.start) * s) / 5;
+      const f1 = ph.start + ((ph.end - ph.start) * (s + 1)) / 5;
+      pushTone(chunks, sr, stressed ? 0.16 : 0.11, f0, f1, stressed ? 0.42 : 0.13);
+      pushSilence(chunks, sr, 0.04);
+    }
+    pushSilence(chunks, sr, 0.18);
+  });
+  pushSilence(chunks, sr, 0.3);
+  return { samples: concatPcm(chunks), sampleRate: sr };
+}
+function recordingWithBreaksAndHuh() {
+  const sr = 16000;
+  const chunks = [];
+  pushSilence(chunks, sr, 0.35);
+  for (let n = 0; n < 4; n++) {
+    pushTone(chunks, sr, 0.16, 150, 170, 0.4);
+    pushSilence(chunks, sr, 0.09);
+    pushTone(chunks, sr, 0.16, 168, 150, 0.38);
+    pushSilence(chunks, sr, 0.05);
+    pushTone(chunks, sr, 0.08, 160, 160, 0.045);
+    pushSilence(chunks, sr, 0.05);
+    pushTone(chunks, sr, 0.2, 140, 180, 0.4);
+    pushSilence(chunks, sr, 0.2);
+  }
+  pushSilence(chunks, sr, 0.3);
+  return { samples: concatPcm(chunks), sampleRate: sr };
+}
+function encodeWav(samples, sr) {
+  const dataSize = samples.length * 2;
+  const buf = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(buf);
+  const write = (offset, text) => {
+    for (let i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
+  };
+  write(0, 'RIFF');
+  view.setUint32(4, 36 + dataSize, true);
+  write(8, 'WAVE');
+  write(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sr, true);
+  view.setUint32(28, sr * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  write(36, 'data');
+  view.setUint32(40, dataSize, true);
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(44 + i * 2, s < 0 ? Math.round(s * 32768) : Math.round(s * 32767), true);
+  }
+  return buf;
+}
+
+const clearPcm = clearPracticeRecording();
+const clearAudio = engine.analyzePronunciationPcm(clearPcm.samples, clearPcm.sampleRate);
+assert.strictEqual(clearAudio.reliable, true);
+assert.strictEqual(clearAudio.heard, true);
+assert.strictEqual(clearAudio.word_internal_breaks, 0);
+assert.strictEqual(clearAudio.inserted_huh, 0);
+assert.ok(clearAudio.band >= 6 && clearAudio.band <= 7);
+assert.strictEqual(clearAudio.band, Math.round(clearAudio.band));
+
+const wav = engine.decodeWavPcm(encodeWav(clearPcm.samples, clearPcm.sampleRate));
+assert.ok(wav && wav.samples.length > 1000);
+const fromWav = engine.analyzePronunciationPcm(wav.samples, wav.sampleRate);
+assert.strictEqual(fromWav.band, clearAudio.band);
+assert.strictEqual(fromWav.source, 'original_recording_pcm');
+
+const heardReport = engine.normalizeReport(
+  {
+    scores: { FC: 6, LR: 6, GRA: 5, PR: 9 },
+    comments: {
+      PR: { why_this_band: '只看文字稿给了 9 档' }
+    }
+  },
+  {
+    listeningConditions: 'transcript_only',
+    hasOriginalAudio: true,
+    originalAudio: clearAudio,
+    transcript: JAPANESE_TEACHER,
+    material: '仅 Part 2 练习作答'
+  }
+);
+assert.strictEqual(heardReport.pack_version, '1.2');
+assert.strictEqual(heardReport.calibration_sample_count, 8);
+assert.strictEqual(heardReport.score_kind, 'mock_independent');
+assert.strictEqual(heardReport.teacher_review.required, true);
+assert.strictEqual(heardReport.meta.listening_conditions, 'complete_audio');
+assert.strictEqual(heardReport.meta.pronunciation_score_status, 'scored');
+assert.strictEqual(heardReport.scores.PR, clearAudio.band);
+assert.notStrictEqual(heardReport.scores.PR, 9);
+assert.strictEqual(heardReport.scores.FC, 6);
+assert.strictEqual(heardReport.scores.LR, 6);
+assert.strictEqual(heardReport.scores.GRA, 5);
+assert.strictEqual(
+  heardReport.scores.average,
+  Math.round(((6 + 6 + 5 + clearAudio.band) / 4) * 100) / 100
+);
+assert.strictEqual(heardReport.scores.overall, engine.ieltsOverallRound(heardReport.scores.average));
+assert.ok(heardReport.scores.official_rounding.includes(String(heardReport.scores.overall.toFixed(1))));
+const heardWhy = heardReport.comments.PR.why_this_band;
+assert.ok(heardWhy.includes('可懂度'));
+assert.ok(heardWhy.includes('重音'));
+assert.ok(heardWhy.includes('节奏'));
+assert.ok(heardWhy.includes('语调'));
+assert.ok(heardWhy.includes('原音'));
+assert.ok(engine.containsStudentQuote(heardWhy, JAPANESE_TEACHER));
+assert.ok(!heardWhy.includes('不给出确定发音分'));
+assert.ok(!heardWhy.includes('只看文字稿给了 9'));
+
+const otherTranscript = 'I usually study in the library after class with my friends and then I go home.';
+const sameBand = engine.normalizeReport(
+  { scores: { FC: 6, LR: 6, GRA: 5, PR: 4 } },
+  { originalAudio: clearAudio, transcript: otherTranscript }
+);
+assert.strictEqual(sameBand.scores.PR, heardReport.scores.PR);
+
+const heardHtml = engine.renderReportHTML(heardReport);
+assert.ok(!heardHtml.includes('暂缺（待发音复核）'));
+assert.ok(heardHtml.includes('>' + String(clearAudio.band) + '<'));
+assert.ok(heardHtml.includes(Number(heardReport.scores.overall).toFixed(1)));
+
+const brokenPcm = recordingWithBreaksAndHuh();
+const brokenAudio = engine.analyzePronunciationPcm(brokenPcm.samples, brokenPcm.sampleRate);
+assert.ok(brokenAudio.reliable);
+assert.ok(brokenAudio.word_internal_breaks >= 1);
+assert.ok(brokenAudio.inserted_huh >= 1);
+assert.ok(brokenAudio.band >= 4 && brokenAudio.band <= 6);
+const brokenReport = engine.normalizeReport(
+  { scores: { FC: 5, LR: 5, GRA: 5, PR: null } },
+  { originalAudio: brokenAudio, transcript: JAPANESE_TEACHER, material: '仅 Part 2 练习作答' }
+);
+assert.strictEqual(brokenReport.scores.PR, brokenAudio.band);
+assert.strictEqual(brokenReport.scores.overall, engine.ieltsOverallRound((5 + 5 + 5 + brokenAudio.band) / 4));
+assert.notStrictEqual(brokenReport.scores.overall, null);
+const brokenWhy = brokenReport.comments.PR.why_this_band;
+assert.ok(brokenWhy.includes('词中断开'));
+assert.ok(brokenWhy.includes('-huh-'));
+assert.ok(brokenWhy.includes('可懂度') && brokenWhy.includes('重音') && brokenWhy.includes('节奏') && brokenWhy.includes('语调'));
+assert.ok(engine.containsStudentQuote(brokenWhy, JAPANESE_TEACHER));
+const brokenHtml = engine.renderReportHTML(brokenReport);
+assert.ok(!brokenHtml.includes('暂缺（待发音复核）'));
+assert.ok(brokenHtml.includes('词中断开'));
+assert.ok(brokenHtml.includes('-huh-'));
+
+const silent = engine.analyzePronunciationPcm(new Float32Array(16000 * 2), 16000);
+assert.strictEqual(silent.reliable, false);
+assert.strictEqual(silent.band, null);
+const silentReport = engine.normalizeReport(
+  { scores: { FC: 6, LR: 6, GRA: 6, PR: 7 } },
+  { originalAudio: silent, listeningConditions: 'complete_audio', transcript: JAPANESE_TEACHER }
+);
+assert.strictEqual(silentReport.scores.PR, null);
+assert.strictEqual(silentReport.scores.overall, null);
+assert.strictEqual(silentReport.meta.pronunciation_score_status, 'unavailable_no_audio');
+assert.ok(silentReport.comments.PR.why_this_band.includes('无可靠原音条件下不给出确定发音分'));
+assert.ok(engine.renderReportHTML(silentReport).includes('暂缺（待发音复核）'));
+
+const heardPrompt = engine.buildUserPrompt({
+  originalAudio: clearAudio,
+  transcript: JAPANESE_TEACHER,
+  listeningConditions: 'transcript_only'
+});
+assert.ok(heardPrompt.includes('complete_audio'));
+assert.ok(heardPrompt.includes('PR 必须为整档 ' + clearAudio.band));
+assert.ok(heardPrompt.includes('禁止按文字稿'));
+assert.ok(!heardPrompt.includes('scores.PR 必须为 null'));
 
 console.log('test_speaking_score_engine.js ok');
