@@ -2071,7 +2071,11 @@ class P1Practice {
         this._evalContext = { cat, q, part, durationS: Number(durationS) || 0 };
 
         const metrics = this.extractSpeakingMetrics(fullTranscript, asrResult, durationS);
-        const prompt = this.buildEvaluationPrompt(cat, q, fullTranscript, metrics, { part });
+        const prompt = this.buildEvaluationPrompt(cat, q, fullTranscript, metrics, {
+            part,
+            durationS: Number(durationS) || 0,
+            hasOriginalAudio: !!(asrResult || Number(durationS) > 0)
+        });
 
         try {
             const response = await fetch('/api/ai/messages', {
@@ -2525,10 +2529,15 @@ class P1Practice {
             examSignals.chinglish && examSignals.chinglish.length ? `疑似中式搭配: ${examSignals.chinglish.join('；')}` : '',
             examSignals.scoring_hint ? `预检提示: ${examSignals.scoring_hint}` : ''
         ].filter(Boolean).join('\n');
-        const hasAudio = !!(this.audioBlob || this.lastAudioBlob || (this.lastRecordingDurationS > 0));
-        const listeningConditions = hasAudio ? 'degraded_audio' : 'transcript_only';
+        const ownAudio = !!(this.audioBlob || this.lastAudioBlob || (this.lastRecordingDurationS > 0));
+        const passedAudio = !!(opts.hasOriginalAudio || Number(opts.durationS) > 0);
+        // 文字模型听不到录音。只有本页自己持有录音时长时，才沿用原来的 degraded_audio
+        // （模考/旧练习路径）。Part 2/3 把时长从外面传进来时，仍按文字稿出分，不凭文字稿编发音分。
+        const listeningConditions = opts.listeningConditions || (ownAudio ? 'degraded_audio' : 'transcript_only');
         this._scoreContext = {
             listeningConditions,
+            hasOriginalAudio: ownAudio || passedAudio,
+            heardAudio: false,
             material: `仅 ${partLabel} 练习作答`,
             topics: q.q || q.title || '',
             studentLabel: '练习考生',
@@ -2541,6 +2550,7 @@ class P1Practice {
         return engine.buildUserPrompt({
             mode: 'practice',
             listeningConditions,
+            hasOriginalAudio: this._scoreContext.hasOriginalAudio,
             material: this._scoreContext.material,
             topics: this._scoreContext.topics,
             studentLabel: '练习考生',
