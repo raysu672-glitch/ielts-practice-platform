@@ -1145,56 +1145,45 @@ class P2Practice {
         this.setRecordButtonMode('again');
         const indicator = document.getElementById('p2StatusIndicator');
         const preview = document.getElementById('p2TranscriptPreview');
-        if (indicator) indicator.textContent = '⏳ 录音结束，正在上传识别...';
-        if (preview) preview.textContent = '上传到 P4 ASR，请稍候...';
+        if (indicator) indicator.textContent = '录音已结束，正在保留原音...';
+        if (preview) preview.textContent = '评分时会把这段原音交给评分引擎。';
         if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
             this.mediaRecorder.stop();
         }
     }
 
-    async uploadAndTranscribe() {
+    uploadAndTranscribe() {
         const indicator = document.getElementById('p2StatusIndicator');
         const preview = document.getElementById('p2TranscriptPreview');
         const evalBtn = document.getElementById('p2AiEvaluateBtn');
-        const p1 = this.p1();
-        if (!p1 || typeof p1.transcribeAudioBlob !== 'function') {
-            if (indicator) indicator.textContent = '⚠️ 评分模块未就绪，请刷新页面';
-            return;
+        const blob = this.recordingBlob;
+        this.isTranscribing = false;
+        const sameQ = this._recordingQIndex === this.questionIndex;
+        const q = this.data.questions[this._recordingQIndex];
+        const ready = !!(blob && blob.size >= 1000);
+        if (q) {
+            this.evalByQuestionId[q.id] = {
+                ...(this.evalByQuestionId[q.id] || {}),
+                transcript: '',
+                lastAsrResult: null,
+                durationS: this.lastRecordingDurationS,
+                recordingBlob: this.recordingBlob || null,
+                aiHtml: '',
+                overall: null
+            };
         }
-        this.isTranscribing = true;
-        try {
-            const { transcript, data } = await p1.transcribeAudioBlob(this.recordingBlob);
-            this.isTranscribing = false;
-            this.lastAsrResult = data;
-            const sameQ = this._recordingQIndex === this.questionIndex;
-            const q = this.data.questions[this._recordingQIndex];
-            if (q) {
-                this.evalByQuestionId[q.id] = {
-                    ...(this.evalByQuestionId[q.id] || {}),
-                    transcript,
-                    lastAsrResult: data,
-                    durationS: this.lastRecordingDurationS,
-                    recordingBlob: this.recordingBlob || null,
-                    aiHtml: '',
-                    overall: null
-                };
-            }
-            if (sameQ) {
-                this.transcript = transcript;
-                if (indicator) {
-                    indicator.textContent = transcript.length > 5 ? '✅ 识别完成' : '⚠️ 未识别到有效内容，请重试';
-                }
-                if (preview) preview.textContent = transcript || '（未识别到文字）';
-                if (evalBtn) evalBtn.disabled = transcript.length <= 5;
-                this.setRecordButtonMode('again');
-            }
-        } catch (err) {
-            this.isTranscribing = false;
-            console.error(err);
-            if (indicator) indicator.textContent = '⚠️ 识别失败：' + (err.message || '请重试');
+        if (!sameQ) return;
+        this.transcript = '';
+        if (!ready) {
+            if (indicator) indicator.textContent = '⚠️ 录音太短，请重试';
             if (preview) preview.textContent = '';
             if (evalBtn) evalBtn.disabled = true;
+            return;
         }
+        if (indicator) indicator.textContent = '原音已就绪，可评分';
+        if (preview) preview.textContent = '点 AI 评分会把这段原音交给评分引擎。服务器保留录音 48 小时。';
+        if (evalBtn) evalBtn.disabled = false;
+        this.setRecordButtonMode('again');
     }
 
     async evaluateWithAI() {
@@ -1205,22 +1194,20 @@ class P2Practice {
         }
         const q = this.data.questions[this.questionIndex];
         if (!q) return;
-        const fullTranscript = String(this.transcript || '').trim();
-        if (fullTranscript.length < 5) {
-            alert('录音内容太短，请先完成练习');
+        const savedAttempt = this.evalByQuestionId[q.id] || {};
+        const blob = savedAttempt.recordingBlob || this.recordingBlob;
+        if (!blob || blob.size < 1000) {
+            alert('没有可用的原音，请先完成录音');
             return;
         }
         const resultDiv = document.getElementById('p2AiResult');
         const loadingDiv = document.getElementById('p2AiLoading');
         const contentDiv = document.getElementById('p2ResultContent');
         try {
-            const savedAttempt = this.evalByQuestionId[q.id] || {};
             const parsed = await p1.evaluateSpeakingAnswer({
                 part: 'p2',
                 question: q,
                 categoryName: 'Part 2 套题',
-                transcript: fullTranscript,
-                asrResult: this.lastAsrResult,
                 durationS: this.lastRecordingDurationS,
                 audioBlob: savedAttempt.recordingBlob || this.recordingBlob || null,
                 mount: { result: resultDiv, loading: loadingDiv, content: contentDiv }
@@ -1234,10 +1221,16 @@ class P2Practice {
                     this.renderQuestionList();
                 }
             }
+            const heard = (parsed && parsed.transcript) || '';
+            this.transcript = heard;
+            const preview = document.getElementById('p2TranscriptPreview');
+            const indicator = document.getElementById('p2StatusIndicator');
+            if (preview) preview.textContent = heard || '（这次听音没有记下可用原话）';
+            if (indicator) indicator.textContent = '已根据原音评分';
             this.evalByQuestionId[q.id] = {
                 ...(this.evalByQuestionId[q.id] || {}),
-                transcript: fullTranscript,
-                lastAsrResult: this.lastAsrResult,
+                transcript: heard,
+                lastAsrResult: null,
                 durationS: this.lastRecordingDurationS,
                 recordingBlob: (this.evalByQuestionId[q.id] && this.evalByQuestionId[q.id].recordingBlob) || this.recordingBlob || null,
                 aiHtml: contentDiv ? contentDiv.innerHTML : '',

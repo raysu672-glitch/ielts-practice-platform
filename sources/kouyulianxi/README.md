@@ -20,21 +20,17 @@
 | 能力 | 接口 / 逻辑 |
 |---|---|
 | 题目英音 | 本地预生成 `audio/<category>/<id>.mp3`（`audio/manifest.js`）；缺失时回退浏览器 TTS |
-| 录音转写 | `POST /api/p4/transcribe`（`local_server.py` 代理到 `https://p4.oyenglish.com.cn/transcribe`） |
-| AI 评分 | `POST /api/ai/messages`（需登录；服务端代理 DeepSeek；四维取平均为 Overall Band） |
-| 公开配置 | `GET /api/config`（仅 `ai_configured` / `ai_model` / ASR 路径，不含 Key） |
+| 练习评分 | `POST /api/speaking/score`（需登录；请求带上原音。服务端听录音给 PR，学生原话来自同一次听音。录音在 `data/speaking_recordings/` 保留 48 小时） |
+| 录音回放 | `GET /api/speaking/recordings/<id>`（本人或教师；过期 404 并删除） |
+| 公开配置 | `GET /api/config`（仅 `ai_configured` / `ai_model`，不含 Key） |
 
-前端配置见 `config.js`：
-
-```js
-window.API_CONFIG = { TRANSCRIBE_PATH: '/api/p4/transcribe' };
-```
+练习页把原音交给 `/api/speaking/score`，不再先走 `/api/p4/transcribe`。跟读闯关仍使用自己的识别地址，不走这条评分接口。
 
 ## 主要文件
 
 | 文件 | 作用 |
 |---|---|
-| `index.html` / `style.css` / `app.js` | P1 页面与练习逻辑（录音、转写、AI 评分） |
+| `index.html` / `style.css` / `app.js` | P1 页面与练习逻辑（录音、原音评分） |
 | `p1-data.js` | P1 题库、线索与素材分层提示 |
 | `p2-app.js` / `p2-data.js` | P2 背素材 + 套题 |
 | `audio/` | P1 预生成英音题目（mp3 不提交 GitHub） |

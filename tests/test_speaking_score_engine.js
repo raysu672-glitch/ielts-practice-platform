@@ -175,9 +175,13 @@ assert.ok(appSrc.includes("|| 'hang out with my friends'"));
 assert.ok(appSrc.includes("|| 'helps me chill out'"));
 assert.ok(appSrc.includes("|| 'unwind'"));
 assert.ok(appSrc.includes("|| 'the other option'"));
-assert.ok(appSrc.includes('listenToPracticeRecording'));
 assert.ok(appSrc.includes('audioBlob: this.recordingBlob'));
-assert.ok(appSrc.includes('analyzePronunciationPcm') || appSrc.includes('originalAudio'));
+assert.ok(appSrc.includes('/api/speaking/score'));
+assert.ok(appSrc.includes("form.append('file'"));
+assert.ok(!appSrc.includes('/api/p4/transcribe'));
+assert.ok(!appSrc.includes('p4.oyenglish.com.cn'));
+assert.ok(!appSrc.includes("fetch('/api/ai/messages'"));
+assert.ok(!appSrc.includes('listenToPracticeRecording'));
 assert.ok(!appSrc.includes('只有本页自己持有录音时长'));
 assert.ok(!appSrc.includes("listeningConditions: 'degraded_audio'"));
 
@@ -187,6 +191,9 @@ const p2Src = require('fs').readFileSync(
 );
 assert.ok(p2Src.includes('audioBlob: savedAttempt.recordingBlob || this.recordingBlob'));
 assert.ok(p2Src.includes('recordingBlob: this.recordingBlob'));
+assert.ok(!p2Src.includes('transcribeAudioBlob'));
+assert.ok(!p2Src.includes('/api/p4/transcribe'));
+assert.ok(!p2Src.includes('p4.oyenglish.com.cn'));
 
 function pushSilence(chunks, sr, sec) {
   chunks.push(new Float32Array(Math.max(1, Math.floor(sr * sec))));

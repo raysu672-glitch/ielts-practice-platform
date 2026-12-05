@@ -267,6 +267,11 @@ from mock_speaking_api import (  # noqa: E402
     save_mock_audio,
     submit_mock_exam,
 )
+from speaking_recordings import (  # noqa: E402
+    cleanup_expired as cleanup_speaking_recordings,
+    ensure_speaking_recording_tables,
+    start_cleanup_thread as start_speaking_recording_cleanup,
+)
 DEFAULT_DB_PATH = ROOT / "data" / "ielts_local.db"
 DEFAULT_P4_ASR_BASE = "https://p4.oyenglish.com.cn"
 DEFAULT_WRITING_API_BASE = "http://127.0.0.1:8080"
@@ -971,6 +976,7 @@ def init_db(db_path: Path, *, bind_host: str = "127.0.0.1") -> None:
             """,
             (hash_password("123456"),),
         )
+        ensure_speaking_recording_tables(conn)
         conn.commit()
 
 
@@ -3802,6 +3808,11 @@ class LocalHandler(SimpleHTTPRequestHandler):
             course_id = parts[3] if len(parts) >= 5 else ""
             self.handle_luboke_play_url(urllib.parse.unquote(course_id))
             return
+        if parsed.path.startswith("/api/speaking/recordings/"):
+            parts = [p for p in parsed.path.split("/") if p]
+            rec_id = parts[-1] if len(parts) >= 4 else ""
+            self.handle_speaking_recording_download(rec_id)
+            return
         if parsed.path.startswith("/api/config"):
             self.handle_public_config()
             return
@@ -3889,6 +3900,9 @@ class LocalHandler(SimpleHTTPRequestHandler):
             return
         if path == "/api/ai/messages":
             self.handle_ai_messages()
+            return
+        if path == "/api/speaking/score":
+            self.handle_speaking_score()
             return
         if path == "/api/mock/speaking/start":
             self.handle_mock_speaking_start()
@@ -4051,6 +4065,136 @@ class LocalHandler(SimpleHTTPRequestHandler):
             )
             return
         self.send_error(HTTPStatus.NOT_FOUND, "API not found")
+
+    def _speaking_audio_dir(self) -> Path:
+        return self.db_path.parent / "speaking_recordings"
+
+    def handle_speaking_score(self) -> None:
+        """练习评分：请求体里必须能带上原音。不读取客户端附带的文字稿。"""
+        session = self.require_logged_in_session()
+        if not session:
+            return
+        try:
+            from speaking_audio_score import MAX_AUDIO_BYTES, score_practice_audio
+        except ImportError as exc:
+            self.send_json(
+                {"data": None, "error": {"message": f"评分模块不可用：{exc}"}},
+                status=500,
+            )
+            return
+        content_type = self.headers.get("Content-Type", "")
+        try:
+            length = int(self.headers.get("Content-Length", "0") or 0)
+        except ValueError:
+            length = 0
+        if length <= 0:
+            self.send_json({"data": None, "error": {"message": "缺少评分内容"}}, status=400)
+            return
+        if length > MAX_AUDIO_BYTES + 64 * 1024:
+            remaining = length
+            while remaining > 0:
+                chunk = self.rfile.read(min(65536, remaining))
+                if not chunk:
+                    break
+                remaining -= len(chunk)
+            self.send_json({"data": None, "error": {"message": "录音超过 32MB"}}, status=413)
+            return
+        body = self.rfile.read(length)
+        if "multipart/form-data" not in content_type.lower():
+            self.send_json(
+                {"data": None, "error": {"message": "评分请求必须带上原音文件"}},
+                status=400,
+            )
+            return
+        try:
+            fields = parse_multipart_form_data(body, content_type)
+        except ValueError as exc:
+            self.send_json({"data": None, "error": {"message": str(exc)}}, status=400)
+            return
+        file_part = fields.get("file")
+        audio_bytes = b""
+        filename = "recording.webm"
+        if file_part and file_part[0]:
+            audio_bytes = file_part[0]
+            filename = str(file_part[1] or filename)
+
+        def text_field(name: str) -> str:
+            part = fields.get(name)
+            if not part or part[0] is None:
+                return ""
+            return part[0].decode("utf-8", errors="replace")
+
+        meta = {
+            "part": text_field("part"),
+            "question": text_field("question"),
+            "category": text_field("category"),
+            "duration_s": text_field("duration_s"),
+        }
+        lower_name = filename.lower()
+        if lower_name.endswith(".wav"):
+            mime = "audio/wav"
+        elif lower_name.endswith(".ogg"):
+            mime = "audio/ogg"
+        elif lower_name.endswith(".mp3"):
+            mime = "audio/mpeg"
+        else:
+            mime = "audio/webm"
+        try:
+            result = score_practice_audio(
+                db_path=self.db_path,
+                audio_dir=self._speaking_audio_dir(),
+                owner_role=str(session.get("role") or ""),
+                owner_id=str(session.get("id") or ""),
+                audio_bytes=audio_bytes,
+                filename=filename,
+                mime=mime,
+                meta=meta,
+            )
+        except ValueError as exc:
+            self.send_json({"data": None, "error": {"message": str(exc)}}, status=400)
+            return
+        except Exception as exc:
+            self.send_json({"data": None, "error": {"message": f"评分失败：{exc}"}}, status=500)
+            return
+        self.send_json({"data": result, "error": None})
+
+    def handle_speaking_recording_download(self, rec_id: str) -> None:
+        session = self.require_logged_in_session()
+        if not session:
+            return
+        from speaking_recordings import connect as connect_recordings
+        from speaking_recordings import open_recording
+
+        with connect_recordings(self.db_path) as conn:
+            status, path, row = open_recording(
+                conn, self._speaking_audio_dir(), rec_id, session
+            )
+        if status == "forbidden":
+            self.send_json({"data": None, "error": {"message": "无权收听这段录音"}}, status=403)
+            return
+        if status != "ok" or path is None or row is None:
+            self.send_json(
+                {"data": None, "error": {"message": "录音不存在或已超过 48 小时"}},
+                status=404,
+            )
+            return
+        try:
+            data = path.read_bytes()
+        except OSError:
+            self.send_json(
+                {"data": None, "error": {"message": "录音不存在或已超过 48 小时"}},
+                status=404,
+            )
+            return
+        mime = str(row.get("mime") or "application/octet-stream")
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "private, no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Disposition", 'inline; filename="practice-recording"')
+        self.end_headers()
+        self.wfile.write(data)
 
     def handle_p4_api(self, method: str) -> None:
         """主站本地 DeepSeek ASR（读 config/ai.env），不再转发腾讯 p4 机。"""
@@ -4410,6 +4554,18 @@ def main(argv: list[str]) -> int:
             print(f"Cleaned {removed} mock speaking audio file(s) older than 90 days")
     except Exception as exc:
         print(f"Mock speaking audio cleanup skipped: {exc}")
+
+    # 口语练习录音只留 48 小时。进程起来先清一次（Deploy to Aliyun 每次重启都会走到这里），
+    # 之后由同一服务进程每 15 分钟再清，不另装 cron。
+    speaking_dir = db_path.parent / "speaking_recordings"
+    try:
+        removed = cleanup_speaking_recordings(db_path, speaking_dir)
+        if removed:
+            print(f"Cleaned {removed} speaking practice recording(s) older than 48 hours")
+        start_speaking_recording_cleanup(db_path, speaking_dir)
+        print("Speaking practice recordings: keep 48 hours, cleanup every 15 minutes")
+    except Exception as exc:
+        print(f"Speaking practice recording cleanup skipped: {exc}")
 
     ai_env = load_ai_env()
     if ai_env:

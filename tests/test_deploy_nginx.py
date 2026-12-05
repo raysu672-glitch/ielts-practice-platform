@@ -24,6 +24,11 @@ class DeployNginxBodySizeTests(unittest.TestCase):
                 self.assertIn("client_max_body_size 32m;", block)
                 self.assertIn("client_body_timeout 300s;", block)
                 self.assertIn(f"proxy_pass http://127.0.0.1:{SERVICE_PORT};", block)
+                speak = conf.index("location /api/speaking/")
+                speak_end = conf.index("location / {", speak)
+                speak_block = conf[speak:speak_end]
+                self.assertIn("client_max_body_size 32m;", speak_block)
+                self.assertIn("client_body_timeout 300s;", speak_block)
                 self.assertNotIn("client_max_body_size", conf[end:])
 
     def test_http_redirect_does_not_proxy_uploads(self) -> None:
