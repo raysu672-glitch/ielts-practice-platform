@@ -51,7 +51,6 @@ scores 用 FC/LR/GRA/PR（整档或 PR null）、average、official_rounding、o
 只要给出了 FC、LR、GRA，或实际给出了 PR 整档，对应 comments 的 why_this_band 就不能空，也不能只写「—」。
 why_this_band 必须说明为什么是这一档、为什么还不能到上一档，并用「」引用证据稿里逐字出现的学生英文原话。
 evidence_summary 再单独放一句最短原话。没有听到原音时，不要编造发音分。
-改进说法必须沿用本题和这段回答里的人或事，禁止套用与题目无关的休闲词库（例如 relax / hang out / chill out / unwind / in my spare time），除非题目或原话本身就是这个话题。
 `.trim();
 
   function ieltsOverallRound(avg) {
@@ -182,7 +181,7 @@ ${o.localSignals ? `## 本地预检信号\n${o.localSignals}\n` : ''}
 - ${prRule}
 - 四项 comments 必须含 why_this_band / why_not_higher / evidence_summary
 - 已给出整档的 FC / LR / GRA（以及实际给出的 PR）why_this_band 禁止为空或「—」，必须解释该档，并用「」引用证据稿中的连续原话
-- priority_improvements 最多 3 条，针对卡住升档的点，而且必须能用在本题，不要换成无关的休闲套话
+- priority_improvements 最多 3 条，针对卡住升档的点
 ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到录音，只能看文字稿。scores.PR、average、overall 必须为 null。comments.PR 写明：有原音但未听，不给确定发音分，请老师听原音核对可懂度、重音、节奏和语调。\n' : ''}- 只输出 JSON`;
   }
 
@@ -433,131 +432,6 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     if (isBlankRationale(why)) return `学生原话：「${ev}」。`;
     if (isBlankRationale(ev) || why.toLowerCase().includes(ev.toLowerCase())) return why;
     return `${why} 原话：「${ev}」。`;
-  }
-
-  const LEISURE_BANK = [
-    'yes, absolutely',
-    'it helps me relax',
-    'in my spare time',
-    'hang out with my friends',
-    'hang out',
-    'helps me chill out',
-    'chill out',
-    'unwind',
-    'the other option'
-  ];
-
-  function isLeisurePhrase(phrase, sourceText) {
-    const n = normSpace(phrase).toLowerCase();
-    if (!n) return false;
-    const source = String(sourceText || '').toLowerCase();
-    return LEISURE_BANK.some((bank) => {
-      if (n !== bank && !n.includes(bank)) return false;
-      return !source.includes(bank);
-    });
-  }
-
-  function contentWords(text) {
-    return normSpace(text)
-      .toLowerCase()
-      .replace(/[^a-z'\s]/g, ' ')
-      .split(/\s+/)
-      .filter((w) => w.length > 3 && !CONTENT_STOP.has(w) && w !== 'uh' && w !== 'um');
-  }
-
-  function correctSurface(text) {
-    return normSpace(String(text || '')
-      .replace(/\b(?:uh|um|er)\b,?/gi, ' ')
-      .replace(/\bsucce+ded up\b/gi, 'succeeded')
-      .replace(/\bsucce+ded\b/gi, 'succeeded')
-      .replace(/\bwho(?:'s| is)\s+always never gives up\b/gi, 'who never gives up')
-      .replace(/\bwho(?:'s| is)\s+never gives up\b/gi, 'who never gives up')
-      .replace(/\balways never\b/gi, 'never')
-      .replace(/\bShe who\b/g, 'She')
-      .replace(/\bI think this is why I think\b/gi, 'This is why')
-      .replace(/\s+,/g, ',')
-      .replace(/\s+\./g, '.'));
-  }
-
-  function topicLocked(phrase, transcript) {
-    const words = contentWords(phrase);
-    if (!words.length) return false;
-    const src = new Set(contentWords(transcript));
-    const raw = String(transcript || '').toLowerCase();
-    const hit = words.filter((w) => {
-      if (src.has(w)) return true;
-      if (w === 'succeeded' && /succe+d/.test(raw)) return true;
-      if (w.length > 5 && raw.includes(w.slice(0, 5))) return true;
-      return false;
-    }).length;
-    return hit / words.length >= 0.5;
-  }
-
-  function splitSentences(text) {
-    return normSpace(text).split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
-  }
-
-  /**
-   * 按本题和这段回答写可开口的改进示例。没有本题词块时，不回退到休闲词库。
-   */
-  function buildTopicImprovement(input) {
-    const o = input || {};
-    const transcript = normSpace(o.transcript);
-    const question = [o.question, o.topics].concat(o.cuePoints || []).filter(Boolean).join(' ');
-    const source = `${transcript}\n${question}`;
-    const corrected = correctSurface(transcript);
-    const sentences = splitSentences(corrected).filter((s) => {
-      const n = s.split(/\s+/).filter(Boolean).length;
-      return n >= 5 && !/^(about that|yes|yeah|ok|okay)\b/i.test(s);
-    }).slice(0, 5);
-    let frame = '';
-    const teacher = corrected.match(/\b(?:a|the)\s+(?:very\s+|really\s+)?(?:popular\s+)?([A-Za-z]+\s+teacher(?:\s+in\s+senior\s+high(?:\s+school)?)?)/i);
-    if (teacher) frame = `a ${teacher[1]}`;
-    else if (/\bperson who never gives up\b/i.test(corrected)) frame = 'a person who never gives up';
-    else {
-      const described = String(question || '').match(/\bdescribe\s+(?:a|an)\s+([^.]{6,70})/i);
-      if (described) frame = `a ${described[1].replace(/^(a|an)\s+/i, '').trim()}`;
-    }
-    const parts = [];
-    if (frame) parts.push(`I'd like to talk about ${frame}.`);
-    sentences.forEach((s) => {
-      const line = /[.!?]$/.test(s) ? s : `${s}.`;
-      parts.push(line);
-    });
-    let text = normSpace(parts.join(' '));
-    if (!text) text = corrected;
-    const chunks = [];
-    const pushChunk = (phrase) => {
-      const p = normSpace(String(phrase || '').replace(/[.,!?]/g, ' ')).replace(/[.,!?]+$/g, '');
-      if (!p || p.split(/\s+/).length < 2) return;
-      if (/[.!?]/.test(p) || /^about that\b/i.test(p)) return;
-      if (isLeisurePhrase(p, source)) return;
-      if (!topicLocked(p, transcript) && !topicLocked(p, corrected)) return;
-      if (chunks.some((c) => c.toLowerCase() === p.toLowerCase())) return;
-      chunks.push(p);
-    };
-    [
-      frame,
-      'never gives up',
-      'truly inspiring',
-      'half a year of hard work',
-      'she finally succeeded',
-      'Japanese teacher in senior high school',
-      'if you don\'t give up'
-    ].forEach(pushChunk);
-    const pool = `${sentences.join(' ')} ${frame}`;
-    const words = pool.split(/\s+/).filter(Boolean);
-    for (let n = 5; n >= 2 && chunks.length < 8; n--) {
-      for (let i = 0; i + n <= words.length && chunks.length < 8; i++) {
-        pushChunk(words.slice(i, i + n).join(' '));
-      }
-    }
-    return {
-      text,
-      usedChunks: chunks.slice(0, 8),
-      complexType: 'topic-matched',
-      complexSentence: sentences[sentences.length - 1] || ''
-    };
   }
 
   function normalizeReport(raw, context) {
@@ -812,7 +686,6 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     commentText,
     formatBasis,
     containsStudentQuote,
-    buildTopicImprovement,
     buildBandRationale
   };
 

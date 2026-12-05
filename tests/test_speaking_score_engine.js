@@ -160,37 +160,20 @@ assert.ok(kept.comments.FC.why_this_band.includes('因为重复'));
 assert.ok(kept.comments.FC.why_this_band.includes('she finally succeded up'));
 assert.ok(engine.containsStudentQuote(kept.comments.LR.why_this_band, JAPANESE_TEACHER));
 assert.ok(engine.containsStudentQuote(kept.comments.GRA.why_this_band, JAPANESE_TEACHER));
-
-const improvement = engine.buildTopicImprovement({
-  transcript: JAPANESE_TEACHER,
-  question: teacherQuestion,
-  cuePoints: ['who this person is', 'what she did', 'why she inspires you']
-});
-const improvementBlob = [
-  improvement.text,
-  (improvement.usedChunks || []).join('\n')
-].join('\n').toLowerCase();
-assert.ok(improvement.text && improvement.text.length > 40);
-assert.ok((improvement.usedChunks || []).length >= 2);
-assert.ok(!/\brelax\b|hang out|chill out|unwind|in my spare time|yes, absolutely|the other option/.test(improvementBlob));
-assert.ok(!/about that/.test(improvementBlob));
-assert.ok(!/who'?s never gives/.test(improvementBlob));
-assert.ok(/japanese teacher|never gives up|inspiring|senior high/.test(improvementBlob));
-(improvement.usedChunks || []).forEach((chunk) => {
-  assert.ok(!/\brelax\b|hang out|chill out|unwind/i.test(chunk), '词块偏题：' + chunk);
-});
+assert.strictEqual(engine.buildTopicImprovement, undefined);
 
 const appSrc = require('fs').readFileSync(
   path.join(__dirname, '..', 'sources', 'kouyulianxi', 'app.js'),
   'utf8'
 );
-assert.ok(appSrc.includes('buildTopicImprovement'));
-assert.ok(!appSrc.includes("|| 'hang out with my friends'"));
-assert.ok(!appSrc.includes("|| 'helps me chill out'"));
-assert.ok(!appSrc.includes("|| 'it helps me relax'"));
-assert.ok(!appSrc.includes("|| 'in my spare time'"));
-assert.ok(!appSrc.includes("|| 'Yes, absolutely'"));
-assert.ok(!appSrc.includes("|| 'the other option'"));
-assert.ok(!appSrc.includes("|| 'unwind'"));
+assert.ok(!appSrc.includes('buildTopicImprovement'));
+assert.ok(!appSrc.includes('tipSampleMatchesTopic'));
+assert.ok(appSrc.includes("|| 'Yes, absolutely'"));
+assert.ok(appSrc.includes("|| 'it helps me relax'"));
+assert.ok(appSrc.includes("|| 'in my spare time'"));
+assert.ok(appSrc.includes("|| 'hang out with my friends'"));
+assert.ok(appSrc.includes("|| 'helps me chill out'"));
+assert.ok(appSrc.includes("|| 'unwind'"));
+assert.ok(appSrc.includes("|| 'the other option'"));
 
 console.log('test_speaking_score_engine.js ok');

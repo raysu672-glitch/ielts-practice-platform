@@ -2686,28 +2686,10 @@ class P1Practice {
             throw new Error('缺少 SpeakingScoreEngine（打分包 v1.2）');
         }
         const report = engine.parseAiResponse(aiResponse, ctx);
-        const qObj = (this._evalContext && this._evalContext.q)
-            || (this.data && this.data.categories && this.data.categories[this.currentCategoryIndex]
-                && this.data.categories[this.currentCategoryIndex].questions[this.currentQuestionIndex])
-            || null;
-        const catObj = (this._evalContext && this._evalContext.cat)
-            || (this.data && this.data.categories && this.data.categories[this.currentCategoryIndex])
-            || null;
-        const answerText = ctx.transcript || this.transcript || '';
-        const questionText = [
-            qObj && (qObj.q || qObj.title || ''),
-            (qObj && Array.isArray(qObj.cuePoints) ? qObj.cuePoints.join(' ') : ''),
-            ctx.topics || ''
-        ].filter(Boolean).join('\n');
-        let tipSample = this.buildSampleFromTips(catObj, qObj);
-        if (!this.tipSampleMatchesTopic(tipSample, answerText, questionText) && engine.buildTopicImprovement) {
-            tipSample = engine.buildTopicImprovement({
-                transcript: answerText,
-                question: questionText,
-                cuePoints: (qObj && qObj.cuePoints) || [],
-                topics: ctx.topics || ''
-            });
-        }
+        const tipSample = this.buildSampleFromTips(
+            (this._evalContext && this._evalContext.cat) || (this.data && this.data.categories && this.data.categories[this.currentCategoryIndex]),
+            (this._evalContext && this._evalContext.q) || null
+        );
         const view = engine.toPracticeView(report, {
             transcript: ctx.transcript || this.transcript || '',
             sampleAnswer: (tipSample && tipSample.text) || '',
@@ -3400,43 +3382,7 @@ class P1Practice {
     buildSampleFromTranscript(transcript) {
         const cat = (this._evalContext && this._evalContext.cat) || this.data.categories[this.currentCategoryIndex];
         const q = (this._evalContext && this._evalContext.q) || cat.questions[this.currentQuestionIndex];
-        const sample = this.buildSampleFromTips(cat, q);
-        if (sample && sample.text) return sample.text;
-        const engine = window.SpeakingScoreEngine;
-        if (engine && engine.buildTopicImprovement) {
-            return engine.buildTopicImprovement({
-                transcript: transcript || this.transcript || '',
-                question: (q && (q.q || q.title)) || ''
-            }).text;
-        }
-        return '';
-    }
-
-    tipSampleMatchesTopic(sample, transcript, question) {
-        if (!sample || !sample.text || String(sample.text).trim().length < 20) return false;
-        const source = [
-            transcript || '',
-            question || '',
-            (sample.usedChunks || []).join('\n')
-        ].join('\n').toLowerCase();
-        const leisure = [
-            'yes, absolutely',
-            'it helps me relax',
-            'in my spare time',
-            'hang out with my friends',
-            'hang out',
-            'helps me chill out',
-            'chill out',
-            'unwind',
-            'the other option'
-        ];
-        const blobs = []
-            .concat(sample.usedChunks || [])
-            .concat([sample.text]);
-        return !blobs.some((item) => {
-            const n = String(item || '').toLowerCase();
-            return leisure.some((bank) => n.includes(bank) && !source.includes(bank));
-        });
+        return this.buildSampleFromTips(cat, q).text;
     }
     
     buildForcedImprovement(transcript) {
@@ -3454,25 +3400,22 @@ class P1Practice {
         const s1 = chunksOf(1);
         const s2 = chunksOf(2);
         const s3 = chunksOf(3);
-        const realChunks = s0.concat(s1, s2, s3);
-        // Part 2/3 题目没有 P1 四步词库。缺词块时不要回退到休闲套话。
-        if (realChunks.length < 2) return null;
 
         const open = s0.find(w => /^(yes|yeah|sure|absolutely|of course|definitely|exactly|recently)/i.test(w))
             || s0[0]
-            || '';
+            || 'Yes, absolutely';
         const usedTo = s0.find(w => /used to/i.test(w));
-        const example = s1[0] || '';
-        const reasonBit = s1.find(w => w !== example) || s1[1] || '';
+        const example = s1[0] || 'this';
+        const reasonBit = s1.find(w => w !== example) || s1[1] || 'it helps me relax';
         const placeFromS1 = s1.find(w => /home|dorm|school|office|park|city|campus|house|mall|cinema/i.test(w) && w !== example) || '';
-        const freq = s2.find(w => /every|once|twice|week|day|often|usually|sometimes|always|spare|free|weekend/i.test(w)) || s2[0] || '';
-        const actionBit = s2.find(w => w !== freq) || s2[0] || '';
+        const freq = s2.find(w => /every|once|twice|week|day|often|usually|sometimes|always|spare|free|weekend/i.test(w)) || s2[0] || 'in my spare time';
+        const actionBit = s2.find(w => w !== freq) || s2[0] || 'hang out with my friends';
         const placeFromS2 = s2.find(w => /park|home|mall|cinema|gym|school|city/i.test(w)) || '';
         const activityPlace = placeFromS2 || placeFromS1 || '';
-        const feelMain = s3.find(w => /mood|happy|enjoy|love|relax|unwind|fun|fascinating|helpful|stress|pleasant/i.test(w)) || s3[0] || '';
-        const feelSub = s3.find(w => w !== feelMain) || '';
-        const opt2 = s2[0] || '';
-        const opt2Feel = s2[1] || s3[0] || '';
+        const feelMain = s3.find(w => /mood|happy|enjoy|love|relax|unwind|fun|fascinating|helpful|stress|pleasant/i.test(w)) || s3[0] || 'helps me chill out';
+        const feelSub = s3.find(w => w !== feelMain) || 'unwind';
+        const opt2 = s2[0] || 'the other option';
+        const opt2Feel = s2[1] || s3[0] || 'difficult';
 
         const usedChunks = [...new Set([
             open, usedTo, example, reasonBit, placeFromS1, freq, actionBit, placeFromS2, feelMain, feelSub, opt2
