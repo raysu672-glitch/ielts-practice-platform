@@ -129,8 +129,6 @@ class P1Practice {
         this._reportedRecordingMs = 0;
         this._reportedP2Done = 0;
         this._studyReportBound = false;
-        // 与 P4 跟读同款识别接口（主站 local_server 会转发到 P4 ASR）
-        this.transcribeUrl = this.resolveTranscribeUrl();
         this._ttsUtterance = null;
         this._ttsAudio = null;
         this._preferredVoice = null;
@@ -158,15 +156,7 @@ class P1Practice {
         this.warmupVoices();
     }
     
-    resolveTranscribeUrl() {
-        // 优先同源 /api/p4/transcribe（主站/local_server 转发）
-        // 本地纯静态服务时回退到线上 ASR
-        const configured = (window.API_CONFIG && window.API_CONFIG.TRANSCRIBE_PATH) || '/api/p4/transcribe';
-        if (/^https?:\/\//i.test(configured)) return configured;
-        return configured;
-    }
-    
-    // 读取主站公开配置（不含 API Key；AI 调用走 /api/ai/messages 服务端代理）
+    // 读取主站公开配置（不含 API Key；口语评分走 /api/speaking/score，由服务端听原音）
     async loadPublicConfig() {
         try {
             const res = await fetch('/api/config', { credentials: 'include' });
@@ -180,7 +170,7 @@ class P1Practice {
         }
     }
     
-    // 录音能力检测（改用 MediaRecorder + 阿里云 P4 ASR）
+    // 录音能力检测（MediaRecorder；评分时把原音交给 /api/speaking/score）
     canRecord() {
         return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
     }
@@ -513,7 +503,10 @@ class P1Practice {
         const transcript = String(this.transcript || '').trim();
         const aiHtml = (document.getElementById('resultContent')?.innerHTML || '').trim();
         const feedbackText = (document.getElementById('feedbackContent')?.textContent || '').trim();
-        if (!transcript && !aiHtml && !feedbackText) return;
+        const keptBlob = this.recordingBlob
+            || (this.questionSessions[key] && this.questionSessions[key].recordingBlob)
+            || null;
+        if (!transcript && !aiHtml && !feedbackText && !(keptBlob && keptBlob.size >= 1000)) return;
 
         const usedChips = Array.from(document.querySelectorAll('.word-chip.used'))
             .map(el => (el.getAttribute('data-word') || el.textContent || '').trim())
@@ -525,17 +518,15 @@ class P1Practice {
             transcript,
             lastAsrResult: this.lastAsrResult,
             lastRecordingDurationS: this.lastRecordingDurationS || 0,
-            recordingBlob: this.recordingBlob
-                || (this.questionSessions[key] && this.questionSessions[key].recordingBlob)
-                || null,
+            recordingBlob: keptBlob,
             usedChips,
             feedbackText,
             feedbackVisible: !!(feedbackEl && feedbackEl.style.display !== 'none' && feedbackText),
             aiHtml,
             aiVisible: !!(aiResultEl && aiResultEl.style.display !== 'none' && aiHtml),
             statusVisible: !!(statusEl && statusEl.style.display !== 'none' && transcript),
-            statusText: document.getElementById('statusIndicator')?.textContent || '✅ 识别完成',
-            aiEvaluateEnabled: transcript.length > 5
+            statusText: document.getElementById('statusIndicator')?.textContent || '原音已就绪',
+            aiEvaluateEnabled: !!(keptBlob && keptBlob.size >= 1000)
         };
     }
 
@@ -564,7 +555,9 @@ class P1Practice {
         if (preview) preview.textContent = this.transcript || '';
 
         const aiBtn = document.getElementById('aiEvaluateBtn');
-        if (aiBtn) aiBtn.disabled = !(session.aiEvaluateEnabled || this.transcript.length > 5);
+        if (aiBtn) {
+            aiBtn.disabled = !(session.aiEvaluateEnabled || (this.recordingBlob && this.recordingBlob.size >= 1000));
+        }
 
         if (session.feedbackVisible || this.transcript) {
             this.showFeedback();
@@ -1400,7 +1393,7 @@ class P1Practice {
         }).catch(() => next());
     }
     
-    // 开始/停止录音（MediaRecorder → P4 ASR）
+    // 开始/停止录音。停止后原音留在本页，点评分时整段交给服务端。
     async toggleRecording() {
         if (!this.canRecord()) {
             alert('你的浏览器不支持录音，请使用 Chrome 或 Edge');
@@ -1454,7 +1447,7 @@ class P1Practice {
                     this.recordingStream.getTracks().forEach(t => t.stop());
                     this.recordingStream = null;
                 }
-                this.uploadAndTranscribe();
+                this.keepRecordingForScore();
             };
             
             this.isRecording = true;
@@ -1464,7 +1457,7 @@ class P1Practice {
             this.setPracticeButtonMode('recording');
             document.getElementById('recordingStatus').style.display = 'block';
             document.getElementById('statusIndicator').textContent = '🎙️ 正在录音... 请说英语';
-            document.getElementById('transcriptPreview').textContent = '（录音中，停止后上传 P4 识别）';
+            document.getElementById('transcriptPreview').textContent = '（录音中。停止后点 AI 评分，原音会一起提交）';
             document.getElementById('aiEvaluateBtn').disabled = true;
             document.getElementById('feedbackArea').style.display = 'none';
             document.getElementById('aiResult').style.display = 'none';
@@ -1501,8 +1494,8 @@ class P1Practice {
         this.setPracticeButtonMode('again');
         this.unlockSampleAnswer();
         
-        document.getElementById('statusIndicator').textContent = '⏳ 录音结束，正在上传识别...';
-        document.getElementById('transcriptPreview').textContent = '上传识别中，请稍候...';
+        document.getElementById('statusIndicator').textContent = '录音已结束，正在保留原音...';
+        document.getElementById('transcriptPreview').textContent = '评分时会把这段原音交给评分引擎。';
         
         if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
             this.mediaRecorder.stop();
@@ -1604,100 +1597,48 @@ class P1Practice {
         }
     }
     
-    async uploadAndTranscribe() {
-        if (!this.recordingBlob || this.recordingBlob.size < 1000) {
-            document.getElementById('statusIndicator').textContent = '⚠️ 录音太短，请重试';
-            setTimeout(() => {
-                document.getElementById('recordingStatus').style.display = 'none';
-            }, 2000);
+    keepRecordingForScore() {
+        const blob = this.recordingBlob;
+        const targetKey = this._recordingQuestionKey || this.currentQuestionKey();
+        const viewingSame = !targetKey || targetKey === this.currentQuestionKey();
+        if (!blob || blob.size < 1000) {
+            if (viewingSame) {
+                document.getElementById('statusIndicator').textContent = '⚠️ 录音太短，请重试';
+                setTimeout(() => {
+                    const status = document.getElementById('recordingStatus');
+                    if (status) status.style.display = 'none';
+                }, 2000);
+            }
             return;
         }
-        
-        this.isTranscribing = true;
-        const urls = [this.transcribeUrl];
-        if (this.transcribeUrl === '/api/p4/transcribe') {
-            urls.push('https://p4.oyenglish.com.cn/transcribe');
-        }
-        
-        let lastError = null;
-        for (const url of urls) {
-            try {
-                const form = new FormData();
-                form.append('file', this.recordingBlob, 'recording.webm');
-                
-                const res = await fetch(url, {
-                    method: 'POST',
-                    body: form,
-                    credentials: url.startsWith('/') ? 'include' : 'omit'
-                });
-                if (!res.ok) {
-                    const errText = await res.text();
-                    throw new Error('HTTP ' + res.status + ': ' + errText.substring(0, 200));
-                }
-                
-                const data = await res.json();
-                if (data && data.error) throw new Error(data.error);
-                
-                const transcript = (data.recognizedText || data.text || data.transcript || '').trim();
-                this.lastAsrResult = data;
-                this.currentInterim = '';
-                this.isTranscribing = false;
-
-                const targetKey = this._recordingQuestionKey || this.currentQuestionKey();
-                const viewingSame = targetKey && targetKey === this.currentQuestionKey();
-                if (viewingSame) {
-                    this.transcript = transcript;
-                }
-
-                // 无论是否已切题，都把结果写入对应题目缓存
-                if (targetKey) {
-                    const prev = this.questionSessions[targetKey] || {};
-                    this.questionSessions[targetKey] = {
-                        ...prev,
-                        transcript,
-                        lastAsrResult: data,
-                        lastRecordingDurationS: this.lastRecordingDurationS || prev.lastRecordingDurationS || 0,
-                        recordingBlob: this.recordingBlob || prev.recordingBlob || null,
-                        feedbackVisible: transcript.length > 5,
-                        statusVisible: true,
-                        statusText: transcript.length > 5 ? '✅ 识别完成' : '⚠️ 未识别到有效内容，请重试',
-                        aiEvaluateEnabled: transcript.length > 5,
-                        // 再练覆盖旧评分
-                        aiHtml: '',
-                        aiVisible: false
-                    };
-                }
-                
-                console.log('P4 ASR 识别结果:', data);
-                if (viewingSame) {
-                    document.getElementById('statusIndicator').textContent =
-                        transcript.length > 5 ? '✅ 识别完成' : '⚠️ 未识别到有效内容，请重试';
-                    document.getElementById('transcriptPreview').textContent = transcript || '（未识别到文字）';
-                    this.setPracticeButtonMode('again');
-                    if (transcript.length > 5) {
-                        document.getElementById('aiEvaluateBtn').disabled = false;
-                        this.showFeedback();
-                        this.persistLoadedQuestionSession();
-                    }
-                }
-                return;
-            } catch (err) {
-                console.warn('识别失败，尝试下一个地址:', url, err);
-                lastError = err;
-            }
-        }
-        
         this.isTranscribing = false;
-        const viewingSame = !this._recordingQuestionKey || this._recordingQuestionKey === this.currentQuestionKey();
-        if (viewingSame) {
-            document.getElementById('statusIndicator').textContent = '❌ 识别失败';
-            document.getElementById('transcriptPreview').textContent = lastError
-                ? String(lastError.message || lastError)
-                : '请确认主站 P4 ASR 服务可用';
-            this.setPracticeButtonMode('again');
+        this.currentInterim = '';
+        if (targetKey) {
+            const prev = this.questionSessions[targetKey] || {};
+            this.questionSessions[targetKey] = {
+                ...prev,
+                transcript: '',
+                lastAsrResult: null,
+                lastRecordingDurationS: this.lastRecordingDurationS || prev.lastRecordingDurationS || 0,
+                recordingBlob: blob,
+                feedbackVisible: false,
+                statusVisible: true,
+                statusText: '原音已就绪，可评分',
+                aiEvaluateEnabled: true,
+                aiHtml: '',
+                aiVisible: false
+            };
         }
-        alert('语音识别失败：' + (lastError && lastError.message ? lastError.message : '未知错误') +
-              '\n请用主站服务打开页面（带 /api/p4/transcribe 代理），或确认 p4.oyenglish.com.cn 可访问。');
+        if (viewingSame) {
+            this.transcript = '';
+            document.getElementById('statusIndicator').textContent = '原音已就绪，可评分';
+            document.getElementById('transcriptPreview').textContent =
+                '点 AI 评分会把这段原音交给评分引擎。服务器保留录音 48 小时。';
+            this.setPracticeButtonMode('again');
+            const evalBtn = document.getElementById('aiEvaluateBtn');
+            if (evalBtn) evalBtn.disabled = false;
+            this.persistLoadedQuestionSession();
+        }
     }
     
     resetRecordingUI() {
@@ -1953,20 +1894,14 @@ class P1Practice {
     }
     
     updateApiStatus() {
-        // AI Key 仅在服务端；前端通过 /api/ai/messages 代理调用
+        // AI Key 只在服务端。练习评分把原音 POST 到 /api/speaking/score。
     }
     
-    // DeepSeek AI 评分（经主站 /api/ai/messages 代理，需登录）
+    // 按原音评分（POST /api/speaking/score，需登录）
     async evaluateWithAI() {
-        await this.loadPublicConfig();
-        if (!this.aiConfigured) {
-            alert('AI 未配置：请在服务器 config/ai.env 中设置 AI_API_KEY 后重启服务');
-            return;
-        }
-        
-        const fullTranscript = this.transcript + (this.currentInterim || '');
-        if (!fullTranscript || fullTranscript.trim().length < 5) {
-            alert('录音内容太短，请先完成练习');
+        const blob = this.recordingBlob;
+        if (!blob || blob.size < 1000) {
+            alert('没有可用的原音，请先完成录音');
             return;
         }
         
@@ -1988,8 +1923,6 @@ class P1Practice {
                 part: 'p1',
                 question: q,
                 categoryName: cat.name,
-                transcript: fullTranscript,
-                asrResult: this.lastAsrResult,
                 durationS: this.lastRecordingDurationS,
                 audioBlob: this.recordingBlob,
                 mount: { result: resultDiv, loading: loadingDiv, content: contentDiv }
@@ -2009,105 +1942,23 @@ class P1Practice {
         }
     }
 
-    /** 上传录音到 P4 ASR，供 P1/P2 复用。返回 { transcript, data } */
-    async transcribeAudioBlob(blob) {
-        if (!blob || blob.size < 1000) {
-            throw new Error('录音太短，请重试');
-        }
-        const urls = [this.transcribeUrl];
-        if (this.transcribeUrl === '/api/p4/transcribe') {
-            urls.push('https://p4.oyenglish.com.cn/transcribe');
-        }
-        let lastError = null;
-        for (const url of urls) {
-            try {
-                const form = new FormData();
-                form.append('file', blob, 'recording.webm');
-                const res = await fetch(url, {
-                    method: 'POST',
-                    body: form,
-                    credentials: url.startsWith('/') ? 'include' : 'omit'
-                });
-                if (!res.ok) {
-                    const errText = await res.text();
-                    throw new Error('HTTP ' + res.status + ': ' + errText.substring(0, 200));
-                }
-                const data = await res.json();
-                if (data && data.error) throw new Error(data.error);
-                const transcript = (data.recognizedText || data.text || data.transcript || '').trim();
-                return { transcript, data };
-            } catch (err) {
-                lastError = err;
-                console.warn('识别失败，尝试下一个地址:', url, err);
-            }
-        }
-        throw lastError || new Error('语音识别失败');
-    }
-
     /**
-     * 通用口语评分（P1/P2）。
-     * mount: { result, loading, content } DOM 节点
-     * 返回 parseAIEvaluation 结果；不负责写入 P1 会话缓存。
+     * 通用口语评分（P1/P2/P3）。
+     * 评分请求带上原音，由服务端听录音。不把文字稿单独送去打分。
+     * mount: { result, loading, content }
      */
-    /**
-     * 把这次练习刚录的原音解成 PCM。文字稿只用于 FC/LR/GRA；
-     * 解不出可听波形时返回 reliable:false，调用方不得靠文字稿编发音分。
-     */
-    async listenToPracticeRecording(blob) {
-        const engine = window.SpeakingScoreEngine;
-        if (!engine || !blob) return null;
-        let bytes = null;
-        try {
-            if (typeof blob.arrayBuffer === 'function') bytes = await blob.arrayBuffer();
-            else if (blob instanceof ArrayBuffer) bytes = blob;
-        } catch (err) {
-            console.warn('读取原音失败', err);
-            return { reliable: false, heard: false, reason: 'decode_failed', band: null };
-        }
-        if (!bytes) return { reliable: false, heard: false, reason: 'decode_failed', band: null };
-        const wav = typeof engine.decodeWavPcm === 'function' ? engine.decodeWavPcm(bytes) : null;
-        if (wav && wav.samples) return engine.analyzePronunciationPcm(wav.samples, wav.sampleRate);
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (typeof Ctx !== 'function' || typeof engine.analyzePronunciationPcm !== 'function') {
-            return { reliable: false, heard: false, reason: 'decode_failed', band: null };
-        }
-        const audioCtx = new Ctx();
-        try {
-            const copy = bytes.slice(0);
-            const decoded = await audioCtx.decodeAudioData(copy);
-            const channels = decoded.numberOfChannels || 1;
-            const length = decoded.length || 0;
-            const mono = new Float32Array(length);
-            for (let c = 0; c < channels; c++) {
-                const ch = decoded.getChannelData(c);
-                for (let i = 0; i < length; i++) mono[i] += ch[i] / channels;
-            }
-            return engine.analyzePronunciationPcm(mono, decoded.sampleRate);
-        } catch (err) {
-            console.warn('原音解码失败', err);
-            return { reliable: false, heard: false, reason: 'decode_failed', band: null };
-        } finally {
-            try { audioCtx.close(); } catch (_) { /* ignore */ }
-        }
-    }
-
     async evaluateSpeakingAnswer({
         part = 'p1',
         question,
         categoryName = '',
-        transcript,
-        asrResult = null,
         durationS = 0,
         audioBlob = null,
         mount = null
     } = {}) {
-        await this.loadPublicConfig();
-        if (!this.aiConfigured) {
-            throw new Error('AI 未配置：请在服务器 config/ai.env 中设置 AI_API_KEY 后重启服务');
-        }
-        const fullTranscript = String(transcript || '').trim();
-        if (fullTranscript.length < 5) {
-            throw new Error('录音内容太短，请先完成练习');
+        const attemptBlob = audioBlob || (part === 'p1' ? this.recordingBlob : null);
+        const hasBlob = !!(attemptBlob && attemptBlob.size >= 1000);
+        if (!hasBlob) {
+            throw new Error('没有可用的原音，请先完成录音');
         }
         const resultDiv = mount && mount.result;
         const loadingDiv = mount && mount.loading;
@@ -2120,53 +1971,43 @@ class P1Practice {
         const q = question || { q: '', title: '' };
         this._evalContext = { cat, q, part, durationS: Number(durationS) || 0 };
 
-        const metrics = this.extractSpeakingMetrics(fullTranscript, asrResult, durationS);
-        const attemptBlob = audioBlob || (part === 'p1' ? this.recordingBlob : null);
-        const originalAudio = await this.listenToPracticeRecording(attemptBlob);
-        const prompt = this.buildEvaluationPrompt(cat, q, fullTranscript, metrics, {
-            part,
-            durationS: Number(durationS) || 0,
-            hasOriginalAudio: !!(attemptBlob || asrResult || Number(durationS) > 0),
-            originalAudio
-        });
+        const form = new FormData();
+        const blobType = String(attemptBlob.type || '');
+        const fileName = blobType.indexOf('wav') >= 0 ? 'recording.wav' : 'recording.webm';
+        form.append('file', attemptBlob, fileName);
+        form.append('part', part || 'p1');
+        form.append('question', (q && (q.q || q.title)) || '');
+        form.append('category', categoryName || cat.name || '');
+        form.append('duration_s', String(Number(durationS) || 0));
 
         try {
-            const response = await fetch('/api/ai/messages', {
+            const response = await fetch('/api/speaking/score', {
                 method: 'POST',
                 credentials: 'include',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    max_tokens: 4000,
-                    messages: [{ role: 'user', content: prompt }],
-                    system: this.getSpeakingSystemPrompt(),
-                    temperature: 0.3
-                })
+                body: form
             });
             if (response.status === 401) {
                 throw new Error('请先登录主站后再使用 AI 评分');
             }
-            if (!response.ok) {
-                const errorText = await response.text();
-                throw new Error(`API 错误 ${response.status}: ${errorText.substring(0, 200)}`);
+            const rawText = await response.text();
+            let data = null;
+            try { data = JSON.parse(rawText); } catch (_) { data = null; }
+            if (!response.ok || !data || data.error) {
+                const message = data && data.error && data.error.message
+                    ? data.error.message
+                    : rawText.substring(0, 200);
+                throw new Error(message || ('评分失败 HTTP ' + response.status));
             }
-            const data = await response.json();
-            let aiResponse = '';
-            if (data.content && data.content[0] && data.content[0].text) {
-                aiResponse = data.content[0].text;
-            } else if (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
-                aiResponse = data.choices[0].message.content;
-            } else if (data.output) {
-                aiResponse = data.output;
-            } else if (data.text) {
-                aiResponse = data.text;
-            } else if (data.result) {
-                aiResponse = data.result;
-            } else {
-                aiResponse = JSON.stringify(data);
-            }
+            const payload = data.data || {};
+            const parsed = payload.view || {};
+            parsed.transcript = payload.heard_transcript || parsed.transcript || '';
+            parsed.report = parsed.report || payload.report;
+            parsed.reliableAudio = !!payload.reliable_audio;
+            parsed.recording = payload.recording || null;
+            const tipSample = this.buildSampleFromTips(cat, q);
+            parsed.sampleAnswer = (tipSample && tipSample.text) || '';
+            parsed.tipMeta = tipSample || null;
             if (loadingDiv) loadingDiv.style.display = 'none';
-            const parsed = this.parseAIEvaluation(aiResponse);
-            parsed.transcript = parsed.transcript || fullTranscript;
             if (contentDiv) {
                 contentDiv.innerHTML = this.renderScoreHTML(parsed);
             }
@@ -2201,20 +2042,36 @@ class P1Practice {
     renderAIResultFromParsed(parsed, evalKey = null) {
         const html = this.renderScoreHTML(parsed);
         const key = evalKey || this.currentQuestionKey();
+        const heard = (parsed && parsed.transcript) || '';
         if (key) {
             const prev = this.questionSessions[key] || {};
             this.questionSessions[key] = {
                 ...prev,
-                transcript: parsed.transcript || prev.transcript || this.transcript || '',
+                transcript: heard,
                 aiHtml: html,
                 aiVisible: true,
                 aiEvaluateEnabled: true,
-                feedbackVisible: true,
+                feedbackVisible: !!heard,
                 overall: parsed.overallNum != null ? Number(parsed.overallNum) : prev.overall
             };
         }
         if (key && key !== this.currentQuestionKey()) {
             return;
+        }
+        this.transcript = (parsed && parsed.transcript) || '';
+        const preview = document.getElementById('transcriptPreview');
+        if (preview) {
+            preview.textContent = this.transcript || '（这次听音没有记下可用原话）';
+        }
+        const status = document.getElementById('statusIndicator');
+        if (status) status.textContent = '已根据原音评分';
+        if (this.transcript) {
+            this.showFeedback();
+        } else {
+            const feedbackArea = document.getElementById('feedbackArea');
+            const feedbackContent = document.getElementById('feedbackContent');
+            if (feedbackContent) feedbackContent.textContent = '';
+            if (feedbackArea) feedbackArea.style.display = 'none';
         }
         const contentDiv = document.getElementById('resultContent');
         const resultDiv = document.getElementById('aiResult');

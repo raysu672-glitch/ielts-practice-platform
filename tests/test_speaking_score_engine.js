@@ -175,9 +175,13 @@ assert.ok(appSrc.includes("|| 'hang out with my friends'"));
 assert.ok(appSrc.includes("|| 'helps me chill out'"));
 assert.ok(appSrc.includes("|| 'unwind'"));
 assert.ok(appSrc.includes("|| 'the other option'"));
-assert.ok(appSrc.includes('listenToPracticeRecording'));
 assert.ok(appSrc.includes('audioBlob: this.recordingBlob'));
-assert.ok(appSrc.includes('analyzePronunciationPcm') || appSrc.includes('originalAudio'));
+assert.ok(appSrc.includes('/api/speaking/score'));
+assert.ok(appSrc.includes("form.append('file'"));
+assert.ok(!appSrc.includes('/api/p4/transcribe'));
+assert.ok(!appSrc.includes('p4.oyenglish.com.cn'));
+assert.ok(!appSrc.includes("fetch('/api/ai/messages'"));
+assert.ok(!appSrc.includes('listenToPracticeRecording'));
 assert.ok(!appSrc.includes('只有本页自己持有录音时长'));
 assert.ok(!appSrc.includes("listeningConditions: 'degraded_audio'"));
 
@@ -187,6 +191,9 @@ const p2Src = require('fs').readFileSync(
 );
 assert.ok(p2Src.includes('audioBlob: savedAttempt.recordingBlob || this.recordingBlob'));
 assert.ok(p2Src.includes('recordingBlob: this.recordingBlob'));
+assert.ok(!p2Src.includes('transcribeAudioBlob'));
+assert.ok(!p2Src.includes('/api/p4/transcribe'));
+assert.ok(!p2Src.includes('p4.oyenglish.com.cn'));
 
 function pushSilence(chunks, sr, sec) {
   chunks.push(new Float32Array(Math.max(1, Math.floor(sr * sec))));
@@ -284,6 +291,14 @@ assert.strictEqual(clearAudio.reliable, true);
 assert.strictEqual(clearAudio.heard, true);
 assert.strictEqual(clearAudio.word_internal_breaks, 0);
 assert.strictEqual(clearAudio.inserted_huh, 0);
+assert.strictEqual(
+  (clearAudio.events || []).filter((ev) => ev.kind === 'word_break').length,
+  0
+);
+assert.strictEqual(
+  (clearAudio.events || []).filter((ev) => ev.kind === 'huh').length,
+  0
+);
 assert.ok(clearAudio.band >= 6 && clearAudio.band <= 7);
 assert.strictEqual(clearAudio.band, Math.round(clearAudio.band));
 
@@ -352,6 +367,80 @@ const brokenAudio = engine.analyzePronunciationPcm(brokenPcm.samples, brokenPcm.
 assert.ok(brokenAudio.reliable);
 assert.ok(brokenAudio.word_internal_breaks >= 1);
 assert.ok(brokenAudio.inserted_huh >= 1);
+assert.strictEqual(
+  (brokenAudio.events || []).filter((ev) => ev.kind === 'word_break').length,
+  brokenAudio.word_internal_breaks
+);
+assert.strictEqual(
+  (brokenAudio.events || []).filter((ev) => ev.kind === 'huh').length,
+  brokenAudio.inserted_huh
+);
+const cleaned = 'I usually study in the library after class with my friends and then I go home.';
+const restored = engine.restoreHeardTranscript(cleaned, brokenAudio);
+assert.strictEqual(restored.restored, true);
+assert.ok(restored.text.includes('[词中断开]'));
+assert.ok(restored.text.includes('-huh-'));
+assert.ok(restored.text.includes('I usually'));
+assert.ok(restored.text.includes('library'));
+assert.ok(!restored.text.includes('I usually study in the library after class with my friends and then I go home.')
+  || restored.text.length > cleaned.length);
+const keptWords = cleaned.split(' ');
+let cursor = 0;
+keptWords.forEach((word) => {
+  const at = restored.text.indexOf(word, cursor);
+  assert.ok(at >= cursor, '原词顺序要留着：' + word);
+  cursor = at + word.length;
+});
+const clearRestored = engine.restoreHeardTranscript(cleaned, clearAudio);
+assert.ok(!clearRestored.text.includes('[词中断开]'));
+assert.ok(!clearRestored.text.includes('-huh-'));
+assert.strictEqual(clearRestored.restored, false);
+
+const playback = require(path.join(__dirname, '..', 'sources', 'P4genduceshi', 'playback-only.js'));
+function restartSamples() {
+  const sr = 16000;
+  const parts = [];
+  function tone(sec, freq, amp) {
+    const n = Math.floor(sr * sec);
+    const a = new Float32Array(n);
+    let phase = 0;
+    for (let i = 0; i < n; i++) {
+      a[i] = amp * Math.sin(phase);
+      phase += (2 * Math.PI * freq) / sr;
+    }
+    return a;
+  }
+  parts.push(new Float32Array(Math.floor(sr * 0.2)));
+  parts.push(tone(0.9, 180, 0.4));
+  parts.push(new Float32Array(Math.floor(sr * 0.6)));
+  parts.push(tone(0.9, 180, 0.4));
+  parts.push(new Float32Array(Math.floor(sr * 0.2)));
+  let n = 0;
+  parts.forEach((p) => { n += p.length; });
+  const out = new Float32Array(n);
+  let o = 0;
+  parts.forEach((p) => { out.set(p, o); o += p.length; });
+  return { samples: out, sampleRate: sr };
+}
+const restart = restartSamples();
+const replay = playback.describeStudentRecording(restart.samples, restart.sampleRate);
+assert.ok(replay.events.some((ev) => ev.kind === 'self_correction'));
+const withReplay = Object.assign({}, clearAudio, {
+  reliable: true,
+  duration_s: 2.8,
+  events: replay.events
+});
+const replayText = engine.restoreHeardTranscript(cleaned, withReplay);
+assert.ok(replayText.text.includes('[self-correction]'));
+assert.ok(replayText.text.includes('I usually'));
+const marked = engine.restoreHeardTranscript('I go home now after class', {
+  reliable: true,
+  duration_s: 4,
+  events: [{ t: 1.2, kind: 'pause' }, { t: 2.4, kind: 'repeat' }]
+});
+assert.ok(marked.text.includes('...'));
+assert.ok(marked.text.includes('[repeat]'));
+assert.ok(marked.text.includes('home'));
 assert.ok(brokenAudio.band >= 4 && brokenAudio.band <= 6);
 const brokenReport = engine.normalizeReport(
   { scores: { FC: 5, LR: 5, GRA: 5, PR: null } },

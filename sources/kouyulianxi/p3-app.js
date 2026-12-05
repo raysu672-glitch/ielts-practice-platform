@@ -565,58 +565,47 @@ class P3Practice {
         this.setRecordButtonMode('again');
         const indicator = document.getElementById('p3StatusIndicator');
         const preview = document.getElementById('p3TranscriptPreview');
-        if (indicator) indicator.textContent = '⏳ 录音结束，正在上传识别...';
-        if (preview) preview.textContent = '上传到 P4 ASR，请稍候...';
+        if (indicator) indicator.textContent = '录音已结束，正在保留原音...';
+        if (preview) preview.textContent = '评分时会把这段原音交给评分引擎。';
         if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
             this.mediaRecorder.stop();
         }
     }
 
-    async uploadAndTranscribe() {
+    uploadAndTranscribe() {
         const indicator = document.getElementById('p3StatusIndicator');
         const preview = document.getElementById('p3TranscriptPreview');
         const evalBtn = document.getElementById('p3AiEvaluateBtn');
-        const p1 = this.p1();
-        if (!p1 || typeof p1.transcribeAudioBlob !== 'function') {
-            if (indicator) indicator.textContent = '⚠️ 评分模块未就绪，请刷新页面';
-            return;
+        const blob = this.recordingBlob;
+        this.isTranscribing = false;
+        const t = this.currentTopic();
+        const q = this.currentQuestion();
+        const recordedKey = this._recordingKey;
+        const key = recordedKey || this.evalKey(t, q);
+        const ready = !!(blob && blob.size >= 1000);
+        if (key) {
+            this.evalByKey[key] = {
+                ...(this.evalByKey[key] || {}),
+                transcript: '',
+                lastAsrResult: null,
+                durationS: this.lastRecordingDurationS,
+                recordingBlob: this.recordingBlob || null,
+                aiHtml: '',
+                overall: null
+            };
         }
-        this.isTranscribing = true;
-        try {
-            const { transcript, data } = await p1.transcribeAudioBlob(this.recordingBlob);
-            this.isTranscribing = false;
-            this.lastAsrResult = data;
-            const t = this.currentTopic();
-            const q = this.currentQuestion();
-            const key = this.evalKey(t, q);
-            const same = key && key === this._recordingKey;
-            if (key) {
-                this.evalByKey[key] = {
-                    ...(this.evalByKey[key] || {}),
-                    transcript,
-                    lastAsrResult: data,
-                    durationS: this.lastRecordingDurationS,
-                    recordingBlob: this.recordingBlob || null,
-                    aiHtml: '',
-                    overall: null
-                };
-            }
-            if (same) {
-                this.transcript = transcript;
-                if (indicator) {
-                    indicator.textContent = transcript.length > 5 ? '✅ 识别完成' : '⚠️ 未识别到有效内容，请重试';
-                }
-                if (preview) preview.textContent = transcript || '（未识别到文字）';
-                if (evalBtn) evalBtn.disabled = transcript.length <= 5;
-                this.setRecordButtonMode('again');
-            }
-        } catch (err) {
-            this.isTranscribing = false;
-            console.error(err);
-            if (indicator) indicator.textContent = '⚠️ 识别失败：' + (err.message || '请重试');
+        if (key && key !== this.evalKey(t, q)) return;
+        this.transcript = '';
+        if (!ready) {
+            if (indicator) indicator.textContent = '⚠️ 录音太短，请重试';
             if (preview) preview.textContent = '';
             if (evalBtn) evalBtn.disabled = true;
+            return;
         }
+        if (indicator) indicator.textContent = '原音已就绪，可评分';
+        if (preview) preview.textContent = '点 AI 评分会把这段原音交给评分引擎。服务器保留录音 48 小时。';
+        if (evalBtn) evalBtn.disabled = false;
+        this.setRecordButtonMode('again');
     }
 
     async evaluateWithAI() {
@@ -628,9 +617,10 @@ class P3Practice {
         const t = this.currentTopic();
         const q = this.currentQuestion();
         if (!q) return;
-        const fullTranscript = String(this.transcript || '').trim();
-        if (fullTranscript.length < 5) {
-            alert('录音内容太短，请先完成练习');
+        const savedAttempt = this.evalByKey[this.evalKey(t, q)] || {};
+        const blob = savedAttempt.recordingBlob || this.recordingBlob;
+        if (!blob || blob.size < 1000) {
+            alert('没有可用的原音，请先完成录音');
             return;
         }
         const resultDiv = document.getElementById('p3AiResult');
@@ -642,13 +632,10 @@ class P3Practice {
             topicTitle: t ? (t.titleZh || t.titleEn) : ''
         };
         try {
-            const savedAttempt = this.evalByKey[this.evalKey(t, q)] || {};
             const parsed = await p1.evaluateSpeakingAnswer({
                 part: 'p3',
                 question: qForEval,
                 categoryName: t ? `Part 3 · ${t.titleZh || t.titleEn}` : 'Part 3',
-                transcript: fullTranscript,
-                asrResult: this.lastAsrResult,
                 durationS: this.lastRecordingDurationS,
                 audioBlob: savedAttempt.recordingBlob || this.recordingBlob || null,
                 mount: { result: resultDiv, loading: loadingDiv, content: contentDiv }
@@ -660,10 +647,16 @@ class P3Practice {
                 if (!prev || overall > prev) this.bestScores[key] = overall;
             }
             const ek = this.evalKey(t, q);
+            const heard = (parsed && parsed.transcript) || '';
+            this.transcript = heard;
+            const preview = document.getElementById('p3TranscriptPreview');
+            const indicator = document.getElementById('p3StatusIndicator');
+            if (preview) preview.textContent = heard || '（这次听音没有记下可用原话）';
+            if (indicator) indicator.textContent = '已根据原音评分';
             this.evalByKey[ek] = {
                 ...(this.evalByKey[ek] || {}),
-                transcript: fullTranscript,
-                lastAsrResult: this.lastAsrResult,
+                transcript: heard,
+                lastAsrResult: null,
                 durationS: this.lastRecordingDurationS,
                 recordingBlob: (this.evalByKey[ek] && this.evalByKey[ek].recordingBlob) || this.recordingBlob || null,
                 aiHtml: contentDiv ? contentDiv.innerHTML : '',

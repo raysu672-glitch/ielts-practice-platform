@@ -474,10 +474,17 @@ def build_nginx_conf(*, with_https: bool) -> str:
     static_audio = build_static_audio_locations()
     app_proxy = build_app_proxy_directives()
     # nginx 默认 client_max_body_size 为 1m。跟读整篇录音走 POST /api/p4/transcribe，
-    # 一篇 4～6 分钟的 webm 通常有 3～8MB，会在进 Python / ASR 之前被 413 拒绝。
+    # 口语练习评分走 POST /api/speaking/score，也要带上原音。
+    # 一篇几分钟的 webm 通常有数 MB，会在进 Python 之前被 413 拒绝。
     proxy = f"""{static_audio}
 
     location /api/p4/ {{
+        client_max_body_size 32m;
+        client_body_timeout 300s;
+{app_proxy}
+    }}
+
+    location /api/speaking/ {{
         client_max_body_size 32m;
         client_body_timeout 300s;
 {app_proxy}

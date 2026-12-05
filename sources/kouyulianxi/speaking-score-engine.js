@@ -183,7 +183,7 @@ evidence_summary 再单独放一句最短原话。没有听到原音时，不要
 ## 题目 / 结构
 ${o.questionBlock || '（未提供分题信息）'}
 
-## 证据稿（ASR 转写；保留重复/未说完处，不要脑补成干净作文）
+## 证据稿（ASR 文字加上原音波形补回的停顿、词中断开、-huh-、重复和自我修正；保留这些痕迹，不要再清洗成干净作文）
 ${o.transcript || ''}
 
 ## 声学/流利本地信号（辅助取证，不是档位定义）
@@ -459,6 +459,76 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     return someOfEight ? 7 : 6;
   }
 
+  const AUDIO_MARK = {
+    pause: '...',
+    rhythm_break: '...',
+    word_break: '[词中断开]',
+    huh: '-huh-',
+    repeat: '[repeat]',
+    self_correction: '[self-correction]'
+  };
+
+  /**
+   * 把现有波形分析已经听到的现象补回文字稿。
+   * 原词顺序保留，标记贴在对齐到的词后面。做不到逐音素还原。
+   */
+  function restoreHeardTranscript(transcript, audio) {
+    const clean = normSpace(transcript);
+    const events = audio && Array.isArray(audio.events) ? audio.events : [];
+    const marks = [];
+    const usable = events.filter((ev) => ev && AUDIO_MARK[ev.kind]);
+    if (!audio || !audio.reliable || !usable.length) {
+      return { text: clean, restored: false, marks, note: '' };
+    }
+    usable.forEach((ev) => {
+      if (!marks.includes(ev.kind)) marks.push(ev.kind);
+    });
+    const words = clean ? clean.split(' ') : [];
+    const duration = Number(audio.duration_s) || 0;
+    if (!words.length) {
+      const text = usable.map((ev) => AUDIO_MARK[ev.kind]).join(' ');
+      return {
+        text,
+        restored: true,
+        marks,
+        note: restorationNote(marks)
+      };
+    }
+    const suffixes = words.map(() => []);
+    usable.forEach((ev) => {
+      const mark = AUDIO_MARK[ev.kind];
+      let idx = words.length - 1;
+      if (duration > 0 && isFinite(Number(ev.t))) {
+        const frac = Math.min(0.999, Math.max(0, Number(ev.t) / duration));
+        idx = Math.min(words.length - 1, Math.floor(frac * words.length));
+      }
+      if (!suffixes[idx].includes(mark)) suffixes[idx].push(mark);
+    });
+    const text = words.map((word, i) => (
+      suffixes[i].length ? `${word} ${suffixes[i].join(' ')}` : word
+    )).join(' ');
+    return {
+      text,
+      restored: text !== clean,
+      marks,
+      note: restorationNote(marks)
+    };
+  }
+
+  function restorationNote(marks) {
+    const label = {
+      pause: '长停顿',
+      rhythm_break: '被切开的节奏',
+      word_break: '词中断开',
+      huh: '-huh-',
+      repeat: '重复',
+      self_correction: '自我修正'
+    };
+    const bits = marks.map((kind) => label[kind] || kind).filter(Boolean);
+    if (!bits.length) return '';
+    return `评分用的是按原音补回后的内容，不是清洗稿。这次补回了${bits.join('、')}。补回做不到百分之百，只放进跟读波形比对和发音听音已经量到的部分。`;
+  }
+
   function decodeWavPcm(arrayBuffer) {
     const buf = arrayBuffer instanceof ArrayBuffer ? arrayBuffer : null;
     if (!buf || buf.byteLength < 44) return null;
@@ -502,6 +572,10 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     return { samples, sampleRate };
   }
 
+  function round3(value) {
+    return Math.round(Number(value) * 1000) / 1000;
+  }
+
   function analyzePronunciationPcm(samplesInput, sampleRate) {
     const sr = Math.round(Number(sampleRate) || 0);
     const incoming = samplesInput instanceof Float32Array
@@ -523,6 +597,7 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
       intonation_moves: 0,
       word_internal_breaks: 0,
       inserted_huh: 0,
+      events: [],
       source: 'original_recording_pcm'
     });
     if (!(sr >= 8000 && sr <= 48000) || incoming.length < sr * 0.45) return fail('too_short');
@@ -617,10 +692,16 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     }
     let longPause = 0;
     let rhythmBreak = 0;
+    const events = [];
     for (let i = 1; i < nuclei.length; i++) {
       const gap = nuclei[i].t - nuclei[i - 1].t;
-      if (gap >= 1.5) longPause += 1;
-      else if (gap >= 0.45) rhythmBreak += 1;
+      if (gap >= 1.5) {
+        longPause += 1;
+        events.push({ t: round3(nuclei[i - 1].t), kind: 'pause', gap: round3(gap) });
+      } else if (gap >= 0.45) {
+        rhythmBreak += 1;
+        events.push({ t: round3(nuclei[i - 1].t), kind: 'rhythm_break', gap: round3(gap) });
+      }
     }
     let rhythm = 'mostly_kept';
     if (longPause >= 3 || rhythmBreak >= 4) rhythm = 'often_breaks';
@@ -679,6 +760,7 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
       const curS = regionDur(cur);
       if (gapS >= 0.07 && gapS <= 0.16 && prevS >= 0.08 && prevS <= 0.45 && curS >= 0.08 && curS <= 0.45) {
         wordInternalBreaks += 1;
+        events.push({ t: round3(frames[prev[1]].i / sr), kind: 'word_break', gap: round3(gapS) });
       }
     }
     let insertedHuh = 0;
@@ -695,7 +777,10 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
       if (dur > Math.min(regionDur(prev), regionDur(next)) * 0.62) continue;
       const rms = regionRms(regions[i]);
       const neighbor = Math.min(regionRms(prev), regionRms(next));
-      if (neighbor > 0 && rms < neighbor * 0.22) insertedHuh += 1;
+      if (neighbor > 0 && rms < neighbor * 0.22) {
+        insertedHuh += 1;
+        events.push({ t: round3(frames[regions[i][0]].i / sr), kind: 'huh' });
+      }
     }
 
     const features = {
@@ -716,6 +801,7 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
       word_internal_breaks: wordInternalBreaks,
       inserted_huh: insertedHuh,
       snr_db: Math.round(snrDb * 10) / 10,
+      events,
       source: 'original_recording_pcm'
     };
     features.band = bandFromPronunciationAudio(features);
@@ -1060,6 +1146,7 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     buildBandRationale,
     analyzePronunciationPcm,
     bandFromPronunciationAudio,
+    restoreHeardTranscript,
     decodeWavPcm
   };
 
