@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const engine = require(path.join(__dirname, '..', 'sources', 'kouyulianxi', 'speaking-score-engine.js'));
+const playback = require(path.join(__dirname, '..', 'sources', 'P4genduceshi', 'playback-only.js'));
 
 function bufferToArrayBuffer(buf) {
   return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
@@ -28,7 +29,13 @@ function listen(wavPath) {
       source: 'original_recording_pcm'
     };
   }
-  return engine.analyzePronunciationPcm(decoded.samples, decoded.sampleRate);
+  const heard = engine.analyzePronunciationPcm(decoded.samples, decoded.sampleRate);
+  if (heard && heard.reliable && typeof playback.describeStudentRecording === 'function') {
+    const extra = playback.describeStudentRecording(decoded.samples, decoded.sampleRate);
+    const more = extra && Array.isArray(extra.events) ? extra.events : [];
+    heard.events = (heard.events || []).concat(more);
+  }
+  return heard;
 }
 
 function prompt(opts) {
@@ -55,6 +62,7 @@ function main() {
   let out;
   if (req.op === 'listen') out = listen(req.wav_path);
   else if (req.op === 'prompt') out = prompt(req.opts);
+  else if (req.op === 'restore') out = engine.restoreHeardTranscript(req.transcript, req.audio);
   else if (req.op === 'report') out = report(req.ai_text, req.context);
   else throw new Error('unknown op');
   process.stdout.write(JSON.stringify(out));

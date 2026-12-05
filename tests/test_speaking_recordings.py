@@ -82,6 +82,23 @@ def silent_wav() -> bytes:
     return _wav(_silence(16000, 2.0), 16000)
 
 
+def broken_speech_wav() -> bytes:
+    """Same shape as the speaking-score fixture that contains mid-word breaks and -huh-."""
+    sr = 16000
+    samples = _silence(sr, 0.35)
+    for _ in range(4):
+        samples += _tone(sr, 0.16, 150, 170, 0.4)
+        samples += _silence(sr, 0.09)
+        samples += _tone(sr, 0.16, 168, 150, 0.38)
+        samples += _silence(sr, 0.05)
+        samples += _tone(sr, 0.08, 160, 160, 0.045)
+        samples += _silence(sr, 0.05)
+        samples += _tone(sr, 0.2, 140, 180, 0.4)
+        samples += _silence(sr, 0.2)
+    samples += _silence(sr, 0.3)
+    return _wav(samples, sr)
+
+
 def multipart(fields: dict[str, str], files: list[tuple[str, str, bytes, str]]) -> tuple[bytes, str]:
     boundary = "----speakingtest"
     chunks: list[bytes] = []
@@ -253,7 +270,9 @@ class SpeakingScoreFlowTests(unittest.TestCase):
         report = data["report"]
         self.assertTrue(data["reliable_audio"])
         self.assertEqual(data["heard_via"], "scoring_listen")
+        self.assertEqual(data["asr_transcript"], HEARD)
         self.assertEqual(data["heard_transcript"], HEARD)
+        self.assertFalse(data["audio_restored"])
         self.assertNotIn("BANANA", json.dumps(data, ensure_ascii=False))
         self.assertEqual(report["pack_version"], "1.2")
         self.assertEqual(report["calibration_sample_count"], 8)
@@ -274,6 +293,33 @@ class SpeakingScoreFlowTests(unittest.TestCase):
         self.assertGreater(len(body), 1000)
         self.assertIn("private", cache)
         self.assertIn("no-store", cache)
+
+    def test_breaks_and_huh_are_restored_into_scoring_text(self) -> None:
+        status, payload = self._post_score(
+            self._cookie("student", "2025001"),
+            broken_speech_wav(),
+            {"transcript": "BANANA WORD NOT IN THE RECORDING"},
+        )
+        self.assertEqual(status, 200, payload)
+        data = payload["data"]
+        report = data["report"]
+        heard = data["heard_transcript"]
+        self.assertEqual(data["asr_transcript"], HEARD)
+        self.assertNotIn("[词中断开]", data["asr_transcript"])
+        self.assertNotIn("-huh-", data["asr_transcript"])
+        self.assertIn("[词中断开]", heard)
+        self.assertIn("-huh-", heard)
+        self.assertIn("I usually", heard)
+        self.assertTrue(data["audio_restored"])
+        self.assertNotIn("BANANA", json.dumps(data, ensure_ascii=False))
+        self.assertIsInstance(report["scores"]["PR"], int)
+        self.assertIsNotNone(report["scores"]["overall"])
+        self.assertNotEqual(report["scores"]["PR"], 9)
+        why = report["comments"]["FC"]["why_this_band"]
+        self.assertIn("「", why)
+        self.assertIn("usually", why.lower())
+        self.assertTrue("[词中断开]" in why or "-huh-" in why or "[词中断开]" in data["html"])
+        self.assertIn("不是清洗稿", (report.get("observations") or "") + data["html"])
 
     def test_unreliable_audio_leaves_pr_and_overall_empty(self) -> None:
         status, payload = self._post_score(self._cookie("student", "2025001"), silent_wav())

@@ -380,6 +380,51 @@ function separateStudentFromPlayback(reference, referenceRate, microphone, micro
     return verdict;
 }
 
+function longestQuietSeconds(samples) {
+    var frame = Math.floor(PLAYBACK_RATE * 0.1);
+    if (frame < 1 || !samples || samples.length < frame) return 0;
+    var best = 0;
+    var run = 0;
+    for (var i = 0; i + frame <= samples.length; i += frame) {
+        if (signalRms(samples.subarray(i, i + frame)) < 0.004) {
+            run += 0.1;
+            if (run > best) best = run;
+        } else {
+            run = 0;
+        }
+    }
+    return best;
+}
+
+// 用跟读里已有的响度窗口和互相关，看学生自己的录音里有没有后来说得像前面的一段。
+// 两段之间若有跟读静音门槛以上的空隙，记成自我修正；否则记成重复。
+// 相关门槛与「是不是只录到播放声」相同：corr >= 0.68 且比远处相关高出 0.25。
+function describeStudentRecording(samples, sampleRate) {
+    var mic = downsampleMono(samples, sampleRate, PLAYBACK_RATE);
+    var events = [];
+    if (!mic.length || signalRms(mic) < 0.004) return { events: events, silence: true };
+    var win = Math.floor(PLAYBACK_RATE * 0.8);
+    if (mic.length < win * 2) return { events: events, silence: false };
+    var windows = loudWindows(mic, win);
+    for (var i = 1; i < windows.length; i++) {
+        for (var j = 0; j < i; j++) {
+            var scored = bestPlaybackLag(
+                sliceAt(mic, windows[j].start, win),
+                sliceAt(mic, windows[i].start, win)
+            );
+            if (!(scored.corr >= 0.68 && scored.corr - scored.far >= 0.25)) continue;
+            var between = sliceAt(mic, windows[j].start, Math.max(0, windows[i].start - windows[j].start));
+            var quietRestart = longestQuietSeconds(between) >= 0.3;
+            events.push({
+                t: Math.round(windows[i].start / PLAYBACK_RATE * 1000) / 1000,
+                kind: quietRestart ? 'self_correction' : 'repeat'
+            });
+            break;
+        }
+    }
+    return { events: events, silence: false };
+}
+
 function encodeWav(samples, sampleRate) {
     var n = samples.length;
     var buffer = new ArrayBuffer(44 + n * 2);
@@ -415,6 +460,7 @@ if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         judgeMicAgainstReference: judgeMicAgainstReference,
         separateStudentFromPlayback: separateStudentFromPlayback,
+        describeStudentRecording: describeStudentRecording,
         encodeWav: encodeWav,
         playbackMessage: playbackMessage,
         silenceMessage: silenceMessage

@@ -259,17 +259,25 @@ def score_practice_audio(
         original = {"reliable": False, "heard": False, "reason": "no_audio", "band": None}
 
     reliable = bool(original.get("reliable") and original.get("heard") and original.get("band") is not None)
-    heard_text = ""
+    asr_text = ""
     if wav and reliable:
         hear = transcribe or capture_heard_words
-        heard_text = str(hear(wav) or "").strip()
+        asr_text = str(hear(wav) or "").strip()
+    restored = {"text": asr_text, "restored": False, "marks": [], "note": ""}
+    if reliable:
+        restored = engine_call({
+            "op": "restore",
+            "transcript": asr_text,
+            "audio": original,
+        })
+    scoring_text = str(restored.get("text") or asr_text).strip()
 
     if not duration_s and original.get("duration_s"):
         try:
             duration_s = float(original.get("duration_s") or 0)
         except (TypeError, ValueError):
             duration_s = 0.0
-    words = _word_count(heard_text)
+    words = _word_count(scoring_text)
     wpm = round(words / (duration_s / 60.0)) if duration_s > 0 and words else 0
     label = _part_label(part)
     prompt_opts = {
@@ -280,7 +288,7 @@ def score_practice_audio(
         "material": f"仅 {label} 练习作答",
         "topics": question,
         "studentLabel": "练习考生",
-        "transcript": heard_text,
+        "transcript": scoring_text,
         "metrics": {
             "total_words": words,
             "total_duration_s": round(duration_s, 2) if duration_s else None,
@@ -307,18 +315,22 @@ def score_practice_audio(
         "material": prompt_opts["material"],
         "topics": question,
         "studentLabel": "练习考生",
-        "transcript": heard_text,
+        "transcript": scoring_text,
+        "observations": str(restored.get("note") or ""),
     }
     packed = engine_call({"op": "report", "ai_text": model_text, "context": context})
     view = packed.get("view") if isinstance(packed.get("view"), dict) else {}
     report = packed.get("report") if isinstance(packed.get("report"), dict) else {}
-    view["transcript"] = heard_text
+    view["transcript"] = scoring_text
     return {
         "recording": recording,
         "retention_hours": RETENTION_HOURS,
         "reliable_audio": reliable,
-        "heard_transcript": heard_text,
-        "heard_via": "scoring_listen" if heard_text else "",
+        "asr_transcript": asr_text,
+        "heard_transcript": scoring_text,
+        "audio_restored": bool(restored.get("restored")),
+        "restored_marks": restored.get("marks") or [],
+        "heard_via": "scoring_listen" if scoring_text else "",
         "original_audio": original,
         "model_refined": bool(str(model_text or "").strip()),
         "view": view,
