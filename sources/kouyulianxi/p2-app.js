@@ -1048,12 +1048,14 @@ class P2Practice {
         if (!saved || !saved.transcript) {
             this.transcript = '';
             this.lastAsrResult = null;
+            this.recordingBlob = null;
             this.resetEvalUI({ clearResult: true });
             return;
         }
         this.transcript = saved.transcript;
         this.lastAsrResult = saved.lastAsrResult || null;
         this.lastRecordingDurationS = saved.durationS || 0;
+        this.recordingBlob = saved.recordingBlob || null;
         if (status) status.style.display = 'block';
         if (indicator) indicator.textContent = '✅ 识别完成';
         if (preview) preview.textContent = saved.transcript;
@@ -1172,6 +1174,7 @@ class P2Practice {
                     transcript,
                     lastAsrResult: data,
                     durationS: this.lastRecordingDurationS,
+                    recordingBlob: this.recordingBlob || null,
                     aiHtml: '',
                     overall: null
                 };
@@ -1211,6 +1214,7 @@ class P2Practice {
         const loadingDiv = document.getElementById('p2AiLoading');
         const contentDiv = document.getElementById('p2ResultContent');
         try {
+            const savedAttempt = this.evalByQuestionId[q.id] || {};
             const parsed = await p1.evaluateSpeakingAnswer({
                 part: 'p2',
                 question: q,
@@ -1218,6 +1222,7 @@ class P2Practice {
                 transcript: fullTranscript,
                 asrResult: this.lastAsrResult,
                 durationS: this.lastRecordingDurationS,
+                audioBlob: savedAttempt.recordingBlob || this.recordingBlob || null,
                 mount: { result: resultDiv, loading: loadingDiv, content: contentDiv }
             });
             const key = this.scoreKeyForQuestion(q);
@@ -1234,6 +1239,7 @@ class P2Practice {
                 transcript: fullTranscript,
                 lastAsrResult: this.lastAsrResult,
                 durationS: this.lastRecordingDurationS,
+                recordingBlob: (this.evalByQuestionId[q.id] && this.evalByQuestionId[q.id].recordingBlob) || this.recordingBlob || null,
                 aiHtml: contentDiv ? contentDiv.innerHTML : '',
                 overall: overall || null
             };

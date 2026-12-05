@@ -144,13 +144,30 @@ evidence_summary 再单独放一句最短原话。没有听到原音时，不要
    * @param {string} [opts.questionBlock]
    * @param {string} [opts.localSignals]
    */
+  function formatOriginalAudioBlock(audio) {
+    if (!audio || !audio.reliable) return '';
+    return [
+      '## 已听原音（从这次录音的波形测量，不是从文字稿推测）',
+      `可懂度: ${audio.intelligibility}`,
+      `重音: ${audio.stress}（强弱对比 ${audio.stress_contrast}）`,
+      `节奏: ${audio.rhythm}；长停顿 ${audio.long_pause_count}；节奏被切开 ${audio.rhythm_break_count} 次`,
+      `语调: ${audio.intonation}；音高跨度 ${audio.f0_range_semitones} 半音；有意义的升降 ${audio.intonation_moves} 次`,
+      `词中断开: ${audio.word_internal_breaks}（清洗稿上看不到）`,
+      `插入 -huh- 一类加音: ${audio.inserted_huh}（自动转写常会写成正常单词）`,
+      `由此确定的 PR 整档: ${audio.band}`
+    ].join('\n');
+  }
+
   function buildUserPrompt(opts) {
     const o = opts || {};
-    const listening = o.listeningConditions || 'transcript_only';
+    const heard = o.originalAudio && o.originalAudio.reliable && o.originalAudio.band != null;
+    const listening = heard ? 'complete_audio' : (o.listeningConditions || 'transcript_only');
     const canScorePr = listening !== 'transcript_only';
-    const prRule = canScorePr
-      ? 'listening_conditions 允许给出审慎 PR，但 must 设 teacher_review.required=true，并在 comments.PR 写明 AI 未直接听原音、须老师复核。'
-      : 'listening_conditions=transcript_only：scores.PR 必须为 null，scores.average 与 scores.overall 必须为 null，meta.pronunciation_score_status=unavailable_no_audio。';
+    const prRule = heard
+      ? `listening_conditions=complete_audio：这次练习的原音已经听过。scores.PR 必须为整档 ${o.originalAudio.band}，这个数字来自原音波形，禁止按文字稿改成另一个发音分。average 与 overall 用 FC/LR/GRA/这个 PR 做官方平均和官方进位。comments.PR.why_this_band 必须写清可懂度、重音、节奏、语调，并交代词中断开和 -huh- 的核对结果。不要写「AI 未直接听原音」。`
+      : (canScorePr
+        ? 'listening_conditions 允许给出审慎 PR，但 must 设 teacher_review.required=true，并在 comments.PR 写明 AI 未直接听原音、须老师复核。'
+        : 'listening_conditions=transcript_only：scores.PR 必须为 null，scores.average 与 scores.overall 必须为 null，meta.pronunciation_score_status=unavailable_no_audio。');
 
     return `请按打分包 v${PACK.version} 对以下材料做「模考独立评分」。
 
@@ -172,8 +189,7 @@ ${o.transcript || ''}
 ## 声学/流利本地信号（辅助取证，不是档位定义）
 ${formatMetricsBlock(o.metrics)}
 
-${o.localSignals ? `## 本地预检信号\n${o.localSignals}\n` : ''}
-## 硬性输出要求
+${o.localSignals ? `## 本地预检信号\n${o.localSignals}\n` : ''}${heard ? `${formatOriginalAudioBlock(o.originalAudio)}\n` : ''}## 硬性输出要求
 - pack_version 必须为 "${PACK.version}"
 - calibration_sample_count 必须为 ${PACK.calibrationSampleCount}
 - score_kind 必须为 "mock_independent"
@@ -413,7 +429,352 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     };
   }
 
+  /**
+   * 从原音 PCM 听发音。不读文字稿，所以不能靠转写猜档。
+   * 测的是可懂度（能量是否清楚）、重音对比、节奏空隙、语调音高，
+   * 以及只有原音才听得到的词中断开和插入的短 -huh-。
+   */
+  function bandFromPronunciationAudio(f) {
+    if (!f || !f.reliable) return null;
+    const breaks = Number(f.word_internal_breaks) || 0;
+    const huhs = Number(f.inserted_huh) || 0;
+    const segmentHits = breaks + huhs;
+    const flat = f.intonation === 'flat';
+    const rhythmBad = f.rhythm === 'often_breaks';
+    const rhythmUneven = f.rhythm !== 'mostly_kept';
+    const stressWeak = f.stress === 'flat' || f.stress === 'weak';
+    const hard = f.intelligibility === 'effortful';
+    const clear = f.intelligibility === 'clear';
+    if (hard && (segmentHits >= 2 || rhythmBad)) return 4;
+    const blocksSix = segmentHits >= 2 || hard || (flat && (rhythmBad || rhythmUneven || stressWeak));
+    if (blocksSix) return hard ? 4 : 5;
+    const band6 = clear && !flat && !rhythmBad && segmentHits <= 1 && f.stress !== 'flat';
+    if (!band6) return 5;
+    const someOfEight = f.intonation === 'effective'
+      && f.stress === 'used'
+      && f.rhythm === 'mostly_kept'
+      && segmentHits === 0
+      && f.f0_range_semitones >= 6
+      && f.intonation_moves >= 3;
+    return someOfEight ? 7 : 6;
+  }
+
+  function decodeWavPcm(arrayBuffer) {
+    const buf = arrayBuffer instanceof ArrayBuffer ? arrayBuffer : null;
+    if (!buf || buf.byteLength < 44) return null;
+    const view = new DataView(buf);
+    if (view.getUint32(0, false) !== 0x52494646 || view.getUint32(8, false) !== 0x57415645) return null;
+    let offset = 12;
+    let format = 0;
+    let channels = 0;
+    let sampleRate = 0;
+    let bits = 0;
+    let dataOffset = 0;
+    let dataSize = 0;
+    while (offset + 8 <= buf.byteLength) {
+      const id = view.getUint32(offset, false);
+      const size = view.getUint32(offset + 4, true);
+      const start = offset + 8;
+      if (id === 0x666d7420 && size >= 16) {
+        format = view.getUint16(start, true);
+        channels = view.getUint16(start + 2, true);
+        sampleRate = view.getUint32(start + 4, true);
+        bits = view.getUint16(start + 14, true);
+      } else if (id === 0x64617461) {
+        dataOffset = start;
+        dataSize = size;
+        break;
+      }
+      offset = start + size + (size % 2);
+    }
+    if (format !== 1 || bits !== 16 || !channels || !sampleRate || !dataSize) return null;
+    const available = Math.min(dataSize, buf.byteLength - dataOffset);
+    const frameCount = Math.floor(available / (2 * channels));
+    if (frameCount < 8) return null;
+    const samples = new Float32Array(frameCount);
+    for (let i = 0; i < frameCount; i++) {
+      let sum = 0;
+      for (let c = 0; c < channels; c++) {
+        sum += view.getInt16(dataOffset + (i * channels + c) * 2, true);
+      }
+      samples[i] = (sum / channels) / 32768;
+    }
+    return { samples, sampleRate };
+  }
+
+  function analyzePronunciationPcm(samplesInput, sampleRate) {
+    const sr = Math.round(Number(sampleRate) || 0);
+    const incoming = samplesInput instanceof Float32Array
+      ? samplesInput
+      : Float32Array.from(samplesInput || []);
+    const fail = (reason) => ({
+      reliable: false,
+      heard: false,
+      reason,
+      band: null,
+      intelligibility: '',
+      stress: '',
+      stress_contrast: 0,
+      rhythm: '',
+      long_pause_count: 0,
+      rhythm_break_count: 0,
+      intonation: '',
+      f0_range_semitones: 0,
+      intonation_moves: 0,
+      word_internal_breaks: 0,
+      inserted_huh: 0,
+      source: 'original_recording_pcm'
+    });
+    if (!(sr >= 8000 && sr <= 48000) || incoming.length < sr * 0.45) return fail('too_short');
+    const cap = sr * 90;
+    const pcm = incoming.length > cap ? incoming.subarray(0, cap) : incoming;
+    const frame = Math.max(8, Math.round(sr * 0.025));
+    const hop = Math.max(4, Math.round(sr * 0.01));
+    const frames = [];
+    for (let i = 0; i + frame <= pcm.length; i += hop) {
+      let sum = 0;
+      for (let j = 0; j < frame; j += 2) {
+        const v = pcm[i + j];
+        sum += v * v;
+      }
+      const denom = Math.ceil(frame / 2);
+      frames.push({ i, rms: Math.sqrt(sum / denom), f0: 0, voiced: false });
+    }
+    if (frames.length < 12) return fail('too_short');
+    const rmsSorted = frames.map((f) => f.rms).sort((a, b) => a - b);
+    const pct = (p) => rmsSorted[Math.min(rmsSorted.length - 1, Math.max(0, Math.floor((rmsSorted.length - 1) * p)))];
+    const noise = Math.max(pct(0.12), 1e-5);
+    const speechCut = Math.max(noise * 3.5, pct(0.5) * 0.28, 0.012);
+    let clip = 0;
+    const clipStep = Math.max(1, Math.floor(pcm.length / 8000));
+    let clipSeen = 0;
+    for (let i = 0; i < pcm.length; i += clipStep) {
+      clipSeen += 1;
+      const a = pcm[i] < 0 ? -pcm[i] : pcm[i];
+      if (a >= 0.98) clip += 1;
+    }
+    const clipping = clipSeen ? clip / clipSeen : 0;
+    const minLag = Math.max(2, Math.round(sr / 400));
+    const maxLag = Math.max(minLag + 1, Math.round(sr / 70));
+    const step = 2;
+    for (let fi = 0; fi < frames.length; fi++) {
+      const fr = frames[fi];
+      if (fr.rms < speechCut) continue;
+      const start = fr.i;
+      let r0 = 0;
+      for (let j = 0; j < frame; j += step) r0 += pcm[start + j] * pcm[start + j];
+      if (r0 <= 1e-8) continue;
+      let bestLag = 0;
+      let best = 0;
+      for (let lag = minLag; lag <= maxLag; lag += 1) {
+        let r = 0;
+        const n = frame - lag;
+        for (let j = 0; j < n; j += step) r += pcm[start + j] * pcm[start + j + lag];
+        const norm = r / r0;
+        if (norm > best) {
+          best = norm;
+          bestLag = lag;
+        }
+      }
+      if (best >= 0.55 && bestLag > 0) {
+        fr.voiced = true;
+        fr.f0 = sr / bestLag;
+      }
+    }
+    const speechFrames = frames.filter((f) => f.rms >= speechCut);
+    const speechRatio = speechFrames.length / frames.length;
+    const durationS = pcm.length / sr;
+    const speechS = speechFrames.length * hop / sr;
+    if (speechS < 0.8 || speechRatio < 0.08) return fail('too_little_speech');
+    let speechEnergy = 0;
+    speechFrames.forEach((f) => { speechEnergy += f.rms * f.rms; });
+    const speechRms = Math.sqrt(speechEnergy / Math.max(1, speechFrames.length));
+    const snrDb = 20 * Math.log10(Math.max(speechRms / noise, 1e-6));
+    let intelligibility = 'mixed';
+    if (snrDb >= 12 && clipping < 0.01 && speechRatio >= 0.18) intelligibility = 'clear';
+    else if (snrDb < 7 || clipping > 0.08 || speechRatio < 0.12) intelligibility = 'effortful';
+
+    const minDist = Math.max(1, Math.round(0.08 / (hop / sr)));
+    const nuclei = [];
+    for (let i = 1; i < frames.length - 1; i++) {
+      const r = frames[i].rms;
+      if (r < speechCut) continue;
+      if (r >= frames[i - 1].rms && r > frames[i + 1].rms) {
+        const hit = { index: i, rms: r, t: frames[i].i / sr };
+        if (!nuclei.length || i - nuclei[nuclei.length - 1].index >= minDist) nuclei.push(hit);
+        else if (r > nuclei[nuclei.length - 1].rms) nuclei[nuclei.length - 1] = hit;
+      }
+    }
+    let stress = 'flat';
+    let stressContrast = 0;
+    if (nuclei.length >= 4) {
+      const vals = nuclei.map((n) => n.rms).sort((a, b) => a - b);
+      const p20 = vals[Math.floor((vals.length - 1) * 0.2)];
+      const p80 = vals[Math.floor((vals.length - 1) * 0.8)];
+      stressContrast = (p80 - p20) / Math.max(p80 + p20, 1e-6);
+      if (stressContrast >= 0.28) stress = 'used';
+      else if (stressContrast >= 0.12) stress = 'weak';
+    }
+    let longPause = 0;
+    let rhythmBreak = 0;
+    for (let i = 1; i < nuclei.length; i++) {
+      const gap = nuclei[i].t - nuclei[i - 1].t;
+      if (gap >= 1.5) longPause += 1;
+      else if (gap >= 0.45) rhythmBreak += 1;
+    }
+    let rhythm = 'mostly_kept';
+    if (longPause >= 3 || rhythmBreak >= 4) rhythm = 'often_breaks';
+    else if (longPause >= 1 || rhythmBreak >= 2) rhythm = 'uneven';
+
+    const f0s = frames.filter((f) => f.voiced && f.f0 >= 70 && f.f0 <= 420).map((f) => f.f0);
+    let f0RangeSt = 0;
+    let moves = 0;
+    let intonation = 'flat';
+    if (f0s.length >= 8) {
+      const sorted = f0s.slice().sort((a, b) => a - b);
+      const p10 = sorted[Math.floor((sorted.length - 1) * 0.1)];
+      const p90 = sorted[Math.floor((sorted.length - 1) * 0.9)];
+      const med = sorted[Math.floor((sorted.length - 1) * 0.5)] || p10 || 1;
+      f0RangeSt = p10 > 0 ? 12 * Math.log2(p90 / p10) : 0;
+      const seq = frames.filter((f) => f.voiced && f.f0 >= 70 && f.f0 <= 420).map((f) => f.f0);
+      const st = seq.map((f0) => 12 * Math.log2(f0 / med));
+      let dir = 0;
+      let extreme = st[0] || 0;
+      for (let i = 1; i < st.length; i++) {
+        const d = st[i] - st[i - 1];
+        const nd = d > 0.12 ? 1 : (d < -0.12 ? -1 : 0);
+        if (!nd) continue;
+        if (dir && nd !== dir && Math.abs(st[i] - extreme) >= 1.5) {
+          moves += 1;
+          extreme = st[i];
+        }
+        if (nd !== dir) dir = nd;
+      }
+      if (f0RangeSt >= 6 && moves >= 3) intonation = 'effective';
+      else if (f0RangeSt >= 3.2 && moves >= 2) intonation = 'some_movement';
+    }
+
+    const regions = [];
+    let regionStart = -1;
+    for (let i = 0; i <= frames.length; i++) {
+      const on = i < frames.length && frames[i].voiced && frames[i].rms >= speechCut * 0.8;
+      if (on && regionStart < 0) regionStart = i;
+      if (!on && regionStart >= 0) {
+        regions.push([regionStart, i - 1]);
+        regionStart = -1;
+      }
+    }
+    const regionDur = (pair) => (pair[1] - pair[0] + 1) * hop / sr;
+    const regionRms = (pair) => {
+      let s = 0;
+      for (let i = pair[0]; i <= pair[1]; i++) s += frames[i].rms;
+      return s / Math.max(1, pair[1] - pair[0] + 1);
+    };
+    let wordInternalBreaks = 0;
+    for (let i = 1; i < regions.length; i++) {
+      const prev = regions[i - 1];
+      const cur = regions[i];
+      const gapS = (cur[0] - prev[1] - 1) * hop / sr;
+      const prevS = regionDur(prev);
+      const curS = regionDur(cur);
+      if (gapS >= 0.07 && gapS <= 0.16 && prevS >= 0.08 && prevS <= 0.45 && curS >= 0.08 && curS <= 0.45) {
+        wordInternalBreaks += 1;
+      }
+    }
+    let insertedHuh = 0;
+    for (let i = 1; i < regions.length - 1; i++) {
+      const dur = regionDur(regions[i]);
+      // 比正常轻读音节更短、更轻，才算插进去的 -huh-，避免把重读之间的弱读算成加音。
+      if (dur < 0.04 || dur > 0.10) continue;
+      const prev = regions[i - 1];
+      const next = regions[i + 1];
+      const gapBefore = (regions[i][0] - prev[1]) * hop / sr;
+      const gapAfter = (next[0] - regions[i][1]) * hop / sr;
+      if (gapBefore < 0.03 || gapBefore > 0.16 || gapAfter < 0.03 || gapAfter > 0.16) continue;
+      if (regionDur(prev) < 0.13 || regionDur(next) < 0.13) continue;
+      if (dur > Math.min(regionDur(prev), regionDur(next)) * 0.62) continue;
+      const rms = regionRms(regions[i]);
+      const neighbor = Math.min(regionRms(prev), regionRms(next));
+      if (neighbor > 0 && rms < neighbor * 0.22) insertedHuh += 1;
+    }
+
+    const features = {
+      reliable: true,
+      heard: true,
+      reason: '',
+      duration_s: Math.round(durationS * 100) / 100,
+      speech_s: Math.round(speechS * 100) / 100,
+      intelligibility,
+      stress,
+      stress_contrast: Math.round(stressContrast * 100) / 100,
+      rhythm,
+      long_pause_count: longPause,
+      rhythm_break_count: rhythmBreak,
+      intonation,
+      f0_range_semitones: Math.round(f0RangeSt * 10) / 10,
+      intonation_moves: moves,
+      word_internal_breaks: wordInternalBreaks,
+      inserted_huh: insertedHuh,
+      snr_db: Math.round(snrDb * 10) / 10,
+      source: 'original_recording_pcm'
+    };
+    features.band = bandFromPronunciationAudio(features);
+    return features;
+  }
+
+  function pronunciationAudioComment(band, features, transcript) {
+    const next = Math.min(9, Number(band) + 1);
+    const intel = {
+      clear: '原音里语音能量清楚，听者一般不用费很大劲就能跟上这条语流',
+      mixed: '原音大体能跟上，但有些地方能量变弱，清晰度不稳定',
+      effortful: '原音里噪声或中断偏多，听者要费劲才能跟上'
+    }[features.intelligibility] || '已听原音核对可懂度';
+    const stressText = {
+      used: '重读和轻读有对比，重音不是每个音节一样响',
+      weak: '重音对比偏弱，强弱差别不大',
+      flat: '音节响度几乎拉平，听不出清楚的词重音'
+    }[features.stress] || '已听原音核对重音';
+    const rhythmText = {
+      mostly_kept: '节奏大体能连着走，长停顿不多',
+      uneven: '节奏有几次被切开，但不是全程碎掉',
+      often_breaks: '节奏经常断，长停顿或突然的空隙比较密'
+    }[features.rhythm] || '已听原音核对节奏';
+    const toneText = features.intonation === 'effective'
+      ? `语调有能听出来的升降（音高跨度约 ${features.f0_range_semitones} 个半音，方向变化 ${features.intonation_moves} 次），不是一条平线，也不是只在数学上抖了一下`
+      : (features.intonation === 'some_movement'
+        ? `语调有一些升降（约 ${features.f0_range_semitones} 个半音），但还不能算稳定地在传达意思`
+        : '语调整体偏平，音高几乎不带动意思');
+    let audioOnly = '';
+    if (features.word_internal_breaks > 0) {
+      audioOnly += `原音里听到 ${features.word_internal_breaks} 处词中断开：词内部能量突然掉下去再接上。清洗后的文字稿看不出这种断开。`;
+    } else {
+      audioOnly += '这段原音里没有听到贯穿性的词中断开。';
+    }
+    if (features.inserted_huh > 0) {
+      audioOnly += `另外听到 ${features.inserted_huh} 处插入的短促浊音，像夹进去的 -huh-。自动转写常会把这种加音写成正常单词。`;
+    } else {
+      audioOnly += '也没有听到插入的 -huh- 加音。';
+    }
+    const quote = pickEvidenceQuotes(transcript, 'PR')[0];
+    const quoteBit = quote ? `学生原话：「${quote}」。` : '';
+    const higher = Number(band) >= 7
+      ? `不到 ${next}：6 档能听懂、重音、节奏和语调这些正面特征已经具备，但这次从原音还不能确认更高一档那种全程灵活、只有偶尔失误。没有按校准表自动加分。`
+      : `不到 ${next}：上面从原音听到的可懂度、重音、节奏或语调，还没有完全符合更高一档的全部正面特征。没有按校准表自动加减分。`;
+    return {
+      why_this_band: `给 ${band} 档是因为听了这次练习刚录的原音，不是只看清洗后的文字稿。可懂度：${intel}。重音：${stressText}。节奏：${rhythmText}。语调：${toneText}。${audioOnly}因此按整档停在 ${band}。${quoteBit}`,
+      why_not_higher: higher,
+      evidence_summary: quote || ''
+    };
+  }
+
   function unscoredPronunciationComment(ctx) {
+    const audio = ctx && ctx.originalAudio;
+    if (audio && audio.reliable === false) {
+      const why = audio.reason === 'decode_failed'
+        ? '这次练习有刚录的原音，但没有解出可听的波形，因此不给出确定发音分。'
+        : '无可靠原音条件下不给出确定发音分。';
+      return { band: null, why_this_band: why, why_not_higher: '', evidence_summary: '' };
+    }
     const hasAudio = !!(ctx && ctx.hasOriginalAudio);
     return {
       band: null,
@@ -436,7 +797,9 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
 
   function normalizeReport(raw, context) {
     const ctx = context || {};
-    const listening = ctx.listeningConditions || 'transcript_only';
+    const audioIn = ctx.originalAudio && typeof ctx.originalAudio === 'object' ? ctx.originalAudio : null;
+    const heardRecording = !!(audioIn && audioIn.reliable && audioIn.heard && audioIn.band != null);
+    let listening = heardRecording ? 'complete_audio' : (ctx.listeningConditions || 'transcript_only');
     const data = raw && typeof raw === 'object' ? raw : {};
     const scoresIn = data.scores && typeof data.scores === 'object' ? data.scores : data;
     const commentsIn = data.comments && typeof data.comments === 'object' ? data.comments : {};
@@ -446,7 +809,12 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     let GRA = wholeBand(scoresIn.GRA ?? scoresIn.gra ?? scoresIn.grammar);
     let PR = wholeBand(scoresIn.PR ?? scoresIn.pr ?? scoresIn.pronunciation ?? scoresIn.pron);
 
-    if (listening === 'transcript_only') {
+    if (heardRecording) {
+      PR = wholeBand(bandFromPronunciationAudio(audioIn));
+    } else if (audioIn && audioIn.reliable === false) {
+      PR = null;
+      listening = 'transcript_only';
+    } else if (listening === 'transcript_only') {
       PR = null;
     }
 
@@ -465,9 +833,10 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     } else {
       average = Math.round(((FC + LR + GRA + PR) / 4) * 100) / 100;
       overall = ieltsOverallRound(average);
-      officialRounding =
-        String(scoresIn.official_rounding || '').trim() ||
-        `${average} 按官方进位规则得到总分 ${Number(overall).toFixed(1)}。`;
+      const roundedText = `${average} 按官方进位规则得到总分 ${Number(overall).toFixed(1)}。`;
+      officialRounding = heardRecording
+        ? roundedText
+        : (String(scoresIn.official_rounding || '').trim() || roundedText);
     }
 
     const metaIn = data.meta && typeof data.meta === 'object' ? data.meta : {};
@@ -518,10 +887,12 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
         ),
         PR: PR == null
           ? unscoredPronunciationComment(ctx)
-          : fillCriterionComment(
-            commentsIn.PR || commentsIn.pr || commentsIn.pronunciation,
-            PR, 'PR', transcript, evidenceNotes(evidenceIn, 'PR'), ctx
-          )
+          : (heardRecording
+            ? pronunciationAudioComment(PR, audioIn, transcript)
+            : fillCriterionComment(
+              commentsIn.PR || commentsIn.pr || commentsIn.pronunciation,
+              PR, 'PR', transcript, evidenceNotes(evidenceIn, 'PR'), ctx
+            ))
       },
       observations: String(data.observations || ctx.observations || '').trim(),
       priority_improvements: Array.isArray(data.priority_improvements)
@@ -686,7 +1057,10 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     commentText,
     formatBasis,
     containsStudentQuote,
-    buildBandRationale
+    buildBandRationale,
+    analyzePronunciationPcm,
+    bandFromPronunciationAudio,
+    decodeWavPcm
   };
 
   root.SpeakingScoreEngine = api;
