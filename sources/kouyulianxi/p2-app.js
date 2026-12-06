@@ -1226,7 +1226,7 @@ class P2Practice {
                 mount: { result: resultDiv, loading: loadingDiv, content: contentDiv }
             });
             const key = this.scoreKeyForQuestion(q);
-            const overall = Number(parsed.overall);
+            const overall = Number(parsed.overallNum != null ? parsed.overallNum : parsed.overall);
             if (key && overall && !isNaN(overall)) {
                 const prev = Number(this.bestScores[key]);
                 if (!prev || overall > prev) {

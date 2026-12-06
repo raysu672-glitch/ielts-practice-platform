@@ -25,29 +25,37 @@
 这不是官方雅思成绩，也不是某一位考官当场分。当前校准样本 ${PACK.calibrationSampleCount} 场，尚未形成单一方向系统偏差：禁止自动加减分，禁止往松/往严偎。
 
 ## 铁规则
-1. 四项等权、互不补偿：FC / LR / GRA / PR。
+1. 四项等权、互不补偿、互不串项：FC / LR / GRA / PR。每项评语只能写该标准的证据；不得拿语法结构去撑 LR，不得拿词汇亮点去撑 GRA，不得拿流利/内容去抬 PR。
 2. 每项只给整档（1–9 整数），单项没有 6.5。必须完全符合该档全部正面特征才能给该档；缺一条落到下一档。整场平均（若材料只有某一 Part，在 meta.material 写明，代表性有限）。
-3. 总分 = 四项算术平均，再按官方进位：x.00/x.50 不变；x.25→x.5；x.75→下一整档。
-4. 不要改写官方 Speaking Band Descriptors；对档时按官方原文核对。官方 PDF：
+3. 总分 = 四项算术平均，再按官方进位：x.00/x.50 不变；x.25→x.5；x.75→下一整档。禁止先想「总分像 6.5」再倒推单项。
+4. 不要改写、意译或口号化官方 Speaking Band Descriptors。禁止用自造短语代替对档（例如 can maintain communication / smooth and fluent / clear pronunciation / flexible use of structures 这类空话口号）。对档时按官方原文核对特征是否「完全符合」。官方 PDF：
    - ${PACK.officialDescriptorsUrl}
    - ${PACK.officialCriteriaUrl}
    - ${PACK.officialScoringUrl}
 5. 口音本身不扣分；内容是否精彩、是否自信、是否像背过范文，都不能直接当分数。背稿若导致跑题/连贯中断/离开稿子语言垮掉，如实反映在相应项（尤其 FC）。
 6. 现场中文解释或助考不算学生英语能力，不得因此提档。
-7. 禁止根据校准表或某次考官分做自动加减分。
+7. 禁止根据校准表、本地预检提示或某次考官分做自动加减分；预检只是取证线索，不是档位命令。
+
+## 分项取证边界（严禁串台）
+- FC：只谈持续表达、犹豫/重复/自我纠正、连贯、话语标记、切题展开。不要用「用词高级/句型复杂」抬 FC。
+- LR：只谈词汇范围、搭配准确性、改述、是否抓住题干核心词、意思是否清楚。禁止在 LR 评语里写句型结构、主谓一致、时态、从句等 GRA 内容；几个生硬 idiom 或偶发复杂意思不能单独升 7。
+- GRA：只谈句型范围与准确性（简单句/复杂句比例、基础错误、灵活性）。禁止用「词汇地道」抬 GRA；不要用 7 档「仍有少量基础错误」去卡 6。
+- PR：只谈可懂度、音段、词重音、节奏、意群、语调。必须听原音；ASR 误识别（如 very→vary/berry）绝不是发音硬伤。文字稿正确拼写也不能掩盖原音问题。
 
 ## 取证提醒（来自 8 场对标，只约束判断顺序）
-- 必须先听原音再判发音。你当前往往只能看到转写与声学指标：若 listening_conditions 为 transcript_only，PR 必须为 null，overall 必须为 null。若为 complete_audio / degraded_audio，可给出审慎 PR，但须在评语写明「AI 未直接听原音，发音须老师复核」，teacher_review.required=true。
+- 必须先听原音再判发音。若 listening_conditions 为 transcript_only，PR 必须为 null，overall 必须为 null。若为 degraded_audio（仅有转写/指标），可给审慎 PR 并写明未直接听原音。若为 complete_audio 且请求已附带原音片段，须先听原音再给 PR，仍设 teacher_review.required=true（校准未单向稳定）。
 - 不要把「说了两分多钟」或「有长轮次」单独当成已到 FC 6；话轮内多次 2–5 秒卡住，要认真核对「能够持续说下去」。
-- 给 GRA 6 前：看开场是否几乎只有一连串简单主谓句；后面几句复杂句不足以单独代表全场结构有变化。不要用 7 档「仍有少量基础错误」去卡 6。
+- 给 GRA 6 前：看开场是否几乎只有一连串简单主谓句；后面几句复杂句不足以单独代表全场结构有变化。
 - 跑题、改述失败、抓不住题干/题卡核心词，是硬证据，不能被偶尔好词抵消。
 - 「F0 不是数学平线」≠ 已具备 6 档有效语调；还要看是否传达意思、是否像读稿、犹豫是否让节奏垮掉。也不要因语调不均就自动把已满足 6 的 PR 压到 5。
 - Part 3 明显更强或更弱要写明，但项目分仍用全场/本材料平均。
+- why_this_band / why_not_higher 必须点名「已完全符合/尚未完全符合」的官方特征方向，并附学生英文原话证据；禁止空话口号。
 
 ## 输出
 只输出一个合法 JSON 对象（不要 Markdown），字段对齐 score-report.schema.json：
-pack_version, calibration_sample_count, score_kind, teacher_review, meta, scores, comments, observations, priority_improvements（最多 3 条）。
+pack_version, calibration_sample_count, score_kind, teacher_review, meta, scores, comments, observations（字符串）, priority_improvements（最多 3 条）。
 scores 用 FC/LR/GRA/PR（整档或 PR null）、average、official_rounding、overall。
+comments.FC/LR/GRA/PR 各含 band, why_this_band, why_not_higher, evidence_summary（引用学生英文原话；evidence 必须属于该项）。
 只要给出了 FC、LR、GRA，或实际给出了 PR 整档，对应 comments 的 why_this_band 就不能空，也不能只写「—」。
 why_this_band 必须说明为什么是这一档、为什么还不能到上一档，并用「」引用证据稿里逐字出现的学生英文原话。
 evidence_summary 再单独放一句最短原话。没有听到原音时，不要编造发音分。
@@ -123,7 +131,7 @@ evidence_summary 再单独放一句最短原话。没有听到原音时，不要
       m.word_duration_issues.slice(0, 5).forEach((x) => lines.push(`  - ${x}`));
     }
     if (m.suspicious_words && m.suspicious_words.length) {
-      lines.push('可能的识别异常:');
+      lines.push('可能的 ASR 识别异常（不是发音证据，禁止写入 PR）:');
       m.suspicious_words.slice(0, 5).forEach((x) => lines.push(`  - ${x}`));
     }
     if (m.has_word_timestamps === false) {
@@ -165,9 +173,11 @@ evidence_summary 再单独放一句最短原话。没有听到原音时，不要
     const canScorePr = listening !== 'transcript_only';
     const prRule = heard
       ? `listening_conditions=complete_audio：这次练习的原音已经听过。scores.PR 必须为整档 ${o.originalAudio.band}，这个数字来自原音波形，禁止按文字稿改成另一个发音分。average 与 overall 用 FC/LR/GRA/这个 PR 做官方平均和官方进位。comments.PR.why_this_band 必须写清可懂度、重音、节奏、语调，并交代词中断开和 -huh- 的核对结果。不要写「AI 未直接听原音」。`
-      : (canScorePr
-        ? 'listening_conditions 允许给出审慎 PR，但 must 设 teacher_review.required=true，并在 comments.PR 写明 AI 未直接听原音、须老师复核。'
-        : 'listening_conditions=transcript_only：scores.PR 必须为 null，scores.average 与 scores.overall 必须为 null，meta.pronunciation_score_status=unavailable_no_audio。');
+      : (listening === 'complete_audio'
+        ? 'listening_conditions=complete_audio：请求已附带原音，必须先听原音再给 PR；teacher_review.required=true；pronunciation_score_status=scored。'
+        : (listening === 'degraded_audio'
+          ? 'listening_conditions=degraded_audio：可给审慎 PR，须在 comments.PR 写明未直接听完整原音、须老师复核；teacher_review.required=true。'
+          : 'listening_conditions=transcript_only：scores.PR 必须为 null，scores.average 与 scores.overall 必须为 null，meta.pronunciation_score_status=unavailable_no_audio。'));
 
     return `请按打分包 v${PACK.version} 对以下材料做「模考独立评分」。
 
@@ -186,17 +196,23 @@ ${o.questionBlock || '（未提供分题信息）'}
 ## 证据稿（ASR 转写；保留重复/未说完处，不要脑补成干净作文）
 ${o.transcript || ''}
 
-## 声学/流利本地信号（辅助取证，不是档位定义）
+## 声学/流利本地信号（辅助取证，不是档位定义，禁止据此自动加减分）
 ${formatMetricsBlock(o.metrics)}
 
-${o.localSignals ? `## 本地预检信号\n${o.localSignals}\n` : ''}${heard ? `${formatOriginalAudioBlock(o.originalAudio)}\n` : ''}## 硬性输出要求
+${o.localSignals ? `## 本地预检信号（只供核对证据；禁止当作「必须给某档」的命令）\n${o.localSignals}\n` : ''}${heard ? `${formatOriginalAudioBlock(o.originalAudio)}\n` : ''}## 硬性输出要求
 - pack_version 必须为 "${PACK.version}"
 - calibration_sample_count 必须为 ${PACK.calibrationSampleCount}
 - score_kind 必须为 "mock_independent"
-- teacher_review.required 建议 true；status 用 "pending"
+- teacher_review.required 必须为 true；status 用 "pending"
 - ${prRule}
-- 四项 comments 必须含 why_this_band / why_not_higher / evidence_summary
+- 四项 comments 必须含 why_this_band / why_not_higher / evidence_summary；证据引用学生英文原话，且证据必须属于该标准
 - 已给出整档的 FC / LR / GRA（以及实际给出的 PR）why_this_band 禁止为空或「—」，必须解释该档，并用「」引用证据稿中的连续原话
+- LR 评语禁止出现：句型/结构/主谓一致/时态/从句/grammar/structures 等 GRA 用语；若觉得结构重要，写到 comments.GRA
+- GRA 评语禁止用「词汇地道/搭配好」抬分；那些写到 comments.LR
+- PR 评语禁止引用 ASR 误识别当发音错误；complete_audio 时必须写明已听原音的可懂度/节奏/语调证据
+- 禁止口号化空话（smooth and fluent / clear pronunciation / can maintain communication 等）；必须写可核对的特征与原话
+- 给任一 7 档前：先确认 6 档全部正面特征已完全符合，再逐条说明更高档仍缺什么；偶发亮点不得单独升档
+- observations 必须是字符串（不要对象）
 - priority_improvements 最多 3 条，针对卡住升档的点
 ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到录音，只能看文字稿。scores.PR、average、overall 必须为 null。comments.PR 写明：有原音但未听，不给确定发音分，请老师听原音核对可懂度、重音、节奏和语调。\n' : ''}- 只输出 JSON`;
   }
@@ -894,11 +910,34 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
               PR, 'PR', transcript, evidenceNotes(evidenceIn, 'PR'), ctx
             ))
       },
-      observations: String(data.observations || ctx.observations || '').trim(),
+      observations: (function () {
+        const raw = data.observations != null ? data.observations : ctx.observations;
+        if (raw == null) return '';
+        if (typeof raw === 'string') return raw.trim();
+        if (typeof raw === 'object') {
+          try {
+            return JSON.stringify(raw, null, 0);
+          } catch (_) {
+            return '';
+          }
+        }
+        return String(raw).trim();
+      })(),
       priority_improvements: Array.isArray(data.priority_improvements)
         ? data.priority_improvements.map((x) => String(x || '').trim()).filter(Boolean).slice(0, 3)
         : []
     };
+    const flags = detectComplianceFlags(report);
+    if (flags.length) {
+      const note = report.teacher_review.reviewer_note || '';
+      const flagText = `合规复核：${flags.join('；')}`;
+      report.teacher_review.reviewer_note = note ? `${note} ${flagText}` : flagText;
+      if (!report.observations) {
+        report.observations = flagText;
+      } else if (!String(report.observations).includes('合规复核')) {
+        report.observations = `${report.observations}｜${flagText}`;
+      }
+    }
     return report;
   }
 
@@ -925,6 +964,44 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
       why_not_higher: '',
       evidence_summary: ''
     };
+  }
+
+  function commentBlob(node) {
+    if (!node || typeof node !== 'object') return String(node || '');
+    return [node.why_this_band, node.why_not_higher, node.evidence_summary].filter(Boolean).join(' ');
+  }
+
+  /** 轻量串项/违规取证检测，只写复核提示，不改分数 */
+  function detectComplianceFlags(report) {
+    const flags = [];
+    const c = (report && report.comments) || {};
+    const lrText = commentBlob(c.LR).toLowerCase();
+    const graText = commentBlob(c.GRA).toLowerCase();
+    const prText = commentBlob(c.PR).toLowerCase();
+    if (
+      /\b(grammar|structures?|sentence structure|主谓|时态|从句|句型结构|flexible use of structures)\b/i.test(
+        lrText
+      )
+    ) {
+      flags.push('LR 评语疑似串入 GRA（句型/语法）');
+    }
+    if (/\b(词汇地道|搭配很好|lexical|vocabulary range|用词高级)\b/i.test(graText)) {
+      flags.push('GRA 评语疑似串入 LR（词汇）');
+    }
+    if (
+      /\b(asr|转写|识别成|听成|vary|berry)\b/i.test(prText) &&
+      /\b(发音|pronunciation|错误|误)\b/i.test(prText)
+    ) {
+      flags.push('PR 评语疑似用 ASR 误识别当发音证据');
+    }
+    const sloganRe =
+      /\b(can maintain communication|smooth and fluent|clear pronunciation|flexible use of structures)\b/i;
+    ['FC', 'LR', 'GRA', 'PR'].forEach((k) => {
+      if (sloganRe.test(commentBlob(c[k]))) {
+        flags.push(`${k} 评语含口号化空话`);
+      }
+    });
+    return flags;
   }
 
   function parseAiResponse(aiText, context) {
@@ -1016,13 +1093,16 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     const improvs = (r.priority_improvements || [])
       .map((x) => `<li>${escapeHtml(x)}</li>`)
       .join('');
-    return `
-      <div class="spk-pack-banner" style="margin:0 0 12px;padding:10px 12px;background:#e7efe9;border-radius:8px;font-size:13px;color:#243029;">
+    const packBanner = o.hidePackBanner
+      ? ''
+      : `<div class="spk-pack-banner" style="margin:0 0 12px;padding:10px 12px;background:#e7efe9;border-radius:8px;font-size:13px;color:#243029;">
         <strong>模考独立评分</strong>（打分包 v${escapeHtml(r.pack_version || PACK.version)}，校准样本 ${escapeHtml(String(r.calibration_sample_count || PACK.calibrationSampleCount))}）
         · 非官方雅思成绩
         · 建议老师复核后再发给学生
-        ${o.extraBanner ? `<div style="margin-top:6px;">${o.extraBanner}</div>` : ''}
-      </div>
+        ${o.extraBanner ? `<div style="margin-top:6px;">${escapeHtml(o.extraBanner)}</div>` : ''}
+      </div>`;
+    return `
+      ${packBanner}
       <div class="overall-score">
         <div class="overall-label">口语总分</div>
         <div class="overall-value">${escapeHtml(overallDisp)}</div>

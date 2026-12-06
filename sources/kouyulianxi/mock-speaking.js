@@ -664,7 +664,20 @@ utter.lang = 'en-GB';
             .filter(Boolean)
             .slice(0, 8)
             .join('；');
-        const listeningConditions = this.fullAudioBlob ? 'degraded_audio' : 'transcript_only';
+        let omniConfigured = false;
+        try {
+            const cfgRes = await fetch('/api/config', { credentials: 'include' });
+            if (cfgRes.ok) {
+                const cfg = await cfgRes.json();
+                omniConfigured = !!cfg.speaking_omni_configured;
+                if (cfg.speaking_score_path) this.config.speakingScorePath = cfg.speaking_score_path;
+            }
+        } catch (_) {}
+
+        const useOmni = omniConfigured && !!this.fullAudioBlob;
+        const listeningConditions = useOmni
+            ? 'complete_audio'
+            : (this.fullAudioBlob ? 'degraded_audio' : 'transcript_only');
         const wordCount = fullText.split(/\s+/).filter(Boolean).length;
         const fillerCount = (fullText.match(/\b(um|uh|er|erm)\b/gi) || []).length;
         const metrics = {
@@ -703,22 +716,59 @@ utter.lang = 'en-GB';
                 metrics,
                 questionBlock: `整场 Part 1–3（项目分取全场平均，不要只取最好一段）：\n${questionBlock}`
             });
-            const aiRes = await fetch(this.config.aiMessagesPath || '/api/ai/messages', {
-                method: 'POST',
-                credentials: 'include',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    max_tokens: 4500,
-                    messages: [{ role: 'user', content: prompt }],
+            let text = '';
+            if (useOmni) {
+                // startMs/endMs 已是相对整场录音起点的毫秒
+                const segmentRanges = this.segments
+                    .filter((s) => s.startMs != null && s.endMs != null)
+                    .map((s) => [
+                        Math.max(0, Number(s.startMs) / 1000),
+                        Math.max(0, Number(s.endMs) / 1000)
+                    ])
+                    .filter((pair) => pair[1] > pair[0] + 0.5);
+                const form = new FormData();
+                form.append('file', this.fullAudioBlob, 'mock-speaking.webm');
+                form.append('meta', JSON.stringify({
+                    mode: 'mock',
                     system: engine.getSystemPrompt(),
-                    temperature: 0.2
-                })
-            });
-            if (!aiRes.ok) throw new Error('AI HTTP ' + aiRes.status);
-            const aiData = await aiRes.json();
-            const text = (aiData.content && aiData.content[0] && aiData.content[0].text)
-                || (aiData.choices && aiData.choices[0] && aiData.choices[0].message && aiData.choices[0].message.content)
-                || aiData.output || aiData.text || '';
+                    user: prompt,
+                    max_tokens: 4500,
+                    segment_ranges: segmentRanges
+                }));
+                const aiRes = await fetch(this.config.speakingScorePath || '/api/speaking/omni-score', {
+                    method: 'POST',
+                    credentials: 'include',
+                    body: form
+                });
+                if (!aiRes.ok) throw new Error('Omni HTTP ' + aiRes.status);
+                const aiData = await aiRes.json();
+                if (aiData && aiData.error) {
+                    throw new Error((aiData.error && aiData.error.message) || aiData.error);
+                }
+                if (aiData.listening_conditions) {
+                    scoreCtx.listeningConditions = aiData.listening_conditions;
+                }
+                text = (aiData.content && aiData.content[0] && aiData.content[0].text)
+                    || (aiData.choices && aiData.choices[0] && aiData.choices[0].message && aiData.choices[0].message.content)
+                    || aiData.text || '';
+            } else {
+                const aiRes = await fetch(this.config.aiMessagesPath || '/api/ai/messages', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        max_tokens: 4500,
+                        messages: [{ role: 'user', content: prompt }],
+                        system: engine.getSystemPrompt(),
+                        temperature: 0.2
+                    })
+                });
+                if (!aiRes.ok) throw new Error('AI HTTP ' + aiRes.status);
+                const aiData = await aiRes.json();
+                text = (aiData.content && aiData.content[0] && aiData.content[0].text)
+                    || (aiData.choices && aiData.choices[0] && aiData.choices[0].message && aiData.choices[0].message.content)
+                    || aiData.output || aiData.text || '';
+            }
             this.scoreReport = engine.parseAiResponse(text, scoreCtx);
             const s = this.scoreReport.scores || {};
             this.overall = {

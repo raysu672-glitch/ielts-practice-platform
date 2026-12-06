@@ -393,4 +393,42 @@ assert.ok(heardPrompt.includes('PR 必须为整档 ' + clearAudio.band));
 assert.ok(heardPrompt.includes('禁止按文字稿'));
 assert.ok(!heardPrompt.includes('scores.PR 必须为 null'));
 
+const system = engine.getSystemPrompt();
+assert.ok(system.includes('互不串项'));
+assert.ok(system.includes('口号'));
+assert.ok(system.includes('ASR'));
+
+const user = engine.buildUserPrompt({
+  mode: 'practice',
+  listeningConditions: 'complete_audio',
+  material: '仅 Part 1',
+  topics: 'work',
+  transcript: 'I am a student.',
+  metrics: { total_words: 4 }
+});
+assert.ok(user.includes('禁止口号化'));
+assert.ok(user.includes('LR 评语禁止'));
+assert.ok(user.includes('ASR 误识别'));
+
+const cross = engine.normalizeReport(
+  {
+    scores: { FC: 6, LR: 7, GRA: 6, PR: 6 },
+    comments: {
+      LR: {
+        why_this_band: 'flexible use of structures and grammar not always accurate',
+        why_not_higher: 'can maintain communication',
+        evidence_summary: 'ASR heard vary instead of very'
+      },
+      PR: {
+        why_this_band: 'ASR 把 very 识别成 vary，所以发音错误',
+        why_not_higher: 'clear pronunciation missing',
+        evidence_summary: 'vary/berry'
+      }
+    }
+  },
+  { listeningConditions: 'complete_audio' }
+);
+assert.ok(String(cross.teacher_review.reviewer_note).includes('合规复核'));
+assert.ok(String(cross.teacher_review.reviewer_note).includes('LR'));
+
 console.log('test_speaking_score_engine.js ok');

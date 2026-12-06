@@ -32,7 +32,12 @@ _SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
-from ai_config import ai_settings, load_ai_env, load_env_file  # noqa: E402
+from ai_config import (  # noqa: E402
+    ai_settings,
+    load_ai_env,
+    load_env_file,
+    speaking_ai_settings,
+)
 try:
     from luboke_api import (  # noqa: E402
         get_course,
@@ -266,6 +271,21 @@ from mock_speaking_api import (  # noqa: E402
     list_teacher_mock_exams,
     save_mock_audio,
     submit_mock_exam,
+)
+from practice_speaking_audio import (  # noqa: E402
+    DEFAULT_RETENTION_HOURS,
+    RETENTION_HINT,
+    build_download_filename,
+    cleanup_old_practice_audio,
+    ensure_practice_speaking_tables,
+    get_practice_audio_row,
+    is_practice_audio_expired,
+    list_student_practice_recordings,
+    practice_audio_dir,
+    practice_recording_public,
+    resolve_practice_audio_file,
+    save_practice_audio,
+    update_practice_report,
 )
 DEFAULT_DB_PATH = ROOT / "data" / "ielts_local.db"
 DEFAULT_P4_ASR_BASE = "https://p4.oyenglish.com.cn"
@@ -876,6 +896,7 @@ def init_db(db_path: Path, *, bind_host: str = "127.0.0.1") -> None:
         ensure_activity_tables(conn)
         ensure_jianya_tables(conn)
         ensure_mock_speaking_tables(conn)
+        ensure_practice_speaking_tables(conn)
         ensure_placement_guest_table(conn)
         ensure_trial_tables(conn)
         seed_mvp_units(conn)
@@ -1470,15 +1491,182 @@ class LocalHandler(SimpleHTTPRequestHandler):
 
     def handle_public_config(self) -> None:
         settings = ai_settings()
+        speaking = speaking_ai_settings()
         self.send_json(
             {
                 "ai_configured": bool(settings["api_key"]),
                 "ai_model": settings["model"],
+                "speaking_omni_configured": bool(speaking.get("api_key")),
+                "speaking_omni_model": speaking.get("model") or "",
+                "speaking_score_path": "/api/speaking/omni-score",
                 "p4_asr_base": "local-deepseek",
                 "p4_asr_provider": "deepseek",
                 "transcribe_path": "/api/p4/transcribe",
             }
         )
+
+    def handle_speaking_omni_score(self) -> None:
+        """口语打分：原音 + 打分包 prompt → 硅基流动 Qwen3-Omni。"""
+        session = self.require_logged_in_session()
+        if not session:
+            return
+        speaking = speaking_ai_settings()
+        if not speaking.get("api_key"):
+            self.send_json(
+                {
+                    "error": {
+                        "message": "口语 Omni 未配置：请在 config/ai.env 设置 SPEAKING_AI_API_KEY"
+                    }
+                },
+                status=503,
+            )
+            return
+        try:
+            from speaking_omni_score import score_speaking_with_omni
+        except ImportError as exc:
+            self.send_json(
+                {"error": {"message": f"speaking_omni_score 不可用: {exc}"}},
+                status=500,
+            )
+            return
+
+        content_type = self.headers.get("Content-Type", "")
+        length = int(self.headers.get("Content-Length", "0") or 0)
+        if length <= 0:
+            self.send_json({"error": {"message": "缺少上传内容"}}, status=400)
+            return
+        body = self.rfile.read(length)
+        try:
+            if "multipart/form-data" in content_type.lower():
+                fields = parse_multipart_form_data(body, content_type)
+                file_part = fields.get("file")
+                if not file_part or file_part[0] is None:
+                    raise ValueError("缺少 file 字段")
+                audio_bytes = file_part[0]
+                filename = str(file_part[1] or "recording.webm")
+                meta_raw = ""
+                meta_part = fields.get("meta") or fields.get("json")
+                if meta_part and meta_part[0] is not None:
+                    meta_raw = meta_part[0].decode("utf-8", errors="replace")
+                meta = json.loads(meta_raw) if meta_raw.strip() else {}
+            else:
+                payload = json.loads(body.decode("utf-8", errors="replace"))
+                meta = payload if isinstance(payload, dict) else {}
+                raise ValueError("请使用 multipart 上传录音 file")
+        except ValueError as exc:
+            self.send_json({"error": {"message": str(exc)}}, status=400)
+            return
+        except Exception as exc:
+            self.send_json(
+                {"error": {"message": f"解析上传失败: {exc}"}},
+                status=400,
+            )
+            return
+
+        if not isinstance(meta, dict):
+            meta = {}
+        system = str(meta.get("system") or "").strip()
+        user_text = str(meta.get("user") or meta.get("user_text") or "").strip()
+        if not system or not user_text:
+            self.send_json(
+                {"error": {"message": "meta.system 与 meta.user 必填"}},
+                status=400,
+            )
+            return
+        mode = str(meta.get("mode") or "practice").strip() or "practice"
+        segment_ranges = None
+        raw_ranges = meta.get("segment_ranges")
+        if isinstance(raw_ranges, list):
+            segment_ranges = []
+            for item in raw_ranges:
+                if isinstance(item, (list, tuple)) and len(item) >= 2:
+                    try:
+                        segment_ranges.append((float(item[0]), float(item[1])))
+                    except (TypeError, ValueError):
+                        continue
+
+        # 练习打分：原音自动落盘，便于事后复核（模考走独立 mock_recordings）
+        saved_audio: Optional[dict[str, Any]] = None
+        if mode != "mock":
+            try:
+                duration_hint = meta.get("duration_s")
+                if duration_hint is None:
+                    duration_hint = meta.get("duration_seconds")
+                with closing(connect(self.db_path)) as conn:
+                    ensure_practice_speaking_tables(conn)
+                    saved_audio = save_practice_audio(
+                        conn,
+                        student_id=str(session.get("id") or ""),
+                        audio_bytes=audio_bytes,
+                        audio_dir=practice_audio_dir(self.db_path),
+                        filename=filename,
+                        part=str(meta.get("part") or "p1"),
+                        question_text=str(
+                            meta.get("question")
+                            or meta.get("question_text")
+                            or meta.get("topics")
+                            or ""
+                        ),
+                        category_name=str(
+                            meta.get("category") or meta.get("category_name") or ""
+                        ),
+                        duration_seconds=(
+                            float(duration_hint)
+                            if duration_hint is not None and str(duration_hint).strip() != ""
+                            else None
+                        ),
+                        meta={
+                            "mode": mode,
+                            "role": session.get("role"),
+                            "source": "omni-score",
+                        },
+                    )
+            except Exception as save_exc:
+                print(f"[practice-audio] save skipped: {save_exc}")
+
+        try:
+            result = score_speaking_with_omni(
+                audio_bytes,
+                filename=filename,
+                system=system,
+                user_text=user_text,
+                mode=mode,
+                segment_ranges=segment_ranges,
+                max_tokens=int(meta.get("max_tokens") or 4500),
+            )
+            payload: dict[str, Any] = {
+                "ok": True,
+                "content": [{"type": "text", "text": result["text"]}],
+                "text": result["text"],
+                "model": result.get("model"),
+                "listening_conditions": result.get("listening_conditions"),
+                "duration_s": result.get("duration_s"),
+                "audio_windows": result.get("audio_windows"),
+                "choices": [
+                    {
+                        "message": {
+                            "role": "assistant",
+                            "content": result["text"],
+                        }
+                    }
+                ],
+            }
+            if saved_audio:
+                payload["audio_id"] = saved_audio.get("id")
+                payload["audio_url"] = saved_audio.get("audio_url")
+                payload["download_url"] = saved_audio.get("download_url")
+                payload["download_filename"] = saved_audio.get("download_filename")
+                payload["attempt_no"] = saved_audio.get("attempt_no")
+                payload["retention_hours"] = saved_audio.get("retention_hours")
+                payload["expires_at"] = saved_audio.get("expires_at")
+                payload["retention_hint"] = saved_audio.get("retention_hint") or RETENTION_HINT
+                payload["audio_saved"] = True
+            self.send_json(payload)
+        except Exception as exc:
+            self.send_json(
+                {"error": {"message": f"口语 Omni 评分失败: {exc}"}},
+                status=500,
+            )
 
     def handle_ai_messages(self) -> None:
         session = self.require_logged_in_session()
@@ -2890,6 +3078,210 @@ class LocalHandler(SimpleHTTPRequestHandler):
             rows = list_teacher_mock_exams(conn, student_id)
             self.send_json({"data": rows, "error": None})
 
+    def handle_speaking_practice_audio_save(self) -> None:
+        """练习打分兜底：文本 AI 路径也把原音落盘。"""
+        session = self.require_logged_in_session()
+        if not session:
+            return
+        content_type = self.headers.get("Content-Type", "")
+        length = int(self.headers.get("Content-Length", "0") or 0)
+        if length <= 0 or length > 30 * 1024 * 1024:
+            self.send_json({"data": None, "error": {"message": "音频大小无效"}}, status=400)
+            return
+        body = self.rfile.read(length)
+        try:
+            if "multipart/form-data" not in content_type.lower():
+                raise ValueError("请使用 multipart 上传录音 file")
+            fields = parse_multipart_form_data(body, content_type)
+            file_part = fields.get("file")
+            if not file_part or file_part[0] is None:
+                raise ValueError("缺少 file 字段")
+            audio_bytes = file_part[0]
+            filename = str(file_part[1] or "recording.webm")
+            meta_raw = ""
+            meta_part = fields.get("meta") or fields.get("json")
+            if meta_part and meta_part[0] is not None:
+                meta_raw = meta_part[0].decode("utf-8", errors="replace")
+            meta = json.loads(meta_raw) if meta_raw.strip() else {}
+            if not isinstance(meta, dict):
+                meta = {}
+            duration_hint = meta.get("duration_s")
+            if duration_hint is None:
+                duration_hint = meta.get("duration_seconds")
+            with closing(connect(self.db_path)) as conn:
+                ensure_practice_speaking_tables(conn)
+                saved = save_practice_audio(
+                    conn,
+                    student_id=str(session.get("id") or ""),
+                    audio_bytes=audio_bytes,
+                    audio_dir=practice_audio_dir(self.db_path),
+                    filename=filename,
+                    part=str(meta.get("part") or "p1"),
+                    question_text=str(
+                        meta.get("question")
+                        or meta.get("question_text")
+                        or meta.get("topics")
+                        or ""
+                    ),
+                    category_name=str(
+                        meta.get("category") or meta.get("category_name") or ""
+                    ),
+                    duration_seconds=(
+                        float(duration_hint)
+                        if duration_hint is not None and str(duration_hint).strip() != ""
+                        else None
+                    ),
+                    meta={
+                        "mode": str(meta.get("mode") or "practice"),
+                        "role": session.get("role"),
+                        "source": "practice-audio",
+                    },
+                )
+            self.send_json({"data": saved, "error": None})
+        except ValueError as exc:
+            self.send_json({"data": None, "error": {"message": str(exc)}}, status=400)
+        except Exception as exc:
+            self.send_json(
+                {"data": None, "error": {"message": f"保存练习录音失败: {exc}"}},
+                status=500,
+            )
+
+    def handle_speaking_practice_audio_download(self, audio_id: int) -> None:
+        session = self.require_logged_in_session()
+        if not session:
+            return
+        qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query or "")
+        force_download = str((qs.get("download") or [""])[0]).lower() in (
+            "1",
+            "true",
+            "yes",
+            "download",
+        )
+        with closing(connect(self.db_path)) as conn:
+            ensure_practice_speaking_tables(conn)
+            row = get_practice_audio_row(
+                conn,
+                audio_id,
+                student_id=str(session.get("id") or ""),
+                allow_teacher=(session.get("role") == "teacher"),
+            )
+        if not row:
+            self.send_json({"data": None, "error": {"message": "录音不存在或无权访问"}}, status=404)
+            return
+        if is_practice_audio_expired(row.get("created_at") or ""):
+            self.send_json(
+                {
+                    "data": None,
+                    "error": {
+                        "message": f"录音已过期（仅保留 {int(DEFAULT_RETENTION_HOURS)} 小时），请以后练习后尽快下载"
+                    },
+                },
+                status=410,
+            )
+            return
+        path = resolve_practice_audio_file(self.db_path, row.get("audio_path") or "")
+        if not path:
+            self.send_json({"data": None, "error": {"message": "音频文件不存在"}}, status=404)
+            return
+        public = practice_recording_public(row)
+        download_name = public.get("download_filename") or build_download_filename(
+            question_text=str(row.get("question_text") or ""),
+            attempt_no=int(public.get("attempt_no") or 1),
+            ext=path.suffix or ".webm",
+        )
+        ctype = mimetypes.guess_type(str(path))[0] or "audio/webm"
+        # ASCII fallback + RFC5987，保证中文题干文件名可下载
+        ascii_name = f"practice_{audio_id}_attempt{int(public.get('attempt_no') or 1)}{path.suffix or '.webm'}"
+        quoted = urllib.parse.quote(download_name)
+        disposition = (
+            f'attachment; filename="{ascii_name}"; filename*=UTF-8\'\'{quoted}'
+            if force_download
+            else f'inline; filename="{ascii_name}"; filename*=UTF-8\'\'{quoted}'
+        )
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Disposition", disposition)
+        self.send_header("Content-Length", str(path.stat().st_size))
+        self.send_header("X-Practice-Audio-Expires-At", str(public.get("expires_at") or ""))
+        self.send_header("X-Practice-Audio-Retention-Hours", str(int(DEFAULT_RETENTION_HOURS)))
+        self.end_headers()
+        with open(path, "rb") as f:
+            shutil.copyfileobj(f, self.wfile)
+
+    def handle_speaking_practice_audio_meta(self, audio_id: int) -> None:
+        session = self.require_logged_in_session()
+        if not session:
+            return
+        with closing(connect(self.db_path)) as conn:
+            ensure_practice_speaking_tables(conn)
+            row = get_practice_audio_row(
+                conn,
+                audio_id,
+                student_id=str(session.get("id") or ""),
+                allow_teacher=(session.get("role") == "teacher"),
+            )
+            if not row:
+                self.send_json(
+                    {"data": None, "error": {"message": "录音不存在或无权访问"}},
+                    status=404,
+                )
+                return
+            self.send_json({"data": practice_recording_public(row), "error": None})
+
+    def handle_speaking_practice_audio_report(self, audio_id: int) -> None:
+        session = self.require_logged_in_session()
+        if not session:
+            return
+        payload = self.read_json_body() or {}
+        report = payload.get("report")
+        if report is not None and not isinstance(report, dict):
+            self.send_json({"data": None, "error": {"message": "report 必须是对象"}}, status=400)
+            return
+        meta_patch = payload.get("meta") if isinstance(payload.get("meta"), dict) else {}
+        if payload.get("overall") is not None:
+            meta_patch = dict(meta_patch)
+            meta_patch["overall"] = payload.get("overall")
+        if payload.get("transcript"):
+            meta_patch = dict(meta_patch)
+            meta_patch["transcript"] = str(payload.get("transcript") or "")[:4000]
+        try:
+            with closing(connect(self.db_path)) as conn:
+                ensure_practice_speaking_tables(conn)
+                saved = update_practice_report(
+                    conn,
+                    audio_id=audio_id,
+                    student_id=str(session.get("id") or ""),
+                    report=report if isinstance(report, dict) else None,
+                    meta_patch=meta_patch,
+                    allow_teacher=(session.get("role") == "teacher"),
+                )
+            self.send_json({"data": saved, "error": None})
+        except ValueError as exc:
+            self.send_json({"data": None, "error": {"message": str(exc)}}, status=404)
+        except Exception as exc:
+            self.send_json(
+                {"data": None, "error": {"message": f"保存评测报告失败: {exc}"}},
+                status=500,
+            )
+
+    def handle_speaking_practice_history(self) -> None:
+        session = self.require_logged_in_session()
+        if not session:
+            return
+        limit = 30
+        try:
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query or "")
+            if qs.get("limit"):
+                limit = int(qs["limit"][0])
+        except (TypeError, ValueError, IndexError):
+            limit = 30
+        with closing(connect(self.db_path)) as conn:
+            ensure_practice_speaking_tables(conn)
+            rows = list_student_practice_recordings(
+                conn, str(session.get("id") or ""), limit=limit
+            )
+            self.send_json({"data": {"items": rows}, "error": None})
+
     def handle_mock_speaking_audio_download(self, exam_id: int, teacher_mode: bool = False) -> None:
         if teacher_mode:
             session = self.require_teacher_session()
@@ -3662,6 +4054,7 @@ class LocalHandler(SimpleHTTPRequestHandler):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path.startswith("/api/health"):
             settings = ai_settings()
+            speaking = speaking_ai_settings()
             self.send_json(
                 {
                     "ok": True,
@@ -3669,6 +4062,8 @@ class LocalHandler(SimpleHTTPRequestHandler):
                     "p4_asr_base": "local-deepseek",
                     "p4_asr_provider": "deepseek",
                     "ai_configured": bool(settings.get("api_key")),
+                    "speaking_omni_configured": bool(speaking.get("api_key")),
+                    "speaking_omni_model": speaking.get("model") or "",
                     "writing_api_base": self.writing_api_base,
                 }
             )
@@ -3676,6 +4071,19 @@ class LocalHandler(SimpleHTTPRequestHandler):
         if parsed.path.rstrip("/") == "/api/auth/me":
             self.handle_auth_me()
             return
+        if parsed.path.rstrip("/") == "/api/speaking/practice-history":
+            self.handle_speaking_practice_history()
+            return
+        if parsed.path.startswith("/api/speaking/practice-audio/"):
+            parts = [p for p in parsed.path.split("/") if p]
+            # /api/speaking/practice-audio/{id}
+            # /api/speaking/practice-audio/{id}/meta
+            if len(parts) == 4 and parts[3].isdigit():
+                self.handle_speaking_practice_audio_download(int(parts[3]))
+                return
+            if len(parts) == 5 and parts[3].isdigit() and parts[4] == "meta":
+                self.handle_speaking_practice_audio_meta(int(parts[3]))
+                return
         if parsed.path.rstrip("/") == "/api/student/mock-speaking/history":
             self.handle_student_mock_speaking_history()
             return
@@ -3890,6 +4298,17 @@ class LocalHandler(SimpleHTTPRequestHandler):
         if path == "/api/ai/messages":
             self.handle_ai_messages()
             return
+        if path == "/api/speaking/omni-score":
+            self.handle_speaking_omni_score()
+            return
+        if path == "/api/speaking/practice-audio":
+            self.handle_speaking_practice_audio_save()
+            return
+        if path.startswith("/api/speaking/practice-audio/"):
+            parts = [p for p in path.split("/") if p]
+            if len(parts) == 5 and parts[3].isdigit() and parts[4] == "report":
+                self.handle_speaking_practice_audio_report(int(parts[3]))
+                return
         if path == "/api/mock/speaking/start":
             self.handle_mock_speaking_start()
             return
@@ -4403,13 +4822,22 @@ def main(argv: list[str]) -> int:
     db_path = resolve_configured_path(args.db)
     init_db(db_path, bind_host=args.host)
 
-    # 清理 90 天前的口语模考音频
+    # 清理 90 天前的口语模考 / 练习音频
     try:
         removed = cleanup_old_audio(db_path, db_path.parent / "mock_recordings")
         if removed:
             print(f"Cleaned {removed} mock speaking audio file(s) older than 90 days")
     except Exception as exc:
         print(f"Mock speaking audio cleanup skipped: {exc}")
+    try:
+        removed_practice = cleanup_old_practice_audio(db_path)
+        if removed_practice:
+            print(
+                f"Cleaned {removed_practice} practice speaking audio file(s) older than "
+                f"{int(DEFAULT_RETENTION_HOURS)} hours"
+            )
+    except Exception as exc:
+        print(f"Practice speaking audio cleanup skipped: {exc}")
 
     ai_env = load_ai_env()
     if ai_env:

@@ -123,6 +123,9 @@ class P1Practice {
         this._loadedQuestionKey = null;
         this._recordingQuestionKey = null;
         this.aiConfigured = false;
+        this.speakingOmniConfigured = false;
+        this.speakingScorePath = '/api/speaking/omni-score';
+        this.speakingOmniModel = '';
         this.aiModel = 'deepseek-v4-flash';
         this._sessionStartedAt = Date.now();
         this._reportedCompleted = 0;
@@ -173,7 +176,10 @@ class P1Practice {
             if (!res.ok) return;
             const data = await res.json();
             this.aiConfigured = !!data.ai_configured;
+            this.speakingOmniConfigured = !!data.speaking_omni_configured;
+            this.speakingScorePath = data.speaking_score_path || '/api/speaking/omni-score';
             if (data.ai_model) this.aiModel = data.ai_model;
+            if (data.speaking_omni_model) this.speakingOmniModel = data.speaking_omni_model;
             this.updateApiStatus();
         } catch (e) {
             console.log('无法从 /api/config 获取配置', e);
@@ -324,6 +330,16 @@ class P1Practice {
         document.getElementById('closePanel')?.addEventListener('click', () => {
             document.getElementById('dataPanel').style.display = 'none';
         });
+
+        const openHistoryFromEvent = (e) => {
+            const item = e.target.closest('[data-history-id]');
+            if (!item) return;
+            if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+            if (e.type === 'keydown') e.preventDefault();
+            this.openHistoryDetail(item.getAttribute('data-history-id'));
+        };
+        document.getElementById('historyList')?.addEventListener('click', openHistoryFromEvent);
+        document.getElementById('historyList')?.addEventListener('keydown', openHistoryFromEvent);
         
         // 开始练习
         document.getElementById('startRecordBtn')?.addEventListener('click', () => {
@@ -1519,19 +1535,238 @@ class P1Practice {
         
         const key = `${this.currentCategoryIndex}-${q.id}`;
         this.usedQuestions.add(key);
-        
+
+        const historyId = `h_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        this._pendingHistoryId = historyId;
         this.practiceHistory.unshift({
+            id: historyId,
             category: cat.name,
-            title: q.title,
+            title: q.title || q.q || '未命名',
+            questionKey: this.scoreKeyForQuestion(q),
+            part: 'p1',
             durationMs: elapsedMs || 0,
             time: new Date().toISOString(),
-            mode: this.mode
+            mode: this.mode,
+            scored: false,
+            overall: null,
+            audioId: null,
+            audioUrl: null,
+            transcript: '',
+            report: null,
+            aiHtml: ''
         });
         // 只保留最近 50 条
         if (this.practiceHistory.length > 50) {
             this.practiceHistory = this.practiceHistory.slice(0, 50);
         }
         this.maybeReportTaskUnitProgress(cat, q);
+    }
+
+    findHistoryItem(historyId) {
+        return (this.practiceHistory || []).find((h) => h && String(h.id) === String(historyId)) || null;
+    }
+
+    recordHistoryEvaluation(parsed, ctx = {}) {
+        if (!parsed) return null;
+        const part = ctx.part || (this._evalContext && this._evalContext.part) || 'p1';
+        const q = ctx.question || (this._evalContext && this._evalContext.q) || {};
+        const catName = ctx.categoryName
+            || (this._evalContext && this._evalContext.cat && this._evalContext.cat.name)
+            || '';
+        const title = (q && (q.q || q.title)) || catName || '未命名';
+        const durationMs = Math.round((Number(ctx.durationS) || Number(this._evalContext && this._evalContext.durationS) || 0) * 1000);
+
+        let item = null;
+        if (part === 'p1' && this._pendingHistoryId) {
+            item = this.findHistoryItem(this._pendingHistoryId);
+        }
+        if (!item && part === 'p1') {
+            item = (this.practiceHistory || []).find((h) =>
+                h && !h.scored && (
+                    h.questionKey === this.scoreKeyForQuestion(q)
+                    || h.title === title
+                    || h.title === (q && q.title)
+                )
+            ) || null;
+        }
+        if (!item) {
+            item = {
+                id: `h_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+                category: catName,
+                title,
+                questionKey: this.scoreKeyForQuestion(q),
+                part,
+                durationMs: durationMs || 0,
+                time: new Date().toISOString(),
+                mode: this.mode,
+                scored: false
+            };
+            this.practiceHistory.unshift(item);
+        }
+
+        item.scored = true;
+        item.part = part;
+        item.category = catName || item.category || '';
+        item.title = title || item.title || '未命名';
+        item.questionKey = this.scoreKeyForQuestion(q) || item.questionKey || '';
+        if (durationMs > 0) item.durationMs = durationMs;
+        item.overall = parsed.overallNum != null && !isNaN(Number(parsed.overallNum))
+            ? Number(parsed.overallNum)
+            : (parsed.report && parsed.report.scores && parsed.report.scores.overall);
+        item.audioId = parsed.audioId || item.audioId || null;
+        item.audioUrl = parsed.audioUrl || item.audioUrl || null;
+        item.downloadUrl = parsed.downloadUrl
+            || (item.audioId ? `/api/speaking/practice-audio/${item.audioId}?download=1` : item.downloadUrl || '');
+        item.attemptNo = parsed.attemptNo || this.computeAttemptNo(item);
+        item.downloadFilename = parsed.downloadFilename
+            || this.buildPracticeDownloadFilename(item.title || title, item.attemptNo);
+        item.retentionHours = parsed.retentionHours || 48;
+        item.expiresAt = parsed.expiresAt || '';
+        item.retentionHint = parsed.retentionHint
+            || '录音仅在服务器保留 48 小时，请尽快下载到本地。';
+        item.transcript = String(parsed.transcript || '').slice(0, 4000);
+        item.report = parsed.report || null;
+        // 重新生成带 48 小时提示 / 正确下载名的 HTML
+        item.aiHtml = this.renderScoreHTML({
+            ...parsed,
+            audioId: item.audioId,
+            audioUrl: item.audioUrl,
+            downloadUrl: item.downloadUrl,
+            downloadFilename: item.downloadFilename,
+            attemptNo: item.attemptNo,
+            retentionHours: item.retentionHours,
+            retentionHint: item.retentionHint,
+            questionTitle: item.title
+        });
+        item.evaluatedAt = new Date().toISOString();
+        item.scores = (parsed.report && parsed.report.scores) || {
+            FC: parsed.fluency,
+            LR: parsed.vocabulary,
+            GRA: parsed.grammar,
+            PR: parsed.pronunciation,
+            overall: item.overall
+        };
+
+        if (part === 'p1') this._pendingHistoryId = null;
+        if (this.practiceHistory.length > 50) {
+            this.practiceHistory = this.practiceHistory.slice(0, 50);
+        }
+        // 同步刷新中间报告区的下载提示 / 文件名
+        const contentDiv = document.getElementById('resultContent');
+        const resultDiv = document.getElementById('aiResult');
+        if (contentDiv && resultDiv && resultDiv.style.display !== 'none') {
+            contentDiv.innerHTML = item.aiHtml;
+        }
+        this.saveToStorage();
+        this.renderHistoryList();
+        this.syncPracticeReportToServer(item, parsed);
+        return item;
+    }
+
+    async syncPracticeReportToServer(item, parsed) {
+        const audioId = item && item.audioId;
+        if (!audioId) return;
+        try {
+            await fetch(`/api/speaking/practice-audio/${audioId}/report`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    report: (parsed && parsed.report) || (item && item.report) || {},
+                    overall: item.overall,
+                    transcript: item.transcript || '',
+                    meta: {
+                        history_id: item.id,
+                        part: item.part || 'p1',
+                        question: item.title || '',
+                        category: item.category || '',
+                        attempt_no: item.attemptNo || null,
+                        download_filename: item.downloadFilename || ''
+                    }
+                })
+            });
+        } catch (err) {
+            console.warn('同步练习评测报告失败', err);
+        }
+    }
+
+    openHistoryDetail(historyId) {
+        const item = this.findHistoryItem(historyId);
+        if (!item) return;
+
+        this._activeHistoryId = String(item.id || historyId);
+        const panel = document.getElementById('dataPanel');
+        if (panel) panel.style.display = 'flex';
+
+        // 不在这里切题：避免 renderQuestion 覆盖中间报告；右侧列表保持可连续切换
+        const practiceCard = document.getElementById('practiceCard');
+        const emptyState = document.getElementById('emptyState');
+        if (emptyState) emptyState.style.display = 'none';
+        if (practiceCard) practiceCard.style.display = 'block';
+
+        const aiSection = document.getElementById('aiSection');
+        const resultDiv = document.getElementById('aiResult');
+        const loadingDiv = document.getElementById('aiLoading');
+        const contentDiv = document.getElementById('resultContent');
+        if (aiSection) aiSection.style.display = 'block';
+        if (loadingDiv) loadingDiv.style.display = 'none';
+        if (resultDiv) resultDiv.style.display = 'block';
+        if (!contentDiv) return;
+
+        const dur = item.durationMs != null ? this.formatDuration(item.durationMs) : '';
+        const time = item.evaluatedAt || item.time
+            ? new Date(item.evaluatedAt || item.time).toLocaleString('zh-CN', {
+                month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+            })
+            : '';
+        const band = (item.overall != null && item.overall !== '' && !isNaN(Number(item.overall)))
+            ? `Band ${Number(item.overall).toFixed(1)}`
+            : (item.scored || item.report || item.aiHtml ? '已评' : '未评分');
+
+        const audioOpts = {
+            audioUrl: item.audioUrl,
+            audioId: item.audioId,
+            downloadUrl: item.downloadUrl,
+            downloadFilename: item.downloadFilename
+                || this.buildPracticeDownloadFilename(item.title, item.attemptNo || this.computeAttemptNo(item)),
+            attemptNo: item.attemptNo || this.computeAttemptNo(item),
+            retentionHours: item.retentionHours || 48,
+            retentionHint: item.retentionHint || '录音仅在服务器保留 48 小时，请尽快下载到本地。',
+            questionTitle: item.title
+        };
+        let reportHtml = '';
+        if (item.report && window.SpeakingScoreEngine) {
+            // 始终按最新模板重渲，避免旧缓存里的绿色说明条
+            reportHtml = this.renderPracticeAudioHTML(audioOpts)
+                + window.SpeakingScoreEngine.renderReportHTML(item.report, { hidePackBanner: true });
+        } else if (item.aiHtml) {
+            reportHtml = this.renderPracticeAudioHTML(audioOpts) + item.aiHtml;
+        } else if (item.audioUrl || item.audioId) {
+            reportHtml = this.renderPracticeAudioHTML(audioOpts)
+                + '<p style="font-size:13px;color:#6b655c;">已保存录音，但还没有详细评测报告。完成 AI 评分后会写入这里。</p>';
+        } else {
+            reportHtml = this.renderPracticeAudioHTML(audioOpts)
+                + '<p style="font-size:13px;color:#6b655c;">这次只有练习时长记录。重新录音并完成 AI 评分后，可在此查看录音与详细报告。</p>';
+        }
+
+        contentDiv.innerHTML = `
+            <div class="history-replay-banner">
+                <strong>历史回看</strong>
+                · ${this.escapeHtml(item.title || '未命名')}
+                · ${this.escapeHtml(band)}
+                ${dur ? ' · ' + this.escapeHtml(dur) : ''}
+                ${time ? ' · ' + this.escapeHtml(time) : ''}
+                <div style="margin-top:4px;color:#5c5346;">右侧列表可继续切换其他练习记录</div>
+            </div>
+            ${item.transcript ? `<div style="margin:0 0 12px;padding:10px;background:#f7f3ea;border-radius:6px;font-size:13px;line-height:1.5;"><strong>转写</strong><div style="margin-top:6px;">${this.escapeHtml(item.transcript)}</div></div>` : ''}
+            ${reportHtml}
+        `;
+
+        // 滚到中间报告区，方便立刻看到
+        try {
+            (resultDiv || contentDiv).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (_) {}
+        this.renderHistoryList();
     }
 
     /** 任务模式：按 URL 裁剪的题量累计进度，做满才打勾 */
@@ -1959,8 +2194,8 @@ class P1Practice {
     // DeepSeek AI 评分（经主站 /api/ai/messages 代理，需登录）
     async evaluateWithAI() {
         await this.loadPublicConfig();
-        if (!this.aiConfigured) {
-            alert('AI 未配置：请在服务器 config/ai.env 中设置 AI_API_KEY 后重启服务');
+        if (!this.aiConfigured && !this.speakingOmniConfigured) {
+            alert('AI 未配置：请在服务器 config/ai.env 中设置 AI_API_KEY 或 SPEAKING_AI_API_KEY 后重启服务');
             return;
         }
         
@@ -2102,8 +2337,8 @@ class P1Practice {
         mount = null
     } = {}) {
         await this.loadPublicConfig();
-        if (!this.aiConfigured) {
-            throw new Error('AI 未配置：请在服务器 config/ai.env 中设置 AI_API_KEY 后重启服务');
+        if (!this.aiConfigured && !this.speakingOmniConfigured) {
+            throw new Error('AI 未配置：请在服务器 config/ai.env 中设置 AI_API_KEY 或 SPEAKING_AI_API_KEY 后重启服务');
         }
         const fullTranscript = String(transcript || '').trim();
         if (fullTranscript.length < 5) {
@@ -2120,36 +2355,128 @@ class P1Practice {
         const q = question || { q: '', title: '' };
         this._evalContext = { cat, q, part, durationS: Number(durationS) || 0 };
 
+        const blob = audioBlob || this.recordingBlob || this.lastAudioBlob || null;
         const metrics = this.extractSpeakingMetrics(fullTranscript, asrResult, durationS);
-        const attemptBlob = audioBlob || (part === 'p1' ? this.recordingBlob : null);
-        const originalAudio = await this.listenToPracticeRecording(attemptBlob);
+        const attemptBlob = audioBlob || (part === 'p1' ? this.recordingBlob : null) || blob;
+        const useOmni = !!(this.speakingOmniConfigured && blob);
+        // Omni 会直接听原音；未配 Omni 时才走本地波形辅助 PR
+        const originalAudio = useOmni ? null : await this.listenToPracticeRecording(attemptBlob);
         const prompt = this.buildEvaluationPrompt(cat, q, fullTranscript, metrics, {
             part,
             durationS: Number(durationS) || 0,
+            forceListening: useOmni ? 'complete_audio' : null,
             hasOriginalAudio: !!(attemptBlob || asrResult || Number(durationS) > 0),
             originalAudio
         });
 
         try {
-            const response = await fetch('/api/ai/messages', {
-                method: 'POST',
-                credentials: 'include',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    max_tokens: 4000,
-                    messages: [{ role: 'user', content: prompt }],
+            let data = null;
+            let savedAudio = null;
+            const practiceAudioMeta = {
+                mode: 'practice',
+                part: part || 'p1',
+                question: (q && (q.q || q.title)) || '',
+                category: (cat && cat.name) || '',
+                duration_s: Number(durationS) || 0
+            };
+            if (this.speakingOmniConfigured && blob) {
+                const form = new FormData();
+                form.append('file', blob, 'recording.webm');
+                form.append('meta', JSON.stringify({
+                    ...practiceAudioMeta,
                     system: this.getSpeakingSystemPrompt(),
-                    temperature: 0.3
-                })
-            });
-            if (response.status === 401) {
-                throw new Error('请先登录主站后再使用 AI 评分');
+                    user: prompt,
+                    max_tokens: 4500
+                }));
+                const response = await fetch(this.speakingScorePath || '/api/speaking/omni-score', {
+                    method: 'POST',
+                    credentials: 'include',
+                    body: form
+                });
+                if (response.status === 401) {
+                    throw new Error('请先登录主站后再使用 AI 评分');
+                }
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`口语 Omni 评分失败 ${response.status}: ${errorText.substring(0, 200)}`);
+                }
+                data = await response.json();
+                if (data && data.error) {
+                    throw new Error((data.error && data.error.message) || data.error || '口语 Omni 评分失败');
+                }
+                if (data && data.listening_conditions) {
+                    this._scoreContext = Object.assign({}, this._scoreContext || {}, {
+                        listeningConditions: data.listening_conditions
+                    });
+                }
+                if (data && (data.audio_id || data.audio_url)) {
+                    savedAudio = {
+                        id: data.audio_id,
+                        url: data.audio_url || (data.audio_id ? `/api/speaking/practice-audio/${data.audio_id}` : ''),
+                        downloadUrl: data.download_url
+                            || (data.audio_id ? `/api/speaking/practice-audio/${data.audio_id}?download=1` : ''),
+                        downloadFilename: data.download_filename || '',
+                        attemptNo: data.attempt_no || null,
+                        retentionHours: data.retention_hours || 48,
+                        expiresAt: data.expires_at || '',
+                        retentionHint: data.retention_hint || '录音仅在服务器保留 48 小时，请尽快下载到本地。'
+                    };
+                }
+            } else {
+                if (!this.aiConfigured) {
+                    throw new Error('未配置 SPEAKING_AI_API_KEY，且无可用文本 AI；请先配置口语 Omni');
+                }
+                if (blob && blob.size >= 1000) {
+                    try {
+                        const audioForm = new FormData();
+                        audioForm.append('file', blob, 'recording.webm');
+                        audioForm.append('meta', JSON.stringify(practiceAudioMeta));
+                        const saveRes = await fetch('/api/speaking/practice-audio', {
+                            method: 'POST',
+                            credentials: 'include',
+                            body: audioForm
+                        });
+                        if (saveRes.ok) {
+                            const saveData = await saveRes.json();
+                            const row = (saveData && saveData.data) || saveData;
+                            if (row && (row.id || row.audio_url)) {
+                                savedAudio = {
+                                    id: row.id,
+                                    url: row.audio_url || (row.id ? `/api/speaking/practice-audio/${row.id}` : ''),
+                                    downloadUrl: row.download_url
+                                        || (row.id ? `/api/speaking/practice-audio/${row.id}?download=1` : ''),
+                                    downloadFilename: row.download_filename || '',
+                                    attemptNo: row.attempt_no || null,
+                                    retentionHours: row.retention_hours || 48,
+                                    expiresAt: row.expires_at || '',
+                                    retentionHint: row.retention_hint || '录音仅在服务器保留 48 小时，请尽快下载到本地。'
+                                };
+                            }
+                        }
+                    } catch (saveErr) {
+                        console.warn('练习录音保存失败（不影响评分）', saveErr);
+                    }
+                }
+                const response = await fetch('/api/ai/messages', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        max_tokens: 4000,
+                        messages: [{ role: 'user', content: prompt }],
+                        system: this.getSpeakingSystemPrompt(),
+                        temperature: 0.3
+                    })
+                });
+                if (response.status === 401) {
+                    throw new Error('请先登录主站后再使用 AI 评分');
+                }
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`API 错误 ${response.status}: ${errorText.substring(0, 200)}`);
+                }
+                data = await response.json();
             }
-            if (!response.ok) {
-                const errorText = await response.text();
-                throw new Error(`API 错误 ${response.status}: ${errorText.substring(0, 200)}`);
-            }
-            const data = await response.json();
             let aiResponse = '';
             if (data.content && data.content[0] && data.content[0].text) {
                 aiResponse = data.content[0].text;
@@ -2167,6 +2494,17 @@ class P1Practice {
             if (loadingDiv) loadingDiv.style.display = 'none';
             const parsed = this.parseAIEvaluation(aiResponse);
             parsed.transcript = parsed.transcript || fullTranscript;
+            if (savedAudio) {
+                parsed.audioId = savedAudio.id;
+                parsed.audioUrl = savedAudio.url;
+                parsed.downloadUrl = savedAudio.downloadUrl || '';
+                parsed.downloadFilename = savedAudio.downloadFilename || '';
+                parsed.attemptNo = savedAudio.attemptNo || null;
+                parsed.retentionHours = savedAudio.retentionHours || 48;
+                parsed.expiresAt = savedAudio.expiresAt || '';
+                parsed.retentionHint = savedAudio.retentionHint || '';
+                this.lastSavedPracticeAudio = savedAudio;
+            }
             if (contentDiv) {
                 contentDiv.innerHTML = this.renderScoreHTML(parsed);
             }
@@ -2190,6 +2528,12 @@ class P1Practice {
                     }
                 }
             }
+            this.recordHistoryEvaluation(parsed, {
+                part,
+                question: q,
+                categoryName: (cat && cat.name) || '',
+                durationS: durationS
+            });
             this.reportScoreToParent(parsed);
             return parsed;
         } catch (error) {
@@ -2210,7 +2554,9 @@ class P1Practice {
                 aiVisible: true,
                 aiEvaluateEnabled: true,
                 feedbackVisible: true,
-                overall: parsed.overallNum != null ? Number(parsed.overallNum) : prev.overall
+                overall: parsed.overallNum != null ? Number(parsed.overallNum) : prev.overall,
+                audioId: parsed.audioId || prev.audioId || null,
+                audioUrl: parsed.audioUrl || prev.audioUrl || null
             };
         }
         if (key && key !== this.currentQuestionKey()) {
@@ -2505,39 +2851,40 @@ class P1Practice {
         const very_short_turn = wordCount > 0 && wordCount < 10;
         const short_turn = wordCount > 0 && wordCount < 16;
 
-        let scoring_hint = '按实际表现评分；锚定：6.5≈FC7+Pron7+LR/GRA6；6.0 常见四项6或Pron/LR单项7；5.5常见FC5或GRA5；4.5常见FC4';
+        // 预检只列证据线索，禁止写成「必须给某档 / 封顶某分」（打分包禁止自动加减分）
+        let scoring_hint = '按官方四项描述独立对档；预检线索不能直接当加减分命令；禁止串项与口号化空话';
         if (topic_relevance.level === 'off_topic') {
-            scoring_hint = '答非所问/严重跑题：即使英语流利、词数够，FC/LR 也不应超过 4–5，总分封顶约 4.0；必须列入主要问题';
+            scoring_hint = '答非所问/严重跑题：重点核对 FC 话题展开与 LR 是否抓住题干核心词；勿因英语听起来流利就抬档';
         } else if (topic_relevance.level === 'weak_topic') {
-            scoring_hint = '与题目关联很弱：FC/LR 倾向 5，总分不应超过 5.0；先扣题再谈流利与词汇';
+            scoring_hint = '与题目关联很弱：先核对是否抓住题干关键词，再评 FC/LR；勿被偶发好词抵消';
         } else if (topic_relevance.level === 'partial') {
-            scoring_hint = '仅部分扣题：FC/LR 难上 6，总分封顶约 5.5';
+            scoring_hint = '仅部分扣题：核对展开是否覆盖题干核心；不足处写入 FC/LR 证据';
         } else if (very_short_turn) {
-            scoring_hint = '回答过短（Dong/Yan 模考）：FC 倾向 4–5，考官会追问 why；LR/GRA 证据不足；总分常约 4.5';
+            scoring_hint = '回答过短：FC「持续说下去/长轮」与 LR/GRA 证据都可能不足，请对照官方描述核对，勿凭感觉封顶';
         } else if (short_turn) {
-            scoring_hint = '展开不足/偏短（Rong：Part1 宜 3–4 句）：FC 倾向 5；先把轮次说长再说复杂结构';
+            scoring_hint = '展开偏短：核对 FC 是否已完全符合候选档；证据不足时不要用复杂句亮点去抬别项';
         } else if (grammar_structure.svo_and_dominant || grammar_structure.fake_relative_count >= 2) {
-            scoring_hint = 'SVO+and 堆砌或假关系从句：GRA 倾向 5（Zhang/Ji 模考案例）；FC/LR 仍可 6';
+            scoring_hint = '检测到 SVO+and 堆砌或多次假关系从句：写入 GRA 取证（结构变化/灵活性），不要写进 LR';
         } else if (grammar_structure.fake_relative_count >= 1 || grammar_structure.simple_split) {
-            scoring_hint = '假关系从句或回避真定语从句：GRA 倾向 5；建议第二条件句+情态动词+that/which/who';
+            scoring_hint = '疑似假关系从句或回避真定语从句：作为 GRA 证据核对；改进方向可提第二条件句/情态/真关系从句';
         } else if (question_echo && chinglish.length >= 2) {
-            scoring_hint = '复述题目+多处中式表达：FC 可 6 但点名不自然；LR 倾向 5；Pron 因复述题目封顶 6';
+            scoring_hint = '开场复述题目 + 多处疑似中式搭配：FC 记不自然开场；中式搭配写入 LR；PR 仍须听原音，禁止用复述题目直接封顶发音';
         } else if (question_echo) {
-            scoring_hint = '开场复述题目（Gao 模考）：FC 可给 6，但必须指出这是冲 6.5 障碍；Pron 因不自然封顶 6';
+            scoring_hint = '开场复述题目：写入 FC 证据；PR 仍须听原音判断，禁止用 ASR/复述行为代替发音取证';
         } else if (chinglish.length >= 2) {
-            scoring_hint = '多处疑似中式英语：LR 应给 5；Pron 仍可按清晰度给 6–7（但若 FC≤5 则 Pron 常被拖低）';
+            scoring_hint = '多处疑似中式英语：作为 LR 搭配/准确性证据；PR 只看原音可懂度与语音特征';
         } else if (chinglish.length === 0 && !formulaic && wordCount >= 35) {
-            scoring_hint = '搭配较自然、少中式英语：LR 可冲 7（Yi Ru），但 paraphrase 卡壳/不准术语可压回 6（Chen Aiyu）';
+            scoring_hint = '搭配较自然、少中式表达：可核对 LR 是否已完全符合更高档；偶发好词不能单独升 7';
         } else if (formulaic && formulaic_hits.length >= 3) {
-            scoring_hint = '模板感很强：Pron 倾向 6；反馈要求更自然/即兴、对问题即时反应';
+            scoring_hint = '模板/背稿感较强：主要写入 FC（连贯/即兴）证据；PR 仍听原音，勿自动压/抬';
         } else if (formulaic) {
-            scoring_hint = '略有模板痕迹：Pron 仍可给 7（若整体清晰自然且 FC≥6）；提醒用真实细节与自然语调';
+            scoring_hint = '略有模板痕迹：写入 FC 观察即可；PR/LR/GRA 仍各自对档';
         }
         if (heavyUmStart) {
-            scoring_hint += '；大量 um/uh 开场（Yang/Xie）：FC 维持 6，难上 7；过多填充词考官甚至可能压到 FC5';
+            scoring_hint += '；大量 um/uh 开场：作为 FC 犹豫/填充证据核对，勿自动加减分';
         }
         if (well_overuse) {
-            scoring_hint += '；开头 Well 等单一衔接词过度重复（Rong）：FC 要点名并避免死磕同一标记';
+            scoring_hint += '；单一衔接词 Well 过度重复：作为 FC 话语标记证据点名';
         }
 
         return {
@@ -2580,19 +2927,21 @@ class P1Practice {
             examSignals.echo_excerpt ? `复述片段: ${examSignals.echo_excerpt}` : '',
             `模板/背稿感: ${examSignals.formulaic ? '偏强' : '不明显'}`,
             examSignals.chinglish && examSignals.chinglish.length ? `疑似中式搭配: ${examSignals.chinglish.join('；')}` : '',
-            examSignals.scoring_hint ? `预检提示: ${examSignals.scoring_hint}` : ''
+            examSignals.scoring_hint ? `取证线索（非档位命令）: ${examSignals.scoring_hint}` : ''
         ].filter(Boolean).join('\n');
         const originalAudio = opts.originalAudio || null;
         const heardThisAttempt = !!(originalAudio && originalAudio.reliable && originalAudio.band != null);
-        // 只看这次练习刚录、并且已经解出波形的原音。不看 Part 1 页面自己有没有录音时长，
-        // 也不把文字稿当成听过原音。
-        const listeningConditions = opts.listeningConditions
-            || (heardThisAttempt ? 'complete_audio' : 'transcript_only');
+        const hasAudio = !!(this.recordingBlob || this.audioBlob || this.lastAudioBlob || (this.lastRecordingDurationS > 0));
+        // Omni / 强制听原音优先；否则认本地波形；再退到 degraded / transcript_only
+        const listeningConditions = (opts && opts.forceListening)
+            || (heardThisAttempt ? 'complete_audio' : null)
+            || (opts && opts.listeningConditions)
+            || (hasAudio ? 'degraded_audio' : 'transcript_only');
         this._scoreContext = {
-            listeningConditions: heardThisAttempt ? 'complete_audio' : listeningConditions,
-            hasOriginalAudio: !!(opts.hasOriginalAudio || heardThisAttempt),
-            heardAudio: heardThisAttempt,
-            originalAudio,
+            listeningConditions,
+            hasOriginalAudio: !!(opts.hasOriginalAudio || heardThisAttempt || opts.forceListening === 'complete_audio'),
+            heardAudio: heardThisAttempt || opts.forceListening === 'complete_audio',
+            originalAudio: heardThisAttempt ? originalAudio : null,
             material: `仅 ${partLabel} 练习作答`,
             topics: q.q || q.title || '',
             studentLabel: '练习考生',
@@ -3580,11 +3929,71 @@ class P1Practice {
         return String(num);
     }
     
+    computeAttemptNo(item) {
+        if (!item) return 1;
+        if (item.attemptNo != null && !isNaN(Number(item.attemptNo))) {
+            return Math.max(1, Number(item.attemptNo));
+        }
+        const key = item.questionKey || item.title || '';
+        const same = (this.practiceHistory || [])
+            .filter((h) => h && ((h.questionKey || h.title || '') === key))
+            .slice()
+            .sort((a, b) => new Date(a.time || 0) - new Date(b.time || 0));
+        const idx = same.findIndex((h) => String(h.id) === String(item.id));
+        return idx >= 0 ? idx + 1 : Math.max(1, same.length);
+    }
+
+    buildPracticeDownloadFilename(title, attemptNo) {
+        const stem = String(title || '口语练习')
+            .replace(/[\\/:*?"<>|\r\n\t]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 48) || '口语练习';
+        const n = Math.max(1, Number(attemptNo) || 1);
+        return `${stem}_第${n}遍.webm`;
+    }
+
+    renderPracticeAudioHTML(p) {
+        const last = this.lastSavedPracticeAudio || {};
+        const url = (p && p.audioUrl) || last.url || '';
+        const attemptNo = (p && p.attemptNo) || last.attemptNo || null;
+        const filename = (p && p.downloadFilename)
+            || last.downloadFilename
+            || this.buildPracticeDownloadFilename(
+                (p && (p.questionTitle || p.title)) || '',
+                attemptNo || 1
+            );
+        const downloadUrl = (p && p.downloadUrl)
+            || last.downloadUrl
+            || ((p && p.audioId)
+                ? `/api/speaking/practice-audio/${p.audioId}?download=1`
+                : (url ? `${url}${url.includes('?') ? '&' : '?'}download=1` : ''));
+        const hours = (p && p.retentionHours) || last.retentionHours || 48;
+        const hint = (p && p.retentionHint)
+            || last.retentionHint
+            || `录音仅在服务器保留 ${hours} 小时，请尽快下载到本地。`;
+        const attemptLabel = attemptNo ? `第${this.escapeHtml(String(attemptNo))}遍` : '';
+        // 即使暂时还没有可播 URL，也先显示 48 小时提示，避免学生看不到
+        const tipBlock = `<div class="practice-audio-retain-tip" style="margin:0 0 12px;padding:12px 14px;background:#fff4e5;border:1px solid #f0c48a;border-left:4px solid #d97706;border-radius:8px;font-size:14px;color:#7c2d12;line-height:1.55;">
+            <div style="font-weight:700;margin-bottom:4px;">请尽快下载录音</div>
+            <div>${this.escapeHtml(hint)}</div>
+            <div style="margin-top:6px;">下载文件名：<code style="background:#fde68a;padding:2px 6px;border-radius:3px;">${this.escapeHtml(filename)}</code>${attemptLabel ? `（${attemptLabel}）` : ''}</div>
+            ${downloadUrl ? `<div style="margin-top:10px;"><a class="practice-audio-download-btn" href="${this.escapeHtml(downloadUrl)}" download="${this.escapeHtml(filename)}" style="display:inline-block;padding:8px 14px;background:#b45309;color:#fff;border-radius:6px;text-decoration:none;font-weight:700;">下载录音到本地</a></div>` : ''}
+        </div>`;
+        if (!url) return tipBlock;
+        return `${tipBlock}<div class="practice-audio-box" style="margin:0 0 12px;padding:12px;border:1px solid #d7e0d9;background:#f4f8f5;border-radius:6px;">
+            <div style="font-size:13px;color:#3a433d;margin-bottom:8px;">原音回放${attemptLabel ? ` · ${attemptLabel}` : ''}</div>
+            <audio controls preload="metadata" src="${this.escapeHtml(url)}" style="width:100%;max-width:420px;"></audio>
+        </div>`;
+    }
+
     renderScoreHTML(p) {
         const engine = window.SpeakingScoreEngine;
+        const audioHtml = this.renderPracticeAudioHTML(p);
         if (engine && p && p.report) {
+            // 练习页不展示「模考独立评分」绿条
             let html = engine.renderReportHTML(p.report, {
-                extraBanner: '练习单题评分：代表性有限；发音分须结合原音复核。'
+                hidePackBanner: true
             });
             const tipChunks = p.tipMeta ? `
                 <div class="sample-answer">
@@ -3598,10 +4007,10 @@ class P1Practice {
                     <h4>改进示例</h4>
                     <div class="sample-text">${this.escapeHtml(p.sampleAnswer || '')}</div>
                 </div>` : '');
-            return html + tipChunks;
+            return audioHtml + html + tipChunks;
         }
         // 无 pack 报告时的极简回退
-        return `<div class="overall-score"><div class="overall-label">总体 Band</div><div class="overall-value">${this.escapeHtml(p && p.overall)}</div></div>
+        return `${audioHtml}<div class="overall-score"><div class="overall-label">总体 Band</div><div class="overall-value">${this.escapeHtml(p && p.overall)}</div></div>
             <div class="score-card">
                 <div class="score-item"><div class="score-label">FC</div><div class="score-value">${this.escapeHtml(p && p.fluency)}</div></div>
                 <div class="score-item"><div class="score-label">LR</div><div class="score-value">${this.escapeHtml(p && p.vocabulary)}</div></div>
@@ -4373,20 +4782,42 @@ class P1Practice {
     renderHistoryList() {
         const list = document.getElementById('historyList');
         if (!list) return;
-        
+
         if (!this.practiceHistory.length) {
-            list.innerHTML = '<div class="empty-history" style="color:#94a3b8;font-size:13px;padding:8px 0;">暂无练习记录（完成录音后计入）</div>';
+            list.innerHTML = '<div class="empty-history" style="color:#94a3b8;font-size:13px;padding:8px 0;">暂无练习记录（完成录音并 AI 评分后，可点选查看录音与报告）</div>';
             return;
         }
         
-        list.innerHTML = this.practiceHistory.slice(0, 20).map(item => {
+        let assignedLegacyId = false;
+        const activeId = this._activeHistoryId ? String(this._activeHistoryId) : '';
+        list.innerHTML = this.practiceHistory.slice(0, 20).map((item, idx) => {
+            const id = item.id || `legacy_${idx}_${String(item.time || idx).replace(/\W/g, '')}`;
+            if (!item.id) {
+                item.id = id;
+                assignedLegacyId = true;
+            }
             const dur = item.durationMs != null ? this.formatDuration(item.durationMs) : '';
             const time = item.time ? new Date(item.time).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
-            return `<div class="history-item" style="padding:8px 0;border-bottom:1px solid #e0d6c6;font-size:13px;">
-                <div style="font-weight:600;">${item.title || '未命名'}</div>
-                <div style="color:#6b655c;">${item.category || ''} · ${dur}${time ? ' · ' + time : ''}</div>
+            const scored = !!(item.scored || item.report || item.aiHtml || item.audioUrl);
+            const bandText = (item.overall != null && item.overall !== '' && !isNaN(Number(item.overall)))
+                ? `Band ${Number(item.overall).toFixed(1)}`
+                : (scored ? '已评' : '未评分');
+            const bandClass = (item.overall != null && item.overall !== '' && !isNaN(Number(item.overall)))
+                ? 'history-band'
+                : 'history-band pending';
+            const activeCls = activeId && String(id) === activeId ? ' active' : '';
+            const hint = scored ? '点击后在中间查看录音与详细报告' : '点击后在中间查看（完成评分后可看录音与报告）';
+            return `<div class="history-item${activeCls}" role="button" tabindex="0" data-history-id="${this.escapeHtml(String(id))}" title="${hint}">
+                <div class="history-title">
+                    <span>${this.escapeHtml(item.title || '未命名')}</span>
+                    <span class="${bandClass}">${this.escapeHtml(bandText)}</span>
+                </div>
+                <div class="history-time">${this.escapeHtml(item.category || '')}${dur ? ' · ' + this.escapeHtml(dur) : ''}${time ? ' · ' + this.escapeHtml(time) : ''}</div>
             </div>`;
         }).join('');
+        if (assignedLegacyId) {
+            try { this.saveToStorage(); } catch (_) {}
+        }
     }
     
     getP2MaterialsDone() {

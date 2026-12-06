@@ -105,6 +105,7 @@ gh secret set IELTS_DEPLOY_KEY < "d:\Download\雅思训练.pem"
 | 服务器文件 | `/var/www/ielts/config/ai.env` |
 | 变量 | `AI_API_KEY`、`AI_BASE_URL`、`AI_MODEL` |
 | 当前默认 | `https://api.deepseek.com` + `deepseek-v4-flash` |
+| 口语 Omni（可选） | 同文件增加 `SPEAKING_AI_API_KEY` / `SPEAKING_AI_BASE_URL` / `SPEAKING_AI_MODEL`（硅基流动 `Qwen/Qwen3-Omni-30B-A3B-Instruct`）；仅口语打分听原音，不替代 DeepSeek ASR |
 | 默认部署 | **不会**覆盖服务器上的 `config/ai.env` |
 | 首次/更换 Key | `python scripts/deploy.py --sync-ai-env` |
 

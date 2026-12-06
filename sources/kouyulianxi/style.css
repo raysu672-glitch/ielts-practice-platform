@@ -871,16 +871,62 @@ html.is-embedded .p2-main {
     border-radius: 8px;
     margin-bottom: 8px;
     font-size: 13px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.history-item:hover,
+.history-item:focus-visible {
+    border-color: #9bb5a6;
+    background: #f3f7f4;
+    outline: none;
+}
+
+.history-item.active {
+    border-color: #5a7d6a;
+    background: #e7efe9;
+    box-shadow: inset 3px 0 0 #5a7d6a;
 }
 
 .history-item .history-title {
     font-weight: 600;
     margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: flex-start;
 }
 
 .history-item .history-time {
     color: var(--text-secondary);
     font-size: 12px;
+}
+
+.history-item .history-band {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2f5d46;
+    background: #e7efe9;
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+
+.history-item .history-band.pending {
+    color: #6b655c;
+    background: #efeae0;
+    font-weight: 600;
+}
+
+.history-replay-banner {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    background: #e7efe9;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #243029;
+    line-height: 1.45;
 }
 
 /* AI 评分区域 */
