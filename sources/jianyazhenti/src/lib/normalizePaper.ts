@@ -1,5 +1,5 @@
 /** 规范化原站题干 HTML，兼容听力单选/多选与阅读判断题。 */
-export const NORMALIZE_VERSION = 4
+export const NORMALIZE_VERSION = 5
 
 function stripLayoutStyles(root: Element) {
   root.querySelectorAll('[style]').forEach((node) => {
@@ -60,7 +60,10 @@ function groupPaperSections(root: Element) {
 
     if (
       section &&
-      (node.classList.contains('st-c') || node.classList.contains('qt-a'))
+      (node.classList.contains('st-c') ||
+        node.classList.contains('qt-a') ||
+        node.classList.contains('qt-h') ||
+        node.classList.contains('qt-topic'))
     ) {
       section.appendChild(node)
       return

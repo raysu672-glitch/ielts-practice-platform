@@ -27,6 +27,45 @@ export default function PaperHost({
     if (!el) return
     el.innerHTML = normalizePaperHtml(html)
 
+    // 听力地图/过程图：点击放大，方便看清标注文字
+    el.querySelectorAll<HTMLImageElement>(
+      'img.qt-img, img.ptImg, .qt-h img, .paper-section img',
+    ).forEach((img) => {
+      if (img.closest('.answer-checkbox')) return
+      img.classList.add('paper-zoomable')
+      img.setAttribute('title', '点击放大查看')
+      if (!img.alt) img.alt = '题目配图'
+    })
+
+    const openZoom = (src: string) => {
+      const existing = document.querySelector('.paper-img-lightbox')
+      existing?.remove()
+      const overlay = document.createElement('div')
+      overlay.className = 'paper-img-lightbox'
+      overlay.innerHTML = `<button type="button" class="paper-img-lightbox-close" aria-label="关闭">×</button><img src="${src.replace(/"/g, '&quot;')}" alt="题目配图放大" />`
+      const close = () => {
+        overlay.remove()
+        document.removeEventListener('keydown', onKey)
+      }
+      const onKey = (ev: KeyboardEvent) => {
+        if (ev.key === 'Escape') close()
+      }
+      overlay.addEventListener('click', (ev) => {
+        const t = ev.target as HTMLElement
+        if (t === overlay || t.classList.contains('paper-img-lightbox-close')) close()
+      })
+      document.addEventListener('keydown', onKey)
+      document.body.appendChild(overlay)
+    }
+
+    const onImgClick = (e: Event) => {
+      const t = e.target as HTMLElement
+      if (!(t instanceof HTMLImageElement) || !t.classList.contains('paper-zoomable')) return
+      e.preventDefault()
+      openZoom(t.currentSrc || t.src)
+    }
+    el.addEventListener('click', onImgClick)
+
     const applyMultiSelect = (label: HTMLLabelElement) => {
       const start = label.dataset.qStart
       const end = label.dataset.qEnd
@@ -77,6 +116,8 @@ export default function PaperHost({
     return () => {
       el.removeEventListener('input', handler)
       el.removeEventListener('change', handler)
+      el.removeEventListener('click', onImgClick)
+      document.querySelector('.paper-img-lightbox')?.remove()
       el.innerHTML = ''
     }
   }, [html, NORMALIZE_VERSION, readOnly])
