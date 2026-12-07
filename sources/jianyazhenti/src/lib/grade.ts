@@ -28,6 +28,49 @@ function norm(value: string) {
   return value.trim().replace(/\s+/g, ' ').toLowerCase()
 }
 
+/** 阿拉伯数字 ↔ 英文数字词（IELTS 听力/阅读常见互认） */
+const NUMBER_WORD_BY_DIGIT: Record<string, string> = {
+  '0': 'zero',
+  '1': 'one',
+  '2': 'two',
+  '3': 'three',
+  '4': 'four',
+  '5': 'five',
+  '6': 'six',
+  '7': 'seven',
+  '8': 'eight',
+  '9': 'nine',
+  '10': 'ten',
+  '11': 'eleven',
+  '12': 'twelve',
+  '13': 'thirteen',
+  '14': 'fourteen',
+  '15': 'fifteen',
+  '16': 'sixteen',
+  '17': 'seventeen',
+  '18': 'eighteen',
+  '19': 'nineteen',
+  '20': 'twenty',
+  '30': 'thirty',
+  '40': 'forty',
+  '50': 'fifty',
+  '60': 'sixty',
+  '70': 'seventy',
+  '80': 'eighty',
+  '90': 'ninety',
+}
+
+const DIGIT_BY_NUMBER_WORD: Record<string, string> = Object.fromEntries(
+  Object.entries(NUMBER_WORD_BY_DIGIT).map(([digit, word]) => [word, digit]),
+)
+
+function numberForms(value: string): string[] {
+  const out = new Set<string>([value])
+  if (NUMBER_WORD_BY_DIGIT[value]) out.add(NUMBER_WORD_BY_DIGIT[value])
+  if (DIGIT_BY_NUMBER_WORD[value]) out.add(DIGIT_BY_NUMBER_WORD[value])
+  return [...out]
+}
+
 const ALIASES: Record<string, string[]> = {
   '30': ['30', 'thirty', '£30', '£ 30'],
   thirty: ['30', 'thirty'],
@@ -71,9 +114,20 @@ function matchAnswer(user: string, correct: string) {
   return candidates.some((ans) => {
     const c = norm(ans)
     if (u === c) return true
-    const uAliases = ALIASES[u] || ALIASES[c] || [u]
-    const cAliases = ALIASES[c] || ALIASES[u] || [c]
-    return uAliases.some((a) => cAliases.includes(a)) || cAliases.includes(u)
+    const uForms = new Set([
+      ...numberForms(u),
+      ...(ALIASES[u] || []),
+      ...(ALIASES[c] || []),
+    ])
+    const cForms = new Set([
+      ...numberForms(c),
+      ...(ALIASES[c] || []),
+      ...(ALIASES[u] || []),
+    ])
+    for (const a of uForms) {
+      if (cForms.has(a)) return true
+    }
+    return cForms.has(u)
   })
 }
 
