@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import ListeningAudioPlayer from '../components/ListeningAudioPlayer'
 import PaperHost from '../components/PaperHost'
 import PassageArticle from '../components/PassageArticle'
 import TextHighlightLayer from '../components/TextHighlightLayer'
@@ -596,7 +597,7 @@ export default function Exam() {
       {!isReading && src && (
         <footer className="audio-dock">
           <div className="audio-dock-label">Audio</div>
-          <audio controls preload="metadata" src={src} />
+          <ListeningAudioPlayer key={src} src={src} />
         </footer>
       )}
     </div>
