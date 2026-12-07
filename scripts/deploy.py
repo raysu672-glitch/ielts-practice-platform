@@ -473,11 +473,21 @@ def build_app_proxy_directives() -> str:
 def build_nginx_conf(*, with_https: bool) -> str:
     static_audio = build_static_audio_locations()
     app_proxy = build_app_proxy_directives()
-    # nginx 默认 client_max_body_size 为 1m。跟读整篇录音走 POST /api/p4/transcribe，
-    # 一篇 4～6 分钟的 webm 通常有 3～8MB，会在进 Python / ASR 之前被 413 拒绝。
+    # nginx 默认 client_max_body_size 为 1m。
+    # - 跟读：POST /api/p4/transcribe，4～6 分钟 webm 常 3～8MB
+    # - 口语 Omni：POST /api/speaking/omni-score，几十秒 webm 也常 >1MB
+    # 两处都必须抬高，否则进 Python 前就被 413。
     proxy = f"""{static_audio}
 
+    client_max_body_size 32m;
+
     location /api/p4/ {{
+        client_max_body_size 32m;
+        client_body_timeout 300s;
+{app_proxy}
+    }}
+
+    location /api/speaking/ {{
         client_max_body_size 32m;
         client_body_timeout 300s;
 {app_proxy}
