@@ -968,3 +968,615 @@ def register(_p):
             "轻量 tip 靠网，严肃安静学习靠书，我会搭配用。"
         ),
     )
+
+    # --- What kinds of websites do you often visit? (shishi) ---
+    _p(
+        "What kinds of websites do you often visit?",
+        "study_websites_search",
+        logic="先说常看学习网站和搜索页，再讲用来找作业例子，补工作日频率和省时感受。",
+        kitHint="学习查资料站是网站类型本身，不改成刷社交。",
+        words={
+            "正面回答": ["Study websites and search pages", "Sites for homework"],
+            "来源或举例": ["examples for assignments", "pages a teacher once shared"],
+            "频次": ["almost every weekday", "before I start homework"],
+            "感受": ["useful", "they save time"],
+        },
+        sample=(
+            "I often visit study websites and search pages. I use them to find examples when I do homework. "
+            "A teacher shared a few reliable links, and I still open those. "
+            "I do this almost every weekday before assignments. "
+            "They feel useful, and they save me a lot of time."
+        ),
+        sampleZh=(
+            "我常看学习网站和搜索页。写作业时用来找例子。"
+            "老师分享过几个靠谱链接，我现在还打开。"
+            "几乎每个工作日做作业前都会看。"
+            "很有用，也省不少时间。"
+        ),
+    )
+    _p(
+        "What kinds of websites do you often visit?",
+        "phone_xiaohongshu_wechat",
+        logic="先说常看小红书和视频网站，再讲休息时看短帖，补每天下课后和容易忘时间的感受。",
+        kitHint="生活方式网站和视频站，和学习搜索站分开。",
+        words={
+            "正面回答": ["Xiaohongshu and a few video websites", "Short posts and photos"],
+            "来源或举例": ["I look when I need a break", "shopping notes and clips"],
+            "频次": ["every day after class", "a short browse"],
+            "感受": ["interesting", "I can lose track of time"],
+        },
+        sample=(
+            "I often visit Xiaohongshu and a few video websites. I look at short posts and photos when I need a break. "
+            "Some pages are just shop ideas, and some are short clips. "
+            "I do this every day after class. "
+            "It is interesting, but I can lose track of time."
+        ),
+        sampleZh=(
+            "我常看小红书和一些视频网站。想休息时就看短帖和图片。"
+            "有的是购物笔记，有的是短视频。"
+            "每天下课后都会看。"
+            "挺有意思，但容易忘记时间。"
+        ),
+    )
+
+    # --- Are there any changes to the websites you often visit? (shishi) ---
+    _p(
+        "Are there any changes to the websites you often visit?",
+        "study_websites_search",
+        logic="先答有变化，学习网站从长文变成有短视频和更好的搜索，再补每学期写作业时注意到，最后说更有用但仍要看来源。",
+        kitHint="变化落在常看的学习网站，不讲十年前论坛。",
+        words={
+            "正面回答": ["Yes, there are some changes", "Study websites look different now"],
+            "来源或举例": ["short videos plus a clearer search", "not only long text"],
+            "频次": ["every term when I do homework", "I notice it each time I search"],
+            "感受": ["more useful", "I still check the source"],
+        },
+        sample=(
+            "Yes, there are some changes. The study websites I use now have short videos and a clearer search, not only long text. "
+            "Finding one example used to take much longer. "
+            "I notice this every term when I do homework. "
+            "They feel more useful, but I still check where the information comes from."
+        ),
+        sampleZh=(
+            "有一些变化。我现在用的学习网站有短视频，搜索也更清楚，不只是长文章。"
+            "以前找一个例子要久得多。"
+            "每学期写作业时都能感觉到。"
+            "更有用了，但我还是会看来源。"
+        ),
+    )
+    _p(
+        "Are there any changes to the websites you often visit?",
+        "phone_xiaohongshu_wechat",
+        logic="先答有变化，小红书从图片变成更多短视频和购物链接，再补几乎每天看到，最后说好玩但广告更多。",
+        kitHint="社交种草站的变化，和学习网站的搜索变化不同。",
+        words={
+            "正面回答": ["Yes", "The sites I visit have changed"],
+            "来源或举例": ["Xiaohongshu was mostly photos", "now more short videos and shop links"],
+            "频次": ["almost every day", "each time I open the app"],
+            "感受": ["fun", "more ads than before"],
+        },
+        sample=(
+            "Yes. The websites I visit, like Xiaohongshu, used to be mostly photos, and now they have more short videos and shop links. "
+            "A post can send me to a product page in one tap. "
+            "I see this change almost every day. "
+            "It is fun, but there are more ads than before."
+        ),
+        sampleZh=(
+            "有。我常看的网站，比如小红书，以前主要是图片，现在短视频和购物链接更多。"
+            "一条帖子点一下就能进商品页。"
+            "几乎每天都能看到这个变化。"
+            "挺好玩，但广告比以前多。"
+        ),
+    )
+
+    # --- What kinds of websites are popular in your country? (shishi) ---
+    _p(
+        "What kinds of websites are popular in your country?",
+        "study_websites_search",
+        logic="先说学生里学习和搜索网站很流行，再讲用来查知识和网课，补工作日同学都在打开，最后说对学业实用。",
+        kitHint="流行网站从学生查资料的角度说，不改成短视频排行。",
+        words={
+            "正面回答": ["Study sites and search websites", "Very popular with students"],
+            "来源或举例": ["people look up facts and online courses", "classmates use the same pages"],
+            "频次": ["every weekday", "before homework and exams"],
+            "感受": ["practical for schoolwork", "easy to share a link"],
+        },
+        sample=(
+            "In my country, study sites and search websites are very popular with students. "
+            "People use them to look up facts and online courses. "
+            "I see my classmates open them every weekday. "
+            "They feel practical for schoolwork."
+        ),
+        sampleZh=(
+            "在我的国家，学习网站和搜索网站在学生里很流行。"
+            "大家用来查知识和上网课。"
+            "工作日我都能看到同学打开它们。"
+            "对学业很实用。"
+        ),
+    )
+    _p(
+        "What kinds of websites are popular in your country?",
+        "phone_xiaohongshu_wechat",
+        logic="先说短视频和社交网站流行，举抖音和小红书，再讲每天用手机看，最后说好玩但容易耗时间。",
+        kitHint="全国流行的是社交和短视频站，和学习搜索站对照。",
+        words={
+            "正面回答": ["Short-video sites and social websites", "Douyin and Xiaohongshu"],
+            "来源或举例": ["people shop or kill a few minutes", "everyone has them on the phone"],
+            "频次": ["every day", "on the way to school and at night"],
+            "感受": ["fun", "easy to spend too long"],
+        },
+        sample=(
+            "In my country, short-video sites and social websites like Douyin and Xiaohongshu are popular. "
+            "Many people open them on the phone to shop or to kill a few minutes. "
+            "I notice this every day, on the way to class and at night. "
+            "They are fun, but it is easy to spend too long on them."
+        ),
+        sampleZh=(
+            "在我的国家，抖音、小红书这类短视频和社交网站很流行。"
+            "很多人用手机打开，要么购物，要么打发几分钟。"
+            "上学路上和晚上我每天都能看到。"
+            "挺好玩，但也很容易看太久。"
+        ),
+    )
+
+    # --- websites or books: handwritten kit; study pack already exists ---
+    _p(
+        "Do you prefer getting information from websites or books?",
+        "handwritten_notes_paper",
+        logic="先选纸质书和手写笔记，再说网站搜索快但容易忘，补工作日课后记要点，最后说考前更清楚。",
+        kitHint="手写笔记支持书本一侧，不把回答写成只夸搜索网站。",
+        words={
+            "正面回答": ["Books and my paper notes", "Websites only for a quick look"],
+            "选项1的特点与作用": ["websites are fast to search", "pages move around and I forget them"],
+            "选项2的特点与作用": ["a notebook keeps the key points", "books stay on one topic"],
+            "个人感受": ["clearer before an exam", "I remember more when I write"],
+        },
+        sample=(
+            "I prefer books and my own paper notes when I need to remember information. "
+            "Websites are fast if I only want a quick search, but the pages move around and I forget them. "
+            "I write the key points in a notebook after class on most weekdays. "
+            "Personally, notes and books feel clearer before an exam."
+        ),
+        sampleZh=(
+            "需要记住信息时，我更喜欢书和自己的纸质笔记。"
+            "网站搜索很快，但页面跳来跳去，我容易忘。"
+            "大多数工作日下课后，我会把要点写进笔记本。"
+            "考前还是笔记和书更清楚。"
+        ),
+    )
+
+    # --- Have you ever posted anything on social media? (shishi) ---
+    _p(
+        "Have you ever posted anything on social media?",
+        "phone_xiaohongshu_wechat",
+        logic="先答发过几次，再讲小红书短笔记和微信群，补一个月几次和不想太高调的感受。",
+        kitHint="微信和小红书是发过内容的具体平台，先扣有没有发过。",
+        words={
+            "正面回答": ["Yes, a few times", "I have posted on social media"],
+            "来源或举例": ["a short note or photo on Xiaohongshu", "updates in WeChat class groups"],
+            "频次": ["a few times a month", "not every day"],
+            "感受": ["OK to share", "I do not want too much attention"],
+        },
+        sample=(
+            "Yes, I have posted a few things on social media. "
+            "I put a short note or a photo on Xiaohongshu, and I send updates in WeChat class groups. "
+            "I only do this a few times a month, not every day. "
+            "It feels OK to share, but I do not want too much attention."
+        ),
+        sampleZh=(
+            "发过几次。我会在小红书发一条短笔记或一张照片，也在微信班级群里说一声。"
+            "这些都算在社交媒体上发过。"
+            "一个月几次，不是每天。"
+            "分享一下还行，但不想太引人注意。"
+        ),
+    )
+    _p(
+        "Have you ever posted anything on social media?",
+        "douyin_scroll_habit",
+        logic="先答发过但很少，再讲只发过一条搞笑短视频、平时只看，补一年一两次和害羞的感受。",
+        kitHint="抖音是看多发少，和微信群经常发言不同。",
+        words={
+            "正面回答": ["Yes, but not often", "I posted once and mostly watch"],
+            "来源或举例": ["one short funny clip on Douyin", "I scroll more than I post"],
+            "频次": ["once or twice a year", "most days I only watch"],
+            "感受": ["a bit shy", "watching is easier"],
+        },
+        sample=(
+            "Yes, but not often. I once posted a short funny clip on Douyin, and most days I only watch. "
+            "Making a post takes more courage than scrolling. "
+            "I post maybe once or twice a year. "
+            "I feel a bit shy, so I scroll much more than I post."
+        ),
+        sampleZh=(
+            "发过，但很少。我在抖音发过一条短搞笑视频，大多数时候只是看。"
+            "发一条比刷一条更需要勇气。"
+            "一年大概一两次。"
+            "有点害羞，所以看的远远多过发的。"
+        ),
+    )
+
+    # --- When did you start using social media? (shishi) ---
+    _p(
+        "When did you start using social media?",
+        "phone_xiaohongshu_wechat",
+        logic="先说大学第一周开始，因为课程微信群，再讲从此每天用，最后说对通知有用但聊天很忙。",
+        kitHint="起点是微信课程群，不是抖音。",
+        words={
+            "正面回答": ["In the first week of university", "That is when I started"],
+            "来源或举例": ["every class made a WeChat group", "I had to see the notices"],
+            "频次": ["every day since then", "morning and evening"],
+            "感受": ["useful for class news", "the chats can feel busy"],
+        },
+        sample=(
+            "I started using social media in the first week of university. "
+            "Every class made a WeChat group, so I had to join to see the notices. "
+            "I have used it every day since then. "
+            "It is useful for class news, but the chats can feel busy."
+        ),
+        sampleZh=(
+            "我是大学第一周开始用社交媒体的。"
+            "每门课都建了微信群，我得进去看通知。"
+            "从那以后每天都用。"
+            "看课程消息很有用，但聊天也让人觉得忙。"
+        ),
+    )
+    _p(
+        "When did you start using social media?",
+        "douyin_scroll_habit",
+        logic="先说高中开始，朋友给看抖音，再讲晚饭后看短视频直到现在，最后说好玩但容易丢一小时。",
+        kitHint="起点是高中刷抖音，和大学微信群不同。",
+        words={
+            "正面回答": ["In high school", "My friends got me started"],
+            "来源或举例": ["they showed me Douyin", "short videos after dinner"],
+            "频次": ["most evenings since then", "a habit from that year"],
+            "感受": ["fun", "I can lose an hour"],
+        },
+        sample=(
+            "I started in high school. My friends showed me Douyin, and I began to watch short videos after dinner. "
+            "That was my first real social media habit. "
+            "I have used it most evenings since that time. "
+            "It is fun, but I can lose an hour without noticing."
+        ),
+        sampleZh=(
+            "我高中就开始了。朋友给我看抖音，我晚饭后开始看短视频。"
+            "那是我第一个真正的社交媒体习惯。"
+            "从那时起大多数晚上都在用。"
+            "挺好玩，但不知不觉就能过去一小时。"
+        ),
+    )
+
+    # --- Do your friends use social media? (shishi) ---
+    _p(
+        "Do your friends use social media?",
+        "phone_xiaohongshu_wechat",
+        logic="先答几乎都用，再讲微信聊天和小红书分享，补从早到晚都能看到消息，最后说联系方便但群很吵。",
+        kitHint="朋友用的是微信和小红书，用来保持联系。",
+        words={
+            "正面回答": ["Yes, almost all of them", "My friends are on social media"],
+            "来源或举例": ["WeChat chats", "posts on Xiaohongshu"],
+            "频次": ["every day", "from morning to night"],
+            "感受": ["we stay in touch", "group chats can be noisy"],
+        },
+        sample=(
+            "Yes, almost all of my friends use social media. They chat on WeChat and share posts on Xiaohongshu every day. "
+            "If I do not open the apps, I miss plans. "
+            "I see their messages from morning to night. "
+            "It helps us stay in touch, though the group chats can be noisy."
+        ),
+        sampleZh=(
+            "几乎所有朋友都用。他们每天在微信聊天，也在小红书发帖。"
+            "我不打开应用，就会错过约定。"
+            "从早到晚都能看到消息。"
+            "方便联系，只是群聊有时很吵。"
+        ),
+    )
+    _p(
+        "Do your friends use social media?",
+        "douyin_scroll_habit",
+        logic="先答会用，再讲晚上刷抖音并发搞笑片段，补几乎每晚，最后说能一起笑但有人熬夜。",
+        kitHint="朋友的用法是刷抖音，不是班级微信通知。",
+        words={
+            "正面回答": ["Yes, they do", "Most of my friends scroll Douyin"],
+            "来源或举例": ["funny clips in the evening", "they send videos to me"],
+            "频次": ["almost every night", "after dinner"],
+            "感受": ["we laugh together", "some stay up too late"],
+        },
+        sample=(
+            "Yes, they do. Most of my friends scroll Douyin in the evening and send me funny clips. "
+            "That is how we share a joke without meeting. "
+            "They do this almost every night. "
+            "It is a way for us to laugh together, but some of them stay up too late."
+        ),
+        sampleZh=(
+            "会用。大多数朋友晚上刷抖音，还把搞笑片段发给我。"
+            "不见面也能一起笑一下。"
+            "几乎每天晚上都这样。"
+            "是一起笑的方式，但有的人会熬太晚。"
+        ),
+    )
+
+    # ---- Advertisements ----
+    _p(
+        "Do you often see advertisements when you are on your phone or computer?",
+        "subway_screen_ads",
+        logic="先答经常看到，再举地铁屏幕和手机上的广告，补每个工作日通勤频率与有点看烦的感受。",
+        kitHint="地铁屏是出门就看见的广告，手机电脑是题干后半句，都要扣到「看广告」。",
+        words={
+            "正面回答": ["Yes, quite often", "Before I open my phone", "Screens and phone"],
+            "来源或举例": ["subway screens", "ads on the ride", "more on my phone"],
+            "频次": ["every weekday commute", "the whole ride", "then on the phone"],
+            "感受": ["some are OK", "many make me tired", "hard to miss"],
+        },
+        sample=(
+            "Yes, I often see advertisements, even before I open my phone or computer. "
+            "On the subway the screens show ads for the whole ride, and then my phone has more. "
+            "I notice them every weekday on the commute. "
+            "Some are OK, but many make me a bit tired of looking."
+        ),
+        sampleZh=(
+            "经常看到。我还没打开手机或电脑，广告就已经在眼前了。"
+            "地铁上一整段路屏幕都在放广告，之后手机上还有。"
+            "每个工作日通勤我都会注意到。"
+            "有的还行，很多看多了就有点累。"
+        ),
+    )
+    _p(
+        "Do you often see advertisements when you are on your phone or computer?",
+        "phone_xiaohongshu_wechat",
+        logic="先答用手机时几乎每次都有，再举小红书、短视频和微信里的广告，补每天下课频率与有的有用、多数难忽略的感受。",
+        kitHint="App 是看见广告的地方，不要答成最常用哪个社交软件。",
+        words={
+            "正面回答": ["Yes, almost every time", "On my phone", "Sometimes on the computer"],
+            "来源或举例": ["Xiaohongshu posts", "short videos", "WeChat ads"],
+            "频次": ["every day after class", "between posts", "on the computer too"],
+            "感受": ["a few are useful", "hard to ignore", "a bit annoying"],
+        },
+        sample=(
+            "Yes, I often see advertisements when I am on my phone. "
+            "Xiaohongshu and short videos put ads between posts, and WeChat has some too. "
+            "I see them every day after class, and sometimes on my computer as well. "
+            "A few are useful, but most are just hard to ignore."
+        ),
+        sampleZh=(
+            "是的，我用手机时经常看到广告。"
+            "小红书和短视频会在内容中间插广告，微信里也有一些。"
+            "每天下课后都会看到，电脑上有时也有。"
+            "少数有用，大多数只是很难不看。"
+        ),
+    )
+    _p(
+        "Is there an advertisement that made an impression on you when you were a child?",
+        "subway_screen_ads",
+        logic="先答有，再举小时候地铁上零食广告和洗脑歌，补坐车常看到的频率与现在还觉得有意思的感受。",
+        kitHint="童年印象广告用地铁屏，不要改成现在刷手机。",
+        words={
+            "正面回答": ["Yes, one snack ad", "It made an impression", "When I was a child"],
+            "来源或举例": ["subway screen", "a simple song", "a bright picture"],
+            "频次": ["a lot on family trips", "we were on that line often", "as a child"],
+            "感受": ["could not forget the tune", "still interesting", "fun then"],
+        },
+        sample=(
+            "Yes. When I was a child, an advertisement made an impression on me, and we were on the subway a lot. "
+            "It was a bright snack ad on the screen, with a simple song I could not forget. "
+            "I saw it many times when my family took the train. "
+            "The tune still feels interesting to me."
+        ),
+        sampleZh=(
+            "有。我小时候有一条广告让我印象很深，那时我们经常坐地铁。"
+            "屏幕上是一条很亮的零食广告，歌很简单，我忘不掉。"
+            "家里人坐车时我看到很多次。"
+            "那段调子我现在还觉得有意思。"
+        ),
+    )
+    _p(
+        "Is there an advertisement that made an impression on you when you were a child?",
+        "phone_xiaohongshu_wechat",
+        logic="先答有一条童年电视糖果广告，当时没有手机，再轻提现在短视频里偶尔出现类似片段，补每晚看到与仍觉得有意思。",
+        kitHint="主线是童年电视广告；手机只说明现在偶尔又看见，禁止答成小时候刷小红书。",
+        words={
+            "正面回答": ["Yes, a candy ad", "Not from a phone", "It made an impression"],
+            "来源或举例": ["TV song", "we were kids at home", "a similar clip on my phone now"],
+            "频次": ["most evenings then", "as a child", "now only sometimes"],
+            "感受": ["the old ad is interesting", "the song stayed", "simple and clear"],
+        },
+        sample=(
+            "Yes. When I was a child, one advertisement made an impression on me, and we were watching TV, not using a phone. "
+            "It was a candy ad with a short song, and I heard it most evenings. "
+            "Now a similar clip sometimes shows up on my phone. "
+            "I still find that old ad interesting."
+        ),
+        sampleZh=(
+            "有。我小时候有一条广告印象很深，那时我们是在看电视，不是在用手机。"
+            "是一条糖果广告，歌很短，大多数晚上都能听到。"
+            "现在手机上偶尔会出现类似的小片段。"
+            "那条旧广告我仍然觉得有意思。"
+        ),
+    )
+    _p(
+        "Do you see a lot of advertising on trains or other transport?",
+        "subway_screen_ads",
+        logic="先答火车上很多，再写车厢屏幕不停播食物和 App 广告，补每个工作日地铁及其他交通的频率与吵的感受。",
+        kitHint="地铁屏直接回答交通工具上的广告，不要转去讲手机 App。",
+        words={
+            "正面回答": ["Yes, a lot", "On trains", "Screens stay on"],
+            "来源或举例": ["carriage screens", "food ads", "app ads"],
+            "频次": ["every weekday", "on the subway", "on other transport too"],
+            "感受": ["some information is useful", "most feels noisy", "hard to avoid"],
+        },
+        sample=(
+            "Yes, I see a lot of advertising on trains. "
+            "The screens in the carriage stay on, with food ads and app ads one after another. "
+            "I notice them every weekday on the subway, and on other transport too. "
+            "Some information is useful, but most of it feels noisy."
+        ),
+        sampleZh=(
+            "是的，我在火车上看到很多广告。"
+            "车厢屏幕一直亮着，食物广告和 App 广告一条接一条。"
+            "每个工作日坐地铁都会注意到，其他交通工具上也有。"
+            "有的信息有用，但大多数只觉得吵。"
+        ),
+    )
+    _p(
+        "Do you see a lot of advertising on trains or other transport?",
+        "phone_xiaohongshu_wechat",
+        logic="先答车上很多，低头看手机时短视频和小红书还有更多，补大多数行程的频率与难躲开、有点烦的感受。",
+        kitHint="手机广告是坐车时的第二层，题干仍是交通工具上广告多不多。",
+        words={
+            "正面回答": ["Yes, a lot", "On the train and on my phone", "Hard to avoid"],
+            "来源或举例": ["short videos", "Xiaohongshu ads", "while I ride"],
+            "频次": ["most trips", "other transport too", "almost every ride"],
+            "感受": ["a bit annoyed", "a clear offer is OK", "tiring"],
+        },
+        sample=(
+            "Yes, there is a lot of advertising on trains and other transport. "
+            "Even if I look at my phone, short videos and Xiaohongshu show more ads while I ride. "
+            "I see this on most trips. "
+            "It is hard to avoid, and I feel a bit annoyed, though a clear offer is OK."
+        ),
+        sampleZh=(
+            "是的，火车和其他交通工具上广告很多。"
+            "就算我低头看手机，短视频和小红书在车上还会再推广告。"
+            "大多数行程都是这样。"
+            "很难躲开，我有点烦，不过清楚的优惠还行。"
+        ),
+    )
+    _p(
+        "Have you ever bought something because of an advertisement?",
+        "phone_xiaohongshu_wechat",
+        logic="先答买过，再举小红书上零食视频看起来清楚就下单，补一年几次与有时并不真需要的感受。",
+        kitHint="小红书是看到广告后下单的例子，先回答买过没有。",
+        words={
+            "正面回答": ["Yes, I have", "A snack from an ad", "Not a big habit"],
+            "来源或举例": ["Xiaohongshu video", "looked clear", "ordered on my phone"],
+            "频次": ["a few times a year", "not every week", "once in a while"],
+            "感受": ["sometimes useful", "sometimes I didn't need it", "OK"],
+        },
+        sample=(
+            "Yes, I have bought something because of an advertisement. "
+            "I saw a snack on Xiaohongshu, the video looked clear, and I ordered it on my phone. "
+            "That happens a few times a year, not every week. "
+            "Sometimes it is useful, and sometimes I feel I did not really need it."
+        ),
+        sampleZh=(
+            "买过。我因为广告买过东西。"
+            "我在小红书看到一种零食，视频讲得很清楚，就在手机上下单了。"
+            "一年几次，不是每周都买。"
+            "有时有用，有时又觉得其实不太需要。"
+        ),
+    )
+    _p(
+        "Have you ever bought something because of an advertisement?",
+        "subway_screen_ads",
+        logic="先答买过地铁屏幕上的饮料，再写广告洗脑后在站里商店试，补每天都看到但只是有时买与味道还行的感受。",
+        kitHint="地铁屏广告导致一次小购买，不要展开通勤故事。",
+        words={
+            "正面回答": ["Yes", "A drink from a screen ad", "I tried it"],
+            "来源或举例": ["subway screen", "catchy ad", "station shop"],
+            "频次": ["I see ads every commute", "I only buy sometimes", "not every time"],
+            "感受": ["it was OK", "not amazing", "a small buy"],
+        },
+        sample=(
+            "Yes, I bought something because of an advertisement on the subway. "
+            "A catchy drink ad on the screen made me try it at the station shop. "
+            "I see those ads every commute, but I only buy sometimes. "
+            "The drink was OK, not amazing."
+        ),
+        sampleZh=(
+            "买过。我因为地铁上的广告买过东西。"
+            "屏幕上一条很抓耳的饮料广告，让我在车站商店试了一下。"
+            "那些广告每次通勤都看得到，但我只是有时才买。"
+            "饮料还行，谈不上多好。"
+        ),
+    )
+    _p(
+        "Do you like advertisements?",
+        "subway_screen_ads",
+        logic="先答不太喜欢，原因是地铁屏幕太亮又重复，补每个工作日都看到与吵、但清楚有用的还行。",
+        kitHint="不喜欢的对象是广告；地铁屏是每天碰到的那种。",
+        words={
+            "正面回答": ["Not really", "I don't like most ads", "Too much repeat"],
+            "原因或时间": ["bright train screens", "same lines again", "on the way to school"],
+            "频次": ["every weekday", "the whole ride", "hard to miss"],
+            "感受": ["noisy", "a clear useful ad is OK", "tiring"],
+        },
+        sample=(
+            "Not really. I don't like most advertisements, because the screens on the train are too bright and repeat the same lines. "
+            "I see them every weekday on the way to school. "
+            "I feel they are noisy, though a clear and useful ad is OK."
+        ),
+        sampleZh=(
+            "不太喜欢。大多数广告我不喜欢，因为车上的屏幕太亮，还重复同样的话。"
+            "每个上学日的路上我都会看到。"
+            "我觉得很吵，不过清楚、有用的广告还行。"
+        ),
+    )
+    _p(
+        "Do you like advertisements?",
+        "phone_xiaohongshu_wechat",
+        logic="先答看情况，突然插入的不喜欢、展示真东西的短帖可以，补每天在手机上看到与有用就行、吵的让人累。",
+        kitHint="喜好按广告类型分，小红书和短视频是例子，不是社交软件盘点。",
+        words={
+            "正面回答": ["It depends", "Not sudden ads", "Real-product posts are OK"],
+            "原因或时间": ["short videos cut in", "Xiaohongshu can show the thing", "on my phone"],
+            "频次": ["every day", "both kinds", "after class"],
+            "感受": ["useful ones are fine", "loud ones make me tired", "mixed"],
+        },
+        sample=(
+            "It depends. I don't like sudden advertisements in short videos, but a short Xiaohongshu post that shows a real product can be interesting. "
+            "I see both kinds every day on my phone. "
+            "Useful ones feel fine, and the loud ones just make me tired."
+        ),
+        sampleZh=(
+            "看情况。短视频里突然插进来的广告我不喜欢，但小红书上展示真东西的短帖可以挺有意思。"
+            "这两种我每天在手机上都会看到。"
+            "有用的还行，吵的那种只让我觉得累。"
+        ),
+    )
+    _p(
+        "What kind of advertising do you like?",
+        "subway_screen_ads",
+        logic="先答喜欢简单清楚的，再举地铁屏幕只标价格和是什么，补一周几次通勤与有用、不打扰的感受。",
+        kitHint="喜欢的广告类型=信息清楚；地铁屏是见到这种的地方。",
+        words={
+            "正面回答": ["Simple and clear", "Short ads", "Price and what it is"],
+            "原因或时间": ["better than a loud song", "on the train", "easy to read"],
+            "频次": ["a few times a week", "on my commute", "not all day"],
+            "感受": ["useful", "doesn't bother me", "OK"],
+        },
+        sample=(
+            "I like simple advertising that is clear and short. "
+            "A screen on the train that just shows the price and what the thing is feels better than a loud song. "
+            "I notice that kind a few times a week on my commute. "
+            "It feels useful, and it doesn't bother me."
+        ),
+        sampleZh=(
+            "我喜欢简单、清楚、短的广告。"
+            "车上屏幕只标价格和这是什么，比一首很吵的歌好。"
+            "通勤时一周能注意到几次这种。"
+            "觉得有用，也不会烦我。"
+        ),
+    )
+    _p(
+        "What kind of advertising do you like?",
+        "phone_xiaohongshu_wechat",
+        logic="先答喜欢教你怎么用的短广告，不喜欢只喊口号，再举小红书实拍，补下课后常看到与更诚实的感受。",
+        kitHint="喜欢的是「怎么用」的短帖，小红书是载体，不是在答常用 App。",
+        words={
+            "正面回答": ["Ads that show how to use it", "Real photos", "Not just a slogan"],
+            "原因或时间": ["Xiaohongshu posts", "I can see the product", "after class"],
+            "频次": ["quite often", "on my phone", "most days"],
+            "感受": ["more interesting", "more honest", "useful"],
+        },
+        sample=(
+            "I like short advertising that shows how to use something, like a Xiaohongshu post with real photos. "
+            "I don't like ads that only shout a slogan. "
+            "I see the better kind quite often after class. "
+            "They feel more interesting and more honest."
+        ),
+        sampleZh=(
+            "我喜欢那种短广告，会告诉你东西怎么用，比如小红书上有实拍的帖子。"
+            "只喊口号的广告我不喜欢。"
+            "更好的那种，下课后挺常看到。"
+            "我觉得更有意思，也更真实。"
+        ),
+    )

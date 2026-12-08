@@ -748,3 +748,521 @@ def register(_p):
             "学完更愿意出去走，尽管城市依然很忙。"
         ),
     )
+
+    # --- group D: The city you live in ---
+    _p(
+        "What city do you live in?",
+        "subway_bus_commute",
+        logic="先报城市名，再举地铁通勤，补工作日频率与方便的感受。",
+        kitHint="城市题先报地名；地铁只说明在这座城里怎么出行。",
+        words={
+            "正面回答": ["Nanjing", "I live in Nanjing", "This city"],
+            "来源或举例": ["by subway", "station a short walk away", "get around"],
+            "频次": ["most weekdays", "rush hour"],
+            "感受": ["practical", "convenient", "works for me"],
+        },
+        sample=(
+            "I live in Nanjing. "
+            "I get around by subway, and the station is a short walk from my place. "
+            "I take it most weekdays in the rush hour. "
+            "The city feels practical, and the commute is convenient."
+        ),
+        sampleZh=(
+            "我住在南京。"
+            "平时坐地铁，车站离住处走一小段就到。"
+            "多数工作日的高峰期都会坐。"
+            "这座城市挺实用，通勤也方便。"
+        ),
+    )
+    _p(
+        "What city do you live in?",
+        "nearby_park_walk",
+        logic="先报南京，再举宿舍附近公园，补傍晚散步频率与放松的感受。",
+        kitHint="公园是喜欢这座城市的生活细节，不能代替城市名。",
+        words={
+            "正面回答": ["Nanjing", "I live here", "This city"],
+            "来源或举例": ["a park near my dorm", "ten minutes away", "a short walk"],
+            "频次": ["most evenings", "after study"],
+            "感受": ["relax", "I like the city", "calm enough"],
+        },
+        sample=(
+            "I live in Nanjing. "
+            "There is a park about ten minutes from my dorm, and I walk there when I need a break. "
+            "I go most evenings after study. "
+            "I like the city because those walks help me relax."
+        ),
+        sampleZh=(
+            "我住在南京。"
+            "宿舍大概十分钟有个公园，想歇一下就去走走。"
+            "多数晚上学完都会去。"
+            "我喜欢这座城市，因为散步能让我放松。"
+        ),
+    )
+    _p(
+        "How long have you lived in this city?",
+        "subway_bus_commute",
+        logic="先答大约三年，再举为上学开始坐地铁，补从第一学期起的工作日与习惯了的感受。",
+        kitHint="时长用通勤习惯佐证，先答住了多久。",
+        words={
+            "正面回答": ["About three years", "Since university", "Not my whole life"],
+            "来源或举例": ["moved for university", "subway to class", "this city"],
+            "频次": ["most weekday mornings", "since the first term"],
+            "感受": ["used to it", "still convenient", "familiar"],
+        },
+        sample=(
+            "About three years. "
+            "I moved to this city for university and started taking the subway to class. "
+            "I have done that on most weekday mornings since the first term. "
+            "I'm used to it, and the trip still feels convenient."
+        ),
+        sampleZh=(
+            "大概三年。"
+            "我为上大学搬来这座城市，就开始坐地铁去上课。"
+            "从第一学期起，多数工作日早上都这样。"
+            "习惯了，这趟路还是觉得方便。"
+        ),
+    )
+    _p(
+        "How long have you lived in this city?",
+        "nearby_park_walk",
+        logic="先答大约三年，再举刚来时发现公园并一直散步，补晴天晚上的频率与熟悉感。",
+        kitHint="公园散步用来证明住得不算短，主答仍是年限。",
+        words={
+            "正面回答": ["For about three years", "Since I started university", "In this city"],
+            "来源或举例": ["a park near my dorm", "found it in the first month", "evening walks"],
+            "频次": ["most fine evenings", "the whole time"],
+            "感受": ["familiar", "helps me unwind", "still like it"],
+        },
+        sample=(
+            "For about three years, since I started university in this city. "
+            "In the first month I found a park near my dorm, and I still walk there. "
+            "I go on most fine evenings. "
+            "The city feels familiar now, and the walks help me unwind."
+        ),
+        sampleZh=(
+            "大概三年，从上大学来到这座城市开始。"
+            "第一个月我就发现宿舍附近有公园，现在还去走。"
+            "多数晴朗的晚上都会去。"
+            "城市已经很熟悉，散步也能让我放松。"
+        ),
+    )
+    _p(
+        "Are there big changes in this city?",
+        "subway_bus_commute",
+        logic="先答有明显变化，再举新地铁线让路程变短，补每个工作日都能感到与仍拥挤的感受。",
+        kitHint="变化落在地铁，不讲广告屏。",
+        words={
+            "正面回答": ["Yes", "Some big changes", "Transport changed"],
+            "来源或举例": ["new subway lines", "shorter trip", "across the city"],
+            "频次": ["every weekday morning"],
+            "感受": ["more convenient", "still crowded", "rush hour remains"],
+        },
+        sample=(
+            "Yes, there are some big changes. "
+            "New subway lines opened, so my trip across the city is shorter than when I arrived. "
+            "I notice that every weekday morning. "
+            "It feels more convenient, though the rush hour is still crowded."
+        ),
+        sampleZh=(
+            "有，变化还不小。"
+            "新开了地铁线，我横穿城市的路程比刚来时短。"
+            "每个工作日早上都能感觉到。"
+            "更方便了，不过早高峰还是挤。"
+        ),
+    )
+    _p(
+        "Are there big changes in this city?",
+        "subway_screen_ads",
+        logic="先答有变化，再举车厢广告屏变多变亮，补每天通勤都看到与有时烦的感受。",
+        kitHint="城市变化用地铁广告屏，不改成通勤专题。",
+        words={
+            "正面回答": ["Yes", "Especially on the subway", "Screens changed"],
+            "来源或举例": ["carriage ads", "brighter screens", "on the way to class"],
+            "频次": ["every weekday"],
+            "感受": ["some are useful", "many bother me", "hard to ignore"],
+        },
+        sample=(
+            "Yes, especially on the subway. "
+            "The screens in the carriages show ads all the time now, and they were much quieter a few years ago. "
+            "I see them every weekday on my way to class. "
+            "Some ads are useful, but many of them bother me."
+        ),
+        sampleZh=(
+            "有，尤其在地铁上。"
+            "车厢屏幕现在一直放广告，几年前安静得多。"
+            "每个工作日去上课都能看到。"
+            "有的广告有用，但很多让我觉得烦。"
+        ),
+    )
+    _p(
+        "Is this city your permanent residence?",
+        "subway_bus_commute",
+        logic="先答不是永久居住，再说明只是上学坐地铁，补学期内工作日与以后可能离开的感受。",
+        kitHint="先扣 permanent；地铁只说明目前为什么住在这儿。",
+        words={
+            "正面回答": ["Not really", "Not permanent", "Only for university"],
+            "来源或举例": ["live here for university", "subway to class", "this city"],
+            "频次": ["most weekdays", "while I'm a student"],
+            "感受": ["convenient for now", "may leave later", "not my home city"],
+        },
+        sample=(
+            "Not really. This city is where I live for university, not my permanent home. "
+            "I take the subway to class most weekdays, and I'll stay while I'm a student. "
+            "It feels convenient for now, but I may leave later."
+        ),
+        sampleZh=(
+            "不算。这座城市是我上大学住的地方，不是永久的家。"
+            "多数工作日我坐地铁去上课，学生期间会留下。"
+            "现在觉得方便，但以后可能会离开。"
+        ),
+    )
+    _p(
+        "Is this city your permanent residence?",
+        "nearby_park_walk",
+        logic="先答还不确定，再举喜欢附近公园，补学期傍晚散步与未必长期留下的感受。",
+        kitHint="公园说明住得舒服，但不能把答案说成已经定居。",
+        words={
+            "正面回答": ["I'm not sure", "Not sure it's permanent", "I live here as a student"],
+            "来源或举例": ["a park near my dorm", "this city", "evening walks"],
+            "频次": ["most evenings", "during term"],
+            "感受": ["comfortable", "not for good", "I may move"],
+        },
+        sample=(
+            "I'm not sure. I live in this city as a student, and I like the park near my dorm. "
+            "I walk there most evenings during term. "
+            "It feels comfortable, but I don't know if it will be my permanent home."
+        ),
+        sampleZh=(
+            "还不确定。我以学生身份住在这座城市，也喜欢宿舍附近的公园。"
+            "学期里多数晚上会去走走。"
+            "住着舒服，但不知道会不会成为永久的家。"
+        ),
+    )
+    _p(
+        "Are there people of different ages living in this city?",
+        "subway_bus_commute",
+        logic="先答有，再举地铁上不同年龄的人，补工作日早晨与城市因此显得正常的感受。",
+        kitHint="年龄差异落在地铁乘客，先回答有没有各年龄的人。",
+        words={
+            "正面回答": ["Yes", "Many ages", "A real mix"],
+            "来源或举例": ["children", "students and office workers", "older people on the subway"],
+            "频次": ["most weekday mornings"],
+            "感受": ["busy", "normal", "the city feels mixed"],
+        },
+        sample=(
+            "Yes. On the subway I see children, students, office workers and older people. "
+            "That mix is there most weekday mornings. "
+            "The city feels busy, but it also feels normal to live with so many ages."
+        ),
+        sampleZh=(
+            "有。地铁上能看到小孩、学生、上班的人和老年人。"
+            "多数工作日早上都是这样。"
+            "城市很忙，但各年龄的人住在一起也很正常。"
+        ),
+    )
+    _p(
+        "Are there people of different ages living in this city?",
+        "nearby_park_walk",
+        logic="先答有，再举公园里小孩、学生和老人，补傍晚频率与城市不只属于年轻人的感受。",
+        kitHint="公园是观察不同年龄的场景，主答仍是这座城市的居民。",
+        words={
+            "正面回答": ["Yes, there are", "Different ages", "Not only young people"],
+            "来源或举例": ["kids playing", "students walking", "older people in the park"],
+            "频次": ["most evenings"],
+            "感受": ["lively", "I like the mix", "the city feels open"],
+        },
+        sample=(
+            "Yes, there are. In a park in this city I see kids playing, students walking, and older people sitting. "
+            "I go there most evenings. "
+            "It feels lively, and I like that the city is not only for young people."
+        ),
+        sampleZh=(
+            "有的。这座城市的公园里，我看到小孩在玩、学生在走、老人坐着。"
+            "多数晚上我都会去。"
+            "很有生活气，我也喜欢这座城市不只属于年轻人。"
+        ),
+    )
+    _p(
+        "Do you like this city? Why?",
+        "nearby_park_walk",
+        logic="先答喜欢，原因是附近公园能透气，补傍晚散步与因此放松。",
+        kitHint="喜欢的原因是公园散步，先给 Yes。",
+        words={
+            "正面回答": ["Yes, I do", "I like this city", "Mainly the park"],
+            "原因或时间": ["fresh air after class", "ten minutes away", "a place to walk"],
+            "频次": ["most evenings"],
+            "感受": ["helps me relax", "that's why", "calm"],
+        },
+        sample=(
+            "Yes, I do. The main reason is a park about ten minutes away, so I can get fresh air after class. "
+            "I walk there most evenings. "
+            "It helps me relax, and that is why I like this city."
+        ),
+        sampleZh=(
+            "喜欢。主要因为大概十分钟就有公园，下课后能透气。"
+            "多数晚上我会去走。"
+            "能让我放松，所以我喜欢这座城市。"
+        ),
+    )
+    _p(
+        "Do you like this city? Why?",
+        "subway_bus_commute",
+        logic="先答喜欢，原因是地铁出行省时，补每个工作日与觉得实用。",
+        kitHint="喜欢的原因是通勤方便，不讲公园。",
+        words={
+            "正面回答": ["Yes", "Mainly because travel is easy", "I like living here"],
+            "原因或时间": ["subway station nearby", "get to class", "saves time"],
+            "频次": ["every weekday"],
+            "感受": ["practical", "convenient", "city life is OK"],
+        },
+        sample=(
+            "Yes, mainly because travel is easy. "
+            "There is a subway station near my place, and I use it to get to class. "
+            "I take it every weekday. "
+            "It saves time, so living in this city feels practical."
+        ),
+        sampleZh=(
+            "喜欢，主要因为出行方便。"
+            "住处附近有地铁站，我坐它去上课。"
+            "每个工作日都坐。"
+            "省时间，所以住在这座城市觉得很实用。"
+        ),
+    )
+
+    # --- group D: The area you live in ---
+    _p(
+        "Where are you living at the moment?",
+        "dorm_apartment_life",
+        logic="先答现在住校内宿舍，再举和室友同住的居民区，补学期多数晚上与离上课近的感受。",
+        kitHint="住哪用宿舍，不要改成书桌整洁。",
+        words={
+            "正面回答": ["A campus dorm", "A residential area", "With my roommate"],
+            "来源或举例": ["moved in at university", "one dorm block", "close to class"],
+            "频次": ["most nights during term"],
+            "感受": ["practical", "comfortable enough", "easy"],
+        },
+        sample=(
+            "I'm living in a campus dorm in a residential area. "
+            "I moved in with my roommate when I started university. "
+            "I stay there most nights during term. "
+            "It feels practical and close to class."
+        ),
+        sampleZh=(
+            "我现在住在居民区里的学校宿舍。"
+            "上大学时和室友一起搬进去的。"
+            "学期里多数晚上都住那儿。"
+            "挺实用，离上课也近。"
+        ),
+    )
+    _p(
+        "Where are you living at the moment?",
+        "subway_bus_commute",
+        logic="先答住在离地铁站近的一片，再说明为了上课方便才选这里，补每个工作日早晨与步行可接受。",
+        kitHint="现居地用通勤距离说明，先答地点。",
+        words={
+            "正面回答": ["Near a subway station", "In this area", "A short walk away"],
+            "来源或举例": ["ten-minute walk", "chosen for class", "subway every morning"],
+            "频次": ["every weekday morning"],
+            "感受": ["convenient", "the walk is fine", "practical"],
+        },
+        sample=(
+            "I'm living in an area near a subway station, about a ten-minute walk away. "
+            "I chose it so I can get to class easily. "
+            "I take the subway every weekday morning. "
+            "It feels convenient, and the walk is fine."
+        ),
+        sampleZh=(
+            "我现在住在离地铁站大约步行十分钟的一片。"
+            "选这儿是为了上课方便。"
+            "每个工作日早上都坐地铁。"
+            "觉得方便，多走几步也还行。"
+        ),
+    )
+    _p(
+        "What kind of area is it?",
+        "dorm_apartment_life",
+        logic="先说是校园周边安静居民区，再举宿舍楼和楼下小店，补每天课后走动与安全实用。",
+        kitHint="区域类型用宿舍生活描述，开头不要用 Yes。",
+        words={
+            "正面回答": ["A quiet residential area", "Around campus", "Mostly student dorms"],
+            "来源或举例": ["one dorm block", "shops downstairs", "my roommate"],
+            "频次": ["every day after class"],
+            "感受": ["safe", "practical", "quiet enough"],
+        },
+        sample=(
+            "It's a quiet residential area around the campus, mostly student dorms. "
+            "My roommate and I live in one block, and small shops are downstairs. "
+            "I walk around there every day after class. "
+            "It feels safe and practical."
+        ),
+        sampleZh=(
+            "是校园周围一片安静的居民区，大多是学生宿舍。"
+            "我和室友住一栋楼，楼下有小店。"
+            "每天下课后会在附近走走。"
+            "觉得安全，也实用。"
+        ),
+    )
+    _p(
+        "What kind of area is it?",
+        "subway_bus_commute",
+        logic="先说是交通方便的忙区，再举地铁和雨天公交，补工作日使用与即使拥挤也方便。",
+        kitHint="区域特点是交通，不讲公园。",
+        words={
+            "正面回答": ["A busy area", "Good transport", "Not a quiet suburb"],
+            "来源或举例": ["subway a short walk away", "a bus in the rain", "morning crowds"],
+            "频次": ["most weekdays"],
+            "感受": ["convenient", "crowded but OK", "easy to leave"],
+        },
+        sample=(
+            "It's a busy area with good transport. "
+            "The subway is a short walk away, and there is a bus if it rains. "
+            "I use them most weekdays. "
+            "The area feels convenient, even when the morning is crowded."
+        ),
+        sampleZh=(
+            "是一片比较忙、交通不错的区域。"
+            "地铁走一小段就到，下雨可以坐公交。"
+            "多数工作日我都会用。"
+            "就算早上挤，这片还是方便。"
+        ),
+    )
+    _p(
+        "What do you like about living there?",
+        "nearby_park_walk",
+        logic="先答喜欢附近公园，再讲走路就能透气，补多数晚上与因此放松。",
+        kitHint="喜欢的点是公园，先扣 living there。",
+        words={
+            "正面回答": ["The park nearby", "Fresh air", "That's the best part"],
+            "原因或时间": ["ten minutes' walk", "after study", "easy to reach"],
+            "频次": ["most evenings"],
+            "感受": ["helps me relax", "I like living there", "calmer"],
+        },
+        sample=(
+            "I like the park nearby. "
+            "It is about ten minutes' walk, so I can get some fresh air after study. "
+            "I go most evenings. "
+            "That walk helps me relax, and it is the best part of living there."
+        ),
+        sampleZh=(
+            "我喜欢附近的公园。"
+            "大概走十分钟，学完能透透气。"
+            "多数晚上会去。"
+            "散步让我放松，这是住在那儿最好的一点。"
+        ),
+    )
+    _p(
+        "What do you like about living there?",
+        "subway_bus_commute",
+        logic="先答喜欢出行方便，再讲地铁站很近不用堵车，补每个工作日与省时。",
+        kitHint="喜欢的是这片的地铁，不讲公园。",
+        words={
+            "正面回答": ["Easy to get around", "I like the transport", "This area"],
+            "原因或时间": ["subway station nearby", "no traffic", "short walk"],
+            "频次": ["every weekday"],
+            "感受": ["saves time", "practical", "convenient"],
+        },
+        sample=(
+            "I like how easy it is to get around this area. "
+            "The subway station is a short walk away, so I don't sit in traffic. "
+            "I take it every weekday. "
+            "It saves time, and living there feels practical."
+        ),
+        sampleZh=(
+            "我喜欢这片出行方便。"
+            "地铁站走一小段就到，不用堵在路上。"
+            "每个工作日都坐。"
+            "省时间，住在这儿觉得很实用。"
+        ),
+    )
+    _p(
+        "Would you like to change anything about your area? Why/Why not?",
+        "dorm_apartment_life",
+        logic="先答不太想改，原因是宿舍区安静又近课堂，补学期每晚住与觉得够舒服。",
+        kitHint="改不改落在宿舍位置，不谈书桌。",
+        words={
+            "正面回答": ["Not much", "I wouldn't change it", "The location is fine"],
+            "原因或时间": ["quiet dorm area", "close to class", "what I need now"],
+            "频次": ["every evening during term"],
+            "感受": ["comfortable", "practical", "no need to move"],
+        },
+        sample=(
+            "Not much. The dorm area is quiet and close to class, which is what I need now. "
+            "I stay there every evening during term. "
+            "It feels comfortable, so I would not change where I live."
+        ),
+        sampleZh=(
+            "不太想改。宿舍这一片安静，又离上课近，正是我现在需要的。"
+            "学期里每天晚上都住那儿。"
+            "觉得舒服，所以不想换地方。"
+        ),
+    )
+    _p(
+        "Would you like to change anything about your area? Why/Why not?",
+        "subway_bus_commute",
+        logic="先答想改的是早高峰拥挤而不是地点，再讲地铁方便但车厢挤，补每天乘坐与仍喜欢这片。",
+        kitHint="改变点是通勤拥挤，地点本身保留。",
+        words={
+            "正面回答": ["Maybe the crowded mornings", "Not the place", "The location can stay"],
+            "原因或时间": ["subway is convenient", "rush hour is hard", "little space"],
+            "频次": ["every weekday"],
+            "感受": ["still like this area", "want more space", "practical anyway"],
+        },
+        sample=(
+            "Maybe the crowded mornings, but not the place itself. "
+            "The subway is convenient, though rush hour is hard. "
+            "I take it every weekday. "
+            "I would like more space on the train, but I still like this area."
+        ),
+        sampleZh=(
+            "也许想改早上的拥挤，但不是这地方本身。"
+            "地铁方便，可高峰期很难受。"
+            "每个工作日我都坐。"
+            "希望车上空间大一点，但这片我还是喜欢。"
+        ),
+    )
+    _p(
+        "Would you like to continue living there in the future? Why/Why not?",
+        "dorm_apartment_life",
+        logic="先答现阶段愿意，因为宿舍便宜离课近，补学期大部分时间住与离开大学后可能搬走。",
+        kitHint="未来是否继续住，用学生宿舍理由，不写书桌。",
+        words={
+            "正面回答": ["For now, yes", "Not forever", "It fits student life"],
+            "原因或时间": ["cheap dorm", "close to classes", "after I leave university"],
+            "频次": ["most of the term"],
+            "感受": ["practical", "may move later", "fine for now"],
+        },
+        sample=(
+            "For now, yes. The dorm is cheap and close to my classes, so it fits student life. "
+            "I live there for most of the term. "
+            "It feels practical, but I may move after I leave university."
+        ),
+        sampleZh=(
+            "现阶段愿意。宿舍便宜，又离课近，适合学生生活。"
+            "学期里大部分时间我都住那儿。"
+            "觉得实用，但离开大学以后可能会搬。"
+        ),
+    )
+    _p(
+        "Would you like to continue living there in the future? Why/Why not?",
+        "subway_bus_commute",
+        logic="先答也许再住几年但不是永远，原因是地铁使日常生活方便，补每个工作日与以后可能换更安静的地方。",
+        kitHint="继续住的理由是通勤，期限说清楚。",
+        words={
+            "正面回答": ["A few more years", "Not forever", "Maybe not always"],
+            "原因或时间": ["subway makes life easy", "station is close", "a quieter area later"],
+            "频次": ["every weekday"],
+            "感受": ["I like the convenience", "may change later", "practical now"],
+        },
+        sample=(
+            "Maybe for a few more years, not forever. "
+            "The subway makes daily life easy, and the station is only a short walk away. "
+            "I use it every weekday. "
+            "I like that, but I might choose a quieter area later."
+        ),
+        sampleZh=(
+            "也许再住几年，不是永远。"
+            "地铁让每天都方便，车站走一小段就到。"
+            "每个工作日都用。"
+            "我喜欢这点方便，但以后可能会选更安静的地方。"
+        ),
+    )

@@ -291,3 +291,147 @@ def register(_p):
             "看场景选，我最爱图书馆那种沉浸感。"
         ),
     )
+    _p(
+        "Are headphones popular in your country?",
+        "wireless_earbuds_music",
+        logic="先答很流行，再举地铁上学生戴无线耳塞听歌，补几乎每天能看见与方便感受。",
+        kitHint="无线耳塞是城市里最常见的耳机，用来说明普及。",
+        words={
+            "正面回答": ["Yes, very popular", "Wireless earbuds", "Students especially"],
+            "来源或举例": ["on the subway", "music and calls", "noisy city"],
+            "频次": ["almost every day", "on most commutes"],
+            "感受": ["convenient", "common", "useful in noise"],
+        },
+        sample=(
+            "Yes, they are very popular, especially wireless earbuds. "
+            "On the subway I see students wearing them for music or calls almost every day. "
+            "In a noisy city that has become a normal part of the commute. "
+            "I think they feel convenient, and a lot of people rely on them."
+        ),
+        sampleZh=(
+            "很流行，尤其是无线耳塞。"
+            "地铁上几乎每天都能看到学生戴着听歌或打电话。"
+            "在吵闹的城市里，这已经是通勤的常态。"
+            "我觉得很方便，很多人都靠它们。"
+        ),
+    )
+    _p(
+        "Are headphones popular in your country?",
+        "focus_wired_headphones",
+        logic="先答也流行，再举图书馆廉价有线耳机备考，补考试周频率与实用感受。",
+        kitHint="有线耳机说明不只贵的蓝牙款流行，学习场景也很常见。",
+        words={
+            "正面回答": ["Yes, quite popular", "Not only expensive ones", "Wired pairs too"],
+            "来源或举例": ["libraries", "cheap wired headphones", "exam revision"],
+            "频次": ["every weekday near exams", "long study hours"],
+            "感受": ["practical", "the battery does not die", "good for focus"],
+        },
+        sample=(
+            "Yes, quite popular, and not only the expensive wireless ones. "
+            "Many students still use cheap wired headphones in libraries so the battery never dies mid-essay. "
+            "I see that every weekday around exam time. "
+            "I find them practical when people need to focus."
+        ),
+        sampleZh=(
+            "挺流行的，而且不只是贵的无线款。"
+            "很多学生在图书馆仍用便宜的有线耳机，写作业写到一半不怕没电。"
+            "考试周的工作日几乎都能看到。"
+            "需要专注时，我觉得这很实用。"
+        ),
+    )
+    _p(
+        "How often do you wear headphones?",
+        "wireless_earbuds_music",
+        logic="先答几乎每天，原因是地铁吵，再写出门戴上、晚上有时也用的过程与放松影响。",
+        kitHint="无线耳塞通勤听歌决定佩戴频率。",
+        words={
+            "正面回答": ["Almost every day", "On the subway", "Sometimes at night"],
+            "原因": ["the subway is noisy", "music helps", "calls too"],
+            "时间线+行为描述": ["put them on before I leave", "listen on the way", "a playlist at night"],
+            "影响": ["blocks noise", "helps me relax", "the trip feels easier"],
+        },
+        sample=(
+            "I wear headphones almost every day. "
+            "The subway is noisy, so I put on wireless earbuds before I leave home. "
+            "I listen on the way to school, and sometimes at night when I study. "
+            "They block noise and help me relax."
+        ),
+        sampleZh=(
+            "我几乎每天都戴耳机。"
+            "地铁很吵，所以出门前我会戴上无线耳塞。"
+            "去学校的路上听，晚上学习时有时也听。"
+            "能隔一点噪音，也让我放松。"
+        ),
+    )
+    _p(
+        "How often do you wear headphones?",
+        "focus_wired_headphones",
+        logic="先答学习时经常戴，原因是有线不易没电，再写图书馆下午复习的过程与更专注的影响。",
+        kitHint="有线耳机是自习频率，不是通勤听歌。",
+        words={
+            "正面回答": ["Quite often for study", "A wired pair", "In the library"],
+            "原因": ["the battery never dies", "library chatter", "I need to focus"],
+            "时间线+行为描述": ["keep them in my bag", "wear them on weekday afternoons", "revise with soft music"],
+            "影响": ["I focus better", "I finish reading faster", "less distracted"],
+        },
+        sample=(
+            "Quite often, mainly for study. "
+            "I keep a wired pair in my bag because the battery never dies in the library. "
+            "I wear them on most weekday afternoons when I revise. "
+            "I focus better and finish reading faster."
+        ),
+        sampleZh=(
+            "挺经常的，主要是学习的时候。"
+            "包里放一副有线耳机，在图书馆不怕没电。"
+            "多数工作日下午复习时会戴。"
+            "更能专注，书也看得更快。"
+        ),
+    )
+    _p(
+        "Do you think headphones are useful?",
+        "wireless_earbuds_music",
+        logic="先肯定有用，再举吵闹地铁里听歌或背单词且不打扰别人，补作用与觉得值得的感受。",
+        kitHint="观点落在通勤耳塞的实际用处。",
+        words={
+            "正面回答": ["Yes, they are useful", "Especially wireless earbuds", "In daily travel"],
+            "举例或原因": ["noisy subway", "music or vocabulary", "do not bother others"],
+            "作用或影响": ["commuting feels easier", "a bit calmer", "blocks noise"],
+            "感受": ["worth having", "convenient", "I rely on them"],
+        },
+        sample=(
+            "Yes, I think headphones are useful. "
+            "On a noisy subway, wireless earbuds let me listen to music or review words without bothering other people. "
+            "That makes the commute easier and a bit calmer. "
+            "I feel they are worth having."
+        ),
+        sampleZh=(
+            "我觉得耳机有用。"
+            "吵闹的地铁上，无线耳塞让我听歌或背单词，又不会打扰别人。"
+            "通勤因此轻松一点，也安静一点。"
+            "我觉得值得备一副。"
+        ),
+    )
+    _p(
+        "Do you think headphones are useful?",
+        "focus_wired_headphones",
+        logic="先肯定对学习有用，再举有线耳机挡住图书馆说话声，补多数自习日的作用与更专注的感受。",
+        kitHint="有用体现在图书馆专注，不是听歌炫耀。",
+        words={
+            "正面回答": ["Yes, for study", "Wired ones help", "Very useful in libraries"],
+            "举例或原因": ["library chatter", "long reading", "no battery worry"],
+            "作用或影响": ["I read for longer", "I do not raise the volume", "less tired later"],
+            "感受": ["more focused", "practical", "I would keep them"],
+        },
+        sample=(
+            "Yes, especially for study. "
+            "Wired headphones block library chatter, so I can read for longer without turning the volume too high. "
+            "I use them on most study days. "
+            "I feel more focused, and less tired at the end."
+        ),
+        sampleZh=(
+            "有用，尤其对学习来说。"
+            "有线耳机能挡住图书馆里的说话声，我可以读得更久，也不用把音量开很大。"
+            "多数自习日我都会用。"
+            "更专注，结束时也没那么累。"
+        ),
+    )

@@ -313,3 +313,267 @@ def register(_p):
             "我觉得这种发现实用又有用。"
         ),
     )
+    _p(
+        "When did you start to learn about science?",
+        "daily_tech_science",
+        logic="先答中学开始把科学和日常工具联系起来，再举地图、天气和地铁，补工作日频率与实用感受。",
+        kitHint="日常生活里的科技是入门场景，不要改成实验室。",
+        words={
+            "正面回答": ["In secondary school", "From daily tools", "Not only from books"],
+            "来源或举例": ["phone maps", "a weather app", "the subway"],
+            "频次": ["most mornings", "every weekday"],
+            "感受": ["practical", "useful", "science felt real"],
+        },
+        sample=(
+            "I started to connect science with real life in secondary school. "
+            "Phone maps, the weather app and the subway showed me science in ordinary trips, not only in a textbook. "
+            "I still check those tools most mornings before I go out. "
+            "It feels practical, and that was when science began to feel useful."
+        ),
+        sampleZh=(
+            "我是中学时开始把科学和真实生活连起来的。"
+            "手机地图、天气软件和地铁，让我在普通出行里看到科学，不只是课本。"
+            "现在多数早上出门前仍会看这些。"
+            "很实用，也是从那时起我觉得科学有用。"
+        ),
+    )
+    _p(
+        "Which science subject is interesting to you?",
+        "daily_tech_science",
+        logic="先答日常工具背后的科学最有趣，再举天气和地图，补出门频率与清楚有用的感受。",
+        kitHint="兴趣点是生活中的科技，不要改答生物实验。",
+        words={
+            "正面回答": ["Everyday science", "Weather and maps", "Tools I actually use"],
+            "来源或举例": ["weather apps", "phone maps", "subway systems"],
+            "频次": ["whenever I go out", "every weekday"],
+            "感受": ["clear", "useful", "easy to notice"],
+        },
+        sample=(
+            "The science behind everyday tools is the most interesting to me. "
+            "Weather apps and phone maps are things I use, so the ideas feel real. "
+            "I notice this every weekday when I go out. "
+            "I find it clear and useful."
+        ),
+        sampleZh=(
+            "我最感兴趣的是日常工具背后的科学。"
+            "天气软件和手机地图是我真的在用的，所以那些道理很具体。"
+            "每个工作日出门时都能感觉到。"
+            "我觉得清楚，也很有用。"
+        ),
+    )
+    _p(
+        "Which science subject is interesting to you?",
+        "school_science_lab",
+        logic="先答生物最有趣，再举科学课实验看得见，补中学每周与仍然好奇的感受。",
+        kitHint="课堂生物实验是兴趣科目，不要改成看纪录片。",
+        words={
+            "正面回答": ["Biology", "Hands-on science", "School experiments"],
+            "来源或举例": ["simple lab work", "science class", "I could see the result"],
+            "频次": ["every week in secondary school", "in lab sessions"],
+            "感受": ["curious", "clearer than theory", "still interesting"],
+        },
+        sample=(
+            "Biology is the most interesting science subject to me. "
+            "Simple experiments in science class made the ideas easy to see. "
+            "We did that every week in secondary school. "
+            "I still feel curious about how living things work."
+        ),
+        sampleZh=(
+            "对我来说最有趣的科学科目是生物。"
+            "科学课上的简单实验让道理看得见。"
+            "中学时几乎每周都做。"
+            "我现在仍对生物怎么运作感到好奇。"
+        ),
+    )
+    _p(
+        "What kinds of interesting things have you done with science?",
+        "daily_tech_science",
+        logic="先答做过的是日常小事，再举用天气决定穿衣、用地图选地铁，补工作日过程与省时影响。",
+        kitHint="做过的事是生活里的科技应用，禁止改成实验室。",
+        words={
+            "正面回答": ["Small daily things", "Not big projects", "Weather and routes"],
+            "来源或举例": ["a weather app", "phone maps", "a faster subway line"],
+            "频次": ["most weekdays", "before I leave"],
+            "感受": ["saves time", "ordinary trips feel easier", "practical"],
+        },
+        sample=(
+            "With science, I mostly do small daily things, not big projects. "
+            "I use a weather app to decide what to wear, and maps to choose a faster subway route. "
+            "I do that on most weekdays before I leave. "
+            "That bit of science saves time and makes ordinary trips easier."
+        ),
+        sampleZh=(
+            "跟科学相关的，我大多做日常小事，不是大项目。"
+            "我会用天气软件决定穿什么，用地图选一条更快的地铁。"
+            "多数工作日出门前都会做。"
+            "这点科学应用能省时间，普通出行也更轻松。"
+        ),
+    )
+    _p(
+        "What kinds of interesting things have you done with science?",
+        "school_science_lab",
+        logic="先答学校做过简单生物实验，再写观察和记录，补实验课频率与更好记的感受。",
+        kitHint="做过的事是课堂实验，和日常查天气区分开。",
+        words={
+            "正面回答": ["School experiments", "Simple biology labs", "Hands-on work"],
+            "来源或举例": ["small samples", "science class", "we wrote down what we saw"],
+            "频次": ["in lab sessions", "during secondary school"],
+            "感受": ["easier to remember", "curious", "theory felt real"],
+        },
+        sample=(
+            "At school I did simple biology experiments. "
+            "We looked at small samples in science class and wrote down what we saw. "
+            "That happened in lab sessions during secondary school. "
+            "It made the theory easier to remember, and it kept me curious."
+        ),
+        sampleZh=(
+            "在学校我做过简单的生物实验。"
+            "科学课上我们看小样本，再把看到的记下来。"
+            "中学的实验课会这样。"
+            "理论更好记，我也一直觉得好奇。"
+        ),
+    )
+    _p(
+        "Do Chinese people often visit science museums?",
+        "school_science_lab",
+        logic="先答学生不常去、多是学校组织，再举科学课后的一次参观，补自己去过的次数与时间不够的感受。",
+        kitHint="博物馆频率用学校集体参观说明，不要改成日常生活实验。",
+        words={
+            "正面回答": ["Not very often", "Mainly school trips", "Students are busy"],
+            "来源或举例": ["after science class", "a class visit", "one organised trip"],
+            "频次": ["once or twice in secondary school", "not a weekly habit"],
+            "感受": ["interesting", "study takes most of the time", "worth going"],
+        },
+        sample=(
+            "Not very often, I think. Many students only go when the school organises a trip. "
+            "We visited a science museum once after science class, with the whole group. "
+            "For me that was once or twice in secondary school. "
+            "It was interesting, but daily study takes most of people's time."
+        ),
+        sampleZh=(
+            "我觉得不常去。很多学生只在学校组织时才去。"
+            "我们有一次科学课后，全班一起去了科技馆。"
+            "我中学里大概也就一两次。"
+            "挺有意思，但日常学习占了大部分时间。"
+        ),
+    )
+    _p(
+        "Do Chinese people often visit science museums?",
+        "space_docs_night",
+        logic="先答不算经常，很多人在家看科普片代替逛馆，再举自己晚上看航天片，补一周几次与仍然好奇的感受。",
+        kitHint="纪录片是不去博物馆时的替代，题干仍是参观频率。",
+        words={
+            "正面回答": ["Not that often", "Videos at home are easier", "Museums are good but rare"],
+            "来源或举例": ["short space documentaries", "science clips at night", "after homework"],
+            "频次": ["a few nights a week at home", "museum maybe once a year"],
+            "感受": ["still curious", "easier than a trip", "I learn something"],
+        },
+        sample=(
+            "Not that often. A lot of people, including me, watch short science or space videos at home instead. "
+            "A museum visit takes half a day, while a documentary is easy after homework. "
+            "I watch those a few nights a week, and I might visit a museum once a year. "
+            "I still feel curious, and the videos are the easier habit."
+        ),
+        sampleZh=(
+            "不算经常。包括我在内，很多人在家看科学或航天短片来代替。"
+            "逛一次博物馆要半天，纪录片写完作业就能看。"
+            "我一周会看几个晚上，博物馆也许一年一次。"
+            "我仍然好奇，但看片是更容易的习惯。"
+        ),
+    )
+    _p(
+        "Do you like science?",
+        "daily_tech_science",
+        logic="先答喜欢生活里能碰到的科学，原因是地图天气地铁好懂，补工作日频率与有用的感受。",
+        kitHint="喜好落在日常科技，不要改成实验室爱好。",
+        words={
+            "正面回答": ["Yes, the everyday kind", "Maps and weather", "Not only theory"],
+            "原因或时间": ["I meet it every day", "phones and the subway", "easy to understand"],
+            "频次": ["most weekdays", "whenever I go out"],
+            "感受": ["useful", "not hard", "practical"],
+        },
+        sample=(
+            "Yes, I do, mainly the kind I meet every day. "
+            "Maps, weather apps and the subway show science in ordinary life, so it is not hard to understand. "
+            "I notice them on most weekdays. "
+            "I feel they are useful."
+        ),
+        sampleZh=(
+            "喜欢，主要是每天能碰到的那种。"
+            "地图、天气软件和地铁把科学放在普通生活里，不难懂。"
+            "多数工作日我都能注意到。"
+            "我觉得很有用。"
+        ),
+    )
+    _p(
+        "Do you like science?",
+        "school_science_lab",
+        logic="先答喜欢动手做的科学，原因是实验能看见结果，补每周课与更有信心的感受。",
+        kitHint="喜好来自学校实验课，和日常查地图区分开。",
+        words={
+            "正面回答": ["Yes, especially hands-on science", "Biology experiments", "I liked lab work"],
+            "原因或时间": ["I could see the result", "science class", "at school"],
+            "频次": ["every week", "in secondary school"],
+            "感受": ["interested", "more confident", "clearer"],
+        },
+        sample=(
+            "Yes, especially hands-on science. "
+            "I liked biology experiments because I could see the result, not only read it. "
+            "We had those lessons every week at school. "
+            "I still feel interested, and a bit more confident with the subject."
+        ),
+        sampleZh=(
+            "喜欢，尤其是动手做的科学。"
+            "我喜欢生物实验，因为能看到结果，不只是读课文。"
+            "在学校几乎每周都有这种课。"
+            "我现在仍感兴趣，对这门课也更有信心一点。"
+        ),
+    )
+    _p(
+        "Do you like watching science TV programs?",
+        "space_docs_night",
+        logic="先答喜欢，再写晚上看短航天纪录片，补一周几个晚上与平静好奇的感受。",
+        kitHint="电视节目具体是航天纪录片。",
+        words={
+            "正面回答": ["Yes, I like them", "Short space documentaries", "Easy to follow"],
+            "原因或时间": ["at night after homework", "planets and rockets", "a calm break"],
+            "频次": ["a few nights a week", "before sleep"],
+            "感受": ["calm", "more curious", "interesting"],
+        },
+        sample=(
+            "Yes, I like them. "
+            "Short space documentaries are easy to follow at night, with planets and rockets. "
+            "I watch them a few nights a week after homework. "
+            "I feel calm, and more curious about space."
+        ),
+        sampleZh=(
+            "喜欢。"
+            "短的航天纪录片晚上很好跟，讲行星和火箭。"
+            "写完作业后，一周会看几个晚上。"
+            "我觉得平静，也对太空更好奇。"
+        ),
+    )
+    _p(
+        "Do you like watching science TV programs?",
+        "daily_tech_science",
+        logic="先答喜欢短节目，内容是天气和手机地图这类日常科学，补晚上查预报时顺带看的频率与实用感受。",
+        kitHint="节目是日常生活科技，不要改成实验室或只讲航天片。",
+        words={
+            "正面回答": ["Yes, short ones", "Daily science", "Weather and maps"],
+            "原因或时间": ["easier than long shows", "when I check the forecast", "in the evening"],
+            "频次": ["most evenings", "a short clip"],
+            "感受": ["practical", "easy to understand", "useful"],
+        },
+        sample=(
+            "Yes, but I prefer short programmes about daily science. "
+            "I like clips on weather and how phone maps work, because I use those tools myself. "
+            "I watch one most evenings when I check the forecast. "
+            "I find them practical and easier than long shows."
+        ),
+        sampleZh=(
+            "喜欢，但我更喜欢讲日常科学的短节目。"
+            "我会看天气、以及手机地图怎么工作的片段，因为我自己也用这些。"
+            "多数晚上查预报时会看一条。"
+            "很实用，也比很长的节目容易。"
+        ),
+    )

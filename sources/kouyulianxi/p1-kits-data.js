@@ -614,7 +614,8 @@ const P1_KITS_DATA = {
       "module": "高频行为",
       "summary": "家人教导；开门食堂说谢谢。",
       "topics": [
-        "politeness"
+        "politeness",
+        "name"
       ]
     },
     {

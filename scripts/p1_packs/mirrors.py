@@ -291,3 +291,195 @@ def register(_p):
             "我换装用镜，想留照片才用手机。"
         ),
     )
+    _p(
+        "Have you ever bought mirrors?",
+        "hallway_mirror_routine",
+        logic="先答买过一面小的，再写放在门口出门前看，补每个上学日与实用感受。",
+        kitHint="买的是门口检查用的镜子，不是装饰。",
+        words={
+            "正面回答": ["Yes, a small one", "For the hallway", "Not an expensive mirror"],
+            "来源或举例": ["by the door", "check my jacket", "a cheap one"],
+            "频次": ["every weekday morning", "before I head out"],
+            "感受": ["practical", "enough for me", "quick"],
+        },
+        sample=(
+            "Yes, I have bought a small one. "
+            "I put a cheap mirror in the hallway so I can check my jacket and hair before I leave. "
+            "I use it every weekday morning. "
+            "It feels practical, and that one mirror is enough."
+        ),
+        sampleZh=(
+            "买过，是一面小的。"
+            "我在门口放了一面便宜镜子，出门前看外套和头发。"
+            "每个上学日早上都会用。"
+            "很实用，有这一面就够了。"
+        ),
+    )
+    _p(
+        "Have you ever bought mirrors?",
+        "dressing_mirror_home",
+        logic="先答买过全身镜，再写搬进宿舍时放在房间，补每天早晨与更有信心的感受。",
+        kitHint="穿衣镜是自己买来看整身衣服的。",
+        words={
+            "正面回答": ["Yes", "A full-length mirror", "For my room"],
+            "来源或举例": ["when I moved into the dorm", "see the whole outfit", "a cheap dressing mirror"],
+            "频次": ["every morning before class", "before I go out"],
+            "感受": ["more confident", "useful", "worth the money"],
+        },
+        sample=(
+            "Yes. When I moved into the dorm, I bought a full-length mirror for my room. "
+            "I wanted to see the whole outfit, not only my face in a small glass. "
+            "I stand in front of it every morning before class. "
+            "I feel more confident, and it was worth the money."
+        ),
+        sampleZh=(
+            "买过。搬进宿舍时，我给房间买了一面全身镜。"
+            "我想看整套衣服，不只是小镜子里的脸。"
+            "每天上课前都会在前面站一下。"
+            "更有底气，这钱花得值。"
+        ),
+    )
+    _p(
+        "Would you use mirrors to decorate your room?",
+        "hallway_mirror_routine",
+        logic="先答不会为了装饰多挂镜子，再说明门口一面只为出门检查，补每天使用与觉得够用的感受。",
+        kitHint="门口镜是功能不是装修，直接否定装饰用途。",
+        words={
+            "正面回答": ["Not really", "One by the door is enough", "Not for decoration"],
+            "来源或举例": ["hallway mirror", "a quick check", "jacket and hair"],
+            "频次": ["every morning", "before I head out"],
+            "感受": ["practical", "extra mirrors feel strange", "enough"],
+        },
+        sample=(
+            "Not really. I would not put mirrors around the room just to decorate it. "
+            "One mirror by the door is enough for a quick check before I head out. "
+            "I use that every morning. "
+            "It feels practical, and more mirrors would feel a bit strange."
+        ),
+        sampleZh=(
+            "不太会。我不会为了装饰在房间里挂很多镜子。"
+            "门口一面就够了，出门前快速看一下。"
+            "我每天早上都用它。"
+            "这样很实用，镜子太多会有点怪。"
+        ),
+    )
+    _p(
+        "Would you use mirrors to decorate your room?",
+        "dressing_mirror_home",
+        logic="先答最多一面、主要是穿衣不是装饰，再写房间全身镜，补早晚使用与够用的感受。",
+        kitHint="全身镜的作用是换装，装饰只是顺带。",
+        words={
+            "正面回答": ["Maybe one", "Not many", "For getting dressed"],
+            "来源或举例": ["full-length mirror in my room", "the whole outfit", "not to look fancy"],
+            "频次": ["every morning", "before I go out at weekends"],
+            "感受": ["useful", "one is enough", "not decoration first"],
+        },
+        sample=(
+            "Maybe one, but not many. "
+            "I use a full-length mirror in my room so I can get dressed, not to make the room look fancy. "
+            "I look in it every morning, and again before I go out at weekends. "
+            "I feel it is useful, and one is enough."
+        ),
+        sampleZh=(
+            "也许一面，但不会很多。"
+            "房间里的全身镜是为了穿衣服，不是为了把房间装得很花哨。"
+            "每天早上会看，周末出门前再看一次。"
+            "我觉得有用，一面就够。"
+        ),
+    )
+    _p(
+        "Do you like looking at yourself in the mirror? How often?",
+        "hallway_mirror_routine",
+        logic="先答只为快速检查才看，原因是确认头发衣服，补每个工作日频率与不花时间的感受。",
+        kitHint="喜好是短检查，频率是出门前，不是照很久。",
+        words={
+            "正面回答": ["Yes, but only a quick check", "Not for long", "Hair and clothes"],
+            "原因或时间": ["before I leave", "hallway mirror", "I want to look neat"],
+            "频次": ["every weekday", "about a minute"],
+            "感受": ["neat", "I don't spend long", "practical"],
+        },
+        sample=(
+            "Yes, but only for a quick check. I do not like standing there for long. "
+            "I look in the hallway mirror to see if my hair and clothes are OK before I leave. "
+            "I do that every weekday, for about a minute. "
+            "I feel neat, and it does not take much time."
+        ),
+        sampleZh=(
+            "会看，但只是快速检查，不喜欢在那儿站很久。"
+            "出门前我在门口镜子里看头发和衣服是否还行。"
+            "每个工作日大约一分钟。"
+            "看着整齐，也不花多少时间。"
+        ),
+    )
+    _p(
+        "Do you like looking at yourself in the mirror? How often?",
+        "dressing_mirror_home",
+        logic="先答喜欢，因为能看全身，再写上课前和周末的频率与更有信心的感受。",
+        kitHint="穿衣镜看整身，频率比门口一瞥更完整。",
+        words={
+            "正面回答": ["Yes, I do", "A full-length mirror", "The whole outfit"],
+            "原因或时间": ["not only my face", "before class", "in my room"],
+            "频次": ["every morning", "a bit longer at weekends"],
+            "感受": ["more confident", "less messy", "worth a few minutes"],
+        },
+        sample=(
+            "Yes, I do. I like a full-length mirror because I can see the whole outfit, not just my face. "
+            "I check it in my room before I go to class. "
+            "I do this every morning, and a bit longer at weekends. "
+            "I feel more confident and less likely to look messy."
+        ),
+        sampleZh=(
+            "喜欢。我喜欢全身镜，因为能看整套衣服，不只是脸。"
+            "去上课前我会在房间里照一下。"
+            "每天早上都这样，周末会多看一会儿。"
+            "更有信心，也不容易显得邋遢。"
+        ),
+    )
+    _p(
+        "Do you usually take a mirror with you?",
+        "hallway_mirror_routine",
+        logic="先答通常不带，原因是出门前已经照过门口镜，再写换外套时再看一次的过程与包里省地方的影响。",
+        kitHint="门口镜替代随身镜，直接回答带不带。",
+        words={
+            "正面回答": ["Not usually", "I check before I leave", "No mirror in my bag"],
+            "原因": ["the hallway mirror is enough", "I want a lighter bag"],
+            "时间线+行为描述": ["look by the door", "check again if I change jackets", "then head out"],
+            "影响": ["saves space", "I still look OK", "one less thing to carry"],
+        },
+        sample=(
+            "Not usually. I check the hallway mirror before I leave, so I do not carry one. "
+            "If I change jackets, I look once more by the door and then head out. "
+            "I do that on weekdays. "
+            "It saves space in my bag, and I still look OK outside."
+        ),
+        sampleZh=(
+            "通常不带。出门前我会看门口的镜子，所以不用随身带。"
+            "如果换了外套，就在门口再看一次再走。"
+            "工作日都是这样。"
+            "包里能省地方，外面看着也还行。"
+        ),
+    )
+    _p(
+        "Do you usually take a mirror with you?",
+        "dressing_mirror_home",
+        logic="先答不带那面大的，原因是在房间里已经穿好，再写工作日流程与不想增加重量的影响。",
+        kitHint="房间穿衣镜留在宿舍，回答的是不随身携带。",
+        words={
+            "正面回答": ["No", "The big one stays in my room", "I don't carry it"],
+            "原因": ["I get dressed at home", "a mirror in the bag is heavy"],
+            "时间线+行为描述": ["check the full-length mirror", "leave it there", "go to class"],
+            "影响": ["I feel ready", "lighter bag", "enough for the day"],
+        },
+        sample=(
+            "No, I do not take a mirror with me. "
+            "The full-length one is for getting dressed in my room, and it would be heavy in a bag. "
+            "On weekdays I check it, leave it there, and go to class. "
+            "I feel ready, and I do not need another mirror outside."
+        ),
+        sampleZh=(
+            "不带。我不会随身拿镜子。"
+            "那面全身镜是在房间里穿衣服用的，放包里也重。"
+            "工作日看完就把它留在那儿，然后去上课。"
+            "我觉得已经准备好了，外面不需要再带一面。"
+        ),
+    )

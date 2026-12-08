@@ -435,3 +435,197 @@ def register(_p):
             "每天一点点活动和睡好，比冲健身房计划更管用。"
         ),
     )
+
+    # ---- Tiredness：是否累、何时累、累了做什么 ----
+    _p(
+        "Do you often feel tired?",
+        "light_sports_walk",
+        logic="先答经常累，再举上完一天课后去散步或慢跑，补大多数工作日晚上的频率与动一动就没那么累的感受。",
+        kitHint="运动是累了之后的处理，先回答经常累不累。",
+        words={
+            "正面回答": ["Yes, quite often", "After a long day", "My body feels heavy"],
+            "来源或举例": ["long classes", "a short walk", "a light jog"],
+            "频次": ["most weekday evenings", "after school", "quite often"],
+            "感受": ["less tired after", "moving helps", "better"],
+        },
+        sample=(
+            "Yes, I often feel tired. "
+            "After a long day of classes my body feels heavy, so I go for a short walk or a light jog. "
+            "I do that most weekday evenings. "
+            "Moving a bit helps, and I feel less tired after."
+        ),
+        sampleZh=(
+            "是的，我经常觉得累。"
+            "上完一天课身体发沉，我就去散会儿步或者慢跑一下。"
+            "大多数工作日晚上都会这样。"
+            "动一动有帮助，之后就没那么累。"
+        ),
+    )
+    _p(
+        "Do you often feel tired?",
+        "nearby_park_walk",
+        logic="先答学习忙的日子经常累，再举宿舍附近公园散步，补傍晚频率与吹吹风就还好的感受。",
+        kitHint="公园是累了去的地方，主线是经常感到疲倦。",
+        words={
+            "正面回答": ["Yes", "Especially on busy study days", "Sitting makes me heavy"],
+            "来源或举例": ["afternoon study", "a park ten minutes away", "a short walk"],
+            "频次": ["most evenings", "after class", "on busy days"],
+            "感受": ["fresh air helps", "feel OK again", "less heavy"],
+        },
+        sample=(
+            "Yes, I often feel tired, especially on busy study days. "
+            "Sitting all afternoon makes me heavy, so I walk to a park about ten minutes from the dorm. "
+            "I feel this most evenings after class. "
+            "The fresh air helps, and I feel OK again."
+        ),
+        sampleZh=(
+            "是的，我经常觉得累，学习忙的日子尤其明显。"
+            "一下午坐着人就发沉，所以我会走到离宿舍大约十分钟的公园。"
+            "下课后的大多数晚上都有这种感觉。"
+            "吹吹风有用，人又还好了。"
+        ),
+    )
+    _p(
+        "When would you feel tired?",
+        "light_sports_walk",
+        logic="先答坐了一整天课、考前更累，再写久坐之后慢跑一开始也费劲，补工作日和考试周的频率与动一动会好一点。",
+        kitHint="运动说明累出现在久坐之后，不要把回答变成运动爱好。",
+        words={
+            "正面回答": ["After sitting all day", "More before exams", "When I have been still"],
+            "来源或举例": ["long classes", "a short jog feels hard at first", "hours in a chair"],
+            "频次": ["on weekdays", "worse in exam weeks", "late in the day"],
+            "感受": ["better after I move", "heavy at first", "then OK"],
+        },
+        sample=(
+            "I would feel tired after sitting in class all day, and even more before exams. "
+            "A short jog feels hard at first because I have been still for hours. "
+            "This is common on weekdays, and worse in exam weeks. "
+            "After I move a little, I feel better."
+        ),
+        sampleZh=(
+            "坐了一整天课我会觉得累，考前更累。"
+            "因为坐了好几个小时，短跑一开始也会觉得费劲。"
+            "工作日很常见，考试周更明显。"
+            "稍微动一动，就会好一点。"
+        ),
+    )
+    _p(
+        "When would you feel tired?",
+        "nearby_park_walk",
+        logic="先答傍晚下课后、晚饭前会累，待在宿舍会一直累所以去附近公园，补几乎每个工作日同一时段与走完轻松些的感受。",
+        kitHint="公园散步标出「什么时候累」，不是介绍公园。",
+        words={
+            "正面回答": ["Late afternoon", "After classes", "Before dinner"],
+            "来源或举例": ["stay in the dorm and stay tired", "walk to the nearby park", "same time of day"],
+            "频次": ["almost every weekday", "around then", "after the last class"],
+            "感受": ["feel lighter", "more OK", "the walk helps"],
+        },
+        sample=(
+            "I would feel tired in the late afternoon, after classes and before dinner. "
+            "If I stay in the dorm, the tired feeling stays, so I walk to the nearby park. "
+            "That happens almost every weekday around the same time. "
+            "The walk makes me feel lighter and more OK."
+        ),
+        sampleZh=(
+            "我会在傍晚觉得累，就是下课后、晚饭前。"
+            "待在宿舍的话累意还在，所以我会走到附近的公园。"
+            "几乎每个工作日都是这个时间。"
+            "走一走人会轻一点，也还好了。"
+        ),
+    )
+    _p(
+        "What do you do when you feel tired?",
+        "light_sports_walk",
+        logic="先答去散步或慢跑，原因是一直坐着更累，再写下课后换鞋走二十分钟，最后说脑子清楚、睡得更好。",
+        kitHint="轻运动就是累了之后的行为，按时间线说完。",
+        words={
+            "正面回答": ["A short walk or a light jog", "I move", "I don't just sit"],
+            "原因": ["sitting makes me more tired", "moving resets me", "I need a break"],
+            "时间线+行为描述": ["after class", "change shoes", "walk about twenty minutes"],
+            "影响": ["feel clearer", "sleep better", "less heavy"],
+        },
+        sample=(
+            "When I feel tired, I go for a short walk or a light jog. "
+            "Sitting still makes me more tired, so moving helps me reset. "
+            "After class I change shoes, walk for about twenty minutes, and then come back. "
+            "I feel clearer, and I sleep better at night."
+        ),
+        sampleZh=(
+            "觉得累的时候，我会去散会儿步或者慢跑一下。"
+            "一直坐着会更累，动一动能让我缓过来。"
+            "下课后我换上鞋，走大约二十分钟再回来。"
+            "脑子清楚些，晚上也睡得更好。"
+        ),
+    )
+    _p(
+        "What do you do when you feel tired?",
+        "wireless_earbuds_music",
+        logic="先答戴上耳机听轻一点的歌，原因是周围吵会更累，再写回家路上或宿舍里听一会儿，最后说更放松、脑子没那么忙。",
+        kitHint="耳机音乐是累了的做法，不要答成日常听歌习惯。",
+        words={
+            "正面回答": ["Put on earbuds", "Listen to calm music", "Switch off"],
+            "原因": ["noise makes me more tired", "music helps", "I need quiet"],
+            "时间线+行为描述": ["on the way home", "in the dorm", "listen for a while"],
+            "影响": ["more relaxed", "head less busy", "feel better"],
+        },
+        sample=(
+            "When I feel tired, I put on my wireless earbuds and listen to calm music. "
+            "Noise around me makes the tired feeling worse, so music helps me switch off. "
+            "I do this on the way home or in the dorm for a while. "
+            "I feel more relaxed, and my head feels less busy."
+        ),
+        sampleZh=(
+            "觉得累的时候，我会戴上无线耳机，听轻一点的歌。"
+            "周围太吵会更累，音乐能让我关掉那些声音。"
+            "我在回家路上听，或者在宿舍听一会儿。"
+            "人更放松，脑子也没那么忙。"
+        ),
+    )
+    _p(
+        "When you feel tired, do you still go out with your friends?",
+        "comedy_hang_out",
+        logic="先答有时还会出去，原因是有点累时一起笑比闷在屋里好，再写周末看喜剧聊天，最后说更开心、也没那么累。",
+        kitHint="喜剧聚会是「累了还出不出门」的一种选择，先扣还去不去。",
+        words={
+            "正面回答": ["Sometimes yes", "If I am only a bit tired", "I still go out"],
+            "原因": ["a laugh helps more than staying in", "friends cheer me up", "not a loud late night"],
+            "时间线+行为描述": ["meet at the weekend", "watch something funny", "chat"],
+            "影响": ["feel happier", "less tired after", "a good break"],
+        },
+        sample=(
+            "Sometimes, yes. If I feel only a bit tired, I still go out with my friends. "
+            "A comedy or a good laugh helps more than staying in my room. "
+            "We meet at the weekend, watch something funny and chat. "
+            "I feel happier, and less tired after."
+        ),
+        sampleZh=(
+            "有时还会去。如果只是有一点累，我还是会和朋友出去。"
+            "看个喜剧、一起笑一笑，比闷在屋里更有用。"
+            "我们周末见面，看点好笑的，再聊聊天。"
+            "之后我更开心，也没那么累。"
+        ),
+    )
+    _p(
+        "When you feel tired, do you still go out with your friends?",
+        "nearby_park_walk",
+        logic="先答不是总会出去，很累就不去热闹的局，再写晚饭后和一位朋友在附近公园安静走走，最后说更好也不更累。",
+        kitHint="公园散步是累了仍出门的轻版本，对比的是大群聚会，主线是还出不出门。",
+        words={
+            "正面回答": ["Not always", "Not a loud night out", "A quiet walk is enough"],
+            "原因": ["a big night makes me more tired", "I still want a little air", "one friend is enough"],
+            "时间线+行为描述": ["after dinner", "walk about ten minutes", "talk quietly in the park"],
+            "影响": ["feel better", "don't get more tired", "a calm evening"],
+        },
+        sample=(
+            "Not always. If I feel really tired, I don't go out for a loud night with lots of friends. "
+            "I would rather walk in the nearby park, maybe with one friend after dinner. "
+            "We walk about ten minutes and talk quietly. "
+            "I feel better, and I don't get more tired."
+        ),
+        sampleZh=(
+            "不是每次都去。如果真的很累，我不会和一大群朋友出去闹。",
+            "我更想在附近公园走走，也许晚饭后只跟一个朋友。"
+            "我们走大约十分钟，安静地说说话。"
+            "人会好一点，也不会更累。"
+        ),
+    )

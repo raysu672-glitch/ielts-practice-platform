@@ -446,3 +446,246 @@ def register(_p):
             "我为发展自豪，但堵车是新烦恼——我还是爱坐在车窗边看风景。"
         ),
     )
+
+    # --- group D: Hometown ---
+    _p(
+        "What kind of place is it?",
+        "hometown_local_food",
+        logic="先说是普通友好的中等城市，再举老早餐街当地小吃，补一年回去两三次与亲切放松。",
+        kitHint="先说地方类型；小吃只是地标，开头不要 Yes。",
+        words={
+            "正面回答": ["A medium-sized city", "Ordinary but friendly", "My hometown"],
+            "来源或举例": ["an old breakfast street", "local snacks", "our neighbourhood"],
+            "频次": ["two or three times a year"],
+            "感受": ["familiar", "relaxed", "like home"],
+        },
+        sample=(
+            "My hometown is a medium-sized city, ordinary but friendly. "
+            "There is an old breakfast street near our neighbourhood, and people go there for local snacks. "
+            "I go back two or three times a year. "
+            "It feels familiar and relaxed."
+        ),
+        sampleZh=(
+            "我的家乡是一座中等城市，普通但很友好。"
+            "我们小区附近有条老早餐街，大家去那儿吃当地小吃。"
+            "我一年回去两三次。"
+            "觉得熟悉，也很放松。"
+        ),
+    )
+    _p(
+        "What kind of place is it?",
+        "family_car_passenger",
+        logic="先说是离大学约三小时车程的县城，再举父母开车去附近镇子，补每个长假与安静。",
+        kitHint="地方类型用县城和车程，开车是补充不是整段游记。",
+        words={
+            "正面回答": ["A small county town", "My hometown", "Three hours by car"],
+            "来源或举例": ["parents drive", "nearby towns", "from my university"],
+            "频次": ["every long holiday"],
+            "感受": ["peaceful", "quiet roads", "close to family"],
+        },
+        sample=(
+            "My hometown is a small county town, about three hours by car from my university. "
+            "My parents drive me to nearby towns when I visit. "
+            "We do that every long holiday. "
+            "It feels peaceful, and the roads are quiet."
+        ),
+        sampleZh=(
+            "我的家乡是个小县城，离大学开车大约三小时。"
+            "我回去时父母会开车带我去附近的镇子。"
+            "每个长假都会这样。"
+            "很安宁，路也很安静。"
+        ),
+    )
+    _p(
+        "Do you like it?",
+        "hometown_local_food",
+        logic="先答喜欢家乡，原因是当地早餐，补每次假期都去与开心、能缓过来。",
+        kitHint="喜欢的原因是家乡小吃，先点明 hometown。",
+        words={
+            "正面回答": ["Yes, I like my hometown", "Yes, I do", "I like it"],
+            "原因或时间": ["local food", "the same breakfast stall", "when I go back"],
+            "频次": ["every holiday", "once or twice a year"],
+            "感受": ["happy", "helps me reset", "warm"],
+        },
+        sample=(
+            "Yes, I like my hometown. "
+            "The local food is the main reason — my parents take me to the same breakfast stall every time I go back. "
+            "I eat there on every holiday, once or twice a year. "
+            "It makes me happy and helps me reset."
+        ),
+        sampleZh=(
+            "喜欢，我喜欢我的家乡。"
+            "主要因为当地吃的——每次回去父母都带我去同一家早餐摊。"
+            "每个假期都会吃，一年一两次。"
+            "让我开心，也能缓一缓。"
+        ),
+    )
+    _p(
+        "Do you like it?",
+        "family_car_passenger",
+        logic="先答喜欢，原因是安静且父母会开车短途，补一年一两次假期与和家人近的感受。",
+        kitHint="喜欢家乡是因为安静和家庭开车，不讲小吃。",
+        words={
+            "正面回答": ["Yes, I like it", "I like my hometown", "Yes"],
+            "原因或时间": ["it is quiet", "short trips with my parents", "when I am home"],
+            "频次": ["once or twice a year", "in the holiday"],
+            "感受": ["comfortable", "close to my family", "relaxed"],
+        },
+        sample=(
+            "Yes, I like it. "
+            "My hometown is quiet, and my parents drive us on short trips when I am home. "
+            "We do that once or twice a year in the holiday. "
+            "I feel comfortable in the car and close to my family."
+        ),
+        sampleZh=(
+            "喜欢。"
+            "家乡很安静，我在家时父母会开车带我们短途走走。"
+            "假期里一年一两次。"
+            "坐在车里很舒服，也觉得离家人近。"
+        ),
+    )
+    _p(
+        "Did you like living there?",
+        "hometown_local_food",
+        logic="先答以前喜欢住，再举从小吃当地小吃，补上学时多数周末与现在仍想念。",
+        kitHint="过去时回答住在家乡；小吃是当时生活的一部分。",
+        words={
+            "正面回答": ["Yes, I really did", "I liked living there", "Good memories"],
+            "原因或时间": ["grew up with local snacks", "that taste felt like home", "when I was at school"],
+            "频次": ["most weekends"],
+            "感受": ["I still miss it", "good memories", "happy then"],
+        },
+        sample=(
+            "Yes, I really did. "
+            "I grew up with the local snacks, and that taste still feels like home. "
+            "I ate them most weekends when I lived there for school. "
+            "I have good memories, and I still miss that life."
+        ),
+        sampleZh=(
+            "很喜欢。"
+            "我是吃着当地小吃长大的，那个味道现在仍像家。"
+            "在那儿上学时，多数周末都会吃。"
+            "回忆很好，我现在还想念那种生活。"
+        ),
+    )
+    _p(
+        "Did you like living there?",
+        "family_car_passenger",
+        logic="先答喜欢住在家乡，再举周末父母开车去附近，补小时候经常这样与觉得安全放松。",
+        kitHint="过去的居住感受用家庭开车，不讲小吃。",
+        words={
+            "正面回答": ["Yes, I liked living there", "Life was slow", "I did"],
+            "原因或时间": ["parents drove us", "nearby towns", "when I was a child"],
+            "频次": ["quite often at weekends"],
+            "感受": ["safe", "relaxed", "I liked the window seat"],
+        },
+        sample=(
+            "Yes, I liked living in my hometown. "
+            "Life was slow, and my parents often drove us to nearby towns at weekends. "
+            "We did that quite often when I was a child. "
+            "I felt safe and relaxed sitting by the window."
+        ),
+        sampleZh=(
+            "喜欢，我喜欢住在家乡。"
+            "生活节奏慢，周末父母常开车带我们去附近的镇子。"
+            "小时候经常这样。"
+            "坐在车窗边觉得安全，也很放松。"
+        ),
+    )
+    _p(
+        "Do you think you will continue living there for a long time?",
+        "hometown_local_food",
+        logic="先答未必长期住，再举仍爱回去吃当地食物但人在另一座城市上学，补一年一两次与短期不打算常住。",
+        kitHint="观点先给期限；小吃只说明想念，不把答案写成还会定居。",
+        words={
+            "正面回答": ["Maybe not for a long time", "Not all the time", "Not right away"],
+            "举例或原因": ["I love the local food", "I study in another city", "I only visit"],
+            "作用或影响": ["trips make me happy", "not full time yet", "I still go home"],
+            "感受": ["happy on visits", "not ready to stay", "I miss the food"],
+        },
+        sample=(
+            "Maybe not for a long time. "
+            "I love the local food when I visit, but I study in another city now. "
+            "I only go home once or twice a year. "
+            "Those trips make me happy, but I don't plan to live there all the time yet."
+        ),
+        sampleZh=(
+            "未必会长期住。"
+            "回去时我很爱当地吃的，但我现在在另一座城市上学。"
+            "一年只回家一两次。"
+            "这些行程让我开心，可我还不打算一直住在那儿。"
+        ),
+    )
+    _p(
+        "Do you think you will continue living there for a long time?",
+        "family_car_passenger",
+        logic="先答不确定，再举家乡安静、开车不错但课在别的城市，补长假回去与以后也许再住。",
+        kitHint="家庭开车说明还想回去，主答是会不会长期住。",
+        words={
+            "正面回答": ["I'm not sure", "Not right now", "Maybe later"],
+            "举例或原因": ["hometown is peaceful", "short car trips", "classes are in another city"],
+            "作用或影响": ["I go back on long holidays", "I may live there later", "not while I study"],
+            "感受": ["close to my family", "peaceful", "I still miss it"],
+        },
+        sample=(
+            "I'm not sure. "
+            "My hometown is peaceful, and short car trips with my parents are nice, but my classes are in another city. "
+            "I go back on long holidays. "
+            "I still feel close to my family, so I may live there again later."
+        ),
+        sampleZh=(
+            "还不确定。"
+            "家乡很安静，和父母短途开车也不错，但我的课在另一座城市。"
+            "长假我会回去。"
+            "还是觉得离家人近，所以以后也许会再住回去。"
+        ),
+    )
+    # Hometown「住了多久」与 Area 题干相同，必须点明 hometown，勿写地铁租房
+    _p(
+        "How long have you lived there?",
+        "hometown_local_food",
+        logic="①正面：长大到上大学前一直住 ②举例：老街早餐、家里附近 ③频次：童年到高中 ④感受：很熟。",
+        kitHint="家乡住多久=成长岁月+本地吃，禁止写成现在租房地铁。",
+        words={
+            "正面回答": ["Until university", "Most of my life", "About eighteen years"],
+            "来源或举例": ["old breakfast street", "family home", "neighbourhood snacks"],
+            "频次": ["whole childhood", "before I left for uni"],
+            "感受": ["very familiar", "like home", "I still miss it"],
+        },
+        sample=(
+            "I lived in my hometown for most of my life — about eighteen years until university. "
+            "Our family home was near an old breakfast street, so that area felt normal every morning. "
+            "That was my whole childhood and secondary school. "
+            "It still feels very familiar, and I miss it a bit."
+        ),
+        sampleZh=(
+            "我在家乡住了大半辈子——上大学前大概十八年。"
+            "家在老早餐街附近，早上那一带很日常。"
+            "整个童年和中学都在那儿。"
+            "现在仍觉得很熟，也会有点想家。"
+        ),
+    )
+    _p(
+        "How long have you lived there?",
+        "family_car_passenger",
+        logic="①正面：出生到离家读书 ②举例：周末爸妈开车带出去玩 ③频次：长假仍回去 ④感受：根基还在。",
+        kitHint="家乡时长=家庭车程记忆，主答住了多久。",
+        words={
+            "正面回答": ["From birth until uni", "Around eighteen years", "Grew up there"],
+            "来源或举例": ["weekend car trips", "parents drove", "nearby towns"],
+            "频次": ["weekends then", "long holidays now"],
+            "感受": ["rooted there", "close to family", "still home"],
+        },
+        sample=(
+            "I grew up there from birth until I left for university — around eighteen years. "
+            "My parents often drove me to nearby towns at weekends, so the place felt wide but still home. "
+            "Now I only go back on long holidays. "
+            "I still feel rooted there and close to my family."
+        ),
+        sampleZh=(
+            "我从出生住到上大学离开——大概十八年。"
+            "周末爸妈常开车带我去附近小镇，地方不小但仍是家。"
+            "现在只在长假回去。"
+            "还是觉得根在那儿，也亲近家人。"
+        ),
+    )

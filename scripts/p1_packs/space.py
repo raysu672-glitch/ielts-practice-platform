@@ -291,3 +291,147 @@ def register(_p):
             "我觉得有希望——要时间，但值得学。"
         ),
     )
+    _p(
+        "Do you want to know more about outer space?",
+        "space_docs_night",
+        logic="先答想了解更多，再举晚上看行星和火箭纪录片，补一周几次与好奇感受。",
+        kitHint="航天纪录片是想多了解太空的方式。",
+        words={
+            "正面回答": ["Yes, I do", "Still curious", "More than I know now"],
+            "来源或举例": ["short space documentaries", "planets and rockets", "at night"],
+            "频次": ["a few nights a week", "before sleep"],
+            "感受": ["curious", "I want to know more", "calm and interested"],
+        },
+        sample=(
+            "Yes, I do. I want to know more than the basic facts I have now. "
+            "I watch short space documentaries at night, about planets and rockets. "
+            "I do that a few nights a week before sleep. "
+            "I feel curious, and I still want to learn more."
+        ),
+        sampleZh=(
+            "想。我想了解的比现在知道的基础内容更多。"
+            "晚上我会看短的航天纪录片，讲行星和火箭。"
+            "一周有几个晚上，睡前看。"
+            "我很好奇，还想继续了解。"
+        ),
+    )
+    _p(
+        "Do you want to know more about outer space?",
+        "school_science_lab",
+        logic="先答想，再说明科学课只讲了地球和月球的基础，补每周课与想自己再学的感受。",
+        kitHint="学校科学课是已有基础，用来说明还想多了解，不要改成夜间纪录片主线。",
+        words={
+            "正面回答": ["Yes", "School was only a start", "Earth and the moon"],
+            "来源或举例": ["science class", "basic ideas", "simple lessons"],
+            "频次": ["every week in secondary school", "in my own time now"],
+            "感受": ["curious", "I would like to learn more", "the classes helped"],
+        },
+        sample=(
+            "Yes. Science class gave me basic ideas about the Earth and the moon, but that is only a start. "
+            "We had lessons every week in secondary school. "
+            "Those classes made me curious. "
+            "I would like to learn more in my own time."
+        ),
+        sampleZh=(
+            "想。科学课让我知道地球和月球的基础内容，但那只是开始。"
+            "中学几乎每周都有课。"
+            "那些课让我产生了好奇。"
+            "我还想自己再多学一些。"
+        ),
+    )
+    _p(
+        "Do you enjoy watching science-fiction films/movies set in space?",
+        "space_docs_night",
+        logic="先答喜欢一部分，原因是和看过的纪录片接近，补周末偶尔看与仍更信纪录片的感受。",
+        kitHint="太空电影要扣题；纪录片是比较对象，不能把回答变成只看纪录片。",
+        words={
+            "正面回答": ["Yes, some of them", "When they feel close to real space", "Not every film"],
+            "原因或时间": ["planets and travel", "weekends", "after documentaries"],
+            "频次": ["now and then", "a film at weekends"],
+            "感受": ["excited", "fun", "I still prefer real documentaries for facts"],
+        },
+        sample=(
+            "Yes, I enjoy some of them. "
+            "I like space films when they show planets and travel in a way that feels close to the documentaries I watch. "
+            "I see one now and then at weekends. "
+            "I feel excited, though I still prefer real documentaries when I want facts."
+        ),
+        sampleZh=(
+            "有些我喜欢。"
+            "如果太空电影里的行星和旅行，跟我看的纪录片比较接近，我就愿意看。"
+            "周末偶尔会看一部。"
+            "我会觉得兴奋，但想了解事实时，我还是更喜欢真正的纪录片。"
+        ),
+    )
+    _p(
+        "Do you enjoy watching science-fiction films/movies set in space?",
+        "douyin_scroll_habit",
+        logic="先答算喜欢、但是轻松地看短片，再写抖音上的太空电影片段，补睡前频率与好玩感受。",
+        kitHint="短视频是看太空电影片段的方式，必须仍然在答太空科幻片。",
+        words={
+            "正面回答": ["Yes, in a light way", "Short clips", "Space movies"],
+            "原因或时间": ["a few minutes", "before sleep", "easy to start"],
+            "频次": ["most evenings", "when I have a short break"],
+            "感受": ["fun", "space feels closer", "relaxed"],
+        },
+        sample=(
+            "Yes, in a light way. "
+            "I often watch short clips from space movies on Douyin when I only have a few minutes. "
+            "I do that most evenings before sleep. "
+            "They are fun, and they make space feel a bit less far away."
+        ),
+        sampleZh=(
+            "算喜欢，但是很轻松的那种。"
+            "只有几分钟时，我常在抖音上看太空电影的短片段。"
+            "多数晚上睡前会看。"
+            "很好玩，也让太空感觉没那么远。"
+        ),
+    )
+    _p(
+        "Would you like to go into outer space in the future?",
+        "space_docs_night",
+        logic="先答想法有趣但自己不会真去，再写看纪录片就够了，补一周几次与留在屏幕前的感受。",
+        kitHint="纪录片满足好奇，直接回答愿不愿意亲自上天。",
+        words={
+            "正面回答": ["I like the idea", "I would not really go", "Documentaries are enough"],
+            "原因或时间": ["night-time space films", "a rocket sounds hard", "I can learn from the screen"],
+            "频次": ["a few nights a week", "at home"],
+            "感受": ["curious", "happy to watch", "safer on Earth"],
+        },
+        sample=(
+            "I like the idea, but I do not think I would really go. "
+            "Watching space documentaries at night is enough for me. "
+            "I do that a few nights a week. "
+            "I feel curious and happy to learn from the screen, not from a rocket."
+        ),
+        sampleZh=(
+            "这个想法我喜欢，但我觉得自己不会真的去。"
+            "晚上看航天纪录片对我来说就够了。"
+            "一周会看几个晚上。"
+            "我很好奇，也乐意在屏幕前了解，而不是坐火箭。"
+        ),
+    )
+    _p(
+        "Would you like to go into outer space in the future?",
+        "school_science_lab",
+        logic="先答也许很久以后、近期不会，原因是课上只学过基础且真去有点怕，补每周课与留在地球的感受。",
+        kitHint="科学课激发兴趣，但回答仍是愿不愿意进入太空。",
+        words={
+            "正面回答": ["Maybe one day", "Not soon", "I would rather stay"],
+            "原因或时间": ["school science made me curious", "only the basics", "a real trip sounds scary"],
+            "频次": ["lessons every week back then", "not a plan now"],
+            "感受": ["curious", "a bit scared", "happy on Earth"],
+        },
+        sample=(
+            "Maybe one day, but not soon. "
+            "School science made space interesting, yet a real trip sounds hard and a bit scary. "
+            "I only studied the basics in class every week. "
+            "I feel curious, but I would rather stay on Earth and keep learning."
+        ),
+        sampleZh=(
+            "也许很久以后会想，但不是很快。"
+            "学校的科学课让太空变得有趣，可真正去一趟听起来很难，也有点怕。"
+            "我在课上每周学的只是基础。"
+            "我有好奇心，但更想留在地球上继续了解。"
+        ),
+    )

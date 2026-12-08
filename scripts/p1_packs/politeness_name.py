@@ -582,3 +582,464 @@ def register(_p):
             "我觉得实用，只要该用正式名时仍尊重就好。"
         ),
     )
+
+    # ---- Name：记别人的名字（禁止写成取名含义）----
+    _p(
+        "Is it easy for you to remember people's names?",
+        "name_nickname_school",
+        logic="先答不太容易，再举外号太多会对不上人，补开学头几周的频率与尴尬但还好的感受。",
+        kitHint="记的是别人的名和外号；外号只说明为什么难记，不讲自己名字的意思。",
+        words={
+            "正面回答": ["Not really easy", "Many short nicknames", "I mix them up"],
+            "来源或举例": ["class nicknames", "one hello only", "who owns which name"],
+            "频次": ["first weeks of term", "new classes", "after a reshuffle"],
+            "感受": ["a bit awkward", "OK if I ask again", "normal"],
+        },
+        sample=(
+            "Not really. It is not easy for me to remember people's names when a class uses many short nicknames. "
+            "I mix up who owns which name after only one hello. "
+            "That happens most in the first weeks of a new term. "
+            "I feel a bit awkward, but it is OK if I ask again."
+        ),
+        sampleZh=(
+            "不太容易。班里短外号一多，我就不好记别人的名字。"
+            "只打过一次招呼，我就对不上谁是哪个称呼。"
+            "新学期头几周最常这样。"
+            "有点尴尬，不过再问一次也还好。"
+        ),
+    )
+    _p(
+        "Is it easy for you to remember people's names?",
+        "polite_thank_you",
+        logic="先答并不总是容易，再举道谢时把名字再说一遍的办法，补见面第一周的频率与礼貌感受。",
+        kitHint="谢谢套装服务「怎么记住别人的名字」，不是讲自己有没有礼貌这一题。",
+        words={
+            "正面回答": ["Not always easy", "I try", "Names slip away"],
+            "来源或举例": ["say the name with thank you", "in a shop", "after class"],
+            "频次": ["first week", "each new person", "when we meet"],
+            "感受": ["helps a little", "more polite", "glad if I get it right"],
+        },
+        sample=(
+            "It is not always easy for me to remember people's names. "
+            "I try to say the name again when I say thank you, like in a shop or after class. "
+            "I do that in the first week whenever I meet someone new. "
+            "It helps a little, and I feel more polite if I get the name right."
+        ),
+        sampleZh=(
+            "我并不总是容易记住别人的名字。"
+            "我会在说谢谢时把名字再念一遍，比如在店里或下课后。"
+            "第一周每见到一个新人我都试试。"
+            "有一点用，叫对了我也觉得更有礼貌。"
+        ),
+    )
+    _p(
+        "How do you remember people's names?",
+        "name_nickname_school",
+        logic="先答靠短外号来记，再写在心里重复简称，补开学每天练与记得更牢的感受。",
+        kitHint="方法是把人和同学喊的短称呼绑在一起，仍是在答怎么记名字。",
+        words={
+            "正面回答": ["Link a short nickname", "Repeat the short form", "Match face and name"],
+            "来源或举例": ["classmates shorten names", "say it in my head", "after class"],
+            "频次": ["first weeks", "almost every school day", "until it sticks"],
+            "感受": ["natural", "sticks better", "less mix-up"],
+        },
+        sample=(
+            "I remember people's names by linking them to a short nickname. "
+            "If classmates shorten a name, I repeat that short form in my head after class. "
+            "I do this in the first weeks, almost every school day. "
+            "It feels natural, and the name sticks better."
+        ),
+        sampleZh=(
+            "我记别人名字，是把人和一个短外号连在一起。"
+            "同学把名字缩短了，我就下课后在心里把那个简称再念几遍。"
+            "开学头几周几乎每个上学日都这么做。"
+            "挺自然，名字也更记得住。"
+        ),
+    )
+    _p(
+        "How do you remember people's names?",
+        "polite_thank_you",
+        logic="先答道谢时带上对方名字，再举食堂和课堂例子，补第一周每次见面与有用的感受。",
+        kitHint="礼貌用语是记忆方法：谢谢+名字，不改成礼貌习惯专题。",
+        words={
+            "正面回答": ["Say the name when I thank them", "Use it out loud", "Repeat on purpose"],
+            "来源或举例": ["thank you plus the name", "canteen", "in class"],
+            "频次": ["every meeting in week one", "until I know them", "a few times"],
+            "感受": ["useful", "people seem happy", "easier next time"],
+        },
+        sample=(
+            "I remember people's names by saying them when I thank someone. "
+            "For example, I say thank you and add the name at the canteen or in class. "
+            "I try this every time we meet in the first week. "
+            "I feel it is useful, and people seem happy I remembered."
+        ),
+        sampleZh=(
+            "我记别人名字的办法，是道谢时把名字说出来。"
+            "比如在食堂或课堂上说谢谢，再补上对方的名字。"
+            "第一周每次见面我都试试。"
+            "我觉得有用，对方也高兴我记住了。"
+        ),
+    )
+    _p(
+        "How do you feel when people can't remember your name?",
+        "name_nickname_school",
+        logic="先答有点尴尬但外号能接受，再举新同学只记得简称的例子，补开学频率与还好的感受。",
+        kitHint="感受题：别人忘的是我的名字；学校外号是缓和的例子，不是取名故事。",
+        words={
+            "正面回答": ["A bit awkward", "OK with my nickname", "I don't mind much"],
+            "来源或举例": ["school short name", "new classmates", "they ask again"],
+            "频次": ["start of term", "sometimes", "with new people"],
+            "感受": ["warm if they use the nickname", "friendly", "fine overall"],
+        },
+        sample=(
+            "I feel a bit awkward when people can't remember my name, but I don't mind if they use my school nickname. "
+            "Friends still call me the short name from secondary school, so that feels warm. "
+            "It happens sometimes with new classmates at the start of term. "
+            "Overall it is OK, as long as they ask again in a friendly way."
+        ),
+        sampleZh=(
+            "别人记不住我的名字时我会有点尴尬，但他们用学校里的外号我就不介意。"
+            "朋友到现在还叫我中学那个简称，我觉得挺暖。"
+            "开学时和新同学之间有时会这样。"
+            "总体还好，只要他们友好地再问一次。"
+        ),
+    )
+    _p(
+        "How do you feel when people can't remember your name?",
+        "polite_thank_you",
+        logic="先答有点难受但保持礼貌，再写微笑重报名字并道谢，补偶发频率与不大惊小怪的感受。",
+        kitHint="礼貌是我的反应：再报一次名字、说没关系，不是展开家教故事。",
+        words={
+            "正面回答": ["A little sad", "I stay polite", "I say it again"],
+            "来源或举例": ["smile and repeat my name", "add thank you", "not awkward for long"],
+            "频次": ["now and then", "after one meeting", "not every day"],
+            "感受": ["fine if they try", "no big deal", "still friendly"],
+        },
+        sample=(
+            "I feel a little sad when people can't remember my name, but I stay polite. "
+            "I smile, say my name again, and add a thank you so the moment is not awkward. "
+            "This happens now and then when I meet someone only once. "
+            "I feel it is fine if they try, and I don't make a fuss."
+        ),
+        sampleZh=(
+            "别人记不住我的名字时我会有点难受，但我还是保持礼貌。"
+            "我会笑一下，把名字再说一遍，再补一句谢谢，免得场面尴尬。"
+            "只见过一次的人，偶尔会这样。"
+            "对方愿意试我就觉得还好，我也不会小题大做。"
+        ),
+    )
+    _p(
+        "Do you often forget people's names?",
+        "polite_thank_you",
+        logic="先承认有时会忘，再举只打过招呼、之后想道谢却叫不出名字，补月初频率与道歉再问的感受。",
+        kitHint="忘的是别人的名字；道谢只是发现自己忘了的场景，不写自己名字好不好听。",
+        words={
+            "正面回答": ["Sometimes yes", "After one hello", "The name is gone"],
+            "来源或举例": ["face stays", "want to say thank you", "have to ask again"],
+            "频次": ["a few times a month", "start of term", "busy weeks"],
+            "感受": ["embarrassed", "apologise", "ask politely"],
+        },
+        sample=(
+            "Yes, I sometimes forget people's names if I only said hello once. "
+            "I remember the face, but the name is gone when I want to say thank you later. "
+            "That might happen a few times a month at the start of term. "
+            "I feel embarrassed, so I apologise and ask again in a polite way."
+        ),
+        sampleZh=(
+            "会的，如果只打过一次招呼，我有时会忘别人的名字。"
+            "脸还记得，等我想道谢时名字已经没了。"
+            "开学那阵大概一个月会有几次。"
+            "挺尴尬，所以我会道歉，再礼貌地问一遍。"
+        ),
+    )
+    # ---- Politeness：同桌当季（童年学礼貌 / 怎么表现 / 是否重要）----
+    _p(
+        "How did you learn to be polite as a child?",
+        "polite_thank_you",
+        logic="①正面：爸妈教说谢谢请 ②举例：拿东西先道谢 ③频次：家里天天练 ④感受：成习惯。",
+        kitHint="学礼貌=家里道谢请让，不写记名字。",
+        words={
+            "正面回答": ["From my parents", "Please and thank you", "At home first"],
+            "来源或举例": ["say thank you", "ask before taking", "hold the door"],
+            "频次": ["every day at home", "before meals", "when guests came"],
+            "感受": ["natural now", "useful", "not hard"],
+        },
+        sample=(
+            "I learned to be polite from my parents when I was little. "
+            "They made me say please and thank you before I took something or when guests came. "
+            "We practised that every day at home, especially before meals. "
+            "It feels natural now and useful in daily life."
+        ),
+        sampleZh=(
+            "我小时候主要是爸妈教我礼貌。"
+            "拿东西前要说请、谢谢，有客人来也要这样。"
+            "家里天天练，尤其吃饭前。"
+            "现在已经很自然，日常生活也用得上。"
+        ),
+    )
+    _p(
+        "How did you learn to be polite as a child?",
+        "patient_teacher_help",
+        logic="①正面：老师课堂也教 ②举例：举手提问、道谢 ③频次：小学每节课 ④感受：不敢失礼。",
+        kitHint="学礼貌=老师课堂规矩，不写作业专题。",
+        words={
+            "正面回答": ["Also from teachers", "School rules", "Raise my hand"],
+            "来源或举例": ["say thank you after class", "wait my turn", "listen quietly"],
+            "频次": ["every lesson in primary school", "most weekdays"],
+            "感受": ["a bit strict", "clear", "still remember"],
+        },
+        sample=(
+            "I also learned politeness from teachers at primary school. "
+            "They asked us to raise our hand, wait our turn, and say thank you after class. "
+            "We did that every lesson on weekdays. "
+            "It felt a bit strict then, but the rules were clear and I still remember them."
+        ),
+        sampleZh=(
+            "小学老师也教过我礼貌。"
+            "要举手、排队等、下课后说谢谢。"
+            "工作日几乎每节课都这样要求。"
+            "当时觉得严，但规矩清楚，我到现在还记得。"
+        ),
+    )
+    _p(
+        "What did you do to show your politeness as a child?",
+        "polite_thank_you",
+        logic="①正面：多说谢谢请 ②举例：帮拿东西、让座 ③频次：家里客人来时 ④感受：大人会夸。",
+        kitHint="表现礼貌=具体道谢/让行动作。",
+        words={
+            "正面回答": ["Said thank you a lot", "Please when asking", "Helped with small things"],
+            "来源或举例": ["pass dishes", "hold the door", "greet guests"],
+            "频次": ["when guests visited", "most evenings at home"],
+            "感受": ["parents praised me", "felt grown-up", "simple but clear"],
+        },
+        sample=(
+            "As a child I showed politeness by saying thank you and please a lot. "
+            "I also held the door, passed dishes, and greeted guests at home. "
+            "I did that most when guests visited in the evening. "
+            "My parents praised me, and it felt simple but clear."
+        ),
+        sampleZh=(
+            "小时候我表现礼貌主要是多说谢谢和请。"
+            "也会帮忙扶门、递菜、跟客人打招呼。"
+            "多半是晚上有客人来的时候。"
+            "爸妈会夸我，我觉得简单但很清楚。"
+        ),
+    )
+    _p(
+        "What did you do to show your politeness as a child?",
+        "patient_teacher_help",
+        logic="①正面：在学校听老师、举手 ②举例：课后帮擦黑板道谢 ③频次：几乎每天 ④感受：老师更耐心。",
+        kitHint="表现礼貌=学校对老师的具体行动。",
+        words={
+            "正面回答": ["Listened in class", "Raised my hand", "Helped after class"],
+            "来源或举例": ["clean the board", "say thank you to the teacher", "wait quietly"],
+            "频次": ["almost every school day", "after lessons"],
+            "感受": ["teachers were kinder", "less scolding", "proud"],
+        },
+        sample=(
+            "At school I showed politeness by listening and raising my hand. "
+            "After class I sometimes cleaned the board and said thank you to the teacher. "
+            "I did that almost every school day. "
+            "Teachers were kinder then, and I felt a bit proud."
+        ),
+        sampleZh=(
+            "在学校我靠认真听讲、举手来表现礼貌。"
+            "下课后有时帮擦黑板，再跟老师说谢谢。"
+            "几乎每个上学日都这样。"
+            "老师会更温和，我也有点小骄傲。"
+        ),
+    )
+    _p(
+        "Do you think being polite is very important?",
+        "polite_thank_you",
+        logic="①正面：很重要 ②举例：道谢能让相处顺 ③作用：少尴尬多信任 ④感受：值得坚持。",
+        kitHint="观点：礼貌重要=日常道谢的作用。",
+        words={
+            "正面回答": ["Yes, very important", "In daily life", "Small words matter"],
+            "举例或原因": ["say thank you", "please when asking", "softens hard moments"],
+            "作用或影响": ["less awkward", "more trust", "easier teamwork"],
+            "感受": ["worth it", "basic respect", "I try every day"],
+        },
+        sample=(
+            "Yes, I think being polite is very important in daily life. "
+            "Small words like please and thank you soften hard moments with classmates or staff. "
+            "That builds more trust and makes teamwork easier. "
+            "It feels like basic respect, so I try every day."
+        ),
+        sampleZh=(
+            "我觉得礼貌在日常生活里很重要。"
+            "请、谢谢这类小词能缓和跟同学或工作人员的尴尬场面。"
+            "也更容易建立信任、一起做事。"
+            "这是基本尊重，所以我天天都会注意。"
+        ),
+    )
+    _p(
+        "Do you think being polite is very important?",
+        "patient_teacher_help",
+        logic="①正面：重要，尤其对老师长辈 ②举例：耐心讲解也换来尊重 ③作用：课堂更顺 ④感受：双方都轻松。",
+        kitHint="观点：礼貌重要=师生互动里的尊重。",
+        words={
+            "正面回答": ["Yes", "Especially with teachers", "Respect both ways"],
+            "举例或原因": ["thank a patient teacher", "listen without cutting in", "ask questions politely"],
+            "作用或影响": ["smoother classes", "more help later", "better atmosphere"],
+            "感受": ["fair", "less stress", "I still do it"],
+        },
+        sample=(
+            "Yes — especially with teachers and older people. "
+            "When a patient teacher explains again, thanking them and listening without cutting in matters. "
+            "That makes classes smoother and you get more help later. "
+            "It feels fair and less stressful, so I still do it."
+        ),
+        sampleZh=(
+            "重要——尤其对老师和长辈。"
+            "老师耐心再讲一遍时，道谢、不抢话都很要紧。"
+            "课堂更顺，以后也更愿意帮你。"
+            "觉得公平、压力也小，所以我现在还这样做。"
+        ),
+    )
+
+    # ---- Politeness ----
+    _p(
+        "How did you learn to be polite as a child?",
+        "polite_thank_you",
+        logic="先答是父母教的，再举在店里和公车上说谢谢、请，补小时候几乎每天纠正与现在觉得自然有用的感受。",
+        kitHint="谢谢是童年怎么学会礼貌的例子，不要改成记名字。",
+        words={
+            "正面回答": ["From my parents", "As a child", "At home and outside"],
+            "来源或举例": ["say thank you and please", "in shops", "on the bus"],
+            "频次": ["almost every day", "when I forgot", "as a child"],
+            "感受": ["natural now", "still useful", "a good habit"],
+        },
+        sample=(
+            "I learned to be polite as a child from my parents. "
+            "They made me say thank you and please in shops and on the bus. "
+            "They corrected me almost every day when I forgot. "
+            "Those words feel natural now, and I still think they are useful."
+        ),
+        sampleZh=(
+            "我小时候的礼貌是父母教的。"
+            "他们让我在店里和公车上说谢谢、请。"
+            "我一忘，他们几乎每天都会纠正。"
+            "这些话现在很自然，我仍然觉得有用。"
+        ),
+    )
+    _p(
+        "How did you learn to be polite as a child?",
+        "patient_teacher_help",
+        logic="先答学校里也学过，再举耐心老师教等待、说请、帮助后道谢，补每个上学日与觉得清楚、习惯还在的感受。",
+        kitHint="老师是童年学礼貌的另一来源，主线是怎么学会，不是评价老师好不好。",
+        words={
+            "正面回答": ["At school as well", "A patient teacher", "As a child"],
+            "来源或举例": ["wait before speaking", "say please", "thank her after help"],
+            "频次": ["every school day", "in class", "when I was a child"],
+            "感受": ["clear", "those habits feel OK", "still with me"],
+        },
+        sample=(
+            "I learned to be polite as a child at school as well. "
+            "A patient teacher showed us to wait, say please, and thank her after help. "
+            "We practised that every school day in class. "
+            "I felt it was clear, and those habits still feel OK to me."
+        ),
+        sampleZh=(
+            "我小时候在学校也学过礼貌。"
+            "一位很有耐心的老师教我们先等一等，说请，得到帮助后再谢谢她。"
+            "每个上学日在课堂上都会练。"
+            "我觉得很清楚，这些习惯现在也还好。"
+        ),
+    )
+    _p(
+        "What did you do to show your politeness as a child?",
+        "polite_thank_you",
+        logic="先答说谢谢和扶门，再写父母希望在家和店里都这样做，补几乎每天与周围人更高兴的感受。",
+        kitHint="展示礼貌的具体动作是谢谢和扶门，直接扣童年做了什么。",
+        words={
+            "正面回答": ["Said thank you", "Held the door", "Small acts"],
+            "来源或举例": ["at home", "in shops", "parents wanted this"],
+            "频次": ["almost every day", "not only special days", "as a child"],
+            "感受": ["felt normal", "people seemed happier", "respectful"],
+        },
+        sample=(
+            "As a child I showed politeness by saying thank you and holding the door. "
+            "My parents wanted those small acts at home and in shops. "
+            "I did them almost every day, not only on special days. "
+            "It felt normal, and people around me seemed happier."
+        ),
+        sampleZh=(
+            "小时候我用说谢谢和帮人扶门来表现礼貌。"
+            "父母希望这些小事在家里和店里都做。"
+            "我几乎每天都做，不只是特殊日子。"
+            "感觉很平常，周围的人好像也更高兴。"
+        ),
+    )
+    _p(
+        "What did you do to show your politeness as a child?",
+        "patient_teacher_help",
+        logic="先答课堂上举手等待，帮助后道谢再坐下，补大多数上学日与课堂更安静的感受。",
+        kitHint="课堂礼貌动作扣「怎么表现礼貌」，老师是场景不是整篇老师故事。",
+        words={
+            "正面回答": ["Raised my hand", "Waited", "Said thank you"],
+            "来源或举例": ["in class", "after the teacher helped", "before I sat down"],
+            "频次": ["most school days", "as a child", "after help"],
+            "感受": ["class felt calmer", "the right thing", "natural"],
+        },
+        sample=(
+            "As a child I showed politeness in class by raising my hand and waiting. "
+            "After the teacher helped me, I said thank you before I sat down. "
+            "I did that on most school days. "
+            "The class felt calmer, and I felt it was the right thing."
+        ),
+        sampleZh=(
+            "小时候我在课堂上举手、先等一等，以此来表现礼貌。"
+            "老师帮完我，我先说谢谢再坐下。"
+            "大多数上学日都这样。"
+            "课堂更安静，我也觉得这样做是对的。"
+        ),
+    )
+    _p(
+        "Do you think being polite is very important?",
+        "polite_thank_you",
+        logic="先答很重要，再举说谢谢和排队让小事更顺，然后说能避免尴尬，最后觉得日常礼貌让人更舒服。",
+        kitHint="观点题用谢谢和排队作例子，不要写成童年家教回忆。",
+        words={
+            "正面回答": ["Yes, very important", "Small manners matter", "I think so"],
+            "举例或原因": ["saying thank you", "waiting in line", "in a shop or on the bus"],
+            "作用或影响": ["smoother talks", "people get along", "fewer awkward moments"],
+            "感受": ["happier", "everyday manners feel clear", "worth keeping"],
+        },
+        sample=(
+            "Yes, I think being polite is very important. "
+            "Saying thank you and waiting in line makes small talks smoother, like in a shop or on the bus. "
+            "It helps people get along and avoids awkward moments. "
+            "I feel happier when everyday manners stay simple and clear."
+        ),
+        sampleZh=(
+            "是的，我觉得有礼貌非常重要。"
+            "说谢谢、排队，能让店里或公车上的小交谈更顺。"
+            "这帮助大家相处，也少一些尴尬。"
+            "日常礼貌保持简单清楚时，我更高兴。"
+        ),
+    )
+    _p(
+        "Do you think being polite is very important?",
+        "patient_teacher_help",
+        logic="先答很重要尤其在学校，再举耐心老师教请和谢谢让课堂安静、可以提问，然后说现在求助仍有用，最后觉得更自在。",
+        kitHint="老师的例子服务「礼貌重不重要」，不要答成最喜欢的老师。",
+        words={
+            "正面回答": ["Yes, very important", "Especially at school", "Manners matter"],
+            "举例或原因": ["please and thank you", "a patient teacher", "ask without cutting in"],
+            "作用或影响": ["class stays calm", "still helps after class", "people listen"],
+            "感受": ["more comfortable", "the day goes better", "I agree"],
+        },
+        sample=(
+            "Yes, being polite is very important, especially at school. "
+            "A patient teacher taught us that please and thank you keep the class calm, so students can ask questions without cutting in. "
+            "That habit still helps me when I need help after class. "
+            "I feel more comfortable, and the day goes better."
+        ),
+        sampleZh=(
+            "是的，有礼貌非常重要，在学校里尤其如此。"
+            "一位很有耐心的老师教我们，说请和谢谢能让课堂安静，同学可以提问而不打断别人。"
+            "现在我下课后需要帮助时，这个习惯仍然有用。"
+            "我觉得更自在，一天也会更顺。"
+        ),
+    )

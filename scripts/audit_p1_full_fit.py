@@ -55,8 +55,8 @@ TOPIC_HINTS: dict[str, tuple[str, ...]] = {
     "feeling bored": ("bored", "boring", "kill time", "scroll", "hang out"),
     "tiredness": ("tired", "exhaust", "rest", "break", "sleep", "nap", "relax"),
     "politeness": ("polite", "thank", "please", "manners", "respect", "door"),
-    "name": ("name", "call", "meaning", "parents"),
-    "opportunities": ("opportunit", "chance", "offer", "internship"),
+    "name": ("name", "call", "remember", "forget", "nickname", "meaning", "parents"),
+    "opportunities": ("opportunit", "chance", "try", "offer", "internship", "notice", "camp"),
     "work or studies": ("student", "stud", "class", "library", "major", "job", "career", "assignment", "exam", "degree", "campus", "business"),
 }
 

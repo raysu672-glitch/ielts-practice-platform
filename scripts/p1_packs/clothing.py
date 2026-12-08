@@ -435,3 +435,171 @@ def register(_p):
             "不为追流行吃苦；干净休闲就够，镜子帮我快速搞定。"
         ),
     )
+    _p(
+        "Do you spend a lot of time choosing clothes?",
+        "hallway_mirror_routine",
+        logic="先答花得不多，再写门口镜子看一眼外套，补每个上学日与省事感受。",
+        kitHint="出门照镜是短检查，用来说明选择时间短。",
+        words={
+            "正面回答": ["Not really", "About a minute", "A quick check"],
+            "来源或举例": ["hallway mirror", "hair and jacket", "by the door"],
+            "频次": ["every weekday morning", "before I head out"],
+            "感受": ["quick", "neat enough", "no stress"],
+        },
+        sample=(
+            "Not really. I do not spend a lot of time choosing clothes. "
+            "After I get dressed, I look in the hallway mirror for about a minute and check my hair and jacket. "
+            "I do that every weekday before I head out. "
+            "It feels quick, and I still look neat enough for class."
+        ),
+        sampleZh=(
+            "不算。我不会花很多时间挑衣服。"
+            "穿好后在门口镜子前看大约一分钟，检查头发和外套。"
+            "每个上学日出门前都这样。"
+            "很快，上课也够整齐。"
+        ),
+    )
+    _p(
+        "Do you wear clothes of different styles on weekdays and weekends?",
+        "campus_tee_coat",
+        logic="先答会有一点不同，再举例工作日 T 恤外套、周末稍干净的休闲，补每周频率与感受。",
+        kitHint="校园 T 恤外套是工作日主套，周末仍休闲但稍讲究。",
+        words={
+            "正面回答": ["Yes, a bit", "Still casual", "Weekdays are simpler"],
+            "来源或举例": ["t-shirt and coat for class", "a cleaner t-shirt at weekends", "with friends"],
+            "频次": ["most weeks", "every weekday versus weekend"],
+            "感受": ["practical on school days", "more relaxed at weekends", "easy"],
+        },
+        sample=(
+            "Yes, a little. On weekdays I wear a simple t-shirt and a coat for class. "
+            "At weekends I may choose a cleaner t-shirt if I hang out with friends, but it is still casual. "
+            "I do this most weeks. "
+            "School days feel practical, and weekends feel a bit more relaxed."
+        ),
+        sampleZh=(
+            "会有一点不同。工作日上课我穿简单 T 恤加外套。"
+            "周末和朋友出去会换一件更干净的 T 恤，但还是休闲。"
+            "多数周都这样。"
+            "上学实用，周末更放松一点。"
+        ),
+    )
+    _p(
+        "Do you wear clothes of different styles on weekdays and weekends?",
+        "campus_sweatshirt",
+        logic="先答凉天会换，再写工作日卫衣加外套、周末常脱掉厚外套，补秋冬频率与感受。",
+        kitHint="卫衣是两天都穿的核心，差别在要不要厚外套。",
+        words={
+            "正面回答": ["Yes, in cool weather", "Sweatshirt both days", "Coat mainly on weekdays"],
+            "来源或举例": ["thick coat to class", "sweatshirt only at weekends", "a walk after lunch"],
+            "频次": ["most autumn and winter weeks", "weekday mornings"],
+            "感受": ["warmer for school", "looser at weekends", "comfortable"],
+        },
+        sample=(
+            "Yes. On cool weekdays I wear a sweatshirt and a coat to class. "
+            "At weekends I often leave the coat at home and just wear the sweatshirt if I go for a walk. "
+            "That is my usual pattern in autumn and winter. "
+            "Weekdays feel warmer and more practical, and weekends feel looser."
+        ),
+        sampleZh=(
+            "会。凉的工作日我穿卫衣再加外套去上课。"
+            "周末如果只是散散步，常常把厚外套留在家，只穿卫衣。"
+            "秋冬大多是这个习惯。"
+            "上学更保暖实用，周末更宽松。"
+        ),
+    )
+    _p(
+        "What colour clothing do you like?",
+        "campus_tee_coat",
+        logic="先答喜欢蓝和黑，原因是好搭外套，补工作日频率与省心感受。",
+        kitHint="颜色落在常穿的 T 恤上，不要岔到镜子。",
+        words={
+            "正面回答": ["Blue and black", "Simple colours", "Plain t-shirts"],
+            "原因或时间": ["easy to match with a coat", "since I started campus life"],
+            "频次": ["almost every weekday", "most of the year"],
+            "感受": ["neat", "I don't think too much", "comfortable"],
+        },
+        sample=(
+            "I like simple colours, mainly blue and black. "
+            "A plain t-shirt in those colours is easy to match with a coat for class. "
+            "I wear them almost every weekday. "
+            "I feel neat, and I do not have to think too much in the morning."
+        ),
+        sampleZh=(
+            "我喜欢简单的颜色，主要是蓝和黑。"
+            "这种纯色 T 恤很好配上课的外套。"
+            "工作日几乎天天穿。"
+            "看着整齐，早上也不用想太久。"
+        ),
+    )
+    _p(
+        "What colour clothing do you like?",
+        "campus_sweatshirt",
+        logic="先答喜欢灰和深色，原因是耐脏、校园好看，补凉天频率与舒服感受。",
+        kitHint="灰色卫衣是喜好主体。",
+        words={
+            "正面回答": ["Grey", "Dark colours", "A dark sweatshirt"],
+            "原因或时间": ["does not show dirt", "looks clean on campus", "cool mornings"],
+            "频次": ["most cool days", "autumn and winter"],
+            "感受": ["comfortable", "easy to match", "practical"],
+        },
+        sample=(
+            "I like grey and other dark colours. "
+            "A grey sweatshirt looks clean on campus, and it does not show dirt easily. "
+            "I wear it on most cool days. "
+            "I feel comfortable, and it matches almost anything."
+        ),
+        sampleZh=(
+            "我喜欢灰色和其他深色。"
+            "灰色卫衣在校园里看着干净，也不容易显脏。"
+            "凉天大多穿它。"
+            "很舒服，也几乎什么都能搭。"
+        ),
+    )
+    _p(
+        "Do you prefer to wear comfortable and casual clothes or formal clothes?",
+        "campus_tee_coat",
+        logic="先选舒适休闲，再分述 T 恤外套的日常作用和正装的短时场合，最后说个人感受。",
+        kitHint="对比休闲校园装和正装，结论落在舒适。",
+        words={
+            "正面回答": ["Comfortable casual clothes", "Not formal for daily life", "A clear choice"],
+            "选项1的特点与作用": ["t-shirt and coat", "easy for long classes", "good for walking"],
+            "选项2的特点与作用": ["formal clothes look neat", "fine for a short event", "they feel tight"],
+            "个人感受": ["casual feels better", "less tired", "practical"],
+        },
+        sample=(
+            "I prefer comfortable and casual clothes. "
+            "A t-shirt and a coat are easy for long classes and for walking between buildings. "
+            "Formal clothes look neat for a short event, but they feel tight and I get tired faster. "
+            "For daily life I feel much better in casual clothes."
+        ),
+        sampleZh=(
+            "我更喜欢舒适的休闲装。"
+            "T 恤加外套适合坐很久的课，也适合在楼之间走路。"
+            "正装在短时间的场合看着整齐，但偏紧，我更容易累。"
+            "日常生活里，休闲装让我舒服得多。"
+        ),
+    )
+    _p(
+        "Do you prefer to wear comfortable and casual clothes or formal clothes?",
+        "campus_sweatshirt",
+        logic="先选休闲卫衣，再对比保暖宽松和正装不够暖，收束冬天感受。",
+        kitHint="卫衣代表舒适休闲，正装作对照。",
+        words={
+            "正面回答": ["Casual clothes", "A sweatshirt first", "Formal only if I must"],
+            "选项1的特点与作用": ["warm and loose", "good on cold campus days", "easy to move"],
+            "选项2的特点与作用": ["shirts look fine in photos", "less warm", "harder to move in"],
+            "个人感受": ["more relaxed in a sweatshirt", "warmth matters", "comfort wins"],
+        },
+        sample=(
+            "I prefer casual clothes, especially a sweatshirt. "
+            "It keeps me warm and loose on cold days when I walk to class. "
+            "Formal shirts can look fine in photos, but they are less warm and harder to move in. "
+            "I feel more relaxed when I can wear the sweatshirt."
+        ),
+        sampleZh=(
+            "我更偏休闲，尤其是卫衣。"
+            "天冷走去上课时，它暖和也宽松。"
+            "正装衬衫拍照可以，但没那么暖，行动也不方便。"
+            "能穿卫衣时我会放松很多。"
+        ),
+    )

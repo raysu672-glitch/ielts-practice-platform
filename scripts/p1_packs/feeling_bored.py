@@ -432,3 +432,203 @@ def register(_p):
             "我觉得这种无聊更平静、也更健康。"
         ),
     )
+
+    # --- Did you ever find school boring when you were a child? (shishi) ---
+    _p(
+        "Did you ever find school boring when you were a child?",
+        "yellow_bike_gift",
+        logic="先答有时觉得上课无聊，再用放学骑黄色自行车解闷，补平日频率和没那么无聊的感受。",
+        kitHint="童年解闷用自行车，不能改成短视频。",
+        words={
+            "正面回答": ["Sometimes, yes", "Afternoon classes felt boring"],
+            "来源或举例": ["I rode my yellow bike after school", "a short ride outside"],
+            "频次": ["most weekdays in junior high", "after the last class"],
+            "感受": ["the day felt less boring", "I had something to do"],
+        },
+        sample=(
+            "Sometimes, yes. Afternoon classes felt long and a bit boring, so after school I rode my yellow bike outside. "
+            "That was my mum's birthday gift, and it gave me a reason to leave the classroom behind. "
+            "I did that most weekdays in junior high. "
+            "The ride made the day feel less boring."
+        ),
+        sampleZh=(
+            "有时会。下午的课又长又有点无聊，放学我就骑黄色自行车出去。"
+            "那是妈妈送的生日礼物，也让我能把课堂先放下。"
+            "初中时大多数上学日都会骑。"
+            "骑完，这一天就没那么无聊了。"
+        ),
+    )
+    _p(
+        "Did you ever find school boring when you were a child?",
+        "nearby_park_walk",
+        logic="先答有一点无聊，再讲盼着去家附近公园，补一周几次和透气后的感受。",
+        kitHint="童年无聊用公园散步，不提短视频。",
+        words={
+            "正面回答": ["Yes, a little", "Slow lessons felt boring"],
+            "来源或举例": ["a park near home", "I waited to go outside"],
+            "频次": ["a few times a week after school", "when the lesson was slow"],
+            "感受": ["fresh air", "less bored after a short walk"],
+        },
+        sample=(
+            "Yes, a little. When a lesson was slow, I got bored and waited to go to the park near home. "
+            "A short walk and some fresh air were enough. "
+            "I went there after school a few times a week. "
+            "I felt less bored once I was outside."
+        ),
+        sampleZh=(
+            "有一点。课上得慢时我会无聊，就盼着去家附近的公园。"
+            "走一走、透透气就够了。"
+            "放学后一周去几次。"
+            "到了外面，就没那么无聊了。"
+        ),
+    )
+
+    # --- What sort of things do you find most boring now? (shishi) ---
+    _p(
+        "What sort of things do you find most boring now?",
+        "nearby_park_walk",
+        logic="先点明最无聊的是干坐着的长课，再讲只能等下课去公园，补一周几次和出去才缓过来。",
+        kitHint="现在的无聊来自久坐，公园是对照，不是把回答写成游园介绍。",
+        words={
+            "正面回答": ["Long classes where I only sit", "That is the most boring thing"],
+            "来源或举例": ["I cannot move", "I think about a park walk later"],
+            "频次": ["a few times a week", "on heavy class days"],
+            "感受": ["I feel flat", "better after I get outside"],
+        },
+        sample=(
+            "Long classes where I only sit still are the most boring thing now. "
+            "I cannot move, so I just wait and think about a walk in the park later. "
+            "This happens a few times a week. "
+            "I feel flat until I get outside and the boring feeling goes."
+        ),
+        sampleZh=(
+            "现在最无聊的是只能干坐着的长课。"
+            "动不了，就只能等，心里想着下课去公园走走。"
+            "一周会遇到几次。"
+            "人很闷，出去以后那种无聊才散。"
+        ),
+    )
+    _p(
+        "What sort of things do you find most boring now?",
+        "douyin_scroll_habit",
+        logic="先说重复作业最无聊，再讲刷短视频刷久了也同样无聊，补晚上频率和更累的感受。",
+        kitHint="现在的无聊可以挂短视频；刷太久本身也变成无聊来源。",
+        words={
+            "正面回答": ["Repeating the same homework", "That feels most boring"],
+            "来源或举例": ["I open Douyin to kill time", "short videos get boring if I scroll too long"],
+            "频次": ["most evenings", "after a long study day"],
+            "感受": ["I end up tired", "I am still bored"],
+        },
+        sample=(
+            "Repeating the same homework is what I find most boring now. "
+            "I sometimes open Douyin to kill time, but short videos get boring too if I scroll for too long. "
+            "I notice this most evenings. "
+            "I end up tired, and I am still bored."
+        ),
+        sampleZh=(
+            "现在最无聊的是反复做同样的作业。"
+            "我有时打开抖音打发时间，但刷太久短视频也一样无聊。"
+            "大多数晚上都会这样。"
+            "结果更累，无聊也还在。"
+        ),
+    )
+
+    # --- What do you do to stop yourself feeling bored? (shishi) ---
+    _p(
+        "What do you do to stop yourself feeling bored?",
+        "nearby_park_walk",
+        logic="先答去附近公园走走，说明待在房间会无聊，再补晚上二十分钟和回来后更清醒。",
+        kitHint="停住无聊的做法就是散步，公园是地点不是主角故事。",
+        words={
+            "正面回答": ["I go for a walk in the park", "I leave my room"],
+            "来源或举例": ["the park near my dorm", "fresh air instead of sitting still"],
+            "频次": ["most evenings after study", "about twenty minutes"],
+            "感受": ["I feel clearer", "less bored when I come back"],
+        },
+        sample=(
+            "I go for a walk in the park near my dorm. Staying in my room makes me feel bored, so I need fresh air. "
+            "I do not take my homework with me. "
+            "I do this most evenings after study, for about twenty minutes. "
+            "I feel clearer, and I am less bored when I come back."
+        ),
+        sampleZh=(
+            "我会去宿舍附近的公园走走。待在房间里容易无聊，需要透气。"
+            "作业我不带出去。"
+            "大多数晚上学习完走大约二十分钟。"
+            "脑子更清醒，回来也没那么无聊。"
+        ),
+    )
+    _p(
+        "What do you do to stop yourself feeling bored?",
+        "douyin_scroll_habit",
+        logic="先答看几条短视频，也说刷太久会停，补晚上频率和心情变好但要限时。",
+        kitHint="现在解闷可以用抖音，但要说出停下来的做法，避免只讲上瘾。",
+        words={
+            "正面回答": ["I watch a few short videos", "I stop if I scroll too long"],
+            "来源或举例": ["Douyin after class", "funny clips kill time"],
+            "频次": ["most evenings", "I try to keep it short"],
+            "感受": ["it cheers me up", "not all night"],
+        },
+        sample=(
+            "I watch a few short videos, or I stop if I have scrolled too long. "
+            "Douyin kills time when I feel bored after class. "
+            "I do this most evenings, but I try to keep it short. "
+            "It cheers me up, as long as I do not stay on it all night."
+        ),
+        sampleZh=(
+            "我会看几条短视频，刷太久就停。"
+            "下课后觉得无聊时，抖音能打发时间。"
+            "大多数晚上会看，但尽量不看久。"
+            "心情会好一点，只要不是看到半夜。"
+        ),
+    )
+
+    # --- Do you think childhood is boring or adulthood is boring? (guandian) ---
+    _p(
+        "Do you think childhood is boring or adulthood is boring?",
+        "yellow_bike_gift",
+        logic="先说成年更无聊，用童年能骑车玩作对照，再讲现在上课占满时间，最后说怀念那种简单开心。",
+        kitHint="童年一侧用黄自行车，不要用短视频讲小时候。",
+        words={
+            "正面回答": ["Adulthood is more boring", "Childhood was lighter"],
+            "举例或原因": ["as a child I rode my yellow bike after school", "now I sit in classes"],
+            "作用或影响": ["less free time on weekdays", "I feel busier"],
+            "感受": ["I miss that simple fun", "childhood felt freer"],
+        },
+        sample=(
+            "I think adulthood is more boring. As a child I could ride my yellow bike after school and just play. "
+            "Now I sit in classes most weekdays and have less free time. "
+            "That change makes ordinary days feel flat. "
+            "I miss that simple fun, and I feel busier than before."
+        ),
+        sampleZh=(
+            "我觉得成年更无聊。小时候放学还能骑黄色自行车玩。"
+            "现在大多数工作日坐在教室里，空闲少了。"
+            "普通的一天因此变得很平。"
+            "我怀念那种简单的开心，也觉得比以前忙。"
+        ),
+    )
+    _p(
+        "Do you think childhood is boring or adulthood is boring?",
+        "nearby_park_walk",
+        logic="先说童年没那么无聊，用周末公园说明，再讲现在课和作业占时间，最后说还能散步时更开心。",
+        kitHint="童年用公园，成年用上课，两边都扣无聊，不引入短视频。",
+        words={
+            "正面回答": ["Childhood felt less boring", "Adulthood is busier"],
+            "举例或原因": ["I played in a park near home", "adult days are full of classes and homework"],
+            "作用或影响": ["free time is shorter now", "a walk still helps"],
+            "感受": ["I feel happier on a park walk", "I miss those weekends"],
+        },
+        sample=(
+            "Childhood felt less boring to me. I played in a park near home almost every weekend, so I always had something to do. "
+            "Adult days are full of classes and homework, and free time is short. "
+            "A boring afternoon is more common now. "
+            "I feel happier when I can still take a walk like I did then."
+        ),
+        sampleZh=(
+            "我觉得童年没那么无聊。几乎每个周末都在家附近公园玩，总有事做。"
+            "成年后课和作业占满了，空闲很短。"
+            "无聊的下午现在更常见。"
+            "还能像以前那样走走时，我会更高兴。"
+        ),
+    )

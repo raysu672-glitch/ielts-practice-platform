@@ -1,0 +1,87 @@
+IELTS P1 2026年9-12月 · Tongzhuo 34 话题清单
+输出: _p1_heat_parsed.json
+
+本季共 34 话题，合计 199 小题（每话题 3-6 题）
+
+【新增】14
+  + Street Markets
+  + Opportunities
+  + Name
+  + Rubbish and Recycling
+  + Paper
+  + Advertisements
+  + Tiredness
+  + Politeness
+  + Secondary school
+  + Shoes
+  + Fruit and vegetables
+  + Travelling
+
+【沿用】17（自 5-8 月保留，topicEn 已规范化）
+  · Clothing
+  · Singing
+  · Headphones
+  · Jokes & Comedies
+  · Mirrors
+  · Science
+  · Outer space and stars
+  · Cars
+  · Public gardens and parks
+  · Feeling bored
+  · Shopping
+  · Watch
+  · Websites
+  · Tidiness
+  · Music
+  · Social media
+  · Teachers
+
+【万年】5
+  * The city you live in
+  * Home & Accommodation
+  * Hometown
+  * The area you live in
+  * Work or studies
+
+【下架】自 5-8 月本地热度库移除（示例，不含 EzIELTS 仅当季未收录项）
+  - Views
+  - Building
+  - Gifts
+  - Pets and Animals
+  - Typing
+  - Memory
+  - Sports team
+  - Life stages
+  - Walking
+  - Scenery
+  - Crowded place
+  - Spare time
+  - Food
+  - Morning time
+  - Childhood activities
+  - Reading
+  - Hobby
+  - Arts
+  - Dreams & Ambitions
+  - Evening time
+  - Sports programs
+  - Films/cinemas
+  - History
+  - Friends
+  - Growing Vegetables
+  - Computers/tablets
+  - Collecting things
+  - Old buildings
+  - Lost and found
+  - Punctuality
+  - Emails
+  - Plants
+  - Rules
+  - Public Places
+  - Going Out & Cash
+  - Museums
+  - Weekends
+  - Text Messages
+  - Day Off
+  - Keys
+  - Noisy and Quiet Places

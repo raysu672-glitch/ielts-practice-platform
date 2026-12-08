@@ -582,3 +582,341 @@ def register(_p):
             "还不完美，但回收意识好不少，我挺高兴这变化。"
         ),
     )
+
+    # ---- Rubbish / Paper：group A 补套 ----
+    _p(
+        "Is waste sorting common in your country?",
+        "recycle_bins_floor",
+        logic="先答现在比较普遍，再举宿舍楼层分类桶，补每天饭后频率与厨房更干净的感受。",
+        kitHint="楼层桶是「分类普不普遍」的例子，主线仍是本国垃圾分类。",
+        words={
+            "正面回答": ["Yes, quite common", "More than before", "People do sort"],
+            "来源或举例": ["dorm floor bins", "paper and plastic", "shared kitchen"],
+            "频次": ["every day after meals", "on campus", "at home too"],
+            "感受": ["practical", "cleaner", "worth doing"],
+        },
+        sample=(
+            "Yes, waste sorting is quite common in my country now. "
+            "In our dorm there are recycling bins on each floor for paper, plastic and other rubbish. "
+            "I sort my waste every day after meals. "
+            "I feel it is practical, and the shared kitchen stays cleaner."
+        ),
+        sampleZh=(
+            "是的，我们国家现在垃圾分类挺普遍。"
+            "宿舍每层都有桶，纸、塑料和其他垃圾分开扔。"
+            "我每天饭后都会分一下。"
+            "觉得很实用，公共厨房也更干净。"
+        ),
+    )
+    _p(
+        "Is waste sorting common in your country?",
+        "handwritten_notes_paper",
+        logic="先答学校里很常见，再举旧笔记和用过的纸进回收箱，补期末和每周频率与有用的感受。",
+        kitHint="纸质笔记只是被回收的纸，不要答成怎么做笔记。",
+        words={
+            "正面回答": ["Yes, at school", "Students sort paper", "Old notes go to recycle"],
+            "来源或举例": ["used worksheets", "recycle boxes", "not the normal bin"],
+            "频次": ["end of term", "some weeks in class", "after exams"],
+            "感受": ["useful habit", "less waste", "feels right"],
+        },
+        sample=(
+            "Yes, waste sorting is common, especially at school. "
+            "Students put old notes and used paper into recycle boxes instead of the normal bin. "
+            "We do that at the end of term, and sometimes every week in class. "
+            "I feel it is a useful habit, and less paper is wasted."
+        ),
+        sampleZh=(
+            "是的，垃圾分类很常见，学校里尤其明显。"
+            "同学把旧笔记和用过的纸放进回收箱，不扔进普通桶。"
+            "期末会集中做，课上有时每周也会。"
+            "我觉得这习惯有用，纸也没那么浪费。"
+        ),
+    )
+    _p(
+        "Did you recycle when you were a kid?",
+        "recycle_bins_floor",
+        logic="先答小时候会一点但没现在细，再举家里瓶子和纸分袋，补一周几次与当时觉得麻烦的感受。",
+        kitHint="童年回收=家里分袋，不要写成现在宿舍楼层流程。",
+        words={
+            "正面回答": ["A little", "Not as carefully", "Yes at home"],
+            "来源或举例": ["separate bags", "bottles and paper", "parents kept them"],
+            "频次": ["a few times a week", "when the bags were full", "as a kid"],
+            "感受": ["extra work then", "OK", "a normal chore"],
+        },
+        sample=(
+            "A little — I did recycle when I was a kid, but not as carefully as now. "
+            "At home my parents kept separate bags for bottles and paper. "
+            "We took them out a few times a week. "
+            "It felt like extra work then, but I think it was OK."
+        ),
+        sampleZh=(
+            "有一点。我小时候会回收，但没现在这么仔细。"
+            "家里父母把瓶子和纸分袋装。"
+            "一周会拿出去几次。"
+            "当时觉得多一事，不过也还行。"
+        ),
+    )
+    _p(
+        "Did you recycle when you were a kid?",
+        "handwritten_notes_paper",
+        logic="先答小时候会回收纸，再举旧练习纸再利用和老师收讲义，补小学每周一次与觉得有意思的感受。",
+        kitHint="童年回收的例子是用过的纸和讲义，不是成人笔记方法。",
+        words={
+            "正面回答": ["Yes, a bit", "Mainly paper", "Teacher asked us"],
+            "来源或举例": ["old exercise paper", "used worksheets", "drafts on the back"],
+            "频次": ["about once a week", "in primary school", "after homework"],
+            "感受": ["interesting", "happy it was reused", "simple"],
+        },
+        sample=(
+            "Yes, I recycled a bit when I was a kid. "
+            "I reused old exercise paper for drafts, and the teacher asked us to collect used worksheets. "
+            "We did that about once a week in primary school. "
+            "It felt interesting, and I was happy the paper was not just thrown away."
+        ),
+        sampleZh=(
+            "会。我小时候会做一点回收。"
+            "旧练习纸我拿来打草稿，老师也让我们把用过的讲义收起来。"
+            "小学里大概一周一次。"
+            "觉得挺有意思，纸没被直接扔掉我也很高兴。"
+        ),
+    )
+    _p(
+        "What do you do when you see rubbish on the street?",
+        "nearby_park_walk",
+        logic="先答不太脏就捡，原因是附近公园小路不该脏，再写傍晚散步时顺手入桶，最后说环境更好。",
+        kitHint="公园是看见垃圾的地点，行为仍是捡起扔掉，不要答成散步放松。",
+        words={
+            "正面回答": ["Pick it up if it is clean enough", "Use the path bin", "Leave it if it is dirty"],
+            "原因": ["park path should stay nice", "near the dorm", "I walk there often"],
+            "时间线+行为描述": ["evening walk", "notice a bottle", "drop it in the bin"],
+            "影响": ["place looks nicer", "one small act", "I feel better"],
+        },
+        sample=(
+            "If I see rubbish on the street near the park, I pick it up when it is not too dirty. "
+            "There is a park about ten minutes from my dorm, and I don't like the path messy. "
+            "On an evening walk, if I notice a bottle, I put it in the bin on the way. "
+            "The place looks nicer, and I feel better."
+        ),
+        sampleZh=(
+            "如果在公园附近的路上看到垃圾，不太脏的话我会捡起来。"
+            "宿舍走十分钟就有个公园，我不喜欢那条路乱七八糟。"
+            "傍晚散步时看到瓶子，就顺手扔进路边的桶。"
+            "地方好看一点，我自己也舒服。"
+        ),
+    )
+    _p(
+        "Have you made any crafts with paper?",
+        "handwritten_notes_paper",
+        logic="先答做过简单纸手工，再举用笔记纸折书签和小卡片，补课后偶尔做与好玩的感受。",
+        kitHint="笔记本是纸的来源，题干是手工作品，不是学习方法。",
+        words={
+            "正面回答": ["Yes, simple crafts", "Bookmarks and cards", "From notebook paper"],
+            "来源或举例": ["folded bookmarks", "small cards", "secondary school"],
+            "频次": ["sometimes after class", "not every day", "when I had spare paper"],
+            "感受": ["fun", "interesting on the desk", "easy"],
+        },
+        sample=(
+            "Yes, I have made simple crafts with paper. "
+            "I folded bookmarks and small cards from notebook paper when I was in secondary school. "
+            "I did that sometimes after class, not every day. "
+            "It was fun, and the little paper things looked interesting on my desk."
+        ),
+        sampleZh=(
+            "做过，就是简单的纸手工。"
+            "中学时我用笔记纸折过书签和小卡片。"
+            "课后偶尔做，不是每天。"
+            "挺好玩，桌上那些小纸片看着也有意思。"
+        ),
+    )
+    _p(
+        "Have you made any crafts with paper?",
+        "fruit_groceries",
+        logic="先答小时候做过，再举水果店纸袋上画画或折盒子，补周末买水果时的频率与便宜又开心的感受。",
+        kitHint="水果店纸袋只是手工材料，主线必须是用纸做了什么。",
+        words={
+            "正面回答": ["Yes, as a child", "Paper-bag crafts", "Draw or fold"],
+            "来源或举例": ["fruit-shop bags", "little boxes", "pictures on the bag"],
+            "频次": ["at weekends", "when mum bought fruit", "quite often then"],
+            "感受": ["cheap fun", "happy", "simple"],
+        },
+        sample=(
+            "Yes, I have made crafts with paper, mostly as a child. "
+            "I used paper bags from the fruit shop near home and drew pictures on them, or folded them into little boxes. "
+            "I did that at weekends when my mum bought fruit. "
+            "It was cheap, and I felt happy with those simple crafts."
+        ),
+        sampleZh=(
+            "做过，主要是小时候。"
+            "我拿家里附近水果店的纸袋画画，或者折成小盒子。"
+            "周末妈妈买水果时我常这么玩。"
+            "不花钱，这些简单手工让我很开心。"
+        ),
+    )
+    _p(
+        "Do you still write physical letters?",
+        "handwritten_notes_paper",
+        logic="先答已经不写纸质信，再区分课堂手写笔记和寄信，补平日写笔记的频率与信太慢的感受。",
+        kitHint="手写笔记说明我还会用纸，但本题答案是不写实体信。",
+        words={
+            "正面回答": ["Not real letters", "Notes yes, post no", "I don't mail them"],
+            "来源或举例": ["class notebook", "handwritten notes", "no envelopes"],
+            "频次": ["notes most weekdays", "letters almost never", "not this year"],
+            "感受": ["notes feel clear", "letters feel slow", "OK without them"],
+        },
+        sample=(
+            "Not really — I don't still write physical letters. "
+            "I do write notes by hand in a notebook for class, but I don't post letters to people. "
+            "I use that notebook most weekdays. "
+            "Handwriting feels clear for study, while a real letter feels too slow now."
+        ),
+        sampleZh=(
+            "不太写了，我现在不再写纸质信。"
+            "上课我还会在本子上手写笔记，但不会把信寄给别人。"
+            "那个本子平日大多数天都在用。"
+            "笔记写起来清楚，真正的信现在觉得太慢。"
+        ),
+    )
+    _p(
+        "Do you still write physical letters?",
+        "phone_xiaohongshu_wechat",
+        logic="先答不写纸质信，再举微信代替寄信，补每天下课后联系与方便但少了特别感的感受。",
+        kitHint="手机是「为什么不写信」的例子，不要答成常用哪些 App。",
+        words={
+            "正面回答": ["No", "I message instead", "No paper letters"],
+            "来源或举例": ["WeChat messages", "friends and family", "faster than post"],
+            "频次": ["every day after class", "not by post", "all the time online"],
+            "感受": ["convenient", "OK for staying in touch", "a letter would be special"],
+        },
+        sample=(
+            "No, I don't still write physical letters. "
+            "I send messages on WeChat instead, because it is faster for friends and family. "
+            "I do that every day after class. "
+            "It feels OK for staying in touch, though a paper letter would be more special."
+        ),
+        sampleZh=(
+            "不写了，我现在不再写纸质信。"
+            "朋友和家里我改发微信，因为更快。"
+            "每天下课后都会这么联系。"
+            "保持联系挺方便，不过纸质信会更特别一点。"
+        ),
+    )
+    _p(
+        "Do people still keep handwritten letters today?",
+        "handwritten_notes_paper",
+        logic="先答还有人留但年轻人少，再对比长辈的旧信和学生的课堂笔记，补一年难得见到与信已过时的感受。",
+        kitHint="笔记是年轻人还留着的纸，用来对比「手写信」，不要喧宾夺主。",
+        words={
+            "正面回答": ["Some people do", "Not many young people", "Old letters at home"],
+            "来源或举例": ["family keeps a few", "students keep notebooks", "class notes not letters"],
+            "频次": ["maybe once a year", "rare today", "notes every week"],
+            "感受": ["notes still useful", "letters feel old", "a bit special"],
+        },
+        sample=(
+            "Some people still keep handwritten letters today, but not many young people. "
+            "Older family members may keep a few old letters, while students like me keep class notes in a notebook. "
+            "I see a real letter maybe once a year at home. "
+            "I think notes are still useful, but letters feel quite old now."
+        ),
+        sampleZh=(
+            "今天还有人留手写信，但年轻人不多。"
+            "家里长辈可能留着几封旧信，像我这样的学生留的是课堂笔记。"
+            "我在家大概一年才见到一次真正的信。"
+            "笔记仍然有用，信就觉得比较旧了。"
+        ),
+    )
+    _p(
+        "Do people still keep handwritten letters today?",
+        "phone_xiaohongshu_wechat",
+        logic="先答周围人基本不留手写信，再举微信聊天记录代替纸信，补每天发消息与方便的感受。",
+        kitHint="微信是人们现在留住话的地方，本题仍要先回答还留不留手写信。",
+        words={
+            "正面回答": ["Not really", "Chats instead of letters", "Young people don't"],
+            "来源或举例": ["WeChat history", "friends' messages", "no paper stack"],
+            "频次": ["messages every day", "letters almost never", "today"],
+            "感受": ["convenient", "a real letter would be special", "normal now"],
+        },
+        sample=(
+            "Not really — most people I know don't keep handwritten letters today. "
+            "We keep chats on WeChat instead of paper. "
+            "Friends message me every day after class. "
+            "It is convenient, though I feel a real letter would be more special if someone kept one."
+        ),
+        sampleZh=(
+            "不太留。我认识的人今天基本不收藏手写信。"
+            "大家留的是微信聊天，不是纸。"
+            "朋友每天下课后都会给我发消息。"
+            "很方便，不过要是有人真留着一封信，会更特别。"
+        ),
+    )
+    _p(
+        "Do you carry paper and pens with you when you go out?",
+        "handwritten_notes_paper",
+        logic="先答会带小本和笔，再举出门记课堂想法或清单，补平日频率与手机没电也方便的感受。",
+        kitHint="笔记本是随身的纸笔，直接扣「出门外带不带」。",
+        words={
+            "正面回答": ["Yes", "A small notebook and a pen", "In my bag"],
+            "来源或举例": ["class ideas", "a short list", "handwritten notes"],
+            "频次": ["most weekdays", "when I go out", "almost daily"],
+            "感受": ["practical", "useful if the phone is low", "clear"],
+        },
+        sample=(
+            "Yes, I carry paper and pens when I go out. "
+            "I keep a small notebook and a pen in my bag for class ideas or a short list. "
+            "I do that on most weekdays. "
+            "It feels practical, especially when my phone battery is low."
+        ),
+        sampleZh=(
+            "会，我出门会带纸和笔。"
+            "包里有个小本和一支笔，用来记课堂想法或一张短清单。"
+            "平日大多数天都带着。"
+            "挺实用，尤其手机快没电的时候。"
+        ),
+    )
+    _p(
+        "Do you carry paper and pens with you when you go out?",
+        "recycle_bins_floor",
+        logic="先答有时带一点，再写用完的纸之后丢进回收桶，补一周几次校外课与不想浪费的感受。",
+        kitHint="回收桶是用完纸之后的去处，主线是带不带纸笔出门。",
+        words={
+            "正面回答": ["Sometimes", "A pen and a few sheets", "Not a full notebook"],
+            "来源或举例": ["used paper later", "recycle bin", "class off campus"],
+            "频次": ["a few times a week", "when I leave campus", "not every outing"],
+            "感受": ["OK", "don't waste paper", "light to carry"],
+        },
+        sample=(
+            "Sometimes I carry paper and pens, but not a lot. "
+            "I take a pen and a few sheets, and when I finish them I put the used paper in a recycle bin later. "
+            "I do this a few times a week if I have class off campus. "
+            "It feels OK, and I don't want to waste paper."
+        ),
+        sampleZh=(
+            "有时会带纸和笔，但不多。"
+            "我就拿一支笔和几张纸，用完之后把废纸放进回收桶。"
+            "有校外课的话，一周会这样几次。"
+            "还行，我也不想浪费纸。"
+        ),
+    )
+    _p(
+        "What did you like to do with paper as a child?",
+        "fruit_groceries",
+        logic="先答喜欢在水果店纸袋上画画，再写妈妈买完水果回家就做，补周末频率与简单开心的感受。",
+        kitHint="水果只提供纸袋，童年喜欢的是用纸画画，不要答成爱吃水果。",
+        words={
+            "正面回答": ["Drawing on paper bags", "Simple pictures", "As a child"],
+            "原因或时间": ["after mum bought fruit", "bags from the shop", "at home"],
+            "频次": ["quite often at weekends", "when we had fruit", "childhood afternoons"],
+            "感受": ["easy fun", "happy", "I liked it"],
+        },
+        sample=(
+            "As a child I liked drawing on paper bags from the fruit shop. "
+            "After my mum bought fruit nearby, I took the bags home and made simple pictures. "
+            "I did that quite often at weekends. "
+            "It was easy fun, and I felt happy with those paper drawings."
+        ),
+        sampleZh=(
+            "小时候我喜欢在水果店的纸袋上画画。"
+            "妈妈在附近买完水果，我就把纸袋带回家画简单的画。"
+            "周末挺经常这么做。"
+            "很好玩，那些纸画让我很开心。"
+        ),
+    )

@@ -17,16 +17,16 @@ def register(_p):
             "感受": ["free", "convenient", "more independent"],
         },
         sample=(
-            "Yes, I did. One new activity was learning to cycle on my own. "
+            "Yes, I did. One good opportunity was learning to cycle on my own. "
             "My mum bought me a small yellow bike as a birthday gift in junior high. "
             "I rode it to school every day after that, and to the park at weekends. "
-            "It felt free and convenient."
+            "That chance felt free and convenient."
         ),
         sampleZh=(
-            "有的。一个新活动是学会自己骑车。"
+            "有的。一个好机会是学会自己骑车。"
             "初中生日妈妈送了我一辆黄色小自行车。"
             "之后我天天骑车上学，周末也去公园。"
-            "觉得自由又方便。"
+            "那次机会让我觉得自由又方便。"
         ),
     )
     _p(
@@ -41,16 +41,163 @@ def register(_p):
             "感受": ["nervous then happy", "proud", "glad I tried"],
         },
         sample=(
-            "Yes, I did. I joined a summer camp after a teacher put a notice on the board. "
+            "Yes, I did. One opportunity was a summer camp after a teacher put a notice on the board. "
             "I wrote a short essay and handed it in with my classmates. "
             "It happened once in junior high and lasted a full week. "
-            "I felt nervous at first, then happy I tried."
+            "I felt nervous at first, then happy I took that chance."
         ),
         sampleZh=(
-            "有的。老师在布告栏贴通知后，我参加了一次夏令营。"
+            "有的。一次机会是老师在布告栏贴通知后的夏令营。"
             "我和同学一起交了小短文报名。"
             "初中就那一次，营队有一整周。"
-            "先紧张，后来很高兴自己试了。"
+            "先紧张，后来很高兴自己抓住了那次机会。"
+        ),
+    )
+    # 同桌当季：Should people try as many different things...（扣「机会」，不挂自行车）
+    _p(
+        "Should people try as many different things as they can?",
+        "campus_opportunity_notice",
+        logic="①正面：该试，别只盯一件事 ②举例：学校通知里的营队/比赛 ③作用：练胆量开眼界 ④感受：紧张但有收获。",
+        kitHint="观点：多尝试=抓住校园通知带来的新机会。",
+        words={
+            "正面回答": ["Yes, they should", "Try more chances", "Not only one path"],
+            "举例或原因": ["school notices", "summer camp", "short contests"],
+            "作用或影响": ["build confidence", "meet people", "see new fields"],
+            "感受": ["nervous but useful", "proud after", "worth trying"],
+        },
+        sample=(
+            "Yes, people should try more chances when they can. "
+            "School notices for camps or short contests are easy first steps. "
+            "Trying builds confidence and lets you meet people in new fields. "
+            "I feel nervous beforehand, but proud after I join."
+        ),
+        sampleZh=(
+            "应该多抓住机会试一试。"
+            "学校通知里的营队、小比赛就是好起步。"
+            "多试能练胆量，也认识新领域的人。"
+            "报名前紧张，参加后会骄傲。"
+        ),
+    )
+    _p(
+        "Should people try as many different things as they can?",
+        "business_major_path",
+        logic="①正面：应该多试 ②举例：实习/社团机会能看清方向 ③作用：简历与选择更清楚 ④感受：值得。",
+        kitHint="观点：多尝试=商科相关实习与项目机会。",
+        words={
+            "正面回答": ["Yes", "Especially early on", "Within reason"],
+            "举例或原因": ["internships", "business club projects", "career office posts"],
+            "作用或影响": ["clearer path", "stronger CV", "less regret"],
+            "感受": ["motivated", "a bit nervous", "glad I apply"],
+        },
+        sample=(
+            "Yes — especially while you are still studying. "
+            "Internships and small business-club projects show what fits you. "
+            "That makes your path clearer and your CV stronger. "
+            "I feel motivated, a bit nervous, but glad when I apply."
+        ),
+        sampleZh=(
+            "应该——尤其还在读书的时候。"
+            "实习、商科社团小项目能帮你看清适不适合。"
+            "路线更清楚，简历也更有底。"
+            "有动力，也有点紧张，但去申请就高兴。"
+        ),
+    )
+    # 同桌当季：Do you like taking on new opportunities?
+    _p(
+        "Do you like taking on new opportunities?",
+        "campus_opportunity_notice",
+        logic="①正面：喜欢，匹配就上 ②原因：官方通知可信 ③频次：一学期几次 ④感受：紧张兴奋。",
+        kitHint="喜好：接新机会=校园通知匹配就报名。",
+        words={
+            "正面回答": ["Yes, I do", "If it fits", "I like trying"],
+            "原因或时间": ["trust campus notices", "learn something new", "after midterms"],
+            "频次": ["a few times a term", "when deadlines allow"],
+            "感受": ["excited", "a bit nervous", "worth it"],
+        },
+        sample=(
+            "Yes, I like taking on new opportunities when they fit my level. "
+            "I trust campus notices and I want to learn something new after midterms. "
+            "I take a few each term if the deadline still allows. "
+            "I feel excited and a bit nervous, but it is worth it."
+        ),
+        sampleZh=(
+            "喜欢，对得上我水平的就会接。"
+            "信校园通知，期中后也想学点新的。"
+            "一学期几次，截止还来得及就报。"
+            "兴奋又有点紧张，但值得。"
+        ),
+    )
+    _p(
+        "Do you like taking on new opportunities?",
+        "business_major_path",
+        logic="①正面：喜欢跟专业相关的 ②原因：练简历看行业 ③频次：暑假优先 ④感受：有动力。",
+        kitHint="喜好：新机会=商科相关实习/项目。",
+        words={
+            "正面回答": ["Yes for career ones", "Internships yes", "Skip random"],
+            "原因或时间": ["build my CV", "test the field", "before graduation"],
+            "频次": ["mainly in summers", "one solid try a year"],
+            "感受": ["motivated", "focused", "skip random posts"],
+        },
+        sample=(
+            "Yes — especially career ones linked to my business major. "
+            "Internships help me build my CV and test the field before graduation. "
+            "I mainly look in summers and aim for one solid try a year. "
+            "I feel motivated and more focused."
+        ),
+        sampleZh=(
+            "喜欢——尤其跟商科相关的。"
+            "实习能补简历，毕业前也看看行业适不适合。"
+            "主要暑假找，一年认真试一次。"
+            "有动力，也更专注。"
+        ),
+    )
+    # 同桌当季：Do you often get new opportunities?（先校园通知，再社媒）
+    _p(
+        "Do you often get new opportunities?",
+        "campus_opportunity_notice",
+        logic="①正面：学期里会有一些 ②举例：布告栏/就业办邮件 ③频次：高峰在招实习季 ④感受：够用要盯着。",
+        kitHint="事实：机会频率=校园通知节奏。",
+        words={
+            "正面回答": ["Some each term", "More in hiring season", "Not every week"],
+            "来源或举例": ["board notices", "career office emails", "teacher tips"],
+            "频次": ["a few times a term", "busy before summer"],
+            "感受": ["enough if I watch", "easy to miss", "worth checking"],
+        },
+        sample=(
+            "I get some each term, not every single week. "
+            "Most come from board notices and career office emails, plus a teacher tip now and then. "
+            "It gets busier before summer hiring. "
+            "It is enough if I watch carefully — easy to miss otherwise."
+        ),
+        sampleZh=(
+            "每学期有一些，不是每周都有。"
+            "多半来自布告栏、就业办邮件，偶尔老师提一句。"
+            "暑假招聘前更密。"
+            "盯着就够用，不盯很容易错过。"
+        ),
+    )
+    _p(
+        "Do you often get new opportunities?",
+        "phone_xiaohongshu_wechat",
+        logic="①正面：不算特别多，但常刷到 ②举例：班群/小红书转发 ③频次：每周都会看到 ④感受：要筛选。",
+        kitHint="事实：新机会来源=社媒群聊，强调筛选。",
+        words={
+            "正面回答": ["Not that many", "I see posts often", "Real ones are fewer"],
+            "来源或举例": ["WeChat class groups", "Xiaohongshu shares", "classmate forwards"],
+            "频次": ["almost every week", "more before holidays"],
+            "感受": ["noisy", "need to check", "handy if real"],
+        },
+        sample=(
+            "Not that many real ones, but I see new posts almost every week. "
+            "Classmates forward WeChat notices and Xiaohongshu shares about events or part-time jobs. "
+            "It peaks before holidays. "
+            "It feels noisy, so I check carefully — handy only when it is real."
+        ),
+        sampleZh=(
+            "真机会不算特别多，但几乎每周都能刷到帖。"
+            "同学在微信群、小红书转活动和兼职。"
+            "假期前更多。"
+            "信息吵，要核实——真的才有用。"
         ),
     )
     _p(
@@ -781,5 +928,243 @@ def register(_p):
             "会看校园通知、问老师，好早点申请。"
             "从大三起打算常看通知，每学期投几次。"
             "觉得务实，也有盼头。"
+        ),
+    )
+
+    # --- group D: Work or studies ---
+    _p(
+        "What subjects are you studying?",
+        "study_library_classes",
+        logic="开句点明学生，再答商科里的管理和基础经济，补白天上课晚上图书馆与觉得清楚但忙。",
+        kitHint="身份先说 I'm a student；图书馆只是复习场景，不写书桌。",
+        words={
+            "正面回答": ["I'm a student", "Business", "Management and economics"],
+            "来源或举例": ["classes in the day", "library in the evening", "review the lessons"],
+            "频次": ["most weekdays"],
+            "感受": ["busy", "clear enough", "useful"],
+        },
+        sample=(
+            "I'm a student. I study business, and most of my subjects are management and basic economics. "
+            "I go to those classes in the day and review them in the library in the evening. "
+            "I do that most weekdays. "
+            "It feels busy, but the subjects are clear enough."
+        ),
+        sampleZh=(
+            "我是学生。我学商科，科目主要是管理和基础经济。"
+            "白天上课，晚上在图书馆复习。"
+            "多数工作日都这样。"
+            "有点忙，但这些科目还算清楚。"
+        ),
+    )
+    _p(
+        "What subjects are you studying?",
+        "business_major_path",
+        logic="开句点明学生和商科主科，再举营销、简单会计和小组作业，补每天上课、每学期项目与对以后工作有用。",
+        kitHint="科目用商科日常，结尾用简单 job，不写书桌。",
+        words={
+            "正面回答": ["I'm a student", "My main subject is business", "Marketing and accounting"],
+            "来源或举例": ["group projects", "classmates", "simple accounting"],
+            "频次": ["every weekday", "almost every term"],
+            "感受": ["useful", "a future job", "busy but OK"],
+        },
+        sample=(
+            "I'm a student, and my main subject is business. "
+            "I take marketing, simple accounting, and group projects with classmates. "
+            "We have classes every weekday, and a project almost every term. "
+            "I find the subjects useful for a future job."
+        ),
+        sampleZh=(
+            "我是学生，主科是商科。"
+            "我上市场营销、简单的会计，还和同学做小组作业。"
+            "每个工作日都有课，几乎每学期都有一个项目。"
+            "我觉得这些科目对以后找工作有用。"
+        ),
+    )
+    _p(
+        "What do you like about your course?",
+        "study_library_classes",
+        logic="先答喜欢课后学习，再讲去图书馆翻书能看懂课，补多数下午与不那么糊涂。",
+        kitHint="喜欢的是课程后的图书馆学习，不写书桌整洁。",
+        words={
+            "正面回答": ["The study time after class", "I like the library part", "Understanding the lessons"],
+            "原因或时间": ["look through books", "after class", "the lessons become clearer"],
+            "频次": ["most afternoons"],
+            "感受": ["useful", "less confused", "I like it"],
+        },
+        sample=(
+            "I like the study time after class. "
+            "I go to the library and look through books, which helps me understand the lessons. "
+            "I do that most afternoons. "
+            "It feels useful, and I leave less confused."
+        ),
+        sampleZh=(
+            "我喜欢课后的学习时间。"
+            "我去图书馆翻书，这样更能看懂课。"
+            "多数下午都会这样。"
+            "觉得有用，离开时也没那么糊涂。"
+        ),
+    )
+    _p(
+        "What do you like about your course?",
+        "business_major_path",
+        logic="先答喜欢商科小组作业，再讲讨论真实店铺和简单计划，补每学期一次与能连到以后的工作或实习。",
+        kitHint="喜欢的点是商科项目；实习用简单说法，不写书桌。",
+        words={
+            "正面回答": ["The group projects", "My business course", "Not only theory"],
+            "原因或时间": ["real shops", "simple plans", "talk with classmates"],
+            "频次": ["every term"],
+            "感受": ["practical", "a link to a job", "a short internship later"],
+        },
+        sample=(
+            "I like the group projects on my business course. "
+            "We talk about real shops and simple plans, not only theory. "
+            "We do that every term. "
+            "It feels practical, and I can see a link to a job or a short internship later."
+        ),
+        sampleZh=(
+            "我喜欢商科课上的小组作业。"
+            "我们聊真实的店和简单的计划，不只是理论。"
+            "每学期都会做。"
+            "觉得实用，也能看到和以后工作或短期实习的联系。"
+        ),
+    )
+    _p(
+        "What changes would you like to see at your school?",
+        "study_library_classes",
+        logic="先答希望图书馆座位更多，再讲午饭后坐满所以不好学习，补多数工作日与少一点累。",
+        kitHint="改变落在图书馆座位，不写书桌整洁。",
+        words={
+            "正面回答": ["More library seats", "A bigger library", "More space to study"],
+            "原因或时间": ["seats are full after lunch", "hard to study there", "students need space"],
+            "频次": ["most weekdays"],
+            "感受": ["less tiring", "easier to study", "school would feel better"],
+        },
+        sample=(
+            "I'd like more library seats. "
+            "After lunch the seats are often full, so I can't study there easily. "
+            "That happens most weekdays. "
+            "More space would make school feel less tiring for students."
+        ),
+        sampleZh=(
+            "我希望图书馆座位再多一些。"
+            "午饭后座位常常满了，不容易在那儿学习。"
+            "多数工作日都这样。"
+            "空间大一点，学生在学校会少累一些。"
+        ),
+    )
+    _p(
+        "What changes would you like to see at your school?",
+        "business_major_path",
+        logic="先答希望有短期实习机会，再讲商科课不错但接触真实工作少，补每学期项目时都能感到与课程会更有用。",
+        kitHint="改变用简单 internship，不写正式岗位头衔，也不写书桌。",
+        words={
+            "正面回答": ["A short internship", "More real chances", "Not only classes"],
+            "原因或时间": ["business classes are fine", "few real jobs at school", "during projects"],
+            "频次": ["every term"],
+            "感受": ["more useful", "practical", "clearer for a job"],
+        },
+        sample=(
+            "I'd like more chances to try a short internship. "
+            "My business classes are fine, but we don't see many real jobs at school. "
+            "I notice that every term when we do projects. "
+            "A simple internship would make the course more useful."
+        ),
+        sampleZh=(
+            "我希望有更多机会试一次短期实习。"
+            "商科课本身还行，但在学校不太接触真实工作。"
+            "每学期做项目时我都会注意到。"
+            "有个简单的实习，课程会更有用。"
+        ),
+    )
+    _p(
+        "Do you think you will miss being a student once you finish your studies? Why/why not?",
+        "study_library_classes",
+        logic="先答会想念，再举上课和图书馆，补毕业后找工作所以校园生活会停，感受有点难过但也准备好了。",
+        kitHint="毕业后用 degree 和 job 的简单说法；图书馆是会想念的学生生活。",
+        words={
+            "正面回答": ["Yes, I think I will", "I'll miss student life", "After my degree"],
+            "举例或原因": ["classes", "evenings in the library", "friends"],
+            "作用或影响": ["find a job", "campus days will stop", "life will change"],
+            "感受": ["a bit sad", "ready to work", "I'll miss it"],
+        },
+        sample=(
+            "Yes, I think I will. I'll miss classes and evenings in the library with friends. "
+            "After I finish my degree I want to find a job, so those campus days will stop. "
+            "I feel a bit sad about that, but also ready to work."
+        ),
+        sampleZh=(
+            "会的，我觉得会想念。我会想念上课，还有和朋友在图书馆的晚上。"
+            "学位读完后我想找工作，那些校园日子就会停。"
+            "有点难过，但也准备好去工作了。"
+        ),
+    )
+    _p(
+        "Do you think you will miss being a student once you finish your studies? Why/why not?",
+        "business_major_path",
+        logic="先答会有一点想念，再举小组作业和毕业后先实习再找工作，补计划清楚但仍会想学生生活。",
+        kitHint="毕业后用 degree、internship、job，说法保持简单。",
+        words={
+            "正面回答": ["A little, yes", "I'll miss some parts", "After my degree"],
+            "举例或原因": ["group projects", "campus life", "I also want a job"],
+            "作用或影响": ["an internship first", "then a full-time job", "student life ends"],
+            "感受": ["the plan is clear", "I'll still miss it", "a bit sad"],
+        },
+        sample=(
+            "A little, yes. I'll miss group projects, but I also want a job after my degree. "
+            "I may do an internship first, then look for full-time work. "
+            "The plan feels clear, and I will still miss being a student sometimes."
+        ),
+        sampleZh=(
+            "会有一点。我会想念小组作业，但学位之后我也想要一份工作。"
+            "我可能先实习，再找全职工作。"
+            "计划算清楚，有时还是会想念当学生。"
+        ),
+    )
+    _p(
+        "Do you prefer to study in the mornings or in the afternoons?",
+        "study_library_classes",
+        logic="先答更喜欢早上，再讲上午上课后去图书馆脑子清楚，对比下午会累，补个人觉得早上更有用。",
+        kitHint="对比早上图书馆和下午变累，不写书桌。",
+        words={
+            "正面回答": ["I prefer the mornings", "Not the afternoons", "Morning study"],
+            "选项1的特点与作用": ["clearer head", "class then the library", "before lunch"],
+            "选项2的特点与作用": ["afternoon I get tired", "study more slowly", "harder to focus"],
+            "个人感受": ["morning feels more useful", "I like early study", "afternoon is OK but slower"],
+        },
+        sample=(
+            "I prefer the mornings. "
+            "My head is clearer, so I go to class and then the library before lunch. "
+            "In the afternoon I get tired and study more slowly. "
+            "Personally, morning study feels more useful for me."
+        ),
+        sampleZh=(
+            "我更喜欢早上。"
+            "脑子更清楚，所以上课，然后午饭前去图书馆。"
+            "下午我会累，学得更慢。"
+            "就我个人来说，早上学习更有用。"
+        ),
+    )
+    _p(
+        "Do you prefer to study in the mornings or in the afternoons?",
+        "business_major_path",
+        logic="先答这门课更喜欢下午，再对比上午听讲和午饭后商科小组讨论，补工作日常见面与下午更有精神。",
+        kitHint="对比上午理论课和下午商科小组，不写书桌。",
+        words={
+            "正面回答": ["I prefer the afternoons", "For this course", "Not early theory"],
+            "选项1的特点与作用": ["mornings are lectures", "harder to talk", "theory first"],
+            "选项2的特点与作用": ["group work after lunch", "business discussion", "fits me better"],
+            "个人感受": ["more awake in the afternoon", "I like talking then", "afternoons work for me"],
+        },
+        sample=(
+            "I prefer the afternoons for this course. "
+            "Mornings are mostly lectures, but after lunch we do business group work and that fits me better. "
+            "We often meet then on weekdays. "
+            "I feel more awake for talking in the afternoon."
+        ),
+        sampleZh=(
+            "这门课我更喜欢下午学。"
+            "上午多是听讲，午饭后我们做商科小组作业，更适合我。"
+            "工作日我们经常那时候见面。"
+            "下午讨论时我更有精神。"
         ),
     )

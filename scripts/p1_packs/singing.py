@@ -294,3 +294,243 @@ def register(_p):
             "我外出唱歌比过去多，更像一件像样的活动。"
         ),
     )
+    _p(
+        "Did you learn to sing when you were at school?",
+        "school_choir_songs",
+        logic="先答在学校学过一点，再举音乐课儿歌和跟调，补每周频率与不那么害羞的感受。",
+        kitHint="课堂合唱就是在学校学唱的来源。",
+        words={
+            "正面回答": ["Yes, in a simple way", "In music class", "Not private lessons"],
+            "来源或举例": ["children's songs", "stay in tune", "the whole class"],
+            "频次": ["every week in primary school", "extra practice before shows"],
+            "感受": ["warm", "less shy", "happy to try"],
+        },
+        sample=(
+            "Yes, I did, in a simple way. "
+            "In music class the teacher taught us children's songs and how to stay roughly in tune. "
+            "We had lessons every week in primary school, and extra practice before shows. "
+            "It felt warm, and I became less shy about singing."
+        ),
+        sampleZh=(
+            "学过，就是很基础的那种。"
+            "音乐课上老师教儿歌，也教我们大概怎么跟调。"
+            "小学几乎每周都有，演出前还会加练。"
+            "气氛很暖，我也没那么怕开口了。"
+        ),
+    )
+    _p(
+        "Did you learn to sing when you were at school?",
+        "singing_ktv_songs",
+        logic="先答学校只学了简单歌，再补充后来用那些歌在 KTV 练，补当时课上频率与好玩感受。",
+        kitHint="题干是在学校学没学过；KTV 只作为后来延续，不能抢成现在才学。",
+        words={
+            "正面回答": ["A bit at school", "Simple songs", "Not serious training"],
+            "来源或举例": ["music class", "festival songs", "later the same songs at KTV"],
+            "频次": ["weekly at school", "before festivals"],
+            "感受": ["fun", "I was not great", "still useful later"],
+        },
+        sample=(
+            "Yes, a bit. At school we learned simple songs in music class, not real vocal training. "
+            "We practised festival songs with classmates, and later I sang that kind of easy pop song at KTV. "
+            "School practice was every week in term time. "
+            "I was not great, but it was fun and it gave me songs I still know."
+        ),
+        sampleZh=(
+            "学过一点。学校音乐课教的是简单的歌，不是正经声乐。"
+            "我们和同学练节日歌曲，后来在 KTV 也唱这种好跟上的流行歌。"
+            "学期里学校练习大概每周都有。"
+            "我唱得一般，但很好玩，也留下了现在还会的歌。"
+        ),
+    )
+    _p(
+        "Did you like singing when you were a child?",
+        "school_choir_songs",
+        logic="先答喜欢跟大家一起唱，原因是歌简单、全班都唱，补每周音乐课与不紧张的感受。",
+        kitHint="童年喜好来自课堂合唱，不是独唱表演。",
+        words={
+            "正面回答": ["Yes, I did", "In a group", "Simple songs"],
+            "原因或时间": ["everyone joined in", "music lessons", "as a child"],
+            "频次": ["every week", "before school shows"],
+            "感受": ["happy", "not nervous", "warm"],
+        },
+        sample=(
+            "Yes, I did. I liked singing with the whole class more than singing alone. "
+            "The songs were simple, so it felt easy when everyone joined in. "
+            "We did that every week in music lessons. "
+            "I felt happy and not nervous."
+        ),
+        sampleZh=(
+            "喜欢。我更爱跟全班一起唱，不爱一个人唱。"
+            "歌很简单，大家一起开口就不觉得难。"
+            "音乐课几乎每周都有。"
+            "我觉得开心，也不紧张。"
+        ),
+    )
+    _p(
+        "Did you like singing when you were a child?",
+        "singing_ktv_songs",
+        logic="先答喜欢但没天赋，再写在家唱儿歌、后来跟家人唱简单流行歌，补晚上频率与开心感受。",
+        kitHint="童年喜欢唱是在家和家人，KTV 只作后来的轻松延伸。",
+        words={
+            "正面回答": ["Yes", "Even without talent", "Children's songs first"],
+            "原因或时间": ["at home in the evening", "easy tunes", "with family"],
+            "频次": ["quite often as a child", "most evenings when I was free"],
+            "感受": ["fun", "it makes me smile", "not serious"],
+        },
+        sample=(
+            "Yes, I liked it, even though I was not talented. "
+            "I sang children's songs at home, and sometimes easy songs with my family. "
+            "I did that quite often in the evenings when I was a child. "
+            "It felt fun, and those memories still make me smile."
+        ),
+        sampleZh=(
+            "喜欢，虽然我没什么天赋。"
+            "我在家唱儿歌，有时也和家人唱简单的歌。"
+            "小时候晚上经常这样。"
+            "很好玩，现在想起来还会笑。"
+        ),
+    )
+    _p(
+        "Do you like singing now?",
+        "school_choir_songs",
+        logic="先答现在只是轻轻哼，原因是老课堂歌还在，补一周几次与没压力的感受。",
+        kitHint="现在的喜欢是哼学校老歌，不是上台。",
+        words={
+            "正面回答": ["Yes, in a light way", "I hum old songs", "Not performing"],
+            "原因或时间": ["school songs come back", "when I am in a good mood", "at home"],
+            "频次": ["a few evenings a week", "when I tidy my room"],
+            "感受": ["warm", "no pressure", "it reminds me of school"],
+        },
+        sample=(
+            "Yes, but only in a light way. I am not trying to perform. "
+            "I still hum old school songs when I am in a good mood at home. "
+            "I do that a few evenings a week, sometimes while I tidy my room. "
+            "It feels warm, and there is no pressure."
+        ),
+        sampleZh=(
+            "喜欢，但只是随便哼哼，不是要表演。"
+            "在家心情好时，我还会哼以前学校的歌。"
+            "一周有几个晚上会这样，有时边收拾房间边哼。"
+            "很暖，也没有任何压力。"
+        ),
+    )
+    _p(
+        "Do you like singing now?",
+        "singing_ktv_songs",
+        logic="先答喜欢和朋友唱，原因是周末放松，补 KTV 频率与大笑的感受。",
+        kitHint="现在的喜欢指向朋友 KTV，不是课堂。",
+        words={
+            "正面回答": ["Yes, with friends", "At KTV", "Even if I am average"],
+            "原因或时间": ["easy way to relax", "after a busy week"],
+            "频次": ["most weekends", "when everyone is free"],
+            "感受": ["happy", "we laugh a lot", "less stressed"],
+        },
+        sample=(
+            "Yes, I do, especially with friends. "
+            "KTV is an easy way to relax after a busy week, and I do not mind that I am only average. "
+            "We go most weekends if everyone is free. "
+            "I feel happy, and we always laugh a lot."
+        ),
+        sampleZh=(
+            "喜欢，尤其是和朋友一起。"
+            "忙完一周去 KTV 很容易放松，我唱得一般也没关系。"
+            "大家有空的话，多数周末都会去。"
+            "我很开心，我们总会笑很久。"
+        ),
+    )
+    _p(
+        "Do you enjoy singing in the car?",
+        "singing_ktv_songs",
+        logic="先答喜欢在车上跟着唱，歌来自已经会的 KTV 曲，补较长路程的频率与旅途感受。",
+        kitHint="必须答在车里唱；KTV 只说明歌从哪来。",
+        words={
+            "正面回答": ["Yes, I do", "I sing along", "Not on a very short ride"],
+            "原因或时间": ["songs I know from KTV", "longer car rides"],
+            "频次": ["on longer trips", "when there is music on"],
+            "感受": ["the journey feels shorter", "more fun", "relaxed"],
+        },
+        sample=(
+            "Yes, I enjoy singing in the car. "
+            "I sing along to songs I already know from KTV when the music is on. "
+            "I do that on longer rides, not on a five-minute trip. "
+            "It makes the journey feel shorter and more fun."
+        ),
+        sampleZh=(
+            "喜欢在车上唱歌。"
+            "有音乐时，我会跟着 KTV 里已经会的歌唱。"
+            "路程长一点才会，五分钟的短途就算了。"
+            "这样旅途显得更短，也更好玩。"
+        ),
+    )
+    _p(
+        "Do you enjoy singing in the car?",
+        "family_car_passenger",
+        logic="先答家人开车时会轻轻唱，再写后座和妈妈放的歌，补假期次数与不无聊的感受。",
+        kitHint="全家车后座唱歌，直接扣 in the car。",
+        words={
+            "正面回答": ["Yes, with my family", "Softly in the back seat", "When we travel by car"],
+            "原因或时间": ["mum plays music", "long holiday rides", "I am a passenger"],
+            "频次": ["once or twice a year", "on family trips"],
+            "感受": ["relaxed", "less boring", "happy"],
+        },
+        sample=(
+            "Yes, when my family drives. "
+            "I sit in the back and sing softly with the music my mum plays. "
+            "We do that on holiday trips, about once or twice a year. "
+            "I feel relaxed, and the long ride is less boring."
+        ),
+        sampleZh=(
+            "喜欢，主要是家人开车的时候。"
+            "我坐后座，跟着妈妈放的音乐轻轻唱。"
+            "假期出行大概一年一两次。"
+            "我觉得放松，长路也不那么闷。"
+        ),
+    )
+    _p(
+        "Do you like listening to other people sing?",
+        "school_choir_songs",
+        logic="先答喜欢听别人唱，再举同学课堂合唱，补现在仍会听老歌与温暖感受。",
+        kitHint="听的是同学和课堂合唱，不是自己炫技。",
+        words={
+            "正面回答": ["Yes, I do", "Classmates together", "Even if it is not perfect"],
+            "原因或时间": ["music class", "old school songs", "easy to enjoy"],
+            "频次": ["in lessons back then", "when friends sing those songs now"],
+            "感受": ["warm", "easy", "nostalgic"],
+        },
+        sample=(
+            "Yes, I do. I liked hearing classmates sing together in music class, even if some voices were not perfect. "
+            "The simple songs made it easy to listen and join in a little. "
+            "I still enjoy it when friends sing those old school songs. "
+            "It feels warm and easy."
+        ),
+        sampleZh=(
+            "喜欢。我喜欢听同学在音乐课上一起唱，就算有人没那么准。"
+            "歌很简单，听着也容易，自己也能跟着一点。"
+            "现在朋友唱那些老校歌，我还是喜欢听。"
+            "觉得温暖，也很轻松。"
+        ),
+    )
+    _p(
+        "Do you like listening to other people sing?",
+        "singing_ktv_songs",
+        logic="先答喜欢在 KTV 听朋友唱，再写轮流拿麦和喝彩，补周末频率与开心感受。",
+        kitHint="听别人唱是 KTV 里朋友轮唱，自己可以不拿麦。",
+        words={
+            "正面回答": ["Yes, especially at KTV", "Friends taking turns", "I do not have to sing"],
+            "原因或时间": ["weekend hangouts", "a song they know well"],
+            "频次": ["most weekends", "when we book a room"],
+            "感受": ["happy just listening", "we cheer", "relaxed"],
+        },
+        sample=(
+            "Yes, especially at KTV. "
+            "I like hearing friends take turns, and I cheer when they sing a song well. "
+            "That happens most weekends when we book a room. "
+            "I feel happy just listening, even if I do not take the mic."
+        ),
+        sampleZh=(
+            "喜欢，尤其在 KTV。"
+            "我喜欢听朋友轮流唱，唱得好我就给他们鼓掌。"
+            "我们订包厢的周末大多会这样。"
+            "就算我不拿麦，光听也很开心。"
+        ),
+    )

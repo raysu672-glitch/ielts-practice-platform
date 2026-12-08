@@ -17,7 +17,6 @@
         "heatRank": 1,
         "questions": [
           "When was the last time you went to a street market?",
-          "Are there many street markets in your country?",
           "Are there many street markets in China?"
         ],
         "rankInCat": 1
@@ -29,9 +28,8 @@
         "recentCount": 38800,
         "heatRank": 2,
         "questions": [
-          "How do you find out about new opportunities?",
-          "What is one good opportunity you had when you were younger?",
-          "Why do some people miss good opportunities?"
+          "Did you have any opportunities to take part in new activities as a child?",
+          "Do you often get new opportunities?"
         ],
         "rankInCat": 2
       },
@@ -42,10 +40,9 @@
         "recentCount": 37750,
         "heatRank": 3,
         "questions": [
-          "Who chose your name?",
-          "Does your name have a special meaning?",
-          "How do you feel about your name?",
-          "What did your friends call you when you were a child?",
+          "Is it easy for you to remember people's names?",
+          "How do you remember people's names?",
+          "How do you feel when people can't remember your name?",
           "Do you often forget people's names?"
         ],
         "rankInCat": 3
@@ -57,9 +54,8 @@
         "recentCount": 36700,
         "heatRank": 4,
         "questions": [
-          "Do you recycle at home?",
-          "What kinds of things do you throw away most often?",
-          "How do people in your area sort their rubbish?"
+          "Is waste sorting common in your country?",
+          "Did you recycle when you were a kid?"
         ],
         "rankInCat": 4
       },
@@ -70,8 +66,10 @@
         "recentCount": 35650,
         "heatRank": 5,
         "questions": [
-          "What did you use paper for most when you were at school?",
-          "What do you do with paper you no longer need?"
+          "Have you made any crafts with paper?",
+          "Do you still write physical letters?",
+          "Do people still keep handwritten letters today?",
+          "Do you carry paper and pens with you when you go out?"
         ],
         "rankInCat": 5
       },
@@ -82,9 +80,10 @@
         "recentCount": 34600,
         "heatRank": 6,
         "questions": [
-          "Where do you see adverts most often?",
-          "Have you ever bought something because of an advert?",
-          "Which advert do you remember from your childhood?"
+          "Do you often see advertisements when you are on your phone or computer?",
+          "Is there an advertisement that made an impression on you when you were a child?",
+          "Do you see a lot of advertising on trains or other transport?",
+          "Have you ever bought something because of an advertisement?"
         ],
         "rankInCat": 6
       },
@@ -95,9 +94,8 @@
         "recentCount": 33550,
         "heatRank": 7,
         "questions": [
-          "How does tiredness affect your work or studies?",
-          "What used to make you tired when you were a child?",
-          "Do you often get tired?"
+          "Do you often feel tired?",
+          "When would you feel tired?"
         ],
         "rankInCat": 7
       },
@@ -108,9 +106,8 @@
         "recentCount": 32500,
         "heatRank": 8,
         "questions": [
-          "How do people in your country show politeness?",
-          "Who taught you to be polite when you were a child?",
-          "What kind of behaviour do you find rude?"
+          "How did you learn to be polite as a child?",
+          "What did you do to show your politeness as a child?"
         ],
         "rankInCat": 8
       },
@@ -121,7 +118,8 @@
         "recentCount": 31450,
         "heatRank": 9,
         "questions": [
-          "Do you still keep in touch with your classmates from secondary school?",
+          "Do you remember your first day at secondary school?",
+          "Were there any subjects that you found difficult at secondary school?",
           "Is there anything you miss about your secondary school?"
         ],
         "rankInCat": 9
@@ -133,8 +131,7 @@
         "recentCount": 30400,
         "heatRank": 10,
         "questions": [
-          "What kind of shoes do you wear most often?",
-          "What kind of shoes did you wear as a child?"
+          "Have you ever bought shoes online?"
         ],
         "rankInCat": 10
       },
@@ -145,7 +142,7 @@
         "recentCount": 29350,
         "heatRank": 11,
         "questions": [
-          "Which vegetables did you dislike as a child?",
+          "Were there any kind of fruits and vegetables you disliked as a child?",
           "Do people often grow vegetables by themselves?"
         ],
         "rankInCat": 11
@@ -157,8 +154,10 @@
         "recentCount": 28300,
         "heatRank": 12,
         "questions": [
-          "Where did you go on holiday when you were a child?",
-          "Do you prefer sitting by the window when you travel?"
+          "Do you prefer to sit by the window when travelling?",
+          "Did you have a long journey with your family as a child?",
+          "Do you often ride a bicycle?",
+          "What transport do you often use when travelling?"
         ],
         "rankInCat": 12
       },
@@ -169,8 +168,8 @@
         "recentCount": 27250,
         "heatRank": 13,
         "questions": [
-          "Who chose your clothes when you were a child?",
-          "Do you spend a lot of time choosing clothes?"
+          "Do you spend a lot of time choosing clothes?",
+          "Do you wear clothes of different styles on weekdays and weekends?"
         ],
         "rankInCat": 13
       },
@@ -181,8 +180,7 @@
         "recentCount": 26200,
         "heatRank": 14,
         "questions": [
-          "What songs did you sing when you were a child?",
-          "Have you ever learnt how to sing?"
+          "Did you learn to sing when you were at school?"
         ],
         "rankInCat": 14
       },
@@ -193,8 +191,8 @@
         "recentCount": 25150,
         "heatRank": 15,
         "questions": [
-          "When did you get your first pair of headphones?",
-          "Do you use headphones?"
+          "Do you use headphones?",
+          "Are headphones popular in your country?"
         ],
         "rankInCat": 15
       },
@@ -205,9 +203,9 @@
         "recentCount": 24100,
         "heatRank": 16,
         "questions": [
-          "Who is the funniest person you know?",
-          "What made you laugh when you were a child?",
-          "Are you good at telling jokes?"
+          "Are you good at telling jokes?",
+          "Have you ever watched a live show?",
+          "Are comedy shows popular in your country?"
         ],
         "rankInCat": 16
       },
@@ -218,8 +216,8 @@
         "recentCount": 23050,
         "heatRank": 17,
         "questions": [
-          "Why do some shops and restaurants have so many mirrors?",
-          "How did you feel about looking in the mirror as a teenager?"
+          "Have you ever bought mirrors?",
+          "Would you use mirrors to decorate your room?"
         ],
         "rankInCat": 17
       },
@@ -230,9 +228,10 @@
         "recentCount": 22000,
         "heatRank": 18,
         "questions": [
-          "Which area of science interests you the most?",
-          "How does science affect your daily life?",
-          "When did you start to learn about science?"
+          "When did you start to learn about science?",
+          "Which science subject is interesting to you?",
+          "What kinds of interesting things have you done with science?",
+          "Do Chinese people often visit science museums?"
         ],
         "rankInCat": 18
       },
@@ -243,22 +242,10 @@
         "recentCount": 20950,
         "heatRank": 19,
         "questions": [
-          "What did you learn about space when you were a child?",
-          "Have you ever learnt about outer space and stars?"
+          "Have you ever learnt about outer space and stars?",
+          "Do you want to know more about outer space?"
         ],
         "rankInCat": 19
-      },
-      {
-        "topicEn": "Cars",
-        "topicZh": "汽车",
-        "tag": "沿用",
-        "recentCount": 19900,
-        "heatRank": 20,
-        "questions": [
-          "Do you have a car?",
-          "What do you remember about car journeys as a child?"
-        ],
-        "rankInCat": 20
       },
       {
         "topicEn": "Public gardens and parks",
@@ -267,10 +254,9 @@
         "recentCount": 18850,
         "heatRank": 21,
         "questions": [
-          "Is there a park near your home?",
-          "What did you do in parks when you were a child?"
+          "Are there any parks you want to go to in the future?"
         ],
-        "rankInCat": 21
+        "rankInCat": 20
       },
       {
         "topicEn": "Feeling bored",
@@ -279,11 +265,12 @@
         "recentCount": 17800,
         "heatRank": 22,
         "questions": [
-          "How did you deal with boredom as a child?",
-          "Why do people today seem to get bored more easily?",
-          "Do you often feel bored?"
+          "Do you often feel bored?",
+          "Did you ever find school boring when you were a child?",
+          "What sort of things do you find most boring now?",
+          "What do you do to stop yourself feeling bored?"
         ],
-        "rankInCat": 22
+        "rankInCat": 21
       },
       {
         "topicEn": "Shopping",
@@ -292,10 +279,10 @@
         "recentCount": 16750,
         "heatRank": 23,
         "questions": [
-          "What was the last thing you bought?",
-          "Who did you go shopping with when you were a child?"
+          "Do you compare prices when you shop? Why?",
+          "Is it difficult for you to make choices when you shop?"
         ],
-        "rankInCat": 23
+        "rankInCat": 22
       },
       {
         "topicEn": "Watch",
@@ -308,7 +295,7 @@
           "Have you ever got a watch as a gift?",
           "Why do some people wear expensive watches?"
         ],
-        "rankInCat": 24
+        "rankInCat": 23
       },
       {
         "topicEn": "Websites",
@@ -317,10 +304,11 @@
         "recentCount": 14650,
         "heatRank": 25,
         "questions": [
-          "Which websites do you visit most often?",
-          "What makes a website easy to use?"
+          "What kinds of websites do you often visit?",
+          "Are there any changes to the websites you often visit?",
+          "What kinds of websites are popular in your country?"
         ],
-        "rankInCat": 25
+        "rankInCat": 24
       },
       {
         "topicEn": "Tidiness",
@@ -329,10 +317,11 @@
         "recentCount": 13600,
         "heatRank": 26,
         "questions": [
-          "Are you a tidy person?",
-          "Who kept your room tidy when you were a child?"
+          "Did you use to keep your room tidy as a child?",
+          "Are you a tidy person now?",
+          "How do you keep your work or study space tidy?"
         ],
-        "rankInCat": 26
+        "rankInCat": 25
       },
       {
         "topicEn": "Music",
@@ -341,10 +330,12 @@
         "recentCount": 12550,
         "heatRank": 27,
         "questions": [
-          "Did you learn to play an instrument as a child?",
+          "What kinds of music do you listen to?",
+          "Does happy music make you feel more excited?",
+          "Have you taken any music classes?",
           "Do you listen to music while doing other things?"
         ],
-        "rankInCat": 27
+        "rankInCat": 26
       },
       {
         "topicEn": "Social media",
@@ -353,10 +344,11 @@
         "recentCount": 11500,
         "heatRank": 28,
         "questions": [
-          "Which social media apps do you use most?",
-          "How much time do you spend on social media each day?"
+          "Have you ever posted anything on social media?",
+          "When did you start using social media?",
+          "Do your friends use social media?"
         ],
-        "rankInCat": 28
+        "rankInCat": 27
       },
       {
         "topicEn": "Teachers",
@@ -365,11 +357,11 @@
         "recentCount": 10450,
         "heatRank": 29,
         "questions": [
-          "What makes someone a good teacher?",
-          "Have you ever wanted to be a teacher?",
-          "What kind of teacher do you learn best from?"
+          "Do you want to be a teacher in the future?",
+          "Do you have a teacher from your past that you still remember?",
+          "Are you still in touch with your primary school teachers?"
         ],
-        "rankInCat": 29
+        "rankInCat": 28
       },
       {
         "topicEn": "The city you live in",
@@ -378,11 +370,13 @@
         "recentCount": 9400,
         "heatRank": 30,
         "questions": [
-          "Which city do you live in now?",
-          "What is the best way to get around your city?",
-          "Where would you take a friend who was visiting your city?"
+          "What city do you live in?",
+          "How long have you lived in this city?",
+          "Are there big changes in this city?",
+          "Is this city your permanent residence?",
+          "Are there people of different ages living in this city?"
         ],
-        "rankInCat": 30
+        "rankInCat": 29
       },
       {
         "topicEn": "Home & Accommodation",
@@ -391,10 +385,10 @@
         "recentCount": 8350,
         "heatRank": 31,
         "questions": [
-          "Do you live in a house or a flat?",
-          "Who do you live with?"
+          "Do you live in a house or an apartment?",
+          "Do you live with anyone else? Why/Why not?"
         ],
-        "rankInCat": 31
+        "rankInCat": 30
       },
       {
         "topicEn": "Hometown",
@@ -404,9 +398,10 @@
         "heatRank": 32,
         "questions": [
           "Where is your hometown?",
-          "What is your hometown best known for?"
+          "What kind of place is it?",
+          "How long have you lived there?"
         ],
-        "rankInCat": 32
+        "rankInCat": 31
       },
       {
         "topicEn": "The area you live in",
@@ -415,11 +410,11 @@
         "recentCount": 6250,
         "heatRank": 33,
         "questions": [
-          "How long have you lived there?",
-          "What facilities are there near where you live?",
-          "What would you improve about your area if you could?"
+          "Where are you living at the moment?",
+          "What kind of area is it?",
+          "How long have you lived there?"
         ],
-        "rankInCat": 33
+        "rankInCat": 32
       },
       {
         "topicEn": "Work or studies",
@@ -429,13 +424,12 @@
         "heatRank": 34,
         "questions": [
           "Do you work or are you a student?",
-          "Why did you choose that job or that subject?",
-          "What do you find most challenging about your work or your studies?"
+          "What subjects are you studying?"
         ],
-        "rankInCat": 34
+        "rankInCat": 33
       }
     ],
-    "q_count": 85
+    "q_count": 89
   },
   {
     "id": "xihao",
@@ -454,7 +448,7 @@
         "recentCount": 38800,
         "heatRank": 2,
         "questions": [
-          "What kind of opportunity would you like to have in the next few years?"
+          "Do you like taking on new opportunities?"
         ],
         "rankInCat": 1
       },
@@ -487,7 +481,8 @@
         "recentCount": 34600,
         "heatRank": 6,
         "questions": [
-          "What kind of adverts do you enjoy watching?"
+          "Do you like advertisements?",
+          "What kind of advertising do you like?"
         ],
         "rankInCat": 4
       },
@@ -498,7 +493,6 @@
         "recentCount": 31450,
         "heatRank": 9,
         "questions": [
-          "What was your secondary school like?",
           "What was your favourite subject at secondary school?"
         ],
         "rankInCat": 5
@@ -510,8 +504,7 @@
         "recentCount": 30400,
         "heatRank": 10,
         "questions": [
-          "Do you like buying shoes?",
-          "What is your favourite type of shoes?"
+          "Do you like buying shoes? How often?"
         ],
         "rankInCat": 6
       },
@@ -522,22 +515,10 @@
         "recentCount": 29350,
         "heatRank": 11,
         "questions": [
-          "What is your favourite fruit?",
-          "Do you like eating vegetables?"
+          "Do you like eating vegetables?",
+          "Did you like eating vegetables when you were a child?"
         ],
         "rankInCat": 7
-      },
-      {
-        "topicEn": "Travelling",
-        "topicZh": "旅行",
-        "tag": "新增",
-        "recentCount": 28300,
-        "heatRank": 12,
-        "questions": [
-          "What kind of places do you like to visit?",
-          "Where would you most like to travel in the future?"
-        ],
-        "rankInCat": 8
       },
       {
         "topicEn": "Clothing",
@@ -547,9 +528,10 @@
         "heatRank": 13,
         "questions": [
           "What kind of clothes do you like to wear?",
-          "Do you like wearing T-shirts?"
+          "Do you like wearing T-shirts?",
+          "What colour clothing do you like?"
         ],
-        "rankInCat": 9
+        "rankInCat": 8
       },
       {
         "topicEn": "Singing",
@@ -558,9 +540,12 @@
         "recentCount": 26200,
         "heatRank": 14,
         "questions": [
-          "Do you like singing?"
+          "Did you like singing when you were a child?",
+          "Do you like singing now?",
+          "Do you enjoy singing in the car?",
+          "Do you like listening to other people sing?"
         ],
-        "rankInCat": 10
+        "rankInCat": 9
       },
       {
         "topicEn": "Jokes & Comedies",
@@ -569,10 +554,10 @@
         "recentCount": 24100,
         "heatRank": 16,
         "questions": [
-          "Do you like telling jokes?",
-          "What kind of comedy do you enjoy?"
+          "Do your friends like to tell jokes?",
+          "Do you like to watch comedies?"
         ],
-        "rankInCat": 11
+        "rankInCat": 10
       },
       {
         "topicEn": "Mirrors",
@@ -581,10 +566,9 @@
         "recentCount": 23050,
         "heatRank": 17,
         "questions": [
-          "Do you like having lots of mirrors at home?",
-          "Do you like looking at yourself in the mirror?"
+          "Do you like looking at yourself in the mirror? How often?"
         ],
-        "rankInCat": 12
+        "rankInCat": 11
       },
       {
         "topicEn": "Science",
@@ -593,11 +577,10 @@
         "recentCount": 22000,
         "heatRank": 18,
         "questions": [
-          "Did you like science at school?",
-          "What science programmes or videos do you enjoy?",
-          "What scientific discovery would you like to see in the future?"
+          "Do you like science?",
+          "Do you like watching science TV programs?"
         ],
-        "rankInCat": 13
+        "rankInCat": 12
       },
       {
         "topicEn": "Outer space and stars",
@@ -606,10 +589,10 @@
         "recentCount": 20950,
         "heatRank": 19,
         "questions": [
-          "Do you like looking at the stars?",
-          "What would you most like to know about outer space?"
+          "Do you enjoy watching science-fiction films/movies set in space?",
+          "Would you like to go into outer space in the future?"
         ],
-        "rankInCat": 14
+        "rankInCat": 13
       },
       {
         "topicEn": "Cars",
@@ -618,9 +601,10 @@
         "recentCount": 19900,
         "heatRank": 20,
         "questions": [
-          "What kind of car would you like to own?"
+          "Did you enjoy traveling by car when you were a kid?",
+          "What types of cars do you like?"
         ],
-        "rankInCat": 15
+        "rankInCat": 14
       },
       {
         "topicEn": "Public gardens and parks",
@@ -629,10 +613,11 @@
         "recentCount": 18850,
         "heatRank": 21,
         "questions": [
-          "What do you like to do in a park?",
-          "Did you like going to parks as a child?"
+          "Did you like going to parks as a child?",
+          "Do you still like going to parks now?",
+          "Would you like to see more parks in your city?"
         ],
-        "rankInCat": 16
+        "rankInCat": 15
       },
       {
         "topicEn": "Shopping",
@@ -641,10 +626,9 @@
         "recentCount": 16750,
         "heatRank": 23,
         "questions": [
-          "Do you enjoy shopping?",
           "Do you like shopping?"
         ],
-        "rankInCat": 17
+        "rankInCat": 16
       },
       {
         "topicEn": "Websites",
@@ -656,7 +640,7 @@
           "What is your favourite website?",
           "Would you like to have your own website?"
         ],
-        "rankInCat": 18
+        "rankInCat": 17
       },
       {
         "topicEn": "Tidiness",
@@ -667,7 +651,7 @@
         "questions": [
           "Do you like to keep things tidy?"
         ],
-        "rankInCat": 19
+        "rankInCat": 18
       },
       {
         "topicEn": "Music",
@@ -676,9 +660,9 @@
         "recentCount": 12550,
         "heatRank": 27,
         "questions": [
-          "What kind of music do you like?"
+          "Do you like music?"
         ],
-        "rankInCat": 20
+        "rankInCat": 19
       },
       {
         "topicEn": "Teachers",
@@ -687,10 +671,11 @@
         "recentCount": 10450,
         "heatRank": 29,
         "questions": [
-          "Who was your favourite teacher when you were at school?",
-          "In what way has your favourite teacher helped you?"
+          "Do you have a favorite teacher?",
+          "In what way has your favourite teacher helped you?",
+          "Do you like your primary school teachers more than your high school teachers?"
         ],
-        "rankInCat": 21
+        "rankInCat": 20
       },
       {
         "topicEn": "The city you live in",
@@ -699,10 +684,9 @@
         "recentCount": 9400,
         "heatRank": 30,
         "questions": [
-          "What do you like most about living in this city?",
-          "What's the weather like where you live?"
+          "Do you like this city? Why?"
         ],
-        "rankInCat": 22
+        "rankInCat": 21
       },
       {
         "topicEn": "Home & Accommodation",
@@ -711,10 +695,9 @@
         "recentCount": 8350,
         "heatRank": 31,
         "questions": [
-          "Which room in your home do you like best?",
-          "What kind of home would you like to have in the future?"
+          "Do you like the place you currently live in? Why/Why not?"
         ],
-        "rankInCat": 23
+        "rankInCat": 22
       },
       {
         "topicEn": "Hometown",
@@ -723,10 +706,10 @@
         "recentCount": 7300,
         "heatRank": 32,
         "questions": [
-          "What do you like most about your hometown?",
-          "Would you like to live in your hometown in the future?"
+          "Do you like it?",
+          "Did you like living there?"
         ],
-        "rankInCat": 24
+        "rankInCat": 23
       },
       {
         "topicEn": "The area you live in",
@@ -735,10 +718,11 @@
         "recentCount": 6250,
         "heatRank": 33,
         "questions": [
-          "What is the area where you live like?",
-          "What do you like most about your neighbourhood?"
+          "What do you like about living there?",
+          "Would you like to change anything about your area? Why/Why not?",
+          "Would you like to continue living there in the future? Why/Why not?"
         ],
-        "rankInCat": 25
+        "rankInCat": 24
       },
       {
         "topicEn": "Work or studies",
@@ -747,14 +731,13 @@
         "recentCount": 5200,
         "heatRank": 34,
         "questions": [
-          "What do you like most about your job or your studies?",
-          "What is a typical day like for you at work or at school?",
-          "What would you like to be doing in your career or studies in a few years?"
+          "What do you like about your course?",
+          "What changes would you like to see at your school?"
         ],
-        "rankInCat": 26
+        "rankInCat": 25
       }
     ],
-    "q_count": 46
+    "q_count": 45
   },
   {
     "id": "xingwei",
@@ -773,20 +756,9 @@
         "recentCount": 39850,
         "heatRank": 1,
         "questions": [
-          "What do people usually buy on the street market?"
+          "What do people usually buy at street markets?"
         ],
         "rankInCat": 1
-      },
-      {
-        "topicEn": "Opportunities",
-        "topicZh": "机会",
-        "tag": "新增",
-        "recentCount": 38800,
-        "heatRank": 2,
-        "questions": [
-          "Do you usually take an opportunity when it comes along?"
-        ],
-        "rankInCat": 2
       },
       {
         "topicEn": "Rubbish and Recycling",
@@ -797,18 +769,7 @@
         "questions": [
           "What do you do when you see rubbish on the street?"
         ],
-        "rankInCat": 3
-      },
-      {
-        "topicEn": "Paper",
-        "topicZh": "纸",
-        "tag": "新增",
-        "recentCount": 35650,
-        "heatRank": 5,
-        "questions": [
-          "How often do you use paper in your daily life?"
-        ],
-        "rankInCat": 4
+        "rankInCat": 2
       },
       {
         "topicEn": "Tiredness",
@@ -817,21 +778,10 @@
         "recentCount": 33550,
         "heatRank": 7,
         "questions": [
-          "When do you usually feel tired?",
-          "What do you usually do when you feel tired?"
+          "What do you do when you feel tired?",
+          "When you feel tired, do you still go out with your friends?"
         ],
-        "rankInCat": 5
-      },
-      {
-        "topicEn": "Secondary school",
-        "topicZh": "中学",
-        "tag": "新增",
-        "recentCount": 31450,
-        "heatRank": 9,
-        "questions": [
-          "How did you usually spend your breaks at school?"
-        ],
-        "rankInCat": 6
+        "rankInCat": 3
       },
       {
         "topicEn": "Shoes",
@@ -840,9 +790,9 @@
         "recentCount": 30400,
         "heatRank": 10,
         "questions": [
-          "How often do you buy new shoes?"
+          "How much money do you usually spend on shoes?"
         ],
-        "rankInCat": 7
+        "rankInCat": 4
       },
       {
         "topicEn": "Fruit and vegetables",
@@ -851,42 +801,10 @@
         "recentCount": 29350,
         "heatRank": 11,
         "questions": [
-          "How often do you eat vegetables?"
+          "How often do you eat fruit and vegetables?",
+          "Where do you usually buy fruit and vegetables?"
         ],
-        "rankInCat": 8
-      },
-      {
-        "topicEn": "Travelling",
-        "topicZh": "旅行",
-        "tag": "新增",
-        "recentCount": 28300,
-        "heatRank": 12,
-        "questions": [
-          "How often do you travel?"
-        ],
-        "rankInCat": 9
-      },
-      {
-        "topicEn": "Clothing",
-        "topicZh": "衣服",
-        "tag": "沿用",
-        "recentCount": 27250,
-        "heatRank": 13,
-        "questions": [
-          "What kind of clothes do you usually wear?"
-        ],
-        "rankInCat": 10
-      },
-      {
-        "topicEn": "Singing",
-        "topicZh": "唱歌",
-        "tag": "沿用",
-        "recentCount": 26200,
-        "heatRank": 14,
-        "questions": [
-          "When do you usually sing?"
-        ],
-        "rankInCat": 11
+        "rankInCat": 5
       },
       {
         "topicEn": "Headphones",
@@ -895,10 +813,9 @@
         "recentCount": 25150,
         "heatRank": 15,
         "questions": [
-          "How often do you use headphones?",
-          "What do you usually listen to with your headphones?"
+          "How often do you wear headphones?"
         ],
-        "rankInCat": 12
+        "rankInCat": 6
       },
       {
         "topicEn": "Mirrors",
@@ -907,20 +824,9 @@
         "recentCount": 23050,
         "heatRank": 17,
         "questions": [
-          "How often do you look in the mirror each day?"
+          "Do you usually take a mirror with you?"
         ],
-        "rankInCat": 13
-      },
-      {
-        "topicEn": "Outer space and stars",
-        "topicZh": "外太空与星星",
-        "tag": "沿用",
-        "recentCount": 20950,
-        "heatRank": 19,
-        "questions": [
-          "How often can you see stars where you live?"
-        ],
-        "rankInCat": 14
+        "rankInCat": 7
       },
       {
         "topicEn": "Cars",
@@ -929,20 +835,9 @@
         "recentCount": 19900,
         "heatRank": 20,
         "questions": [
-          "How do you usually get around your city?"
+          "What do you usually do when there is a traffic jam?"
         ],
-        "rankInCat": 15
-      },
-      {
-        "topicEn": "Public gardens and parks",
-        "topicZh": "公园与公共花园",
-        "tag": "沿用",
-        "recentCount": 18850,
-        "heatRank": 21,
-        "questions": [
-          "How often do you go to parks?"
-        ],
-        "rankInCat": 16
+        "rankInCat": 8
       },
       {
         "topicEn": "Feeling bored",
@@ -951,10 +846,9 @@
         "recentCount": 17800,
         "heatRank": 22,
         "questions": [
-          "When do you usually feel bored?",
           "What do you do when you feel bored?"
         ],
-        "rankInCat": 17
+        "rankInCat": 9
       },
       {
         "topicEn": "Shopping",
@@ -965,30 +859,7 @@
         "questions": [
           "How often do you go shopping?"
         ],
-        "rankInCat": 18
-      },
-      {
-        "topicEn": "Tidiness",
-        "topicZh": "整洁",
-        "tag": "沿用",
-        "recentCount": 13600,
-        "heatRank": 26,
-        "questions": [
-          "How often do you tidy your room?"
-        ],
-        "rankInCat": 19
-      },
-      {
-        "topicEn": "Music",
-        "topicZh": "音乐",
-        "tag": "沿用",
-        "recentCount": 12550,
-        "heatRank": 27,
-        "questions": [
-          "When do you usually listen to music?",
-          "How do you usually discover new music?"
-        ],
-        "rankInCat": 20
+        "rankInCat": 10
       },
       {
         "topicEn": "Social media",
@@ -997,10 +868,9 @@
         "recentCount": 11500,
         "heatRank": 28,
         "questions": [
-          "What do you usually post online?",
           "What do people often do on social media?"
         ],
-        "rankInCat": 21
+        "rankInCat": 11
       },
       {
         "topicEn": "Home & Accommodation",
@@ -1009,23 +879,12 @@
         "recentCount": 8350,
         "heatRank": 31,
         "questions": [
-          "What do you usually do at home in the evenings?"
+          "What do you usually do in your flat?"
         ],
-        "rankInCat": 22
-      },
-      {
-        "topicEn": "Hometown",
-        "topicZh": "家乡",
-        "tag": "万年",
-        "recentCount": 7300,
-        "heatRank": 32,
-        "questions": [
-          "What do people in your hometown usually do at the weekend?"
-        ],
-        "rankInCat": 23
+        "rankInCat": 12
       }
     ],
-    "q_count": 28
+    "q_count": 14
   },
   {
     "id": "guandian",
@@ -1044,31 +903,9 @@
         "recentCount": 38800,
         "heatRank": 2,
         "questions": [
-          "Is it important to seize opportunities when they come?"
+          "Should people try as many different things as they can?"
         ],
         "rankInCat": 1
-      },
-      {
-        "topicEn": "Paper",
-        "topicZh": "纸",
-        "tag": "新增",
-        "recentCount": 35650,
-        "heatRank": 5,
-        "questions": [
-          "How do you think our use of paper will change in the future?"
-        ],
-        "rankInCat": 2
-      },
-      {
-        "topicEn": "Tiredness",
-        "topicZh": "疲惫",
-        "tag": "新增",
-        "recentCount": 33550,
-        "heatRank": 7,
-        "questions": [
-          "Why do you think so many people feel tired these days?"
-        ],
-        "rankInCat": 3
       },
       {
         "topicEn": "Politeness",
@@ -1077,21 +914,10 @@
         "recentCount": 32500,
         "heatRank": 8,
         "questions": [
-          "Why is it important to be polite to strangers?",
+          "Do you think being polite is very important?",
           "On what occasions should we be polite?"
         ],
-        "rankInCat": 4
-      },
-      {
-        "topicEn": "Singing",
-        "topicZh": "唱歌",
-        "tag": "沿用",
-        "recentCount": 26200,
-        "heatRank": 14,
-        "questions": [
-          "Do you think singing can bring happiness to people?"
-        ],
-        "rankInCat": 5
+        "rankInCat": 2
       },
       {
         "topicEn": "Headphones",
@@ -1100,31 +926,10 @@
         "recentCount": 25150,
         "heatRank": 15,
         "questions": [
+          "Do you think headphones are useful?",
           "In what situations should people not wear headphones?"
         ],
-        "rankInCat": 6
-      },
-      {
-        "topicEn": "Jokes & Comedies",
-        "topicZh": "笑话与喜剧",
-        "tag": "沿用",
-        "recentCount": 24100,
-        "heatRank": 16,
-        "questions": [
-          "Why do you think comedy shows are so popular these days?"
-        ],
-        "rankInCat": 7
-      },
-      {
-        "topicEn": "Outer space and stars",
-        "topicZh": "外太空与星星",
-        "tag": "沿用",
-        "recentCount": 20950,
-        "heatRank": 19,
-        "questions": [
-          "How do you think space travel will change in the future?"
-        ],
-        "rankInCat": 8
+        "rankInCat": 3
       },
       {
         "topicEn": "Cars",
@@ -1133,9 +938,9 @@
         "recentCount": 19900,
         "heatRank": 20,
         "questions": [
-          "How do you think cars will change in the future?"
+          "Do you think car colours are important?"
         ],
-        "rankInCat": 9
+        "rankInCat": 4
       },
       {
         "topicEn": "Feeling bored",
@@ -1144,9 +949,20 @@
         "recentCount": 17800,
         "heatRank": 22,
         "questions": [
-          "Is it ever good to feel bored?"
+          "Do you think childhood is boring or adulthood is boring?"
         ],
-        "rankInCat": 10
+        "rankInCat": 5
+      },
+      {
+        "topicEn": "Shopping",
+        "topicZh": "购物",
+        "tag": "沿用",
+        "recentCount": 16750,
+        "heatRank": 23,
+        "questions": [
+          "Do you think expensive products are always better than cheaper ones?"
+        ],
+        "rankInCat": 6
       },
       {
         "topicEn": "Watch",
@@ -1155,10 +971,9 @@
         "recentCount": 15700,
         "heatRank": 24,
         "questions": [
-          "Do you think it is important to wear a watch?",
           "Do you think it is important to wear a watch? Why?"
         ],
-        "rankInCat": 11
+        "rankInCat": 7
       },
       {
         "topicEn": "Tidiness",
@@ -1167,9 +982,10 @@
         "recentCount": 13600,
         "heatRank": 26,
         "questions": [
-          "Do you think that it is necessary to be tidy?"
+          "Do you think that it is necessary to be tidy?",
+          "What do you think of those who don't care about tidiness?"
         ],
-        "rankInCat": 12
+        "rankInCat": 8
       },
       {
         "topicEn": "Social media",
@@ -1178,13 +994,45 @@
         "recentCount": 11500,
         "heatRank": 28,
         "questions": [
-          "How do you think social media will change in the future?",
           "Do you think you spend too much time on social media?"
         ],
-        "rankInCat": 13
+        "rankInCat": 9
+      },
+      {
+        "topicEn": "Home & Accommodation",
+        "topicZh": "住宿",
+        "tag": "万年",
+        "recentCount": 8350,
+        "heatRank": 31,
+        "questions": [
+          "What do you think makes a place comfortable to live in?"
+        ],
+        "rankInCat": 10
+      },
+      {
+        "topicEn": "Hometown",
+        "topicZh": "家乡",
+        "tag": "万年",
+        "recentCount": 7300,
+        "heatRank": 32,
+        "questions": [
+          "Do you think you will continue living there for a long time?"
+        ],
+        "rankInCat": 11
+      },
+      {
+        "topicEn": "Work or studies",
+        "topicZh": "工作/学习",
+        "tag": "万年",
+        "recentCount": 5200,
+        "heatRank": 34,
+        "questions": [
+          "Do you think you will miss being a student once you finish your studies? Why/why not?"
+        ],
+        "rankInCat": 12
       }
     ],
-    "q_count": 16
+    "q_count": 15
   },
   {
     "id": "duibi",
@@ -1203,75 +1051,9 @@
         "recentCount": 39850,
         "heatRank": 1,
         "questions": [
-          "Do you prefer to go shopping in the shopping mall or on the street market?"
+          "Do you prefer shopping at a mall or at a street market?"
         ],
         "rankInCat": 1
-      },
-      {
-        "topicEn": "Name",
-        "topicZh": "名字",
-        "tag": "新增",
-        "recentCount": 37750,
-        "heatRank": 3,
-        "questions": [
-          "How have popular names for babies changed in your country?"
-        ],
-        "rankInCat": 2
-      },
-      {
-        "topicEn": "Rubbish and Recycling",
-        "topicZh": "垃圾与回收",
-        "tag": "新增",
-        "recentCount": 36700,
-        "heatRank": 4,
-        "questions": [
-          "How have people's attitudes to rubbish changed in recent years?"
-        ],
-        "rankInCat": 3
-      },
-      {
-        "topicEn": "Paper",
-        "topicZh": "纸",
-        "tag": "新增",
-        "recentCount": 35650,
-        "heatRank": 5,
-        "questions": [
-          "Do you prefer reading on paper or on a screen?"
-        ],
-        "rankInCat": 4
-      },
-      {
-        "topicEn": "Advertisements",
-        "topicZh": "广告",
-        "tag": "新增",
-        "recentCount": 34600,
-        "heatRank": 6,
-        "questions": [
-          "How have adverts changed over the past few years?"
-        ],
-        "rankInCat": 5
-      },
-      {
-        "topicEn": "Politeness",
-        "topicZh": "礼貌",
-        "tag": "新增",
-        "recentCount": 32500,
-        "heatRank": 8,
-        "questions": [
-          "How have people's manners changed compared with the past?"
-        ],
-        "rankInCat": 6
-      },
-      {
-        "topicEn": "Secondary school",
-        "topicZh": "中学",
-        "tag": "新增",
-        "recentCount": 31450,
-        "heatRank": 9,
-        "questions": [
-          "How are secondary schools today different from when you were there?"
-        ],
-        "rankInCat": 7
       },
       {
         "topicEn": "Shoes",
@@ -1280,31 +1062,9 @@
         "recentCount": 30400,
         "heatRank": 10,
         "questions": [
-          "Which matters more to you in a pair of shoes, comfort or style?"
+          "Which do you prefer, fashionable shoes or comfortable shoes?"
         ],
-        "rankInCat": 8
-      },
-      {
-        "topicEn": "Fruit and vegetables",
-        "topicZh": "水果蔬菜",
-        "tag": "新增",
-        "recentCount": 29350,
-        "heatRank": 11,
-        "questions": [
-          "How has the way people buy fruit and vegetables changed?"
-        ],
-        "rankInCat": 9
-      },
-      {
-        "topicEn": "Travelling",
-        "topicZh": "旅行",
-        "tag": "新增",
-        "recentCount": 28300,
-        "heatRank": 12,
-        "questions": [
-          "Do you prefer travelling alone or with other people?"
-        ],
-        "rankInCat": 10
+        "rankInCat": 2
       },
       {
         "topicEn": "Clothing",
@@ -1313,42 +1073,9 @@
         "recentCount": 27250,
         "heatRank": 13,
         "questions": [
-          "Do you prefer comfortable clothes or fashionable ones?"
+          "Do you prefer to wear comfortable and casual clothes or formal clothes?"
         ],
-        "rankInCat": 11
-      },
-      {
-        "topicEn": "Singing",
-        "topicZh": "唱歌",
-        "tag": "沿用",
-        "recentCount": 26200,
-        "heatRank": 14,
-        "questions": [
-          "How popular is karaoke now compared with the past?"
-        ],
-        "rankInCat": 12
-      },
-      {
-        "topicEn": "Headphones",
-        "topicZh": "耳机",
-        "tag": "沿用",
-        "recentCount": 25150,
-        "heatRank": 15,
-        "questions": [
-          "Which do you prefer, big headphones or small earbuds?"
-        ],
-        "rankInCat": 13
-      },
-      {
-        "topicEn": "Mirrors",
-        "topicZh": "镜子",
-        "tag": "沿用",
-        "recentCount": 23050,
-        "heatRank": 17,
-        "questions": [
-          "How have phone cameras changed the way people use mirrors?"
-        ],
-        "rankInCat": 14
+        "rankInCat": 3
       },
       {
         "topicEn": "Cars",
@@ -1359,7 +1086,7 @@
         "questions": [
           "Do you prefer to be a driver or a passenger?"
         ],
-        "rankInCat": 15
+        "rankInCat": 4
       },
       {
         "topicEn": "Public gardens and parks",
@@ -1368,9 +1095,10 @@
         "recentCount": 18850,
         "heatRank": 21,
         "questions": [
-          "How have the parks in your city changed in recent years?"
+          "Would you prefer to play in a personal garden or public garden?",
+          "How are the parks today different from those you visited as a kid?"
         ],
-        "rankInCat": 16
+        "rankInCat": 5
       },
       {
         "topicEn": "Shopping",
@@ -1379,9 +1107,9 @@
         "recentCount": 16750,
         "heatRank": 23,
         "questions": [
-          "Do you prefer shopping online or in shops?"
+          "Do you prefer online shopping or in-store shopping?"
         ],
-        "rankInCat": 17
+        "rankInCat": 6
       },
       {
         "topicEn": "Websites",
@@ -1390,21 +1118,9 @@
         "recentCount": 14650,
         "heatRank": 25,
         "questions": [
-          "How have websites changed compared with ten years ago?",
           "Do you prefer getting information from websites or books?"
         ],
-        "rankInCat": 18
-      },
-      {
-        "topicEn": "Tidiness",
-        "topicZh": "整洁",
-        "tag": "沿用",
-        "recentCount": 13600,
-        "heatRank": 26,
-        "questions": [
-          "How have your tidying habits changed as you've got older?"
-        ],
-        "rankInCat": 19
+        "rankInCat": 7
       },
       {
         "topicEn": "Music",
@@ -1413,31 +1129,9 @@
         "recentCount": 12550,
         "heatRank": 27,
         "questions": [
-          "How has your taste in music changed over the years?"
+          "Do you prefer sad or happy music?"
         ],
-        "rankInCat": 20
-      },
-      {
-        "topicEn": "Teachers",
-        "topicZh": "老师",
-        "tag": "沿用",
-        "recentCount": 10450,
-        "heatRank": 29,
-        "questions": [
-          "How has the way teachers teach changed since you were a child?"
-        ],
-        "rankInCat": 21
-      },
-      {
-        "topicEn": "The city you live in",
-        "topicZh": "你住的城市",
-        "tag": "万年",
-        "recentCount": 9400,
-        "heatRank": 30,
-        "questions": [
-          "How has your city changed over the past ten years?"
-        ],
-        "rankInCat": 22
+        "rankInCat": 8
       },
       {
         "topicEn": "Home & Accommodation",
@@ -1446,33 +1140,22 @@
         "recentCount": 8350,
         "heatRank": 31,
         "questions": [
-          "How is your home different from the one you lived in as a child?"
+          "Do you prefer living in a house or an apartment?"
         ],
-        "rankInCat": 23
+        "rankInCat": 9
       },
       {
-        "topicEn": "Hometown",
-        "topicZh": "家乡",
+        "topicEn": "Work or studies",
+        "topicZh": "工作/学习",
         "tag": "万年",
-        "recentCount": 7300,
-        "heatRank": 32,
+        "recentCount": 5200,
+        "heatRank": 34,
         "questions": [
-          "How has your hometown changed since you were a child?"
+          "Do you prefer to study in the mornings or in the afternoons?"
         ],
-        "rankInCat": 24
-      },
-      {
-        "topicEn": "The area you live in",
-        "topicZh": "你住的区域",
-        "tag": "万年",
-        "recentCount": 6250,
-        "heatRank": 33,
-        "questions": [
-          "How has your area changed over the last few years?"
-        ],
-        "rankInCat": 25
+        "rankInCat": 10
       }
     ],
-    "q_count": 26
+    "q_count": 11
   }
 ]

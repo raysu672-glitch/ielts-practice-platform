@@ -435,3 +435,219 @@ def register(_p):
             "我信口碑好的摊位，也高兴老传统换了新方式还在。"
         ),
     )
+    _p(
+        "Were there any kind of fruits and vegetables you disliked as a child?",
+        "fruit_groceries",
+        logic="先点名讨厌的蔬果，再举家里买菜后做饭的例子，补童年频率与现在感受。",
+        kitHint="生鲜采购：苦瓜、青椒来自妈妈买的菜，不要写成只讲买菜。",
+        words={
+            "正面回答": ["Yes, a few", "Bitter melon", "Green peppers"],
+            "来源或举例": ["mum's grocery bag", "home stir-fry", "strong smell"],
+            "频次": ["most dinners as a child", "until junior high"],
+            "感受": ["still skip them", "funny memory", "understand mum now"],
+        },
+        sample=(
+            "Yes, I disliked bitter melon and green peppers when I was a child. "
+            "My mum often bought them with the groceries and cooked them at dinner, and the smell was too strong for me. "
+            "That happened most evenings until junior high. "
+            "I can eat a little now, but I still skip them when I can."
+        ),
+        sampleZh=(
+            "有，小时候讨厌苦瓜和青椒。"
+            "妈妈买菜常把它们带回家炒晚饭，味道对我来说太冲。"
+            "一直到初中，多数晚上都会碰到。"
+            "现在能吃一点，但能不吃我还是不吃。"
+        ),
+    )
+    _p(
+        "Were there any kind of fruits and vegetables you disliked as a child?",
+        "canteen_and_takeaways",
+        logic="先答讨厌食堂里的水煮菜，举例托盘，补上学日频率与现在看法。",
+        kitHint="食堂配菜是童年不爱吃的来源，外卖不要抢主线。",
+        words={
+            "正面回答": ["Yes", "Boiled cabbage", "Too much carrot"],
+            "来源或举例": ["school canteen tray", "lunch queue", "watery taste"],
+            "频次": ["most school days", "less at weekends"],
+            "感受": ["boring then", "understand it now", "still not my favourite"],
+        },
+        sample=(
+            "Yes, I disliked the boiled cabbage and piles of carrot at the school canteen. "
+            "The lunch tray looked healthy, but the taste was watery after I queued with classmates. "
+            "I had that on most school days, and less at weekends when I ate at home. "
+            "I understand why they served it, but it is still not my favourite."
+        ),
+        sampleZh=(
+            "有，我讨厌食堂里水煮白菜和一大堆胡萝卜。"
+            "跟同学排队打饭，看起来健康，吃起来却很寡淡。"
+            "上学日大多如此，周末在家会好一点。"
+            "我理解学校的用意，但现在仍不是我爱吃的。"
+        ),
+    )
+    _p(
+        "Do people often grow vegetables by themselves?",
+        "nearby_park_walk",
+        logic="先答城里不多、公园边能看到老人种一点，再写自己散步只是路过，补频率与感受。",
+        kitHint="公园散步只是看见社区菜地的场景，题干仍是人们是否自己种菜。",
+        words={
+            "正面回答": ["Some older people do", "Not most students", "Small patches near parks"],
+            "来源或举例": ["community plots", "a park ten minutes away", "scallions and greens"],
+            "频次": ["I see them on evening walks", "not every day"],
+            "感受": ["I respect them", "I don't grow any", "buying is easier for me"],
+        },
+        sample=(
+            "Some older people do, but most students like me do not. "
+            "When I walk in the park about ten minutes from my dorm, I sometimes see small plots with scallions and greens. "
+            "I notice that on evening walks, not every day. "
+            "I respect them, but buying vegetables is easier for my life."
+        ),
+        sampleZh=(
+            "有些老人会种，但像我这样的学生大多不会。"
+            "宿舍附近步行约十分钟的公园边上，有时能看到小块地种着小葱和青菜。"
+            "我傍晚散步时会注意到，不是每天都有。"
+            "我挺佩服他们，但自己还是买菜更省事。"
+        ),
+    )
+    _p(
+        "Did you like eating vegetables when you were a child?",
+        "fruit_groceries",
+        logic="先答小时候不太喜欢，原因是家里菜比水果苦，补晚饭频率与现在感受。",
+        kitHint="生鲜：妈妈买的水果更好吃，蔬菜是被要求吃的。",
+        words={
+            "正面回答": ["Not really", "Fruit was easier", "Only some greens"],
+            "原因或时间": ["bitter taste at dinner", "mum bought both", "as a child"],
+            "频次": ["most family dinners", "until I was older"],
+            "感受": ["I understand her now", "still not excited", "healthier habit"],
+        },
+        sample=(
+            "Not really. I liked the fruit my mum bought much more than the vegetables. "
+            "At dinner the greens often tasted bitter, so I ate them only because she asked me to. "
+            "That was most family dinners when I was a child. "
+            "I understand her now, but I still was not excited about vegetables then."
+        ),
+        sampleZh=(
+            "不太喜欢。妈妈买的水果比蔬菜合我口味。"
+            "晚饭的青菜常常发苦，我是被要求才吃的。"
+            "小时候家里晚饭大多如此。"
+            "现在能理解她，但当时确实提不起兴趣。"
+        ),
+    )
+    _p(
+        "Did you like eating vegetables when you were a child?",
+        "mall_street_market",
+        logic="先答只喜欢一部分，原因是街市能自己挑脆的，补周日频率与开心感受。",
+        kitHint="街市试吃和挑选，解释童年对蔬菜的有限喜好。",
+        words={
+            "正面回答": ["Only some", "Cucumber yes", "Bitter greens no"],
+            "原因或时间": ["street market on Sundays", "I could pick", "childhood trips"],
+            "频次": ["most Sundays with my parents", "in season"],
+            "感受": ["happier when I chose", "still skipped bitter ones", "fun memory"],
+        },
+        sample=(
+            "Only some of them. I liked crunchy ones like cucumber, but not bitter greens. "
+            "On Sunday street markets I could pick what I wanted with my parents, so those tasted better. "
+            "We went most Sundays when I was a child. "
+            "I felt happier when I chose, and I still remember those trips."
+        ),
+        sampleZh=(
+            "只喜欢一部分。黄瓜这种脆的可以，苦的青菜不行。"
+            "周日跟父母去街市时我能自己挑，那些就好吃些。"
+            "小时候多数周日都会去。"
+            "自己选的时候更开心，现在还记得那些趟。"
+        ),
+    )
+    _p(
+        "How often do you eat fruit and vegetables?",
+        "fruit_groceries",
+        logic="先答几乎每天，原因是宿舍常备水果和青菜，再写课后清洗食用的做法与影响。",
+        kitHint="生鲜习惯决定频率：买回来就吃，不是空讲健康。",
+        words={
+            "正面回答": ["Almost every day", "Fruit and some greens", "At least once"],
+            "原因": ["I buy groceries nearby", "easy snack", "better than only takeaways"],
+            "时间线+行为描述": ["wash an apple after class", "greens at dinner", "ten-minute walk to the shop"],
+            "影响": ["a bit more energy", "less junk food", "simple habit"],
+        },
+        sample=(
+            "I eat fruit and vegetables almost every day. "
+            "There is a small shop near my dorm, so I keep apples and some greens in the fridge. "
+            "After class I wash a piece of fruit, and I add vegetables at dinner. "
+            "It gives me a bit more energy and I snack less on junk food."
+        ),
+        sampleZh=(
+            "我几乎每天都吃水果和蔬菜。"
+            "宿舍附近有小店，所以冰箱里常有苹果和一些青菜。"
+            "下课后洗个水果，晚饭再加一点菜。"
+            "精力好一点，垃圾零食也吃得少了。"
+        ),
+    )
+    _p(
+        "How often do you eat fruit and vegetables?",
+        "mall_street_market",
+        logic="先答一周几次、周末街市后更勤，再写周日采购分装的做法与省钱影响。",
+        kitHint="街市一周采购推动吃蔬果的频率。",
+        words={
+            "正面回答": ["A few times a week", "More after Sunday market", "Daily fruit if I buy enough"],
+            "原因": ["market bundles are cheap", "I cook for several days", "fresher than the mall"],
+            "时间线+行为描述": ["Sunday evening shop", "wash and box them", "eat through the week"],
+            "影响": ["saves money", "less midweek takeaway", "enough fiber"],
+        },
+        sample=(
+            "I eat them a few times a week, and more after the weekend market. "
+            "On Sunday evening I buy a bag of fruit and vegetables because they are cheaper and fresher there. "
+            "I wash them once and eat them over the next few days. "
+            "That saves money and I order less takeaway in the middle of the week."
+        ),
+        sampleZh=(
+            "一周会吃几次，周末逛完市集后更多。"
+            "周日晚上我去街市买一袋水果和蔬菜，更便宜也更新鲜。"
+            "一次性洗好，接下来几天慢慢吃。"
+            "能省钱，周中外卖也点得少。"
+        ),
+    )
+    _p(
+        "Where do you usually buy fruit and vegetables?",
+        "fruit_groceries",
+        logic="先答宿舍附近小店，原因是近，再写下课后去买的过程与省时影响。",
+        kitHint="生鲜店步行可达，直接回答购买地点。",
+        words={
+            "正面回答": ["A small shop near my dorm", "Sometimes the campus store", "Not far"],
+            "原因": ["about ten minutes' walk", "fresh enough", "open after class"],
+            "时间线+行为描述": ["go after class", "pick apples and greens", "carry them back"],
+            "影响": ["saves time", "I eat better", "less oily takeaway"],
+        },
+        sample=(
+            "I usually buy them at a small shop near my dorm. "
+            "It is about a ten-minute walk, and the fruit is fresh enough for daily snacks. "
+            "After class I pick some apples and greens, then walk back. "
+            "It saves time, and I eat better than if I only ordered takeaways."
+        ),
+        sampleZh=(
+            "我一般在宿舍附近的小店买。"
+            "走路大约十分钟，水果也够新鲜，当每天的零食可以。"
+            "下课后挑些苹果和青菜，再走回去。"
+            "省时间，也比只点外卖吃得好些。"
+        ),
+    )
+    _p(
+        "Where do you usually buy fruit and vegetables?",
+        "mall_street_market",
+        logic="先答周末街市为主、赶时间才去商场，再写周日采购付款的过程与省钱影响。",
+        kitHint="街市看货挑菜是主地点，商场只是备选。",
+        words={
+            "正面回答": ["A weekend street market", "A mall if I am in a hurry", "Near campus"],
+            "原因": ["cheaper", "I can see the vegetables", "lively"],
+            "时间线+行为描述": ["go on Sunday evening", "choose the greens", "pay with my phone"],
+            "影响": ["fresher food", "spend less", "a nice weekend habit"],
+        },
+        sample=(
+            "I usually buy them at a street market, and at a mall supermarket only if I am in a hurry. "
+            "The market is cheaper, and I can see which vegetables look fresh. "
+            "I go on Sunday evenings, choose a bag, and pay with my phone. "
+            "I get better food and spend less than in the mall."
+        ),
+        sampleZh=(
+            "我通常在街市买，只有赶时间才去商场超市。"
+            "街市更便宜，也能看清哪捆菜更新鲜。"
+            "周日晚上过去挑一袋，用手机付款。"
+            "菜更好，也比商场省钱。"
+        ),
+    )

@@ -435,3 +435,195 @@ def register(_p):
             "两种方式都喜欢，太累的路程我会选有伴。"
         ),
     )
+    _p(
+        "Do you prefer to sit by the window when travelling?",
+        "subway_bus_commute",
+        logic="先答更喜欢靠窗，再举地铁或火车上看站台，补较长路程的频率与放松感受。",
+        kitHint="靠窗用地铁、火车窗位，不要写成骑车。",
+        words={
+            "正面回答": ["Yes, the window", "On trains and the subway", "If the ride is long"],
+            "来源或举例": ["watch stations pass", "a seat by the glass", "city outside"],
+            "频次": ["most longer rides", "not a two-stop hop"],
+            "感受": ["more relaxed", "the trip feels shorter", "comfortable"],
+        },
+        sample=(
+            "Yes, I prefer to sit by the window when I travel. "
+            "On the subway or a train I can watch the stations and the city go past. "
+            "I choose that seat on most longer rides, though I do not mind on a very short hop. "
+            "I feel more relaxed, and the journey feels a bit shorter."
+        ),
+        sampleZh=(
+            "喜欢，出行时我更想坐靠窗。"
+            "坐地铁或火车时，我能看着站台和城市过去。"
+            "路程稍长时我大多会选窗位，很短的几站倒无所谓。"
+            "我觉得更放松，路程也显得短一点。"
+        ),
+    )
+    _p(
+        "Do you prefer to sit by the window when travelling?",
+        "family_car_passenger",
+        logic="先答喜欢后座靠窗，再举假期看田野和桥，补一年几次与不太晕车的感受。",
+        kitHint="全家车后座窗位，不要用自行车答靠窗。",
+        words={
+            "正面回答": ["Yes, the back-seat window", "When my family drives", "Beside the glass"],
+            "来源或举例": ["fields and bridges", "dad drives", "middle seat blocks the view"],
+            "频次": ["on holiday trips", "once or twice a year"],
+            "感受": ["calmer", "less car-sick", "I enjoy the view"],
+        },
+        sample=(
+            "Yes, I like the back-seat window when my family travels by car. "
+            "I can look at fields and bridges, and I feel less car-sick than in the middle seat. "
+            "We do that on holiday trips, about once or twice a year. "
+            "I feel calm, and I enjoy the view."
+        ),
+        sampleZh=(
+            "喜欢，家里开车出行时我爱坐后座靠窗。"
+            "能看田野和桥，也比坐中间不那么晕车。"
+            "假期出行大概一年一两次会这样。"
+            "我觉得安心，也很享受窗外的风景。"
+        ),
+    )
+    _p(
+        "Did you have a long journey with your family as a child?",
+        "family_car_passenger",
+        logic="先答有，再写爸爸开车去爷爷奶奶家、自己坐后座，补春节频率与安心感受。",
+        kitHint="童年长途是全家开车，不是地铁通勤。",
+        words={
+            "正面回答": ["Yes, I did", "To my grandparents' town", "A long car ride"],
+            "来源或举例": ["dad drove", "I sat in the back", "snacks from mum"],
+            "频次": ["every Spring Festival", "sometimes in summer"],
+            "感受": ["safe", "a bit tired", "happy with family"],
+        },
+        sample=(
+            "Yes, I did. When I was a child my dad drove us to my grandparents' town, and the ride took hours. "
+            "I sat in the back with snacks my mum packed, and I watched the road go by. "
+            "We went every Spring Festival, and sometimes in summer too. "
+            "I felt safe and a bit tired, but happy to be with them."
+        ),
+        sampleZh=(
+            "有过。小时候爸爸开车带我们去爷爷奶奶那边，要坐好几个小时。"
+            "我坐后座，吃妈妈带的零食，看着路往后退。"
+            "每年春节都会去，夏天有时也会。"
+            "觉得安心，也有点累，但和家人在一起很开心。"
+        ),
+    )
+    _p(
+        "Did you have a long journey with your family as a child?",
+        "hometown_local_food",
+        logic="先答回老家的长途，再写途中或到达后的熟悉早餐摊，补过年频率与温暖感受。",
+        kitHint="长途的目的地是家乡小吃，不要答成骑车或地铁。",
+        words={
+            "正面回答": ["Yes", "Back to my hometown", "Most of a day"],
+            "来源或举例": ["the same breakfast stall", "old neighbourhood", "family snacks"],
+            "频次": ["every Spring Festival", "once a year at least"],
+            "感受": ["warm", "familiar taste", "worth the long ride"],
+        },
+        sample=(
+            "Yes. The long journey I remember is going back to my hometown for the holiday. "
+            "It took most of a day, and we always ate at the same breakfast stall near our old street. "
+            "We did that every Spring Festival. "
+            "I still feel warm when I think about that food and the long ride home."
+        ),
+        sampleZh=(
+            "有。我记得最清楚的长途是过年回老家。"
+            "差不多要走大半天，到了总会去老街那家早餐摊。"
+            "每年春节都这样。"
+            "现在想起那些小吃和回家的路，还是觉得很暖。"
+        ),
+    )
+    _p(
+        "Do you often ride a bicycle?",
+        "yellow_bike_gift",
+        logic="先答经常骑，再写妈妈送的黄自行车和上学，补工作日频率与方便感受。",
+        kitHint="黄自行车直接回答骑车频率，可用于本题。",
+        words={
+            "正面回答": ["Yes, quite often", "My yellow bike", "To school"],
+            "来源或举例": ["a birthday gift from mum", "junior high", "ride to campus"],
+            "频次": ["most weekdays", "if the weather is OK"],
+            "感受": ["really convenient", "saves time", "a bit of freedom"],
+        },
+        sample=(
+            "Yes, I ride quite often. "
+            "In junior high my mum bought me a small yellow bike, and I started riding it to school. "
+            "I still use a bike most weekdays when the weather is OK. "
+            "It feels convenient and it saves time."
+        ),
+        sampleZh=(
+            "经常骑。"
+            "初中时妈妈送了我一辆黄色小自行车，我就开始骑去上学。"
+            "现在天气好的话，工作日大多还是骑车。"
+            "很方便，也能省时间。"
+        ),
+    )
+    _p(
+        "Do you often ride a bicycle?",
+        "light_sports_walk",
+        logic="先答不太常骑，再说明更常散步或慢跑，补每周次数与放松影响。",
+        kitHint="散步是替代骑车的做法，仍要先回答是否常骑。",
+        words={
+            "正面回答": ["Not very often", "I walk more", "A short jog sometimes"],
+            "来源或举例": ["a park near campus", "after class", "less traffic worry"],
+            "频次": ["about twice a week", "not a daily bike ride"],
+            "感受": ["enough for me", "helps me relax", "easier than cycling in traffic"],
+        },
+        sample=(
+            "Not very often. I have ridden a bike, but I usually go for a walk or a short jog instead. "
+            "There is a park near campus, and walking there feels easier than riding in traffic. "
+            "I do that about twice a week after class. "
+            "It is enough for me, and it helps me relax."
+        ),
+        sampleZh=(
+            "不太经常。我骑过车，但更多是散步或慢跑一小段。"
+            "校园附近有公园，走路比在车流里骑车省心。"
+            "下课后大概一周两次。"
+            "对我来说够了，也能放松。"
+        ),
+    )
+    _p(
+        "What transport do you often use when travelling?",
+        "subway_bus_commute",
+        logic="先答地铁为主、有时公交，再写步行到站，补工作日频率与可靠感受。",
+        kitHint="市内出行和去车站用地铁公交，直接扣交通工具。",
+        words={
+            "正面回答": ["The subway", "Sometimes a bus", "Then a train if I leave the city"],
+            "来源或举例": ["a station ten minutes away", "rush hour", "to the main train station"],
+            "频次": ["almost every weekday", "on city trips"],
+            "感受": ["reliable", "no traffic jams", "convenient"],
+        },
+        sample=(
+            "I often use the subway, and sometimes a bus. "
+            "There is a station about a ten-minute walk from my place, so I take it around the city and to the train station when I travel further. "
+            "I do that almost every weekday. "
+            "It feels reliable, and I do not get stuck in traffic."
+        ),
+        sampleZh=(
+            "我常用地铁，有时也坐公交。"
+            "住处走路约十分钟有地铁站，在城里走、或者去火车站再远行，都先坐它。"
+            "工作日几乎天天这样。"
+            "比较稳，也不会堵在路上。"
+        ),
+    )
+    _p(
+        "What transport do you often use when travelling?",
+        "family_car_passenger",
+        logic="先答和家人出行时坐家里的车，日常短途另说，补假期频率与舒服感受。",
+        kitHint="全家车是出游交通，乘客视角，不要答成每天骑车。",
+        words={
+            "正面回答": ["The family car on trips", "I am a passenger", "Subway only for daily school"],
+            "来源或举例": ["dad drives", "back seat", "holiday journeys"],
+            "频次": ["once or twice a year", "on holidays"],
+            "感受": ["comfortable", "we can stop", "easy with family"],
+        },
+        sample=(
+            "When I travel with my family, we usually go by car, and I sit in the back. "
+            "My dad drives, so we can stop for food without rushing for tickets. "
+            "That happens on holidays, about once or twice a year. "
+            "It feels comfortable, and the trip is easier together."
+        ),
+        sampleZh=(
+            "和家人出行时，我们通常开车，我坐后座。"
+            "爸爸开车，路上想吃饭就能停，不用抢票。"
+            "假期大概一年一两次。"
+            "比较舒服，一起走也省心。"
+        ),
+    )

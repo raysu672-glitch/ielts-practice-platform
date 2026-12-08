@@ -398,3 +398,203 @@ def register(_p):
             "觉得长大了也感恩，有时也会想念那份照顾。"
         ),
     )
+
+    # --- Did you use to keep your room tidy as a child? (shishi) ---
+    _p(
+        "Did you use to keep your room tidy as a child?",
+        "parents_tidy_home",
+        logic="先答小时候主要不是自己收拾，妈妈负责并让我收玩具，再补每周末大扫除和房间虽安静但我做得少。",
+        kitHint="父母整理是童年房间整洁的来源，先扣自己当时做不做。",
+        words={
+            "正面回答": ["Not really, not by myself", "My mum kept the room tidy"],
+            "来源或举例": ["she told me to put toys away", "I only helped a little"],
+            "频次": ["a bigger clean every weekend", "small reminders after school"],
+            "感受": ["the room felt calm", "I did not do much of the work"],
+        },
+        sample=(
+            "Not really, not by myself. As a child my mum kept my room tidy and told me to put my toys away. "
+            "I only moved the small things she pointed at. "
+            "She did a bigger clean every weekend. "
+            "The room felt calm, but I did not do much of the work."
+        ),
+        sampleZh=(
+            "不太算，不是我自己收拾的。小时候妈妈把房间保持整洁，还叫我把玩具放好。"
+            "我只动她指到的小东西。"
+            "每个周末她会大扫除一次。"
+            "房间很安静，但活大多不是我干的。"
+        ),
+    )
+    _p(
+        "Did you use to keep your room tidy as a child?",
+        "tidy_desk_habit",
+        logic="先答只做到一点，上中学后睡前收书，再补大多数晚上仍会乱，最后说书桌清楚时感觉更好。",
+        kitHint="书桌习惯从中学开始，用来答童年后期的房间，不说成现在宿舍。",
+        words={
+            "正面回答": ["Only a little", "My room was partly tidy"],
+            "来源或举例": ["I put books away before sleep", "after I started middle school"],
+            "频次": ["most evenings", "the desk was still messy sometimes"],
+            "感受": ["better when the desk was clear", "I was still learning"],
+        },
+        sample=(
+            "Only a little. After I started middle school I tried to keep my room tidy by putting books away before I slept. "
+            "The rest of the room was still my mum's job. "
+            "I did that most evenings, but my desk was still messy sometimes. "
+            "I felt better on the days when the desk was clear."
+        ),
+        sampleZh=(
+            "只有一点。上中学后，我试着睡前把书收好，让房间整齐些。"
+            "房间其他地方还是妈妈管。"
+            "大多数晚上都会收，但书桌有时还是乱。"
+            "书桌清楚的那天，我会舒服一点。"
+        ),
+    )
+
+    # --- Are you a tidy person now? (shishi) ---
+    _p(
+        "Are you a tidy person now?",
+        "tidy_desk_habit",
+        logic="先答现在大体是，每晚学习前收书桌，再补工作日和考前更勤，最后说好找笔记、没那么慌。",
+        kitHint="现在的整洁主要在宿舍书桌，先回答是不是整洁的人。",
+        words={
+            "正面回答": ["Yes, mostly", "I am tidy about my desk now"],
+            "来源或举例": ["I tidy the desk before I study", "in the dorm with my roommate"],
+            "频次": ["every weekday evening", "a bit more before exams"],
+            "感受": ["I find my notes", "I feel less stressed"],
+        },
+        sample=(
+            "Yes, mostly. I am a tidy person about my study space now. "
+            "I tidy my desk every evening before I study in the dorm. "
+            "I do this on weekdays, and a bit more before exams. "
+            "A clear desk helps me find my notes, and I feel less stressed."
+        ),
+        sampleZh=(
+            "大体是。至少学习的地方我现在算整洁。"
+            "在宿舍里，每晚学习前我会收拾书桌。"
+            "工作日都这样，考前还会多收一点。"
+            "笔记好找，人也没那么紧。"
+        ),
+    )
+    _p(
+        "Are you a tidy person now?",
+        "parents_tidy_home",
+        logic="先答在努力变成这样，沿用妈妈周末打扫，再补课后小收拾和周日大收拾，最后说和室友少争执。",
+        kitHint="父母的周末打扫习惯迁到宿舍，和每晚收书桌不是同一套做法。",
+        words={
+            "正面回答": ["I try to be", "More tidy than before"],
+            "来源或举例": ["I copy my mum's weekend clean", "even in the dorm"],
+            "频次": ["a small tidy after class", "a bigger one on Sunday"],
+            "感受": ["the room feels calm", "fewer arguments about the mess"],
+        },
+        sample=(
+            "I try to be. I still copy my mum's weekend clean, even in the dorm. "
+            "She taught me to finish the floor and the desk, not only the bed. "
+            "I do a small tidy after class and a bigger one on Sunday. "
+            "The room feels calm, and I argue less with my roommate about the mess."
+        ),
+        sampleZh=(
+            "我在尽量做到。就算在宿舍，我也还是学妈妈周末打扫的习惯。"
+            "她教我地板和书桌都要收，不只是床。"
+            "下课后小收一下，周日再大收一次。"
+            "房间更安静，也少为乱和室友争执。"
+        ),
+    )
+
+    # --- How do you keep your work or study space tidy? (shishi) ---
+    _p(
+        "How do you keep your work or study space tidy?",
+        "tidy_desk_habit",
+        logic="先说每晚学习前把书和笔放回，再讲和室友约定不让作业埋在纸下，补工作日频率和开工更快。",
+        kitHint="书桌每晚归位就是保持学习空间整洁的做法。",
+        words={
+            "正面回答": ["I put books and pens back every evening", "Before I study"],
+            "来源或举例": ["my roommate and I clear the desk", "homework should not sit under paper"],
+            "频次": ["most weekdays", "again if the desk fills up"],
+            "感受": ["I start work faster", "the desk stays tidy"],
+        },
+        sample=(
+            "I put my books and pens back every evening before I study. "
+            "My roommate and I clear the desk so we do not lose homework under paper. "
+            "I do this most weekdays, and again if cups start to pile up. "
+            "It helps me start work faster, and the study space stays tidy."
+        ),
+        sampleZh=(
+            "每晚学习前，我会把书和笔放回去。"
+            "室友和我把书桌清出来，免得作业埋在纸下面。"
+            "大多数工作日都这样，杯子堆起来会再收一次。"
+            "能更快开始学习，地方也保持整洁。"
+        ),
+    )
+    _p(
+        "How do you keep your work or study space tidy?",
+        "parents_tidy_home",
+        logic="先说按妈妈教的做一次小清扫，收纸和杯子再擦桌，补周日和课后，最后说看着不乱才能学习。",
+        kitHint="家里的打扫步骤用在学习角落，不重复每晚只收文具。",
+        words={
+            "正面回答": ["A small clean like my mum taught me", "Paper and cups away, then wipe the desk"],
+            "来源或举例": ["the same order she used at home", "I do the study corner, not the whole flat"],
+            "频次": ["on Sunday", "sometimes after class"],
+            "感受": ["the space feels calm", "I can study without a mess"],
+        },
+        sample=(
+            "I do a small clean the way my mum taught me. I put paper and cups away, then wipe the desk. "
+            "I only do the study corner, not the whole room. "
+            "I do this on Sunday and sometimes after class. "
+            "The space feels calm, and I can study without looking at a mess."
+        ),
+        sampleZh=(
+            "我按妈妈教的做一次小清扫。先把纸和杯子收走，再擦书桌。"
+            "只收拾学习的那一角，不是整个房间。"
+            "周日会做，有时下课后也做。"
+            "地方安静下来，学习时眼前也不乱。"
+        ),
+    )
+
+    # --- What do you think of those who don't care about tidiness? (guandian) ---
+    _p(
+        "What do you think of those who don't care about tidiness?",
+        "tidy_desk_habit",
+        logic="先说跟不在意整洁的人合住有点难，再用杯子和纸占书桌说明影响学习，最后说各管各的地方会好受些。",
+        kitHint="观点落在合用书桌被弄乱，不升到道德批评。",
+        words={
+            "正面回答": ["A bit hard to share a room with them", "I notice people who do not care about tidiness"],
+            "举例或原因": ["cups and paper left on the desk", "I cannot study well"],
+            "作用或影响": ["the mess affects the people next to them", "not only themselves"],
+            "感受": ["better when each person keeps their space clear", "I feel less stressed"],
+        },
+        sample=(
+            "I think it is a bit hard to share a room with people who do not care about tidiness. "
+            "If someone leaves cups and paper on the desk, I cannot study well. "
+            "Their mess affects the people next to them, not only themselves. "
+            "I feel better when each person keeps their own space clear."
+        ),
+        sampleZh=(
+            "我觉得和不在意整洁的人合住有点难。"
+            "要是有人把杯子和纸留在书桌上，我就学不好。"
+            "乱影响的是旁边的人，不只是他们自己。"
+            "每个人把自己的地方保持清楚，我会好受些。"
+        ),
+    )
+    _p(
+        "What do you think of those who don't care about tidiness?",
+        "parents_tidy_home",
+        logic="先说不太苛责，妈妈很在意但朋友乱也仍然善良，再讲公共区域还是要收，最后说角落乱一点可以接受。",
+        kitHint="父母标准很高，用来对照「可以不完美，但公共区域要干净」。",
+        words={
+            "正面回答": ["I try not to judge them too much", "Messy people can still be kind"],
+            "举例或原因": ["my mum cared a lot about a tidy home", "some friends are messy and still nice"],
+            "作用或影响": ["a messy shared room makes daily life harder", "the common space still needs a clean"],
+            "感受": ["I feel OK if the shared part is clean", "their own corner can be less perfect"],
+        },
+        sample=(
+            "I try not to judge people who do not care about tidiness too much. "
+            "My mum cared a lot about a tidy home, but some of my friends are messy and still kind. "
+            "A messy shared room can still make daily life harder, so the common space needs a clean. "
+            "I feel OK if they do that, even if their own corner is not perfect."
+        ),
+        sampleZh=(
+            "对不在意整洁的人，我尽量不苛责。"
+            "妈妈很在意家里整洁，但我有些朋友很乱，人却很好。"
+            "合住的房间太乱还是会让日子更难，所以公共区域得收拾。"
+            "他们肯做这件事我就觉得可以，自己那一角不完美也行。"
+        ),
+    )

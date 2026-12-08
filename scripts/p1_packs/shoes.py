@@ -291,3 +291,197 @@ def register(_p):
             "我先选球鞋，只有脚上也舒服时才接受一点款式。"
         ),
     )
+
+    # ---- Shoes：网购、频率、花费、舒适或好看 ----
+    _p(
+        "Have you ever bought shoes online?",
+        "campus_sneakers",
+        logic="先答网上买过鞋，再举学期忙时网购一双舒服球鞋，补不是每年都买与校园走路还行的感受。",
+        kitHint="舒适球鞋是网上买的那双，先回答有没有网购过鞋。",
+        words={
+            "正面回答": ["Yes", "Comfortable sneakers", "One simple pair"],
+            "来源或举例": ["ordered online", "the shop was far", "before a busy term"],
+            "频次": ["not every year", "about once", "when I need them"],
+            "感受": ["they fit OK", "feet felt fine", "practical"],
+        },
+        sample=(
+            "Yes, I have bought shoes online. "
+            "Before a busy term I ordered a simple pair of comfortable sneakers, because the shop was far. "
+            "I don't do it often — not every year, about once when I really need them. "
+            "They fit OK, and my feet felt fine when I walked on campus."
+        ),
+        sampleZh=(
+            "买过，我在网上买过鞋。"
+            "一个很忙的学期开始前，我网购了一双简单、舒服的运动鞋，因为店太远。"
+            "我不常这么做，不是每年都买，真需要时才买一次。"
+            "合脚，在校园走起来脚也还好。"
+        ),
+    )
+    _p(
+        "Have you ever bought shoes online?",
+        "phone_xiaohongshu_wechat",
+        logic="先答网购过鞋，再写在小红书看评价后用手机下单，补去年一次、不是每个月与仍想试穿的感受。",
+        kitHint="手机是下单渠道，题干是有没有在网上买过鞋。",
+        words={
+            "正面回答": ["Yes", "I ordered on my phone", "One pair"],
+            "来源或举例": ["saw them on Xiaohongshu", "checked the size in comments", "bought online"],
+            "频次": ["once last year", "not every month", "not a habit"],
+            "感受": ["the shoes were OK", "I still prefer trying them on", "a bit unsure"],
+        },
+        sample=(
+            "Yes, I have bought shoes online. "
+            "I saw a pair on Xiaohongshu, checked the size in the comments, and ordered them on my phone. "
+            "That was once last year, not every month. "
+            "The shoes were OK, though I still prefer trying them on in a shop."
+        ),
+        sampleZh=(
+            "买过，我在网上买过鞋。"
+            "我在小红书看到一双，在评论里对了尺码，就用手机下单了。"
+            "去年有一次，不是每个月都买。"
+            "鞋还行，不过我还是更想在店里试穿。"
+        ),
+    )
+    _p(
+        "Do you like buying shoes? How often?",
+        "campus_sneakers",
+        logic="先答不太喜欢买，只在旧鞋坏了才换舒服的球鞋，补大约一年一次与省钱实用的感受。",
+        kitHint="舒适球鞋说明为什么买得少，频率要直接回答。",
+        words={
+            "正面回答": ["Not really", "Only when the old pair is worn out", "Comfort first"],
+            "原因或时间": ["sneakers last", "I don't chase new styles", "busy with study"],
+            "频次": ["about once a year", "not often", "when I need a new pair"],
+            "感受": ["practical", "saves money", "no stress"],
+        },
+        sample=(
+            "Not really. I don't enjoy buying shoes, and I only get new sneakers when the old pair is worn out. "
+            "Comfort matters more to me than a new style. "
+            "I buy them about once a year. "
+            "It feels practical, and I save money."
+        ),
+        sampleZh=(
+            "不太喜欢。我不爱买鞋，旧的磨坏了才换新运动鞋。"
+            "对我来说舒服比新款式更重要。"
+            "大约一年买一次。"
+            "挺实用，也省钱。"
+        ),
+    )
+    _p(
+        "Do you like buying shoes? How often?",
+        "style_shoes_weekend",
+        logic="先答有时喜欢，是为周末出门看更好看的鞋，补一年两三次、常有打折才买与好看又合脚就开心。",
+        kitHint="周末鞋是偶尔买的那类，频率要说清，不要答成天天逛。",
+        words={
+            "正面回答": ["Sometimes", "Not all the time", "Nicer pairs for weekends"],
+            "原因或时间": ["when I hang out", "with friends", "if there is a sale"],
+            "频次": ["two or three times a year", "not every month", "weekends only"],
+            "感受": ["a bit fun", "happy if they look good", "still need to fit"],
+        },
+        sample=(
+            "Sometimes I like buying shoes, but not all the time. "
+            "I look at nicer pairs for weekends when I hang out with friends. "
+            "I buy them maybe two or three times a year, often if there is a sale. "
+            "It is a bit fun, and I feel happy if the pair looks good and still fits."
+        ),
+        sampleZh=(
+            "有时喜欢买鞋，但不是一直想买。"
+            "和朋友出门过周末时，我会看更好看一点的鞋。"
+            "一年大概买两三次，常常是有打折才买。"
+            "有一点好玩，好看又合脚的话我会很开心。"
+        ),
+    )
+    _p(
+        "How much money do you usually spend on shoes?",
+        "campus_sneakers",
+        logic="先答花得不多，原因是一双球鞋能穿很久，再写等鞋底坏了才买一双几百块，最后说脚还行也不浪费钱。",
+        kitHint="校园球鞋解释花费低，要给出大概多少钱。",
+        words={
+            "正面回答": ["Not much", "One simple pair", "A few hundred yuan"],
+            "原因": ["sneakers last a long time", "I don't need many pairs", "comfort is enough"],
+            "时间线+行为描述": ["wait until the soles are bad", "then buy one pair", "for campus"],
+            "影响": ["feet stay OK", "I don't waste money", "practical"],
+        },
+        sample=(
+            "I don't spend much money on shoes. "
+            "One simple pair of sneakers is enough, because they last a long time on campus. "
+            "I wait until the soles are bad, then I buy one pair, usually a few hundred yuan. "
+            "My feet stay OK, and I don't waste money."
+        ),
+        sampleZh=(
+            "我在鞋上花的钱不多。"
+            "一双简单的运动鞋就够了，在校园里能穿很久。"
+            "我等到鞋底坏了再买一双，一般是几百块。"
+            "脚还舒服，钱也没浪费。"
+        ),
+    )
+    _p(
+        "How much money do you usually spend on shoes?",
+        "style_shoes_weekend",
+        logic="先答周末那双会多花一点但仍然不多，原因是出门想好看些，再写和朋友试穿、价格合适才买，最后说周末开心、平日鞋仍便宜。",
+        kitHint="好看的周末鞋是多花的那一点，仍要回答通常花多少。",
+        words={
+            "正面回答": ["A bit more for a weekend pair", "Still not a lot", "One pair at a time"],
+            "原因": ["I want them to look nicer", "for hanging out", "weekday shoes stay cheap"],
+            "时间线+行为描述": ["go with a friend", "try a few pairs", "buy if the price is OK"],
+            "影响": ["happy at weekends", "don't overspend", "feet still OK"],
+        },
+        sample=(
+            "I spend a bit more money on shoes when it is a weekend pair, but still not a lot. "
+            "I want them to look nicer when I hang out, so I pay a little extra. "
+            "I go with a friend, try a few pairs, and buy one if the price is OK. "
+            "I feel happy at weekends, and my weekday sneakers stay cheap."
+        ),
+        sampleZh=(
+            "如果是周末穿的鞋，我会多花一点钱，但仍然不多。"
+            "出门时我想好看一点，所以愿意稍微多付。"
+            "我和朋友一起去，试几双，价格合适才买一双。"
+            "周末我很开心，平日的运动鞋还是便宜的。"
+        ),
+    )
+    _p(
+        "Which do you prefer, fashionable shoes or comfortable shoes?",
+        "campus_sneakers",
+        logic="先答更喜欢舒服的鞋，再写球鞋适合校园走一天，然后说好看的鞋长途难穿，最后个人还是选舒服。",
+        kitHint="对比两边都要写；这套站舒服的校园球鞋。",
+        words={
+            "正面回答": ["I prefer comfortable shoes", "Not fashionable ones for daily wear", "Sneakers"],
+            "选项1的特点与作用": ["soft sneakers", "easy for walking all day", "feet don't hurt"],
+            "选项2的特点与作用": ["fashionable shoes look nice", "hard for a long busy day", "short wear only"],
+            "个人感受": ["comfortable ones feel better", "I choose them", "on busy days"],
+        },
+        sample=(
+            "I prefer comfortable shoes to fashionable shoes. "
+            "Soft sneakers are easy for walking all day on campus, and my feet don't hurt. "
+            "Fashionable shoes can look nice, but they are hard to wear for a long busy day. "
+            "Personally I feel better in comfortable ones."
+        ),
+        sampleZh=(
+            "比起好看的鞋，我更喜欢舒服的鞋。"
+            "软软的运动鞋适合在校园走一整天，脚也不疼。"
+            "好看的鞋外表不错，但忙的一天很难一直穿。"
+            "我个人还是穿舒服的更自在。"
+        ),
+    )
+    _p(
+        "Which do you prefer, fashionable shoes or comfortable shoes?",
+        "style_shoes_weekend",
+        logic="先答平日选舒服、只偶尔选好看，再分别说上课走路和周末出门，最后个人大多数天仍选舒服。",
+        kitHint="周末好看鞋是另一侧，两边特点都要说到，个人选择要明确。",
+        words={
+            "正面回答": ["Comfort on weekdays", "Fashionable shoes sometimes", "It depends on the day"],
+            "选项1的特点与作用": ["comfortable sneakers", "walk between classes", "no sore feet"],
+            "选项2的特点与作用": ["fashionable shoes look better", "for a weekend hang-out", "not all day"],
+            "个人感受": ["comfort most days", "style for short plans", "that feels OK"],
+        },
+        sample=(
+            "I prefer comfortable shoes on weekdays and fashionable shoes only sometimes. "
+            "Comfortable sneakers help me walk between classes without sore feet. "
+            "Fashionable shoes look better when I hang out at the weekend, but I can't wear them all day. "
+            "Personally I choose comfort most days, and style just for short plans."
+        ),
+        sampleZh=(
+            "工作日我更喜欢舒服的鞋，好看的鞋只是偶尔穿。"
+            "舒服的运动鞋让我在教室之间走来走去，脚也不会酸。"
+            "好看的鞋周末出门更好看，但我不能穿一整天。"
+            "我大多数天还是选舒服，好看只留给短时间的安排。"
+        ),
+    )

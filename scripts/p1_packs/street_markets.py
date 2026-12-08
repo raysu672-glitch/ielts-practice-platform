@@ -363,3 +363,101 @@ def register(_p):
             "手里挑菜信自己，重物用商场货架省力。"
         ),
     )
+
+    # ---- Street markets：人们买什么、商场还是街市 ----
+    _p(
+        "What do people usually buy at street markets?",
+        "mall_street_market",
+        logic="先答水果、零食和日用品，原因是比商场便宜还能看见食物，再写周末沿摊挑选并用手机付款，最后说省钱、也热闹。",
+        kitHint="街市相对商场来说明人们买什么，不要答成自己更爱哪边。",
+        words={
+            "正面回答": ["Fruit, snacks and small daily things", "Not big furniture", "Food first"],
+            "原因": ["cheaper than a mall", "you can see the food", "easy to carry"],
+            "时间线+行为描述": ["at weekends", "walk along the stalls", "pick and pay with a phone"],
+            "影响": ["saves money", "the trip feels lively", "people come back"],
+        },
+        sample=(
+            "People usually buy fruit, snacks and small daily things at street markets. "
+            "The prices are lower than in a mall, and you can see the food before you pay. "
+            "At weekends they walk along the stalls, pick what they want, and pay with a phone. "
+            "It saves money, and the trip feels lively."
+        ),
+        sampleZh=(
+            "人们在街头市场通常买水果、零食和小日用品。"
+            "价格比商场低，付钱前还能看见食物。"
+            "周末他们沿着摊子走，挑好东西，用手机付款。"
+            "能省钱，逛起来也热闹。"
+        ),
+    )
+    _p(
+        "What do people usually buy at street markets?",
+        "hometown_local_food",
+        logic="先答本地小吃和简单热食，原因是味道熟悉还能当场吃，再写傍晚排队买串或面并和摊主聊天，最后说温暖、吃完高兴。",
+        kitHint="家乡小吃是街市上人们常买的一类，主线是买什么。",
+        words={
+            "正面回答": ["Local snacks", "Simple hot food", "Something to eat there"],
+            "原因": ["the taste is familiar", "no need to cook", "you can eat at the stall"],
+            "时间线+行为描述": ["in the evening", "queue for skewers or noodles", "chat with the seller"],
+            "影响": ["feels warm", "people leave happy", "full and glad"],
+        },
+        sample=(
+            "People usually buy local snacks and simple hot food at street markets. "
+            "The taste is familiar, and you can eat there instead of cooking. "
+            "In the evening they queue for skewers or noodles and chat with the seller. "
+            "It feels warm, and people leave happy and full."
+        ),
+        sampleZh=(
+            "人们在街头市场通常买本地小吃和简单的热食。"
+            "味道熟悉，可以在那儿吃，不用自己做。"
+            "傍晚他们排队买烤串或面条，还会和摊主聊两句。"
+            "感觉很暖，吃饱离开时人也高兴。"
+        ),
+    )
+    _p(
+        "Do you prefer shopping at a mall or at a street market?",
+        "mall_street_market",
+        logic="先答小东西偏街市、衣服偏商场，再分说街市便宜能手机付款、商场更干净适合买鞋，最后个人周末多去街市。",
+        kitHint="两边都写特点；这套按买什么来选，不要只夸一边。",
+        words={
+            "正面回答": ["Market for small things", "Mall for clothes", "I use both"],
+            "选项1的特点与作用": ["street market is cheap", "good for fruit and snacks", "pay quickly on my phone"],
+            "选项2的特点与作用": ["mall is cleaner", "better for shoes", "a quiet shop"],
+            "个人感受": ["market most weekends", "mall only sometimes", "that split feels OK"],
+        },
+        sample=(
+            "When I am shopping, I prefer a street market for small things, and a mall for clothes. "
+            "The market is cheap and good for fruit and snacks, and I can pay quickly on my phone. "
+            "A mall is cleaner and better if I need shoes or a quiet shop. "
+            "Personally I go to the market most weekends, and the mall only sometimes."
+        ),
+        sampleZh=(
+            "购物的时候，小东西我更喜欢街头市场，衣服更喜欢商场。"
+            "街市便宜，水果和零食也好，我可以用手机很快付款。"
+            "商场更干净，要买鞋或想找安静的店时更好。"
+            "我大多数周末去街市，商场只是有时去。"
+        ),
+    )
+    _p(
+        "Do you prefer shopping at a mall or at a street market?",
+        "hometown_local_food",
+        logic="先答买吃的更喜欢街市，再写摊上有家乡味、气氛友好，然后说商场买衣服方便但吃的没那么特别，最后饿的时候街市更让人开心。",
+        kitHint="家乡小吃说明为什么食物选街市；商场一侧也要写到。",
+        words={
+            "正面回答": ["Street market for food", "Mall for clothes", "Food decides it"],
+            "选项1的特点与作用": ["local snacks", "taste like home", "friendly mood"],
+            "选项2的特点与作用": ["mall is easier for clothes", "cool inside", "food feels less special"],
+            "个人感受": ["happier at the market when hungry", "I still use the mall", "food wins"],
+        },
+        sample=(
+            "When I am shopping for food, I prefer a street market to a mall. "
+            "Market stalls have local snacks that taste like home, and the mood is friendly. "
+            "A mall is easier for clothes and it is cool inside, but the food feels less special. "
+            "Personally the market makes me happier when I am hungry."
+        ),
+        sampleZh=(
+            "买吃的时候，我更喜欢街头市场，而不是商场。"
+            "摊子上有家乡味的小吃，气氛也很友好。"
+            "商场买衣服更方便，里面也凉快，但吃的没那么特别。"
+            "我饿的时候，街市让我更高兴。"
+        ),
+    )

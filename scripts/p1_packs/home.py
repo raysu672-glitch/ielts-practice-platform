@@ -446,3 +446,291 @@ def register(_p):
             "两个阶段我都很感激。"
         ),
     )
+
+    # --- group D: Home & Accommodation ---
+    _p(
+        "Do you live in a house or an apartment?",
+        "dorm_apartment_life",
+        logic="先答住宿舍式公寓，再举和室友一起搬入，补学期多数晚上与觉得实用。",
+        kitHint="住哪用宿舍，书桌整洁不要出现。",
+        words={
+            "正面回答": ["An apartment", "A campus dorm", "Not a house"],
+            "来源或举例": ["with my roommate", "like a small flat", "since university"],
+            "频次": ["most nights during term"],
+            "感受": ["practical", "comfortable enough", "fine after class"],
+        },
+        sample=(
+            "I live in an apartment — well, a campus dorm that is like a small flat. "
+            "I moved in with my roommate when I started university. "
+            "I stay there most nights during term. "
+            "It feels practical and comfortable enough after class."
+        ),
+        sampleZh=(
+            "我住公寓——其实是像小套间的宿舍。"
+            "上大学时和室友一起搬进去的。"
+            "学期里多数晚上都住那儿。"
+            "下课后觉得实用，也够舒服。"
+        ),
+    )
+    _p(
+        "Do you live in a house or an apartment?",
+        "parents_tidy_home",
+        logic="先答现在住宿舍不是房子，再对比父母的小房子只在假期住，补一年一两次与两边的感受。",
+        kitHint="父母家是另一处住所，不写书桌整洁抢戏。",
+        words={
+            "正面回答": ["A dorm now", "Not a house", "Parents live in a house"],
+            "来源或举例": ["a small house", "only on holidays", "their home"],
+            "频次": ["once or twice a year"],
+            "感受": ["fine for study", "their home feels warm", "both are normal"],
+        },
+        sample=(
+            "At the moment I live in a dorm, not a house. "
+            "My parents live in a small house, and I only stay with them on holidays. "
+            "I go back once or twice a year. "
+            "The dorm is fine for study, and their home still feels warm."
+        ),
+        sampleZh=(
+            "我现在住宿舍，不是房子。"
+            "父母住一栋小房子，我只在假期回去住。"
+            "一年大概回去一两次。"
+            "宿舍适合学习，他们那儿仍然很暖。"
+        ),
+    )
+    _p(
+        "Do you live with anyone else? Why/Why not?",
+        "dorm_apartment_life",
+        logic="先答和室友住，原因是离课近也更省钱，补学期多数晚上与不孤单。",
+        kitHint="和谁住必须点出室友，不要写书桌。",
+        words={
+            "正面回答": ["Yes, my roommate", "We share a dorm", "Not alone"],
+            "来源或举例": ["close to class", "cheaper than renting alone", "one dorm"],
+            "频次": ["most nights in term time"],
+            "感受": ["easy to get along", "not lonely", "practical"],
+        },
+        sample=(
+            "Yes, I live with my roommate. "
+            "We share a campus dorm because it is close to class and cheaper than renting alone. "
+            "We are there together most nights in term time. "
+            "It is easy to get along, and I don't feel lonely."
+        ),
+        sampleZh=(
+            "是的，我和室友住。"
+            "我们合住宿舍，因为离上课近，也比一个人租房便宜。"
+            "学期里多数晚上都在一起。"
+            "相处不难，我也不觉得孤单。"
+        ),
+    )
+    _p(
+        "Do you live with anyone else? Why/Why not?",
+        "parents_tidy_home",
+        logic="先答学期和室友、假期和父母，再说明两边原因，补一年两次回家与宿舍实用、父母家更暖。",
+        kitHint="和谁住分成室友与父母，整洁不抢主线。",
+        words={
+            "正面回答": ["A roommate in term", "My parents on holidays", "Yes, with someone"],
+            "来源或举例": ["campus dorm", "go back home", "family house"],
+            "频次": ["most nights at school", "about twice a year at home"],
+            "感受": ["dorm is practical", "home feels warmer", "I like both"],
+        },
+        sample=(
+            "In term time I live with one roommate in the dorm. "
+            "On holidays I go back and live with my parents. "
+            "That is about twice a year. "
+            "I like both: the dorm is practical, and home with my parents feels warmer."
+        ),
+        sampleZh=(
+            "学期里我和一个室友住宿舍。"
+            "假期回去和父母住。"
+            "大概一年两次。"
+            "两边我都喜欢：宿舍实用，和父母在一起更暖。"
+        ),
+    )
+    _p(
+        "Do you like the place you currently live in? Why/Why not?",
+        "dorm_apartment_life",
+        logic="先答喜欢，原因是安静居民区里的宿舍方便休息，补每天晚上与上完课能歇的感受。",
+        kitHint="喜欢现在的宿舍，不写书桌。",
+        words={
+            "正面回答": ["Yes, I do", "I like the dorm", "It's OK for me"],
+            "原因或时间": ["quiet residential area", "close enough for class", "a place to rest"],
+            "频次": ["every evening after lectures"],
+            "感受": ["comfortable", "I can rest", "fine after a long day"],
+        },
+        sample=(
+            "Yes, I do. "
+            "It is a campus dorm in a quiet residential area, close enough for class. "
+            "I stay there every evening after lectures. "
+            "I feel comfortable, and I can rest there after a long day."
+        ),
+        sampleZh=(
+            "喜欢。"
+            "是安静居民区里的宿舍，上课也够近。"
+            "每天下课晚上都住那儿。"
+            "觉得舒服，忙完一天能在那儿休息。"
+        ),
+    )
+    _p(
+        "Do you like the place you currently live in? Why/Why not?",
+        "parents_tidy_home",
+        logic="先答大体喜欢宿舍，但更喜欢回去时的父母家，补一年两次长假与两边感受。",
+        kitHint="比较现在的宿舍和父母家，不展开打扫。",
+        words={
+            "正面回答": ["Mostly yes", "The dorm is OK", "I like my parents' home more"],
+            "原因或时间": ["fine for study", "warmer when I visit", "longer holidays"],
+            "频次": ["about twice a year"],
+            "感受": ["practical", "warmer at home", "I like both in different ways"],
+        },
+        sample=(
+            "Mostly yes. I live in a dorm now, and it is OK for study, but I still like my parents' home more when I visit. "
+            "I go back on longer holidays, about twice a year. "
+            "The dorm is practical, and their place feels warmer."
+        ),
+        sampleZh=(
+            "大体喜欢。我现在住宿舍，学习够用，但回去时还是更喜欢父母家。"
+            "长假会回去，大概一年两次。"
+            "宿舍实用，他们那儿更暖。"
+        ),
+    )
+    _p(
+        "What do you usually do in your flat?",
+        "dorm_apartment_life",
+        logic="先答通常学习一会儿再休息，原因是宿舍够安静，补多数晚上吃饭看笔记与能早点睡。",
+        kitHint="做什么用宿舍晚上的活动，不写整理书桌。",
+        words={
+            "正面回答": ["Study a little, then rest", "Eat and review notes", "Stay in"],
+            "原因": ["quiet enough after class", "I can finish small homework", "no need to go out"],
+            "时间线+行为描述": ["most evenings", "a simple meal with my roommate", "look at notes"],
+            "影响": ["quiet time", "sleep earlier", "ready for the next day"],
+        },
+        sample=(
+            "I usually study a little, then rest. "
+            "The dorm is quiet enough after class, so I can finish small homework there. "
+            "Most evenings I eat a simple meal with my roommate and look at my notes. "
+            "It gives me some quiet time and helps me sleep earlier."
+        ),
+        sampleZh=(
+            "我通常学一会儿，然后休息。"
+            "下课后宿舍够安静，小作业可以在那儿做完。"
+            "多数晚上我和室友吃顿简单的饭，再看一看笔记。"
+            "有段安静时间，也能早点睡。"
+        ),
+    )
+    _p(
+        "What do you usually do in your flat?",
+        "parents_tidy_home",
+        logic="先答吃饭、给父母打电话、早睡，原因是房子小，补工作日晚饭后打电话与休息更好。",
+        kitHint="父母只作晚上打电话的对象，不写书桌整洁。",
+        words={
+            "正面回答": ["Eat, call my parents, sleep", "Simple evenings", "Not much else"],
+            "原因": ["the flat is small", "I don't go out much", "I want a quiet night"],
+            "时间线+行为描述": ["after dinner", "most weekdays", "chat on the phone then sleep"],
+            "影响": ["a bit like their house", "I rest better", "the evening feels warm"],
+        },
+        sample=(
+            "I usually eat, call my parents, and go to bed early. "
+            "The flat is small, so I don't do much else at home. "
+            "After dinner on most weekdays I chat with them on the phone and then sleep. "
+            "It makes the evening feel a bit like being at their house, and I rest better."
+        ),
+        sampleZh=(
+            "我通常吃饭、给父母打电话，然后早睡。"
+            "房子不大，在家也做不了太多别的。"
+            "多数工作日晚饭后和他们聊一会儿，再睡觉。"
+            "晚上有点像在他们家里，我也能休息得更好。"
+        ),
+    )
+    _p(
+        "What do you think makes a place comfortable to live in?",
+        "dorm_apartment_life",
+        logic="先答安静和离课近，再举自己的宿舍，补多数晚上能写作业睡觉与觉得放松。",
+        kitHint="舒服的标准来自宿舍生活，不写书桌。",
+        words={
+            "正面回答": ["A quiet room", "A short walk to class", "Rest matters"],
+            "举例或原因": ["my dorm", "a residential area", "after lectures"],
+            "作用或影响": ["finish homework", "sleep on time", "most nights"],
+            "感受": ["relaxed", "it works for me", "comfortable"],
+        },
+        sample=(
+            "I think a quiet room and a short walk to class make a place comfortable. "
+            "My dorm is in a residential area, and I can rest there after lectures. "
+            "That helps me finish homework and sleep on time most nights. "
+            "I feel relaxed, so the place works for me."
+        ),
+        sampleZh=(
+            "我觉得房间安静、上课走得近，住着才舒服。"
+            "我的宿舍在居民区，下课后能在那儿歇。"
+            "这样多数晚上能写完作业并按时睡。"
+            "我觉得放松，所以这地方适合我。"
+        ),
+    )
+    _p(
+        "What do you think makes a place comfortable to live in?",
+        "parents_tidy_home",
+        logic="先答人比家具重要，再举父母家一起吃饭，补每次假期回去都能感到与更安心。",
+        kitHint="舒服来自和父母在一起，不写打扫书桌。",
+        words={
+            "正面回答": ["The people", "Not the furniture", "A warm home"],
+            "举例或原因": ["eat together at my parents' home", "simple evenings in the dorm", "family"],
+            "作用或影响": ["I notice it on holidays", "makes me calmer", "I feel looked after"],
+            "感受": ["warm", "calmer", "looked after"],
+        },
+        sample=(
+            "For me, it is the people, not the furniture. "
+            "At my parents' home we eat together, and the house feels warm, so I try to keep evenings simple in my dorm too. "
+            "I notice that every time I go back on holidays. "
+            "It makes me calmer, and I feel looked after."
+        ),
+        sampleZh=(
+            "对我来说是人，不是家具。"
+            "在父母家我们一起吃饭，房子很暖，所以宿舍里我也会把晚上过得简单一点。"
+            "每次假期回去都能感觉到。"
+            "这让我更安心，也觉得有人照顾。"
+        ),
+    )
+    _p(
+        "Do you prefer living in a house or an apartment?",
+        "dorm_apartment_life",
+        logic="先答现阶段更喜欢公寓宿舍，再比宿舍近课与房子更大但远，补个人觉得宿舍更实用。",
+        kitHint="对比公寓宿舍和房子，不写书桌。",
+        words={
+            "正面回答": ["An apartment for now", "My campus dorm", "Not a house yet"],
+            "选项1的特点与作用": ["close to class", "study or rest every evening", "practical for a student"],
+            "选项2的特点与作用": ["a house is bigger", "better for a family", "far from school"],
+            "个人感受": ["the dorm feels practical", "fine while I study", "house can wait"],
+        },
+        sample=(
+            "I prefer an apartment for now, like my campus dorm. "
+            "It is close to class, and I can study or rest there every evening. "
+            "A house is bigger and better for a family, but it would be far from school for me. "
+            "Personally, the dorm feels more practical while I am a student."
+        ),
+        sampleZh=(
+            "我现阶段更喜欢公寓，比如学校宿舍。"
+            "离上课近，每天晚上可以学习或休息。"
+            "房子更大，也更适合一家人，但对我来说离学校远。"
+            "就我个人而言，当学生时宿舍更实用。"
+        ),
+    )
+    _p(
+        "Do you prefer living in a house or an apartment?",
+        "parents_tidy_home",
+        logic="先答长远更喜欢父母那样的房子，再比家里一起吃饭更暖、宿舍现在更近学校，补个人更有家的感觉。",
+        kitHint="房子用父母家，公寓用现在的宿舍，不写整洁。",
+        words={
+            "正面回答": ["A house long term", "Like my parents' home", "Apartment only for now"],
+            "选项1的特点与作用": ["warmer house", "we eat together", "on holidays"],
+            "选项2的特点与作用": ["dorm is near school", "easier for study", "practical now"],
+            "个人感受": ["more at home in their house", "both have a use", "I prefer the house later"],
+        },
+        sample=(
+            "I prefer a house, like my parents' home, if I think long term. "
+            "Their house is warmer, and we eat together when I visit on holidays. "
+            "An apartment or dorm is easier now because it is near school. "
+            "Still, I feel more at home in their house."
+        ),
+        sampleZh=(
+            "如果看长远，我更喜欢房子，像父母家那样。"
+            "他们的房子更暖，假期回去我们会一起吃饭。"
+            "公寓或宿舍现在更方便，因为离学校近。"
+            "不过我还是觉得在他们家里更像家。"
+        ),
+    )

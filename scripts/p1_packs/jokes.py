@@ -291,3 +291,195 @@ def register(_p):
             "我觉得方便，但没节制的话也容易上瘾。"
         ),
     )
+    _p(
+        "Have you ever watched a live show?",
+        "comedy_hang_out",
+        logic="先答看过小型喜剧现场，再写朋友一起去校园演出，补次数与放松感受。",
+        kitHint="现场是喜剧小演出，朋友同行只是陪伴，不要答成只在宿舍看电影。",
+        words={
+            "正面回答": ["Yes, once or twice", "A small comedy show", "On campus"],
+            "来源或举例": ["friends took me", "short jokes on stage", "after a busy week"],
+            "频次": ["only a couple of times", "not a regular habit"],
+            "感受": ["warm", "we laughed a lot", "it helped me relax"],
+        },
+        sample=(
+            "Yes, I have. Friends took me to a small comedy show on campus after a busy week. "
+            "We sat together and laughed at the short jokes on stage. "
+            "I have only done that a couple of times. "
+            "It felt warm, and it really helped me relax."
+        ),
+        sampleZh=(
+            "看过。忙完一周后，朋友带我去校园里一场小型喜剧演出。"
+            "我们坐在一起，听台上的短笑话，笑了很久。"
+            "这样的机会我只有过一两次。"
+            "气氛很暖，也确实让我放松了。"
+        ),
+    )
+    _p(
+        "Have you ever watched a live show?",
+        "singing_ktv_songs",
+        logic="先答看过校园歌唱演出这种小型现场，再补后来在 KTV 唱同样的歌，补演出前后频率与好玩感受。",
+        kitHint="现场是校园唱歌表演；KTV 是之后的延伸，不能把包厢说成演唱会。",
+        words={
+            "正面回答": ["Yes, a small one", "A campus singing night", "Not a big concert"],
+            "来源或举例": ["classmates on stage", "festival songs", "later those songs at KTV"],
+            "频次": ["before a school festival", "KTV most weekends now"],
+            "感受": ["more fun than I expected", "lively", "happy"],
+        },
+        sample=(
+            "Yes, a small one. I watched classmates sing live at a campus show before a school festival. "
+            "It was not a big concert, but hearing them on stage was already a live show for me. "
+            "Later we sang some of those songs at KTV on weekends. "
+            "I enjoyed the live part more than I expected."
+        ),
+        sampleZh=(
+            "看过一场小型的。学校节日前，我看过同学在校园演出里现场唱歌。"
+            "不是大演唱会，但对我来说已经算一场现场。"
+            "后来周末在 KTV 我们又唱了其中几首。"
+            "现场比我预想的更好玩。"
+        ),
+    )
+    _p(
+        "Are comedy shows popular in your country?",
+        "comedy_hang_out",
+        logic="先答受欢迎，再举宿舍周五看轻喜剧，补周末常见与需要放松的感受。",
+        kitHint="喜剧节目的流行用朋友一起看的习惯来说明。",
+        words={
+            "正面回答": ["Yes, they are", "Light comedies", "Common with students"],
+            "来源或举例": ["Friday night in the dorm", "after deadlines", "watch with friends"],
+            "频次": ["most weekends", "when people feel tired"],
+            "感受": ["people need an easy laugh", "it helps them relax", "understandable"],
+        },
+        sample=(
+            "Yes, they are popular. "
+            "In my dorm we often watch light comedies on Friday nights after a week of deadlines. "
+            "A lot of students do something similar at weekends. "
+            "People need an easy laugh, and it helps them relax."
+        ),
+        sampleZh=(
+            "挺受欢迎的。"
+            "我们宿舍常在周五晚上、赶完一周的任务后看轻喜剧。"
+            "很多学生周末也会做类似的事。"
+            "大家需要轻松地笑一下，这能帮助放松。"
+        ),
+    )
+    _p(
+        "Are comedy shows popular in your country?",
+        "douyin_scroll_habit",
+        logic="先答很流行，再举抖音上的喜剧短片，补晚上刷到的频率与心情变轻的感受。",
+        kitHint="短视频是喜剧节目被看到的渠道，题干仍是喜剧是否流行。",
+        words={
+            "正面回答": ["Yes, very popular", "Short comedy clips", "On phones"],
+            "来源或举例": ["Douyin sketches", "friends share them", "after class"],
+            "频次": ["almost every evening", "before sleep"],
+            "感受": ["quick and funny", "they lighten the mood", "easy to share"],
+        },
+        sample=(
+            "Yes, very popular. "
+            "Many people watch short comedy clips on Douyin after class or before sleep. "
+            "I see friends share them almost every evening. "
+            "They are quick and funny, and they lighten the mood."
+        ),
+        sampleZh=(
+            "非常流行。"
+            "很多人下课后或睡前在抖音看喜剧短片。"
+            "朋友几乎每天晚上都会转发。"
+            "又短又好笑，心情也会轻一点。"
+        ),
+    )
+    _p(
+        "Do your friends like to tell jokes?",
+        "comedy_hang_out",
+        logic="先答喜欢，再写室友聚会看喜剧时讲小笑话，补周末频率与放松感受。",
+        kitHint="主角是朋友爱讲笑话，喜剧片只是场合。",
+        words={
+            "正面回答": ["Yes, they do", "My roommates", "Small jokes"],
+            "原因或时间": ["when we hang out", "after a comedy", "weekends"],
+            "频次": ["most weekends", "Friday nights"],
+            "感受": ["relaxed", "we laugh", "I enjoy it"],
+        },
+        sample=(
+            "Yes, they do. My roommates like telling small jokes when we hang out. "
+            "It often happens after we watch a light comedy together. "
+            "That is most weekends. "
+            "I feel relaxed, and we always end up laughing."
+        ),
+        sampleZh=(
+            "喜欢。室友一起玩的时候爱讲小笑话。"
+            "常常是看完一部轻喜剧之后。"
+            "多数周末都会这样。"
+            "我觉得放松，最后大家总会笑成一团。"
+        ),
+    )
+    _p(
+        "Do your friends like to tell jokes?",
+        "douyin_scroll_habit",
+        logic="先答有的朋友喜欢，再写他们收藏抖音段子再讲出来，补宿舍晚上频率与解压感受。",
+        kitHint="抖音是笑话来源，回答的是朋友爱不爱讲。",
+        words={
+            "正面回答": ["Yes, some of them", "They retell clips", "After study"],
+            "原因或时间": ["funny Douyin videos", "a quick break", "in the dorm"],
+            "频次": ["most evenings", "before sleep"],
+            "感受": ["helps me switch off", "I enjoy their humour", "light"],
+        },
+        sample=(
+            "Yes, some of them do. "
+            "They save funny clips on Douyin and retell the jokes after we finish studying. "
+            "I hear that most evenings in the dorm. "
+            "It helps me switch off, and I enjoy their humour."
+        ),
+        sampleZh=(
+            "有的朋友喜欢。"
+            "他们会把抖音上的好笑片段存下来，学完后讲给我们听。"
+            "宿舍里多数晚上都能听到。"
+            "这能让我从学习里出来，我也很喜欢他们的幽默。"
+        ),
+    )
+    _p(
+        "Do you like to watch comedies?",
+        "comedy_hang_out",
+        logic="先答喜欢，原因是和朋友一起轻松，补周末宿舍频率与压力变小的感受。",
+        kitHint="喜好看喜剧，朋友聚会是原因和场景。",
+        words={
+            "正面回答": ["Yes, I do", "Light comedies", "With friends"],
+            "原因或时间": ["after a heavy week", "easy to relax", "in the dorm"],
+            "频次": ["most weekends", "Friday nights"],
+            "感受": ["happy", "less stressed", "a good laugh"],
+        },
+        sample=(
+            "Yes, I do. Light comedies are an easy way to relax with friends after a heavy week. "
+            "We watch them in the dorm and laugh at the same parts. "
+            "That happens most weekends. "
+            "I feel happy and less stressed."
+        ),
+        sampleZh=(
+            "喜欢。忙完沉重的一周，和朋友看轻喜剧很容易放松。"
+            "我们在宿舍看，笑点也差不多。"
+            "多数周末都会看。"
+            "我觉得开心，压力也小一点。"
+        ),
+    )
+    _p(
+        "Do you like to watch comedies?",
+        "douyin_scroll_habit",
+        logic="先答喜欢短的，原因是几分钟就能看完，补睡前频率与放松感受，并点出要有限度。",
+        kitHint="抖音喜剧短片是喜好对象，不要变成只讲刷手机。",
+        words={
+            "正面回答": ["Yes, especially short ones", "Funny clips", "A few minutes"],
+            "原因或时间": ["easy before sleep", "when I have a short break"],
+            "频次": ["most evenings", "if I set a limit"],
+            "感受": ["they make me laugh", "help me chill out", "light"],
+        },
+        sample=(
+            "Yes, especially short ones. "
+            "I like funny comedy clips on Douyin when I only have a few minutes. "
+            "I watch them most evenings before sleep, if I set a limit. "
+            "They make me laugh and help me chill out."
+        ),
+        sampleZh=(
+            "喜欢，尤其是短的。"
+            "只有几分钟时，我会在抖音上看好笑的喜剧片段。"
+            "多数晚上睡前会看，但我会给自己定个时限。"
+            "能让我笑出来，也帮我放松。"
+        ),
+    )

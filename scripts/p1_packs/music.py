@@ -441,3 +441,279 @@ def register(_p):
             "有时还是想念跟唱，但学习习惯确实改变了口味。"
         ),
     )
+
+    # --- What kinds of music do you listen to? (shishi) ---
+    _p(
+        "What kinds of music do you listen to?",
+        "wireless_earbuds_music",
+        logic="先说听流行和轻一点的歌，再用耳机和上学路说明，补工作日频率和挡住噪音的感受。",
+        kitHint="耳机只说明怎么听，种类仍是流行和轻音乐。",
+        words={
+            "正面回答": ["Pop and other light music", "Nothing too heavy"],
+            "来源或举例": ["wireless earbuds", "on the way to class"],
+            "频次": ["almost every weekday", "a playlist for the trip"],
+            "感受": ["it helps me relax", "it keeps the noise out"],
+        },
+        sample=(
+            "I listen to pop and other light music. I play it on wireless earbuds, often on the way to class. "
+            "The songs are easy, and I do not need to think about them. "
+            "I do this almost every weekday. "
+            "It helps me relax and keeps the noise out."
+        ),
+        sampleZh=(
+            "我听流行和比较轻的音乐。常在去上课的路上用无线耳机放。"
+            "歌不难，也不用费神。"
+            "几乎每个工作日都听。"
+            "能放松，也能挡住噪音。"
+        ),
+    )
+    _p(
+        "What kinds of music do you listen to?",
+        "singing_ktv_songs",
+        logic="先说听能跟着唱的简单流行歌，再讲和朋友去 KTV 时选，补大多数周末和一起笑的感受。",
+        kitHint="KTV 选的是能唱的歌，不是通勤耳机歌单。",
+        words={
+            "正面回答": ["Simple pop songs I can sing", "Music for KTV"],
+            "来源或举例": ["I pick them with friends", "easy choruses"],
+            "频次": ["most weekends if we have time", "not on school nights"],
+            "感受": ["the music makes me happy", "we laugh a lot"],
+        },
+        sample=(
+            "I listen to simple pop songs that I can sing. I pick that kind of music when I go to KTV with friends. "
+            "We choose songs everyone knows, so nobody waits too long. "
+            "We do that most weekends if we have time. "
+            "The music makes me happy, and we laugh a lot."
+        ),
+        sampleZh=(
+            "我听能跟着唱的简单流行歌。和朋友去 KTV 时就选这种。"
+            "大家都会的歌，谁也不用等太久。"
+            "有空的话大多数周末都会去。"
+            "音乐让我开心，我们也笑得很多。"
+        ),
+    )
+
+    # --- Does happy music make you feel more excited? (shishi) ---
+    _p(
+        "Does happy music make you feel more excited?",
+        "wireless_earbuds_music",
+        logic="先答会，耳机里的欢快歌让走路更快，再补工作日早晨和上课前没那么累。",
+        kitHint="兴奋来自欢快的歌，耳机只是播放方式。",
+        words={
+            "正面回答": ["Yes, it does", "Happy music wakes me up"],
+            "来源或举例": ["upbeat pop in my earbuds", "I walk faster"],
+            "频次": ["weekday mornings", "on the way to class"],
+            "感受": ["more excited", "less tired"],
+        },
+        sample=(
+            "Yes, it does. Happy music in my earbuds makes me walk faster and feel more awake. "
+            "I pick songs with a clear beat, not slow ones. "
+            "I play them on weekday mornings. "
+            "I feel more excited and less tired before class."
+        ),
+        sampleZh=(
+            "会。耳机里的欢快音乐让我走得更快，人也更清醒。"
+            "我选节奏清楚的，不选慢歌。"
+            "工作日早上会放。"
+            "上课前更有劲，也没那么累。"
+        ),
+    )
+    _p(
+        "Does happy music make you feel more excited?",
+        "singing_ktv_songs",
+        logic="先答会，尤其一起唱的时候，KTV 欢快歌让房间更热闹，再补部分周末和有朋友更兴奋。",
+        kitHint="兴奋来自和朋友合唱，不是独自戴耳机。",
+        words={
+            "正面回答": ["Yes, especially when I sing", "Happy songs lift the room"],
+            "来源或举例": ["KTV with friends", "everyone smiles"],
+            "频次": ["some weekends", "after a busy week"],
+            "感受": ["excited", "more fun with other people"],
+        },
+        sample=(
+            "Yes, especially when I sing it. Happy songs at KTV make the room louder and everyone smiles. "
+            "A slow song does not do that for us. "
+            "We do this on some weekends. "
+            "I feel excited, and the music is more fun with friends."
+        ),
+        sampleZh=(
+            "会，尤其是我跟着唱的时候。KTV 里的欢快歌让房间更热闹，大家都会笑。"
+            "慢歌就没有这个效果。"
+            "有些周末我们会去。"
+            "我觉得更兴奋，有朋友一起音乐更好玩。"
+        ),
+    )
+
+    # --- Have you taken any music classes? (shishi) ---
+    _p(
+        "Have you taken any music classes?",
+        "school_choir_songs",
+        logic="先答上过学校音乐课，唱简单儿歌，再补大约一周一次和让上学日没那么沉。",
+        kitHint="课堂合唱就是上过的音乐课，不说成专业训练。",
+        words={
+            "正面回答": ["Yes, I have", "School music class"],
+            "来源或举例": ["simple children's songs", "we sang with the class"],
+            "频次": ["about once a week", "in the school timetable"],
+            "感受": ["fun", "a long school day felt lighter"],
+        },
+        sample=(
+            "Yes, I have taken music classes. At school we sang simple children's songs together. "
+            "Nobody was training to be a singer. "
+            "We had that class about once a week. "
+            "It was fun, and those songs made a long school day feel lighter."
+        ),
+        sampleZh=(
+            "上过音乐课。在学校我们一起唱简单的儿歌。"
+            "没有人是在训练当歌手。"
+            "大概一周一次。"
+            "挺有趣，也让很长的上学日没那么沉。"
+        ),
+    )
+    _p(
+        "Have you taken any music classes?",
+        "wireless_earbuds_music",
+        logic="先答没有正式上过课，只是自己用耳机听着学歌，再补大多数空闲时间听，最后说有意思但唱得不好。",
+        kitHint="耳机自学不是课程，用来诚实回答没上过课。",
+        words={
+            "正面回答": ["Not a real class", "I learn by listening"],
+            "来源或举例": ["earbuds and a song I like", "no teacher"],
+            "频次": ["most days in my free time", "on the way to school"],
+            "感受": ["interesting", "I am still not very good"],
+        },
+        sample=(
+            "Not a real music class. I just listen to music by myself with earbuds and try to learn a song. "
+            "There is no teacher and no classroom. "
+            "I do this in my free time on most days. "
+            "It is interesting, but I am still not very good."
+        ),
+        sampleZh=(
+            "没有真正上过音乐课。我只是自己戴耳机听，试着学一首歌。"
+            "没有老师，也没有教室。"
+            "大多数天的空闲时间会这样。"
+            "挺有意思，但我还是不太会。"
+        ),
+    )
+
+    # --- Do you listen to music while doing other things? singing kit; earbuds pack already exists ---
+    _p(
+        "Do you listen to music while doing other things?",
+        "singing_ktv_songs",
+        logic="先答会，和朋友一起时边做饭或走路边跟着唱，再补部分周末和事情变轻的感受。",
+        kitHint="边做别的事边听，具体是跟朋友哼 KTV 的歌，不重复地铁耳机。",
+        words={
+            "正面回答": ["Yes, with friends", "I listen while we do simple things"],
+            "来源或举例": ["KTV songs while we cook", "we sing on the walk back to the dorm"],
+            "频次": ["some weekends", "not every day"],
+            "感受": ["the job feels lighter", "we have a good time"],
+        },
+        sample=(
+            "Yes, I listen to music while I do other things, mainly with friends. "
+            "We sing along to KTV songs while we cook or walk back to the dorm. "
+            "We do this on some weekends, not every day. "
+            "The music makes the job feel lighter, and we have a good time."
+        ),
+        sampleZh=(
+            "会，我做别的事时也听音乐，多半是和朋友一起。"
+            "做饭或者走回宿舍时，我们跟着 KTV 的歌唱。"
+            "有些周末会这样，不是每天。"
+            "事情显得轻一点，大家也开心。"
+        ),
+    )
+
+    # --- Do you like music? (xihao) ---
+    _p(
+        "Do you like music?",
+        "wireless_earbuds_music",
+        logic="先答喜欢，原因是上学路上和晚上学习时能放松，再补几乎每天用耳机和心情更好。",
+        kitHint="喜欢音乐的日常是耳机，不是 KTV。",
+        words={
+            "正面回答": ["Yes, I do", "I like music a lot"],
+            "原因或时间": ["it helps me relax on the way to school", "also when I study at night"],
+            "频次": ["almost every day", "with my earbuds"],
+            "感受": ["calmer", "my mood is better"],
+        },
+        sample=(
+            "Yes, I do. Music helps me relax on the way to school and when I study at night. "
+            "I do not need loud songs, just something light. "
+            "I listen almost every day with my earbuds. "
+            "I feel calmer, and my mood is better."
+        ),
+        sampleZh=(
+            "喜欢。音乐让我在上学路上和晚上学习时放松下来。"
+            "不用很吵，轻一点就行。"
+            "几乎每天都用耳机听。"
+            "人更平静，心情也更好。"
+        ),
+    )
+    _p(
+        "Do you like music?",
+        "singing_ktv_songs",
+        logic="先答喜欢和别人一起，承认唱得不好但 KTV 仍好玩，再补一个月几次和离开时心情更好。",
+        kitHint="喜欢的是一起唱，不是每天独自听歌。",
+        words={
+            "正面回答": ["Yes, with other people", "I like music even if I sing badly"],
+            "原因或时间": ["KTV songs are fun", "friends make it easy"],
+            "频次": ["a few times a month", "weekend nights"],
+            "感受": ["a happier mood", "I always leave smiling"],
+        },
+        sample=(
+            "Yes, I like music a lot when I am with other people. I am not a great singer, but KTV songs are still fun. "
+            "Nobody minds a wrong note. "
+            "We go a few times a month. "
+            "I always leave in a happier mood."
+        ),
+        sampleZh=(
+            "喜欢，尤其是和别人在一起的时候。我唱得不好，但 KTV 的歌还是好玩。"
+            "没人会计较唱错。"
+            "一个月去几次。"
+            "离开时心情总会更好。"
+        ),
+    )
+
+    # --- Do you prefer sad or happy music? (duibi) ---
+    _p(
+        "Do you prefer sad or happy music?",
+        "wireless_earbuds_music",
+        logic="先选大多数时候的欢快音乐，说地铁上提神，再承认晚上可以听慢一点的，最后说白天更适合欢快的。",
+        kitHint="耳机场景里欢快歌用于通勤，伤感歌只是夜里的对照。",
+        words={
+            "正面回答": ["I prefer happy music on most days", "Sad music only sometimes"],
+            "选项1的特点与作用": ["happy songs wake me up", "the subway ride feels shorter"],
+            "选项2的特点与作用": ["sad music is OK at night", "it helps me slow down"],
+            "个人感受": ["happy music fits my day", "I choose by the time"],
+        },
+        sample=(
+            "I prefer happy music on most days. Happy songs wake me up on the subway and make the ride feel shorter. "
+            "I play them in the morning with my earbuds. "
+            "Sad music is OK at night when I want to slow down. "
+            "Personally, happy music fits my day better."
+        ),
+        sampleZh=(
+            "大多数时候我更喜欢欢快的音乐。欢快的歌让我在地铁上清醒一点，路程也显得短。"
+            "早上我会用耳机放。"
+            "晚上想慢下来时，伤感的歌也可以。"
+            "对我来说，白天还是欢快的更合适。"
+        ),
+    )
+    _p(
+        "Do you prefer sad or happy music?",
+        "singing_ktv_songs",
+        logic="先选和朋友唱时的欢快歌，说好加入、大家会笑，再讲伤感歌让包厢安静，最后说还是欢快的更舒服。",
+        kitHint="KTV 里欢快歌能合唱，伤感歌不适合一群人。",
+        words={
+            "正面回答": ["I prefer happy music with friends", "Sad songs are harder in a group"],
+            "选项1的特点与作用": ["happy KTV songs are easy to join", "everyone laughs"],
+            "选项2的特点与作用": ["sad songs make the room quiet", "fewer people want to sing"],
+            "个人感受": ["I feel better when the music is happy", "that is the point of going"],
+        },
+        sample=(
+            "I prefer happy music when I sing with friends. Happy KTV songs are easy to join, and everyone laughs. "
+            "We can pass the microphone around. "
+            "Sad songs are harder in a group, and the room goes quiet. "
+            "I feel better when the music is happy."
+        ),
+        sampleZh=(
+            "和朋友唱的时候，我更喜欢欢快的音乐。欢快的 KTV 歌好加入，大家都会笑。"
+            "麦克风可以传来传去。"
+            "伤感的歌在一群人里更难唱，房间会安静下来。"
+            "音乐欢快时我感觉更好。"
+        ),
+    )

@@ -726,3 +726,431 @@ def register(_p):
             "也许更安全，但没那么浪漫了——规矩变严我也理解。"
         ),
     )
+
+    # ---- Secondary school：group A ----
+    _p(
+        "Do you remember your first day at secondary school?",
+        "yellow_bike_gift",
+        logic="先答记得很清楚，再写那天早上骑妈妈买的黄色小自行车到校门，补课上紧张但下午就还好的感受。",
+        kitHint="自行车只说明第一天怎么到校，主线是记得开学第一天。",
+        words={
+            "正面回答": ["Yes, quite clearly", "I remember that morning", "First day stands out"],
+            "来源或举例": ["small yellow bike", "mum bought it", "got to the gate early"],
+            "频次": ["that one morning", "the first day", "I was early"],
+            "感受": ["nervous in class", "OK by the afternoon", "a new start"],
+        },
+        sample=(
+            "Yes, I remember my first day at secondary school quite clearly. "
+            "That morning I rode a small yellow bike my mum had bought me, and I got to the gate early. "
+            "I was nervous in class, but the ride itself was fine. "
+            "It felt like a new start, and I was OK by the afternoon."
+        ),
+        sampleZh=(
+            "记得，中学第一天我记得挺清楚。"
+            "那天早上我骑妈妈买的黄色小自行车，很早就到了校门口。"
+            "上课有点紧张，但骑车那段还好。"
+            "像是一个新开始，到下午我就平静了。"
+        ),
+    )
+    _p(
+        "Do you remember your first day at secondary school?",
+        "study_library_classes",
+        logic="先答记得，再写坐在新教室、同学带路并一起找图书馆，补那天又长又忙与先紧张后有兴趣的感受。",
+        kitHint="教室和图书馆是第一天的场景，不要答成现在的学习日常。",
+        words={
+            "正面回答": ["Yes, I remember", "A new classroom", "I didn't know the way"],
+            "来源或举例": ["a classmate showed me", "we found the library", "next class"],
+            "频次": ["that morning", "the whole first day", "one long day"],
+            "感受": ["nervous at first", "busy", "interested by the afternoon"],
+        },
+        sample=(
+            "Yes, I remember my first day at secondary school. "
+            "I sat in a new classroom and did not know where to go for the next class. "
+            "A classmate showed me the rooms, and later we found the library together. "
+            "The day felt long and busy. I was nervous at first, but interested by the afternoon."
+        ),
+        sampleZh=(
+            "记得，中学开学第一天我还记得。"
+            "我坐在新教室里，不知道下一节课该去哪。"
+            "一位同学带我认了教室，后来我们一起找到了图书馆。"
+            "那天又长又忙。一开始紧张，到下午就觉得有意思了。"
+        ),
+    )
+    _p(
+        "Were there any subjects that you found difficult at secondary school?",
+        "study_library_classes",
+        logic="先答有，数学很难，再写课上没懂就去图书馆和朋友重做题，补考试前大多数工作日与仍然难但额外时间有用的感受。",
+        kitHint="图书馆是补难科的地方，先点明哪一科难。",
+        words={
+            "正面回答": ["Yes", "Maths was hard", "I didn't get it in class"],
+            "来源或举例": ["library with friends", "redo the exercises", "secondary school"],
+            "频次": ["most weekdays before tests", "after class", "before exams"],
+            "感受": ["still a bit hard", "extra time was useful", "I kept trying"],
+        },
+        sample=(
+            "Yes, there were subjects I found difficult at secondary school, especially maths. "
+            "I didn't get it in class, so I went to the library with friends and redid the exercises. "
+            "I did that most weekdays before tests. "
+            "It was still a bit hard, but the extra time was useful."
+        ),
+        sampleZh=(
+            "有。中学里有些科目我觉得难，尤其是数学。"
+            "课上没听懂，我就和朋友去图书馆把练习再做一遍。"
+            "考试前大多数工作日都这样。"
+            "还是有点难，但多花的时间有用。"
+        ),
+    )
+    _p(
+        "Were there any subjects that you found difficult at secondary school?",
+        "patient_teacher_help",
+        logic="先答有难科，科学一开始最难，再写耐心老师课后慢慢讲，补作业难时一周几次与后来没那么紧张的感受。",
+        kitHint="老师帮助是度过难科的例子，先回答有没有难的科目。",
+        words={
+            "正面回答": ["Yes, there were", "Science was hard at first", "I got stuck"],
+            "来源或举例": ["a patient teacher", "stayed after class", "explained slowly"],
+            "频次": ["a few times a week", "when homework was hard", "that year"],
+            "感受": ["less nervous", "the subject became OK", "glad she helped"],
+        },
+        sample=(
+            "Yes, there were subjects I found difficult at secondary school, and science was the hardest at first. "
+            "One patient teacher stayed after class and explained it slowly when I was stuck. "
+            "I went to her a few times a week if the homework was hard. "
+            "I felt less nervous, and the subject became OK."
+        ),
+        sampleZh=(
+            "有。中学里有些科目我觉得难，科学一开始最难。"
+            "有一位很有耐心的老师课后留下来，我卡住时她会慢慢讲。"
+            "作业难的时候，我一周会去找她几次。"
+            "我没那么紧张了，这门课也变得还行。"
+        ),
+    )
+    _p(
+        "Is there anything you miss about your secondary school?",
+        "study_library_classes",
+        logic="先答有想念的，再举下课后和同学一起写作业，补当时几乎每个工作日与忙但温暖的感受。",
+        kitHint="想念的是一起学习的下午，不是现在大学图书馆日常。",
+        words={
+            "正面回答": ["Yes", "I miss studying with classmates", "After lessons"],
+            "来源或举例": ["sat together", "finished homework", "before going home"],
+            "频次": ["almost every weekday", "back then", "after school"],
+            "感受": ["busy but warm", "I still miss them", "those afternoons"],
+        },
+        sample=(
+            "Yes. Anything I miss about my secondary school starts with those afternoons. "
+            "I miss studying with classmates after lessons, when we sat together and finished homework before going home. "
+            "We did that almost every weekday. "
+            "Those afternoons were busy but warm, and I still miss them."
+        ),
+        sampleZh=(
+            "有。要说想念中学的什么，我先想到那些下午。"
+            "我想念下课后和同学一起坐着，回家前把作业写完。"
+            "那时几乎每个工作日都这样。"
+            "那些下午很忙，但很暖，我现在还想念。"
+        ),
+    )
+    _p(
+        "Is there anything you miss about your secondary school?",
+        "patient_teacher_help",
+        logic="先答最想念一位耐心老师，再写她课后不催我，补那一年一周几次与敢提问、现在仍想念的感受。",
+        kitHint="想念的人是那位老师，不要改成现在的课程评价。",
+        words={
+            "正面回答": ["Yes", "One patient teacher", "I miss her help"],
+            "来源或举例": ["stayed after class", "didn't rush me", "when I was stuck"],
+            "频次": ["a few times a week", "that year", "after lessons"],
+            "感受": ["safe to ask", "I still miss that", "grateful"],
+        },
+        sample=(
+            "Yes. Anything I miss most about my secondary school is one patient teacher. "
+            "She stayed after class when I was stuck and didn't rush me. "
+            "I went to her a few times a week that year. "
+            "I felt safe asking questions, and I still miss that help."
+        ),
+        sampleZh=(
+            "有。我最想念中学的，是一位很有耐心的老师。"
+            "我卡住时她会课后留下来，也不会催我。"
+            "那一年我一周会去找她几次。"
+            "我觉得提问很安心，现在还想念那种帮助。"
+        ),
+    )
+    _p(
+        "What was your favourite subject at secondary school?",
+        "study_library_classes",
+        logic="先答最喜欢英语，原因是读真正的书、在图书馆里觉得清楚，补一周几次与时间过得快的感受。",
+        kitHint="图书馆是喜欢这门课的场景，先点明科目名称。",
+        words={
+            "正面回答": ["English", "My favourite", "Real books"],
+            "原因或时间": ["ideas felt clear", "I could sit in the library", "secondary school"],
+            "频次": ["a few times a week", "regular lessons", "that year"],
+            "感受": ["interested", "time went quickly", "I liked it"],
+        },
+        sample=(
+            "My favourite subject at secondary school was English. "
+            "I liked it because we read real books, and I could sit in the library and the ideas felt clear. "
+            "We had it a few times a week. "
+            "I felt interested, and the time went quickly."
+        ),
+        sampleZh=(
+            "我中学最喜欢的科目是英语。"
+            "我喜欢它，是因为我们读真正的书，我可以坐在图书馆里，内容也清楚。"
+            "一周有几次课。"
+            "我觉得有意思，时间过得很快。"
+        ),
+    )
+    _p(
+        "What was your favourite subject at secondary school?",
+        "patient_teacher_help",
+        logic="先答最喜欢那位耐心老师教的课，原因是她把难点讲简单还会留下来讲，补每周上课和需要时加辅导与敢问、开心的感受。",
+        kitHint="老师是喜欢这门课的原因，仍然要回答最喜欢的科目。",
+        words={
+            "正面回答": ["The class with a patient teacher", "My favourite", "Hard ideas made simple"],
+            "原因或时间": ["she stayed to explain", "I understood more", "secondary school"],
+            "频次": ["every week", "extra help when I needed it", "that year"],
+            "感受": ["happy", "less afraid to ask", "I looked forward to it"],
+        },
+        sample=(
+            "My favourite subject at secondary school was the one with a patient teacher. "
+            "She made hard ideas simple and stayed to explain when I didn't understand. "
+            "We had the class every week, and extra help when I needed it. "
+            "I felt happy, and less afraid to ask questions."
+        ),
+        sampleZh=(
+            "我中学最喜欢的科目，是一位很有耐心的老师教的那门。"
+            "她把难的想法讲得很简单，我不懂时还会留下来讲。"
+            "每周都有课，需要时还有额外帮助。"
+            "我很开心，也没那么怕提问了。"
+        ),
+    )
+
+    # --- group D: Teachers ---
+    _p(
+        "Do you want to be a teacher in the future?",
+        "patient_teacher_help",
+        logic="先直接说不想当老师，再举一位耐心课后讲解的老师，补当时频率与仍觉太累的感受。",
+        kitHint="耐心老师只说明我尊重这工作；主线仍是未来不想当老师。",
+        words={
+            "正面回答": ["Not really", "I don't want to", "I respect the job"],
+            "来源或举例": ["after-class help", "explained slowly", "secondary school"],
+            "频次": ["almost every week", "before exams"],
+            "感受": ["less stressed then", "too tiring for me", "still respect her"],
+        },
+        sample=(
+            "Not really. I respect the job, but I don't want to be a teacher. "
+            "In secondary school one teacher stayed after class and explained hard ideas slowly, and I saw that almost every week before exams. "
+            "I felt less stressed then, but teaching still looks too tiring for me."
+        ),
+        sampleZh=(
+            "不太想。我尊重这份工作，但自己不想当老师。"
+            "中学有一位老师课后留下来，慢慢讲难的地方，考前几乎每周都这样。"
+            "当时压力小一些，可我觉得教书还是太累了。"
+        ),
+    )
+    _p(
+        "Do you want to be a teacher in the future?",
+        "study_library_classes",
+        logic="先说不打算当老师，再举图书馆自学的例子，补工作日频率与更想当学生的感受。",
+        kitHint="图书馆是我当学生的日常，用来说明更喜欢学而不是教。",
+        words={
+            "正面回答": ["No, I don't plan to", "Happier as a student", "Not teaching"],
+            "来源或举例": ["classes and the library", "finding books", "a lecturer showed us"],
+            "频次": ["most weekday afternoons"],
+            "感受": ["useful for me", "don't want to teach", "more comfortable learning"],
+        },
+        sample=(
+            "No, I don't plan to. I'm happier as a student in class and in the library. "
+            "A lecturer once showed us how to find books there, and I still study that way most weekday afternoons. "
+            "It feels useful for me, but I don't want to stand at the front and teach."
+        ),
+        sampleZh=(
+            "不打算。我更喜欢当学生，上课、泡图书馆。"
+            "有位老师教过我们怎么在图书馆找书，现在多数工作日下午我还是这样学。"
+            "对我有用，但我不想站到前面去教。"
+        ),
+    )
+    _p(
+        "Do you have a teacher from your past that you still remember?",
+        "patient_teacher_help",
+        logic="先答记得，点出中学数学老师，再讲课后拆步骤，补考前频率与敢问的感受。",
+        kitHint="记得的是耐心讲解的那位，不是图书馆故事。",
+        words={
+            "正面回答": ["Yes, I still remember", "My maths teacher", "Secondary school"],
+            "来源或举例": ["stayed after class", "one step at a time", "when I was stuck"],
+            "频次": ["often before tests"],
+            "感受": ["safer to ask", "stays in my mind", "grateful"],
+        },
+        sample=(
+            "Yes, I still remember my secondary-school maths teacher. "
+            "She stayed after class and explained one hard step at a time when I was stuck. "
+            "That happened often before tests. "
+            "I felt safer asking questions, and that is why she stays in my mind."
+        ),
+        sampleZh=(
+            "记得，我还记得中学数学老师。"
+            "我卡住时，她课后留下来，一次只讲一个难步骤。"
+            "考试前经常这样。"
+            "我敢问问题了，所以一直记得她。"
+        ),
+    )
+    _p(
+        "Do you have a teacher from your past that you still remember?",
+        "study_library_classes",
+        logic="先答记得大学一位老师，再举带去图书馆看书，补大作业前的频率与习惯还在的感受。",
+        kitHint="记得的是带查书的老师，扣记忆而非泛泛夸学习。",
+        words={
+            "正面回答": ["Yes", "One university teacher", "I remember her"],
+            "来源或举例": ["took us to the library", "real books", "not only slides"],
+            "频次": ["before each big project"],
+            "感受": ["the habit remains", "clear memory", "still useful"],
+        },
+        sample=(
+            "Yes, one university teacher. "
+            "She took our class to the library and told us to read real books before essays, not only slides. "
+            "We did that before each big project. "
+            "I still use that habit, so I remember her clearly."
+        ),
+        sampleZh=(
+            "记得，大学里有一位老师。"
+            "她带我们去图书馆，让我们写文章前读真书，别只看幻灯片。"
+            "每次大作业前都这样。"
+            "这习惯我还在用，所以记得很清楚。"
+        ),
+    )
+    _p(
+        "Are you still in touch with your primary school teachers?",
+        "patient_teacher_help",
+        logic="先答不怎么联系，再说明春节给耐心的小学老师发消息，补一年一次与感激。",
+        kitHint="联系频率是主答；耐心只解释为什么还想问候。",
+        words={
+            "正面回答": ["Not really", "Only now and then", "Not often in touch"],
+            "来源或举例": ["primary teacher", "short message", "she explained after class"],
+            "频次": ["once a year", "at Spring Festival"],
+            "感受": ["grateful", "not close now", "still thankful"],
+        },
+        sample=(
+            "Not really — only now and then. "
+            "My primary teacher was patient and often explained things after class, so I send her a short message at Spring Festival. "
+            "That is about once a year. "
+            "I feel grateful, even though we are not really in touch."
+        ),
+        sampleZh=(
+            "不怎么联系，只是偶尔。"
+            "小学老师很有耐心，常在课后讲题，所以春节我会给她发条短消息。"
+            "大概一年一次。"
+            "还是很感激，虽然算不上常联系。"
+        ),
+    )
+    _p(
+        "Are you still in touch with your primary school teachers?",
+        "polite_thank_you",
+        logic="先答很少联系，再举回乡见到老师会说谢谢，补一年一次与见面时的温暖。",
+        kitHint="礼貌套装服务「还联系吗」：见面道谢，不是讲礼貌专题。",
+        words={
+            "正面回答": ["Only a little", "Not often", "When I see her"],
+            "来源或举例": ["say thank you", "old primary teacher", "school event"],
+            "频次": ["about once a year"],
+            "感受": ["warm", "glad I can thank her", "a bit formal"],
+        },
+        sample=(
+            "Only a little. "
+            "When I go back and see my old primary teacher, I still say thank you, because she taught us to be polite. "
+            "That happens about once a year at a school event. "
+            "It feels warm, and I'm glad I can still thank her in person."
+        ),
+        sampleZh=(
+            "只有一点点联系。"
+            "回去见到以前的小学老师，我还会说谢谢，因为她教过我们要有礼貌。"
+            "大概一年一次，在学校活动上。"
+            "感觉挺暖的，也很高兴还能当面谢她。"
+        ),
+    )
+    _p(
+        "Do you have a favorite teacher?",
+        "patient_teacher_help",
+        logic="先答有，再讲她耐心重讲，补每周上课与喜欢提问的感受。",
+        kitHint="最喜欢的是耐心型老师。",
+        words={
+            "正面回答": ["Yes, I do", "She is my favourite", "A patient teacher"],
+            "原因或时间": ["explained ideas again", "when I didn't understand", "secondary school"],
+            "频次": ["every week in her class"],
+            "感受": ["happy to ask", "still my favourite", "comfortable"],
+        },
+        sample=(
+            "Yes, I do. "
+            "She was patient and explained ideas again when I didn't understand. "
+            "I had her class every week in secondary school. "
+            "I felt happy to ask questions, and she is still my favourite teacher."
+        ),
+        sampleZh=(
+            "有的。"
+            "她很有耐心，我没听懂时会再讲一遍。"
+            "中学时每周都上她的课。"
+            "我愿意提问，到现在她仍是我最喜欢的老师。"
+        ),
+    )
+    _p(
+        "Do you have a favorite teacher?",
+        "study_library_classes",
+        logic="先答有，点出带阅读的大学老师，补每周写论文前去图书馆与能专注的感受。",
+        kitHint="喜欢的是安排图书馆阅读的老师。",
+        words={
+            "正面回答": ["Yes", "My library teacher", "One university teacher"],
+            "原因或时间": ["clear reading tasks", "flip through books", "after class"],
+            "频次": ["most weeks before essays"],
+            "感受": ["helps me focus", "I like her classes", "still useful"],
+        },
+        sample=(
+            "Yes, my library teacher at university. "
+            "She gave us clear reading tasks and time to flip through books after class. "
+            "I did that most weeks before essays. "
+            "I like her because those classes still help me focus."
+        ),
+        sampleZh=(
+            "有，大学里带我们去图书馆的那位老师。"
+            "她布置清楚的阅读任务，课后留时间翻书。"
+            "写论文前大多数星期我都会这样。"
+            "我喜欢她，因为这些课到现在还能帮我集中注意力。"
+        ),
+    )
+    _p(
+        "Do you like your primary school teachers more than your high school teachers?",
+        "patient_teacher_help",
+        logic="先答不是更喜欢小学老师，再对比高中耐心讲难题，补考前频率与觉得更有用。",
+        kitHint="对比两段老师；高中那位以耐心讲解取胜。",
+        words={
+            "正面回答": ["Not really", "High school more", "Not primary more"],
+            "原因或时间": ["patient after class", "hard topics", "secondary school"],
+            "频次": ["a lot before exams"],
+            "感受": ["more useful", "primary teachers were kind", "I liked high school help"],
+        },
+        sample=(
+            "Not really. I liked my high school teachers more. "
+            "One of them was very patient and stayed after class to explain hard topics, which happened a lot before exams. "
+            "Primary teachers were kind, but that high school help felt more useful to me."
+        ),
+        sampleZh=(
+            "不算。我更喜欢高中老师。"
+            "有一位很有耐心，课后讲难题，考前经常这样。"
+            "小学老师也很和气，但高中那种帮助对我更有用。"
+        ),
+    )
+    _p(
+        "Do you like your primary school teachers more than your high school teachers?",
+        "polite_thank_you",
+        logic="先答有一点更喜欢小学老师，再举他们教说谢谢，补每天使用与高中更严的对比感受。",
+        kitHint="礼貌习惯来自小学老师，用来解释为什么更喜欢他们。",
+        words={
+            "正面回答": ["Yes, a little", "Primary teachers more", "Warmer memory"],
+            "原因或时间": ["taught us thank you", "hold the door", "small habits"],
+            "频次": ["every day at primary school"],
+            "感受": ["warmer", "high school was stricter", "still like them"],
+        },
+        sample=(
+            "Yes, a little. I like my primary teachers more because they taught me to say thank you and hold the door. "
+            "I used those small habits every day at primary school. "
+            "High school teachers were stricter, so primary school still feels warmer to me."
+        ),
+        sampleZh=(
+            "有一点。我更喜欢小学老师，因为他们教我说谢谢、帮人拉门。"
+            "小学时我每天都用这些小习惯。"
+            "高中老师更严，所以小学那段还是觉得更暖。"
+        ),
+    )

@@ -435,3 +435,253 @@ def register(_p):
             "更愿意动了，只是高峰时段人会挤一点。"
         ),
     )
+
+    # --- Are there any parks you want to go to in the future? (shishi) ---
+    _p(
+        "Are there any parks you want to go to in the future?",
+        "nearby_park_walk",
+        logic="先答有，点明想去更大的湖边公园，再补周末计划和新鲜空气的感受。",
+        kitHint="附近公园太小，未来想去更远一点的大公园散步。",
+        words={
+            "正面回答": ["Yes, there is one", "A bigger park with a lake", "Not only the small one"],
+            "来源或举例": ["near my dorm the park is small", "a lake and a longer path"],
+            "频次": ["on a free weekend this term", "when classes are light"],
+            "感受": ["fresh air", "a longer walk would feel nice"],
+        },
+        sample=(
+            "Yes, there is one. I want to visit a bigger park with a lake, not only the small one near my dorm. "
+            "I hope to go there on a free weekend this term. "
+            "I do not need a special plan, just a quiet afternoon. "
+            "I think the fresh air and a longer walk would feel really nice."
+        ),
+        sampleZh=(
+            "有。我想去一个有湖的大公园，不只是宿舍附近那个小的。"
+            "这学期有空的周末想去一次。"
+            "不用特别安排，安静的一下午就行。"
+            "觉得新鲜空气和走远一点会很舒服。"
+        ),
+    )
+    _p(
+        "Are there any parks you want to go to in the future?",
+        "yellow_bike_gift",
+        logic="先答想去能骑车的公园，用黄色自行车说明，再补周末一小时和自由的感受。",
+        kitHint="黄自行车适合有长骑行道的公园，不写成只散步。",
+        words={
+            "正面回答": ["Yes", "A park with a long quiet path", "Somewhere I can cycle"],
+            "来源或举例": ["my yellow bike", "a path that is not too busy"],
+            "频次": ["about an hour on a weekend", "when I am not busy with classes"],
+            "感受": ["happy", "a bit more free"],
+        },
+        sample=(
+            "Yes. I want to go to a park with a long, quiet path so I can ride my yellow bike there. "
+            "My mum bought me that bike, and it is still the one I use. "
+            "I plan to spend about an hour on a weekend when classes are light. "
+            "I would feel happy and a bit more free than on my usual short ride."
+        ),
+        sampleZh=(
+            "有。我想去一条又长又安静的公园路，好骑我那辆黄色自行车。"
+            "那是妈妈买的，我现在还在用。"
+            "课少的周末打算骑大约一小时。"
+            "会比平时短短骑一圈更开心，也更自由。"
+        ),
+    )
+
+    # --- Do you still like going to parks now? (xihao) ---
+    _p(
+        "Do you still like going to parks now?",
+        "nearby_park_walk",
+        logic="先答现在仍喜欢，原因是宿舍步行十分钟就能到，再补晚上频率和放松感受。",
+        kitHint="附近公园散步是现在仍去的直接理由。",
+        words={
+            "正面回答": ["Yes, I still do", "I have not grown out of it"],
+            "原因或时间": ["ten-minute walk from my dorm", "easy fresh air after study"],
+            "频次": ["most evenings", "after I finish studying"],
+            "感受": ["helps me unwind", "I feel less tired"],
+        },
+        sample=(
+            "Yes, I still do. The park is about a ten-minute walk from my dorm, so it is easy to get some fresh air. "
+            "I go most evenings after I finish studying. "
+            "I do not stay long, just a slow walk. "
+            "It helps me unwind, and I feel less tired."
+        ),
+        sampleZh=(
+            "现在还喜欢。公园离宿舍大概走十分钟，透气很方便。"
+            "大多数晚上学习完都会去。"
+            "待不久，慢慢走一走就行。"
+            "能放松，人也没那么累。"
+        ),
+    )
+    _p(
+        "Do you still like going to parks now?",
+        "yellow_bike_gift",
+        logic="先答仍喜欢，原因是还能骑黄色自行车进公园，再补周末一小时和离开书桌的感受。",
+        kitHint="现在去公园的方式和童年那辆车连上，仍先答喜不喜欢。",
+        words={
+            "正面回答": ["Yes, I do", "More when I can cycle"],
+            "原因或时间": ["I still use my yellow bike", "better than sitting at my desk"],
+            "频次": ["at weekends", "for about an hour"],
+            "感受": ["relaxed", "a good break"],
+        },
+        sample=(
+            "Yes, I do. I like parks more when I can cycle, and I still use the yellow bike my mum gave me. "
+            "I ride there at weekends for about an hour. "
+            "It is a simple loop, not a long trip. "
+            "I feel relaxed, and it is a good break from my desk."
+        ),
+        sampleZh=(
+            "还喜欢。能骑车的时候更喜欢，妈妈送的黄色自行车我还在用。"
+            "周末会去公园骑大约一小时。"
+            "就是简单绕一圈，不是长途。"
+            "很放松，也能离开书桌歇一歇。"
+        ),
+    )
+
+    # --- Would you like to see more parks in your city? (xihao) ---
+    _p(
+        "Would you like to see more parks in your city?",
+        "nearby_park_walk",
+        logic="先答希望更多，原因是周日附近公园太挤，再讲工作日晚上也能去，最后说不腻同一条路。",
+        kitHint="现有公园拥挤，所以希望城里多几个能散步的地方。",
+        words={
+            "正面回答": ["Yes, I would", "One park is not enough"],
+            "原因或时间": ["crowded on Sundays", "hard to find a bench"],
+            "频次": ["weekday evenings as well", "not only weekends"],
+            "感受": ["happier", "less tired of the same path"],
+        },
+        sample=(
+            "Yes, I would. The park near me is crowded on Sundays, so a walk is not always easy. "
+            "If the city had more parks, I could go on weekday evenings without waiting for a bench. "
+            "I would use them a few times a week, not only at the weekend. "
+            "I would feel happier and less tired of the same path."
+        ),
+        sampleZh=(
+            "希望有更多。我家附近的公园周日很挤，散步不太顺。"
+            "城里再多几个，工作日晚上也不用等长椅。"
+            "一周会去几次，不只周末。"
+            "心情会更好，也不会腻同一条路。"
+        ),
+    )
+    _p(
+        "Would you like to see more parks in your city?",
+        "yellow_bike_gift",
+        logic="先答希望更多，原因是骑车需要更安全的路，再讲周末会多去，最后说城市更绿。",
+        kitHint="黄自行车需要不被行人挤满的公园路，所以支持多建公园。",
+        words={
+            "正面回答": ["Yes, I really would", "More places to ride"],
+            "原因或时间": ["one small path is too busy", "safer for a bike"],
+            "频次": ["more often at weekends", "about an hour each time"],
+            "感受": ["the city would feel greener", "I would go out more"],
+        },
+        sample=(
+            "Yes, I really would. One small park is not enough when I want to ride my bike without busy paths. "
+            "More parks would give me a safer place to cycle. "
+            "I would go more often at weekends, for about an hour. "
+            "The city would feel greener, and I would go out more."
+        ),
+        sampleZh=(
+            "非常希望。想骑车又不想挤在一条小路上，一个小公园不够。"
+            "多几个公园，骑车会更安全。"
+            "周末会更常去，每次大约一小时。"
+            "城市会更绿，我也会更愿意出门。"
+        ),
+    )
+
+    # --- Would you prefer to play in a personal garden or public garden? (duibi) ---
+    _p(
+        "Would you prefer to play in a personal garden or public garden?",
+        "nearby_park_walk",
+        logic="先选公共公园，再说它免费能散步见人，对比没有私人花园，最后说随时能去更开心。",
+        kitHint="附近公园就是公共花园，直接对比私人小院。",
+        words={
+            "正面回答": ["I prefer a public park", "A public garden suits me"],
+            "选项1的特点与作用": ["free to walk and sit", "I can see other people", "open most of the day"],
+            "选项2的特点与作用": ["a personal garden is quieter", "I do not have one at home"],
+            "个人感受": ["I feel better in a public park", "I can go whenever I want"],
+        },
+        sample=(
+            "I prefer a public park. It is free, and I can walk, sit, and see other people there. "
+            "A personal garden would be quieter, but I do not have one at home. "
+            "The public one near my dorm is enough for a short break. "
+            "Personally I feel better there because I can go whenever I want."
+        ),
+        sampleZh=(
+            "我更喜欢公共公园。免费，能走走、坐坐，也能看到别人。"
+            "私人花园更安静，但我家没有。"
+            "宿舍附近那个公共的，歇一会儿就够了。"
+            "我更舒服，因为想去就能去。"
+        ),
+    )
+    _p(
+        "Would you prefer to play in a personal garden or public garden?",
+        "parents_tidy_home",
+        logic="先选家里的小花园，用妈妈把院子收拾干净说明原因，再对比公共公园人多吵，最后说自己更平静。",
+        kitHint="父母把家里收拾整齐，小院才适合坐；整洁只是花园的条件，不能答成打扫题。",
+        words={
+            "正面回答": ["I prefer a small personal garden", "Home feels better"],
+            "选项1的特点与作用": ["my mum keeps the yard clean", "I can sit after dinner", "no crowd"],
+            "选项2的特点与作用": ["a public park is better for a long walk", "it is often noisy"],
+            "个人感受": ["I feel calmer at home", "a tidy garden is enough"],
+        },
+        sample=(
+            "I prefer a small personal garden. At home my mum keeps our little yard clean, so I can sit there after dinner. "
+            "There is no crowd, and I do not have to walk far. "
+            "A public park is better for a long walk, but it is often noisy. "
+            "I feel calmer in that small garden at home."
+        ),
+        sampleZh=(
+            "我更喜欢家里的小花园。妈妈把小院收拾得很干净，晚饭后可以坐坐。"
+            "没有人群，也不用走远。"
+            "公共公园适合走远一点，但常常很吵。"
+            "在家的小花园里我更平静。"
+        ),
+    )
+
+    # --- How are the parks today different from those you visited as a kid? (duibi) ---
+    _p(
+        "How are the parks today different from those you visited as a kid?",
+        "nearby_park_walk",
+        logic="先说现在更干净、开得更晚，再对比小时候天黑就离开，最后说晚上能散步但人更多。",
+        kitHint="用现在宿舍旁公园的夜灯，对比童年那个更小的公园。",
+        words={
+            "正面回答": ["Cleaner and open later", "Better for an evening walk"],
+            "选项1的特点与作用": ["lights near my dorm", "I can walk after study", "more benches"],
+            "选项2的特点与作用": ["smaller when I was a kid", "we left before dark"],
+            "个人感受": ["I like evening walks now", "more crowded than before"],
+        },
+        sample=(
+            "Parks today are cleaner and stay open later. The one near my dorm has lights, so I can walk after study. "
+            "When I was a kid, the park near home was smaller and we left before dark. "
+            "Now I can go in the evening, which I could not do then. "
+            "I like that, though it is more crowded."
+        ),
+        sampleZh=(
+            "现在的公园更干净，也开得更晚。宿舍附近那个有灯，学习完还能走。"
+            "小时候家附近的公园更小，天黑我们就离开了。"
+            "现在晚上能去，以前不行。"
+            "我喜欢这一点，只是人比以前多。"
+        ),
+    )
+    _p(
+        "How are the parks today different from those you visited as a kid?",
+        "yellow_bike_gift",
+        logic="先说现在更适合骑车，再对比小时候路差、要不停让人，最后说骑得更开心但仍会慢下来。",
+        kitHint="黄自行车把变化落到骑行路，不写成设施清单。",
+        words={
+            "正面回答": ["Easier for bikes today", "Clearer paths"],
+            "选项1的特点与作用": ["a line for cycling", "less stopping", "I can ride longer"],
+            "选项2的特点与作用": ["rough paths as a kid", "I had to keep stopping for people"],
+            "个人感受": ["I enjoy the ride more", "I still go slowly near walkers"],
+        },
+        sample=(
+            "Parks today are easier for bikes. Some have a clearer path, so I do not have to stop all the time. "
+            "As a kid I rode my yellow bike on rough paths and kept waiting for people to pass. "
+            "A weekend ride is smoother now. "
+            "I enjoy it more, but I still go slowly near people on foot."
+        ),
+        sampleZh=(
+            "现在的公园更适合骑车。有的路分得更清楚，不用一直停。"
+            "小时候我骑黄色自行车，路面差，还得不停让人。"
+            "现在周末骑起来顺多了。"
+            "更享受，但靠近走路的人我还是会放慢。"
+        ),
+    )

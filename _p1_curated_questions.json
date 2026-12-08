@@ -1,0 +1,380 @@
+{
+  "Street Markets": {
+    "zh": "街头市场",
+    "tag": "新增",
+    "qs": [
+      "When was the last time you went to a street market?",
+      "Are there many street markets in China?",
+      "What do people usually buy at street markets?",
+      "Do you prefer shopping at a mall or at a street market?"
+    ]
+  },
+  "Opportunities": {
+    "zh": "机会",
+    "tag": "新增",
+    "qs": [
+      "Did you have any opportunities to take part in new activities as a child?",
+      "Do you often get new opportunities?",
+      "Do you like taking on new opportunities?",
+      "Should people try as many different things as they can?"
+    ]
+  },
+  "Name": {
+    "zh": "名字",
+    "tag": "新增",
+    "qs": [
+      "Is it easy for you to remember people's names?",
+      "How do you remember people's names?",
+      "How do you feel when people can't remember your name?",
+      "Do you often forget people's names?"
+    ]
+  },
+  "Rubbish and Recycling": {
+    "zh": "垃圾与回收",
+    "tag": "新增",
+    "qs": [
+      "Is waste sorting common in your country?",
+      "Did you recycle when you were a kid?",
+      "How do you recycle things like paper and plastic?",
+      "What do you do when you see rubbish on the street?"
+    ]
+  },
+  "Paper": {
+    "zh": "纸",
+    "tag": "新增",
+    "qs": [
+      "Have you made any crafts with paper?",
+      "Do you still write physical letters?",
+      "Do people still keep handwritten letters today?",
+      "Do you carry paper and pens with you when you go out?",
+      "What did you like to do with paper as a child?"
+    ]
+  },
+  "Advertisements": {
+    "zh": "广告",
+    "tag": "新增",
+    "qs": [
+      "Do you often see advertisements when you are on your phone or computer?",
+      "Is there an advertisement that made an impression on you when you were a child?",
+      "Do you see a lot of advertising on trains or other transport?",
+      "Have you ever bought something because of an advertisement?",
+      "Do you like advertisements?",
+      "What kind of advertising do you like?"
+    ]
+  },
+  "Tiredness": {
+    "zh": "疲惫",
+    "tag": "新增",
+    "qs": [
+      "Do you often feel tired?",
+      "When would you feel tired?",
+      "What do you do when you feel tired?",
+      "When you feel tired, do you still go out with your friends?"
+    ]
+  },
+  "Politeness": {
+    "zh": "礼貌",
+    "tag": "新增",
+    "qs": [
+      "How did you learn to be polite as a child?",
+      "What did you do to show your politeness as a child?",
+      "Do you think being polite is very important?",
+      "On what occasions should we be polite?"
+    ]
+  },
+  "Secondary school": {
+    "zh": "中学",
+    "tag": "新增",
+    "qs": [
+      "Do you remember your first day at secondary school?",
+      "Were there any subjects that you found difficult at secondary school?",
+      "Is there anything you miss about your secondary school?",
+      "What was your favourite subject at secondary school?"
+    ]
+  },
+  "Shoes": {
+    "zh": "鞋子",
+    "tag": "新增",
+    "qs": [
+      "Have you ever bought shoes online?",
+      "Do you like buying shoes? How often?",
+      "How much money do you usually spend on shoes?",
+      "Which do you prefer, fashionable shoes or comfortable shoes?"
+    ]
+  },
+  "Fruit and vegetables": {
+    "zh": "水果蔬菜",
+    "tag": "新增",
+    "qs": [
+      "Were there any kind of fruits and vegetables you disliked as a child?",
+      "Do people often grow vegetables by themselves?",
+      "Do you like eating vegetables?",
+      "Did you like eating vegetables when you were a child?",
+      "How often do you eat fruit and vegetables?",
+      "Where do you usually buy fruit and vegetables?"
+    ]
+  },
+  "Travelling": {
+    "zh": "旅行",
+    "tag": "新增",
+    "qs": [
+      "Do you prefer to sit by the window when travelling?",
+      "Did you have a long journey with your family as a child?",
+      "Do you often ride a bicycle?",
+      "What transport do you often use when travelling?"
+    ]
+  },
+  "Clothing": {
+    "zh": "衣服",
+    "tag": "沿用",
+    "qs": [
+      "Do you spend a lot of time choosing clothes?",
+      "Do you wear clothes of different styles on weekdays and weekends?",
+      "What kind of clothes do you like to wear?",
+      "Do you like wearing T-shirts?",
+      "What colour clothing do you like?",
+      "Do you prefer to wear comfortable and casual clothes or formal clothes?"
+    ]
+  },
+  "Singing": {
+    "zh": "唱歌",
+    "tag": "沿用",
+    "qs": [
+      "Did you learn to sing when you were at school?",
+      "Did you like singing when you were a child?",
+      "Do you like singing now?",
+      "Do you enjoy singing in the car?",
+      "Do you like listening to other people sing?"
+    ]
+  },
+  "Headphones": {
+    "zh": "耳机",
+    "tag": "沿用",
+    "qs": [
+      "Do you use headphones?",
+      "Are headphones popular in your country?",
+      "How often do you wear headphones?",
+      "Do you think headphones are useful?",
+      "In what situations should people not wear headphones?"
+    ]
+  },
+  "Jokes & Comedies": {
+    "zh": "笑话与喜剧",
+    "tag": "沿用",
+    "qs": [
+      "Are you good at telling jokes?",
+      "Have you ever watched a live show?",
+      "Are comedy shows popular in your country?",
+      "Do your friends like to tell jokes?",
+      "Do you like to watch comedies?"
+    ]
+  },
+  "Mirrors": {
+    "zh": "镜子",
+    "tag": "沿用",
+    "qs": [
+      "Have you ever bought mirrors?",
+      "Would you use mirrors to decorate your room?",
+      "Do you like looking at yourself in the mirror? How often?",
+      "Do you usually take a mirror with you?"
+    ]
+  },
+  "Science": {
+    "zh": "科学",
+    "tag": "沿用",
+    "qs": [
+      "When did you start to learn about science?",
+      "Which science subject is interesting to you?",
+      "What kinds of interesting things have you done with science?",
+      "Do Chinese people often visit science museums?",
+      "Do you like science?",
+      "Do you like watching science TV programs?"
+    ]
+  },
+  "Outer space and stars": {
+    "zh": "外太空与星星",
+    "tag": "沿用",
+    "qs": [
+      "Have you ever learnt about outer space and stars?",
+      "Do you want to know more about outer space?",
+      "Do you enjoy watching science-fiction films/movies set in space?",
+      "Would you like to go into outer space in the future?"
+    ]
+  },
+  "Public gardens and parks": {
+    "zh": "公园与公共花园",
+    "tag": "沿用",
+    "qs": [
+      "Are there any parks you want to go to in the future?",
+      "Did you like going to parks as a child?",
+      "Do you still like going to parks now?",
+      "Would you like to see more parks in your city?",
+      "Would you prefer to play in a personal garden or public garden?",
+      "How are the parks today different from those you visited as a kid?"
+    ]
+  },
+  "Feeling bored": {
+    "zh": "感到无聊",
+    "tag": "沿用",
+    "qs": [
+      "Do you often feel bored?",
+      "Did you ever find school boring when you were a child?",
+      "What sort of things do you find most boring now?",
+      "What do you do to stop yourself feeling bored?",
+      "What do you do when you feel bored?",
+      "Do you think childhood is boring or adulthood is boring?"
+    ]
+  },
+  "Shopping": {
+    "zh": "购物",
+    "tag": "沿用",
+    "qs": [
+      "Do you compare prices when you shop? Why?",
+      "Is it difficult for you to make choices when you shop?",
+      "Do you like shopping?",
+      "How often do you go shopping?",
+      "Do you think expensive products are always better than cheaper ones?",
+      "Do you prefer online shopping or in-store shopping?"
+    ]
+  },
+  "Watch": {
+    "zh": "手表",
+    "tag": "沿用",
+    "qs": [
+      "Do you wear a watch?",
+      "Have you ever got a watch as a gift?",
+      "Why do some people wear expensive watches?",
+      "Do you think it is important to wear a watch? Why?"
+    ]
+  },
+  "Websites": {
+    "zh": "网站",
+    "tag": "沿用",
+    "qs": [
+      "What kinds of websites do you often visit?",
+      "Are there any changes to the websites you often visit?",
+      "What kinds of websites are popular in your country?",
+      "What is your favourite website?",
+      "Would you like to have your own website?",
+      "Do you prefer getting information from websites or books?"
+    ]
+  },
+  "Tidiness": {
+    "zh": "整洁",
+    "tag": "沿用",
+    "qs": [
+      "Did you use to keep your room tidy as a child?",
+      "Are you a tidy person now?",
+      "How do you keep your work or study space tidy?",
+      "Do you like to keep things tidy?",
+      "Do you think that it is necessary to be tidy?",
+      "What do you think of those who don't care about tidiness?"
+    ]
+  },
+  "Music": {
+    "zh": "音乐",
+    "tag": "沿用",
+    "qs": [
+      "What kinds of music do you listen to?",
+      "Does happy music make you feel more excited?",
+      "Have you taken any music classes?",
+      "Do you listen to music while doing other things?",
+      "Do you like music?",
+      "Do you prefer sad or happy music?"
+    ]
+  },
+  "Social media": {
+    "zh": "社交媒体",
+    "tag": "沿用",
+    "qs": [
+      "Have you ever posted anything on social media?",
+      "When did you start using social media?",
+      "Do your friends use social media?",
+      "What do people often do on social media?",
+      "Do you think you spend too much time on social media?"
+    ]
+  },
+  "Teachers": {
+    "zh": "老师",
+    "tag": "沿用",
+    "qs": [
+      "Do you want to be a teacher in the future?",
+      "Do you have a teacher from your past that you still remember?",
+      "Are you still in touch with your primary school teachers?",
+      "Do you have a favorite teacher?",
+      "In what way has your favourite teacher helped you?",
+      "Do you like your primary school teachers more than your high school teachers?"
+    ]
+  },
+  "The city you live in": {
+    "zh": "你住的城市",
+    "tag": "万年",
+    "qs": [
+      "What city do you live in?",
+      "How long have you lived in this city?",
+      "Are there big changes in this city?",
+      "Is this city your permanent residence?",
+      "Are there people of different ages living in this city?",
+      "Do you like this city? Why?"
+    ]
+  },
+  "Home & Accommodation": {
+    "zh": "住宿",
+    "tag": "万年",
+    "qs": [
+      "Do you live in a house or an apartment?",
+      "Do you live with anyone else? Why/Why not?",
+      "Do you like the place you currently live in? Why/Why not?",
+      "What do you usually do in your flat?",
+      "What do you think makes a place comfortable to live in?",
+      "Do you prefer living in a house or an apartment?"
+    ]
+  },
+  "Hometown": {
+    "zh": "家乡",
+    "tag": "万年",
+    "qs": [
+      "Where is your hometown?",
+      "What kind of place is it?",
+      "How long have you lived there?",
+      "Do you like it?",
+      "Did you like living there?",
+      "Do you think you will continue living there for a long time?"
+    ]
+  },
+  "The area you live in": {
+    "zh": "你住的区域",
+    "tag": "万年",
+    "qs": [
+      "Where are you living at the moment?",
+      "What kind of area is it?",
+      "How long have you lived there?",
+      "What do you like about living there?",
+      "Would you like to change anything about your area? Why/Why not?",
+      "Would you like to continue living there in the future? Why/Why not?"
+    ]
+  },
+  "Work or studies": {
+    "zh": "工作/学习",
+    "tag": "万年",
+    "qs": [
+      "Do you work or are you a student?",
+      "What subjects are you studying?",
+      "What do you like about your course?",
+      "What changes would you like to see at your school?",
+      "Do you think you will miss being a student once you finish your studies? Why/why not?",
+      "Do you prefer to study in the mornings or in the afternoons?"
+    ]
+  },
+  "Cars": {
+    "zh": "汽车",
+    "tag": "沿用",
+    "qs": [
+      "Did you enjoy traveling by car when you were a kid?",
+      "What types of cars do you like?",
+      "What do you usually do when there is a traffic jam?",
+      "Do you think car colours are important?",
+      "Do you prefer to be a driver or a passenger?"
+    ]
+  }
+}
