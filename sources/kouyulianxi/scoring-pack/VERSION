@@ -1,9 +1,9 @@
-version=1.2
-date=2026-12-01
+version=1.3
+date=2026-12-07
 timezone=Asia/Shanghai
-calibration_samples=8
-examiner_set=same_examiner
+calibration_samples=9
+examiner_set=written_author_unspecified_this_sample; prior_samples_Kevin_Munns_reports; audio_ASR_Phoebe_this_sample_not_used_as_written_author
 bias_status=not_settled_one_direction
 evolution=grok_bot_only
 website_uses=frozen_export
-notes=Evolution (independent scoring, examiner alignment, bias-header updates, version bumps) happens only in Grok Bot. The website uses a frozen exported copy of website/. This pack is still a rule pack, not a running web app. Official band-descriptor wording is not rewritten. After 8 samples there is still no settled one-direction systematic bias, and no automatic plus/minus is applied.
+notes=Evolution (independent scoring, examiner alignment, bias-header updates, version bumps) happens only in Grok Bot. The website uses a frozen exported copy of website/. This pack is still a rule pack, not a running web app. Official band-descriptor wording is not rewritten. After 9 samples there is still no settled one-direction systematic bias, and no automatic plus/minus is applied. Sample 9 written report has no examiner/author name; do not assume it is the same named author as prior Kevin Munns reports without written evidence.

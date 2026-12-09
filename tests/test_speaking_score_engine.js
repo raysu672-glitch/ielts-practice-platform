@@ -1,5 +1,5 @@
 /**
- * 打分包 v1.2 引擎：进位、整档、无原音时 PR/overall 为空
+ * 打分包 v1.3 引擎：进位、整档、无原音时 PR/overall 为空
  */
 const assert = require('assert');
 const path = require('path');
@@ -31,8 +31,8 @@ const withAudio = engine.normalizeReport(
   },
   { listeningConditions: 'degraded_audio', material: '完整模考' }
 );
-assert.strictEqual(withAudio.pack_version, '1.2');
-assert.strictEqual(withAudio.calibration_sample_count, 8);
+assert.strictEqual(withAudio.pack_version, '1.3');
+assert.strictEqual(withAudio.calibration_sample_count, 9);
 assert.strictEqual(withAudio.score_kind, 'mock_independent');
 assert.strictEqual(withAudio.scores.FC, 6);
 assert.strictEqual(withAudio.scores.PR, 6);
@@ -92,8 +92,8 @@ const teacherReport = engine.normalizeReport(
   }
 );
 
-assert.strictEqual(teacherReport.pack_version, '1.2');
-assert.strictEqual(teacherReport.calibration_sample_count, 8);
+assert.strictEqual(teacherReport.pack_version, '1.3');
+assert.strictEqual(teacherReport.calibration_sample_count, 9);
 assert.strictEqual(teacherReport.score_kind, 'mock_independent');
 assert.strictEqual(teacherReport.teacher_review.required, true);
 assert.strictEqual(teacherReport.scores.FC, 5);
@@ -129,7 +129,7 @@ assert.ok(noAudioCopy.comments.PR.why_this_band.includes('无可靠原音条件�
 const html = engine.renderReportHTML(teacherReport);
 assert.ok(html.includes('暂缺（待发音复核）'));
 assert.ok(html.includes('模考独立评分'));
-assert.ok(html.includes('打分包 v1.2'));
+assert.ok(html.includes('打分包 v1.3'));
 assert.ok(!html.includes('依据：</strong>—'), '有分数的依据不能渲染成破折号');
 assert.ok(html.includes('已上传原音'));
 
@@ -308,8 +308,8 @@ const heardReport = engine.normalizeReport(
     material: '仅 Part 2 练习作答'
   }
 );
-assert.strictEqual(heardReport.pack_version, '1.2');
-assert.strictEqual(heardReport.calibration_sample_count, 8);
+assert.strictEqual(heardReport.pack_version, '1.3');
+assert.strictEqual(heardReport.calibration_sample_count, 9);
 assert.strictEqual(heardReport.score_kind, 'mock_independent');
 assert.strictEqual(heardReport.teacher_review.required, true);
 assert.strictEqual(heardReport.meta.listening_conditions, 'complete_audio');
@@ -409,6 +409,13 @@ const user = engine.buildUserPrompt({
 assert.ok(user.includes('禁止口号化'));
 assert.ok(user.includes('LR 评语禁止'));
 assert.ok(user.includes('ASR 误识别'));
+assert.ok(user.includes('3/4/5'), '短答必须先核 3/4/5，避免随便两句抬到 6');
+
+const sys = engine.getSystemPrompt();
+assert.ok(sys.includes('随便说两句') || sys.includes('回答很短'));
+assert.ok(sys.includes('Band 3/4/5') || sys.includes('3/4/5'));
+assert.strictEqual(engine.PACK.version, '1.3');
+assert.strictEqual(engine.PACK.calibrationSampleCount, 9);
 
 const cross = engine.normalizeReport(
   {
