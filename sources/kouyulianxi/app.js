@@ -1133,10 +1133,12 @@ class P1Practice {
     getPrebuiltAudioUrl(cat, q) {
         if (!cat || !q) return '';
         const manifest = (typeof P1_AUDIO_MANIFEST !== 'undefined' && P1_AUDIO_MANIFEST) || {};
-        const idKey = `${cat.id}:${q.id}`;
-        const text = String(q.q || q.title || '').toLowerCase();
+        // 只按题面 textKey 取音频；题库重排后 id 路径会错配，不能回退到 id/文件名
+        const text = String(q.q || q.title || '').toLowerCase()
+            .replace(/[\u2018\u2019\u201A\uFF07]/g, "'");
         const textKey = 'q:' + text.replace(/[^a-z0-9]+/g, '');
-        const rel = manifest[textKey] || manifest[idKey] || `audio/${cat.id}/${q.id}.mp3`;
+        const rel = manifest[textKey];
+        if (!rel) return '';
         // 相对当前模块页面路径，兼容主站 iframe
         try {
             return new URL(rel, window.location.href).href;
@@ -2122,7 +2124,7 @@ class P1Practice {
     }
 
     applyStrongPerformanceUplift(scores, transcript, examSignals, metrics, detailed, reasons) {
-        // 打分包 v1.2：禁止自动加减分 / 抬分；保留函数以免旧调用报错
+        // 打分包 v1.3：禁止自动加减分 / 抬分；保留函数以免旧调用报错
         return scores || {};
     }
 
@@ -2852,6 +2854,8 @@ class P1Practice {
         const short_turn = wordCount > 0 && wordCount < 16;
 
         // 预检只列证据线索，禁止写成「必须给某档 / 封顶某分」（打分包禁止自动加减分）
+        // 对齐 v1.3 第 9 组：低档（3/4/5）把「还能说完/大体听得懂」估成 5–6 的过宽风险
+        const simple_heavy = !!(grammar_structure.svo_and_dominant || grammar_structure.simple_split);
         let scoring_hint = '按官方四项描述独立对档；预检线索不能直接当加减分命令；禁止串项与口号化空话';
         if (topic_relevance.level === 'off_topic') {
             scoring_hint = '答非所问/严重跑题：重点核对 FC 话题展开与 LR 是否抓住题干核心词；勿因英语听起来流利就抬档';
@@ -2860,11 +2864,13 @@ class P1Practice {
         } else if (topic_relevance.level === 'partial') {
             scoring_hint = '仅部分扣题：核对展开是否覆盖题干核心；不足处写入 FC/LR 证据';
         } else if (very_short_turn) {
-            scoring_hint = '回答过短：FC「持续说下去/长轮」与 LR/GRA 证据都可能不足，请对照官方描述核对，勿凭感觉封顶';
+            scoring_hint = '回答过短（约十余词内）：先核 Band 3/4/5；FC「持续说下去」与 LR/GRA 证据都可能不足，禁止因大体听得懂就默认给到 6';
+        } else if (short_turn && simple_heavy) {
+            scoring_hint = '展开偏短且几乎只有简单主谓句：给 FC/GRA 6 前先核 3/4/5；不要用「还算流利/没有复杂错误」抬到 6';
         } else if (short_turn) {
-            scoring_hint = '展开偏短：核对 FC 是否已完全符合候选档；证据不足时不要用复杂句亮点去抬别项';
+            scoring_hint = '展开偏短：核对 FC 是否已完全符合候选档；证据不足时落到更低档，不要用偶发复杂句亮点抬别项';
         } else if (grammar_structure.svo_and_dominant || grammar_structure.fake_relative_count >= 2) {
-            scoring_hint = '检测到 SVO+and 堆砌或多次假关系从句：写入 GRA 取证（结构变化/灵活性），不要写进 LR';
+            scoring_hint = '检测到 SVO+and 堆砌或多次假关系从句：写入 GRA 取证（结构变化/灵活性），不要写进 LR；给 GRA 6 前先确认全场确有结构变化';
         } else if (grammar_structure.fake_relative_count >= 1 || grammar_structure.simple_split) {
             scoring_hint = '疑似假关系从句或回避真定语从句：作为 GRA 证据核对；改进方向可提第二条件句/情态/真关系从句';
         } else if (question_echo && chinglish.length >= 2) {
@@ -2921,8 +2927,11 @@ class P1Practice {
             q.title && q.q && q.title !== q.q ? `话题：${q.title}` : '',
             cueBlock ? `Cue points:\n${cueBlock}` : ''
         ].filter(Boolean).join('\n');
+        const gs = examSignals.grammar_structure || {};
         const localSignals = [
             `切题预检: ${tr.level || 'on_topic'}（${tr.reason || '—'}）`,
+            `词数预检: ${m.total_words != null ? m.total_words : '—'}（very_short=${examSignals.very_short_turn ? '是' : '否'}；short=${examSignals.short_turn ? '是' : '否'}）`,
+            `结构预检: SVO+and主导=${gs.svo_and_dominant ? '是' : '否'}；简单切开=${gs.simple_split ? '是' : '否'}；假关系从句约 ${gs.fake_relative_count || 0} 处`,
             `开场复述题目: ${examSignals.question_echo ? '是' : '否'}`,
             examSignals.echo_excerpt ? `复述片段: ${examSignals.echo_excerpt}` : '',
             `模板/背稿感: ${examSignals.formulaic ? '偏强' : '不明显'}`,
@@ -3088,7 +3097,7 @@ class P1Practice {
             transcript: this.transcript || ''
         };
         if (!engine) {
-            throw new Error('缺少 SpeakingScoreEngine（打分包 v1.2）');
+            throw new Error('缺少 SpeakingScoreEngine（打分包 v1.3）');
         }
         const report = engine.parseAiResponse(aiResponse, ctx);
         const tipSample = this.buildSampleFromTips(
