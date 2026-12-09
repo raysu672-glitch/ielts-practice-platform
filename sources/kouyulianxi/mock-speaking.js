@@ -624,7 +624,7 @@ utter.lang = 'en-GB';
         });
     }
 
-    /* 整场转写 + 打分包 v1.2 一次出报告（按全场平均，不逐题凑分） */
+    /* 整场转写 + 打分包 v1.3 一次出报告（按全场平均，不逐题凑分） */
     async transcribeAndScore() {
         if (!this.fullAudioBlob) return;
         const engine = window.SpeakingScoreEngine;
@@ -857,7 +857,7 @@ utter.lang = 'en-GB';
                 <thead><tr><th>Part</th><th>题目</th><th>时长</th></tr></thead>
                 <tbody>${rows}</tbody>
             </table>
-            <p class="mock-note">规则包：打分包 v1.2（模考独立评分）。老师可下载录音复查。</p>
+            <p class="mock-note">规则包：打分包 v1.3（模考独立评分）。老师可下载录音复查。</p>
         `;
     }
 
