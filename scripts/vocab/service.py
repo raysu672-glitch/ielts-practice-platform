@@ -1711,7 +1711,21 @@ def screen_progress(conn) -> dict:
     total = conn.execute('SELECT COUNT(*) c FROM words WHERE is_head=1'
                          + _screen_book_cond(conn)).fetchone()['c']
     left = screen_left(conn)
+    book = _screen_book_cond(conn)
+    know_all = conn.execute(
+        'SELECT COUNT(*) c FROM words WHERE is_head=1 AND screened=1' + book
+    ).fetchone()['c']
+    no_all = conn.execute(
+        'SELECT COUNT(*) c FROM words WHERE is_head=1 AND screened IN (2,3)' + book
+    ).fetchone()['c']
+    no_learning = conn.execute(
+        'SELECT COUNT(*) c FROM words w JOIN cards c ON c.word_id=w.id '
+        'WHERE w.is_head=1 AND w.screened IN (2,3)' + _screen_book_cond(conn, 'w')
+    ).fetchone()['c']
     return {'total': total, 'screened': total - left, 'left': left,
+            'know_all': know_all,
+            'no_all': no_all,
+            'no_learning': no_learning,
             'know': screen_redoable(conn, 'know'),
             'redo_all': screen_redoable(conn, 'all'),
             'undoable': len(_screen_hist(conn)),

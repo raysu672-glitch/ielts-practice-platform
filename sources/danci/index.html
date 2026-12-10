@@ -1562,11 +1562,16 @@ async function scLoadPage(){
   }
   sc.words = r.words;
   sc.showGloss = false;
-  $('#scprog').textContent = '已筛 ' + ((r.progress && r.progress.screened) || 0)
-    + ' / ' + ((r.progress && r.progress.total) || 0)
+  const p = r.progress || {};
+  $('#scprog').textContent = '已筛 ' + (p.screened || 0)
+    + ' / ' + (p.total || 0)
+    + '（会 ' + (p.know_all || 0)
+    + ' · 不会 ' + (p.no_all || 0)
+    + (p.no_learning ? '，其中在学 ' + p.no_learning : '')
+    + '）'
     + ' · 本页 ' + sc.words.length + ' 词'
     + (scIsDesktop() ? '（双列）' : '')
-    + (sc.knowCount ? ' · 累计砍掉 ' + sc.knowCount : '');
+    + (sc.knowCount ? ' · 本轮砍掉 ' + sc.knowCount : '');
   scRender();
   $('#scsubmit').disabled = false;
 }
@@ -1679,7 +1684,10 @@ async function scNotice(progress, opts){
     body = '可以回去学习了。';
   }
   if (redoN > 0){
-    body += '<br><br>若刚勾错了，可重新筛已标词（已开始学的不会被动）。';
+    body += '<br><br>若刚勾错了，可重新筛已标词。'
+      + '<br><span style="color:#fbbf24">注意：已经开始背的词（有学习记录）不会被重筛打回，'
+      + (p.no_learning ? ('现在有 <b>' + p.no_learning + '</b> 个「不会」正在学。') : '')
+      + '</span>';
   }
   const n = $('#scnotice');
   n.innerHTML =
