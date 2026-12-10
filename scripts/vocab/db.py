@@ -216,10 +216,32 @@ def _ensure_phonics(conn: sqlite3.Connection) -> None:
         print(f'[phonics] 构建跳过（不影响背词主流程）: {e}')
 
 
+# 词表纠错（幂等）：源 JSON 已改，但已建库学生不会重导入，启动时补丁一次。
+_WORD_FIXES = (
+    # old_word, new_word, variants_json, gloss
+    ('mm', 'millimeter', '["mm"]', '毫米'),
+    ('t-shirtT', 't-shirt', '["T-shirt"]', 'T恤衫'),
+)
+
+
+def patch_word_typos(conn: sqlite3.Connection) -> int:
+    """修正已知错词（缩写当主词、中英粘连等）。返回改动条数。"""
+    n = 0
+    for old, new, variants, gloss in _WORD_FIXES:
+        cur = conn.execute(
+            'UPDATE words SET word=?, variants=?, gloss=? WHERE word=?',
+            (new, variants, gloss, old))
+        n += cur.rowcount or 0
+    if n:
+        conn.commit()
+    return n
+
+
 def ensure_ready(path=None) -> sqlite3.Connection:
     """建表 + 导入 + 拼读打标（幂等）。local_server 启动时调用。"""
     conn = init_db(path)
     import_words(conn)
+    patch_word_typos(conn)
     _ensure_phonics(conn)
     return conn
 

@@ -221,7 +221,8 @@ def _due_queue(conn, deadline: str, only_old: bool = False) -> int:
         params.append(today)
     params.extend([today, MAX_REVIEWS_PER_WORD_PER_DAY])
     return conn.execute(
-        'SELECT COUNT(*) c FROM cards c WHERE c.due <= ? AND c.lapses < ? '
+        'SELECT COUNT(*) c FROM cards c JOIN words w ON w.id = c.word_id '
+        'WHERE c.due <= ? AND c.lapses < ? AND ifnull(w.screened,0) != 1 '
         + old_sql +
         'AND (SELECT COUNT(*) FROM reviews r WHERE r.word_id = c.word_id AND r.ts >= ?) < ?',
         tuple(params)).fetchone()['c']
@@ -961,11 +962,15 @@ def counts(conn) -> dict:
 
 
 def _pick_due_card(conn, now: str, created_op: str, created_bound: str):
-    """取一张到期卡。created_op 为 '>='（今日学习步）或 '<'（旧词复习）。"""
+    """取一张到期卡。created_op 为 '>='（今日学习步）或 '<'（旧词复习）。
+
+    快筛标成「会」(screened=1) 的词已休眠，即使误留下 cards 也不再投复习。
+    """
     return conn.execute(
         'SELECT c.word_id, c.card, c.reps, c.lapses, w.word, w.variants, w.gloss, w.teacher_note, w.p, w.is_head, w.syll, w.book '
         'FROM cards c JOIN words w ON w.id = c.word_id '
-        'WHERE c.due <= ? AND c.lapses < ? AND c.created_at ' + created_op + ' ? AND ' +
+        'WHERE c.due <= ? AND c.lapses < ? AND ifnull(w.screened,0) != 1 '
+        'AND c.created_at ' + created_op + ' ? AND ' +
         _capped_word_ids_sql() +
         ' ORDER BY c.due ASC LIMIT 1',
         (now, SHELTER_THRESHOLD, created_bound, beijing_day_start_iso(),
@@ -1048,13 +1053,16 @@ def next_card(conn, force=False) -> dict:
     #    旧词复习额度用尽时，只盯今日新词的学习步；force 也不突破旧词日额度。
     if review_left > 0:
         r = conn.execute(
-            'SELECT c.word_id, c.due, c.card, c.created_at FROM cards c WHERE c.lapses < ? AND ' +
+            'SELECT c.word_id, c.due, c.card, c.created_at FROM cards c '
+            'JOIN words w ON w.id = c.word_id '
+            'WHERE c.lapses < ? AND ifnull(w.screened,0) != 1 AND ' +
             _capped_word_ids_sql() + ' ORDER BY c.due ASC LIMIT 1',
             (SHELTER_THRESHOLD, today, MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
     else:
         r = conn.execute(
             'SELECT c.word_id, c.due, c.card, c.created_at FROM cards c '
-            'WHERE c.lapses < ? AND c.created_at >= ? AND ' +
+            'JOIN words w ON w.id = c.word_id '
+            'WHERE c.lapses < ? AND ifnull(w.screened,0) != 1 AND c.created_at >= ? AND ' +
             _capped_word_ids_sql() + ' ORDER BY c.due ASC LIMIT 1',
             (SHELTER_THRESHOLD, today, today, MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
     if r is not None:
@@ -1065,13 +1073,14 @@ def next_card(conn, force=False) -> dict:
             rr = conn.execute(
                 'SELECT c.word_id, c.card, c.reps, c.lapses, w.word, w.variants, w.gloss, w.teacher_note, w.p, w.is_head, w.syll, w.book '
                 'FROM cards c JOIN words w ON w.id = c.word_id '
-                'WHERE c.word_id = ?', (r['word_id'],)).fetchone()
-            return _payload(conn, 'review', rr, c)
-        if can_pull and wait <= 900:
+                'WHERE c.word_id = ? AND ifnull(w.screened,0) != 1', (r['word_id'],)).fetchone()
+            if rr is not None:
+                return _payload(conn, 'review', rr, c)
+        elif can_pull and wait <= 900:
             # 学习步内短等待（≤15 分钟）优先于探针，别打断当天复查循环
             return {'mode': 'wait', 'wait_seconds': int(wait) + 1,
                     'next_due': r['due'], 'counts': c}
-        if can_pull:
+        elif can_pull:
             # 下一张还远：插延时探针（方案 A4），答对不改间隔
             pr = _pick_probe_card(conn)
             if pr is not None:
@@ -1427,6 +1436,7 @@ def _settle(conn) -> None:
 # ---- 快筛（模块 1）：词频序表单批量二态（认识/不认识）----
 # 每页 20 词；本页认识比例 < 50% 结束；未筛词可冻结不进新词池。
 SCREEN_PAGE_SIZE = 20
+SCREEN_PAGE_SIZE_MAX = 40  # 电脑端两列可一次筛两页量；手机仍用 20
 SCREEN_STOP_RATIO = 0.5
 # 方案 C4：首次标「认识」→ 7~14 天全量抽查；通过后再进 30~60 天长休眠
 SCREEN_FIRST_MIN_DAYS = 7
@@ -1474,8 +1484,8 @@ def _mark_no(conn, word_id: int) -> None:
 
 
 def screen_page(conn, limit: int = None) -> dict:
-    """取下一页待筛词（词频升序，默认 20）。进入快筛即冻结未筛词。"""
-    n = as_int(limit, SCREEN_PAGE_SIZE, 1, SCREEN_PAGE_SIZE) or SCREEN_PAGE_SIZE
+    """取下一页待筛词（词频升序，默认 20；电脑可到 40）。进入快筛即冻结未筛词。"""
+    n = as_int(limit, SCREEN_PAGE_SIZE, 1, SCREEN_PAGE_SIZE_MAX) or SCREEN_PAGE_SIZE
     _set_screen_freeze(conn, True)
     _meta_set(conn, 'screened_done', 1)
     # 主动取页 = 继续筛：清早停，避免上一轮 <50% 后卡死
@@ -1503,7 +1513,7 @@ def screen_page(conn, limit: int = None) -> dict:
         })
     return {
         'mode': 'page',
-        'page_size': SCREEN_PAGE_SIZE,
+        'page_size': n,
         'words': words,
         'progress': screen_progress(conn),
     }
@@ -2152,9 +2162,9 @@ class Handler(BaseHTTPRequestHandler):
                 ex = as_int(q.get('exclude', [None])[0], None, 1, SQLITE_MAX_INT)
                 return self._json(speed_next(_CONN, exclude_id=ex))
         if u.path == '/api/screen/page':
-            # 快筛表单：取下一页（默认 20 词，词频序）
+            # 快筛表单：取下一页（默认 20；电脑端可传 40）
             with _LOCK:
-                lim = as_int(q.get('limit', [None])[0], SCREEN_PAGE_SIZE, 1, SCREEN_PAGE_SIZE)
+                lim = as_int(q.get('limit', [None])[0], SCREEN_PAGE_SIZE, 1, SCREEN_PAGE_SIZE_MAX)
                 return self._json(screen_page(_CONN, lim))
         if u.path == '/api/screen/next':
             # 兼容旧单卡客户端

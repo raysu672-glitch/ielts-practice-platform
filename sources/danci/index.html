@@ -202,6 +202,13 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-ite
 #sctag{font-size:12px; color:var(--dim); margin-bottom:4px; text-align:center;}
 #scprog{font-size:12px; color:var(--dim); margin-bottom:10px; text-align:center;}
 #scform{width:100%; max-width:560px; margin:0 auto; display:flex; flex-direction:column; gap:6px;}
+#scform.sc-cols2{
+  max-width:960px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px 14px;
+  align-items:stretch;
+}
 .scrow{
   display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px; align-items:center;
   background:transparent; border:none; padding:0; min-height:52px;
@@ -229,15 +236,31 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-ite
 .scen{font-size:18px; font-weight:700; letter-spacing:.3px; line-height:1.2;}
 .scphon{font-size:11px; color:var(--dim); margin-top:2px; line-height:1.2;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.scpair{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; line-height:1.25;}
-.scpair .scen{flex:0 0 auto;}
-.scgloss{font-size:14px; font-weight:600; color:#e2e8f0; line-height:1.3;}
+.scpair{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  width:100%; line-height:1.25;
+}
+.scpair .scen{flex:0 1 auto; min-width:0;}
+.scgloss{
+  flex:1 1 auto; min-width:0; max-width:58%;
+  font-size:14px; font-weight:600; color:#a5f3fc; line-height:1.3;
+  text-align:right;
+}
 #scactions{width:100%; max-width:560px; margin:14px auto 0; display:flex; flex-direction:column; gap:8px;}
+#screen.sc-wide #scactions{max-width:960px;}
 @media (max-width:520px){
   .scrow{grid-template-columns:24px minmax(0,1fr); gap:8px;}
   .scen{font-size:16px;}
-  .scgloss{font-size:13px;}
+  .scgloss{font-size:13px; max-width:52%;}
   .scface{padding:9px 12px;}
+}
+/* 窄屏强制单列（即使误加了 sc-cols2） */
+@media (max-width:899px){
+  #scform.sc-cols2{
+    max-width:560px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  #screen.sc-wide #scactions{max-width:560px;}
 }
 #scactions button{
   min-height:48px; border:none; border-radius:14px; font-size:15px; font-weight:700;
@@ -260,6 +283,46 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-ite
   border-radius:12px; font-size:15px; font-weight:700; font-family:inherit; cursor:pointer;}
 #scnotice button.pri{background:linear-gradient(135deg,#4c1d95,#7c3aed); color:#fff;}
 #scnotice button.sec{background:transparent; color:#94a3b8; border:1px solid #33415580; font-weight:400;}
+/* 提交本页：砍词结算动画（让快筛有即时回报） */
+#sccut{
+  position:fixed; inset:0; z-index:28;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(7,12,24,.72); backdrop-filter:blur(6px);
+  padding:24px; cursor:pointer;
+}
+#sccut.hidden{display:none;}
+#sccut .sccut-card{
+  position:relative; width:min(420px,92vw); text-align:center;
+  background:linear-gradient(165deg,#0f1b2e 0%,#132337 55%,#0c1524 100%);
+  border:1px solid #33415599; border-radius:22px; padding:28px 22px 22px;
+  box-shadow:0 18px 50px #00000088;
+  animation:sccutIn .38s cubic-bezier(.2,.8,.2,1) both;
+  overflow:hidden;
+}
+#sccut .sccut-slash{
+  position:absolute; left:-10%; top:42%; width:120%; height:3px;
+  background:linear-gradient(90deg, transparent, #34d399, #a7f3d0, transparent);
+  transform:rotate(-18deg) scaleX(0);
+  transform-origin:left center;
+  animation:sccutSlash .55s .12s cubic-bezier(.2,.9,.2,1) both;
+  box-shadow:0 0 18px #34d399aa;
+}
+#sccut .sccut-label{font-size:13px; color:#94a3b8; letter-spacing:.08em; margin-bottom:6px;}
+#sccut .sccut-num{
+  font-size:clamp(52px,14vw,72px); font-weight:900; color:#6ee7b7;
+  font-variant-numeric:tabular-nums; line-height:1;
+  animation:sccutPop .5s .18s cubic-bezier(.2,.9,.3,1.4) both;
+}
+#sccut .sccut-unit{font-size:18px; font-weight:700; color:#a7f3d0; margin-top:4px;}
+#sccut .sccut-sub{margin-top:14px; font-size:14px; color:#cbd5e1; line-height:1.55;}
+#sccut .sccut-sub b{color:#fde68a;}
+#sccut .sccut-hint{margin-top:16px; font-size:12px; color:#64748b;}
+@keyframes sccutIn{from{opacity:0; transform:translateY(16px) scale(.96)} to{opacity:1; transform:none}}
+@keyframes sccutSlash{from{transform:rotate(-18deg) scaleX(0)} to{transform:rotate(-18deg) scaleX(1)}}
+@keyframes sccutPop{from{opacity:0; transform:scale(.6)} to{opacity:1; transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){
+  #sccut .sccut-card,#sccut .sccut-slash,#sccut .sccut-num{animation:none;}
+}
 #sc-intro{
   position:fixed; inset:0; z-index:24; background:#0f172add; backdrop-filter:blur(4px);
   display:flex; align-items:center; justify-content:center; padding:24px;
@@ -357,8 +420,8 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-ite
 <div id="sc-intro" class="hidden">
   <div class="card">
     <h3>📝 你背过多少单词？</h3>
-    <p>按词频从易到难，每页 20 个词；只勾「不会」的，其余默认会。<br>
-    中文默认隐藏，可显示在右侧对照。本页会的不到一半就结束，其余先冻住。</p>
+    <p>按词频从易到难；手机每页 20 词，电脑双列 40 词。只勾「不会」的，其余默认会。<br>
+    中文默认隐藏，可翻面或点「显示中文」。本页会的不到一半就结束，其余先冻住。</p>
     <select id="sc-level">
       <option value="none">没背过，从零开始（零基础：每天 10 词往上爬，先刷高频 800）</option>
       <option value="little">背过一点（几百词）</option>
@@ -370,7 +433,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-ite
   </div>
 </div>
 <div id="screen" class="hidden">
-  <div id="sctag">⚡ 快筛 · 只勾不会的词</div>
+  <div id="sctag">⚡ 快筛 · 只勾「不会」的词（不勾 = 会，会的词以后不再背）</div>
   <div id="scprog"></div>
   <div id="scform"></div>
   <div id="scactions">
@@ -384,6 +447,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-ite
   </div>
   <div id="scnotice" class="hidden"></div>
 </div>
+<div id="sccut" class="hidden" aria-live="polite"></div>
 <div id="phonics" class="hidden">
   <div id="phhead">
     <div id="phtitle">拼读小课</div>
@@ -1332,10 +1396,23 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Escape') spExit();
 });
 
-/* ---- 快筛（模块 1）：表单批量二态，每页 20 词，本页认识 <50% 结束 ---- */
+/* ---- 快筛（模块 1）：表单批量二态；手机 20 词单列，电脑 40 词两列；本页认识 <50% 结束 ---- */
 const sc = {
   active: false, busy: false, words: [], showGloss: false, knowCount: 0
 };
+function scIsDesktop(){
+  return !!(window.matchMedia && window.matchMedia('(min-width: 900px)').matches);
+}
+function scPageLimit(){
+  return scIsDesktop() ? 40 : 20;
+}
+function scApplyLayout(){
+  const form = $('#scform');
+  const screen = $('#screen');
+  const desk = scIsDesktop();
+  if (form) form.classList.toggle('sc-cols2', desk);
+  if (screen) screen.classList.toggle('sc-wide', desk);
+}
 function scEsc(s){
   return String(s == null ? '' : s)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
@@ -1385,6 +1462,8 @@ async function scEnter(){
   clearSlowTimer();
   clearFrontTimer();
   scNoticeHide();
+  scHideCut();
+  scApplyLayout();
   $('#screen').classList.remove('hidden');
   $('#main').style.display = 'none';
   $('#helps').classList.add('hidden');
@@ -1474,7 +1553,8 @@ function scApplyFlip(animate){
 }
 async function scLoadPage(){
   if (!sc.active) return;
-  const r = await api('/api/vocab/screen/page');
+  scApplyLayout();
+  const r = await api('/api/vocab/screen/page?limit=' + scPageLimit());
   scRefreshOps(r.progress);
   if (r.mode === 'done' || !(r.words && r.words.length)){
     await scNotice(r.progress, {finished: true});
@@ -1485,9 +1565,53 @@ async function scLoadPage(){
   $('#scprog').textContent = '已筛 ' + ((r.progress && r.progress.screened) || 0)
     + ' / ' + ((r.progress && r.progress.total) || 0)
     + ' · 本页 ' + sc.words.length + ' 词'
-    + (sc.knowCount ? ' · 累计认识 ' + sc.knowCount : '');
+    + (scIsDesktop() ? '（双列）' : '')
+    + (sc.knowCount ? ' · 累计砍掉 ' + sc.knowCount : '');
   scRender();
   $('#scsubmit').disabled = false;
+}
+function scHideCut(){
+  const el = $('#sccut');
+  if (!el) return;
+  el.classList.add('hidden');
+  el.innerHTML = '';
+  el.onclick = null;
+}
+/** 提交本页后结算：大数字看「还剩多少未筛」，点任意处或约 1.6s 后继续 */
+function scShowCut(leftN, cutN, totalKnow, unknownN){
+  return new Promise(resolve => {
+    const el = $('#sccut');
+    if (!el){ resolve(); return; }
+    const left = Math.max(0, leftN|0);
+    const cut = Math.max(0, cutN|0);
+    const total = Math.max(0, totalKnow|0);
+    const unk = Math.max(0, unknownN|0);
+    const sub = (cut > 0
+      ? '本页砍掉 <b>' + cut + '</b> 个你会的'
+      : '本页没有砍掉认识词')
+      + ' · 不会 <b>' + unk + '</b>'
+      + (total ? '<br>累计已砍 <b>' + total + '</b>' : '');
+    el.innerHTML =
+      '<div class="sccut-card" role="dialog" aria-label="本页筛词结果">'
+      + '<div class="sccut-slash" aria-hidden="true"></div>'
+      + '<div class="sccut-label">还剩</div>'
+      + '<div class="sccut-num">' + left + '</div>'
+      + '<div class="sccut-unit">个词待筛</div>'
+      + '<div class="sccut-sub">' + sub + '</div>'
+      + '<div class="sccut-hint">点任意处继续</div>'
+      + '</div>';
+    el.classList.remove('hidden');
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(auto);
+      scHideCut();
+      resolve();
+    };
+    const auto = setTimeout(finish, 1600);
+    el.onclick = finish;
+  });
 }
 async function scSubmitPage(){
   if (sc.busy || !sc.words.length) return;
@@ -1504,34 +1628,23 @@ async function scSubmitPage(){
       body: JSON.stringify({page_ids: pageIds, known_ids: knownIds})
     });
     if (r.error){ toast('出错: ' + r.error); $('#scsubmit').disabled = false; return; }
-    sc.knowCount += (r.know_count || 0);
+    const cutN = r.know_count || 0;
+    sc.knowCount += cutN;
     scRefreshOps(r.progress);
     const pct = Math.round((r.ratio || 0) * 100);
-    const unknownN = (r.page_count || 0) - (r.know_count || 0);
+    const unknownN = (r.page_count || 0) - cutN;
+    const leftN = (r.progress && r.progress.left != null) ? r.progress.left : 0;
+    await scShowCut(leftN, cutN, sc.knowCount, unknownN);
     if (r.terminated){
-      toast('本页会 ' + (r.know_count||0) + '/' + (r.page_count||0)
-        + '（' + pct + '%）不到一半，快筛结束');
-      await scNotice(r.progress, {terminated: true, know: r.know_count, page: r.page_count, pct: pct, unknown: unknownN});
+      await scNotice(r.progress, {terminated: true, know: cutN, page: r.page_count, pct: pct, unknown: unknownN});
       return;
     }
-    if (r.next && r.next.mode === 'done'){
+    if (leftN <= 0){
       await scNotice(r.progress, {finished: true});
       return;
     }
-    if (r.next && r.next.words && r.next.words.length){
-      toast('本页不会 ' + unknownN + ' 个，继续下一页');
-      sc.words = r.next.words;
-      sc.showGloss = false;
-      $('#scprog').textContent = '已筛 ' + ((r.progress && r.progress.screened) || 0)
-        + ' / ' + ((r.progress && r.progress.total) || 0)
-        + ' · 本页 ' + sc.words.length + ' 词'
-        + (sc.knowCount ? ' · 累计认识 ' + sc.knowCount : '');
-      scRender();
-      $('#scsubmit').disabled = false;
-      window.scrollTo(0, 0);
-      return;
-    }
     await scLoadPage();
+    window.scrollTo(0, 0);
   } finally { sc.busy = false; }
 }
 function scToggleGloss(){
@@ -1613,6 +1726,7 @@ async function scUndo(){
 function scExit(silent){
   if (!sc.active) return;
   sc.active = false;
+  scHideCut();
   scNoticeHide();
   $('#screen').classList.add('hidden');
   $('#main').style.display = '';
@@ -1638,6 +1752,19 @@ $('#scexit').onclick = () => scExit(false);
 document.addEventListener('keydown', e => {
   if (!sc.active || e.repeat) return;
   if (e.key === 'Escape') scExit(false);
+});
+let _scResizeT = null;
+window.addEventListener('resize', () => {
+  if (!sc.active) return;
+  clearTimeout(_scResizeT);
+  _scResizeT = setTimeout(() => {
+    const want = scPageLimit();
+    scApplyLayout();
+    // 宽窄切换导致每页容量变化时，重新拉一页（未提交的勾选会丢，可接受）
+    if (sc.words.length && sc.words.length !== want && !sc.busy){
+      scLoadPage();
+    }
+  }, 250);
 });
 
 scInit();

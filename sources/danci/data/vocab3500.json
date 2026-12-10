@@ -4504,9 +4504,9 @@
   "freq": 40940
  },
  {
-  "word": "mm",
+  "word": "millimeter",
   "variants": [
-   "millimeter"
+   "mm"
   ],
   "gloss": "毫米",
   "freq": 40670
@@ -4986,9 +4986,11 @@
   "freq": 34739
  },
  {
-  "word": "t-shirtT",
-  "variants": [],
-  "gloss": "恤衫",
+  "word": "t-shirt",
+  "variants": [
+   "T-shirt"
+  ],
+  "gloss": "T恤衫",
   "freq": 34733
  },
  {
