@@ -783,11 +783,37 @@
 
         /* === 历史图表区 === */
 
+        /* iframe 学习页：盖住品牌栏与 body padding，避免 100dvh+顶栏把底部裁出视口
+           （背单词评分四键曾因此落在首屏外）。
+           同时支持 JS 加的 body.module-iframe-open（比 :has 更稳）。 */
+        body.module-iframe-open,
+        body:has(#genericScreen.active),
+        body:has(#phraseScreen.active),
+        body:has(#listeningScreen.active) {
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+            max-height: 100dvh;
+        }
+        body.module-iframe-open .brand-mark,
+        body:has(#genericScreen.active) .brand-mark,
+        body:has(#phraseScreen.active) .brand-mark,
+        body:has(#listeningScreen.active) .brand-mark {
+            display: none;
+        }
+        body.module-iframe-open .container,
+        body:has(#genericScreen.active) .container,
+        body:has(#phraseScreen.active) .container,
+        body:has(#listeningScreen.active) .container {
+            width: 100%;
+            max-width: none;
+            height: 100%;
+        }
+
         #genericScreen,
         #phraseScreen,
         #listeningScreen {
-            min-height: calc(100vh - 48px);
-            min-height: calc(100dvh - 48px);
+            min-height: 0;
         }
 
         #genericScreen.active,
@@ -795,16 +821,40 @@
         #listeningScreen.active {
             display: flex !important;
             flex-direction: column;
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            width: 100%;
+            max-width: none;
             height: 100dvh;
             max-height: 100dvh;
+            margin: 0;
+            border-radius: 0;
             padding: 0;
             overflow: hidden;
+            box-shadow: none;
+        }
+
+        /* 顶栏压矮，把垂直空间留给 iframe 里的评分四键 */
+        body.module-iframe-open #genericScreen.active .admin-header,
+        body.module-iframe-open #phraseScreen.active .admin-header,
+        body.module-iframe-open #listeningScreen.active .admin-header,
+        #genericScreen.active .admin-header,
+        #phraseScreen.active .admin-header,
+        #listeningScreen.active .admin-header {
+            padding: 8px 14px !important;
+            flex-shrink: 0;
+        }
+        body.module-iframe-open #genericScreen.active .admin-header h2,
+        #genericScreen.active .admin-header h2 {
+            font-size: 1rem;
+            margin: 0;
         }
 
         #genericScreen iframe,
         #phraseScreen iframe,
         #listeningScreen iframe {
-            flex: 1;
+            flex: 1 1 auto;
             width: 100%;
             min-height: 0;
             height: auto !important;

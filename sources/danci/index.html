@@ -11,21 +11,25 @@
   --dim:#64748b; --accent:#38bdf8;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none;}
-html,body{margin:0; height:100%;}
+/* height:100% 相对 iframe 视口；避免 100dvh 在嵌套页里按顶层窗口算导致底部被裁 */
+html{height:100%;}
+html,body{margin:0; height:100%; max-height:100%;}
 body{
   font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;
   background:var(--bg); color:var(--txt);
-  display:flex; flex-direction:column; height:100dvh; overflow:hidden;
+  display:flex; flex-direction:column; height:100%; max-height:100%; overflow:hidden;
 }
 header{
   display:flex; justify-content:space-between; align-items:center; gap:8px;
   padding:10px 16px 8px; font-size:12px; color:var(--dim); flex-wrap:wrap;
+  flex-shrink:0;
 }
 header b{color:var(--txt); font-weight:600;}
-#bar{height:3px; background:#16233a;}
+#bar{height:3px; background:#16233a; flex-shrink:0;}
 #barfill{height:100%; width:0%; background:var(--accent); transition:width .4s;}
-main{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
   text-align:center; padding:16px; overflow:auto;}
+#helps,#keys{flex-shrink:0;}
 .tag{font-size:12px; color:var(--dim); letter-spacing:3px;}
 .word{font-size:clamp(44px,14vw,88px); font-weight:700; line-height:1.15; margin:8px 0 2px;
   word-break:break-word;}
@@ -36,9 +40,9 @@ main{flex:1; display:flex; flex-direction:column; align-items:center; justify-co
   cursor:pointer; vertical-align:middle;
 }
 .btnspk:active{transform:scale(.92);}
-#helps{display:flex; gap:8px; justify-content:center; margin:6px 0 2px; padding:0 14px;}
+#helps{display:flex; gap:8px; justify-content:center; margin:4px 0 0; padding:0 12px;}
 .help{
-  padding:8px 14px; font-size:13px; color:var(--txt);
+  padding:6px 12px; font-size:12px; color:var(--txt);
   background:var(--card2); border:1px solid #33415580; border-radius:999px; cursor:pointer;
 }
 .help:active{transform:scale(.96);}
@@ -68,8 +72,22 @@ main{flex:1; display:flex; flex-direction:column; align-items:center; justify-co
 #btnreveal{
   margin-top:26px; padding:12px 36px; font-size:16px; color:var(--txt);
   background:var(--card2); border:1px solid #33415580; border-radius:999px; cursor:pointer;
+  transition:background .2s, border-color .2s, color .2s, box-shadow .2s;
 }
 #btnreveal:active{transform:scale(.97);}
+/* 正面读秒催翻：满 5 秒不自动翻，按钮变急促，等学生自己翻 */
+#btnreveal.urgent{
+  color:#fff; background:#b45309; border-color:#f59e0b;
+  box-shadow:0 0 0 3px #f59e0b44;
+  animation:revealPulse 1s ease-in-out infinite;
+}
+@keyframes revealPulse{
+  0%,100%{box-shadow:0 0 0 3px #f59e0b44;}
+  50%{box-shadow:0 0 0 8px #f59e0b22;}
+}
+@media (prefers-reduced-motion: reduce){
+  #btnreveal.urgent{animation:none;}
+}
 /* ---- 背词卡 3D 翻面（与快筛同手感）---- */
 .studflip{
   perspective:1200px; width:100%; max-width:560px; margin:0 auto;
@@ -93,15 +111,22 @@ main{flex:1; display:flex; flex-direction:column; align-items:center; justify-co
 @media (prefers-reduced-motion: reduce){
   .studflip-inner{transition:none;}
 }
-#keys{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
-  padding:12px 14px calc(14px + env(safe-area-inset-bottom));}
+#keys{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+  padding:6px 10px calc(8px + env(safe-area-inset-bottom));}
 .key{
-  display:flex; flex-direction:column; align-items:center; gap:2px;
-  padding:14px 6px; border:none; border-radius:14px; color:#fff;
-  font-size:16px; font-weight:600; cursor:pointer; font-family:inherit;
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:10px 4px; border:none; border-radius:12px; color:#fff;
+  font-size:15px; font-weight:600; cursor:pointer; font-family:inherit;
 }
-.key small{font-weight:400; font-size:11px; opacity:.75;}
+.key small{font-weight:400; font-size:10px; opacity:.75;}
 .k1{background:#dc2626;} .k2{background:#ea580c;} .k3{background:#059669;} .k4{background:#2563eb;}
+/* 秒懂：小钮放在三键上方，少占底栏宽度 */
+.key.k4{
+  grid-column:1/-1; justify-self:center; width:auto; min-width:88px;
+  padding:5px 14px; border-radius:999px; font-size:12px; font-weight:600;
+  flex-direction:row; gap:6px;
+}
+.key.k4 small{font-size:10px;}
 .key:active{transform:scale(.95);}
 .hidden{display:none !important;}
 .bigbtn{
@@ -145,9 +170,9 @@ main{flex:1; display:flex; flex-direction:column; align-items:center; justify-co
 #breathskip.can{background:linear-gradient(135deg, #334155, #475569); color:#e2e8f0; cursor:pointer;}
 /* ---- 慢卡 5s 倒计时环（模块5 第1层，复习阶段纯视觉提示）---- */
 #slowring{
-  grid-column:1/-1;   /* 必须跨满 4 列：否则它会占掉第 1 格，把「秒懂」挤到第二行（实测 x=14,y=1002）*/
+  grid-column:1/-1;
   display:flex; align-items:center; justify-content:center; gap:8px;
-  margin:6px auto 0; opacity:0; transition:opacity .3s; height:34px;
+  margin:2px auto 0; opacity:0; transition:opacity .3s; height:28px;
 }
 #slowring.show{opacity:1;}
 #slowring.late svg .fg{stroke:#f59e0b;}   /* 到时变亮提示"该评了" */
@@ -158,9 +183,9 @@ main{flex:1; display:flex; flex-direction:column; align-items:center; justify-co
 #slowtxt{font-size:12px; color:var(--dim);}
 /* ---- 5 秒没翻面 → 本次封顶「模糊」（只作用于复习卡）---- */
 #caphint{
-  grid-column:1/-1; text-align:center; font-size:12px; line-height:1.45;
+  grid-column:1/-1; text-align:center; font-size:11px; line-height:1.35;
   color:#fcd34d; background:#78350f40; border:1px solid #92400e80;
-  border-radius:10px; padding:6px 10px; margin-bottom:2px;
+  border-radius:8px; padding:4px 8px; margin-bottom:0;
 }
 /* 被封顶的键（记得/秒懂）压暗，让"点了也只会记模糊"一眼可见 */
 #keys .key.capped{opacity:.4;}
@@ -313,10 +338,10 @@ main{flex:1; display:flex; flex-direction:column; align-items:center; justify-co
     </svg>
     <span id="slowtxt">该评了</span>
   </div>
+  <button class="key k4" data-r="4">秒懂<small>4</small></button>
   <button class="key k1" data-r="1">忘了<small>1</small></button>
   <button class="key k2" data-r="2">模糊<small>2</small></button>
   <button class="key k3" data-r="3">记得<small>3</small></button>
-  <button class="key k4" data-r="4">秒懂<small>4</small></button>
 </footer>
 <div id="popup">
   <div id="popupemoji">🌱</div>
@@ -385,7 +410,7 @@ main{flex:1; display:flex; flex-direction:column; align-items:center; justify-co
 <script>
 const $ = s => document.querySelector(s);
 let cur = null, revealed = false, streak = 0, timer = null, busy = false, hiddenAt = 0, revealedAt = 0;
-// frontTimeout：正面停留满 5 秒被系统自动翻面（学生自己没翻）= 没认出来。
+// frontTimeout：正面读秒满 5 秒学生仍未翻 = 没认出来（只催不代翻）。
 // 只对复习卡判定，新词第一次见 5 秒翻不出是正常的（学生第一次认识它）。
 let frontTimeout = false;
 /* 哨兵卡（模块6）：每 50~80 张随机插入"你还在吗"检查卡，任意键=在场证明，不进 FSRS/不写库 */
@@ -450,10 +475,16 @@ function showPopup(pp){
   $('#popupemoji').textContent = POPUP_EMOJI[pp.type] || '🌱';
   $('#popuptext').textContent = pp.text;
   $('#popup').classList.add('show');
+  // 弹窗开着停表，避免读秒在背后继续催/代评
+  clearFrontTimer();
+  clearSlowTimer();
   if (popupTimer) clearTimeout(popupTimer);
   popupTimer = setTimeout(hidePopup, 6000);   // 6 秒自动消失，不骚扰
 }
-function hidePopup(){ $('#popup').classList.remove('show'); }
+function hidePopup(){
+  $('#popup').classList.remove('show');
+  resumeCardTimer();
+}
 function fmtSec(s){
   if (s < 90) return s + ' 秒';
   if (s < 5400) return Math.round(s/60) + ' 分钟';
@@ -645,7 +676,7 @@ function fillGear(cap){
   const sel = $('#gear');
   if (!sel) return;
   // 零基础天花板更低（与后端 BEGINNER_CAP 一致）：防止误把档位拉满，与防过载定位冲突（L8）
-  const max = cap || 80;
+  const max = cap || 100;
   if (sel.dataset.max !== String(max)){
     sel.innerHTML = '';
     for (let n = 10; n <= max; n += 10){
@@ -671,7 +702,7 @@ function fillGear(cap){
   };
 }
 function syncGear(cap, track){
-  fillGear(track === 'beginner' ? 40 : 80);
+  fillGear(track === 'beginner' ? 40 : 100);
   const sel = $('#gear');
   if (sel && cap) sel.value = String(cap);
 }
@@ -722,7 +753,10 @@ function render(){
               ? ' <span style="color:#fbbf24" title="本周抽查保留率偏低，今天先少学一点，把已学的记牢">抽查偏低·减量</span>'
               : ' <span style="color:#fbbf24" title="昨天学得比较吃力（错误多/超时多/欠账在涨），今天先少学一点，明天自动恢复">减量·先缓一缓</span>'))
       : '') +
-    (c.due_now ? ' · 到期 <b style="color:#fbbf24">' + c.due_now + '</b>' : '') +
+    (c.review_limit != null
+      ? ' · 复习 <b style="color:#fbbf24">' + (c.review_today||0) + '/' + c.review_limit + '</b>'
+        + (c.due_deferred ? '<span style="color:#94a3b8" title="超过新词档位的到期词推到明天">（另有 ' + c.due_deferred + ' 明日）</span>' : '')
+      : (c.due_now ? ' · 到期 <b style="color:#fbbf24">' + c.due_now + '</b>' : '')) +
     ' · 已学 <b>' + (c.learned||0) + '</b>/' + (c.total||0) +
     // 赶进度：额度里含额外组，标出来学生才知道 60/120 是怎么来的
     (c.extra_sets ? ' <span style="color:#86efac" title="学完当天额度后自己加学的">+' +
@@ -815,12 +849,12 @@ function doneScreen(extraNote){
   const probeRateNote = (c.probe_n > 0)
     ? '<br>本周抽查保留率 <b style="color:#a5f3fc">' + (c.probe_rate != null ? c.probe_rate + '%' : '—') +
       '</b>（' + (c.probe_ok||0) + '/' + c.probe_n + '）' : '';
-  // 方案 C1：稳态复习负担粗估（按当前档位 × 保持率倍率）
-  const burdenNote = (c.review_burden_est > 0)
-    ? '<br>按当前档位，稳态每日复习大约 <b>' + c.review_burden_est + '</b> 张' +
-      (c.gear_tier === 'catchup' ? '（赶进度档，负担会偏高）' :
-        (c.desired_retention != null && Number(c.desired_retention) < 0.875
-          ? '（轻负 85%）' : '（牢记 90%）'))
+  // 复习日额度 = 新词档位；超额到期推明天，不在完成页假装「债已清零」
+  const reviewNote = (c.review_limit != null)
+    ? '<br>旧词复习 <b>' + (c.review_today||0) + '/' + c.review_limit + '</b>' +
+      (c.due_deferred
+        ? ' · 另有 <b style="color:#fbbf24">' + c.due_deferred + '</b> 张推到明天'
+        : ' ✅')
     : '';
   // 赶进度：学完当天额度后给一个出口（再多学一组）。上限只有一组，
   // 且被门控/限流时不给 —— 服务端 extra_can 已经把这几件事都算好了，这里只负责画。
@@ -832,8 +866,9 @@ function doneScreen(extraNote){
       '再学一组（+' + (c.new_cap||c.new_limit||0) + ' 个新词）▸</button>' : '';
   m.innerHTML = '<div id="doneface">🎉</div><div class="tag">今日已全部完成</div>' +
     '<div class="meta">今日成功率 <b style="color:#a5f3fc">' + succ + '</b>' + sweet + slowNote +
-    '<br>到期清零 ✅ · 明日预计 ' + (c.tomorrow_due||0) + ' 张到期' + burdenNote +
-    '<br>新词 ' + (c.new_today||0) + ' 张 · 复习 ' + (c.reviews_today||0) + ' 次 · 总进度 ' +
+    reviewNote +
+    '<br>明日预计 ' + (c.tomorrow_due||0) + ' 张到期' +
+    '<br>新词 ' + (c.new_today||0) + ' 张 · 评分 ' + (c.reviews_today||0) + ' 次 · 总进度 ' +
     (c.learned||0) + '/' + (c.total||0) + shelterNote + probeNote + probeRateNote +
     nothingNote + extraDone +
     (extraNote || '') +
@@ -964,45 +999,73 @@ function isShown(sel){
   return getComputedStyle(el).display !== 'none';
 }
 function overlayOpen(){
-  return isShown('#sc-intro') || isShown('#screen') || isShown('#phonics') || isShown('#speed');
+  // 鼓励弹窗也算遮罩：开着时不许读秒/代评，避免「看着弹窗把卡烧掉」
+  return isShown('#sc-intro') || isShown('#screen') || isShown('#phonics') ||
+    isShown('#speed') || isShown('#breath') ||
+    !!(document.querySelector('#popup.show'));
 }
-/* 遮罩关闭后恢复卡片计时（否则 5s 自动翻面等效率功能会静默失效） */
+/* 遮罩关闭后恢复卡片计时（否则 5s 催翻等效率功能会静默失效） */
 function resumeCardTimer(){
   if (overlayOpen() || !cur) return;
   if (cur.mode !== 'review' && cur.mode !== 'new') return;
-  if (revealed) startSlowTimer(); else startFrontTimer();
+  // 遮罩回来：保留本张已触发的「没翻面」封顶，不要清掉
+  if (revealed) startSlowTimer(); else startFrontTimer({keepTimeout: true});
 }
 
-/* ---- 正面 5 秒强制翻面（效率：想不出就看答案）---- */
+/* ---- 正面 5 秒催翻（只施压，不代翻；复习卡超时后仍封顶「模糊」）---- */
 const FRONT_SEC = 5;
 let frontT0 = 0, frontRaf = null, frontDone = false;
-function startFrontTimer(){
+function startFrontTimer(opts){
   clearFrontTimer();
-  frontTimeout = false;   // 每张卡（或遮罩关掉重新计时）从零开始，清掉上一张的"没翻面"判定
+  if (!(opts && opts.keepTimeout)){ frontTimeout = false; frontDone = false; }
   if (overlayOpen()) return;
   if (!cur || revealed) return;
   if (cur.mode !== 'review' && cur.mode !== 'new') return;
+  // 本张已经催过：恢复时保持急促态，不再重跑 5 秒
+  if (frontTimeout || (opts && opts.keepTimeout && frontDone)){
+    frontDone = true;
+    const br = $('#btnreveal');
+    if (br){
+      br.textContent = '翻面 · 空格 · 想不出就翻';
+      br.classList.add('urgent');
+    }
+    return;
+  }
   frontT0 = Date.now(); frontDone = false;
+  const br0 = $('#btnreveal');
+  if (br0) br0.classList.remove('urgent');
   frontTick();
 }
 function frontTick(){
   if (!frontT0 || revealed) return;
+  if (overlayOpen()){ clearFrontTimer(); return; }
   const el = (Date.now() - frontT0) / 1000;
   const br = $('#btnreveal');
-  if (br) br.textContent = '翻面 · 空格（' + Math.max(0, Math.ceil(FRONT_SEC - el)) + 's）';
-  if (el >= FRONT_SEC && !frontDone){
-    frontDone = true;
-    // 5 秒没点翻面 = 没认出来，本次评分封顶「模糊」（只判复习卡）
-    if (cur && cur.mode === 'review') frontTimeout = true;
-    reveal();
+  if (el >= FRONT_SEC){
+    if (!frontDone){
+      frontDone = true;
+      // 5 秒没翻 = 没认出来；只催不代翻，复习卡本次封顶「模糊」
+      if (cur && cur.mode === 'review') frontTimeout = true;
+    }
+    if (br){
+      br.textContent = '翻面 · 空格 · 想不出就翻';
+      br.classList.add('urgent');
+    }
+    frontT0 = 0;
+    frontRaf = null;
     return;
+  }
+  if (br){
+    br.textContent = '翻面 · 空格（' + Math.max(0, Math.ceil(FRONT_SEC - el)) + 's）';
+    br.classList.toggle('urgent', el >= FRONT_SEC - 1.5);
   }
   frontRaf = requestAnimationFrame(frontTick);
 }
 function clearFrontTimer(){
-  frontT0 = 0; frontDone = false;
+  frontT0 = 0;
   if (frontRaf) cancelAnimationFrame(frontRaf);
   frontRaf = null;
+  // frontDone / frontTimeout 由开新卡或显式逻辑管理，这里不 Cleared
 }
 /* ---- 慢卡三层·前两层（模块5）：5s倒计时环 + 10s自动降级 ---- */
 const SLOW_RING_SEC = 5;    // 翻面 5 秒提示"该评了"（环变亮）
@@ -1022,6 +1085,7 @@ function startSlowTimer(){
 }
 function slowTick(){
   if (!slowT0) return;
+  if (overlayOpen()){ clearSlowTimer(); return; }
   const el = (Date.now() - slowT0) / 1000;
   const frac = Math.min(1, el / SLOW_RING_SEC);
   const fg = $('#slowfg');

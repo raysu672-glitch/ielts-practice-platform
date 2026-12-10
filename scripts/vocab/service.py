@@ -5,7 +5,7 @@ local_server.py — 背单词本地服务（纯 Python stdlib, 无第三方依�
 技术栈复用 ielts-practice-platform: ThreadingHTTPServer + SQLite + 静态前端
 
 API:
-  GET  /api/next            下一张卡（优先: 到期复习 > 新词; 无到期无新词 → wait/done）
+  GET  /api/next            下一张卡（优先: 今日学习步 > 旧词复习 > 新词; 无到期无新词 → wait/done）
   POST /api/review          评分 {word_id, rating(1..4)} 并返回下一张卡
   POST /api/extra_dose      赶进度「再学一组」：今天的新词上限再加一个档位（只加今天，不改档位）
   GET  /api/stats           学习统计
@@ -15,6 +15,7 @@ API:
   - 新卡懒建: 首次评分才写 cards 表, 无行=未学
   - 新词顺序 = words.id = 词频降序
   - 每日新词上限: meta['new_per_day'], 普通班默认 40（方案 C1）；零基础从 10 爬坡；可用 POST /api/config 改档（每 10 一档）
+  - 旧词复习日额度 = 新词档位 × REVIEW_TO_NEW_RATIO（当前 1，即复习词数不超过新词档）
   - 目标保持率: meta['desired_retention'] 0.9/0.85（方案 C2）
   - 学习步(60s/600s)的卡到期前不挡新词; 全部处理完才 wait
 """
@@ -116,7 +117,7 @@ def get_meta(conn, key, default):
 
 
 # ---- 剂量 / 零基础（模块 4 + 8 结构层）----
-GEAR_MIN, GEAR_MAX, GEAR_STEP = 10, 80, 10
+GEAR_MIN, GEAR_MAX, GEAR_STEP = 10, 100, 10
 # 方案 C1：默认从 60 下调到 40（质量档）。60+ 仍可选，界面标「赶进度」。
 # 已手选/已写入 meta 的档位不改；只影响缺省与新编组。
 DEFAULT_NORMAL = 40          # 普通班默认新词/天（推荐质量档）
@@ -169,6 +170,11 @@ NEW_RESERVE_AFTER = 12
 # 会话提前收尾而不是原地空转。正常新词当天最多 3~4 次，5 已是宽裕的余量。
 MAX_REVIEWS_PER_WORD_PER_DAY = 5
 
+# 旧词复习日额度 = 新词档位 × 本系数（先定 1：复习词数不超过新词档位）。
+# 只限制「今天之前已建卡」的复习；今日新词的学习步不占此额度。
+# 超额到期不删、不改 due，推到明日再投（避免 Anki 式永久藏卡，但当天压力封顶）。
+REVIEW_TO_NEW_RATIO = 1
+
 SHELTER_THRESHOLD = 6   # 钉子户阈值：跨天累计 lapses >= 6 进收容所（模块 7）
 TEACHER_NOTE_MAX = 80   # 教师批注长度上限（T09）：学生卡片背面的一条提示，不是作文本
 # 赶进度（学生主动「再学一组」）：学完当天额度后，还允许再要一个档位的词。
@@ -197,7 +203,7 @@ RECOVER_MIN_DAYS = 3    # 连续几天把额度用满 → 往回加一档
 RECOVER_RATIO = 0.9
 
 
-def _due_queue(conn, deadline: str) -> int:
+def _due_queue(conn, deadline: str, only_old: bool = False) -> int:
     """deadline 前到期的「可清理」卡数 —— 必须与 next_card 的投卡口径一致。
 
     排除两类：
@@ -206,17 +212,57 @@ def _due_queue(conn, deadline: str) -> int:
          gate_block_new 永久为 1（新词永久停投），界面上「还有 N 张」也永远清不掉。
       2) 今天已经评够 MAX_REVIEWS_PER_WORD_PER_DAY 次的卡（缺陷 B3）：
          当日不再投它，否则卡壳学生会把整个会话耗在同一张卡上。
+    only_old=True 时只计「今日之前已建卡」的旧词（占用复习日额度的那部分）。
     """
+    today = beijing_day_start_iso()
+    old_sql = ' AND c.created_at < ? ' if only_old else ''
+    params = [deadline, SHELTER_THRESHOLD]
+    if only_old:
+        params.append(today)
+    params.extend([today, MAX_REVIEWS_PER_WORD_PER_DAY])
     return conn.execute(
         'SELECT COUNT(*) c FROM cards c WHERE c.due <= ? AND c.lapses < ? '
+        + old_sql +
         'AND (SELECT COUNT(*) FROM reviews r WHERE r.word_id = c.word_id AND r.ts >= ?) < ?',
-        (deadline, SHELTER_THRESHOLD, beijing_day_start_iso(),
-         MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()['c']
+        tuple(params)).fetchone()['c']
 
 
 def _capped_word_ids_sql() -> str:
     """当日评分次数未超上限的过滤子句（参数：学习日起点、上限）。"""
     return ('(SELECT COUNT(*) FROM reviews r WHERE r.word_id = c.word_id AND r.ts >= ?) < ?')
+
+
+def _eff_new_cap(conn) -> int:
+    """今日有效新词档（含疲劳/空转临时限流，不含「再学一组」加成）。"""
+    cap = _gear(conn)
+    thr = _throttle_cap(conn)
+    return cap if thr < 0 else min(cap, thr)
+
+
+def _review_limit(conn) -> int:
+    """旧词复习日额度：不超过新词档位（REVIEW_TO_NEW_RATIO，当前为 1）。"""
+    return max(0, int(_eff_new_cap(conn) * REVIEW_TO_NEW_RATIO))
+
+
+def _review_words_today(conn) -> int:
+    """今日已复习的旧词数（去重）。不含今日新词学习步、不含探针。"""
+    today = beijing_day_start_iso()
+    return conn.execute(
+        'SELECT COUNT(DISTINCT r.word_id) c FROM reviews r '
+        'JOIN cards c ON c.word_id = r.word_id '
+        'WHERE r.ts >= ? AND c.created_at < ? '
+        "AND (r.kind IS NULL OR r.kind != 'probe')",
+        (today, today)).fetchone()['c']
+
+
+def _review_budget_left(conn, c=None) -> int:
+    lim = (c or {}).get('review_limit')
+    if lim is None:
+        lim = _review_limit(conn)
+    done = (c or {}).get('review_today')
+    if done is None:
+        done = _review_words_today(conn)
+    return max(0, int(lim) - int(done))
 
 
 def _shelter_count(conn) -> int:
@@ -737,11 +783,14 @@ def apply_dose_rollover(conn) -> None:
     block = '1' if due_start > 0 and ratio < thresh else '0'
     _meta_set(conn, 'gate_block_new', block)
     now = now_iso()
-    due_now = _due_queue(conn, now)
-    # 欠账增长感知（缺陷 B5 延伸）：完成率会被"当天新增的到期"盖住 ——
-    # 当天晚些才到期的卡也算进 due_done，于是清不完也显示"完成"（同缺陷②的机制）。
-    # 直接比较两天的到期基数，看学生到底有没有在往前走。
-    grew = due_start > 0 and due_now > due_start
+    due_raw = _due_queue(conn, now, only_old=True)
+    # 门控分母用「当日承认该清的旧词复习」= min(真实到期, 复习日额度)，
+    # 否则复习封顶后分母永远大于可清量，gate 会永久停投新词。
+    review_lim = _review_limit(conn)
+    due_admit = min(due_raw, review_lim) if review_lim > 0 else 0
+    # 欠账增长感知（缺陷 B5 延伸）：用未封顶的旧词到期总量比，看债有没有在涨。
+    prev_raw = as_int(get_meta(conn, 'due_raw_at_start', '0'), 0)
+    grew = prev_raw > 0 and due_raw > prev_raw
     gd = as_int(get_meta(conn, 'backlog_grew_days', '0'), 0)
     _meta_set(conn, 'backlog_grew_days', (gd + 1) if grew else 0)
     # 疲劳只设"今日临时上限"，不再介入爬坡（⑦）：两者一旦耦合，
@@ -754,7 +803,8 @@ def apply_dose_rollover(conn) -> None:
     # 卡死检测（缺陷 B6）：连续"有额度却学不上新词"→ 自动降档 / 出手选建议
     _eval_squeeze(conn, prev_gated=prev_gated)
     maybe_rampup(conn)
-    _meta_set(conn, 'due_at_start', due_now)
+    _meta_set(conn, 'due_raw_at_start', due_raw)
+    _meta_set(conn, 'due_at_start', due_admit)
     _meta_set(conn, 'due_done', 0)
     _meta_set(conn, 'dose_day', today)
     conn.commit()
@@ -794,6 +844,9 @@ def counts(conn) -> dict:
     # 限流/门控时不给加成 —— 那些状态正是"今天别加量"的信号。
     extra = _extra_sets(conn)
     new_limit = 0 if gated else eff_cap + extra * cap
+    review_limit = max(0, int(eff_cap * REVIEW_TO_NEW_RATIO))
+    review_today = _review_words_today(conn)
+    review_left = max(0, review_limit - review_today)
     track = get_meta(conn, 'track', 'normal')
     # 里程碑"恰好跨过"用的昨日基数：跨日时把当前已学词数滚存为 popup_prev_words。
     # 语义 = 今日起始已学基数，done 结算天然触发（counts 每次取卡都被调）。
@@ -804,14 +857,23 @@ def counts(conn) -> dict:
         _meta_set(conn, 'popup_prev_words', learned_now)
         _meta_set(conn, snap_key, today_str)
         conn.commit()
+    due_all = _due_queue(conn, now)
+    due_old = _due_queue(conn, now, only_old=True)
+    due_learn = max(0, due_all - due_old)  # 今日新词学习步到期
+    due_admit = min(due_old, review_left)
     c = {
         'total': conn.execute('SELECT COUNT(*) c FROM words').fetchone()['c'],
         'learned': conn.execute('SELECT COUNT(*) c FROM cards').fetchone()['c'],
-        'due_now': _due_queue(conn, now),
+        # due_now：今日还会投给你的到期量（旧词受复习额度限制 + 今日新词学习步）
+        'due_now': due_admit + due_learn,
+        'due_old': due_old,
+        'due_deferred': max(0, due_old - review_left),
         'new_today': conn.execute(
             'SELECT COUNT(*) c FROM cards WHERE created_at >= ?', (today,)).fetchone()['c'],
         'reviews_today': conn.execute(
             'SELECT COUNT(*) c FROM reviews WHERE ts >= ?', (today,)).fetchone()['c'],
+        'review_today': review_today,
+        'review_limit': review_limit,
         'new_limit': new_limit,
     }
     # 明日到期预告：明日 0 点（北京时间）之前到期的可清理卡数（含今日剩余）
@@ -898,6 +960,18 @@ def counts(conn) -> dict:
     return c
 
 
+def _pick_due_card(conn, now: str, created_op: str, created_bound: str):
+    """取一张到期卡。created_op 为 '>='（今日学习步）或 '<'（旧词复习）。"""
+    return conn.execute(
+        'SELECT c.word_id, c.card, c.reps, c.lapses, w.word, w.variants, w.gloss, w.teacher_note, w.p, w.is_head, w.syll, w.book '
+        'FROM cards c JOIN words w ON w.id = c.word_id '
+        'WHERE c.due <= ? AND c.lapses < ? AND c.created_at ' + created_op + ' ? AND ' +
+        _capped_word_ids_sql() +
+        ' ORDER BY c.due ASC LIMIT 1',
+        (now, SHELTER_THRESHOLD, created_bound, beijing_day_start_iso(),
+         MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
+
+
 def next_card(conn, force=False) -> dict:
     """
     取下一张卡。返回 {mode, card?, wait_seconds?, counts}
@@ -905,19 +979,20 @@ def next_card(conn, force=False) -> dict:
     force=True 时忽略等待时间, 直接给最早到期的卡。
     """
     now = now_iso()
+    today = beijing_day_start_iso()
     c = counts(conn)
-
-    # 1) 到期复习卡: 最过期者优先（排除钉子户 lapses>=6，它们去收容所，不每日反复刺痛）
-    #    B3：同时排除今天已经评够次数的卡，否则卡壳学生会把整个会话耗在同一张卡上。
     reserve_new = _new_reserve_due(conn, c)
-    if c['due_now'] > 0 and not reserve_new:
-        r = conn.execute(
-            'SELECT c.word_id, c.card, c.reps, c.lapses, w.word, w.variants, w.gloss, w.teacher_note, w.p, w.is_head, w.syll, w.book '
-            'FROM cards c JOIN words w ON w.id = c.word_id '
-            'WHERE c.due <= ? AND c.lapses < ? AND ' + _capped_word_ids_sql() +
-            ' ORDER BY c.due ASC LIMIT 1',
-            (now, SHELTER_THRESHOLD, beijing_day_start_iso(),
-             MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
+    review_left = _review_budget_left(conn, c)
+
+    # 1a) 今日新词的学习步到期：不占旧词复习额度，始终优先清掉
+    if not reserve_new:
+        r = _pick_due_card(conn, now, '>=', today)
+        if r is not None:
+            return _payload(conn, 'review', r, c)
+
+    # 1b) 旧词到期复习：受「复习 ≤ 新词档位」日额度限制
+    if review_left > 0 and not reserve_new:
+        r = _pick_due_card(conn, now, '<', today)
         if r is not None:
             return _payload(conn, 'review', r, c)
 
@@ -969,42 +1044,56 @@ def next_card(conn, force=False) -> dict:
             p['card']['rehab'] = True
             return p
 
-    # 4) 无到期无新词: 看最早将来到期（同样排除钉子户与今日已评够的卡，
-    #    否则它们会绕过收容所/上限被投出）
-    r = conn.execute(
-        'SELECT c.word_id, c.due, c.card FROM cards c WHERE c.lapses < ? AND ' +
-        _capped_word_ids_sql() + ' ORDER BY c.due ASC LIMIT 1',
-        (SHELTER_THRESHOLD, beijing_day_start_iso(), MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
+    # 4) 无到期无新词: 看最早将来到期。
+    #    旧词复习额度用尽时，只盯今日新词的学习步；force 也不突破旧词日额度。
+    if review_left > 0:
+        r = conn.execute(
+            'SELECT c.word_id, c.due, c.card, c.created_at FROM cards c WHERE c.lapses < ? AND ' +
+            _capped_word_ids_sql() + ' ORDER BY c.due ASC LIMIT 1',
+            (SHELTER_THRESHOLD, today, MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
+    else:
+        r = conn.execute(
+            'SELECT c.word_id, c.due, c.card, c.created_at FROM cards c '
+            'WHERE c.lapses < ? AND c.created_at >= ? AND ' +
+            _capped_word_ids_sql() + ' ORDER BY c.due ASC LIMIT 1',
+            (SHELTER_THRESHOLD, today, today, MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
     if r is not None:
         wait = fsrs_api.due_in_seconds(json.loads(r['card']))
-        if force or wait <= 0:
+        is_today_card = (r['created_at'] or '') >= today
+        can_pull = is_today_card or review_left > 0
+        if can_pull and (force or wait <= 0):
             rr = conn.execute(
                 'SELECT c.word_id, c.card, c.reps, c.lapses, w.word, w.variants, w.gloss, w.teacher_note, w.p, w.is_head, w.syll, w.book '
                 'FROM cards c JOIN words w ON w.id = c.word_id '
                 'WHERE c.word_id = ?', (r['word_id'],)).fetchone()
             return _payload(conn, 'review', rr, c)
-        # 学习步内短等待（≤15 分钟）优先于探针，别打断当天复查循环
-        if wait <= 900:
+        if can_pull and wait <= 900:
+            # 学习步内短等待（≤15 分钟）优先于探针，别打断当天复查循环
             return {'mode': 'wait', 'wait_seconds': int(wait) + 1,
                     'next_due': r['due'], 'counts': c}
-        # 下一张还远：插延时探针（方案 A4），答对不改间隔
-        pr = _pick_probe_card(conn)
-        if pr is not None:
-            p = _payload(conn, 'review', pr, c)
-            p['probe'] = True
-            p['card']['probe'] = True
-            return p
-        return {'mode': 'wait', 'wait_seconds': int(wait) + 1,
-                'next_due': r['due'], 'counts': c}
+        if can_pull:
+            # 下一张还远：插延时探针（方案 A4），答对不改间隔
+            pr = _pick_probe_card(conn)
+            if pr is not None:
+                p = _payload(conn, 'review', pr, c)
+                p['probe'] = True
+                p['card']['probe'] = True
+                return p
+            return {'mode': 'wait', 'wait_seconds': int(wait) + 1,
+                    'next_due': r['due'], 'counts': c}
 
     # 5) 库里没有任何可投卡：仍可探针；否则 done
+    #    若旧词复习已达日额度但仍有到期债，标记 review_capped，完成页好解释。
     pr = _pick_probe_card(conn)
     if pr is not None:
         p = _payload(conn, 'review', pr, c)
         p['probe'] = True
         p['card']['probe'] = True
         return p
-    return {'mode': 'done', 'counts': c}
+    out = {'mode': 'done', 'counts': c}
+    if c.get('due_deferred'):
+        out['review_capped'] = True
+    return out
 
 
 def _new_reserve_due(conn, c: dict) -> bool:

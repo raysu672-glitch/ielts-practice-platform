@@ -2734,6 +2734,7 @@ function phraseBackToCategory() {
 
 function openPhraseIframe() {
     showScreen('phraseScreen');
+    document.body.classList.add('module-iframe-open');
     document.getElementById('phraseIframe').src = 'https://raysu672-glitch.github.io/xiezuocihuo/';
 }
 
@@ -2769,6 +2770,7 @@ async function openGenericIframe(moduleId, moduleName, url, mode) {
     }
     const finalUrl = appendModuleParams(url, paramObj);
     showScreen('genericScreen');
+    document.body.classList.add('module-iframe-open');
     const titleSuffix = finalMode === 'test' ? '测试' : (finalMode === 'history' ? '' : '学习');
     document.getElementById('genericScreenTitle').textContent = moduleName + titleSuffix;
     const genericIframe = document.getElementById('genericIframe');
@@ -2804,6 +2806,7 @@ function finishGenericIframeClose() {
     stopPracticeClock();
     window._currentModule = null;
     document.body.classList.remove('student-jianya-wide');
+    document.body.classList.remove('module-iframe-open');
     try { document.getElementById('genericIframe').src = ''; } catch(e) {}
     const returnId = window._wrongBookReturn;
     window._wrongBookReturn = null;
@@ -2854,6 +2857,7 @@ function exitPhrase() {
     } catch(e) {}
     setTimeout(function() {
         document.getElementById('phraseIframe').src = '';
+        document.body.classList.remove('module-iframe-open');
         showScreen('studentHome');
         try { loadProgressTable(); } catch(e) {}
     }, 700);
@@ -2874,6 +2878,7 @@ function openListeningIframe(moduleId, taskOpts) {
     };
     startPracticeClock();
     showScreen('listeningScreen');
+    document.body.classList.add('module-iframe-open');
     const listeningTitle = document.querySelector('#listeningScreen h2');
     if (listeningTitle) listeningTitle.textContent = dictation.name + '学习';
     const params = {
@@ -2907,6 +2912,7 @@ function exitListening() {
         stopPracticeClock();
         window._currentModule = null;
         document.getElementById('listeningIframe').src = '';
+        document.body.classList.remove('module-iframe-open');
         showStudentHome();
         try { loadTodayTasks(); } catch(e) {}
     }, 700);
