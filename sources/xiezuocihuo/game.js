@@ -207,7 +207,7 @@ function selectCategory(catId, options) {
   // 更新学习页标题
   document.getElementById('studyTitle').textContent = ' 课前学习 — ' + catName;
   document.getElementById('studySubtitle').textContent =
-    '共 ' + vocab.length + ' 个词伙：默认闭卷，一次写对即过；点「显示英文」或写错则该词需写三遍';
+    '共 ' + vocab.length + ' 个词伙：默认闭卷，一次写对即过；点「显示英文」或写错则该词需写三遍。英文可反复查看，开始输入时会隐藏';
 
   // 隐藏分类页，显示学习页
   document.getElementById('categoryPage').style.display = 'none';
@@ -471,7 +471,7 @@ function resetStudyPeekBtn() {
 }
 
 function onStudyPeekEnglish() {
-  if (studyPeeked) return;
+  var firstPeek = !studyPeeked;
   studyPeeked = true;
   studyNeedsFullRounds = true;
   // 必须先于 applyStudyRoundUi，否则会被当成「未展示」再次隐藏
@@ -487,19 +487,20 @@ function onStudyPeekEnglish() {
   var hint = document.getElementById('studyHint');
   if (hint) {
     hint.innerHTML = '参考英文：<span class="answer-nosel">' + _escapeHtml(enText) +
-      '</span>（点击输入框开始输入时将隐藏）';
+      '</span>（点击输入框开始输入时将隐藏，没记住可再点「再看英文」）';
     hint.style.color = '#3fb950';
   }
   var btn = document.getElementById('studyPeekBtn');
   if (btn) {
-    btn.disabled = true;
-    btn.classList.add('peeked');
-    btn.textContent = '已查看（需写三遍）';
+    btn.disabled = false;
+    btn.classList.remove('peeked');
+    btn.style.display = '';
+    btn.textContent = '再看英文';
   }
   var feedback = document.getElementById('studyFeedback');
-  if (feedback) {
+  if (feedback && firstPeek) {
     feedback.style.color = '#d29922';
-    feedback.textContent = '已查看英文，本题需连续正确输入 ' + STUDY_ROUNDS + ' 遍。';
+    feedback.textContent = '已查看英文，本题需连续正确输入 ' + STUDY_ROUNDS + ' 遍。开始输入时英文会隐藏。';
   }
   applyStudyRoundUi();
   // 再次确保可见（防 UI 刷新覆盖）
@@ -534,13 +535,12 @@ function applyStudyRoundUi() {
       input.placeholder = '第 ' + studyRound + ' 遍：凭记忆输入...';
     }
   }
-  // 进入第2、3遍后不再提供显示英文（避免反复开卷）
+  // 每一遍都可以再看英文；开始输入时由 hideStudyAnswerOnInput 隐藏
   if (peekBtn) {
-    if (studyNeedsFullRounds && studyRound >= 2) {
-      peekBtn.style.display = 'none';
-    } else if (!studyPeeked) {
-      peekBtn.style.display = '';
-    }
+    peekBtn.style.display = '';
+    peekBtn.disabled = false;
+    peekBtn.classList.remove('peeked');
+    peekBtn.textContent = studyPeeked ? '再看英文' : '显示英文';
   }
 }
 
