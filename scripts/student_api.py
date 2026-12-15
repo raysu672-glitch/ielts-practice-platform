@@ -541,19 +541,9 @@ def apply_wrong_word_results(
             """,
             (student_id, module_type, word),
         ).fetchone()
-        if skipped:
-            # 跳过/超时不算连对：本里的题清零，未入本的不新增
-            if row and not bool(row["is_mastered"]):
-                conn.execute(
-                    """
-                    UPDATE wrong_words
-                    SET correct_streak = 0, last_tested = ?
-                    WHERE id = ?
-                    """,
-                    (now, row["id"]),
-                )
-            continue
-        if not is_correct:
+        # 听写：跳过/超时与答错同等对待——入本、清零连对、已掌握则重新打开
+        # （超时未作答若不算入本，错题本会长期空白，与结果页「错误/跳过」展示不一致）
+        if skipped or not is_correct:
             if row:
                 conn.execute(
                     """

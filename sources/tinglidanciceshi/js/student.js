@@ -1153,7 +1153,7 @@ async function openWrongBook(moduleId) {
     ensureWrongBookScreen();
     showScreen('wrongBookScreen');
     document.getElementById('wrongBookTitle').textContent = m.name + ' · 错题本';
-    document.getElementById('wrongBookSub').textContent = '连对 3 次后移出；再错则连对清零。';
+    document.getElementById('wrongBookSub').textContent = '连对 3 次后移出；答错/跳过/超时会重新计入。';
     document.getElementById('wrongBookList').innerHTML = '<p style="color:#666;padding:20px;text-align:center;">加载中…</p>';
     document.getElementById('wrongBookActions').innerHTML = '';
     const result = await apiFetch('/api/student/wrong-items?module_type=' + encodeURIComponent(m.id) + '&unmastered=1');
@@ -1581,12 +1581,13 @@ function autoSubmit() {
     try { speechSynthesis.cancel(); } catch(e) {}
     const userAnswer = document.getElementById('answerInput').value.trim().toLowerCase();
     const correctAnswer = testWords[currentTestIndex].toLowerCase();
-    const isCorrect = userAnswer === correctAnswer;
+    const isCorrect = userAnswer === correctAnswer && userAnswer !== '';
+    // 超时未作答按答错计入错题本（不要标 skipped，否则旧后端会丢弃）
     testResults.push({
         word: testWords[currentTestIndex],
         userAnswer: userAnswer || '(未作答)',
         isCorrect: isCorrect,
-        skipped: userAnswer === ''
+        skipped: false
     });
     nextQuestion();
 }
@@ -1600,12 +1601,13 @@ function submitAnswer() {
     try { speechSynthesis.cancel(); } catch(e) {}
     const userAnswer = document.getElementById('answerInput').value.trim().toLowerCase();
     const correctAnswer = testWords[currentTestIndex].toLowerCase();
-    const isCorrect = userAnswer === correctAnswer;
+    const isCorrect = userAnswer === correctAnswer && userAnswer !== '';
+    // 空提交与超时一样按答错入本；显式「跳过」仍走 skipWord
     testResults.push({
         word: testWords[currentTestIndex],
         userAnswer: userAnswer || '(未作答)',
         isCorrect: isCorrect,
-        skipped: userAnswer === ''
+        skipped: false
     });
     nextQuestion();
 }
@@ -1769,10 +1771,13 @@ function applyDictationWrongBookResults(results, moduleId) {
         body: JSON.stringify({
             module_type: moduleId,
             results: results.map(function(r) {
+                var ans = String(r.userAnswer == null ? '' : r.userAnswer).trim();
+                var emptyOrSkip = !ans || ans === '(未作答)' || ans === '(跳过)';
+                // 空提交/跳过一律按答错入本，避免 skipped 被后端丢弃
                 return {
                     word: r.word,
-                    is_correct: !!r.isCorrect,
-                    skipped: !!r.skipped
+                    is_correct: !!r.isCorrect && !emptyOrSkip,
+                    skipped: false
                 };
             })
         })
