@@ -1852,6 +1852,28 @@ def phonics_day_index(conn) -> int:
     return max(1, min(15, d))
 
 
+def _phonics_catch_up(conn) -> int:
+    """跳过已全部学会的课日，避免卡在「全是已完成、按钮点不了」.
+
+    旧逻辑只在 phonics_complete 里 +1，且每天只能推进一次；若某日课已学完
+    但序号没跳（同日多课、或隔很多天再进），打开拼读会永远全灰。
+    """
+    data = load_phonics_rules()
+    max_day = int(data.get('meta', {}).get('days', 15))
+    learned = _phonics_learned(conn)
+    day = phonics_day_index(conn)
+    start = day
+    while day < max_day:
+        day_ids = [r['id'] for r in data['rules'] if r['day'] == day]
+        if not day_ids or not all(i in learned for i in day_ids):
+            break
+        day += 1
+    if day != start:
+        _meta_set(conn, 'phonics_day', day)
+        conn.commit()
+    return day
+
+
 def syll_mode_for(conn) -> str:
     """音节脚手架：1~2 周 always，3~4 周 tap，5 周起 hide。非零基础 hide。"""
     if get_meta(conn, 'track', 'normal') != 'beginner':
@@ -1882,9 +1904,9 @@ def _phonics_learned(conn) -> set:
 
 
 def phonics_today(conn) -> dict:
-    """今日拼读课：按 phonics_day 取 2~3 条规则。"""
+    """今日拼读课：按 phonics_day 取 2~3 条规则（先 catch-up 已学完的课日）。"""
     data = load_phonics_rules()
-    day = phonics_day_index(conn)
+    day = _phonics_catch_up(conn)
     rules = [r for r in data['rules'] if r['day'] == day]
     # 全局已学 ∪ 当日已学（后者兼容旧数据，避免升级瞬间丢进度）
     done = _phonics_learned(conn) | set(
@@ -1915,7 +1937,7 @@ def phonics_today(conn) -> dict:
 
 
 def phonics_complete(conn, rule_id: str) -> dict:
-    """完成一条规则：记入全局已学 + 加入互锁优先列表；当日全完成后 phonics_day+1。"""
+    """完成一条规则：记入全局已学 + 加入互锁优先列表；课日学完则跳到下一未完成课。"""
     if not rule_id:
         return {'error': 'rule_id required'}
     data = load_phonics_rules()
@@ -1938,14 +1960,9 @@ def phonics_complete(conn, rule_id: str) -> dict:
         # 只保留最近 6 条，避免优先集过大
         prio = prio[-6:]
         _meta_set(conn, 'phonics_priority', json.dumps(prio, ensure_ascii=False))
-    day = phonics_day_index(conn)
-    day_ids = [r['id'] for r in data['rules'] if r['day'] == day]
-    if day_ids and all(i in learned for i in day_ids):
-        if get_meta(conn, 'phonics_advanced_' + today, '0') != '1':
-            nxt = min(15, day + 1)
-            _meta_set(conn, 'phonics_day', nxt)
-            _meta_set(conn, 'phonics_advanced_' + today, '1')
     conn.commit()
+    # catch-up 会跳过本课日及此前已学完的课（不再用「每天只 +1」门闩卡死）
+    _phonics_catch_up(conn)
     return {'ok': True, 'today': phonics_today(conn)}
 
 
