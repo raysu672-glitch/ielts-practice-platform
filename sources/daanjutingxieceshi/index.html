@@ -88,17 +88,17 @@ function getQueryParam(name) {
 let testReportSent = false;
 
 function collectListeningDetails() {
-  return testQuestions.filter(function(q) {
-    return q.userAnswer != null;
-  }).map(function(q) {
-    var ok = q.userAnswer === q.correctChoiceIdx;
+  // 未选题也写入 details（is_correct=false），否则中途退出时未答题进不了错题本
+  return testQuestions.map(function(q) {
+    var answered = q.userAnswer != null;
+    var ok = answered && q.userAnswer === q.correctChoiceIdx;
     return {
       item_key: String(q.id),
       id: q.id,
       title: q.original,
       original: q.original,
       answer: q.answer,
-      selectedAnswer: q.userAnswer,
+      selectedAnswer: answered ? q.userAnswer : null,
       is_correct: ok,
       isCorrect: ok
     };
