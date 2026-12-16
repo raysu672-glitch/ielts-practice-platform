@@ -2672,6 +2672,61 @@ class TaskApiTests(unittest.TestCase):
         self.assertEqual(row["yesterday_done"], 5)
         self.assertEqual(row["row_status"], "green")
 
+    def test_overview_purple_after_three_red_days(self) -> None:
+        """连续 3 个已结束日都是「有任务且一条没做」→ 紫灯；只红一两天仍是红灯。"""
+        conn = _connect()
+        put_plan_draft(
+            conn,
+            "2025001",
+            [{"item_type": "study", "unit_id": "reading_synonym_u01"}],
+        )
+        apply_draft_to_live(conn, "2025001")
+        self._backdate_plan_start(conn, "2026-08-01")
+        pid = conn.execute(
+            "SELECT id FROM plan_items WHERE student_id='2025001'"
+        ).fetchone()["id"]
+        today = "2026-09-04"
+        days = ["2026-09-01", "2026-09-02", "2026-09-03"]
+
+        def _put(day: str, state: str) -> None:
+            conn.execute(
+                "DELETE FROM daily_tasks WHERE student_id='2025001' AND task_date=?",
+                (day,),
+            )
+            conn.execute(
+                """
+                INSERT INTO daily_tasks
+                (student_id, task_date, plan_item_id, priority_class, sort_in_day, state, locked, forced)
+                VALUES ('2025001', ?, ?, 'fresh', 0, ?, 1, 0)
+                """,
+                (day, pid, state),
+            )
+            conn.commit()
+
+        for day in days:
+            _put(day, "todo")
+        row = _student_overview_row(conn, "2025001", "测试学生", today, hour=10)
+        self.assertEqual(row["row_status"], "purple")
+        data = class_overview(
+            conn,
+            task_date=today,
+            now=datetime(2026, 9, 4, 12, 0, tzinfo=SHANGHAI),
+        )
+        self.assertEqual(data["students"][0]["row_status"], "purple")
+        self.assertEqual(data["stats"]["red_streak"], 1)
+        self.assertEqual(data["stats"]["need_attention"], 1)
+
+        # 前天做完了，只剩昨天一条没做 → 仍是红灯
+        _put("2026-09-01", "done_study")
+        row = _student_overview_row(conn, "2025001", "测试学生", today, hour=10)
+        self.assertEqual(row["row_status"], "red")
+
+        # 中间那天做了一部分（这里只有 1 条，改成做完）再断一次
+        _put("2026-09-01", "todo")
+        _put("2026-09-02", "done_study")
+        row = _student_overview_row(conn, "2025001", "测试学生", today, hour=10)
+        self.assertEqual(row["row_status"], "red")
+
     def test_class_overview_yesterday_incomplete(self) -> None:
         conn = _connect()
         put_plan_draft(

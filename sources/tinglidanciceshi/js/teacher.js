@@ -3078,13 +3078,14 @@ function filterTaskOverviewRows(rows) {
         }
         if (_taskOverviewFilters.backlog && !(r.backlog > 0)) return false;
         if (_taskOverviewFilters.stageTests && !(Number(r.stage_test_pending) > 0)) return false;
-        if (_taskOverviewFilters.attention && r.row_status !== 'red') return false;
+        if (_taskOverviewFilters.attention && r.row_status !== 'red' && r.row_status !== 'purple') return false;
         if (_taskOverviewFilters.noPlan && r.plan_status !== 'none') return false;
         return true;
     });
 }
 
 function taskOverviewStatusEmoji(st) {
+    if (st === 'purple') return '🟣';
     if (st === 'red') return '🔴';
     if (st === 'yellow') return '🟡';
     if (st === 'green') return '🟢';
@@ -3092,6 +3093,7 @@ function taskOverviewStatusEmoji(st) {
 }
 
 function taskOverviewRowBg(st) {
+    if (st === 'purple') return 'background:#f5f3ff;';
     if (st === 'red') return 'background:#fff5f5;';
     if (st === 'yellow') return 'background:#fffbeb;';
     if (st === 'green') return '';
@@ -3125,6 +3127,7 @@ function renderTaskClassOverview() {
             ' · 昨日未完成 ' + (st.yesterday_incomplete || 0) +
             ' · 今日已全完成 ' + (st.today_all_done || 0) +
             ' · 需关注 ' + (st.need_attention || 0) +
+            ' · 连续3天 ' + (st.red_streak || 0) +
             ' · 无计划 ' + (st.no_plan || 0) +
             (data.generated_at ? (' · 更新 ' + data.generated_at) : '') +
             (rows.length !== all.length ? (' · 筛选后 ' + rows.length) : '');
@@ -3139,7 +3142,7 @@ function renderTaskClassOverview() {
     }
     var html = '<table style="width:100%;border-collapse:collapse;font-size:13px;min-width:820px;">' +
         '<thead><tr style="background:#f8fafc;text-align:left;">' +
-        '<th style="padding:8px 6px;" title="只看昨天任务：一条没做=🔴，没做完=🟡，全做完=🟢">状态</th>' +
+        '<th style="padding:8px 6px;" title="只看已经结束的日子：昨天一条没做=🔴，连续3天都一条没做=🟣，没做完=🟡，全做完=🟢">状态</th>' +
         '<th style="padding:8px 6px;">学号</th>' +
         '<th style="padding:8px 6px;">姓名</th>' +
         '<th style="padding:8px 6px;">昨日任务</th>' +
@@ -3198,7 +3201,10 @@ function renderTaskClassOverview() {
         html += '<tr style="border-top:1px solid #f1f5f9;cursor:pointer;' +
             taskOverviewRowBg(r.row_status) + '" ' +
             'onclick="openStudentPlanFromOverview(\'' + sidJs + '\')">' +
-            '<td style="padding:8px 6px;">' + taskOverviewStatusEmoji(r.row_status) + '</td>' +
+            '<td style="padding:8px 6px;" title="' +
+            (r.row_status === 'purple' ? '连续3天都是一条没做' :
+                (r.row_status === 'red' ? '昨天一条没做，更早的日子不是' : '')) +
+            '">' + taskOverviewStatusEmoji(r.row_status) + '</td>' +
             '<td style="padding:8px 6px;">' + sid + '</td>' +
             '<td style="padding:8px 6px;">' + escapeTeacherAttr(r.name || '') + pendingTag + '</td>' +
             '<td style="padding:8px 6px;">' + yCell + '</td>' +
