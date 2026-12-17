@@ -45,6 +45,8 @@ push 到 `main` 后，GitHub Actions 会自动运行 `scripts/deploy.py`。也�
 
 默认部署**不会**覆盖线上 `data/*.db`、`config/ai.env`、`config/oss.env` 与音频文件。
 
+作文批改库默认在 `data/writing_ielts_data.db`（不再放在 `sources/.../ielts_data.db`），`deploy.py` 会在发布前后快照并对 `practice_records` 行数做防丢校验；行数变少会自动回滚快照并中止部署。
+
 ### 5. 检查 `/api/health`
 
 ```powershell

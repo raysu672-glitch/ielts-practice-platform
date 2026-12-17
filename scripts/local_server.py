@@ -4767,7 +4767,14 @@ def maybe_start_writing_backend(base_url: str, auto_start: bool) -> Optional[sub
         print(f"Writing backend missing at {WRITING_BACKEND_DIR}")
         return None
     python_bin = resolve_writing_python()
-    print(f"Starting writing backend at {base_url} with {python_bin} ...")
+    writing_db = ROOT / "data" / "writing_ielts_data.db"
+    writing_db.parent.mkdir(parents=True, exist_ok=True)
+    child_env = os.environ.copy()
+    child_env.setdefault("IELTS_WRITING_DB_PATH", str(writing_db))
+    print(
+        f"Starting writing backend at {base_url} with {python_bin} "
+        f"(db={child_env['IELTS_WRITING_DB_PATH']}) ..."
+    )
     proc = subprocess.Popen(
         [
             python_bin,
@@ -4780,6 +4787,7 @@ def maybe_start_writing_backend(base_url: str, auto_start: bool) -> Optional[sub
             "8080",
         ],
         cwd=str(WRITING_BACKEND_DIR),
+        env=child_env,
     )
     for _ in range(30):
         time.sleep(0.5)

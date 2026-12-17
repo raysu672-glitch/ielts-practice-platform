@@ -11,6 +11,7 @@ import sqlite3
 import traceback
 from contextlib import asynccontextmanager
 from datetime import datetime
+from pathlib import Path
 from typing import List, Optional
 
 import httpx
@@ -19,6 +20,8 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse, HTMLResponse
 from pydantic import BaseModel
+
+from db_path import ensure_writing_db, resolve_writing_db_path
 
 _BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
 # 仓库根目录：.../sources/xiezuopigai/ielts-writing-backend -> ../../..
@@ -31,7 +34,14 @@ load_dotenv(override=False)  # 兼容进程环境 / systemd EnvironmentFile
 logger = logging.getLogger("ielts-backend")
 
 # ===== 数据库 =====
-DB_PATH = os.path.join(_BACKEND_DIR, "ielts_data.db")
+# 默认落在 data/writing_ielts_data.db，避免部署解压 sources 时冲掉作文报告。
+_LEGACY_DB_PATH = os.path.join(_BACKEND_DIR, "ielts_data.db")
+DB_PATH = str(
+    ensure_writing_db(
+        resolve_writing_db_path(backend_dir=_BACKEND_DIR, project_root=_PROJECT_ROOT),
+        Path(_LEGACY_DB_PATH),
+    )
+)
 
 
 def init_db():

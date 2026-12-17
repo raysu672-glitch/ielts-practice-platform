@@ -280,11 +280,14 @@ def pull_db(
 
 def list_remote_dbs(ssh, base: str) -> list[tuple[str, int]]:
     data_dir = f"{base.rstrip('/')}/data"
-    writing_db = (
+    # Prefer protected data/ copy; keep legacy path for older servers.
+    writing_db_data = f"{data_dir}/writing_ielts_data.db"
+    writing_db_legacy = (
         f"{base.rstrip('/')}/sources/xiezuopigai/ielts-writing-backend/ielts_data.db"
     )
     cmd = (
-        f"for f in {data_dir}/*.db {shlex.quote(writing_db)}; do "
+        f"for f in {data_dir}/*.db "
+        f"{shlex.quote(writing_db_data)} {shlex.quote(writing_db_legacy)}; do "
         f'[ -f "$f" ] && echo "$f $(stat -c%s "$f")"; '
         f"done"
     )
