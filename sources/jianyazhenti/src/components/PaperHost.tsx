@@ -172,10 +172,20 @@ export default function PaperHost({
       if (!item || painted.has(num)) return
       painted.add(num)
 
-      const host =
-        (inp.closest('.qt-a, .gap, .blank, label.opt-label, .opt-list') as HTMLElement | null) ||
-        inp.parentElement
-      if (!host) return
+      // 只挂到「只含一个题号」的紧包裹（单选/判断整题着色）；
+      // 多空共用 td、或多选题共用 opt-list 时挂在本题 input 后，避免 hint 挤成一团倒序。
+      const wrap = inp.closest(
+        '.gap, .blank, label.opt-label, .qt-a, .opt-list',
+      ) as HTMLElement | null
+      let host: HTMLElement = inp
+      if (wrap) {
+        const nums = new Set<string>()
+        wrap.querySelectorAll('input[data-question-num]').forEach((n) => {
+          const q = n.getAttribute('data-question-num')
+          if (q) nums.add(q)
+        })
+        if (nums.size === 1) host = wrap
+      }
 
       host.classList.add('asg-review-mark', `is-${item.status}`)
 

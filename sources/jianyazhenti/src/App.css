@@ -2037,14 +2037,22 @@
   color: #8a5a12;
 }
 
+input.asg-review-mark.is-correct,
 .asg-review-mark.is-correct input,
 .asg-review-mark.is-correct .qt-a {
   outline: 1px solid rgba(31, 122, 77, 0.45);
 }
 
+input.asg-review-mark.is-wrong,
 .asg-review-mark.is-wrong input,
 .asg-review-mark.is-wrong .qt-a {
   outline: 1px solid rgba(139, 30, 30, 0.45);
+}
+
+input.asg-review-mark.is-blank,
+.asg-review-mark.is-blank input,
+.asg-review-mark.is-blank .qt-a {
+  outline: 1px solid rgba(138, 90, 18, 0.45);
 }
 
 @media (max-width: 900px) {
