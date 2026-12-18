@@ -27,14 +27,10 @@
         bolt: 'M14 2 4 14h7l-1 8L20 9h-7z'
     };
     const icon = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
-    const medal = `<svg class="medal" aria-hidden="true" viewBox="0 0 80 90">
-        <path fill="#cb4828" d="m23 44-12 42 14-6 8 9 9-37 5 37 9-10 13 5-13-41z"/>
-        <path fill="#ff7945" d="M28 52 17 83l8-3 8 9 7-36 7 36 8-11 9 3-13-34z"/>
-        <circle cx="40" cy="39" r="36" fill="#c97620"/><circle cx="40" cy="36" r="35" fill="#ffce48" stroke="#fff5b0" stroke-width="3"/>
-        <circle cx="40" cy="36" r="27" fill="#ffad28" stroke="#eb8923" stroke-width="2"/>
-        <path fill="#d57823" d="m40 16 7 14 16 3-12 11 3 16-14-8-14 8 3-16-12-11 16-3z"/>
-        <path fill="#fff3a0" d="m40 12 7 15 16 2-12 12 3 15-14-8-14 8 3-15-12-12 16-2z"/>
-        <path fill="#fffbd8" d="M40 12v24l-14 20 3-15-12-12 16-2z"/></svg>`;
+    const medal = `<svg class="medal" aria-hidden="true" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="18" fill="#0b6b5c"/>
+        <circle cx="20" cy="20" r="13" fill="none" stroke="#d9efe9" stroke-width="2"/>
+        <path fill="#fff" d="m20 10 2.6 5.4 6 .9-4.3 4.2 1 5.9L20 23.2 14.7 26.4l1-5.9-4.3-4.2 6-.9z"/></svg>`;
     let view, selectedId, goalId, demoRaw, demoNow, panel, poll, loading, resultTitle;
     let seen = new Set();
     const stageFor = unit => {
@@ -207,20 +203,26 @@
         const focus = document.activeElement?.dataset;
         const {route, badges} = view;
         const {subject, stage} = stageFor(selected());
-        $('count').innerHTML = `${route.passed}<small> / ${route.total} 关</small>`;
-        $('fill').style.width = `${route.passed * 100 / route.total}%`;
-        $('awards').innerHTML = `${medal}<span>徽章</span> ${badges.earned}<small>/ ${badges.total}</small>`;
+        const zone = view.zones.find(z => z.key === subject.zoneKey);
+        $('count').innerHTML = `${route.passed}<small> / ${route.total}</small>`;
+        $('fill').style.width = `${route.total ? route.passed * 100 / route.total : 0}%`;
+        $('awards').innerHTML = `${medal}<span>段徽章</span> ${badges.earned}<small>/ ${badges.total}</small>`;
         $('zones').innerHTML = view.zones.map(z => `<button data-action="zone" data-id="${z.key}"
             aria-pressed="${subject.zoneKey === z.key}">${icon(z.key)}${z.name}<small>${z.passed}/${z.total}</small></button>`).join('');
-        $('subject').innerHTML = `<button data-action="modules">${esc(subject.name)} ${icon('down')}</button>
-            <span>已过 ${subject.passed} / ${subject.total} 关</span>`;
+        $('subjects').innerHTML = zone.subjects.map(s => `<button data-action="subject" data-id="${esc(s.moduleType)}"
+            aria-pressed="${s.moduleType === subject.moduleType}">
+            <strong>${esc(s.name)}</strong><small>${s.passed}/${s.total}</small></button>`).join('');
+        $('subject').innerHTML = `<h3>${esc(subject.name)}</h3>
+            <p>科目 ${subject.passed}/${subject.total} 关 · ${subject.stages.length} 段 ·
+            当前 ${stage.label}${stage.complete ? '（徽章已点亮）' : `（距徽章还差 ${stage.total - stage.passed} 关）`}</p>`;
         $('pager').innerHTML = `<button data-action="prev" aria-label="上一段" ${stage.index ? '' : 'disabled'}>${icon('prev')}</button>
-            <button data-action="modules">${stage.label} / ${subject.stages.length}</button>
+            <button data-action="modules">${stage.index + 1} / ${subject.stages.length}</button>
             <button data-action="next" aria-label="下一段" ${stage.index + 1 === subject.stages.length ? 'disabled' : ''}>${icon('next')}</button>`;
-        renderTrail(stage, changes);
         renderDock(stage);
+        renderTrail(subject, stage, changes);
+        renderOverview(subject, stage);
         if (demo) $('clock').textContent = `模拟时间：${date.format(demoNow)} ${time.format(demoNow)}（北京时间）`;
-        for (const id of ['subject', 'zones', 'count', 'awards']) {
+        for (const id of ['subject', 'zones', 'subjects', 'count', 'awards']) {
             $(id).classList.remove('gain');
             if (changes?.passed.length) {
                 void $(id).offsetWidth;
@@ -233,47 +235,65 @@
         }
     }
 
-    // 一屏最多三站。长段只分屏，不拆分徽章；路和站点共用同一套百分比坐标。
-    function renderTrail(st, changes) {
-        const start = Math.floor(st.unitIds.indexOf(selectedId) / 3) * 3;
-        const units = inStage(st).slice(start, start + 3);
-        const more = start + units.length < st.total;
-        const xs = [[31, 72], [18, 47, 81], [13, 37, 60, 85]][units.length - 1];
-        const ys = [[65, 51], [69, 52, 65], [69, 52, 67, 48]][units.length - 1];
-        const at = i => `style="left:${xs[i]}%;top:${ys[i]}%"`;
-        let road = `M-6 57 C4 57 4 ${ys[0]} ${xs[0]} ${ys[0]}`;
-        for (let i = 1; i < xs.length; i++) {
-            const mid = (xs[i - 1] + xs[i]) / 2;
-            road += ` C${mid} ${ys[i - 1]} ${mid} ${ys[i]} ${xs[i]} ${ys[i]}`;
-        }
-        road += ` Q95 ${ys.at(-1)} 106 68`;
-        const path = `<svg class="road" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <path d="${road}"/><path d="${road}"/><path d="${road}"/></svg>`;
-        const nodes = units.map((u,i) => {
-            const target = u === goal();
-            const passed = u.route === 'passed';
-            const lit = changes?.passed.includes(u.unitId) || changes?.restored.includes(u.unitId);
-            const caption = target ? (goalId ? '我的目标' : '下一关') : u.route === 'pending'
-                ? '折算待定' : passed ? mastery(u) : u.studied ? '已学未过' : '未过关';
-            const num = u.unitNo || u.indexInSubject + 1;
-            return `<button class="station ${u.route} ${target ? 'target' : ''} ${lit ? 'lit' : ''}"
-                ${at(i)} data-action="unit" data-id="${esc(u.unitId)}" aria-current="${selected() === u}"
-                aria-label="${esc(u.title)}，${label(u)}${target ? '，当前目标' : ''}">
-                ${target ? `<span class="pointer">${icon('flag')}${caption}</span>` : ''}
-                <span class="stone ${u.mastery.state}" style="--value:${(u.mastery.value || 0)*360}deg">
-                    <b>${passed ? icon('check') : num}</b>
-                </span>
-                <span class="caption"><strong>${esc(u.title).replace(' · ', '<span class="break"> · </span>')}</strong>
-                    ${target ? (u.studied ? '<small>已学未过</small>' : '') : `<small>${caption}</small>`}</span>
-            </button>`;
+    function stationCard(u, changes) {
+        const target = u === goal();
+        const passed = u.route === 'passed';
+        const lit = changes?.passed.includes(u.unitId) || changes?.restored.includes(u.unitId);
+        const studied = !passed && u.route !== 'pending' && u.studied;
+        const num = u.unitNo || u.indexInSubject + 1;
+        const mark = passed
+            ? `<span class="mark ${u.mastery.state}" style="--value:${(u.mastery.value || 0) * 360}deg"><b>${icon('check')}</b></span>`
+            : `<span class="mark"><b>${num}</b></span>`;
+        return `<button class="station ${u.route} ${studied ? 'studied' : ''} ${target ? 'target' : ''} ${lit ? 'lit' : ''}"
+            data-action="unit" data-id="${esc(u.unitId)}" aria-current="${selected() === u}"
+            aria-label="${esc(u.title)}，${label(u)}${target ? '，当前目标' : ''}">
+            ${target ? `<span class="tag">${goalId ? '我的目标' : '下一关'}</span>` : ''}
+            ${mark}
+            <span class="title">${esc(u.title)}</span>
+            <span class="state">${label(u)}${u.mastery.value === null || u.route !== 'passed' ? '' : ' · ' + pct(u.mastery.value)}</span>
+        </button>`;
+    }
+
+    // 整科线路一次铺开：每段关卡 + 段徽章；不拆徽章。
+    function renderTrail(subject, focusStage, changes) {
+        $('trail').innerHTML = subject.stages.map(st => {
+            const units = inStage(st);
+            const earned = st.complete && st.unitIds.some(id => changes?.passed.includes(id));
+            const cards = units.map(u => stationCard(u, changes)).join('');
+            const prize = `<button class="prize ${st.complete ? 'earned' : ''} ${earned ? 'lit' : ''}" data-action="stage"
+                data-id="${esc(candidate(units).unitId)}">
+                ${medal}<strong>${st.label}徽章</strong>
+                <small>${st.complete ? '已点亮' : `还差 ${st.total - st.passed} 关`}</small></button>`;
+            return `<section class="stage-lane ${st === focusStage ? 'focus' : ''}" aria-label="${esc(subject.name)} ${st.label}">
+                <header><strong>${st.label}</strong>
+                <span>${st.passed}/${st.total}${st.complete ? ' · 已点亮' : ''}${st === focusStage ? ' · 当前段' : ''}</span></header>
+                <div class="route-row">${cards}${prize}</div>
+            </section>`;
         }).join('');
-        const earned = st.complete && st.unitIds.some(id => changes?.passed.includes(id));
-        const end = more ? `<button class="station" ${at(units.length)} data-action="page" data-id="${start+3}">
-            <span class="stone"><b>${icon('next')}</b></span><span class="caption">后 ${st.total-start-3} 关</span></button>` :
-            `<button class="station prize ${st.complete ? 'earned' : ''} ${earned ? 'lit' : ''}" ${at(units.length)} data-action="stage">
-            ${medal}<span class="caption"><strong>段徽章</strong><small>${st.complete ? '已点亮' : `还差 ${st.total-st.passed} 关`}</small></span></button>`;
-        const back = start ? `<button class="back" data-action="page" data-id="${start-3}">‹ 前三关</button>` : '';
-        $('trail').innerHTML = path + nodes + end + back;
+    }
+
+    function renderOverview(subject, stage) {
+        $('overview').innerHTML = `<h4>本科目线路总览</h4><div class="stage-strip">${subject.stages.map(st => {
+            const units = inStage(st);
+            const cells = units.map(u => {
+                const n = u.unitNo || u.indexInSubject + 1;
+                const cls = [
+                    u.route,
+                    u.studied && u.route === 'open' ? 'studied' : '',
+                    u === goal() ? 'target' : '',
+                    u === selected() ? 'current' : ''
+                ].filter(Boolean).join(' ');
+                return `<button class="cell ${cls}" data-action="jump" data-id="${esc(u.unitId)}"
+                    title="${esc(u.title)} · ${label(u)}" aria-label="${esc(u.title)}，${label(u)}">${u.route === 'passed' ? '✓' : n}</button>`;
+            }).join('');
+            return `<div class="stage-block">
+                <header><strong>${st.label}${st === stage ? ' · 当前' : ''}</strong>
+                <span>${st.passed}/${st.total}${st.complete ? ' · 徽章亮' : ''}</span></header>
+                <div class="cells">${cells}
+                <button class="cell badge ${st.complete ? 'earned' : ''}" data-action="jump"
+                    data-id="${esc(candidate(units).unitId)}">${st.complete ? '徽章' : '未亮'}</button></div>
+            </div>`;
+        }).join('')}</div>`;
     }
 
     function renderDock(st) {
@@ -282,18 +302,18 @@
         const passed = u.route === 'passed';
         const remaining = st.total - st.passed;
         const next = goal();
-        let text = `这关达标后，距本段徽章还差 ${remaining - 1} 关`;
-        if (remaining === 1) text = '这关达标，就能点亮本段徽章';
+        let text = `达标后点亮本格；本段还差 <b>${Math.max(remaining - (current && !passed ? 1 : 0), 0)}</b> 关可拿徽章`;
+        if (remaining === 1 && current && !passed) text = '这关达标，就能点亮本段徽章';
         if (inStage(st).some(x => !x.hasUnitTest && x.route !== 'passed')) {
-            text = `本段还差 ${remaining} 关，部分单元暂无单独测试`;
+            text = `本段还差 <b>${remaining}</b> 关，部分单元暂无单独测试`;
         }
         if (!u.hasUnitTest) text = u.stageTests ? '仅有多单元阶段测，暂不能单独过关' : '暂未安排测试，可以先学或换一关';
         if (u.route === 'pending') text = '阶段测已达标，折算待定，暂不计入过关';
-        if (passed) text = (u.mastery.value === null ? '暂无掌握度估算' : `掌握度 ${pct(u.mastery.value)} · ${mastery(u)}`) +
-            (st.complete ? '　本段徽章已点亮' : '　复测不影响过关数');
-        let title = resultTitle || (current ? (goalId ? '我的目标' : '下一关') : passed ? '已过关' : '查看单元');
+        if (passed) text = (u.mastery.value === null ? '暂无掌握度估算' : `掌握度 <b>${pct(u.mastery.value)}</b> · ${mastery(u)}`) +
+            (st.complete ? ' · 本段徽章已点亮' : ' · 复测不影响过关数');
+        let kicker = resultTitle || (current ? (goalId ? '我的目标' : '下一关') : passed ? '已过关' : '查看单元');
         if (!next && !resultTitle) {
-            title = view.route.pending ? `还有 ${view.route.pending} 关待折算` : '已全部过关';
+            kicker = view.route.pending ? `还有 ${view.route.pending} 关待折算` : '已全部过关';
         }
         if (resultTitle && passed && !u.mastery.retestFailed) {
             text = st.complete ? `${st.label}徽章已点亮` : `本段 ${st.passed}/${st.total} 关`;
@@ -302,11 +322,15 @@
         }
         const primary = !current && next ? `<button class="primary" data-action="locate">看下一关 ${icon('arrow')}</button>` :
             `<button class="primary" data-action="unit" data-id="${esc(u.unitId)}">${passed ? '查看成绩' : u.hasUnitTest ? '挑战这一关' : '查看单元'} ${icon('arrow')}</button>`;
-        $('dock').innerHTML = `<div class="mission">${resultTitle && st.complete ? medal : icon(passed ? 'check' : 'flag')}
-            <div><h2>${title} · ${esc(u.title)}</h2><p>${text}</p></div></div>
-            <div class="actions">${primary}
-            <button class="secondary" data-action="review">${icon('review')}复测巩固 <b>${view.reviewQueue.length}</b></button>
-            <button class="plain" data-action="catalog">${icon('map')}自己选关</button></div>`;
+        $('dock').innerHTML = `<div>
+            <div class="kicker">${icon(passed && resultTitle ? 'check' : 'flag')}${kicker}</div>
+            <h2>${esc(u.title)}</h2>
+            <p class="meta">${esc(u.subjectName)} · ${st.label} · ${text}</p>
+        </div>
+        <div class="actions">${primary}
+            <button class="secondary" data-action="review">${icon('review')}复测 <b>${view.reviewQueue.length}</b></button>
+            <button class="secondary" data-action="catalog">${icon('map')}自己选关</button>
+        </div>`;
     }
 
     function unitRow(u) {
@@ -429,16 +453,24 @@
             navigate(candidate(zone.subjects.flatMap(s => s.units)));
             break;
         }
+        case 'subject': {
+            const sub = view.subjects.find(s => s.moduleType === id);
+            navigate(candidate(sub.units));
+            break;
+        }
         case 'prev': case 'next':
             navigate(candidate(inStage(subject.stages[stage.index + (action === 'prev' ? -1 : 1)])));
             break;
-        case 'page': navigate(inStage(stage)[Number(id)]); break;
         case 'locate': navigate(goal()); break;
         case 'jump': navigate(u); break;
         case 'unit': navigate(u); openPanel('unit'); break;
         case 'pick': setGoal(id); navigate(u); break;
         case 'clear': setGoal(null); navigate(goal()); break;
-        case 'review': case 'catalog': case 'awards': case 'stage': case 'modules':
+        case 'stage':
+            if (u) selectedId = u.unitId;
+            openPanel(action, u || selected());
+            break;
+        case 'review': case 'catalog': case 'awards': case 'modules':
             openPanel(action); break;
         default: if (demo) simulate(action, id);
         }
@@ -447,7 +479,7 @@
     $('catalog').innerHTML = `${icon('map')}全部关卡`;
     if (demo) startDemo();
     else {
-        document.addEventListener('visibilitychange', refresh);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
         window.addEventListener('focus', refresh);
         refresh();
     }

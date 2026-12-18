@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>闯关地图 · 藕叶英语</title>
-  <link rel="stylesheet" href="./progress.css?v=20261218">
-  <script defer src="./progress_model.js?v=20261218"></script>
-  <script defer src="./demo_data.js?v=20261218"></script>
-  <script defer src="./progress.js?v=20261218"></script>
+  <link rel="stylesheet" href="./progress.css?v=20261218c">
+  <script defer src="./progress_model.js?v=20261218c"></script>
+  <script defer src="./demo_data.js?v=20261218c"></script>
+  <script defer src="./progress.js?v=20261218c"></script>
 </head>
 <body>
   <a href="#main" class="skip">跳到地图</a>
@@ -15,17 +15,19 @@
     <div class="wrap">
       <div class="brand">
         <svg viewBox="0 0 40 40" aria-hidden="true">
-          <rect width="40" height="40" rx="12" fill="#09876f"/>
+          <rect width="40" height="40" rx="10" fill="#0b6b5c"/>
           <path fill="#fff" d="M5 29 16 10l6 11 4-6 9 14H23l-7-12-7 12Z"/>
-          <circle cx="27" cy="10" r="4" fill="#ffce57"/>
+          <circle cx="27" cy="10" r="4" fill="#e8c15a"/>
         </svg>
-        <strong>藕叶英语</strong>
+        <div>
+          <strong>藕叶英语</strong>
+          <span>闯关地图</span>
+        </div>
       </div>
-      <h1>闯关地图</h1>
       <span id="brandDemo" hidden>交互演示 · 示例数据</span>
       <div id="summary" hidden>
         <button data-action="catalog" class="total" aria-label="查看全程进度">
-          <span>总进度</span><b id="count"></b><span class="track"><i id="fill"></i></span>
+          <span>全程</span><b id="count"></b><span class="track"><i id="fill"></i></span>
         </button>
         <button data-action="awards" id="awards"></button>
       </div>
@@ -38,32 +40,32 @@
     <div class="notice error" id="error" role="alert" hidden></div>
     <section id="state" aria-live="polite"><h2>正在读取计划清单…</h2></section>
     <div id="board" hidden>
-      <nav class="nav" aria-label="单元区">
+      <section class="mission" id="dock" aria-label="当前目标"></section>
+      <nav class="nav" aria-label="技能区">
         <div id="zones"></div>
         <button class="plain" data-action="catalog" id="catalog"></button>
       </nav>
+      <nav class="subjects" id="subjects" aria-label="本区训练项目"></nav>
       <section class="board" aria-label="当前路线">
-        <div class="scene">
-          <svg class="balloon" viewBox="0 0 80 112" aria-hidden="true">
-            <path d="m31 77 4 16h10l4-16" fill="none" stroke="#925938" stroke-width="2"/>
-            <path fill="#98532f" d="M33 92h14l-2 10H35z"/><path fill="#d28d4d" d="M32 91h16v4H32z"/>
-            <path fill="#ff6942" d="M40 3C-7 3-5 51 30 80h20C85 51 87 3 40 3"/>
-            <path fill="#ffedc3" d="M40 3C8 4 7 47 33 80h14C73 47 72 4 40 3"/>
-            <path fill="#ff7e39" d="M40 3C25 8 29 53 37 80h6C51 53 55 8 40 3"/>
-            <path fill="#a03b29" opacity=".18" d="M56 6q27 59-30 70l5 5h19Q102 29 56 6"/>
-          </svg>
-          <div class="heading">
-            <div id="subject"></div>
-            <div class="pager" id="pager"></div>
-          </div>
-          <div id="trail"></div>
+        <div class="heading">
+          <div id="subject"></div>
+          <div class="pager" id="pager"></div>
         </div>
-        <div class="dock" id="dock"></div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="lg open"></i>未过</span>
+          <span><i class="lg studied"></i>已学未测</span>
+          <span><i class="lg passed"></i>已过关</span>
+          <span><i class="lg pending"></i>折算待定</span>
+          <span><i class="lg target"></i>当前目标</span>
+          <span><i class="lg fading"></i>掌握褪色</span>
+        </div>
+        <div id="trail"></div>
+        <div class="overview" id="overview" aria-label="本科目全部关卡"></div>
       </section>
-      <div class="rules">先学先测都可以，单元测试达标才过关。<span>遗忘只降掌握度，过关不倒退。</span></div>
+      <div class="rules">先学先测都可以 · 只有测试达标才过关 · 遗忘只降掌握度，过关不倒退</div>
       <div class="news">
         <div id="feedback" role="status" aria-live="polite"></div>
-        <button data-action="rules" class="plain">过关和掌握度怎么算？</button>
+        <button data-action="rules" class="plain">规则说明</button>
       </div>
       <div id="demo" hidden>
         <strong>交互演示 · 示例数据</strong>
@@ -84,7 +86,7 @@
     <h3>一个单元就是一关</h3>
     <p>可以先学，也可以直接测。单元测试达标才过关；学完只标记「已学」。整段每关都通过，就点亮段徽章。</p>
     <h3>过关不会因遗忘而撤销</h3>
-    <p>勾代表已过关，外圈是估算的掌握度。低于 90% 开始褪色，低于 80% 或复测未过提示复测。复测达标可恢复，不重复加关。衰减参数暂定，未经校准。</p>
+    <p>勾代表已过关，外圈/色条是估算的掌握度。低于 90% 开始褪色，低于 80% 或复测未过提示复测。复测达标可恢复，不重复加关。衰减参数暂定，未经校准。</p>
     <h3>哪些成绩还没算进去？</h3>
     <p>琥珀斜纹表示多单元阶段测已达标，折算待定，不算单元过关。起始进度政策未定，不折算入学成绩，也不预测雅思分数。</p>
     <p>总路线取自原系统计划清单，增删会重算。新版仅供体验，正式完成以原系统勾选为准。</p>
