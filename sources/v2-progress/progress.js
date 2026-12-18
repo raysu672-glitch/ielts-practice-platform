@@ -1,900 +1,453 @@
-(function () {
+(() => {
     'use strict';
-
-    var Model = window.V2ProgressModel;
-    var Demo = window.V2ProgressDemo;
-    var POLL_MS = 15000;
-    var API = '/api/v2/progress/me';
-    var TZ = 'Asia/Shanghai';
-
-    var params = new URLSearchParams(window.location.search);
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    var state = {
-        mode: params.has('demo') ? 'demo' : 'live',
-        raw: null,
-        view: null,
-        selectedSubject: null,
-        selectedStage: null,
-        selectedUnit: null,
-        lastOkAt: null,
-        pollTimer: null,
-        loading: false,
-        demoStart: null,
-        demoNow: null,
-        goalId: null,
-        goalAchieved: null
+    const Model = window.V2ProgressModel;
+    const Demo = window.V2ProgressDemo;
+    const demo = new URLSearchParams(location.search).get('demo') === '1';
+    const $ = id => document.getElementById(id);
+    const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+    const time = new Intl.DateTimeFormat('zh-CN', {
+        timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    });
+    const date = new Intl.DateTimeFormat('zh-CN', {timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric'});
+    const pct = value => Math.floor(value * 100 + 1e-9) + '%';
+    const paths = {
+        listening: 'M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H5a2 2 0 0 1-2-2zM21 13h-4v7h2a2 2 0 0 0 2-2z',
+        reading: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+        writing: 'm4 16-1 5 5-1L21 7l-4-4zM14 6l4 4M13 21h8',
+        speaking: 'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6',
+        other: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+        map: 'm2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15M16 6v15',
+        check: 'm5 12 5 5 9-10',
+        next: 'm9 6 6 6-6 6', prev: 'm15 6-6 6 6 6', down: 'm6 9 6 6 6-6',
+        review: 'M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v6l4 2',
+        flag: 'M5 22V4c6-5 9 5 15 0v10c-6 5-9-5-15 0',
+        arrow: 'M3 12h17m-6-6 6 6-6 6',
+        bolt: 'M14 2 4 14h7l-1 8L20 9h-7z'
     };
-
-    var $ = function (id) { return document.getElementById(id); };
-
-    function esc(s) {
-        return String(s === null || s === undefined ? '' : s)
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const icon = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
+    const medal = `<svg class="medal" aria-hidden="true" viewBox="0 0 80 90">
+        <path fill="#cb4828" d="m23 44-12 42 14-6 8 9 9-37 5 37 9-10 13 5-13-41z"/>
+        <path fill="#ff7945" d="M28 52 17 83l8-3 8 9 7-36 7 36 8-11 9 3-13-34z"/>
+        <circle cx="40" cy="39" r="36" fill="#c97620"/><circle cx="40" cy="36" r="35" fill="#ffce48" stroke="#fff5b0" stroke-width="3"/>
+        <circle cx="40" cy="36" r="27" fill="#ffad28" stroke="#eb8923" stroke-width="2"/>
+        <path fill="#d57823" d="m40 16 7 14 16 3-12 11 3 16-14-8-14 8 3-16-12-11 16-3z"/>
+        <path fill="#fff3a0" d="m40 12 7 15 16 2-12 12 3 15-14-8-14 8 3-15-12-12 16-2z"/>
+        <path fill="#fffbd8" d="M40 12v24l-14 20 3-15-12-12 16-2z"/></svg>`;
+    let view, selectedId, goalId, demoRaw, demoNow, panel, poll, loading, resultTitle;
+    let seen = new Set();
+    const stageFor = unit => {
+        const subject = view.subjects.find(s => s.moduleType === unit.moduleType);
+        return {subject, stage: subject.stages.find(st => st.unitIds.includes(unit.unitId))};
+    };
+    const goal = () => view.unitById[goalId || view.nextMilestone?.nextUnitId];
+    const selected = () => view?.unitById[selectedId];
+    const inStage = st => st.unitIds.map(id => view.unitById[id]);
+    const candidate = units => units.find(u => u.unitId === goal()?.unitId) ||
+        units.find(u => u.route === 'open' && u.hasUnitTest) ||
+        units.find(u => u.route === 'open') || units[0];
+    const mastery = u => ({strong: '牢固', fading: '褪色', review: '需复测', none: '暂无估算'})[u.mastery.state];
+    function label(u) {
+        if (u.route === 'passed') return '已过关 · ' + mastery(u);
+        if (u.route === 'pending') return '折算待定';
+        return u.studied ? '已学未过' : '未过关';
     }
-
-    var timeFmt = new Intl.DateTimeFormat('zh-CN', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-    var dateFmt = new Intl.DateTimeFormat('zh-CN', { timeZone: TZ, month: 'numeric', day: 'numeric' });
-    function fmtTime(ms) { return timeFmt.format(new Date(ms)); }
-    function fmtDate(ms) { return ms === null || ms === undefined ? '—' : dateFmt.format(new Date(ms)); }
-    // Floor so a value just under a threshold never displays as the threshold itself.
-    function pct(v) { return Math.floor(v * 100 + 1e-9) + '%'; }
-
-    function masteryWord(state) {
-        return { strong: '掌握牢固', fading: '开始褪色', review: '需要复测', none: '—' }[state] || '—';
+    function stored(key, value) {
+        if (demo) return;
+        try {
+            const name = `v2progress.${key}.${view.student.id}`;
+            if (value === undefined) return localStorage.getItem(name);
+            if (value === null) localStorage.removeItem(name);
+            else localStorage.setItem(name, value);
+        } catch { /* 禁用本地存储时仅在当前页记忆选择 */ }
     }
-
-    // —— 数据获取 ——
-
-    function setStatus() {
-        var el = $('status');
-        if (state.mode === 'demo') {
-            el.innerHTML = '<span class="dot demo"></span>数据来源：示例数据（交互演示）';
-            return;
+    function setGoal(id) {
+        goalId = id;
+        stored('goal', id);
+    }
+    function showState(title, text, buttons = '') {
+        $('board').hidden = $('summary').hidden = true;
+        $('state').hidden = false;
+        $('state').innerHTML = `<h2>${title}</h2><p>${esc(text)}</p>${buttons}`;
+    }
+    function clearSession() {
+        view = selectedId = goalId = resultTitle = null;
+        $('dialog').close();
+        $('draft').hidden = $('plan').hidden = $('error').hidden = true;
+        $('feedback').textContent = '';
+        $('plan').textContent = '';
+    }
+    const demoLink = '<a href="?demo=1">交互演示 · 示例数据</a>';
+    async function refresh() {
+        if (loading || demo || document.hidden) return;
+        clearTimeout(poll);
+        loading = true;
+        $('refresh').disabled = true;
+        try {
+            const res = await fetch('/api/v2/progress/me', {cache: 'no-store', credentials: 'same-origin'});
+            if (res.status === 401) {
+                clearSession();
+                $('status').textContent = '平台数据库 · 未登录';
+                showState('登录后，看看你的下一关', '地图会根据你的计划清单和测试记录生成。',
+                    `<a class="primary" target="_blank" rel="noopener" href="/tinglidanciceshi/">去学生端登录 ↗</a>${demoLink}`);
+                return;
+            }
+            const result = await res.json();
+            if (!res.ok || !result.data) throw new Error(result.error?.message || '暂时读不到进度');
+            accept(result.data);
+            $('error').hidden = true;
+            $('status').textContent = `平台数据库 · 计划清单与阶段测记录 · ${time.format(Date.now())} 更新（北京时间）· 前台每 15 秒查询`;
+        } catch {
+            if (!view) {
+                $('status').textContent = '平台数据库 · 读取失败';
+                showState('暂时读不到进度', '请检查网络连接后重试。', `<button class="primary" data-action="refresh">重试</button>${demoLink}`);
+            } else {
+                $('error').hidden = false;
+                $('error').innerHTML = '更新失败，仍显示上次的进度。<button data-action="refresh">重试</button>';
+            }
+        } finally {
+            loading = false;
+            $('refresh').disabled = false;
+            poll = setTimeout(refresh, 15000);
         }
-        if (!state.lastOkAt) { el.textContent = '正在读取…'; return; }
-        var stale = !!$('errorNotice').textContent && !$('errorNotice').hidden;
-        el.innerHTML = '<span class="dot' + (stale ? ' stale' : '') + '"></span>' +
-            '数据来源：平台数据库（原系统计划清单 + 阶段测记录）· 最近更新 ' +
-            esc(fmtTime(state.lastOkAt)) + '（北京时间）· 每 15 秒自动查询，不是推送';
     }
 
-    function showState(kind, detail) {
-        var el = $('stateView');
-        SECTIONS.concat(['detail']).forEach(function (id) { $(id).hidden = true; });
-        el.hidden = false;
-        if (kind === 'loading') {
-            el.innerHTML = '<h2>正在读取你的计划清单…</h2><div class="loading-line"></div>';
-        } else if (kind === 'login') {
-            el.innerHTML = '<h2>需要先登录学生端</h2>' +
-                '<p>这张路线图读取的是你在学习平台里的计划清单和测试记录，登录后会自动显示。</p>' +
-                '<div class="actions"><a class="btn-act" href="/tinglidanciceshi/">去学生端登录</a>' +
-                '<a class="btn-quiet" href="?demo=1">先看交互演示（示例数据）</a></div>';
-        } else if (kind === 'empty') {
-            el.innerHTML = '<h2>还没有计划清单</h2>' +
-                '<p>总路线就是助教给你排的计划清单。助教排好后，这里会出现你的路线，不需要你做任何设置。</p>' +
-                (detail ? '<p>' + esc(detail) + '</p>' : '') +
-                '<div class="actions"><a class="btn-quiet" href="?demo=1">看交互演示（示例数据）</a></div>';
-        } else if (kind === 'error') {
-            el.innerHTML = '<h2>暂时读不到进度</h2><p>' + esc(detail || '') + '</p>' +
-                '<div class="actions"><button type="button" class="btn-act" id="retryBtn">重试</button>' +
-                '<a class="btn-quiet" href="?demo=1">看交互演示（示例数据）</a></div>';
-            $('retryBtn').addEventListener('click', function () { loadLive(); });
+    function planNotice(change) {
+        if (change) {
+            const delta = [change.added.length && `新增 ${change.added.length} 关`,
+                change.removed.length && `移除 ${change.removed.length} 关`].filter(Boolean).join('，');
+            $('plan').textContent = `计划已调整 · ${delta}，总关数 ${change.totalBefore} → ${change.totalAfter}。按新清单重算，原达标记录保留。`;
         }
+        const meta = view.planMeta;
+        $('draft').hidden = !meta.draft_pending;
+        $('draft').textContent = meta.draft_pending ? `新计划将于 ${meta.draft_effective_from || '生效日'} 启用，当前显示原清单。` : '';
+        $('plan').hidden = !$('plan').textContent;
     }
-
-    function showError(msg) {
-        var el = $('errorNotice');
-        if (!msg) { el.hidden = true; el.textContent = ''; setStatus(); return; }
-        el.hidden = false;
-        el.innerHTML = '<strong>更新失败</strong>' + esc(msg) +
-            (state.lastOkAt ? '。仍显示 ' + esc(fmtTime(state.lastOkAt)) + ' 的数据。' : '') +
-            '<button type="button" class="btn-quiet" id="errorRetry">重试</button>';
-        $('errorRetry').addEventListener('click', function () { loadLive(); });
-        setStatus();
-    }
-
-    function schedulePoll() {
-        clearTimeout(state.pollTimer);
-        if (state.mode !== 'live') return;
-        state.pollTimer = setTimeout(function () {
-            if (document.visibilityState === 'visible') loadLive();
-            else schedulePoll();
-        }, POLL_MS);
-    }
-
-    function loadLive() {
-        if (state.loading) return;
-        state.loading = true;
-        if (!state.view) showState('loading');
-        fetch(API, { credentials: 'same-origin', cache: 'no-store' })
-            .then(function (res) {
-                if (res.status === 401) { var e = new Error('login'); e.login = true; throw e; }
-                return res.json().then(function (body) {
-                    if (!res.ok || body.error) throw new Error((body.error && body.error.message) || ('HTTP ' + res.status));
-                    return body.data;
-                });
-            })
-            .then(function (raw) {
-                state.lastOkAt = Date.now();
-                showError(null);
-                accept(raw, Date.now(), null);
-            })
-            .catch(function (err) {
-                if (err.login) {
-                    state.view = null;
-                    showState('login');
-                    setStatus();
-                    $('status').textContent = '未登录';
-                    return;
+    function accept(raw, event) {
+        if (view && view.student.id !== raw.student.id) clearSession();
+        const prev = view;
+        view = Model.build(raw, demo ? demoNow : undefined);
+        const changes = Model.diff(prev, view);
+        if (!prev) {
+            goalId = stored('goal');
+            // 沿用旧版按学生保存的 JSON 清单，不把首次升级误报成计划变更。
+            try {
+                const ids = JSON.parse(stored('plan') || 'null');
+                if (Array.isArray(ids) && ids.sort().join('|') !== view.planSignature) {
+                    changes.plan = Model.planChange(ids, view);
                 }
-                var msg = err && err.message ? err.message : '网络错误';
-                if (state.view) showError(msg);
-                else showState('error', msg);
-            })
-            .then(function () {
-                state.loading = false;
-                schedulePoll();
-            });
-    }
-
-    // —— 数据进入 → 推导 → 对比 → 渲染 ——
-
-    function planStoreKey(view) { return 'v2progress.plan.' + (view.student.id || 'unknown'); }
-
-    function accept(raw, nowMs, event) {
-        var prev = state.view;
-        var prevRaw = state.raw;
-        var view = Model.build(raw, nowMs);
-        state.raw = raw;
-        state.view = view;
-
+            } catch { /* 无有效快照时只显示当前清单 */ }
+        }
+        stored('plan', JSON.stringify(view.units.map(u => u.unitId)));
+        planNotice(changes.plan);
+        const fresh = prev ? raw.test_attempts.filter(a => !seen.has(a.id)) : [];
+        seen = new Set(raw.test_attempts.map(a => a.id));
+        const achievedId = changes.passed.find(id => id === goalId);
+        if (goalId && view.unitById[goalId]?.route !== 'open') setGoal(null);
         if (!view.units.length) {
-            showState('empty', raw.plan_meta && raw.plan_meta.draft_pending
-                ? '助教已保存一份新清单，' + (raw.plan_meta.draft_effective_from || '') + ' 起生效。'
-                : '');
-            setStatus();
+            selectedId = null;
+            $('dialog').close();
+            showState('还没有计划清单', '助教排好单元后，这里会自动显示你的路线。', demoLink);
             return;
         }
-        $('stateView').hidden = true;
-
-        var changes = Model.diff(prev, view);
-        if (!prev) state.goalId = loadGoal(view);
-        if (state.goalId && changes.passed.indexOf(state.goalId) >= 0) {
-            state.goalAchieved = view.unitById[state.goalId].title;
-            saveGoal(null);
+        $('state').hidden = true;
+        $('board').hidden = $('summary').hidden = false;
+        // 从原学生端返回时，关掉对应单元的说明，露出地图上的过关反馈。
+        if (panel === 'unit' && $('dialog').open && selected() &&
+            fresh.some(a => a.module_type === selected().moduleType &&
+                [...(selected().unitTests || []), ...(selected().stageTests || [])].some(t => t.title === a.test_title))) {
+            $('dialog').close();
         }
-        if (!prev && state.mode === 'live') changes.plan = storedPlanChange(view);
-        rememberPlan(view);
-        var attemptsNew = newAttempts(prevRaw, raw);
-
-        if (state.selectedSubject && !view.subjects.some(function (s) { return s.moduleType === state.selectedSubject; })) {
-            state.selectedSubject = null; state.selectedStage = null; state.selectedUnit = null;
+        const just = achievedId || changes.passed[0] || changes.restored[0] || changes.pending[0];
+        if (!selected() || (just && !changes.plan && !$('dialog').open)) {
+            selectedId = just || goal()?.unitId || view.units[0].unitId;
         }
-        if (state.selectedUnit && !view.unitById[state.selectedUnit]) state.selectedUnit = null;
-
-        render(prev, changes, attemptsNew, event);
+        if (changes.plan || changes.dropped.includes(selectedId) || fresh.length) resultTitle = null;
+        if (!changes.plan && changes.passed.includes(selectedId)) {
+            resultTitle = achievedId === selectedId ? '自选目标达成' : '过关成功';
+        } else if (changes.restored.includes(selectedId)) resultTitle = '复测成功';
+        render(changes.plan ? null : changes);
+        if ($('dialog').open && (changes.plan || fresh.length)) openPanel(panel);
+        feedback(changes, fresh, event, prev);
     }
 
-    function storedPlanChange(view) {
-        if (state.mode !== 'live') return null;
-        try {
-            var stored = JSON.parse(window.localStorage.getItem(planStoreKey(view)) || 'null');
-            if (!stored || !stored.length) return null;
-            if (stored.slice().sort().join('|') === view.planSignature) return null;
-            return Model.planChange(stored, view);
-        } catch (e) { return null; }
+    function feedback(changes, fresh, event, prev) {
+        const line = $('feedback');
+        const unit = id => view.unitById[id];
+        let note = '';
+        if (!prev?.units.length || changes.plan || event === 'time') line.textContent = '';
+        if (changes.passed.length && !changes.plan) {
+            const u = unit(changes.passed[0]);
+            const {subject, stage} = stageFor(u);
+            note = `${u.title} 过关！${subject.name} ${subject.passed}/${subject.total} · 本段 ${stage.passed}/${stage.total} · 全程 +${changes.passed.length} 关`;
+            if (stage.complete) note += ` · ${stage.label}徽章已点亮`;
+        } else if (changes.restored.length) {
+            const u = unit(changes.restored[0]);
+            note = `${u.title} 复测达标，掌握度恢复至 ${pct(u.mastery.value)}，过关数不变。`;
+        } else if (changes.pending.length) {
+            note = `阶段测已达标，${changes.pending.length} 个单元折算待定，暂不计入路程。`;
+        } else if (changes.dropped.length) {
+            const u = unit(changes.dropped[0]);
+            note = changes.dropped.length === 1 ? `${u.title} 掌握度降至 ${pct(u.mastery.value)}，过关数不变。`
+                : `${changes.dropped.length} 个单元进入复测区，已过的关都在。`;
+        } else if (fresh.length) {
+            const a = fresh.at(-1);
+            note = `${a.test_title} · ${a.score} 分，达标线 ${a.threshold} 分。` +
+                (a.passed ? '已达标。' : '可以先练错题，再来试试。');
+        } else if (event === 'time') note = '已模拟 10 天后的掌握度，过关数不变。';
+        if (note) line.innerHTML = `${icon('bolt')}<strong>刚刚</strong><span>${esc(note)}</span>`;
+        else if (!line.textContent) {
+            const a = view.activity;
+            line.innerHTML = `${icon('bolt')}<strong>近 7 天</strong><span>新过 ${a.newPasses} 关　·　复测通过 ${a.retestPasses} 次</span>`;
+        }
     }
 
-    function rememberPlan(view) {
-        if (state.mode !== 'live') return;
-        try {
-            window.localStorage.setItem(planStoreKey(view), JSON.stringify(view.units.map(function (u) { return u.unitId; })));
-        } catch (e) { /* 隐私模式下无法记住清单，下次只是不提示变化 */ }
-    }
-
-    // 演示模式会原地修改同一份数据，所以按已见过的记录 id 判断「新测试」
-    function newAttempts(prevRaw, raw) {
-        var first = !prevRaw || !state.seenAttempts;
-        var seen = state.seenAttempts || {};
-        var fresh = (raw.test_attempts || []).filter(function (a) { return !seen[a.id]; });
-        fresh.forEach(function (a) { seen[a.id] = true; });
-        state.seenAttempts = seen;
-        return first ? [] : fresh;
-    }
-
-    // —— 渲染 ——
-
-    var SECTIONS = ['quest', 'rulesStrip', 'feedback', 'choose', 'zones'];
-
-    function goalStoreKey(view) { return 'v2progress.goal.' + (view.student.id || 'unknown'); }
-
-    function loadGoal(view) {
-        if (state.mode !== 'live') return state.goalId;
-        try { return window.localStorage.getItem(goalStoreKey(view)) || null; } catch (e) { return state.goalId; }
-    }
-
-    function saveGoal(unitId) {
-        state.goalId = unitId;
-        if (state.mode !== 'live' || !state.view) return;
-        try {
-            if (unitId) window.localStorage.setItem(goalStoreKey(state.view), unitId);
-            else window.localStorage.removeItem(goalStoreKey(state.view));
-        } catch (e) { /* 记不住也没关系，只是下次回到系统推荐 */ }
-    }
-
-    // 目标 = 学生自己选的那一关（没过关时）；否则用系统推荐的下一关
-    function currentGoal() {
-        var view = state.view;
-        var mine = state.goalId && view.unitById[state.goalId];
-        if (mine && mine.route !== 'passed') return { unit: mine, chosen: true };
-        var ms = view.nextMilestone;
-        var rec = ms && ms.nextUnitId ? view.unitById[ms.nextUnitId] : null;
-        return rec ? { unit: rec, chosen: false } : null;
-    }
-
-    function subjectOf(u) {
-        return state.view.subjects.filter(function (x) { return x.moduleType === u.moduleType; })[0];
-    }
-
-    function stageOf(u) {
-        var s = subjectOf(u);
-        return { subject: s, stage: s.stages.filter(function (x) { return x.key === u.stageKey; })[0] };
-    }
-
-    function zoneOf(subject) {
-        return state.view.zones.filter(function (z) { return z.key === subject.zoneKey; })[0];
-    }
-
-    function badgeName(subject, stage) { return subject.name + ' ' + stage.label; }
-
-    function unitNo(u) { return u.unitNo || (u.indexInSubject + 1); }
-
-    // 本次更新里新点亮的段徽章
-    function newBadges(prev, changes) {
-        if (!prev || !changes) return [];
-        var out = [];
-        state.view.subjects.forEach(function (s) {
-            s.stages.forEach(function (st) {
-                if (!st.complete) return;
-                var was = st.unitIds.every(function (id) { return prev.unitById[id] && prev.unitById[id].route === 'passed'; });
-                if (!was) out.push(st.key);
-            });
-        });
-        return out;
-    }
-
-    function render(prev, changes, attemptsNew, event) {
-        SECTIONS.forEach(function (id) { $(id).hidden = false; });
-        var lit = newBadges(prev, changes);
-        renderQuest(prev, changes);
-        renderZones(changes, lit);
-        renderDetail(changes);
-        renderReview();
-        renderChoices();
-        renderWeek();
-        renderJustNow(changes, attemptsNew, event, lit);
-        renderPlanNotice(changes.plan);
-        if (state.mode === 'demo') renderDemoClock();
-        setStatus();
-    }
-
-    function animateNumber(el, from, to) {
-        if (reduceMotion || from === to) { el.textContent = to; return; }
-        el.textContent = from;
-        var start = null;
-        var dur = 700;
-        setTimeout(function () {
-            function step(ts) {
-                if (start === null) start = ts;
-                var k = Math.min(1, (ts - start) / dur);
-                el.textContent = Math.round(from + (to - from) * k);
-                if (k < 1) requestAnimationFrame(step);
+    function render(changes) {
+        const focus = document.activeElement?.dataset;
+        const {route, badges} = view;
+        const {subject, stage} = stageFor(selected());
+        $('count').innerHTML = `${route.passed}<small> / ${route.total} 关</small>`;
+        $('fill').style.width = `${route.passed * 100 / route.total}%`;
+        $('awards').innerHTML = `${medal}<span>徽章</span> ${badges.earned}<small>/ ${badges.total}</small>`;
+        $('zones').innerHTML = view.zones.map(z => `<button data-action="zone" data-id="${z.key}"
+            aria-pressed="${subject.zoneKey === z.key}">${icon(z.key)}${z.name}<small>${z.passed}/${z.total}</small></button>`).join('');
+        $('subject').innerHTML = `<button data-action="modules">${esc(subject.name)} ${icon('down')}</button>
+            <span>已过 ${subject.passed} / ${subject.total} 关</span>`;
+        $('pager').innerHTML = `<button data-action="prev" aria-label="上一段" ${stage.index ? '' : 'disabled'}>${icon('prev')}</button>
+            <button data-action="modules">${stage.label} / ${subject.stages.length}</button>
+            <button data-action="next" aria-label="下一段" ${stage.index + 1 === subject.stages.length ? 'disabled' : ''}>${icon('next')}</button>`;
+        renderTrail(stage, changes);
+        renderDock(stage);
+        if (demo) $('clock').textContent = `模拟时间：${date.format(demoNow)} ${time.format(demoNow)}（北京时间）`;
+        for (const id of ['subject', 'zones', 'count', 'awards']) {
+            $(id).classList.remove('gain');
+            if (changes?.passed.length) {
+                void $(id).offsetWidth;
+                $(id).classList.add('gain');
             }
-            requestAnimationFrame(step);
-        }, 1200);
+        }
+        if (focus?.action && document.activeElement === document.body) {
+            const buttons = $('board').querySelectorAll('button');
+            [...buttons].find(b => b.dataset.action === focus.action && b.dataset.id === focus.id)?.focus({preventScroll:true});
+        }
     }
 
-    function flash(el, cls, delay) {
-        if (reduceMotion) return;
-        el.classList.remove(cls);
-        void el.offsetWidth;
-        setTimeout(function () { el.classList.add(cls); }, delay || 0);
-    }
-
-    // —— ① 目标 + 地图总览 ——
-
-    function renderQuest(prev, changes) {
-        var view = state.view;
-        var r = view.route;
-        $('countTotal').textContent = r.total;
-        animateNumber($('countPassed'), prev ? prev.route.passed : r.passed, r.passed);
-        var sub = ['还剩 ' + r.remaining + ' 关'];
-        if (r.pending) sub.push('<span class="pending">另有 ' + r.pending + ' 关旧阶段测已达标，折算待定，暂不计入</span>');
-        if (r.studiedOnly) sub.push(r.studiedOnly + ' 关已学完但还没测过（不计）');
-        $('countSub').innerHTML = sub.join(' · ');
-
-        $('zoneMini').innerHTML = view.zones.map(function (z) {
-            var pw = z.total ? (z.passed / z.total * 100) : 0;
-            var qw = z.total ? (z.pending / z.total * 100) : 0;
-            return '<li><span class="zm-name">' + esc(z.name) + '</span>' +
-                '<span class="zm-bar" aria-hidden="true"><i class="p" style="width:' + pw.toFixed(2) + '%"></i>' +
-                '<i class="q" style="left:' + pw.toFixed(2) + '%;width:' + qw.toFixed(2) + '%"></i></span>' +
-                '<span class="zm-count">' + z.passed + '/' + z.total + '</span></li>';
+    // 一屏最多三站。长段只分屏，不拆分徽章；路和站点共用同一套百分比坐标。
+    function renderTrail(st, changes) {
+        const start = Math.floor(st.unitIds.indexOf(selectedId) / 3) * 3;
+        const units = inStage(st).slice(start, start + 3);
+        const more = start + units.length < st.total;
+        const xs = [[31, 72], [18, 47, 81], [13, 37, 60, 85]][units.length - 1];
+        const ys = [[65, 51], [69, 52, 65], [69, 52, 67, 48]][units.length - 1];
+        const at = i => `style="left:${xs[i]}%;top:${ys[i]}%"`;
+        let road = `M-6 57 C4 57 4 ${ys[0]} ${xs[0]} ${ys[0]}`;
+        for (let i = 1; i < xs.length; i++) {
+            const mid = (xs[i - 1] + xs[i]) / 2;
+            road += ` C${mid} ${ys[i - 1]} ${mid} ${ys[i]} ${xs[i]} ${ys[i]}`;
+        }
+        road += ` Q95 ${ys.at(-1)} 106 68`;
+        const path = `<svg class="road" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="${road}"/><path d="${road}"/><path d="${road}"/></svg>`;
+        const nodes = units.map((u,i) => {
+            const target = u === goal();
+            const passed = u.route === 'passed';
+            const lit = changes?.passed.includes(u.unitId) || changes?.restored.includes(u.unitId);
+            const caption = target ? (goalId ? '我的目标' : '下一关') : u.route === 'pending'
+                ? '折算待定' : passed ? mastery(u) : u.studied ? '已学未过' : '未过关';
+            const num = u.unitNo || u.indexInSubject + 1;
+            return `<button class="station ${u.route} ${target ? 'target' : ''} ${lit ? 'lit' : ''}"
+                ${at(i)} data-action="unit" data-id="${esc(u.unitId)}" aria-current="${selected() === u}"
+                aria-label="${esc(u.title)}，${label(u)}${target ? '，当前目标' : ''}">
+                ${target ? `<span class="pointer">${icon('flag')}${caption}</span>` : ''}
+                <span class="stone ${u.mastery.state}" style="--value:${(u.mastery.value || 0)*360}deg">
+                    <b>${passed ? icon('check') : num}</b>
+                </span>
+                <span class="caption"><strong>${esc(u.title).replace(' · ', '<span class="break"> · </span>')}</strong>
+                    ${target ? (u.studied ? '<small>已学未过</small>' : '') : `<small>${caption}</small>`}</span>
+            </button>`;
         }).join('');
-        $('badgeTotal').innerHTML = '段徽章 <b>' + view.badges.earned + '</b> / ' + view.badges.total + ' 已点亮';
-
-        renderGoal(changes);
+        const earned = st.complete && st.unitIds.some(id => changes?.passed.includes(id));
+        const end = more ? `<button class="station" ${at(units.length)} data-action="page" data-id="${start+3}">
+            <span class="stone"><b>${icon('next')}</b></span><span class="caption">后 ${st.total-start-3} 关</span></button>` :
+            `<button class="station prize ${st.complete ? 'earned' : ''} ${earned ? 'lit' : ''}" ${at(units.length)} data-action="stage">
+            ${medal}<span class="caption"><strong>段徽章</strong><small>${st.complete ? '已点亮' : `还差 ${st.total-st.passed} 关`}</small></span></button>`;
+        const back = start ? `<button class="back" data-action="page" data-id="${start-3}">‹ 前三关</button>` : '';
+        $('trail').innerHTML = path + nodes + end + back;
     }
 
-    function renderGoal(changes) {
-        var g = currentGoal();
-        var goalEl = $('goal');
-        var actions = $('goalActions');
-        if (!g) {
-            var pending = view.route.pending;
-            $('goalKind').textContent = pending ? '能单独过的都过了' : '全部过关';
-            $('questTitle').textContent = pending ? '剩下的格子在等折算' : '计划清单里的每一关都过了';
-            $('goalWhere').textContent = pending
-                ? '还有 ' + pending + ' 格是旧阶段测达标、折算待定。能不能算过关还没定，不需要再测。'
-                : '接下来想描深哪一格，由你决定。';
-            $('goalBadge').innerHTML = '';
-            $('goalWarn').hidden = true;
-            actions.innerHTML = '';
-            return;
+    function renderDock(st) {
+        const u = selected();
+        const current = u === goal();
+        const passed = u.route === 'passed';
+        const remaining = st.total - st.passed;
+        const next = goal();
+        let text = `这关达标后，距本段徽章还差 ${remaining - 1} 关`;
+        if (remaining === 1) text = '这关达标，就能点亮本段徽章';
+        if (inStage(st).some(x => !x.hasUnitTest && x.route !== 'passed')) {
+            text = `本段还差 ${remaining} 关，部分单元暂无单独测试`;
         }
-        var u = g.unit;
-        var ctx = stageOf(u);
-        var zone = zoneOf(ctx.subject);
-        $('goalKind').textContent = g.chosen ? '你选的目标' : '下一关（系统推荐，可以换）';
-        $('questTitle').textContent = u.title;
-        $('goalWhere').textContent = (zone ? zone.name + ' · ' : '') + ctx.subject.name + ' · 第 ' + unitNo(u) + ' 关';
-
-        var st = ctx.stage;
-        var dots = st.unitIds.map(function (id) {
-            var x = state.view.unitById[id];
-            var cls = id === u.unitId ? 'me' : x.route === 'passed' ? 'on' : x.route === 'pending' ? 'pend' : '';
-            return '<i class="' + cls + '"></i>';
-        }).join('');
-        var after = st.passed + (u.route === 'pending' || !u.hasUnitTest ? 0 : 1);
-        var line;
-        if (!u.hasUnitTest) {
-            line = '这一格还不能单独点亮 · ' + esc(badgeName(ctx.subject, st)) + ' 已过 ' + st.passed + '/' + st.total;
-        } else if (after === st.total) {
-            line = '过了它 → 点亮徽章「' + esc(badgeName(ctx.subject, st)) + '」';
-        } else {
-            line = '过了它 → ' + esc(badgeName(ctx.subject, st)) + ' ' + after + '/' + st.total + '，离徽章还差 ' + (st.total - after) + ' 关';
+        if (!u.hasUnitTest) text = u.stageTests ? '仅有多单元阶段测，暂不能单独过关' : '暂未安排测试，可以先学或换一关';
+        if (u.route === 'pending') text = '阶段测已达标，折算待定，暂不计入过关';
+        if (passed) text = (u.mastery.value === null ? '暂无掌握度估算' : `掌握度 ${pct(u.mastery.value)} · ${mastery(u)}`) +
+            (st.complete ? '　本段徽章已点亮' : '　复测不影响过关数');
+        let title = resultTitle || (current ? (goalId ? '我的目标' : '下一关') : passed ? '已过关' : '查看单元');
+        if (!next && !resultTitle) {
+            title = view.route.pending ? `还有 ${view.route.pending} 关待折算` : '已全部过关';
         }
-        $('goalBadge').innerHTML = '<span class="gb-dots" aria-hidden="true">' + dots + '</span><span>' + line + '</span>';
-
-        var warn = '';
-        if (!u.hasUnitTest && u.stageTests && u.stageTests.length) {
-            warn = '这一关没有单独的单元测试，只有阶段测「' + u.stageTests[0].title + '」一次覆盖 ' + u.stageTests[0].covered.length + ' 个单元；达标后能否算作单元过关尚未定。';
-        } else if (!u.hasUnitTest) {
-            warn = '这一关还没有安排测试，暂时无法过关；可以先学，或换一个目标。';
+        if (resultTitle && passed && !u.mastery.retestFailed) {
+            text = st.complete ? `${st.label}徽章已点亮` : `本段 ${st.passed}/${st.total} 关`;
+            text += ` · 全程 ${view.route.passed}/${view.route.total} 关`;
+            if (u.mastery.value !== null) text += ` · 掌握度 ${pct(u.mastery.value)}`;
         }
-        $('goalWarn').hidden = !warn;
-        $('goalWarn').textContent = warn;
-
-        var html = '';
-        if (state.mode === 'demo') {
-            html += '<button type="button" class="btn-act" data-goal-act="pass">演示：测这一关（达标）</button>' +
-                '<button type="button" class="btn-quiet" data-goal-act="fail">演示：测这一关（没达标）</button>';
-        } else {
-            html += '<a class="btn-act" href="/tinglidanciceshi/" target="_blank" rel="noopener" id="goalGo">去原系统做这一关<span class="sr-only">（新窗口）</span> ↗</a>';
-        }
-        if (g.chosen) html += '<button type="button" class="btn-quiet" data-goal-act="clear">换回系统推荐</button>';
-        else html += '<button type="button" class="btn-quiet" data-goal-act="pick">自己换一关</button>';
-        html += '<p class="goal-note">' + (state.mode === 'demo'
-            ? '演示里按钮直接写入示例测试记录。'
-            : '学习和测试都在原系统里做，先学还是先测你定；这里只看结果，做完回来会自动更新。') + '</p>';
-        actions.innerHTML = html;
-        actions.querySelectorAll('[data-goal-act]').forEach(function (b) {
-            b.addEventListener('click', function () {
-                var act = b.getAttribute('data-goal-act');
-                if (act === 'clear') { saveGoal(null); rerender(); }
-                else if (act === 'pick') focusZones();
-                else demoAction(act);
-            });
-        });
-        if (changes && (changes.passed.length || changes.pending.length)) flash(goalEl, 'updated', 900);
+        const primary = !current && next ? `<button class="primary" data-action="locate">看下一关 ${icon('arrow')}</button>` :
+            `<button class="primary" data-action="unit" data-id="${esc(u.unitId)}">${passed ? '查看成绩' : u.hasUnitTest ? '挑战这一关' : '查看单元'} ${icon('arrow')}</button>`;
+        $('dock').innerHTML = `<div class="mission">${resultTitle && st.complete ? medal : icon(passed ? 'check' : 'flag')}
+            <div><h2>${title} · ${esc(u.title)}</h2><p>${text}</p></div></div>
+            <div class="actions">${primary}
+            <button class="secondary" data-action="review">${icon('review')}复测巩固 <b>${view.reviewQueue.length}</b></button>
+            <button class="plain" data-action="catalog">${icon('map')}自己选关</button></div>`;
     }
 
-    function rerender() {
-        renderQuest(null, null);
-        renderZones(null, []);
-        renderDetail(null);
-        renderChoices();
+    function unitRow(u) {
+        const data = u.mastery.value === null ? '' : ' ' + pct(u.mastery.value);
+        const n = u.unitNo || u.indexInSubject + 1;
+        return `<button class="row ${u.route}" data-action="unit" data-id="${esc(u.unitId)}">
+            <b>${u.route === 'passed' ? icon('check') : n}</b>
+            <span>${esc(u.title)}<small>${esc(u.subjectName)} · ${label(u)}${data}</small></span>
+            ${u === goal() ? '<em>目标</em>' : ''}${icon('next')}</button>`;
     }
-
-    function focusZones() {
-        var z = $('zones');
-        z.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-        var first = z.querySelector('.tile.open, .tile');
-        (first || z).focus({ preventScroll: true });
+    function catalog(subjects) {
+        return subjects.map(s => `<h3>${esc(s.name)} · ${s.passed}/${s.total} 关</h3>` +
+            s.stages.map(st => `<details ${st.unitIds.includes(selectedId) ? 'open' : ''}>
+                <summary>${st.label}　${st.passed}/${st.total} 关　${st.complete ? '徽章已点亮' :
+                    st.pending ? `待定 ${st.pending} 关` : `还差 ${st.total-st.passed} 关`}</summary>
+                <button class="jump" data-action="jump" data-id="${esc(candidate(inStage(st)).unitId)}">在地图查看本段 ${icon('arrow')}</button>
+                ${inStage(st).map(unitRow).join('')}</details>`).join('')).join('');
     }
-
-    // —— ③ 反馈 ——
-
-    function renderWeek() {
-        var a = state.view.activity;
-        $('week').innerHTML =
-            '<div><dt>近 ' + a.days + ' 天测试</dt><dd>' + a.attempts + '<small>次</small></dd></div>' +
-            '<div><dt>新过关</dt><dd>' + a.newPasses + '<small>关</small></dd></div>' +
-            '<div><dt>复测描深</dt><dd>' + a.retestPasses + '<small>次</small></dd></div>' +
-            '<div><dt>段徽章</dt><dd>' + state.view.badges.earned + '<small>/ ' + state.view.badges.total + '</small></dd></div>';
-    }
-
-    function renderJustNow(changes, attemptsNew, event, lit) {
-        var el = $('justNow');
-        var view = state.view;
-        var parts = [];
-        if (state.goalAchieved) {
-            parts.push('你选的目标<b>「' + esc(state.goalAchieved) + '」</b>达成！');
-            state.goalAchieved = null;
-        }
-        changes.passed.forEach(function (id) {
-            var u = view.unitById[id];
-            var ctx = stageOf(u);
-            var zone = zoneOf(ctx.subject);
-            parts.push('<b>' + esc(u.title) + '</b> 过关，格子点亮 → ' + esc(ctx.subject.name) + ' ' + ctx.subject.passed + '/' + ctx.subject.total +
-                (zone ? ' → ' + esc(zone.name) + ' ' + zone.passed + '/' + zone.total : '') +
-                ' → 地图 ' + view.route.passed + '/' + view.route.total + '。');
-        });
-        lit.forEach(function (key) {
-            view.subjects.forEach(function (s) {
-                s.stages.forEach(function (st) {
-                    if (st.key === key) parts.push('点亮徽章<b>「' + esc(badgeName(s, st)) + '」</b>！');
-                });
-            });
-        });
-        var pendingTests = {};
-        changes.pending.forEach(function (id) {
-            var u = view.unitById[id];
-            pendingTests[u.evidence.testTitle] = u.evidence.coveredCount;
-        });
-        Object.keys(pendingTests).forEach(function (t) {
-            parts.push('「' + esc(t) + '」已达标，覆盖 ' + pendingTests[t] + ' 个单元；折算政策未定，暂不计入。');
-        });
-        if (changes.dropped.length > 2) {
-            parts.push(changes.dropped.length + ' 格色条变淡（' + changes.dropped.slice(0, 3).map(function (id) {
-                var u = view.unitById[id];
-                return esc(u.title) + ' ' + pct(u.mastery.value);
-            }).join('、') + (changes.dropped.length > 3 ? ' 等' : '') + '），需要复测；格子仍然亮着，过关数不变。');
-        } else {
-            changes.dropped.forEach(function (id) {
-                var u = view.unitById[id];
-                parts.push('<b>' + esc(u.title) + '</b> 掌握度降到 ' + pct(u.mastery.value) + '，色条变淡了；格子仍然亮着，过关数不变。');
-            });
-        }
-        changes.restored.forEach(function (id) {
-            var u = view.unitById[id];
-            parts.push('<b>' + esc(u.title) + '</b> 复测通过，色条描深到 ' + pct(u.mastery.value) + '。');
-        });
-        if (!changes.passed.length && !changes.pending.length && !changes.restored.length) {
-            attemptsNew.filter(function (a) { return !a.passed; }).forEach(function (a) {
-                parts.push('「' + esc(a.test_title) + '」这次 ' + a.score + ' 分，达标线 ' + a.threshold + '，差 ' +
-                    Math.max(0, Math.round((a.threshold - a.score) * 10) / 10) + ' 分；练练错题再来，随时可以重测。');
-            });
-        }
-        if (changes.plan) {
-            parts.push('计划清单调整，总关数 ' + changes.plan.totalBefore + ' → ' + changes.plan.totalAfter +
-                '；已过的 ' + view.route.passed + ' 关全部保留。');
-        }
-        if (event === 'time' && !changes.dropped.length) parts.push('时间过去了 10 天，部分单元色条变淡。过关数不变。');
-        if (!parts.length) {
-            if (event) el.innerHTML = '刚刚：没有变化。';
-            return;
-        }
-        var g = currentGoal();
-        el.innerHTML = '<span class="jn-label">刚刚</span>' + parts.join(' ') +
-            (g && (changes.passed.length || changes.pending.length) ? ' 下一个目标：' + esc(g.unit.title) + '。' : '');
-        flash($('feedback'), 'updated', 200);
-    }
-
-    // —— ④ 你来选 ——
-
-    function renderChoices() {
-        var view = state.view;
-        var g = currentGoal();
-        var fade = view.reviewQueue.length;
-        var html =
-            '<button type="button" class="choice" data-choice="goal"' + (g ? '' : ' disabled') + '>' +
-            '<b>冲一关</b><span>' + (g ? esc(g.unit.title) : '已经全部过关') + '</span></button>' +
-            '<button type="button" class="choice" data-choice="review" aria-expanded="' + !$('review').hidden + '"' + (fade ? '' : ' disabled') + '>' +
-            '<b>描深 ' + fade + ' 格</b><span>' + (fade ? '褪色的格子，复测通过就描深' : '现在没有褪色的格子') + '</span></button>' +
-            '<button type="button" class="choice" data-choice="pick">' +
-            '<b>自己挑一关</b><span>在单元区点任意一格，设为目标</span></button>';
-        var el = $('choices');
-        el.innerHTML = html;
-        el.querySelectorAll('[data-choice]').forEach(function (b) {
-            b.addEventListener('click', function () {
-                var c = b.getAttribute('data-choice');
-                if (c === 'goal') {
-                    $('quest').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-                    var go = $('goalActions').querySelector('a, button');
-                    if (go) go.focus({ preventScroll: true });
-                } else if (c === 'review') {
-                    $('review').hidden = !$('review').hidden;
-                    b.setAttribute('aria-expanded', String(!$('review').hidden));
-                } else focusZones();
-            });
-        });
-        if (!fade) $('review').hidden = true;
-    }
-
-    function renderReview() {
-        var q = state.view.reviewQueue;
-        $('reviewList').innerHTML = q.map(function (u) {
-            var m = u.mastery;
-            return '<li><button type="button" class="chip m-' + m.state + '" data-unit="' + esc(u.unitId) + '"' +
-                ' aria-label="' + esc(u.subjectName + ' ' + u.title + '：' + masteryWord(m.state) + '，掌握度 ' + pct(m.value) + '，最近达标 ' + fmtDate(m.lastPassAt)) + '">' +
-                '<span class="c-sub">' + esc(u.subjectName) + '</span>' +
-                '<span class="c-title">' + esc(u.title) + '</span>' +
-                '<span class="c-m"><i style="width:' + (m.value * 100).toFixed(1) + '%"></i></span>' +
-                '<span class="c-state">' + masteryWord(m.state) + ' · ' + pct(m.value) + (m.retestFailed ? ' · 复测未过' : '') + '</span></button></li>';
-        }).join('');
-        $('reviewList').querySelectorAll('button').forEach(function (b) {
-            b.addEventListener('click', function () { openUnit(b.getAttribute('data-unit')); });
-        });
-    }
-
-    // —— 单元区仪表盘 ——
-
-    function tileHtml(u, changes, goalId) {
-        var cls = ['tile', u.route];
-        if (u.route === 'open' && u.studied) cls.push('studied');
-        if (u.unitId === goalId) cls.push('goal');
-        if (u.route === 'passed' && u.mastery.state !== 'none') cls.push('m-' + u.mastery.state);
-        if (state.selectedUnit === u.unitId) cls.push('selected');
-        if (!reduceMotion && changes) {
-            if (changes.passed.indexOf(u.unitId) >= 0) cls.push('just-passed');
-            if (changes.dropped.indexOf(u.unitId) >= 0) cls.push('just-dropped');
-            if (changes.restored.indexOf(u.unitId) >= 0) cls.push('just-restored');
-        }
-        var stateText = u.route === 'passed' ? '已过关，' + masteryWord(u.mastery.state) + (u.mastery.value !== null ? ' ' + pct(u.mastery.value) : '')
-            : u.route === 'pending' ? '旧阶段测已达标，折算待定'
-            : u.studied ? '已学，还没测过' : '未过关';
-        var mw = u.route === 'passed' && u.mastery.value !== null ? (u.mastery.value * 100).toFixed(1) : 0;
-        return '<button type="button" class="' + cls.join(' ') + '" data-unit="' + esc(u.unitId) + '"' +
-            ' aria-label="第 ' + unitNo(u) + ' 关 ' + esc(u.title) + '：' + esc(stateText) + (u.unitId === goalId ? '，当前目标' : '') + '"' +
-            ' title="' + esc(u.title) + '">' +
-            (u.unitId === goalId ? '<span class="t-flag" aria-hidden="true">目标</span>' : '') +
-            '<span class="t-no">' + unitNo(u) + '</span>' +
-            '<span class="t-title">' + esc(u.title) + '</span>' +
-            '<span class="t-m" aria-hidden="true"><i style="width:' + mw + '%"></i></span></button>';
-    }
-
-    function medalHtml(subject, st, lit) {
-        var cls = ['medal'];
-        if (st.complete) cls.push('earned');
-        else if (st.pending) cls.push('pend');
-        else if (st.passed) cls.push('part');
-        if (!reduceMotion && lit.indexOf(st.key) >= 0) cls.push('just-lit');
-        var label = badgeName(subject, st) + '：' + (st.complete ? '徽章已点亮' : '已过 ' + st.passed + '/' + st.total +
-            (st.pending ? '，待定 ' + st.pending : ''));
-        return '<button type="button" class="' + cls.join(' ') + '" data-stage="' + esc(st.key) + '" data-subject="' + esc(subject.moduleType) + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + (st.index + 1) + '</button>';
-    }
-
-    function renderZones(changes, lit) {
-        var view = state.view;
-        var g = currentGoal();
-        var goalId = g ? g.unit.unitId : null;
-        $('zoneList').innerHTML = view.zones.map(function (z) {
-            var pw = z.total ? z.passed / z.total * 100 : 0;
-            var mods = z.subjects.map(function (s) {
-                var groups = s.stages.map(function (st) {
-                    return '<div class="tile-group' + (st.complete ? ' complete' : '') + '">' +
-                        st.unitIds.map(function (id) { return tileHtml(view.unitById[id], changes, goalId); }).join('') + '</div>';
-                }).join('');
-                var mNote = s.review ? '<span class="m-review">' + s.review + ' 格需复测</span>' : s.fading ? s.fading + ' 格开始褪色' : '';
-                return '<div class="module">' +
-                    '<div class="module-head">' +
-                    '<button type="button" class="module-name" data-subject="' + esc(s.moduleType) + '">' + esc(s.name) + '</button>' +
-                    '<span class="module-count"><b>' + s.passed + '</b>/' + s.total + ' 关' + (s.pending ? ' · 待定 ' + s.pending : '') + '</span>' +
-                    '<span class="medals" aria-label="段徽章">' + s.stages.map(function (st) { return medalHtml(s, st, lit); }).join('') + '</span>' +
-                    (mNote ? '<span class="module-note">' + mNote + '</span>' : '') +
-                    '</div>' +
-                    '<div class="tiles">' + groups + '</div></div>';
-            }).join('');
-            return '<article class="zone zone-' + esc(z.key) + '" aria-label="' + esc(z.name) + '">' +
-                '<header class="zone-head"><h3>' + esc(z.name) + '</h3>' +
-                '<span class="zone-bar" aria-hidden="true"><i style="width:' + pw.toFixed(2) + '%"></i></span>' +
-                '<span class="zone-count"><b>' + z.passed + '</b> / ' + z.total + ' 关 · 徽章 ' + z.badges + '/' + z.badgesTotal + '</span></header>' +
-                mods + '</article>';
-        }).join('');
-        var list = $('zoneList');
-        list.querySelectorAll('.tile').forEach(function (b) {
-            b.addEventListener('click', function () { openUnit(b.getAttribute('data-unit')); });
-        });
-        list.querySelectorAll('.module-name').forEach(function (b) {
-            b.addEventListener('click', function () { selectSubject(b.getAttribute('data-subject'), null, null, true); });
-        });
-        list.querySelectorAll('.medal').forEach(function (b) {
-            b.addEventListener('click', function () { selectSubject(b.getAttribute('data-subject'), b.getAttribute('data-stage'), null, true); });
-        });
-    }
-
-    function openUnit(unitId) {
-        var u = state.view.unitById[unitId];
-        if (!u) return;
-        selectSubject(u.moduleType, u.stageKey, u.unitId, true);
-    }
-
-    function selectSubject(mt, stageKey, unitId, focus) {
-        state.selectedSubject = mt;
-        state.selectedStage = stageKey;
-        state.selectedUnit = unitId;
-        renderZones(null, []);
-        renderDetail(null);
-        if (focus) {
-            var d = $('detail');
-            d.focus({ preventScroll: true });
-            d.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-        }
-    }
-
-    function backToZones() {
-        var id = state.selectedUnit;
-        state.selectedSubject = null; state.selectedStage = null; state.selectedUnit = null;
-        renderZones(null, []); renderDetail(null);
-        var z = $('zones');
-        z.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-        var tile = id ? z.querySelector('.tile[data-unit="' + cssEscape(id) + '"]') : null;
-        (tile || z).focus({ preventScroll: true });
-    }
-
-    function cssEscape(s) {
-        return window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/"/g, '\\"');
-    }
-
-    function renderDetail(changes) {
-        var view = state.view;
-        var d = $('detail');
-        var subj = view.subjects.filter(function (s) { return s.moduleType === state.selectedSubject; })[0];
-        if (!subj) { d.hidden = true; return; }
-        d.hidden = false;
-        var stage = subj.stages.filter(function (s) { return s.key === state.selectedStage; })[0] || null;
-        var zone = zoneOf(subj);
-
-        var crumbs = '<button type="button" data-crumb="route">整张地图 ' + view.route.passed + '/' + view.route.total + '</button><span class="sep">›</span>' +
-            (zone ? '<span>' + esc(zone.name) + '</span><span class="sep">›</span>' : '');
-        if (stage) {
-            crumbs += '<button type="button" data-crumb="subject">' + esc(subj.name) + '</button><span class="sep">›</span>' +
-                '<span aria-current="page">' + esc(stage.label) + '</span>';
-        } else {
-            crumbs += '<span aria-current="page">' + esc(subj.name) + '</span>';
-        }
-        $('crumbs').innerHTML = crumbs;
-        $('crumbs').querySelectorAll('button').forEach(function (b) {
-            b.addEventListener('click', function () {
-                if (b.getAttribute('data-crumb') === 'route') backToZones();
-                else selectSubject(subj.moduleType, null, state.selectedUnit, false);
-            });
-        });
-
-        $('detailTitle').textContent = subj.name + ' · 已过 ' + subj.passed + '/' + subj.total + ' 关' + (subj.pending ? ' · 待定 ' + subj.pending : '');
-        var g = currentGoal();
-        var goalId = g ? g.unit.unitId : null;
-        var stages = stage ? [stage] : subj.stages;
-        var html = stages.map(function (st) {
-            var missing = st.total - st.withUnitTest;
-            var meta;
-            if (st.noStageTest) {
-                meta = !missing ? '每个单元单独测试'
-                    : missing + ' 个单元还没有安排测试' + (st.withUnitTest ? '，其余单独测试' : '');
-            } else {
-                meta = '阶段测「' + st.testTitle + '」覆盖 ' + st.total + ' 个单元' +
-                    (st.withUnitTest ? '；其中 ' + st.withUnitTest + ' 个另有单元测试' : '');
-            }
-            var flag = st.complete ? '徽章已点亮' : st.pending ? '阶段测已达标 · ' + st.pending + ' 个单元折算待定' : '';
-            var stations = st.unitIds.map(function (id, i) {
-                var u = view.unitById[id];
-                var nextU = view.unitById[st.unitIds[i + 1]];
-                var on = u.route === 'passed' && nextU && nextU.route === 'passed';
-                var cls = ['station', u.route];
-                if (u.route === 'passed' && u.mastery.state !== 'none') cls.push('m-' + u.mastery.state);
-                if (u.unitId === goalId) cls.push('next');
-                if (!reduceMotion && changes && changes.passed.indexOf(u.unitId) >= 0) cls.push('just-passed');
-                var stText = u.unitId === goalId ? '目标'
-                    : u.route === 'passed' ? '已过 · ' + masteryWord(u.mastery.state)
-                    : u.route === 'pending' ? '折算待定'
-                    : u.studied ? '已学 · 未测' : '未过';
-                return '<li class="' + (on ? 'on' : '') + '"><button type="button" class="' + cls.join(' ') + '" data-unit="' + esc(u.unitId) + '" aria-pressed="' + (state.selectedUnit === u.unitId) + '">' +
-                    '<span class="node"><span class="ring"></span></span>' +
-                    '<span class="st-title">' + esc(u.title) + '</span>' +
-                    '<span class="st-state">' + esc(stText) + '</span></button></li>';
-            }).join('');
-            return '<div class="stage' + (stage ? ' focus' : '') + '">' +
-                '<div class="stage-head"><h3>' + (stage ? esc(st.label) : '<button type="button" class="btn-quiet" data-stage="' + esc(st.key) + '">' + esc(st.label) + '</button>') + '</h3>' +
-                '<span class="stage-meta">' + st.passed + '/' + st.total + ' 关 · ' + esc(meta) + '</span>' +
-                (flag ? '<span class="stage-flag' + (st.complete ? ' earned' : '') + '">' + esc(flag) + '</span>' : '') + '</div>' +
-                '<ol class="stations">' + stations + '</ol></div>';
-        }).join('');
-        var list = $('stageList');
-        list.innerHTML = html;
-        list.querySelectorAll('[data-stage]').forEach(function (b) {
-            b.addEventListener('click', function () { selectSubject(subj.moduleType, b.getAttribute('data-stage'), null, false); });
-        });
-        list.querySelectorAll('.station').forEach(function (b) {
-            b.addEventListener('click', function () {
-                state.selectedUnit = b.getAttribute('data-unit');
-                list.querySelectorAll('.station').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-                renderUnitInfo();
-                renderZones(null, []);
-            });
-        });
-        renderUnitInfo();
-    }
-
-    function renderUnitInfo() {
-        var el = $('unitInfo');
-        var u = state.selectedUnit && state.view.unitById[state.selectedUnit];
-        if (!u) { el.hidden = true; return; }
-        el.hidden = false;
-        var M = Model.MASTERY;
-        var g = currentGoal();
-        var isGoal = g && g.unit.unitId === u.unitId;
-        var html = '<h3>第 ' + unitNo(u) + ' 关 · ' + esc(u.title) + '</h3>';
+    function unitDetail(u) {
+        const {subject, stage} = stageFor(u);
+        let info = `<p>${esc(subject.name)} · ${stage.label} · ${label(u)}</p>`;
+        let actions = '';
         if (u.route === 'passed') {
-            var m = u.mastery;
-            var att = u.evidence.attempts.filter(function (a) { return a.passed; });
-            var last = att[att.length - 1];
-            html += '<p>已过关 · 证据：「' + esc(u.evidence.testTitle) + '」' +
-                (last ? fmtDate(Date.parse(last.at)) + ' 达标（' + last.score + ' 分，达标线 ' + last.threshold + '）' : '') + '</p>';
-            if (m.value === null) {
-                html += '<p class="muted">' + esc(m.note || '暂无掌握度') + '</p>';
-            } else {
-                html += '<p>掌握度 <b>' + pct(m.value) + '</b> · ' + masteryWord(m.state) +
-                    (m.retestFailed ? ' · 最近一次复测未过' : '') + '</p>' +
-                    '<div class="meter" aria-hidden="true"><i class="' + (m.state === 'review' ? 'review' : '') + '" style="width:' + (m.value * 100).toFixed(1) + '%"></i>' +
-                    '<span class="tick" style="left:' + (M.reviewBelow * 100) + '%"><span>80%</span></span>' +
-                    '<span class="tick" style="left:' + (M.strongAt * 100) + '%"><span>90%</span></span></div>' +
-                    '<p class="muted">' + (m.retestFailed || m.state === 'review'
-                        ? '想描深的话可以复测，通过后色条回到满格。'
-                        : '按暂定模型，约 ' + fmtDate(m.reviewAt) + ' 会降到 80% 以下。') +
-                    '过关数不受影响。</p>';
-            }
+            const m = u.mastery;
+            const last = u.evidence.attempts.filter(a => a.passed).at(-1);
+            info += m.value === null ? `<p>${esc(m.note)}</p>` :
+                `<h3>掌握度 ${pct(m.value)} · ${mastery(u)}</h3><p>「${esc(last.test_title)}」${date.format(m.lastPassAt)} 达标：${m.lastPassScore} 分，达标线 ${last.threshold} 分。${m.retestFailed ? '上次复测未达标。' : ''}复测不影响过关数。</p>`;
         } else if (u.route === 'pending') {
-            html += '<p>旧阶段测「' + esc(u.evidence.testTitle) + '」' + (u.evidence.passedAt ? '于 ' + fmtDate(u.evidence.passedAt) + ' ' : '') +
-                '已达标，这次测试覆盖 ' + u.evidence.coveredCount + ' 个单元。</p>' +
-                '<p class="muted">一次测多个单元达标后，能否算作每个单元过关还没有定，所以暂不计入，也不计算掌握度。</p>';
+            info += `<p>「${esc(u.evidence.testTitle)}」覆盖 ${u.evidence.coveredCount} 个单元，已达标。折算方式还没确定，暂不算单元过关。</p>`;
+        } else if (u.hasUnitTest) {
+            info += `<h3>单元测试达标，点亮这一关</h3><p>可以先学，也可以直接测。没达标时，可以练习错题再测。</p>`;
         } else {
-            html += u.studied ? '<p>已学完（打勾），但还没有测试达标，不计入过关。</p>' : '<p>还没过关。</p>';
-            if (u.hasUnitTest) {
-                html += '<p class="muted">先学还是先测都可以，过关只看这个单元的测试。</p>';
-            } else if (u.stageTests && u.stageTests.length) {
-                html += '<p class="muted">这个单元没有单独的测试，只有阶段测「' + esc(u.stageTests[0].title) +
-                    '」一次覆盖 ' + u.stageTests[0].covered.length + ' 个单元；它达标后能否算作单元过关尚未定。</p>';
-            } else {
-                html += '<p class="muted">这个单元还没有安排任何测试，没有测试就无法过关。</p>';
-            }
-            html += isGoal
-                ? '<p class="goal-mark">这是你现在的目标。</p>'
-                : '<button type="button" class="btn-act" id="setGoalBtn">设为我的目标</button>';
+            info += `<p>${u.stageTests ? '只有多单元阶段测，暂不能单独过关。' : '还没有安排测试，可以先学习。'}</p>`;
         }
-        html += '<button type="button" class="btn-quiet back-zones" id="backZonesBtn">回到单元区</button>';
-        el.innerHTML = html;
-        var setBtn = $('setGoalBtn');
-        if (setBtn) {
-            setBtn.addEventListener('click', function () {
-                saveGoal(u.unitId);
-                rerender();
-                $('justNow').innerHTML = '<span class="jn-label">刚刚</span>你把<b>「' + esc(u.title) + '」</b>设为目标。';
-                $('quest').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-                var go = $('goalActions').querySelector('a, button');
-                if (go) go.focus({ preventScroll: true });
-            });
+        if (u.route === 'open') {
+            actions += u.unitId === goalId ? '<button class="secondary" data-action="clear">换回推荐</button>' :
+                `<button class="secondary" data-action="pick" data-id="${esc(u.unitId)}">${u.hasUnitTest ? '设为我的目标' : '设为学习目标'}</button>`;
         }
-        $('backZonesBtn').addEventListener('click', backToZones);
+        if (demo && u.hasUnitTest) {
+            const verb = u.route === 'passed' ? '复测' : '测试';
+            actions += `<button class="primary" data-action="pass" data-id="${esc(u.unitId)}">模拟${verb}达标</button>
+                <button class="secondary" data-action="fail" data-id="${esc(u.unitId)}">模拟${verb}未过</button>`;
+        } else if (!demo) {
+            info += '<p>在原学生端的「今日任务」中查找已安排的学习或测试，返回地图自动更新。</p>';
+            actions += '<a class="primary" href="/tinglidanciceshi/" target="_blank" rel="noopener">打开学生端首页 ↗</a>';
+        }
+        return info + `<div class="buttons">${actions}</div>`;
+    }
+    function openPanel(name, unit = selected()) {
+        panel = name;
+        let title, html;
+        if (name === 'rules') {
+            title = '闯关规则';
+            html = $('rules').innerHTML;
+        } else if (name === 'review') {
+            title = '复测巩固';
+            html = view.reviewQueue.length ? '<p>按掌握度从低到高排列，任选一关重新测试。</p>' +
+                view.reviewQueue.map(unitRow).join('') : '<p>目前没有褪色的单元。</p>';
+        } else if (name === 'unit') {
+            title = unit.title;
+            html = unitDetail(unit);
+        } else if (name === 'stage') {
+            const {subject, stage} = stageFor(unit);
+            title = `${subject.name} · ${stage.label}徽章`;
+            html = `<p>${stage.complete ? '已点亮！' : '每关都通过即可点亮。'} 本段 ${stage.passed}/${stage.total} 关</p>` +
+                inStage(stage).map(unitRow).join('');
+        } else {
+            const zone = view.zones.find(z => z.key === stageFor(unit).subject.zoneKey);
+            title = name === 'awards' ? `段徽章 · ${view.badges.earned}/${view.badges.total}` :
+                name === 'modules' ? zone.name : '全部关卡';
+            html = `<p>全程还剩 ${view.route.remaining} 关，其中 ${view.route.pending} 关折算待定。</p>` +
+                (name === 'modules' ? [zone] : view.zones).map(z =>
+                    `<h2>${z.name} · ${z.passed}/${z.total}</h2>${catalog(z.subjects)}`).join('');
+        }
+        $('dialogTitle').textContent = title;
+        $('content').innerHTML = html;
+        if (!$('dialog').open) $('dialog').showModal();
+        $('content').scrollTop = 0;
+        $('dialog').querySelector('.close').focus();
     }
 
-    function renderPlanNotice(plan) {
-        var el = $('planNotice');
-        var meta = state.view.planMeta || {};
-        var lines = [];
-        if (plan) {
-            var parts = [];
-            if (plan.added.length) parts.push('新增 ' + plan.added.length + ' 关');
-            if (plan.removed.length) parts.push('移除 ' + plan.removed.length + ' 关');
-            lines.push('<strong>计划清单有调整</strong>总关数 ' + plan.totalBefore + ' → ' + plan.totalAfter + '（' + parts.join('，') + '）' +
-                (meta.applied_at ? '，' + fmtDate(Date.parse(meta.applied_at)) + ' 生效' : '') +
-                '。进度已按新清单重算；已有的测试达标记录都保留，没有因此倒退。');
-        }
-        if (meta.draft_pending) {
-            lines.push('<strong>即将调整</strong>助教已保存一份新清单，' + esc(meta.draft_effective_from || '') + ' 起生效，生效后这里会按新清单重算。');
-        }
-        if (!lines.length) {
-            if (!el.dataset.keep) el.hidden = true;
-            return;
-        }
-        el.hidden = false;
-        el.innerHTML = lines.join('<br>');
-        el.dataset.keep = plan ? '1' : '';
+    function navigate(unit) {
+        $('dialog').close();
+        resultTitle = null;
+        selectedId = unit.unitId;
+        render();
     }
-
-    // —— 演示 ——
-
-    function renderDemoClock() {
-        var days = Math.round((state.demoNow - state.demoStart) / Model.DAY_MS);
-        $('demoClock').textContent = '演示时间：' + (days ? '今天之后第 ' + days + ' 天' : '今天') + '。所有变化都来自下面的按钮，不会自动变化。';
-        var v = state.view;
-        var passedUnits = v.units.filter(function (u) { return u.route === 'passed'; });
-        document.querySelector('[data-demo="pass"]').disabled = !currentGoal();
-        document.querySelector('[data-demo="fail"]').disabled = !currentGoal();
-        document.querySelector('[data-demo="retest"]').disabled = !passedUnits.length;
-        document.querySelector('[data-demo="retestFail"]').disabled = !passedUnits.length;
-    }
-
-    function demoAction(kind) {
-        var raw = state.raw;
-        var v = state.view;
-        var now = state.demoNow;
-        if (kind === 'reset') { startDemo(); return; }
-        if (kind === 'time') {
-            state.demoNow = now + 10 * Model.DAY_MS;
-            raw.server_time = new Date(state.demoNow).toISOString();
-        } else if (kind === 'pass' || kind === 'fail') {
-            var g = currentGoal();
-            if (!g) return;
-            state.demoNow = now + 60 * 1000;
-            Demo.addAttempt(raw, g.unit.unitId, kind === 'pass', state.demoNow);
-        } else if (kind === 'retest' || kind === 'retestFail') {
-            var passed = v.units.filter(function (u) { return u.route === 'passed'; });
-            var target = kind === 'retest'
-                ? (v.reviewQueue[0] || passed[0])
-                : passed.slice().sort(function (a, b) { return b.mastery.value - a.mastery.value; })[0];
-            if (!target) return;
-            state.demoNow = now + 60 * 1000;
-            Demo.addAttempt(raw, target.unitId, kind === 'retest', state.demoNow);
-            state.selectedSubject = target.moduleType;
-            state.selectedStage = null;
-            state.selectedUnit = target.unitId;
-        } else if (kind === 'plan') {
-            state.demoNow = now + 60 * 1000;
-            Demo.addUnits(raw, 'sentence', 3, state.demoNow);
-        }
-        accept(raw, state.demoNow, kind);
-    }
-
     function startDemo() {
-        state.demoStart = Date.now();
-        state.demoNow = state.demoStart;
-        state.view = null;
-        state.raw = null;
-        state.selectedSubject = null; state.selectedStage = null; state.selectedUnit = null;
-        state.goalId = null;
-        state.seenAttempts = null;
-        $('justNow').textContent = '打开页面后，你每过一关，这里会马上告诉你点亮了什么。';
-        $('planNotice').hidden = true;
-        $('planNotice').dataset.keep = '';
-        accept(Demo.create(state.demoStart), state.demoNow, null);
+        clearSession();
+        demoNow = Date.now();
+        demoRaw = Demo.create(demoNow);
+        $('demo').hidden = false;
+        $('refresh').hidden = true;
+        $('status').textContent = '示例数据仅跟随演示操作变化，不写入平台。';
+        $('brandDemo').hidden = false;
+        accept(demoRaw);
     }
-
-    // —— 启动 ——
-
-    function init() {
-        $('refreshBtn').addEventListener('click', function () {
-            if (state.mode === 'demo') { accept(state.raw, state.demoNow, 'refresh'); return; }
-            loadLive();
-        });
-        if (state.mode === 'demo') {
-            $('demoNotice').hidden = false;
-            $('demoControls').hidden = false;
-            document.querySelectorAll('[data-demo]').forEach(function (b) {
-                b.addEventListener('click', function () { demoAction(b.getAttribute('data-demo')); });
-            });
-            $('refreshBtn').textContent = '重新计算';
-            startDemo();
-            return;
+    function simulate(action, id) {
+        if (action === 'reset') return startDemo();
+        $('dialog').close();
+        demoNow += action === 'time' ? 10 * Model.DAY_MS : 60000;
+        if (action === 'time') demoRaw.server_time = new Date(demoNow).toISOString();
+        else if (action === 'plan') Demo.addUnits(demoRaw, 'sentence', 3, demoNow);
+        else Demo.addAttempt(demoRaw, id, action === 'pass', demoNow);
+        accept(demoRaw, action);
+    }
+    document.addEventListener('click', event => {
+        const button = event.target.closest('[data-action]');
+        if (!button) return;
+        const {action, id} = button.dataset;
+        if (action === 'refresh') return refresh();
+        if (action === 'close') return $('dialog').close();
+        if (action === 'rules') return openPanel(action);
+        if (!view?.units.length) return;
+        const u = view.unitById[id];
+        const {subject, stage} = stageFor(selected());
+        switch (action) {
+        case 'zone': {
+            const zone = view.zones.find(z => z.key === id);
+            navigate(candidate(zone.subjects.flatMap(s => s.units)));
+            break;
         }
-        document.addEventListener('visibilitychange', function () {
-            if (document.visibilityState === 'visible') loadLive();
-        });
-        window.addEventListener('focus', function () { loadLive(); });
-        loadLive();
-    }
+        case 'prev': case 'next':
+            navigate(candidate(inStage(subject.stages[stage.index + (action === 'prev' ? -1 : 1)])));
+            break;
+        case 'page': navigate(inStage(stage)[Number(id)]); break;
+        case 'locate': navigate(goal()); break;
+        case 'jump': navigate(u); break;
+        case 'unit': navigate(u); openPanel('unit'); break;
+        case 'pick': setGoal(id); navigate(u); break;
+        case 'clear': setGoal(null); navigate(goal()); break;
+        case 'review': case 'catalog': case 'awards': case 'stage': case 'modules':
+            openPanel(action); break;
+        default: if (demo) simulate(action, id);
+        }
+    });
 
-    init();
-}());
+    $('catalog').innerHTML = `${icon('map')}全部关卡`;
+    if (demo) startDemo();
+    else {
+        document.addEventListener('visibilitychange', refresh);
+        window.addEventListener('focus', refresh);
+        refresh();
+    }
+})();
