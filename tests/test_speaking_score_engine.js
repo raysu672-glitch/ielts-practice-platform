@@ -1,5 +1,5 @@
 /**
- * 打分包 v1.3 引擎：进位、整档、无原音时 PR/overall 为空
+ * 打分包 v1.6 引擎：进位、整档、无原音时 PR/overall 为空
  */
 const assert = require('assert');
 const path = require('path');
@@ -31,8 +31,8 @@ const withAudio = engine.normalizeReport(
   },
   { listeningConditions: 'degraded_audio', material: '完整模考' }
 );
-assert.strictEqual(withAudio.pack_version, '1.3');
-assert.strictEqual(withAudio.calibration_sample_count, 9);
+assert.strictEqual(withAudio.pack_version, '1.6');
+assert.strictEqual(withAudio.calibration_sample_count, 12);
 assert.strictEqual(withAudio.score_kind, 'mock_independent');
 assert.strictEqual(withAudio.scores.FC, 6);
 assert.strictEqual(withAudio.scores.PR, 6);
@@ -92,8 +92,8 @@ const teacherReport = engine.normalizeReport(
   }
 );
 
-assert.strictEqual(teacherReport.pack_version, '1.3');
-assert.strictEqual(teacherReport.calibration_sample_count, 9);
+assert.strictEqual(teacherReport.pack_version, '1.6');
+assert.strictEqual(teacherReport.calibration_sample_count, 12);
 assert.strictEqual(teacherReport.score_kind, 'mock_independent');
 assert.strictEqual(teacherReport.teacher_review.required, true);
 assert.strictEqual(teacherReport.scores.FC, 5);
@@ -129,7 +129,7 @@ assert.ok(noAudioCopy.comments.PR.why_this_band.includes('无可靠原音条件�
 const html = engine.renderReportHTML(teacherReport);
 assert.ok(html.includes('暂缺（待发音复核）'));
 assert.ok(html.includes('模考独立评分'));
-assert.ok(html.includes('打分包 v1.3'));
+assert.ok(html.includes('打分包 v1.6'));
 assert.ok(!html.includes('依据：</strong>—'), '有分数的依据不能渲染成破折号');
 assert.ok(html.includes('已上传原音'));
 
@@ -308,8 +308,8 @@ const heardReport = engine.normalizeReport(
     material: '仅 Part 2 练习作答'
   }
 );
-assert.strictEqual(heardReport.pack_version, '1.3');
-assert.strictEqual(heardReport.calibration_sample_count, 9);
+assert.strictEqual(heardReport.pack_version, '1.6');
+assert.strictEqual(heardReport.calibration_sample_count, 12);
 assert.strictEqual(heardReport.score_kind, 'mock_independent');
 assert.strictEqual(heardReport.teacher_review.required, true);
 assert.strictEqual(heardReport.meta.listening_conditions, 'complete_audio');
@@ -414,8 +414,8 @@ assert.ok(user.includes('3/4/5'), '短答必须先核 3/4/5，避免随便两句
 const sys = engine.getSystemPrompt();
 assert.ok(sys.includes('随便说两句') || sys.includes('回答很短'));
 assert.ok(sys.includes('Band 3/4/5') || sys.includes('3/4/5'));
-assert.strictEqual(engine.PACK.version, '1.3');
-assert.strictEqual(engine.PACK.calibrationSampleCount, 9);
+assert.strictEqual(engine.PACK.version, '1.6');
+assert.strictEqual(engine.PACK.calibrationSampleCount, 12);
 
 const cross = engine.normalizeReport(
   {
@@ -437,5 +437,65 @@ const cross = engine.normalizeReport(
 );
 assert.ok(String(cross.teacher_review.reviewer_note).includes('合规复核'));
 assert.ok(String(cross.teacher_review.reviewer_note).includes('LR'));
+
+const incomplete = engine.normalizeReport(
+  { scores: { FC: 6, LR: null, GRA: 5, PR: 6 } },
+  { listeningConditions: 'degraded_audio' }
+);
+assert.strictEqual(incomplete.scores.FC, 6);
+assert.strictEqual(incomplete.scores.LR, null);
+assert.strictEqual(incomplete.scores.GRA, 5);
+assert.strictEqual(incomplete.scores.overall, null);
+assert.strictEqual(incomplete.meta.score_status, 'incomplete_missing_criteria');
+assert.deepStrictEqual(incomplete.meta.missing_criteria, ['LR']);
+assert.ok(String(incomplete.scores.official_rounding).includes('缺项未评分'));
+assert.deepStrictEqual(
+  engine.requiredMissingCriteria(incomplete, { listeningConditions: 'degraded_audio' }),
+  ['LR']
+);
+
+// 评语里有 band 时收回 scores，不发明默认 5
+const fromComments = engine.parseAiResponse(
+  JSON.stringify({
+    scores: {},
+    comments: {
+      FC: { band: 6, why_this_band: 'x', why_not_higher: 'y', evidence_summary: 'hello' },
+      LR: { band: 5, why_this_band: 'x', why_not_higher: 'y', evidence_summary: 'hello' },
+      GRA: { band: 5, why_this_band: 'x', why_not_higher: 'y', evidence_summary: 'hello' },
+      PR: { band: 6, why_this_band: 'x', why_not_higher: 'y', evidence_summary: 'hello' }
+    }
+  }),
+  { listeningConditions: 'degraded_audio' }
+);
+assert.strictEqual(fromComments.scores.FC, 6);
+assert.strictEqual(fromComments.scores.LR, 5);
+assert.strictEqual(fromComments.scores.GRA, 5);
+assert.strictEqual(fromComments.scores.PR, 6);
+assert.strictEqual(fromComments.scores.overall, 5.5);
+
+const repairPrompt = engine.buildScoreRepairPrompt('{"scores":{}}', ['FC', 'LR'], {
+  listeningConditions: 'complete_audio',
+  transcript: 'I go to school every day.'
+});
+assert.ok(repairPrompt.includes('缺项：FC、LR'));
+assert.ok(repairPrompt.includes('必须是 1–9 整数'));
+
+const emptyNorm = engine.normalizeReport({}, { listeningConditions: 'transcript_only' });
+assert.strictEqual(emptyNorm.scores.FC, null);
+assert.strictEqual(emptyNorm.scores.LR, null);
+assert.strictEqual(emptyNorm.scores.GRA, null);
+assert.strictEqual(emptyNorm.scores.PR, null);
+assert.strictEqual(emptyNorm.scores.overall, null);
+assert.ok(engine.parseAiResponse('not json', { listeningConditions: 'transcript_only' }));
+
+// 截断 JSON：仍能捞回已写出的 scores 数字
+const truncated = engine.parseAiResponse(
+  '{"pack_version":"1.6","scores":{"FC":6,"LR":5,"GRA":5,"PR":6,"average":5.5,"overall":5.5},"comments":{"FC":{"band":6,"why_this_band":"long text cut',
+  { listeningConditions: 'degraded_audio' }
+);
+assert.strictEqual(truncated.scores.FC, 6);
+assert.strictEqual(truncated.scores.LR, 5);
+assert.strictEqual(truncated.scores.GRA, 5);
+assert.strictEqual(truncated.scores.PR, 6);
 
 console.log('test_speaking_score_engine.js ok');

@@ -2,7 +2,7 @@
 """口语模考打分：硅基流动 Qwen3-Omni（可听原音）。
 
 与平台通用 DeepSeek AI / ASR 密钥隔离，读取 SPEAKING_AI_*。
-音频经 ffmpeg 转 16k 单声道，再按约 25s 窗口取样（全长过长时均匀取样），
+音频经 ffmpeg 转 16k 单声道，再按约 25s 连续切窗（覆盖整段录音，不跳段），
 以 data:audio/mpeg;base64 传给 /chat/completions。
 """
 from __future__ import annotations
@@ -22,23 +22,25 @@ from deepseek_asr import (
 )
 
 CHUNK_MAX_S = float(os.environ.get("SPEAKING_OMNI_CHUNK_MAX_S", "25") or "25")
-MAX_WINDOWS_PRACTICE = int(os.environ.get("SPEAKING_OMNI_MAX_WINDOWS_PRACTICE", "4") or "4")
-MAX_WINDOWS_MOCK = int(os.environ.get("SPEAKING_OMNI_MAX_WINDOWS_MOCK", "6") or "6")
-OMNI_TIMEOUT_S = int(os.environ.get("SPEAKING_OMNI_TIMEOUT_S", "300") or "300")
+# 仅作极端保护上限（约 20 分钟）；正常路径按时长连续切满，不再均匀抽检漏听。
+MAX_WINDOWS_HARD_CAP = int(os.environ.get("SPEAKING_OMNI_MAX_WINDOWS", "48") or "48")
+OMNI_TIMEOUT_S = int(os.environ.get("SPEAKING_OMNI_TIMEOUT_S", "480") or "480")
 
 
 def pick_audio_windows(
     duration_s: float,
     *,
     chunk_s: float = CHUNK_MAX_S,
-    max_windows: int = MAX_WINDOWS_MOCK,
+    max_windows: int = MAX_WINDOWS_HARD_CAP,
     segment_ranges: Optional[Sequence[Tuple[float, float]]] = None,
 ) -> List[Tuple[float, float]]:
-    """Return (start_s, length_s) windows for Omni to hear.
+    """Return contiguous (start_s, length_s) windows covering the whole recording.
 
-    If segment_ranges are provided (start,end absolute), take a mid window from each
-    (capped), then fill remaining budget with evenly spaced windows.
+    segment_ranges is kept for call-site compatibility but ignored: scoring must
+    hear the full take, not mid-segment samples.
+    max_windows is a hard safety cap; if the recording needs more chunks, raise.
     """
+    del segment_ranges  # full-coverage only
     duration_s = max(0.0, float(duration_s or 0.0))
     chunk_s = max(5.0, float(chunk_s))
     max_windows = max(1, int(max_windows))
@@ -48,41 +50,17 @@ def pick_audio_windows(
         return [(0.0, round(duration_s, 3))]
 
     windows: List[Tuple[float, float]] = []
-    if segment_ranges:
-        for start, end in segment_ranges:
-            a = max(0.0, float(start))
-            b = min(duration_s, float(end))
-            if b - a < 0.8:
-                continue
-            mid = (a + b) / 2.0
-            half = min(chunk_s, b - a) / 2.0
-            w0 = max(a, mid - half)
-            w1 = min(b, w0 + chunk_s)
-            w0 = max(a, w1 - (w1 - w0))
-            length = round(max(0.5, w1 - w0), 3)
-            windows.append((round(w0, 3), length))
-            if len(windows) >= max_windows:
-                return windows
-
-    remain = max_windows - len(windows)
-    if remain <= 0:
-        return windows
-    # evenly cover whole recording
-    n = remain
-    if duration_s <= chunk_s * n:
-        # sequential non-overlapping as much as possible
-        start = 0.0
-        while start < duration_s - 1e-6 and len(windows) < max_windows:
-            length = min(chunk_s, duration_s - start)
-            windows.append((round(start, 3), round(length, 3)))
-            start += length
-        return windows
-
-    usable = max(0.0, duration_s - chunk_s)
-    for i in range(n):
-        start = 0.0 if n == 1 else usable * i / (n - 1)
+    start = 0.0
+    while start < duration_s - 1e-6:
+        if len(windows) >= max_windows:
+            covered = windows[-1][0] + windows[-1][1] if windows else 0.0
+            raise RuntimeError(
+                f"录音约 {duration_s:.0f}s，连续切窗超过上限 {max_windows} 段"
+                f"（已覆盖到 {covered:.0f}s）。请调高 SPEAKING_OMNI_MAX_WINDOWS 或分段提交。"
+            )
         length = min(chunk_s, duration_s - start)
         windows.append((round(start, 3), round(length, 3)))
+        start += length
     return windows
 
 
@@ -131,6 +109,7 @@ def audio_bytes_to_data_urls(
     segment_ranges: Optional[Sequence[Tuple[float, float]]] = None,
 ) -> Tuple[List[str], List[dict[str, Any]], float]:
     """Convert upload to Omni data URLs. Returns (urls, window_meta, duration_s)."""
+    del mode  # practice/mock both hear the full recording
     suffix = Path(filename or "recording.webm").suffix or ".webm"
     if len(suffix) > 8:
         suffix = ".webm"
@@ -140,11 +119,10 @@ def audio_bytes_to_data_urls(
         raw_path.write_bytes(audio_bytes)
         convert_to_wav16(raw_path, wav_path)
         duration_s = probe_duration_s(wav_path)
-        max_windows = MAX_WINDOWS_PRACTICE if mode == "practice" else MAX_WINDOWS_MOCK
         windows = pick_audio_windows(
             duration_s,
             chunk_s=CHUNK_MAX_S,
-            max_windows=max_windows,
+            max_windows=MAX_WINDOWS_HARD_CAP,
             segment_ranges=segment_ranges,
         )
         urls: List[str] = []
@@ -180,7 +158,7 @@ def call_omni_chat(
     system: str,
     user_text: str,
     audio_data_urls: Sequence[str],
-    max_tokens: int = 4500,
+    max_tokens: int = 8000,
     temperature: float = 0.1,
 ) -> str:
     if not api_key:
@@ -244,7 +222,7 @@ def score_speaking_with_omni(
     api_key: str = "",
     base_url: str = "",
     model: str = "",
-    max_tokens: int = 4500,
+    max_tokens: int = 8000,
 ) -> dict[str, Any]:
     from ai_config import speaking_ai_settings
 
@@ -264,18 +242,19 @@ def score_speaking_with_omni(
     if not urls:
         raise RuntimeError("音频为空或无法切出可听窗口")
 
+    covered = windows[-1]["start_s"] + windows[-1]["length_s"] if windows else 0.0
     window_note = "；".join(
         f"#{i + 1} {w['start_s']:.1f}s–{w['start_s'] + w['length_s']:.1f}s"
         for i, w in enumerate(windows)
     )
     augmented = (
         f"{user_text}\n\n"
-        f"## 原音取样说明（模型已直接收到下列音频片段）\n"
-        f"- 录音总时长约 {duration_s:.1f} 秒\n"
-        f"- 本请求附带 {len(windows)} 段原音：{window_note}\n"
+        f"## 原音说明（模型已按时间顺序收到整段录音的连续切窗）\n"
+        f"- 录音总时长约 {duration_s:.1f} 秒；本请求连续覆盖约 {covered:.1f} 秒（{len(windows)} 段，无跳段抽检）\n"
+        f"- 切窗顺序：{window_note}\n"
         f"- listening_conditions 必须为 complete_audio；pronunciation_score_status=scored\n"
-        f"- 请先听原音再给 PR；仍须 teacher_review.required=true（校准未单向稳定）\n"
-        f"- 不要因为只听了取样段就自动抬/压 FC/LR/GRA；文字证据稿仍要对照\n"
+        f"- 请按时间顺序听完所有切窗后再给 PR；仍须 teacher_review.required=true（校准未单向稳定）\n"
+        f"- 不要因为音频被切成多段就分别抬/压；把它们当成同一条完整录音\n"
         f"- PR 只能依据你听到的原音（可懂度、音段、重音、节奏、意群、语调）；"
         f"禁止把 ASR 转写差异（如 very/vary/berry）当作发音错误证据\n"
         f"- 四项评语严禁串项：LR 不写语法结构，GRA 不写词汇地道，PR 不写内容/流利\n"
@@ -300,4 +279,5 @@ def score_speaking_with_omni(
         "duration_s": duration_s,
         "audio_windows": windows,
         "window_count": len(windows),
+        "coverage": "full_contiguous",
     }
