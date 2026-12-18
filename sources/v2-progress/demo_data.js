@@ -34,6 +34,59 @@
     // 每科每段 3 个单元；阅读同义替换第 1 段保留旧式「一次测 3 单元」阶段测。
     var LEGACY_STAGE = { mt: 'reading_synonym', stage: 0 };
 
+    // 与平台 modules.js / seed 同路径的真实测试页（演示按钮直达）
+    var MODULE_TEST_URLS = {
+        dictation: '',
+        listening_basic: '',
+        reading_synonym: '/tongyitihuanceshi/index.html?v=20260918syn',
+        listening_synonym: '/daanjutingxieceshi/index.html?v=20261215wb',
+        sentence: '/changnanjuceshi/index.html?v=20261215wb',
+        writing_phrase: '/xiezuocihuoceshi/index.html?v=20260920phrasealt',
+        writing_translate: '/juzifanyixinceshi/index.html?v=20260920grade',
+        listening_p4_speed: '/P4genduceshi/index.html',
+        speaking_p1: '/kouyulianxi/index.html?build=20260827d&part=p1',
+        speaking_complex: '/kouyulianxi/index.html?part=p1&p1=complex',
+        speaking_p2_material: '/kouyulianxi/index.html?part=p2&mode=memorize',
+        speaking_p2_apply: '/kouyulianxi/index.html?part=p2&mode=apply'
+    };
+
+    /** 按科目与单元序号生成真实学习页 URL（相对 tinglidanciceshi/ 或站点根） */
+    function demoStudyUrl(mt, unitIndex) {
+        var n = unitIndex + 1;
+        if (mt === 'dictation') return 'listening.html?group=' + unitIndex;
+        if (mt === 'listening_basic') return 'listening_basic.html?group=' + unitIndex;
+        if (mt === 'listening_synonym') {
+            var a = unitIndex * 5 + 1;
+            return '../daanjutingxie/index.html?v=20261124listen4&startId=' + a + '&endId=' + (a + 4);
+        }
+        if (mt === 'reading_synonym') {
+            return '../tongyitihuan/index.html?v=20261215preview&unit=' + n;
+        }
+        if (mt === 'sentence') {
+            var s = unitIndex * 5 + 1;
+            return '../changnanju/index.html?from=' + s + '&to=' + (s + 4);
+        }
+        if (mt === 'writing_phrase') {
+            return '../xiezuocihuo/index.html?v=20260920phrasealt';
+        }
+        if (mt === 'writing_translate') return '../juzifanyixin/index.html';
+        if (mt === 'listening_p4_speed') return '../P4gendu/index.html';
+        if (mt === 'speaking_p1') return '/kouyulianxi/index.html?part=p1';
+        if (mt === 'speaking_complex') {
+            return unitIndex < 7
+                ? '/kouyulianxi/index.html?part=p1&p1=complex&kind=pattern&id=p' + (unitIndex + 1)
+                : '/kouyulianxi/index.html?part=p1&p1=complex&kind=adv&id=a' + (unitIndex - 6);
+        }
+        if (mt === 'speaking_p2_material') {
+            return '/kouyulianxi/index.html?part=p2&mode=memorize';
+        }
+        if (mt === 'speaking_p2_apply') {
+            var from = unitIndex * 5;
+            return '/kouyulianxi/index.html?part=p2&mode=apply&from=' + from + '&to=' + (from + 4);
+        }
+        return '';
+    }
+
     function iso(ms) { return new Date(ms).toISOString(); }
 
     function create(nowMs) {
@@ -74,7 +127,7 @@
                         unit_title: s.units[unitIndex], unit_no: unitIndex + 1, module_type: s.mt,
                         test_unit_ids: [], test_title: '', status: 'pending',
                         study_completed: unitIndex < (history[s.mt].length + 1), test_passed: false,
-                        study_url: '#demo-study-' + uid
+                        study_url: demoStudyUrl(s.mt, unitIndex)
                     });
                 });
                 var legacy = s.mt === LEGACY_STAGE.mt && stageIdx === LEGACY_STAGE.stage;
@@ -138,6 +191,7 @@
             server_time: iso(now),
             student: { id: 'demo', name: '示例学生', target_score: 6.5 },
             module_names: names,
+            module_test_urls: MODULE_TEST_URLS,
             pass_thresholds: pass_thresholds,
             plan_items: items,
             test_attempts: attempts,
@@ -186,7 +240,8 @@
             raw.plan_items.push({
                 id: ++maxId, sort_order: ++maxSort, item_type: 'study', unit_id: uid,
                 unit_title: '第' + no + '单元（助教新增）', unit_no: no, module_type: moduleType,
-                test_unit_ids: [], test_title: '', status: 'pending', study_completed: false, test_passed: false
+                test_unit_ids: [], test_title: '', status: 'pending', study_completed: false, test_passed: false,
+                study_url: demoStudyUrl(moduleType, no - 1)
             });
             raw.plan_items.push({
                 id: ++maxId, sort_order: ++maxSort, item_type: 'test', unit_id: null, unit_title: null,

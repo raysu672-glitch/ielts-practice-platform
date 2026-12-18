@@ -58,6 +58,17 @@
         const band = target == null ? '' : `（目标 ${target} 分）`;
         return `过关条件：本单元测试达到 ${u.passThreshold} 分${band}`;
     }
+    /** 相对 tinglidanciceshi/ 或 ../xxx → 站点绝对路径 */
+    function absStudyUrl(url) {
+        if (!url) return '';
+        if (/^https?:\/\//i.test(url) || url.startsWith('/')) return url;
+        try {
+            const u = new URL(url, location.origin + '/tinglidanciceshi/');
+            return u.pathname + u.search + u.hash;
+        } catch {
+            return '/tinglidanciceshi/' + String(url).replace(/^\.\//, '');
+        }
+    }
     function studentOpenUrl(action, u) {
         const q = new URLSearchParams({
             v2_action: action,
@@ -65,34 +76,40 @@
             module_type: u.moduleType || ''
         });
         if (action === 'study') {
-            if (u.studyPlanItemId) q.set('plan_item_id', String(u.studyPlanItemId));
+            // 演示数据的 plan_item_id 不在库里；正式登录才带，便于打勾
+            if (!demo && u.studyPlanItemId) q.set('plan_item_id', String(u.studyPlanItemId));
             if (u.studyUrl) q.set('study_url', u.studyUrl);
         }
-        if (action === 'test' && u.testPlanItemId) q.set('plan_item_id', String(u.testPlanItemId));
+        if (action === 'test' && !demo && u.testPlanItemId) {
+            q.set('plan_item_id', String(u.testPlanItemId));
+        }
         return `/tinglidanciceshi/?${q}`;
     }
+    function testPageUrl(u) {
+        const base = u.testUrl || view.moduleTestUrls?.[u.moduleType] || '';
+        if (!base) return studentOpenUrl('test', u); // 听写等内置测走学生端
+        const join = base.includes('?') ? '&' : '?';
+        return `${base}${join}unit_id=${encodeURIComponent(u.unitId || '')}&module_type=${encodeURIComponent(u.moduleType || '')}`;
+    }
+    function linkBtn(cls, href, label, title) {
+        if (!href) {
+            return `<button class="secondary" disabled title="${esc(title || '暂不可用')}">${esc(label)}</button>`;
+        }
+        return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+    }
     function unitActions(u) {
-        // 一律经学生端深链，以便带上 plan_item / unit 上下文（学习打勾、测试回写、单元错题）
-        const studyHref = demo ? null : studentOpenUrl('study', u);
-        const testHref = demo ? null : (u.hasUnitTest ? studentOpenUrl('test', u) : '');
-        const wrongHref = demo ? null : studentOpenUrl('wrong', u);
-        const studyBtn = demo
-            ? `<button class="primary" data-action="demo-study" data-id="${esc(u.unitId)}">学习</button>`
-            : studyHref
-                ? `<a class="primary" href="${esc(studyHref)}" target="_blank" rel="noopener">学习</a>`
-                : `<button class="secondary" disabled title="暂无学习链接">学习</button>`;
-        const testBtn = demo
-            ? `<button class="primary" data-action="pass" data-id="${esc(u.unitId)}">${u.route === 'passed' ? '复测' : '测试'}</button>`
-            : testHref
-                ? `<a class="primary" href="${esc(testHref)}" target="_blank" rel="noopener">测试</a>`
-                : `<button class="secondary" disabled title="需助教按一单元一测补上单测">测试</button>`;
-        const wrongBtn = demo
-            ? `<button class="secondary" data-action="demo-wrong" data-id="${esc(u.unitId)}">错题本专练</button>`
-            : `<a class="secondary" href="${esc(wrongHref)}" target="_blank" rel="noopener">错题本专练</a>`;
+        // 三项都进真实页面：学习页 / 测试页 / 学生端本单元错题本（需登录）
+        const studyHref = u.studyUrl ? absStudyUrl(u.studyUrl) : studentOpenUrl('study', u);
+        const testHref = u.hasUnitTest
+            ? (!demo && u.testPlanItemId ? studentOpenUrl('test', u) : testPageUrl(u))
+            : '';
+        const wrongHref = studentOpenUrl('wrong', u);
         return `<div class="unit-actions" role="group" aria-label="本单元可选">
-            ${studyBtn}${testBtn}${wrongBtn}
+            ${linkBtn('primary', studyHref, '学习', '暂无学习链接')}
+            ${linkBtn('primary', testHref, u.route === 'passed' ? '复测' : '测试', '需助教按一单元一测补上单测')}
+            ${linkBtn('secondary', wrongHref, '错题本专练', '')}
         </div>
-        <p class="hint">先学或先测都行；测未过的题目会进本单元错题本，可专练后再测。过关只认本单元测试达标。</p>`;
+        <p class="hint">先学或先测都行；测未过的题目会进本单元错题本，可专练后再测。过关只认本单元测试达标。学习/测试打开真实内容页；错题本需先登录学生端。</p>`;
     }
     function stored(key, value) {
         if (demo) return;
@@ -418,6 +435,7 @@
                 `<button class="secondary" data-action="pick" data-id="${esc(u.unitId)}">设为我的目标</button>`;
         }
         if (demo && u.hasUnitTest) {
+            actions += `<button class="secondary" data-action="pass" data-id="${esc(u.unitId)}">演示：地图点亮</button>`;
             actions += `<button class="secondary" data-action="fail" data-id="${esc(u.unitId)}">演示：模拟未过</button>`;
         }
         return info + (actions ? `<div class="buttons extra">${actions}</div>` : '');
@@ -515,19 +533,6 @@
             break;
         case 'review': case 'catalog': case 'awards': case 'modules':
             openPanel(action); break;
-        case 'demo-study':
-            openPanel('unit', u);
-            $('content').insertAdjacentHTML('beforeend',
-                '<p class="hint demo-note">演示模式：正式环境会打开本单元学习页。这里可继续用「测试 / 模拟未过」看过关反馈。</p>');
-            break;
-        case 'demo-wrong':
-            openPanel('unit', u);
-            $('content').insertAdjacentHTML('beforeend',
-                `<div class="wrong-demo"><h3>本单元错题本（演示）</h3>
-                <p>正式环境只收录<strong>本单元测试</strong>产生的错题，练完可再测。</p>
-                <ul><li>${esc(u.title)} · 示例错项 A</li><li>${esc(u.title)} · 示例错项 B</li></ul>
-                <p class="hint">连对 3 次后移出；答错会重新计入。</p></div>`);
-            break;
         default: if (demo) simulate(action, id);
         }
     });

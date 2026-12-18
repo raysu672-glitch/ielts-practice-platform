@@ -35,6 +35,23 @@ FALLBACK_MODULE_NAMES = {
     "speaking": "口语练习",
 }
 
+# 与 tinglidanciceshi/js/modules.js 的 test_url 对齐，供闯关地图直达真实测试页
+MODULE_TEST_URLS = {
+    "dictation": "",  # 学生端内置听写测
+    "listening_basic": "",
+    "reading_synonym": "/tongyitihuanceshi/index.html?v=20260918syn",
+    "listening_synonym": "/daanjutingxieceshi/index.html?v=20261215wb",
+    "sentence": "/changnanjuceshi/index.html?v=20261215wb",
+    "writing_phrase": "/xiezuocihuoceshi/index.html?v=20260920phrasealt",
+    "writing_translate": "/juzifanyixinceshi/index.html?v=20260920grade",
+    "listening_p4_speed": "/P4genduceshi/index.html",
+    "speaking_p1": "/kouyulianxi/index.html?build=20260827d&part=p1",
+    "speaking_complex": "/kouyulianxi/index.html?part=p1&p1=complex",
+    "speaking_p2_material": "/kouyulianxi/index.html?part=p2&mode=memorize",
+    "speaking_p2_apply": "/kouyulianxi/index.html?part=p2&mode=apply",
+    "speaking": "/kouyulianxi/index.html?build=20260827d",
+}
+
 
 def _utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
@@ -162,6 +179,7 @@ def build_route_facts(conn: sqlite3.Connection, student_id: str) -> dict[str, An
             "target_score": target_score,
         },
         "module_names": _module_names(conn),
+        "module_test_urls": dict(MODULE_TEST_URLS),
         "pass_thresholds": _pass_thresholds(conn, target_score),
         "plan_items": plan_items,
         "test_attempts": attempts,

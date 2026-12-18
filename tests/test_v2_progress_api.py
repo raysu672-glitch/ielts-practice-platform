@@ -83,6 +83,8 @@ class RouteFactsTest(unittest.TestCase):
         self.assertEqual(facts["student"]["target_score"], 6.5)
         self.assertIn("dictation", facts["pass_thresholds"])
         self.assertEqual(facts["pass_thresholds"]["dictation"], 80.0)
+        self.assertIn("writing_phrase", facts["module_test_urls"])
+        self.assertTrue(facts["module_test_urls"]["writing_phrase"].startswith("/xiezuocihuoceshi/"))
 
     def test_plan_and_stage_attempts(self) -> None:
         conn = _connect()

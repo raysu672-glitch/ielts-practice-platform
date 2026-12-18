@@ -1837,18 +1837,38 @@ async function consumeV2OpenRequest() {
         return;
     }
     if (req.action === 'test') {
-        if (!req.planItemId) {
-            showToast('缺少本单元过关测试，请联系助教按一单元一测补上', 'info');
+        window._currentTaskContext = {
+            plan_item_id: req.planItemId || null,
+            unit_id: req.unitId || '',
+            content_version: '1',
+            stage_test: !!req.planItemId
+        };
+        if (req.planItemId) {
+            await openStageTest({
+                plan_item_id: req.planItemId,
+                unit_id: req.unitId,
+                module_type: moduleType,
+                test_unit_ids: req.unitId ? [req.unitId] : [],
+                title: (mod.name || moduleType) + ' · 单元测试',
+                content_version: '1'
+            });
             return;
         }
-        await openStageTest({
-            plan_item_id: req.planItemId,
-            unit_id: req.unitId,
-            module_type: moduleType,
-            test_unit_ids: req.unitId ? [req.unitId] : [],
-            title: (mod.name || moduleType) + ' · 单元测试',
-            content_version: '1'
-        });
+        // 无计划条目时仍打开该科真实测试页（练习内容），不回写过关
+        if (typeof isBuiltinDictationModule === 'function' && isBuiltinDictationModule(mod.id) &&
+            typeof startTest === 'function') {
+            clearPendingStageTest();
+            await startTest('random', mod.id);
+            return;
+        }
+        if (mod.test_url) {
+            clearPendingStageTest();
+            const join = mod.test_url.indexOf('?') >= 0 ? '&' : '?';
+            let url = mod.test_url + join + 'unit_id=' + encodeURIComponent(req.unitId || '');
+            await openGenericIframe(mod.id, mod.name || moduleType, url, 'test');
+            return;
+        }
+        showToast('该科目暂无测试页', 'info');
         return;
     }
     if (req.action === 'study') {
