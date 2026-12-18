@@ -484,6 +484,7 @@ def load_wrong_words(
     *,
     module_type: Optional[str] = None,
     unmastered_only: bool = False,
+    source_unit_id: Optional[str] = None,
 ) -> list[dict[str, Any]]:
     sql = "SELECT * FROM wrong_words WHERE student_id = ?"
     params: list[Any] = [student_id]
@@ -492,6 +493,11 @@ def load_wrong_words(
         params.append(module_type)
     if unmastered_only:
         sql += " AND is_mastered = 0"
+    unit = str(source_unit_id or "").strip()
+    if unit:
+        _ensure_source_unit_id_column(conn, "wrong_words")
+        sql += " AND source_unit_id = ?"
+        params.append(unit)
     sql += " ORDER BY last_tested DESC"
     rows = [dict(row) for row in conn.execute(sql, params).fetchall()]
     for item in rows:
@@ -501,6 +507,18 @@ def load_wrong_words(
 
 WRONG_STREAK_TO_MASTER = 3
 DICTATION_WRONG_MODULES = {"dictation", "listening_basic"}
+
+
+def _ensure_source_unit_id_column(conn: Any, table: str) -> None:
+    """错题表补 source_unit_id，兼容旧库与单测内存表。"""
+    try:
+        cols = {str(row[1]) for row in conn.execute(f"PRAGMA table_info({table})")}
+    except Exception:
+        return
+    if "source_unit_id" not in cols:
+        conn.execute(
+            f"ALTER TABLE {table} ADD COLUMN source_unit_id TEXT NOT NULL DEFAULT ''"
+        )
 
 
 def _dumps_payload(value: Any) -> str:
@@ -525,8 +543,12 @@ def apply_wrong_word_results(
     student_id: str,
     module_type: str,
     results: list[dict[str, Any]],
+    *,
+    source_unit_id: str = "",
 ) -> dict[str, Any]:
+    _ensure_source_unit_id_column(conn, "wrong_words")
     now = utc_now()
+    unit_id = str(source_unit_id or "").strip()
     new_wrong_count = 0
     for item in results or []:
         word = str(item.get("word") or "").strip()
@@ -548,19 +570,21 @@ def apply_wrong_word_results(
                 conn.execute(
                     """
                     UPDATE wrong_words
-                    SET wrong_count = ?, correct_streak = 0, last_tested = ?, is_mastered = 0
+                    SET wrong_count = ?, correct_streak = 0, last_tested = ?, is_mastered = 0,
+                        source_unit_id = CASE WHEN ? != '' THEN ? ELSE source_unit_id END
                     WHERE id = ?
                     """,
-                    (int(row["wrong_count"] or 0) + 1, now, row["id"]),
+                    (int(row["wrong_count"] or 0) + 1, now, unit_id, unit_id, row["id"]),
                 )
             else:
                 conn.execute(
                     """
                     INSERT INTO wrong_words (
-                        student_id, module_type, word, wrong_count, correct_streak, last_tested, is_mastered
-                    ) VALUES (?, ?, ?, 1, 0, ?, 0)
+                        student_id, module_type, word, wrong_count, correct_streak,
+                        last_tested, is_mastered, source_unit_id
+                    ) VALUES (?, ?, ?, 1, 0, ?, 0, ?)
                     """,
-                    (student_id, module_type, word, now),
+                    (student_id, module_type, word, now, unit_id),
                 )
                 new_wrong_count += 1
         elif is_correct and row and not bool(row["is_mastered"]):
@@ -613,6 +637,7 @@ def load_wrong_items(
     *,
     module_type: Optional[str] = None,
     unmastered_only: bool = False,
+    source_unit_id: Optional[str] = None,
 ) -> list[dict[str, Any]]:
     sql = "SELECT * FROM wrong_items WHERE student_id = ?"
     params: list[Any] = [student_id]
@@ -621,6 +646,11 @@ def load_wrong_items(
         params.append(module_type)
     if unmastered_only:
         sql += " AND is_mastered = 0"
+    unit = str(source_unit_id or "").strip()
+    if unit:
+        _ensure_source_unit_id_column(conn, "wrong_items")
+        sql += " AND source_unit_id = ?"
+        params.append(unit)
     sql += " ORDER BY last_tested DESC"
     rows = [dict(row) for row in conn.execute(sql, params).fetchall()]
     return [_item_row_to_dict(item) for item in rows]
@@ -632,6 +662,7 @@ def load_wrong_book_items(
     module_type: str,
     *,
     unmastered_only: bool = True,
+    source_unit_id: Optional[str] = None,
 ) -> list[dict[str, Any]]:
     if module_type in DICTATION_WRONG_MODULES:
         rows = load_wrong_words(
@@ -639,6 +670,7 @@ def load_wrong_book_items(
             student_id,
             module_type=module_type,
             unmastered_only=unmastered_only,
+            source_unit_id=source_unit_id,
         )
         return [_word_row_to_item(row) for row in rows]
     return load_wrong_items(
@@ -646,6 +678,7 @@ def load_wrong_book_items(
         student_id,
         module_type=module_type,
         unmastered_only=unmastered_only,
+        source_unit_id=source_unit_id,
     )
 
 
@@ -682,7 +715,11 @@ def apply_wrong_item_results(
     student_id: str,
     module_type: str,
     results: list[dict[str, Any]],
+    *,
+    source_unit_id: str = "",
 ) -> dict[str, Any]:
+    _ensure_source_unit_id_column(conn, "wrong_items")
+    unit_id = str(source_unit_id or "").strip()
     if module_type in DICTATION_WRONG_MODULES:
         mapped = []
         for item in results or []:
@@ -696,7 +733,9 @@ def apply_wrong_item_results(
                     "skipped": item.get("skipped"),
                 }
             )
-        return apply_wrong_word_results(conn, student_id, module_type, mapped)
+        return apply_wrong_word_results(
+            conn, student_id, module_type, mapped, source_unit_id=unit_id
+        )
 
     now = utc_now()
     new_wrong_count = 0
@@ -732,7 +771,8 @@ def apply_wrong_item_results(
                     """
                     UPDATE wrong_items
                     SET title = ?, payload = ?, wrong_count = ?, correct_streak = 0,
-                        last_tested = ?, is_mastered = 0
+                        last_tested = ?, is_mastered = 0,
+                        source_unit_id = CASE WHEN ? != '' THEN ? ELSE source_unit_id END
                     WHERE id = ?
                     """,
                     (
@@ -740,6 +780,8 @@ def apply_wrong_item_results(
                         payload or row["payload"],
                         int(row["wrong_count"] or 0) + 1,
                         now,
+                        unit_id,
+                        unit_id,
                         row["id"],
                     ),
                 )
@@ -748,10 +790,10 @@ def apply_wrong_item_results(
                     """
                     INSERT INTO wrong_items (
                         student_id, module_type, item_key, title, payload,
-                        wrong_count, correct_streak, last_tested, is_mastered
-                    ) VALUES (?, ?, ?, ?, ?, 1, 0, ?, 0)
+                        wrong_count, correct_streak, last_tested, is_mastered, source_unit_id
+                    ) VALUES (?, ?, ?, ?, ?, 1, 0, ?, 0, ?)
                     """,
-                    (student_id, module_type, item_key, title, payload, now),
+                    (student_id, module_type, item_key, title, payload, now, unit_id),
                 )
                 new_wrong_count += 1
         elif is_correct and row and not bool(row["is_mastered"]):

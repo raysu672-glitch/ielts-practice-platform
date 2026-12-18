@@ -106,6 +106,9 @@ function escapeJsString(value) {
 function initEntryRoute() {
     const params = new URLSearchParams(window.location.search || '');
     const role = (params.get('role') || params.get('entry') || window.location.hash.replace('#', '') || '').toLowerCase();
+    if (typeof peekV2OpenRequest === 'function') {
+        window._pendingV2Open = peekV2OpenRequest();
+    }
     if (role === 'writing' || role === 'writing-teacher' || role === 'writing_teacher') {
         showScreen('writingTeacherLoginScreen');
         return;

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>闯关地图 · 藕叶英语</title>
+  <link rel="stylesheet" href="./progress.css?v=20261218h">
+  <script defer src="./progress_model.js?v=20261218h"></script>
+  <script defer src="./demo_data.js?v=20261218h"></script>
+  <script defer src="./progress.js?v=20261218h"></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳到地图</a>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#0b6b5c"/>
+          <path fill="#fff" d="M5 29 16 10l6 11 4-6 9 14H23l-7-12-7 12Z"/>
+          <circle cx="27" cy="10" r="4" fill="#e8c15a"/>
+        </svg>
+        <div>
+          <strong>藕叶英语</strong>
+          <span>闯关地图</span>
+        </div>
+      </div>
+      <span id="brandDemo" hidden>交互演示 · 示例数据</span>
+      <div id="summary" hidden>
+        <button data-action="catalog" class="total" aria-label="查看全程进度">
+          <span>全程</span><b id="count"></b><span class="track"><i id="fill"></i></span>
+        </button>
+        <button data-action="awards" id="awards"></button>
+      </div>
+      <button class="help" data-action="rules" aria-label="闯关规则" title="闯关规则">?</button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="notice" id="plan" role="status" hidden></div>
+    <div class="notice" id="draft" role="status" hidden></div>
+    <div class="notice error" id="error" role="alert" hidden></div>
+    <section id="state" aria-live="polite"><h2>正在读取计划清单…</h2></section>
+    <div id="board" hidden>
+      <section class="mission" id="dock" aria-label="当前目标"></section>
+      <nav class="nav" aria-label="技能区">
+        <div id="zones"></div>
+        <button class="plain" data-action="catalog" id="catalog"></button>
+      </nav>
+      <nav class="subjects" id="subjects" aria-label="本区训练项目"></nav>
+      <section class="board" aria-label="当前路线">
+        <div class="heading">
+          <div id="subject"></div>
+          <div class="pager" id="pager"></div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="lg open"></i>未过</span>
+          <span><i class="lg studied"></i>已学未测</span>
+          <span><i class="lg passed"></i>已过关</span>
+          <span><i class="lg pending"></i>阶段测不算 · 需单测</span>
+          <span><i class="lg target"></i>当前目标</span>
+          <span><i class="lg fading"></i>掌握褪色</span>
+        </div>
+        <p class="grain">每个训练板块单独成区；每一格 = 计划清单里的一个训练单元</p>
+        <div id="trail"></div>
+      </section>
+      <div class="rules">先学先测都可以 · 只有测试达标才过关 · 遗忘只降掌握度，过关不倒退</div>
+      <div class="news">
+        <div id="feedback" role="status" aria-live="polite"></div>
+        <button data-action="rules" class="plain">规则说明</button>
+      </div>
+      <div id="demo" hidden>
+        <strong>交互演示 · 示例数据</strong>
+        <span id="clock"></span>
+        <button data-action="time">过 10 天</button>
+        <button data-action="plan">长难句 +3 关</button>
+        <button data-action="reset">重置演示</button>
+        <a href="./">返回真实进度</a>
+      </div>
+    </div>
+    <footer><span id="status"></span><button data-action="refresh" id="refresh">刷新</button></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <header><h2 id="dialogTitle"></h2><button class="close" data-action="close" aria-label="关闭">×</button></header>
+    <div id="content"></div>
+  </dialog>
+  <template id="rules">
+    <h3>一单元一测，测过才算完成</h3>
+    <p>每一格是一个训练单元。该单元自己的过关测试达标，这一格才算完成。学完只标记「已学」，不算过关。整段每格都过关，才点亮段徽章。</p>
+    <h3>过关条件</h3>
+    <p>每科按你的目标分取达标线（来自达标标准表）。点开某一格可以看到「过关条件：达到 X 分」。先学还是先测都可以。</p>
+    <h3>多单元阶段测不算单格过关</h3>
+    <p>琥珀斜纹表示旧的「一次测多个单元」已达标，但按一单元一测规则，仍须做本格单测才计入路程。不折算入学成绩，也不预测雅思分数。</p>
+    <h3>过关不会因遗忘而撤销</h3>
+    <p>勾代表已过关；掌握度会褪色、复测未过会下降，但不倒退过关数。衰减参数暂定，未经校准。新版仅供体验，正式完成以原系统勾选为准。</p>
+  </template>
+</body>
+</html>

@@ -1289,7 +1289,22 @@ function startGame() {
       return i >= 0 && i < ALL_GROUPS.length;
     })).slice(0, 10);
   } else {
-    indices = shuffle([...Array(ALL_GROUPS.length).keys()]).slice(0, 10);
+    // 单元测：setId / unit 对应阅读同义替换的单元号（1-based → 0-based 组下标）
+    var unitNo = parseInt(
+      (function() {
+        try {
+          var ref = JSON.parse(new URLSearchParams(location.search).get('content_ref') || '');
+          if (ref && ref.setId != null) return ref.setId;
+        } catch (e) {}
+        return new URLSearchParams(location.search).get('unit') || '';
+      })(),
+      10
+    );
+    if (!isNaN(unitNo) && unitNo >= 1 && unitNo <= ALL_GROUPS.length) {
+      indices = [unitNo - 1];
+    } else {
+      indices = shuffle([...Array(ALL_GROUPS.length).keys()]).slice(0, 10);
+    }
   }
   if (!indices.length) {
     setHint('暂无错题');
