@@ -165,18 +165,20 @@
         var stageTests = [];
         items.forEach(function (t) {
             if (t.item_type !== 'test') return;
-            var covered = (t.test_unit_ids || []).filter(function (id) { return unitById[id]; });
+            // 清单删减后，旧阶段测即使只剩一个在册单元，也不是单元测试。
+            var original = t.test_unit_ids || [];
+            var covered = original.filter(function (id) { return unitById[id]; });
             if (!covered.length) return;
             var attempts = attemptsByKey[attemptKey(t.module_type, t.test_title)] || [];
             var info = {
                 id: t.id,
                 title: t.test_title || '阶段测',
-                covered: covered,
+                covered: original,
                 attempts: attempts,
                 everPassed: attempts.some(function (a) { return a.passed; }) || !!t.test_passed,
                 planPassed: !!t.test_passed
             };
-            if (covered.length === 1) {
+            if (original.length === 1) {
                 var u = unitById[covered[0]];
                 (u.unitTests = u.unitTests || []).push(info);
             } else {
@@ -221,6 +223,7 @@
 
         subjects.forEach(function (subj) {
             var openRun = 0;
+            var stageByKey = {};
             subj.units.forEach(function (u) {
                 var key = u.stageKey;
                 if (!key) {
@@ -228,8 +231,9 @@
                     if (!prevU || prevU.stageKey.indexOf('open:') !== 0) openRun += 1;
                     key = u.stageKey = 'open:' + subj.moduleType + ':' + openRun;
                 }
-                var st = subj.stages[subj.stages.length - 1];
-                if (!st || st.key !== key) {
+                // 同一阶段测覆盖的单元可能不连续，按首次出现排列，只发一枚徽章。
+                var st = stageByKey[key];
+                if (!st) {
                     var t = testById[key];
                     st = {
                         key: key,
@@ -239,6 +243,7 @@
                         stageTestAttempts: t ? t.attempts.length : 0,
                         unitIds: []
                     };
+                    stageByKey[key] = st;
                     subj.stages.push(st);
                 }
                 st.unitIds.push(u.unitId);

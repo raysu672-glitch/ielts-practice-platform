@@ -115,6 +115,29 @@ const pendingView = Model.build(pendingRaw, T0);
 assert.equal(pendingView.unitById.d2.route, 'pending');
 assert.equal(pendingView.nextMilestone.nextUnitId, 's1');
 
+// 缩短路线不会改变历史测试的覆盖范围，更不会多送一关或一枚徽章。
+pendingRaw.plan_items = pendingRaw.plan_items.filter(it => it.unit_id !== 'd3');
+const shorter = Model.build(pendingRaw, T0);
+assert.equal(shorter.unitById.d2.route, 'pending');
+assert.equal(shorter.unitById.d2.evidence.coveredCount, 2);
+assert.equal(shorter.unitById.d2.hasUnitTest, false);
+assert.equal(shorter.badges.earned, pendingView.badges.earned);
+assert.equal(shorter.route.passed, pendingView.route.passed);
+
+// 阶段测所覆盖的单元被别的单元隔开，仍共用一枚段徽章。
+const split = rawFacts([attempt(1, 'U1 单元测试', true, T0)]);
+split.plan_items[4].test_unit_ids = ['d1', 'd3'];
+const grouped = Model.build(split, T0);
+assert.deepEqual(grouped.subjects[0].stages[0].unitIds, ['d1', 'd3']);
+assert.equal(grouped.subjects[0].stages.length, 2);
+assert.equal(grouped.badges.earned, 0);
+split.plan_items.push(item(7, 'test', {test_unit_ids: ['d3'], test_title: 'U3 单元测试'}));
+split.test_attempts.push(attempt(2, 'U3 单元测试', true, T0));
+const finished = Model.build(split, T0);
+assert.equal(finished.badges.earned, 1);
+split.test_attempts.push(attempt(3, 'U3 单元测试', false, T0 + DAY));
+assert.equal(Model.build(split, T0 + DAY).badges.earned, 1);
+
 // 能单独测过的格子优先于更靠前、但只有阶段测的格子
 const withLater = rawFacts([attempt(1, 'U1 单元测试', true, T0)]);
 withLater.plan_items.push(item(9, 'study', { unit_id: 'd4', unit_title: '第4组' }));
