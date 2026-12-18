@@ -500,10 +500,33 @@ function renderResult() {
   sendTestComplete();
 }
 
+function unitScopedVocab(all) {
+  var catId = getQueryParam('categoryId') || '';
+  var from = parseInt(getQueryParam('from') || '', 10);
+  var to = parseInt(getQueryParam('to') || '', 10);
+  var refRaw = getQueryParam('content_ref');
+  if (refRaw) {
+    try {
+      var ref = JSON.parse(refRaw);
+      if (ref && ref.categoryId) catId = String(ref.categoryId);
+      if (ref && ref.from != null) from = parseInt(ref.from, 10);
+      if (ref && ref.to != null) to = parseInt(ref.to, 10);
+    } catch (e) {}
+  }
+  if (!catId) return null;
+  var sourceName = catId === '__foundation__' ? '基础必背' : catId;
+  var inCat = all.filter(function(q) { return q.source === sourceName; });
+  // from/to 是分类内 1-based 序号
+  if (!isNaN(from) && !isNaN(to) && to >= from) {
+    return inCat.slice(from - 1, to);
+  }
+  return inCat.length ? inCat : null;
+}
+
 function startTest() {
   var all = getAllVocab();
   var run = function(pool, total) {
-    questions = shuffle(pool).slice(0, total);
+    questions = shuffle(pool).slice(0, Math.min(total, pool.length));
     currentIndex = 0;
     score = 0;
     results = [];
@@ -529,6 +552,11 @@ function startTest() {
       .catch(function() {
         document.getElementById('app').innerHTML = '<div class="header"><h1>错题本</h1><div class="sub">加载失败</div></div>';
       });
+    return;
+  }
+  var scoped = unitScopedVocab(all);
+  if (scoped && scoped.length) {
+    run(scoped, scoped.length);
     return;
   }
   run(all, 20);

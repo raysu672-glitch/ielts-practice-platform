@@ -152,6 +152,7 @@
                 subjectName: subj.name,
                 passThreshold: typeof thr === 'number' ? thr : null,
                 studyUrl: it.study_url || '',
+                contentRef: it.content_ref || {},
                 testUrl: (raw.module_test_urls && raw.module_test_urls[it.module_type]) || '',
                 studyPlanItemId: it.id || null,
                 testPlanItemId: null,

@@ -34,6 +34,12 @@ function attempt(id, title, passed, at, score) {
     return { id, module_type: 'dictation', test_title: title, score: score || (passed ? 90 : 60), threshold: 80, passed, at: new Date(at).toISOString() };
 }
 
+// 演示数据应带 content_ref，供测试页按单元抽题
+const demoView = Model.build(Demo.create(T0), T0);
+assert.equal(demoView.unitById.dictation_u01.contentRef.groupIndex, 0);
+assert.equal(demoView.unitById.listening_synonym_u03.contentRef.startId, 11);
+assert.equal(demoView.unitById.listening_synonym_u03.contentRef.endId, 15);
+
 // 学完打勾不算过关；没有任何测试记录时路程为 0
 let v = Model.build(rawFacts([]), T0);
 assert.equal(v.route.total, 4);

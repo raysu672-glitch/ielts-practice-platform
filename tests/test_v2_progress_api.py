@@ -107,6 +107,8 @@ class RouteFactsTest(unittest.TestCase):
         self.assertEqual([i["unit_id"] for i in study], ["dictation_u01", "dictation_u02"])
         self.assertTrue(all(i["unit_title"] for i in study))
         self.assertTrue(all(i.get("study_url") for i in study), "学习项应带 study_url 供闯关地图跳转")
+        self.assertEqual(study[0].get("content_ref", {}).get("groupIndex"), 0)
+        self.assertEqual(study[1].get("content_ref", {}).get("groupIndex"), 1)
         tests = [i for i in facts["plan_items"] if i["item_type"] == "test"]
         self.assertEqual(sorted(len(t["test_unit_ids"]) for t in tests), [1, 2])
         self.assertEqual(len(facts["test_attempts"]), 2, "只带阶段测，不带模块测试")

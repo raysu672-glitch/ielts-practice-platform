@@ -87,6 +87,35 @@
         return '';
     }
 
+    /** 与 task_api seed 同口径的单元内容范围，供测试页按单元抽题 */
+    function demoContentRef(mt, unitIndex) {
+        var n = unitIndex + 1;
+        if (mt === 'dictation') return { groupIndex: unitIndex, scope_total: 20 };
+        if (mt === 'listening_basic') return { groupIndex: unitIndex, scope_total: 50 };
+        if (mt === 'listening_synonym') {
+            var a = unitIndex * 5 + 1;
+            var ids = [a, a + 1, a + 2, a + 3, a + 4];
+            return { questionIds: ids, startId: a, endId: a + 4, scope_total: 5 };
+        }
+        if (mt === 'reading_synonym') {
+            return { setId: n, scope_total: n === 23 ? 5 : 10 };
+        }
+        if (mt === 'sentence') {
+            var s = unitIndex * 5 + 1;
+            return { sentenceNums: [s, s + 1, s + 2, s + 3, s + 4], scope_total: 5 };
+        }
+        if (mt === 'speaking_complex') {
+            return unitIndex < 7
+                ? { kind: 'pattern', id: 'p' + (unitIndex + 1), scope_total: 10 }
+                : { kind: 'adv', id: 'a' + (unitIndex - 6), scope_total: 10 };
+        }
+        if (mt === 'speaking_p2_apply') {
+            var from = unitIndex * 5;
+            return { questionIndexes: [from, from + 1, from + 2, from + 3, from + 4], scope_total: 5 };
+        }
+        return { scope_total: 1 };
+    }
+
     function iso(ms) { return new Date(ms).toISOString(); }
 
     function create(nowMs) {
@@ -127,7 +156,8 @@
                         unit_title: s.units[unitIndex], unit_no: unitIndex + 1, module_type: s.mt,
                         test_unit_ids: [], test_title: '', status: 'pending',
                         study_completed: unitIndex < (history[s.mt].length + 1), test_passed: false,
-                        study_url: demoStudyUrl(s.mt, unitIndex)
+                        study_url: demoStudyUrl(s.mt, unitIndex),
+                        content_ref: demoContentRef(s.mt, unitIndex)
                     });
                 });
                 var legacy = s.mt === LEGACY_STAGE.mt && stageIdx === LEGACY_STAGE.stage;
@@ -241,7 +271,8 @@
                 id: ++maxId, sort_order: ++maxSort, item_type: 'study', unit_id: uid,
                 unit_title: '第' + no + '单元（助教新增）', unit_no: no, module_type: moduleType,
                 test_unit_ids: [], test_title: '', status: 'pending', study_completed: false, test_passed: false,
-                study_url: demoStudyUrl(moduleType, no - 1)
+                study_url: demoStudyUrl(moduleType, no - 1),
+                content_ref: demoContentRef(moduleType, no - 1)
             });
             raw.plan_items.push({
                 id: ++maxId, sort_order: ++maxSort, item_type: 'test', unit_id: null, unit_title: null,

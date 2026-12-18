@@ -69,6 +69,37 @@
             return '/tinglidanciceshi/' + String(url).replace(/^\.\//, '');
         }
     }
+    /** 把单元 content_ref 摊成测试页能认的查询参数，避免整科随机 */
+    function contentRefParams(ref) {
+        const out = {};
+        if (!ref || typeof ref !== 'object') return out;
+        if (ref.groupIndex != null && ref.groupIndex !== '') out.group = String(ref.groupIndex);
+        if (ref.startId != null) out.startId = String(ref.startId);
+        if (ref.endId != null) out.endId = String(ref.endId);
+        if (Array.isArray(ref.questionIds) && ref.questionIds.length) {
+            out.questionIds = ref.questionIds.join(',');
+        }
+        if (ref.setId != null) out.unit = String(ref.setId);
+        if (Array.isArray(ref.sentenceNums) && ref.sentenceNums.length) {
+            out.from = String(Math.min.apply(null, ref.sentenceNums));
+            out.to = String(Math.max.apply(null, ref.sentenceNums));
+        }
+        if (ref.categoryId) out.categoryId = String(ref.categoryId);
+        if (ref.from != null) out.from = String(ref.from);
+        if (ref.to != null) out.to = String(ref.to);
+        if (Array.isArray(ref.itemIds) && ref.itemIds.length) out.ids = ref.itemIds.join(',');
+        if (ref.category) out.category = String(ref.category);
+        if (ref.lessonId) out.lessonId = String(ref.lessonId);
+        if (ref.part) out.part = String(ref.part);
+        if (ref.kind) out.kind = String(ref.kind);
+        if (ref.id) out.id = String(ref.id);
+        if (Array.isArray(ref.questionIndexes) && ref.questionIndexes.length) {
+            out.from = String(ref.questionIndexes[0]);
+            out.to = String(ref.questionIndexes[ref.questionIndexes.length - 1]);
+        }
+        try { out.content_ref = JSON.stringify(ref); } catch (e) {}
+        return out;
+    }
     function studentOpenUrl(action, u) {
         const q = new URLSearchParams({
             v2_action: action,
@@ -83,13 +114,26 @@
         if (action === 'test' && !demo && u.testPlanItemId) {
             q.set('plan_item_id', String(u.testPlanItemId));
         }
+        if (action === 'test' && u.contentRef && Object.keys(u.contentRef).length) {
+            try { q.set('content_ref', JSON.stringify(u.contentRef)); } catch (e) {}
+            const flat = contentRefParams(u.contentRef);
+            Object.keys(flat).forEach(function(k) {
+                if (k !== 'content_ref') q.set(k, flat[k]);
+            });
+        }
         return `/tinglidanciceshi/?${q}`;
     }
     function testPageUrl(u) {
         const base = u.testUrl || view.moduleTestUrls?.[u.moduleType] || '';
         if (!base) return studentOpenUrl('test', u); // 听写等内置测走学生端
+        const q = new URLSearchParams({
+            unit_id: u.unitId || '',
+            module_type: u.moduleType || ''
+        });
+        const flat = contentRefParams(u.contentRef || {});
+        Object.keys(flat).forEach(function(k) { q.set(k, flat[k]); });
         const join = base.includes('?') ? '&' : '?';
-        return `${base}${join}unit_id=${encodeURIComponent(u.unitId || '')}&module_type=${encodeURIComponent(u.moduleType || '')}`;
+        return `${base}${join}${q}`;
     }
     function linkBtn(cls, href, label, title) {
         if (!href) {
