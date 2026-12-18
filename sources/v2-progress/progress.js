@@ -10,7 +10,8 @@
         timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
     });
     const date = new Intl.DateTimeFormat('zh-CN', {timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric'});
-    const pct = value => Math.floor(value * 100 + 1e-9) + '%';
+    // 查询延迟会令刚达标的估值略小于 1；80/90% 边界仍向下取整，与状态一致。
+    const pct = value => value >= .995 && value < 1 ? '约 100%' : Math.floor(value * 100 + 1e-9) + '%';
     const paths = {
         listening: 'M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H5a2 2 0 0 1-2-2zM21 13h-4v7h2a2 2 0 0 0 2-2z',
         reading: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',

@@ -74,7 +74,7 @@ h1 { font-size: 18px; padding-left: 22px; border-left: 1px solid var(--line) }
 }
 .heading button { pointer-events: auto }
 #subject button { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.25; font-weight: 800; text-align: left }
-#subject span { display: block; margin-top: 6px; font-size: 15px; font-weight: 600 }
+#subject span { display: block; width: fit-content; margin-top: 6px; font-size: 15px; font-weight: 600; border-radius: 6px }
 .pager {
     flex: none; background: #fffffff2; border-radius: 30px; font-size: 15px;
     box-shadow: 0 3px 0 #25608425;
@@ -133,7 +133,7 @@ h1 { font-size: 18px; padding-left: 22px; border-left: 1px solid var(--line) }
 .caption small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px }
 .target .caption { font-size: 17px; padding: 9px 15px }
 .prize .medal { width: 79px; filter: drop-shadow(0 5px 2px #85492d42) }
-.prize:not(.earned) .medal { filter: saturate(.6) drop-shadow(0 5px 2px #85492d42) }
+.prize:not(.earned) .medal { filter: saturate(.28) drop-shadow(0 5px 2px #85492d42) }
 .prize.earned .medal { filter: drop-shadow(0 0 12px #fff382) }
 .back { position: absolute; bottom: 12px; left: 16px; padding: 6px 12px; border-radius: 20px; background: white }
 .dock { justify-content: space-between; padding: 25px 32px; gap: 16px }
@@ -203,6 +203,12 @@ summary { font-size: 15px; font-weight: 650 }
         border-radius: 50%; animation: wave .85s both;
     }
     .prize.lit::before, .prize.lit .medal { animation-delay: .4s }
+    .prize.lit::after {
+        content: ""; position: absolute; width: 2px; height: 2px; border-radius: 50%;
+        box-shadow: -53px -32px 0 3px #fff, 16px -54px 0 4px #ffda49, 51px -17px 0 3px white,
+            58px 21px 0 5px #ffe879, -57px 27px 0 5px #ffed68, -31px -62px 0 3px #fff4a8;
+        animation: wave 1s .58s both;
+    }
     #subject.gain span, #zones.gain [aria-pressed=true], #awards.gain, #count.gain { animation: gain .65s .35s }
     #awards.gain, #count.gain { animation-delay: .75s }
 }
