@@ -26,9 +26,13 @@ FALLBACK_MODULE_NAMES = {
     "sentence": "长难句分析",
     "writing_phrase": "写作词伙",
     "writing_translate": "写作句子翻译",
+    "writing_correction": "作文批改",
     "speaking_p1": "口语P1",
     "speaking_complex": "口语复合句",
-    "listening_p4_speed": "听力P4跟读",
+    "speaking_p2_material": "口语P2素材",
+    "speaking_p2_apply": "口语P2套题",
+    "listening_p4_speed": "听力跟读",
+    "speaking": "口语练习",
 }
 
 

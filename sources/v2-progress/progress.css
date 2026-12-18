@@ -146,10 +146,28 @@ button:disabled { opacity: .4; cursor: default }
     padding: 0 18px 10px; color: var(--muted); font-size: 12px;
 }
 #trail {
-    display: grid; gap: 14px; padding: 0 18px 18px;
+    display: grid; gap: 18px; padding: 0 18px 18px;
+}
+.module-board {
+    display: grid; gap: 10px; padding: 12px;
+    border: 1px solid var(--line); background: #ffffffd9;
+}
+.module-board.active { border-color: #8fb0a7; box-shadow: inset 3px 0 0 var(--teal) }
+.module-head {
+    display: flex; justify-content: space-between; gap: 12px; align-items: flex-start;
+    padding-bottom: 8px; border-bottom: 1px solid var(--line);
+}
+.module-head h4 { font-size: 16px; letter-spacing: -.02em }
+.module-head p { color: var(--muted); font-size: 12px; margin-top: 3px }
+.module-head button {
+    flex: none; min-height: 34px; padding: 0 12px; font-size: 13px;
+    border: 1px solid var(--line); background: white; color: var(--teal);
+}
+.module-board.active .module-head button {
+    background: var(--teal-soft); border-color: var(--teal); font-weight: 750;
 }
 .unit-zone {
-    display: grid; gap: 8px; padding: 12px; border: 1px solid transparent; background: #ffffffb8;
+    display: grid; gap: 8px; padding: 10px; border: 1px solid transparent; background: #f7faf9;
 }
 .unit-zone.focus { border-color: #b7c7c1; background: white }
 .unit-zone > header {
@@ -301,7 +319,8 @@ summary { font-size: 14px; font-weight: 650 }
     .subjects button { flex: 1 1 42%; justify-content: space-between }
     .unit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
     .unit, .badge-slot { min-height: 54px }
-    .unit-zone { padding: 10px }
+    .module-board, .unit-zone { padding: 10px }
+    .module-head { flex-wrap: wrap }
     .legend { gap: 8px 10px }
     .grain { padding-bottom: 8px }
     footer { font-size: 12px }

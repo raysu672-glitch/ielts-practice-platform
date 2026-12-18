@@ -325,6 +325,14 @@
         var defs = ZONES.concat([{ key: 'other', name: '其他', modules: [] }]);
         return defs.map(function (d) {
             var subs = subjects.filter(function (s) { return zoneKeyOf(s.moduleType) === d.key; });
+            // 区内板块顺序跟技能区定义一致，未列入定义的排在后面。
+            subs.sort(function (a, b) {
+                var ia = d.modules.indexOf(a.moduleType);
+                var ib = d.modules.indexOf(b.moduleType);
+                if (ia < 0) ia = 999;
+                if (ib < 0) ib = 999;
+                return ia - ib || a.name.localeCompare(b.name, 'zh');
+            });
             var z = { key: d.key, name: d.name, subjects: subs, total: 0, passed: 0, pending: 0, badges: 0, badgesTotal: 0 };
             subs.forEach(function (s) {
                 s.zoneKey = d.key;

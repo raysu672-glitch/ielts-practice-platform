@@ -166,10 +166,16 @@ assert.equal(subj1.passed, subj0.passed + 1);
 assert.equal(d1.route.passed, d0.route.passed + 1);
 assert.deepEqual(Model.diff(d0, d1).passed, [target]);
 
-// 单元区：按技能分区，区内科目顺序与清单一致；关数、徽章与科目汇总一致
+// 单元区：按技能分区，区内板块顺序跟 ZONES 定义一致；关数、徽章与科目汇总一致
 assert.deepEqual(d0.zones.map((z) => z.key), ['listening', 'reading', 'writing', 'speaking']);
-assert.deepEqual(d0.zones[0].subjects.map((s) => s.moduleType), ['dictation', 'listening_synonym']);
+assert.deepEqual(d0.zones[0].subjects.map((s) => s.moduleType), [
+    'dictation', 'listening_basic', 'listening_synonym', 'listening_p4_speed'
+]);
 assert.deepEqual(d0.zones[1].subjects.map((s) => s.moduleType), ['reading_synonym', 'sentence']);
+assert.deepEqual(d0.zones[2].subjects.map((s) => s.moduleType), ['writing_phrase', 'writing_translate']);
+assert.deepEqual(d0.zones[3].subjects.map((s) => s.moduleType), [
+    'speaking_p1', 'speaking_complex', 'speaking_p2_material', 'speaking_p2_apply'
+]);
 assert.equal(d0.zones.reduce((n, z) => n + z.total, 0), d0.route.total);
 assert.equal(d0.zones.reduce((n, z) => n + z.passed, 0), d0.route.passed);
 const stageCount = d0.subjects.reduce((n, s) => n + s.stages.length, 0);

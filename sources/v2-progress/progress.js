@@ -2,7 +2,10 @@
     'use strict';
     const Model = window.V2ProgressModel;
     const Demo = window.V2ProgressDemo;
-    const demo = new URLSearchParams(location.search).get('demo') === '1';
+    const params = new URLSearchParams(location.search);
+    const demo = params.get('demo') === '1';
+    const startZone = params.get('zone');
+    const startModule = params.get('module');
     const $ = id => document.getElementById(id);
     const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
         .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
@@ -157,7 +160,14 @@
         }
         const just = achievedId || changes.passed[0] || changes.restored[0] || changes.pending[0];
         if (!selected() || (just && !changes.plan && !$('dialog').open)) {
-            selectedId = just || goal()?.unitId || view.units[0].unitId;
+            let pick = just || goal()?.unitId || view.units[0].unitId;
+            if (!prev && (startModule || startZone)) {
+                const fromModule = startModule && view.subjects.find(s => s.moduleType === startModule);
+                const fromZone = startZone && view.zones.find(z => z.key === startZone);
+                const pool = fromModule?.units || fromZone?.subjects.flatMap(s => s.units) || [];
+                pick = candidate(pool)?.unitId || pick;
+            }
+            selectedId = pick;
         }
         if (changes.plan || changes.dropped.includes(selectedId) || fresh.length) resultTitle = null;
         if (!changes.plan && changes.passed.includes(selectedId)) {
@@ -212,14 +222,14 @@
         $('subjects').innerHTML = zone.subjects.map(s => `<button data-action="subject" data-id="${esc(s.moduleType)}"
             aria-pressed="${s.moduleType === subject.moduleType}">
             <strong>${esc(s.name)}</strong><small>${s.passed}/${s.total}</small></button>`).join('');
-        $('subject').innerHTML = `<h3>${esc(subject.name)}</h3>
-            <p>科目 ${subject.passed}/${subject.total} 关 · ${subject.stages.length} 段 ·
-            当前 ${stage.label}${stage.complete ? '（徽章已点亮）' : `（距徽章还差 ${stage.total - stage.passed} 关）`}</p>`;
+        $('subject').innerHTML = `<h3>${esc(zone.name)} · ${zone.subjects.length} 个训练板块</h3>
+            <p>本区 ${zone.passed}/${zone.total} 关 · 当前看 <b>${esc(subject.name)}</b>
+            （${subject.passed}/${subject.total} · ${stage.label}${stage.complete ? '徽章已点亮' : `距徽章差 ${stage.total - stage.passed}`}）</p>`;
         $('pager').innerHTML = `<button data-action="prev" aria-label="上一段" ${stage.index ? '' : 'disabled'}>${icon('prev')}</button>
             <button data-action="modules">${stage.index + 1} / ${subject.stages.length}</button>
             <button data-action="next" aria-label="下一段" ${stage.index + 1 === subject.stages.length ? 'disabled' : ''}>${icon('next')}</button>`;
         renderDock(stage);
-        renderTrail(subject, stage, changes);
+        renderTrail(zone, subject, stage, changes);
         if (demo) $('clock').textContent = `模拟时间：${date.format(demoNow)} ${time.format(demoNow)}（北京时间）`;
         for (const id of ['subject', 'zones', 'subjects', 'count', 'awards']) {
             $(id).classList.remove('gain');
@@ -232,11 +242,10 @@
             const buttons = $('board').querySelectorAll('button');
             [...buttons].find(b => b.dataset.action === focus.action && b.dataset.id === focus.id)?.focus({preventScroll:true});
         }
-        const focusUnit = [...$('trail').querySelectorAll('[data-id]')].find(el => el.dataset.id === selectedId);
-        focusUnit?.scrollIntoView({
-            block: 'nearest', inline: 'nearest',
-            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-        });
+        const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        const focusUnit = [...$('trail').querySelectorAll('.unit[data-id]')].find(el => el.dataset.id === selectedId);
+        const board = $('trail').querySelector(`.module-board[data-module="${subject.moduleType}"]`);
+        (focusUnit || board)?.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: smooth});
     }
 
     function unitCell(u, changes) {
@@ -256,21 +265,36 @@
         </button>`;
     }
 
-    // 真实单元区：一格 = 一个 task_units；同阶段测覆盖的格子成组，组尾放段徽章。
-    function renderTrail(subject, focusStage, changes) {
-        $('trail').innerHTML = subject.stages.map(st => {
-            const units = inStage(st);
-            const earned = st.complete && st.unitIds.some(id => changes?.passed.includes(id));
-            const cells = units.map(u => unitCell(u, changes)).join('');
-            const prize = `<button class="badge-slot ${st.complete ? 'earned' : ''} ${earned ? 'lit' : ''}" data-action="stage"
-                data-id="${esc(candidate(units).unitId)}"
-                aria-label="${st.label}徽章，${st.complete ? '已点亮' : `还差 ${st.total - st.passed} 关`}">
-                ${medal}<span>${st.label}<small>${st.complete ? '已点亮' : `差 ${st.total - st.passed}`}</small></span></button>`;
-            return `<section class="unit-zone ${st === focusStage ? 'focus' : ''}" aria-label="${esc(subject.name)} ${st.label}">
-                <header><strong>${st.label}</strong>
-                <span>${st.passed}/${st.total} 单元${st.complete ? ' · 徽章已点亮' : ''}${st === focusStage ? ' · 当前段' : ''}</span></header>
-                <div class="unit-grid">${cells}${prize}</div>
-            </section>`;
+    // 真实单元区：区内每个训练板块一块；一格 = 一个 task_units；同阶段测成组，组尾放段徽章。
+    function renderTrail(zone, focusSubject, focusStage, changes) {
+        $('trail').innerHTML = zone.subjects.map(sub => {
+            const active = sub === focusSubject;
+            const stages = sub.stages.map(st => {
+                const units = inStage(st);
+                const earned = st.complete && st.unitIds.some(id => changes?.passed.includes(id));
+                const cells = units.map(u => unitCell(u, changes)).join('');
+                const prize = `<button class="badge-slot ${st.complete ? 'earned' : ''} ${earned ? 'lit' : ''}" data-action="stage"
+                    data-id="${esc(candidate(units).unitId)}"
+                    aria-label="${esc(sub.name)} ${st.label}徽章，${st.complete ? '已点亮' : `还差 ${st.total - st.passed} 关`}">
+                    ${medal}<span>${st.label}<small>${st.complete ? '已点亮' : `差 ${st.total - st.passed}`}</small></span></button>`;
+                return `<section class="unit-zone ${st === focusStage && active ? 'focus' : ''}" aria-label="${esc(sub.name)} ${st.label}">
+                    <header><strong>${st.label}</strong>
+                    <span>${st.passed}/${st.total} 单元${st.complete ? ' · 徽章已点亮' : ''}${st === focusStage && active ? ' · 当前段' : ''}</span></header>
+                    <div class="unit-grid">${cells}${prize}</div>
+                </section>`;
+            }).join('');
+            return `<article class="module-board ${active ? 'active' : ''}" data-module="${esc(sub.moduleType)}"
+                aria-label="${esc(sub.name)}">
+                <header class="module-head">
+                    <div>
+                        <h4>${esc(sub.name)}</h4>
+                        <p>${sub.passed}/${sub.total} 关 · ${sub.stages.length} 段
+                        ${sub.pending ? ` · 折算待定 ${sub.pending}` : ''}</p>
+                    </div>
+                    <button data-action="subject" data-id="${esc(sub.moduleType)}">${active ? '当前板块' : '看这个板块'}</button>
+                </header>
+                ${stages}
+            </article>`;
         }).join('');
     }
 
