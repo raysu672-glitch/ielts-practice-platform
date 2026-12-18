@@ -26,6 +26,7 @@ function clearStudentSession() {
 
 async function restoreStudentSession() {
     try {
+        window._pendingV2Open = peekV2OpenRequest();
         const me = await authMe('student');
         if (!me.data || me.data.role !== 'student' || !me.data.student) {
             clearStudentSession();
@@ -379,6 +380,7 @@ async function loadTodayTasks() {
         planPanel.innerHTML = phtml;
     }
     window._todayTaskItems = items;
+    try { consumeV2OpenRequest(); } catch (e) { console.warn('v2 deep link:', e); }
 }
 
 function studentTaskWeekdayLabel(ymd) {
@@ -465,9 +467,11 @@ async function openStageTest(it) {
     const mod = resolveStageTestModule(moduleType);
     const modId = (mod && mod.id) || moduleType;
     const modName = (mod && mod.name) || it.title || moduleType;
+    const covered = it.test_unit_ids || it.testUnitIds || [];
+    const unitFromTest = (!it.unit_id && covered.length === 1) ? covered[0] : it.unit_id;
     window._currentTaskContext = {
         plan_item_id: it.plan_item_id,
-        unit_id: it.unit_id,
+        unit_id: unitFromTest || '',
         content_version: it.content_version || '1',
         daily_task_id: it.daily_task_id,
         stage_test: true
@@ -1143,20 +1147,28 @@ function ensureWrongBookScreen() {
     host.appendChild(el);
 }
 
-async function openWrongBook(moduleId) {
+async function openWrongBook(moduleId, unitId) {
     const m = getModuleById(moduleId);
     if (!m || !hasWrongBook(m)) {
         showToast('该科目没有错题本', 'info');
         return;
     }
     window._wrongBookModuleId = m.id;
+    window._wrongBookUnitId = unitId ? String(unitId) : '';
     ensureWrongBookScreen();
     showScreen('wrongBookScreen');
-    document.getElementById('wrongBookTitle').textContent = m.name + ' · 错题本';
-    document.getElementById('wrongBookSub').textContent = '连对 3 次后移出；答错/跳过/超时会重新计入。';
+    const unitLabel = window._wrongBookUnitId ? '本单元错题本' : '错题本';
+    document.getElementById('wrongBookTitle').textContent = m.name + ' · ' + unitLabel;
+    document.getElementById('wrongBookSub').textContent = window._wrongBookUnitId
+        ? '只含本单元测试产生的错题。连对 3 次后移出；答错/跳过/超时会重新计入。'
+        : '连对 3 次后移出；答错/跳过/超时会重新计入。';
     document.getElementById('wrongBookList').innerHTML = '<p style="color:#666;padding:20px;text-align:center;">加载中…</p>';
     document.getElementById('wrongBookActions').innerHTML = '';
-    const result = await apiFetch('/api/student/wrong-items?module_type=' + encodeURIComponent(m.id) + '&unmastered=1');
+    let wrongUrl = '/api/student/wrong-items?module_type=' + encodeURIComponent(m.id) + '&unmastered=1';
+    if (window._wrongBookUnitId) {
+        wrongUrl += '&unit_id=' + encodeURIComponent(window._wrongBookUnitId);
+    }
+    const result = await apiFetch(wrongUrl);
     if (result.error) {
         document.getElementById('wrongBookList').innerHTML = '<p style="color:#dc3545;padding:20px;text-align:center;">' + escapeHtml((result.error && result.error.message) || '加载失败') + '</p>';
         return;
@@ -1166,11 +1178,14 @@ async function openWrongBook(moduleId) {
     const size = WRONG_BOOK_TEST_SIZE[m.id] || 10;
     let actions = '';
     if (items.length > 0) {
-        actions += '<button class="btn btn-sm btn-secondary" onclick="startWrongBookTest(\'' + m.id + '\')">开始测试（每次 ' + size + ' 题）</button>';
+        actions += '<button class="btn btn-sm btn-secondary" onclick="startWrongBookTest(\'' + m.id + '\')">开始专练（每次 ' + size + ' 题）</button>';
     }
     document.getElementById('wrongBookActions').innerHTML = actions;
     if (items.length === 0) {
-        document.getElementById('wrongBookList').innerHTML = '<p style="color:#666;padding:24px;text-align:center;">暂无错题</p>';
+        document.getElementById('wrongBookList').innerHTML = '<p style="color:#666;padding:24px;text-align:center;">' +
+            (window._wrongBookUnitId
+                ? '本单元暂无错题。先去测试，未过的题会出现在这里。'
+                : '暂无错题') + '</p>';
         return;
     }
     let html = '<div class="wrong-book-count">待复习 ' + items.length + ' 条</div>';
@@ -1209,6 +1224,7 @@ async function openWrongBook(moduleId) {
 
 function closeWrongBook() {
     window._wrongBookModuleId = null;
+    window._wrongBookUnitId = '';
     showStudentHome();
 }
 
@@ -1217,6 +1233,11 @@ function startWrongBookTest(moduleId) {
     if (!m) return;
     window._wrongBookReturn = moduleId;
     clearPendingStageTest();
+    window._currentTaskContext = {
+        unit_id: window._wrongBookUnitId || '',
+        stage_test: false,
+        wrong_book: true
+    };
     if (isBuiltinDictationModule(moduleId)) {
         startTest('wrong_words', moduleId);
         return;
@@ -1226,7 +1247,11 @@ function startWrongBookTest(moduleId) {
         return;
     }
     const joiner = m.test_url.indexOf('?') >= 0 ? '&' : '?';
-    openGenericIframe(m.id, m.name, m.test_url + joiner + 'wrongbook=1', 'test');
+    let url = m.test_url + joiner + 'wrongbook=1';
+    if (window._wrongBookUnitId) {
+        url += '&unit_id=' + encodeURIComponent(window._wrongBookUnitId);
+    }
+    openGenericIframe(m.id, m.name, url, 'test');
 }
 
 function openWrongBookLearn(moduleId, itemKey) {
@@ -1756,31 +1781,129 @@ function downloadResult() {
 
 function backToStudentHome() {
     const returnId = window._wrongBookReturn;
+    const returnUnit = window._wrongBookUnitId || '';
     window._wrongBookReturn = null;
     if (returnId) {
-        openWrongBook(returnId);
+        openWrongBook(returnId, returnUnit);
         return;
     }
     showStudentHome();
 }
 
+function peekV2OpenRequest() {
+    const params = new URLSearchParams(window.location.search || '');
+    const action = (params.get('v2_action') || '').trim();
+    if (!action) return null;
+    return {
+        action: action,
+        unitId: (params.get('unit_id') || '').trim(),
+        planItemId: Number(params.get('plan_item_id') || 0) || 0,
+        moduleType: (params.get('module_type') || '').trim(),
+        studyUrl: params.get('study_url') || ''
+    };
+}
+
+function clearV2OpenFromUrl() {
+    try {
+        const url = new URL(window.location.href);
+        ['v2_action', 'unit_id', 'plan_item_id', 'module_type', 'study_url'].forEach(function(k) {
+            url.searchParams.delete(k);
+        });
+        const next = url.pathname + (url.searchParams.toString() ? ('?' + url.searchParams.toString()) : '') + url.hash;
+        history.replaceState({}, '', next);
+    } catch (e) {}
+}
+
+function resolveStudyUrlFromStudent(url) {
+    if (!url) return '';
+    if (/^https?:\/\//i.test(url) || url.charAt(0) === '/') return url;
+    try {
+        const u = new URL(url, window.location.origin + '/tinglidanciceshi/');
+        return u.pathname + u.search + u.hash;
+    } catch (e) {
+        return '/tinglidanciceshi/' + String(url).replace(/^\.\//, '');
+    }
+}
+
+async function consumeV2OpenRequest() {
+    const req = window._pendingV2Open || peekV2OpenRequest();
+    window._pendingV2Open = null;
+    if (!req || !req.action || !currentStudent) return;
+    clearV2OpenFromUrl();
+    const moduleType = normalizeModuleType(req.moduleType || '');
+    const mod = getModuleById(moduleType) || { id: moduleType, name: moduleType };
+    if (req.action === 'wrong') {
+        openWrongBook(mod.id, req.unitId);
+        return;
+    }
+    if (req.action === 'test') {
+        if (!req.planItemId) {
+            showToast('缺少本单元过关测试，请联系助教按一单元一测补上', 'info');
+            return;
+        }
+        await openStageTest({
+            plan_item_id: req.planItemId,
+            unit_id: req.unitId,
+            module_type: moduleType,
+            test_unit_ids: req.unitId ? [req.unitId] : [],
+            title: (mod.name || moduleType) + ' · 单元测试',
+            content_version: '1'
+        });
+        return;
+    }
+    if (req.action === 'study') {
+        let url = resolveStudyUrlFromStudent(req.studyUrl);
+        if (!url) {
+            const today = (window._todayTaskItems || []).find(function(x) {
+                return x.plan_item_id === req.planItemId ||
+                    (x.item_type === 'study' && x.unit_id === req.unitId);
+            });
+            url = today && today.study_url ? resolveStudyUrlFromStudent(today.study_url) : '';
+        }
+        if (!url) {
+            showToast('该单元暂无学习链接', 'error');
+            return;
+        }
+        window._currentTaskContext = {
+            plan_item_id: req.planItemId || null,
+            unit_id: req.unitId || '',
+            content_version: '1'
+        };
+        if ((moduleType === 'dictation' || moduleType === 'listening_basic') &&
+            typeof openListeningIframe === 'function') {
+            const groupMatch = /[?&]group=(\d+)/.exec(url);
+            openListeningIframe(moduleType, {
+                group: groupMatch ? Number(groupMatch[1]) : 0,
+                plan_item_id: req.planItemId || null,
+                unit_id: req.unitId || '',
+                content_version: '1'
+            });
+            return;
+        }
+        openGenericIframe(mod.id, mod.name || req.unitId, url, 'study');
+    }
+}
+
 function applyDictationWrongBookResults(results, moduleId) {
     if (!results || !results.length) return Promise.resolve(null);
+    const ctx = window._currentTaskContext || {};
+    const body = {
+        module_type: moduleId,
+        results: results.map(function(r) {
+            var ans = String(r.userAnswer == null ? '' : r.userAnswer).trim();
+            var emptyOrSkip = !ans || ans === '(未作答)' || ans === '(跳过)';
+            // 空提交/跳过一律按答错入本，避免 skipped 被后端丢弃
+            return {
+                word: r.word,
+                is_correct: !!r.isCorrect && !emptyOrSkip,
+                skipped: false
+            };
+        })
+    };
+    if (ctx.unit_id) body.unit_id = ctx.unit_id;
     return apiFetch('/api/student/wrong-words/apply', {
         method: 'POST',
-        body: JSON.stringify({
-            module_type: moduleId,
-            results: results.map(function(r) {
-                var ans = String(r.userAnswer == null ? '' : r.userAnswer).trim();
-                var emptyOrSkip = !ans || ans === '(未作答)' || ans === '(跳过)';
-                // 空提交/跳过一律按答错入本，避免 skipped 被后端丢弃
-                return {
-                    word: r.word,
-                    is_correct: !!r.isCorrect && !emptyOrSkip,
-                    skipped: false
-                };
-            })
-        })
+        body: JSON.stringify(body)
     });
 }
 
@@ -2814,9 +2937,10 @@ function finishGenericIframeClose() {
     document.body.classList.remove('module-iframe-open');
     try { document.getElementById('genericIframe').src = ''; } catch(e) {}
     const returnId = window._wrongBookReturn;
+    const returnUnit = window._wrongBookUnitId || '';
     window._wrongBookReturn = null;
     if (returnId) {
-        openWrongBook(returnId);
+        openWrongBook(returnId, returnUnit);
         return;
     }
     showStudentHome();
@@ -3145,9 +3269,12 @@ window.addEventListener('message', async function(event) {
                 if (module && hasWrongBook(module)) {
                     const applyItems = extractWrongItemResults(moduleType, data.details || []);
                     if (applyItems.length > 0) {
+                        const ctx = window._currentTaskContext || {};
+                        const applyBody = { module_type: moduleType, results: applyItems };
+                        if (ctx.unit_id) applyBody.unit_id = ctx.unit_id;
                         const applyResult = await apiFetch('/api/student/wrong-items/apply', {
                             method: 'POST',
-                            body: JSON.stringify({ module_type: moduleType, results: applyItems })
+                            body: JSON.stringify(applyBody)
                         });
                         if (applyResult.error) {
                             console.error('同步错题失败:', applyResult.error);

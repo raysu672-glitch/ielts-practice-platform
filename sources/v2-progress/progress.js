@@ -58,6 +58,42 @@
         const band = target == null ? '' : `（目标 ${target} 分）`;
         return `过关条件：本单元测试达到 ${u.passThreshold} 分${band}`;
     }
+    function studentOpenUrl(action, u) {
+        const q = new URLSearchParams({
+            v2_action: action,
+            unit_id: u.unitId || '',
+            module_type: u.moduleType || ''
+        });
+        if (action === 'study') {
+            if (u.studyPlanItemId) q.set('plan_item_id', String(u.studyPlanItemId));
+            if (u.studyUrl) q.set('study_url', u.studyUrl);
+        }
+        if (action === 'test' && u.testPlanItemId) q.set('plan_item_id', String(u.testPlanItemId));
+        return `/tinglidanciceshi/?${q}`;
+    }
+    function unitActions(u) {
+        // 一律经学生端深链，以便带上 plan_item / unit 上下文（学习打勾、测试回写、单元错题）
+        const studyHref = demo ? null : studentOpenUrl('study', u);
+        const testHref = demo ? null : (u.hasUnitTest ? studentOpenUrl('test', u) : '');
+        const wrongHref = demo ? null : studentOpenUrl('wrong', u);
+        const studyBtn = demo
+            ? `<button class="primary" data-action="demo-study" data-id="${esc(u.unitId)}">学习</button>`
+            : studyHref
+                ? `<a class="primary" href="${esc(studyHref)}" target="_blank" rel="noopener">学习</a>`
+                : `<button class="secondary" disabled title="暂无学习链接">学习</button>`;
+        const testBtn = demo
+            ? `<button class="primary" data-action="pass" data-id="${esc(u.unitId)}">${u.route === 'passed' ? '复测' : '测试'}</button>`
+            : testHref
+                ? `<a class="primary" href="${esc(testHref)}" target="_blank" rel="noopener">测试</a>`
+                : `<button class="secondary" disabled title="需助教按一单元一测补上单测">测试</button>`;
+        const wrongBtn = demo
+            ? `<button class="secondary" data-action="demo-wrong" data-id="${esc(u.unitId)}">错题本专练</button>`
+            : `<a class="secondary" href="${esc(wrongHref)}" target="_blank" rel="noopener">错题本专练</a>`;
+        return `<div class="unit-actions" role="group" aria-label="本单元可选">
+            ${studyBtn}${testBtn}${wrongBtn}
+        </div>
+        <p class="hint">先学或先测都行；测未过的题目会进本单元错题本，可专练后再测。过关只认本单元测试达标。</p>`;
+    }
     function stored(key, value) {
         if (demo) return;
         try {
@@ -371,26 +407,20 @@
                 `<h3>掌握度 ${pct(m.value)} · ${mastery(u)}</h3><p>「${esc(last.test_title)}」${date.format(m.lastPassAt)} 达标：${m.lastPassScore} 分，达标线 ${last.threshold} 分。${m.retestFailed ? '上次复测未达标。' : ''}复测不影响过关数。</p>`;
         } else if (u.route === 'pending') {
             info += `<p>「${esc(u.evidence.testTitle)}」一次覆盖 ${u.evidence.coveredCount} 个单元，已经达标。但过关按「一单元一测」：多单元阶段测<strong>不算</strong>本格完成，还须做本单元自己的过关测试。</p>`;
-        } else if (u.hasUnitTest) {
-            info += `<h3>完成这一关的过关测试</h3><p>可以先学，也可以直接测。测到达标线才算过关；没达标可以练错题再测。</p>`;
-        } else {
+        } else if (!u.hasUnitTest) {
             info += `<p>${u.stageTests
-                ? '清单里只有多单元阶段测，没有本单元的过关测试。请让助教按「一单元一测」补上单测。'
+                ? '清单里只有多单元阶段测，没有本单元的过关测试。可先学习；请助教按「一单元一测」补上单测后再冲关。'
                 : '还没有安排本单元的过关测试，可以先学习，并请助教补上单测。'}</p>`;
         }
+        info += unitActions(u);
         if (u.route === 'open') {
             actions += u.unitId === goalId ? '<button class="secondary" data-action="clear">换回推荐</button>' :
-                `<button class="secondary" data-action="pick" data-id="${esc(u.unitId)}">${u.hasUnitTest ? '设为我的目标' : '设为学习目标'}</button>`;
+                `<button class="secondary" data-action="pick" data-id="${esc(u.unitId)}">设为我的目标</button>`;
         }
         if (demo && u.hasUnitTest) {
-            const verb = u.route === 'passed' ? '复测' : '测试';
-            actions += `<button class="primary" data-action="pass" data-id="${esc(u.unitId)}">模拟${verb}达标</button>
-                <button class="secondary" data-action="fail" data-id="${esc(u.unitId)}">模拟${verb}未过</button>`;
-        } else if (!demo) {
-            info += '<p>在原学生端的「今日任务」中查找已安排的学习或测试，返回地图自动更新。</p>';
-            actions += '<a class="primary" href="/tinglidanciceshi/" target="_blank" rel="noopener">打开学生端首页 ↗</a>';
+            actions += `<button class="secondary" data-action="fail" data-id="${esc(u.unitId)}">演示：模拟未过</button>`;
         }
-        return info + `<div class="buttons">${actions}</div>`;
+        return info + (actions ? `<div class="buttons extra">${actions}</div>` : '');
     }
     function openPanel(name, unit = selected()) {
         panel = name;
@@ -485,6 +515,19 @@
             break;
         case 'review': case 'catalog': case 'awards': case 'modules':
             openPanel(action); break;
+        case 'demo-study':
+            openPanel('unit', u);
+            $('content').insertAdjacentHTML('beforeend',
+                '<p class="hint demo-note">演示模式：正式环境会打开本单元学习页。这里可继续用「测试 / 模拟未过」看过关反馈。</p>');
+            break;
+        case 'demo-wrong':
+            openPanel('unit', u);
+            $('content').insertAdjacentHTML('beforeend',
+                `<div class="wrong-demo"><h3>本单元错题本（演示）</h3>
+                <p>正式环境只收录<strong>本单元测试</strong>产生的错题，练完可再测。</p>
+                <ul><li>${esc(u.title)} · 示例错项 A</li><li>${esc(u.title)} · 示例错项 B</li></ul>
+                <p class="hint">连对 3 次后移出；答错会重新计入。</p></div>`);
+            break;
         default: if (demo) simulate(action, id);
         }
     });

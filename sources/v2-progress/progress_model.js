@@ -151,6 +151,9 @@
                 moduleType: it.module_type,
                 subjectName: subj.name,
                 passThreshold: typeof thr === 'number' ? thr : null,
+                studyUrl: it.study_url || '',
+                studyPlanItemId: it.id || null,
+                testPlanItemId: null,
                 routeIndex: units.length,
                 indexInSubject: subj.units.length,
                 studied: !!it.study_completed,
@@ -184,6 +187,7 @@
             if (original.length === 1) {
                 var u = unitById[covered[0]];
                 (u.unitTests = u.unitTests || []).push(info);
+                if (!u.testPlanItemId) u.testPlanItemId = info.id;
             } else {
                 stageTests.push(info);
                 covered.forEach(function (id) {

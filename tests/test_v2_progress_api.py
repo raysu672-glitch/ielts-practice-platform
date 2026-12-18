@@ -104,6 +104,7 @@ class RouteFactsTest(unittest.TestCase):
         study = [i for i in facts["plan_items"] if i["item_type"] == "study"]
         self.assertEqual([i["unit_id"] for i in study], ["dictation_u01", "dictation_u02"])
         self.assertTrue(all(i["unit_title"] for i in study))
+        self.assertTrue(all(i.get("study_url") for i in study), "学习项应带 study_url 供闯关地图跳转")
         tests = [i for i in facts["plan_items"] if i["item_type"] == "test"]
         self.assertEqual(sorted(len(t["test_unit_ids"]) for t in tests), [1, 2])
         self.assertEqual(len(facts["test_attempts"]), 2, "只带阶段测，不带模块测试")
@@ -123,6 +124,56 @@ class RouteFactsTest(unittest.TestCase):
         self.assertFalse(test_item["test_passed"], "重新应用清单会清零计划里的过关标记")
         self.assertEqual(len(facts["test_attempts"]), 1)
         self.assertEqual(facts["test_attempts"][0]["test_title"], test_item["test_title"] or "阶段测")
+
+
+class WrongBookUnitScopeTest(unittest.TestCase):
+    def test_wrong_items_tag_and_filter_by_unit(self) -> None:
+        from student_api import apply_wrong_item_results, load_wrong_book_items
+
+        conn = sqlite3.connect(":memory:")
+        conn.row_factory = sqlite3.Row
+        conn.executescript(
+            """
+            CREATE TABLE students (
+                student_id TEXT PRIMARY KEY, name TEXT NOT NULL, password TEXT NOT NULL DEFAULT 'x'
+            );
+            INSERT INTO students (student_id, name) VALUES ('s1', '测');
+            CREATE TABLE wrong_items (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                student_id TEXT NOT NULL,
+                module_type TEXT NOT NULL,
+                item_key TEXT NOT NULL,
+                title TEXT NOT NULL DEFAULT '',
+                payload TEXT NOT NULL DEFAULT '{}',
+                wrong_count INTEGER DEFAULT 1,
+                correct_streak INTEGER DEFAULT 0,
+                last_tested TEXT,
+                is_mastered INTEGER DEFAULT 0,
+                source_unit_id TEXT NOT NULL DEFAULT '',
+                UNIQUE(student_id, module_type, item_key)
+            );
+            """
+        )
+        apply_wrong_item_results(
+            conn,
+            "s1",
+            "writing_phrase",
+            [{"item_key": "a1", "title": "A1", "is_correct": False}],
+            source_unit_id="writing_phrase_u01",
+        )
+        apply_wrong_item_results(
+            conn,
+            "s1",
+            "writing_phrase",
+            [{"item_key": "b1", "title": "B1", "is_correct": False}],
+            source_unit_id="writing_phrase_u02",
+        )
+        u1 = load_wrong_book_items(
+            conn, "s1", "writing_phrase", source_unit_id="writing_phrase_u01"
+        )
+        self.assertEqual([i["item_key"] for i in u1], ["a1"])
+        all_items = load_wrong_book_items(conn, "s1", "writing_phrase")
+        self.assertEqual(sorted(i["item_key"] for i in all_items), ["a1", "b1"])
 
 
 if __name__ == "__main__":

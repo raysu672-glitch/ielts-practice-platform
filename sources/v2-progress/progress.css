@@ -284,6 +284,29 @@ summary { font-size: 14px; font-weight: 650 }
 .row em { color: var(--amber); font-size: 13px; font-style: normal; font-weight: 700 }
 .buttons { margin-top: 18px; gap: 10px; flex-wrap: wrap }
 .buttons button, .buttons a { font-size: 14px; padding: 0 14px; min-height: 42px }
+.unit-actions {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px; margin: 16px 0 8px;
+}
+.unit-actions a, .unit-actions button {
+    display: grid; place-items: center; min-height: 48px; padding: 0 10px;
+    font-size: 15px; font-weight: 650; text-decoration: none; text-align: center;
+    border-radius: 10px; border: 1px solid var(--line); background: white; color: var(--teal-deep);
+}
+.unit-actions .primary, .unit-actions a.primary {
+    color: white; background: var(--teal); border-color: var(--teal);
+}
+.unit-actions [disabled] { opacity: .45; cursor: not-allowed }
+#content .hint { font-size: 13px; color: var(--muted); margin: 0 0 8px; line-height: 1.45 }
+#content .buttons.extra { margin-top: 8px; padding-top: 12px; border-top: 1px dashed var(--line) }
+.wrong-demo {
+    margin-top: 14px; padding: 12px 14px; border: 1px solid #ecd28a; background: #fff8e8; border-radius: 10px;
+}
+.wrong-demo ul { margin: 8px 0 0; padding-left: 1.2em; color: var(--ink) }
+.wrong-demo li { margin: 4px 0 }
+@media (max-width: 520px) {
+    .unit-actions { grid-template-columns: 1fr }
+}
 @media (prefers-reduced-motion: no-preference) {
     .lit { animation: flash .7s both }
     #subject.gain, #zones.gain [aria-pressed=true], #awards.gain, #count.gain,

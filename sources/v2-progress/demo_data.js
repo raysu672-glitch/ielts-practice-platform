@@ -73,7 +73,8 @@
                         id: id++, sort_order: sort++, item_type: 'study', unit_id: uid,
                         unit_title: s.units[unitIndex], unit_no: unitIndex + 1, module_type: s.mt,
                         test_unit_ids: [], test_title: '', status: 'pending',
-                        study_completed: unitIndex < (history[s.mt].length + 1), test_passed: false
+                        study_completed: unitIndex < (history[s.mt].length + 1), test_passed: false,
+                        study_url: '#demo-study-' + uid
                     });
                 });
                 var legacy = s.mt === LEGACY_STAGE.mt && stageIdx === LEGACY_STAGE.stage;

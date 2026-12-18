@@ -90,7 +90,8 @@ def build_route_facts(conn: sqlite3.Connection, student_id: str) -> dict[str, An
         """
         SELECT p.id, p.sort_order, p.item_type, p.unit_id, p.module_type,
                p.test_unit_ids, p.test_title, p.status, p.study_completed,
-               p.test_passed, p.created_at, u.title AS unit_title, u.unit_no
+               p.test_passed, p.created_at, u.title AS unit_title, u.unit_no,
+               u.study_url AS unit_study_url
         FROM plan_items p
         LEFT JOIN task_units u ON u.unit_id = p.unit_id
         WHERE p.student_id=? AND p.status!='removed'
@@ -118,6 +119,7 @@ def build_route_facts(conn: sqlite3.Connection, student_id: str) -> dict[str, An
                 "status": r["status"],
                 "study_completed": bool(r["study_completed"]),
                 "test_passed": bool(r["test_passed"]),
+                "study_url": (r["unit_study_url"] or "") if r["item_type"] == "study" else "",
             }
         )
 

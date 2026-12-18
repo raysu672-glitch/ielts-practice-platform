@@ -722,12 +722,31 @@ def ensure_wrong_items_table(conn: sqlite3.Connection) -> None:
             correct_streak INTEGER DEFAULT 0,
             last_tested TEXT DEFAULT ({now_sql()}),
             is_mastered INTEGER DEFAULT 0,
+            source_unit_id TEXT NOT NULL DEFAULT '',
             UNIQUE(student_id, module_type, item_key)
         );
         CREATE INDEX IF NOT EXISTS idx_wrong_items_student_id ON wrong_items(student_id);
         CREATE INDEX IF NOT EXISTS idx_wrong_items_module_type ON wrong_items(module_type);
         """
     )
+    ensure_wrong_source_unit_columns(conn)
+
+
+def ensure_wrong_source_unit_columns(conn: sqlite3.Connection) -> None:
+    """旧库补 source_unit_id：标记错题来自哪个单元测试（一单元一测）。"""
+    for table in ("wrong_items", "wrong_words"):
+        try:
+            cols = {str(row[1]) for row in conn.execute(f"PRAGMA table_info({table})")}
+        except sqlite3.OperationalError:
+            continue
+        if "source_unit_id" not in cols:
+            conn.execute(
+                f"ALTER TABLE {table} ADD COLUMN source_unit_id TEXT NOT NULL DEFAULT ''"
+            )
+        conn.execute(
+            f"CREATE INDEX IF NOT EXISTS idx_{table}_source_unit "
+            f"ON {table}(student_id, module_type, source_unit_id)"
+        )
 
 
 def init_db(db_path: Path, *, bind_host: str = "127.0.0.1") -> None:
@@ -3368,12 +3387,15 @@ class LocalHandler(SimpleHTTPRequestHandler):
         qs = urllib.parse.parse_qs(parsed.query or "")
         module_type = (qs.get("module_type") or [None])[0]
         unmastered = (qs.get("unmastered") or ["0"])[0] in ("1", "true", "yes")
+        source_unit_id = str((qs.get("unit_id") or qs.get("source_unit_id") or [""])[0] or "").strip()
         with closing(connect(self.db_path)) as conn:
+            ensure_wrong_source_unit_columns(conn)
             rows = load_wrong_words(
                 conn,
                 session["id"],
                 module_type=module_type,
                 unmastered_only=unmastered,
+                source_unit_id=source_unit_id or None,
             )
             self.send_json({"data": rows, "error": None})
 
@@ -3435,15 +3457,18 @@ class LocalHandler(SimpleHTTPRequestHandler):
         qs = urllib.parse.parse_qs(parsed.query or "")
         module_type = str((qs.get("module_type") or [""])[0] or "").strip()
         unmastered = (qs.get("unmastered") or ["1"])[0] in ("1", "true", "yes")
+        source_unit_id = str((qs.get("unit_id") or qs.get("source_unit_id") or [""])[0] or "").strip()
         if not module_type:
             self.send_json({"data": None, "error": {"message": "缺少 module_type"}}, status=400)
             return
         with closing(connect(self.db_path)) as conn:
+            ensure_wrong_source_unit_columns(conn)
             rows = load_wrong_book_items(
                 conn,
                 session["id"],
                 module_type,
                 unmastered_only=unmastered,
+                source_unit_id=source_unit_id or None,
             )
             self.send_json({"data": rows, "error": None})
 
@@ -3454,6 +3479,9 @@ class LocalHandler(SimpleHTTPRequestHandler):
         payload = self.read_json_body()
         module_type = str(payload.get("module_type") or payload.get("moduleType") or "").strip()
         results = payload.get("results") or []
+        source_unit_id = str(
+            payload.get("unit_id") or payload.get("source_unit_id") or ""
+        ).strip()
         if not module_type:
             self.send_json({"data": None, "error": {"message": "缺少 module_type"}}, status=400)
             return
@@ -3461,7 +3489,14 @@ class LocalHandler(SimpleHTTPRequestHandler):
             self.send_json({"data": None, "error": {"message": "results 必须是数组"}}, status=400)
             return
         with closing(connect(self.db_path)) as conn:
-            summary = apply_wrong_item_results(conn, session["id"], module_type, results)
+            ensure_wrong_source_unit_columns(conn)
+            summary = apply_wrong_item_results(
+                conn,
+                session["id"],
+                module_type,
+                results,
+                source_unit_id=source_unit_id,
+            )
             self.send_json({"data": summary, "error": None})
 
     def handle_student_wrong_words_apply(self) -> None:
@@ -3471,11 +3506,21 @@ class LocalHandler(SimpleHTTPRequestHandler):
         payload = self.read_json_body()
         module_type = str(payload.get("module_type") or payload.get("moduleType") or "dictation")
         results = payload.get("results") or []
+        source_unit_id = str(
+            payload.get("unit_id") or payload.get("source_unit_id") or ""
+        ).strip()
         if not isinstance(results, list):
             self.send_json({"data": None, "error": {"message": "results 必须是数组"}}, status=400)
             return
         with closing(connect(self.db_path)) as conn:
-            summary = apply_wrong_word_results(conn, session["id"], module_type, results)
+            ensure_wrong_source_unit_columns(conn)
+            summary = apply_wrong_word_results(
+                conn,
+                session["id"],
+                module_type,
+                results,
+                source_unit_id=source_unit_id,
+            )
             self.send_json({"data": summary, "error": None})
 
     def handle_student_word_mastery_post(self) -> None:
