@@ -220,7 +220,6 @@
             <button data-action="next" aria-label="下一段" ${stage.index + 1 === subject.stages.length ? 'disabled' : ''}>${icon('next')}</button>`;
         renderDock(stage);
         renderTrail(subject, stage, changes);
-        renderOverview(subject, stage);
         if (demo) $('clock').textContent = `模拟时间：${date.format(demoNow)} ${time.format(demoNow)}（北京时间）`;
         for (const id of ['subject', 'zones', 'subjects', 'count', 'awards']) {
             $(id).classList.remove('gain');
@@ -233,67 +232,46 @@
             const buttons = $('board').querySelectorAll('button');
             [...buttons].find(b => b.dataset.action === focus.action && b.dataset.id === focus.id)?.focus({preventScroll:true});
         }
+        const focusUnit = [...$('trail').querySelectorAll('[data-id]')].find(el => el.dataset.id === selectedId);
+        focusUnit?.scrollIntoView({
+            block: 'nearest', inline: 'nearest',
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
     }
 
-    function stationCard(u, changes) {
+    function unitCell(u, changes) {
         const target = u === goal();
         const passed = u.route === 'passed';
         const lit = changes?.passed.includes(u.unitId) || changes?.restored.includes(u.unitId);
         const studied = !passed && u.route !== 'pending' && u.studied;
         const num = u.unitNo || u.indexInSubject + 1;
-        const mark = passed
-            ? `<span class="mark ${u.mastery.state}" style="--value:${(u.mastery.value || 0) * 360}deg"><b>${icon('check')}</b></span>`
-            : `<span class="mark"><b>${num}</b></span>`;
-        return `<button class="station ${u.route} ${studied ? 'studied' : ''} ${target ? 'target' : ''} ${lit ? 'lit' : ''}"
+        const tip = u.mastery.value === null || !passed ? label(u) : `${label(u)} · ${pct(u.mastery.value)}`;
+        return `<button class="unit ${u.route} ${studied ? 'studied' : ''} ${target ? 'target' : ''} ${lit ? 'lit' : ''} ${u.mastery.state}"
             data-action="unit" data-id="${esc(u.unitId)}" aria-current="${selected() === u}"
-            aria-label="${esc(u.title)}，${label(u)}${target ? '，当前目标' : ''}">
-            ${target ? `<span class="tag">${goalId ? '我的目标' : '下一关'}</span>` : ''}
-            ${mark}
-            <span class="title">${esc(u.title)}</span>
-            <span class="state">${label(u)}${u.mastery.value === null || u.route !== 'passed' ? '' : ' · ' + pct(u.mastery.value)}</span>
+            title="${esc(u.title)} · ${tip}"
+            aria-label="${esc(u.title)}，${tip}${target ? '，当前目标' : ''}">
+            <span class="no">${passed ? icon('check') : num}</span>
+            <span class="name">${esc(u.title)}</span>
+            <span class="st">${target ? (goalId ? '我的目标' : '下一关') : (passed && u.mastery.value !== null ? pct(u.mastery.value) : tip)}</span>
         </button>`;
     }
 
-    // 整科线路一次铺开：每段关卡 + 段徽章；不拆徽章。
+    // 真实单元区：一格 = 一个 task_units；同阶段测覆盖的格子成组，组尾放段徽章。
     function renderTrail(subject, focusStage, changes) {
         $('trail').innerHTML = subject.stages.map(st => {
             const units = inStage(st);
             const earned = st.complete && st.unitIds.some(id => changes?.passed.includes(id));
-            const cards = units.map(u => stationCard(u, changes)).join('');
-            const prize = `<button class="prize ${st.complete ? 'earned' : ''} ${earned ? 'lit' : ''}" data-action="stage"
-                data-id="${esc(candidate(units).unitId)}">
-                ${medal}<strong>${st.label}徽章</strong>
-                <small>${st.complete ? '已点亮' : `还差 ${st.total - st.passed} 关`}</small></button>`;
-            return `<section class="stage-lane ${st === focusStage ? 'focus' : ''}" aria-label="${esc(subject.name)} ${st.label}">
+            const cells = units.map(u => unitCell(u, changes)).join('');
+            const prize = `<button class="badge-slot ${st.complete ? 'earned' : ''} ${earned ? 'lit' : ''}" data-action="stage"
+                data-id="${esc(candidate(units).unitId)}"
+                aria-label="${st.label}徽章，${st.complete ? '已点亮' : `还差 ${st.total - st.passed} 关`}">
+                ${medal}<span>${st.label}<small>${st.complete ? '已点亮' : `差 ${st.total - st.passed}`}</small></span></button>`;
+            return `<section class="unit-zone ${st === focusStage ? 'focus' : ''}" aria-label="${esc(subject.name)} ${st.label}">
                 <header><strong>${st.label}</strong>
-                <span>${st.passed}/${st.total}${st.complete ? ' · 已点亮' : ''}${st === focusStage ? ' · 当前段' : ''}</span></header>
-                <div class="route-row">${cards}${prize}</div>
+                <span>${st.passed}/${st.total} 单元${st.complete ? ' · 徽章已点亮' : ''}${st === focusStage ? ' · 当前段' : ''}</span></header>
+                <div class="unit-grid">${cells}${prize}</div>
             </section>`;
         }).join('');
-    }
-
-    function renderOverview(subject, stage) {
-        $('overview').innerHTML = `<h4>本科目线路总览</h4><div class="stage-strip">${subject.stages.map(st => {
-            const units = inStage(st);
-            const cells = units.map(u => {
-                const n = u.unitNo || u.indexInSubject + 1;
-                const cls = [
-                    u.route,
-                    u.studied && u.route === 'open' ? 'studied' : '',
-                    u === goal() ? 'target' : '',
-                    u === selected() ? 'current' : ''
-                ].filter(Boolean).join(' ');
-                return `<button class="cell ${cls}" data-action="jump" data-id="${esc(u.unitId)}"
-                    title="${esc(u.title)} · ${label(u)}" aria-label="${esc(u.title)}，${label(u)}">${u.route === 'passed' ? '✓' : n}</button>`;
-            }).join('');
-            return `<div class="stage-block">
-                <header><strong>${st.label}${st === stage ? ' · 当前' : ''}</strong>
-                <span>${st.passed}/${st.total}${st.complete ? ' · 徽章亮' : ''}</span></header>
-                <div class="cells">${cells}
-                <button class="cell badge ${st.complete ? 'earned' : ''}" data-action="jump"
-                    data-id="${esc(candidate(units).unitId)}">${st.complete ? '徽章' : '未亮'}</button></div>
-            </div>`;
-        }).join('')}</div>`;
     }
 
     function renderDock(st) {
