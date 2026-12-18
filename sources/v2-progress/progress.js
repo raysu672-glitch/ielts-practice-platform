@@ -49,8 +49,14 @@
     const mastery = u => ({strong: '牢固', fading: '褪色', review: '需复测', none: '暂无估算'})[u.mastery.state];
     function label(u) {
         if (u.route === 'passed') return '已过关 · ' + mastery(u);
-        if (u.route === 'pending') return '折算待定';
+        if (u.route === 'pending') return '阶段测不算 · 需单测';
         return u.studied ? '已学未过' : '未过关';
+    }
+    function passLine(u) {
+        if (u.passThreshold == null) return '过关条件：以该科达标线为准（交卷时判定）';
+        const target = view.student?.target_score;
+        const band = target == null ? '' : `（目标 ${target} 分）`;
+        return `过关条件：本单元测试达到 ${u.passThreshold} 分${band}`;
     }
     function stored(key, value) {
         if (demo) return;
@@ -192,7 +198,7 @@
             const u = unit(changes.restored[0]);
             note = `${u.title} 复测达标，掌握度恢复至 ${pct(u.mastery.value)}，过关数不变。`;
         } else if (changes.pending.length) {
-            note = `阶段测已达标，${changes.pending.length} 个单元折算待定，暂不计入路程。`;
+            note = `多单元阶段测已达标，${changes.pending.length} 个单元仍须单测过关才计入路程。`;
         } else if (changes.dropped.length) {
             const u = unit(changes.dropped[0]);
             note = changes.dropped.length === 1 ? `${u.title} 掌握度降至 ${pct(u.mastery.value)}，过关数不变。`
@@ -309,8 +315,10 @@
         if (inStage(st).some(x => !x.hasUnitTest && x.route !== 'passed')) {
             text = `本段还差 <b>${remaining}</b> 关，部分单元暂无单独测试`;
         }
-        if (!u.hasUnitTest) text = u.stageTests ? '仅有多单元阶段测，暂不能单独过关' : '暂未安排测试，可以先学或换一关';
-        if (u.route === 'pending') text = '阶段测已达标，折算待定，暂不计入过关';
+        if (!u.hasUnitTest) text = u.stageTests
+            ? '只有多单元阶段测，不算本格过关；需要本单元自己的过关测试'
+            : '暂未安排本单元过关测试，可以先学或换一关';
+        if (u.route === 'pending') text = '多单元阶段测已达标，仍需本单元单测过关才计入';
         if (passed) text = (u.mastery.value === null ? '暂无掌握度估算' : `掌握度 <b>${pct(u.mastery.value)}</b> · ${mastery(u)}`) +
             (st.complete ? ' · 本段徽章已点亮' : ' · 复测不影响过关数');
         let kicker = resultTitle || (current ? (goalId ? '我的目标' : '下一关') : passed ? '已过关' : '查看单元');
@@ -353,7 +361,8 @@
     }
     function unitDetail(u) {
         const {subject, stage} = stageFor(u);
-        let info = `<p>${esc(subject.name)} · ${stage.label} · ${label(u)}</p>`;
+        let info = `<p>${esc(subject.name)} · ${stage.label} · ${label(u)}</p>
+            <p><strong>${esc(passLine(u))}</strong></p>`;
         let actions = '';
         if (u.route === 'passed') {
             const m = u.mastery;
@@ -361,11 +370,13 @@
             info += m.value === null ? `<p>${esc(m.note)}</p>` :
                 `<h3>掌握度 ${pct(m.value)} · ${mastery(u)}</h3><p>「${esc(last.test_title)}」${date.format(m.lastPassAt)} 达标：${m.lastPassScore} 分，达标线 ${last.threshold} 分。${m.retestFailed ? '上次复测未达标。' : ''}复测不影响过关数。</p>`;
         } else if (u.route === 'pending') {
-            info += `<p>「${esc(u.evidence.testTitle)}」覆盖 ${u.evidence.coveredCount} 个单元，已达标。折算方式还没确定，暂不算单元过关。</p>`;
+            info += `<p>「${esc(u.evidence.testTitle)}」一次覆盖 ${u.evidence.coveredCount} 个单元，已经达标。但过关按「一单元一测」：多单元阶段测<strong>不算</strong>本格完成，还须做本单元自己的过关测试。</p>`;
         } else if (u.hasUnitTest) {
-            info += `<h3>单元测试达标，点亮这一关</h3><p>可以先学，也可以直接测。没达标时，可以练习错题再测。</p>`;
+            info += `<h3>完成这一关的过关测试</h3><p>可以先学，也可以直接测。测到达标线才算过关；没达标可以练错题再测。</p>`;
         } else {
-            info += `<p>${u.stageTests ? '只有多单元阶段测，暂不能单独过关。' : '还没有安排测试，可以先学习。'}</p>`;
+            info += `<p>${u.stageTests
+                ? '清单里只有多单元阶段测，没有本单元的过关测试。请让助教按「一单元一测」补上单测。'
+                : '还没有安排本单元的过关测试，可以先学习，并请助教补上单测。'}</p>`;
         }
         if (u.route === 'open') {
             actions += u.unitId === goalId ? '<button class="secondary" data-action="clear">换回推荐</button>' :

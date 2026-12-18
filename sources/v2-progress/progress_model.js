@@ -6,8 +6,8 @@
  *
  * 口径（docs/v2-pass-system-rules.md）：
  * - 路程进度只认测试达标，且只增不减；学完打勾只作「已学」标记。
- * - 只覆盖 1 个单元的测试达标 = 该单元过关（计入路程）。
- * - 覆盖多个单元的旧阶段测达标：是否整段折算尚未拍板 → 标「待定」，不计入路程。
+ * - 只覆盖 1 个单元的测试达标 = 该单元过关（计入路程）。过关线见 pass_thresholds。
+ * - 覆盖多个单元的旧阶段测：即使达标也不算单格过关 → 标「待定」（需该单元自己的过关测）。
  * - 掌握度会随时间衰减、复测未过会下降；它不影响路程。
  */
 (function (root, factory) {
@@ -109,6 +109,7 @@
         raw = raw || {};
         var now = typeof nowMs === 'number' ? nowMs : (parseTime(raw.server_time) || Date.now());
         var names = raw.module_names || {};
+        var thresholds = raw.pass_thresholds || {};
         var items = (raw.plan_items || []).slice().sort(function (a, b) {
             return (a.sort_order - b.sort_order) || (a.id - b.id);
         });
@@ -142,12 +143,14 @@
         items.forEach(function (it) {
             if (it.item_type !== 'study' || !it.unit_id || unitById[it.unit_id]) return;
             var subj = subjectFor(it.module_type);
+            var thr = thresholds[it.module_type];
             var u = {
                 unitId: it.unit_id,
                 title: it.unit_title || it.unit_id,
                 unitNo: it.unit_no || null,
                 moduleType: it.module_type,
                 subjectName: subj.name,
+                passThreshold: typeof thr === 'number' ? thr : null,
                 routeIndex: units.length,
                 indexInSubject: subj.units.length,
                 studied: !!it.study_completed,

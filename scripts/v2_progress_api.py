@@ -51,6 +51,28 @@ def _module_names(conn: sqlite3.Connection) -> dict[str, str]:
     return names
 
 
+def _pass_thresholds(conn: sqlite3.Connection, target_score: float | None) -> dict[str, float]:
+    """按学生目标分取该科过关线（score_6 / 6.5 / 7）。"""
+    band = "score_6_5"
+    if target_score is not None:
+        if float(target_score) >= 7:
+            band = "score_7"
+        elif float(target_score) >= 6.5:
+            band = "score_6_5"
+        else:
+            band = "score_6"
+    out: dict[str, float] = {}
+    try:
+        for row in conn.execute(
+            f"SELECT module_type, {band} AS thr FROM pass_standards WHERE is_active=1"
+        ):
+            if row["module_type"] is not None and row["thr"] is not None:
+                out[str(row["module_type"])] = float(row["thr"])
+    except sqlite3.OperationalError:
+        pass
+    return out
+
+
 def build_route_facts(conn: sqlite3.Connection, student_id: str) -> dict[str, Any]:
     ensure_task_tables(conn)
     sid = str(student_id or "").strip()
@@ -58,6 +80,11 @@ def build_route_facts(conn: sqlite3.Connection, student_id: str) -> dict[str, An
         "SELECT student_id, name, target_score FROM students WHERE student_id=?",
         (sid,),
     ).fetchone()
+    target_score = (
+        float(student["target_score"])
+        if student and student["target_score"] is not None
+        else None
+    )
 
     plan_rows = conn.execute(
         """
@@ -130,9 +157,10 @@ def build_route_facts(conn: sqlite3.Connection, student_id: str) -> dict[str, An
         "student": {
             "id": sid,
             "name": student["name"] if student else "",
-            "target_score": float(student["target_score"]) if student and student["target_score"] is not None else None,
+            "target_score": target_score,
         },
         "module_names": _module_names(conn),
+        "pass_thresholds": _pass_thresholds(conn, target_score),
         "plan_items": plan_items,
         "test_attempts": attempts,
         "plan_meta": {

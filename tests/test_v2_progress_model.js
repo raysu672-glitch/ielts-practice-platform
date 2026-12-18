@@ -46,6 +46,20 @@ assert.equal(v.subjects[1].stages[0].noStageTest, true);
 assert.equal(v.unitById.d1.hasUnitTest, true);
 assert.equal(v.unitById.d2.hasUnitTest, false);
 
+// 一单元一测：过关线挂在单元上；多单元阶段测达标仍是 pending，不算单格过关
+const withThr = rawFacts([]);
+withThr.pass_thresholds = { dictation: 80, sentence: 80 };
+withThr.student.target_score = 6.5;
+let vt = Model.build(withThr, T0);
+assert.equal(vt.unitById.d1.passThreshold, 80);
+assert.equal(vt.unitById.s1.passThreshold, 80);
+vt = Model.build(rawFacts([
+    attempt(1, 'U2–U3 阶段测', true, T0 - DAY)
+]), T0);
+assert.equal(vt.unitById.d2.route, 'pending');
+assert.equal(vt.unitById.d3.route, 'pending');
+assert.equal(vt.route.passed, 0);
+
 // 阶段 = 旧清单的多单元阶段测；同时有单元测试的单元仍留在该段里
 const mixed = rawFacts([]);
 mixed.plan_items.push(item(8, 'test', { test_unit_ids: ['d2'], test_title: 'U2 单元测试' }));

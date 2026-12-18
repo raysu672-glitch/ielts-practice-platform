@@ -48,6 +48,17 @@ def _connect() -> sqlite3.Connection:
             created_at TEXT
         );
         INSERT INTO students (student_id, name) VALUES ('s1', '测试生');
+        CREATE TABLE pass_standards (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            module_type TEXT UNIQUE NOT NULL,
+            module_name TEXT NOT NULL,
+            score_6 REAL DEFAULT 70,
+            score_6_5 REAL DEFAULT 80,
+            score_7 REAL DEFAULT 95,
+            is_active INTEGER DEFAULT 1
+        );
+        INSERT INTO pass_standards (module_type, module_name, score_6, score_6_5, score_7)
+        VALUES ('dictation', '听力1000词', 70, 80, 90);
         """
     )
     ensure_task_tables(conn)
@@ -69,6 +80,9 @@ class RouteFactsTest(unittest.TestCase):
         self.assertEqual(facts["source"], "platform_db")
         self.assertEqual(facts["plan_items"], [])
         self.assertEqual(facts["student"]["name"], "测试生")
+        self.assertEqual(facts["student"]["target_score"], 6.5)
+        self.assertIn("dictation", facts["pass_thresholds"])
+        self.assertEqual(facts["pass_thresholds"]["dictation"], 80.0)
 
     def test_plan_and_stage_attempts(self) -> None:
         conn = _connect()

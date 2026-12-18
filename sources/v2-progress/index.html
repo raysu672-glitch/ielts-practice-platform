@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>闯关地图 · 藕叶英语</title>
-  <link rel="stylesheet" href="./progress.css?v=20261218e">
-  <script defer src="./progress_model.js?v=20261218e"></script>
-  <script defer src="./demo_data.js?v=20261218e"></script>
-  <script defer src="./progress.js?v=20261218e"></script>
+  <link rel="stylesheet" href="./progress.css?v=20261218f">
+  <script defer src="./progress_model.js?v=20261218f"></script>
+  <script defer src="./demo_data.js?v=20261218f"></script>
+  <script defer src="./progress.js?v=20261218f"></script>
 </head>
 <body>
   <a href="#main" class="skip">跳到地图</a>
@@ -55,7 +55,7 @@
           <span><i class="lg open"></i>未过</span>
           <span><i class="lg studied"></i>已学未测</span>
           <span><i class="lg passed"></i>已过关</span>
-          <span><i class="lg pending"></i>折算待定</span>
+          <span><i class="lg pending"></i>阶段测不算 · 需单测</span>
           <span><i class="lg target"></i>当前目标</span>
           <span><i class="lg fading"></i>掌握褪色</span>
         </div>
@@ -83,13 +83,14 @@
     <div id="content"></div>
   </dialog>
   <template id="rules">
-    <h3>一个单元就是一关</h3>
-    <p>可以先学，也可以直接测。单元测试达标才过关；学完只标记「已学」。整段每关都通过，就点亮段徽章。</p>
+    <h3>一单元一测，测过才算完成</h3>
+    <p>每一格是一个训练单元。该单元自己的过关测试达标，这一格才算完成。学完只标记「已学」，不算过关。整段每格都过关，才点亮段徽章。</p>
+    <h3>过关条件</h3>
+    <p>每科按你的目标分取达标线（来自达标标准表）。点开某一格可以看到「过关条件：达到 X 分」。先学还是先测都可以。</p>
+    <h3>多单元阶段测不算单格过关</h3>
+    <p>琥珀斜纹表示旧的「一次测多个单元」已达标，但按一单元一测规则，仍须做本格单测才计入路程。不折算入学成绩，也不预测雅思分数。</p>
     <h3>过关不会因遗忘而撤销</h3>
-    <p>勾代表已过关，外圈/色条是估算的掌握度。低于 90% 开始褪色，低于 80% 或复测未过提示复测。复测达标可恢复，不重复加关。衰减参数暂定，未经校准。</p>
-    <h3>哪些成绩还没算进去？</h3>
-    <p>琥珀斜纹表示多单元阶段测已达标，折算待定，不算单元过关。起始进度政策未定，不折算入学成绩，也不预测雅思分数。</p>
-    <p>总路线取自原系统计划清单，增删会重算。新版仅供体验，正式完成以原系统勾选为准。</p>
+    <p>勾代表已过关；掌握度会褪色、复测未过会下降，但不倒退过关数。衰减参数暂定，未经校准。新版仅供体验，正式完成以原系统勾选为准。</p>
   </template>
 </body>
 </html>

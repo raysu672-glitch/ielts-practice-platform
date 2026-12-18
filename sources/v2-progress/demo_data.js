@@ -116,11 +116,28 @@
             score: 70, threshold: 80, passed: false, at: iso(now - 6 * DAY)
         });
 
+        // 与平台达标标准表同口径：目标 6.5 → 取 score_6_5 一档
+        var pass_thresholds = {
+            dictation: 80,
+            listening_basic: 80,
+            listening_synonym: 80,
+            listening_p4_speed: 80,
+            reading_synonym: 80,
+            sentence: 80,
+            writing_phrase: 70,
+            writing_translate: 70,
+            speaking_p1: 80,
+            speaking_complex: 80,
+            speaking_p2_material: 80,
+            speaking_p2_apply: 80
+        };
+
         return {
             source: 'demo',
             server_time: iso(now),
             student: { id: 'demo', name: '示例学生', target_score: 6.5 },
             module_names: names,
+            pass_thresholds: pass_thresholds,
             plan_items: items,
             test_attempts: attempts,
             plan_meta: { applied_at: iso(now - 40 * DAY), draft_pending: false }
