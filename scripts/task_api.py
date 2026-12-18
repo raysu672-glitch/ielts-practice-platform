@@ -204,7 +204,7 @@ EXPECTED_TASK_UNIT_COUNTS = {
     "writing_translate": 23,
     "listening_p4_speed": 24,
     "speaking_complex": 17,
-    "speaking_p1": 24,
+    "speaking_p1": 18,
     "speaking_p2_material": 8,
     "speaking_p2_apply": 12,
 }
@@ -923,7 +923,10 @@ def seed_mvp_units(conn: sqlite3.Connection) -> None:
             },
             est_minutes=12,
             completion_rule="questions_once",
-            study_url=f"../daanjutingxie/index.html?startId={qids[0]}&endId={qids[-1]}",
+            study_url=(
+                f"../daanjutingxie/index.html?v=20261124listen4"
+                f"&startId={qids[0]}&endId={qids[-1]}"
+            ),
         )
 
     for i in range(0, SENTENCE_COUNT, SENTENCE_PER_UNIT):
@@ -4315,6 +4318,41 @@ def _row_status_for_overview(
     return "green"
 
 
+# 连续这么多个「已结束的日子」都是红灯（有任务且一条没做）时，换成另一盏灯。
+_OVERVIEW_RED_STREAK_DAYS = 3
+
+
+def _overview_red_streak(
+    conn: sqlite3.Connection,
+    student_id: str,
+    *,
+    latest_closed_day: str,
+    plan_status: str,
+    schedule_paused: bool,
+    schedule_pause_upcoming: bool,
+    days: int = _OVERVIEW_RED_STREAK_DAYS,
+) -> bool:
+    """最近 ``days`` 个已结束日是不是天天红灯。
+
+    红灯口径与看板一致：那天派了任务、且一条都没做。中间有一天没排任务、
+    做了一部分或全做完，连续就断开。只读已有的每日任务，不补历史。
+    """
+    day = latest_closed_day
+    for _ in range(max(1, int(days))):
+        done, total = day_task_progress(conn, student_id, day)
+        status = _row_status_for_overview(
+            plan_status=plan_status,
+            yesterday_done=done,
+            yesterday_total=total,
+            schedule_paused=schedule_paused,
+            schedule_pause_upcoming=schedule_pause_upcoming,
+        )
+        if status != "red":
+            return False
+        day = _prev_ymd(day)
+    return True
+
+
 def _student_overview_row(
     conn: sqlite3.Connection,
     student_id: str,
@@ -4373,6 +4411,17 @@ def _student_overview_row(
         schedule_paused=schedule_paused,
         schedule_pause_upcoming=schedule_pause_upcoming,
     )
+    # 昨天已经是红灯时，再看再往前两天：连续 3 天都一条没做，换成紫灯。
+    # 只红一两天仍是红灯，用来区分「就这一天」和「经常这样」。
+    if row_status == "red" and _overview_red_streak(
+        conn,
+        student_id,
+        latest_closed_day=yday,
+        plan_status=plan_status,
+        schedule_paused=schedule_paused,
+        schedule_pause_upcoming=schedule_pause_upcoming,
+    ):
+        row_status = "purple"
     brief = _plan_progress_brief(progress)
     return {
         "student_id": student_id,
@@ -4483,7 +4532,10 @@ def class_overview(
         and int(r.get("today_done") or 0) >= int(r.get("today_total") or 0)
     )
     yesterday_incomplete = sum(1 for r in rows if r.get("yesterday_incomplete"))
-    need_attention = sum(1 for r in rows if r.get("row_status") == "red")
+    need_attention = sum(
+        1 for r in rows if r.get("row_status") in ("red", "purple")
+    )
+    red_streak = sum(1 for r in rows if r.get("row_status") == "purple")
     no_plan = sum(1 for r in rows if r.get("plan_status") == "none")
     plan_paused = sum(
         1
@@ -4500,6 +4552,7 @@ def class_overview(
             "today_all_done": today_all_done,
             "yesterday_incomplete": yesterday_incomplete,
             "need_attention": need_attention,
+            "red_streak": red_streak,
             "no_plan": no_plan,
             "plan_paused": plan_paused,
         },

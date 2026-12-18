@@ -11,6 +11,8 @@ data/*.sqlite3
 data/vocab_students/
 data/luboke_courses.json
 data/session_secret.txt
+data/mock_recordings/
+data/practice_recordings/
 *.log
 
 # Audio assets stay local and are not committed

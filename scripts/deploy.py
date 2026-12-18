@@ -53,6 +53,11 @@ BACKUP_DIR = env("IELTS_BACKUP_DIR", "/root/ielts_backups")
 BACKUP_KEEP = int(env("IELTS_BACKUP_KEEP", "5") or "5")
 SERVICE_PORT = int(env("IELTS_SERVICE_PORT", "49182"))
 CERTBOT_EMAIL = env("IELTS_CERTBOT_EMAIL")
+# Writing reports DB: under data/ so source unpack cannot wipe it.
+WRITING_DB_DATA = f"{DEPLOY_DIR}/data/writing_ielts_data.db"
+WRITING_DB_LEGACY = (
+    f"{DEPLOY_DIR}/sources/xiezuopigai/ielts-writing-backend/ielts_data.db"
+)
 
 
 def log(message: str) -> None:
@@ -138,6 +143,13 @@ def tar_filter(include_data: bool):
             return None
         if "__pycache__" in name or name.endswith((".pyc", ".pyo", ".log")):
             return None
+        # Never overwrite live writing SQLite with a stale local copy.
+        # Writing DB lives under sources/ (not data/) and was wiped by past deploys.
+        if base == "ielts_data.db" or (
+            name.endswith(".db")
+            and "ielts-writing-backend" in name.replace("\\", "/")
+        ):
+            return None
         # Never ship secrets; server keeps its own config/*.env unless --sync-*-env
         if base in ("ai.env", "admin.env", "oss.env") or base == ".env" or (
             base.startswith(".env.") and base != ".env.example"
@@ -205,6 +217,104 @@ def backup_remote(ssh: paramiko.SSHClient) -> str:
     log(f"Remote backup: {backup_path}")
     prune_remote_backups(ssh)
     return backup_path
+
+
+def _remote_writing_count(ssh: paramiko.SSHClient, path: str) -> int:
+    """Return practice_records count, or -1 if the file is missing/unreadable."""
+    script = (
+        "import os,sqlite3,sys\n"
+        "p=sys.argv[1]\n"
+        "if not os.path.isfile(p) or os.path.getsize(p)<=0:\n"
+        "    print(-1)\n"
+        "    raise SystemExit(0)\n"
+        "try:\n"
+        "    c=sqlite3.connect(p)\n"
+        "    print(c.execute('select count(*) from practice_records').fetchone()[0])\n"
+        "    c.close()\n"
+        "except Exception:\n"
+        "    print(-1)\n"
+    )
+    out = run(
+        ssh,
+        f"python3 -c {shell_quote(script)} {shell_quote(path)}",
+        check=False,
+    )
+    try:
+        return int((out or "").strip().splitlines()[-1])
+    except Exception:
+        return -1
+
+
+def protect_writing_db_before_upload(ssh: paramiko.SSHClient) -> dict[str, object]:
+    """Snapshot the richer writing DB and remember its record count."""
+    run(ssh, f"mkdir -p {shell_quote(BACKUP_DIR)} {shell_quote(DEPLOY_DIR)}/data")
+    n_data = _remote_writing_count(ssh, WRITING_DB_DATA)
+    n_legacy = _remote_writing_count(ssh, WRITING_DB_LEGACY)
+    source = WRITING_DB_DATA if n_data >= n_legacy else WRITING_DB_LEGACY
+    pre_count = max(n_data, n_legacy)
+    stamp = run(ssh, "date +%Y%m%d_%H%M%S", check=False).strip() or "manual"
+    snap = f"{BACKUP_DIR}/writing_ielts_data_predeploy_{stamp}.db"
+    if pre_count >= 0 and (n_data >= 0 or n_legacy >= 0):
+        run(ssh, f"cp -a {shell_quote(source)} {shell_quote(snap)}")
+        log(f"Writing DB pre-deploy snapshot: {snap} (records={pre_count})")
+    else:
+        snap = ""
+        log("Writing DB pre-deploy: no existing practice_records DB found")
+    return {"pre_count": pre_count, "snap": snap, "source": source}
+
+
+def protect_writing_db_after_upload(ssh: paramiko.SSHClient, state: dict[str, object]) -> None:
+    """Keep writing reports under data/ and never allow a count drop after deploy."""
+    run(ssh, f"mkdir -p {shell_quote(DEPLOY_DIR)}/data")
+    pre_count = int(state.get("pre_count") or -1)
+    snap = str(state.get("snap") or "")
+    n_data = _remote_writing_count(ssh, WRITING_DB_DATA)
+    n_legacy = _remote_writing_count(ssh, WRITING_DB_LEGACY)
+
+    # Prefer the richest available copy into the protected data/ path.
+    richest = -1
+    richest_path = ""
+    for path, n in (
+        (WRITING_DB_DATA, n_data),
+        (WRITING_DB_LEGACY, n_legacy),
+        (snap, _remote_writing_count(ssh, snap) if snap else -1),
+    ):
+        if n > richest:
+            richest = n
+            richest_path = path
+    if richest_path and richest >= 0:
+        if richest_path != WRITING_DB_DATA:
+            run(ssh, f"cp -a {shell_quote(richest_path)} {shell_quote(WRITING_DB_DATA)}")
+        # Keep a legacy mirror only when empty/missing, never overwrite a richer legacy file.
+        if n_legacy < richest:
+            run(
+                ssh,
+                f"mkdir -p {shell_quote(str(PurePosixPath(WRITING_DB_LEGACY).parent))} && "
+                f"cp -a {shell_quote(WRITING_DB_DATA)} {shell_quote(WRITING_DB_LEGACY)}",
+                check=False,
+            )
+
+    final_n = _remote_writing_count(ssh, WRITING_DB_DATA)
+    log(f"Writing DB post-deploy records={final_n} (pre={pre_count})")
+    if pre_count > 0 and final_n >= 0 and final_n < pre_count:
+        if snap:
+            run(ssh, f"cp -a {shell_quote(snap)} {shell_quote(WRITING_DB_DATA)}")
+            restored = _remote_writing_count(ssh, WRITING_DB_DATA)
+            log(f"Writing DB count dropped; restored snapshot -> records={restored}")
+            if restored < pre_count:
+                raise RuntimeError(
+                    f"Writing DB shrank after deploy ({pre_count} -> {restored}); aborting."
+                )
+        else:
+            raise RuntimeError(
+                f"Writing DB shrank after deploy ({pre_count} -> {final_n}) and no snapshot exists."
+            )
+    run(
+        ssh,
+        f"chown www-data:www-data {shell_quote(WRITING_DB_DATA)} "
+        f"{shell_quote(WRITING_DB_LEGACY)} 2>/dev/null || true",
+        check=False,
+    )
 
 
 def upload_files(ssh: paramiko.SSHClient, include_data: bool) -> None:
@@ -356,6 +466,7 @@ WorkingDirectory={DEPLOY_DIR}
 EnvironmentFile=-{DEPLOY_DIR}/config/ai.env
 EnvironmentFile=-{DEPLOY_DIR}/config/admin.env
 EnvironmentFile=-{DEPLOY_DIR}/config/oss.env
+Environment=IELTS_WRITING_DB_PATH={WRITING_DB_DATA}
 ExecStart=/usr/bin/python3 {DEPLOY_DIR}/scripts/local_server.py \\
     --host 127.0.0.1 \\
     --port {SERVICE_PORT} \\
@@ -473,11 +584,21 @@ def build_app_proxy_directives() -> str:
 def build_nginx_conf(*, with_https: bool) -> str:
     static_audio = build_static_audio_locations()
     app_proxy = build_app_proxy_directives()
-    # nginx 默认 client_max_body_size 为 1m。跟读整篇录音走 POST /api/p4/transcribe，
-    # 一篇 4～6 分钟的 webm 通常有 3～8MB，会在进 Python / ASR 之前被 413 拒绝。
+    # nginx 默认 client_max_body_size 为 1m。
+    # - 跟读：POST /api/p4/transcribe，4～6 分钟 webm 常 3～8MB
+    # - 口语 Omni：POST /api/speaking/omni-score，几十秒 webm 也常 >1MB
+    # 两处都必须抬高，否则进 Python 前就被 413。
     proxy = f"""{static_audio}
 
+    client_max_body_size 32m;
+
     location /api/p4/ {{
+        client_max_body_size 32m;
+        client_body_timeout 300s;
+{app_proxy}
+    }}
+
+    location /api/speaking/ {{
         client_max_body_size 32m;
         client_body_timeout 300s;
 {app_proxy}
@@ -658,7 +779,9 @@ def main(argv: list[str]) -> int:
             install_deps(ssh)
         if not args.no_backup:
             backup_remote(ssh)
+        writing_guard = protect_writing_db_before_upload(ssh)
         upload_files(ssh, include_data=args.include_data)
+        protect_writing_db_after_upload(ssh, writing_guard)
         if args.sync_ai_env:
             sync_ai_env(ssh)
         if args.sync_admin_env:

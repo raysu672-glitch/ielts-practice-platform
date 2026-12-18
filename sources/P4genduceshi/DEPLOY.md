@@ -79,26 +79,26 @@ mv backend p4-backend-temp
 
 ---
 
-## 3. 配置腾讯云密钥
+## 3. 配置 ASR 密钥（默认 DeepSeek）
 
-编辑服务器上的服务文件：
+**推荐 DeepSeek**（与主站 `config/ai.env` 同一 Key）：
 
 ```bash
-nano /root/p4-backend-temp/p4-backend.service
+nano /root/p4-backend-temp/p4-backend-deepseek.service
 ```
 
-把里面的：
+把：
 
 ```
-Environment="TENCENT_SECRET_ID=你的SecretId"
-Environment="TENCENT_SECRET_KEY=你的SecretKey"
+Environment="AI_API_KEY=你的DeepSeek_API_Key"
 ```
 
-改成你真实的密钥，例如：
+改成真实 Key。`AI_BASE_URL` 默认 `https://api.deepseek.com` 即可。
 
-```
-Environment="TENCENT_SECRET_ID=YOUR_SECRET_ID_HERE"
-Environment="TENCENT_SECRET_KEY=YOUR_SECRET_KEY_HERE"
+若仍用腾讯旧版，则编辑 `p4-backend.service` 填入 `TENCENT_SECRET_ID` / `TENCENT_SECRET_KEY`，部署时执行：
+
+```bash
+ASR_BACKEND=tencent ./deploy.sh
 ```
 
 按 `Ctrl+O` 保存，`Ctrl+X` 退出。
@@ -112,15 +112,16 @@ Environment="TENCENT_SECRET_KEY=YOUR_SECRET_KEY_HERE"
 ```bash
 cd /root/p4-backend-temp
 chmod +x deploy.sh
+# 默认 DeepSeek；腾讯旧版：ASR_BACKEND=tencent ./deploy.sh
 ./deploy.sh
 ```
 
 脚本会自动完成：
 
-- 安装 Python、ffmpeg 等依赖
+- 安装 Python、ffmpeg/ffprobe 等依赖
 - 创建 `/opt/p4-backend` 应用目录
 - 创建 Python 虚拟环境
-- 安装 Python 依赖
+- 安装对应 Python 依赖（`requirements_deepseek.txt` 或腾讯版）
 - 注册 systemd 服务并启动
 
 看到 `=== 部署完成 ===` 就是成功了。

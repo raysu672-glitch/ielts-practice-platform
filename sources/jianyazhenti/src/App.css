@@ -542,6 +542,72 @@
   display: none;
 }
 
+/* 听力地图 / 过程图 / 柱状图：原站 OSS 防盗链会 403，需走本地 exam-data */
+.paper-html .qt-h,
+.paper-html .qt-topic {
+  margin: 0.75rem 0 1rem;
+}
+
+.paper-html .qt-img,
+.paper-html .ptImg,
+.paper-html .qt-h img,
+.paper-html img.qt-img,
+.paper-html img.paper-zoomable {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  margin: 0.35rem 0 0.85rem;
+  border: 1px solid #d5dde7;
+  border-radius: 6px;
+  background: #fff;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.paper-html img.paper-zoomable {
+  cursor: zoom-in;
+}
+
+.paper-img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(12, 18, 28, 0.82);
+  backdrop-filter: blur(2px);
+  cursor: zoom-out;
+}
+
+.paper-img-lightbox img {
+  max-width: min(96vw, 1400px);
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  cursor: default;
+}
+
+.paper-img-lightbox-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 1rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .opt-label:has(input:checked),
 .opt-label.is-on {
   border-color: #0f6b63;
@@ -553,7 +619,7 @@
 }
 
 .question-pane .pane-scroll {
-  max-width: 52rem;
+  max-width: 58rem;
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
@@ -636,6 +702,111 @@
   flex: 1;
   min-width: 0;
   max-width: 640px;
+}
+
+.listening-player {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.listening-player-play {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #1f2937;
+  font-size: 0.72rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.listening-player-time {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0.92;
+  flex-shrink: 0;
+}
+
+.listening-player-seek {
+  flex: 1;
+  min-width: 80px;
+  max-width: 420px;
+  accent-color: #8eb6ff;
+  cursor: pointer;
+}
+
+.audio-speed-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.audio-speed-trigger {
+  height: 30px;
+  min-width: 3.2rem;
+  padding: 0 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8eef6;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.audio-speed-trigger:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.audio-speed-list {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 30;
+  margin: 0;
+  padding: 0.3rem 0;
+  list-style: none;
+  min-width: 7.5rem;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2937;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+}
+
+.audio-speed-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0.45rem 0.75rem;
+  font: inherit;
+  font-size: 0.88rem;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.audio-speed-option:hover,
+.audio-speed-option.is-active {
+  background: #eef2f7;
+}
+
+.audio-speed-check {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.mock-audio-dock .audio-speed-menu {
+  margin-left: 0.25rem;
 }
 
 .empty {
@@ -1866,14 +2037,22 @@
   color: #8a5a12;
 }
 
+input.asg-review-mark.is-correct,
 .asg-review-mark.is-correct input,
 .asg-review-mark.is-correct .qt-a {
   outline: 1px solid rgba(31, 122, 77, 0.45);
 }
 
+input.asg-review-mark.is-wrong,
 .asg-review-mark.is-wrong input,
 .asg-review-mark.is-wrong .qt-a {
   outline: 1px solid rgba(139, 30, 30, 0.45);
+}
+
+input.asg-review-mark.is-blank,
+.asg-review-mark.is-blank input,
+.asg-review-mark.is-blank .qt-a {
+  outline: 1px solid rgba(138, 90, 18, 0.45);
 }
 
 @media (max-width: 900px) {
@@ -3064,4 +3243,78 @@ html.embedded .exam-shell {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* —— 划词高亮（参考爱听写 / 机考 Highlight） —— */
+mark.jianya-hl {
+  border-radius: 2px;
+  padding: 0 0.05em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+mark.jianya-hl-1 {
+  background: #a05d42;
+  color: #fff;
+}
+
+mark.jianya-hl-2 {
+  background: #fe66ca;
+  color: #fff;
+}
+
+.jianya-hl-toolbar {
+  position: fixed;
+  z-index: 2147483000;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  color: #334155;
+  pointer-events: auto;
+}
+
+.jianya-hl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 32px;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #4b5563;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jianya-hl-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.jianya-hl-btn-muted {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.jianya-hl-swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  flex: 0 0 auto;
+}
+
+.jianya-hl-swatch-1 {
+  background: #a05d42;
+}
+
+.jianya-hl-swatch-2 {
+  background: #fe66ca;
 }

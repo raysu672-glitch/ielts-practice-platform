@@ -1,0 +1,20 @@
+[Unit]
+Description=P4 Shadow Reading Backend (DeepSeek ASR)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/p4-backend
+# 平台统一 AI Key（与主站 config/ai.env 相同）；也可改成 EnvironmentFile=
+Environment="AI_API_KEY=你的DeepSeek_API_Key"
+Environment="AI_BASE_URL=https://api.deepseek.com"
+# 可选：切段时长（秒，须 < 120）
+Environment="DEEPSEEK_ASR_CHUNK_MAX_S=110"
+Environment="DEEPSEEK_ASR_CHUNK_OVERLAP_S=0.4"
+ExecStart=/opt/p4-backend/venv/bin/uvicorn app_deepseek:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

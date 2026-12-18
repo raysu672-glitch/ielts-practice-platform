@@ -45,6 +45,51 @@ async function restoreStudentSession() {
 }
 
 // 学生登录
+function setStudentNameHint(text, kind) {
+    var el = document.getElementById('studentNameHint');
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.remove('is-error', 'is-muted');
+    if (kind === 'error') el.classList.add('is-error');
+    else if (kind === 'muted') el.classList.add('is-muted');
+}
+
+function onStudentIdInput() {
+    setStudentNameHint('', 'muted');
+}
+
+var _studentLookupSeq = 0;
+
+async function lookupStudentName() {
+    var input = document.getElementById('studentId');
+    if (!input) return;
+    var studentId = (input.value || '').trim();
+    if (!studentId) {
+        setStudentNameHint('', 'muted');
+        return;
+    }
+    var seq = ++_studentLookupSeq;
+    setStudentNameHint('核对中…', 'muted');
+    try {
+        var result = await apiFetch(
+            '/api/auth/student/lookup?student_id=' + encodeURIComponent(studentId)
+        );
+        if (seq !== _studentLookupSeq) return;
+        if (result.error || !result.data) {
+            setStudentNameHint((result.error && result.error.message) || '学号不存在', 'error');
+            return;
+        }
+        if (result.data.status && result.data.status !== 'active') {
+            setStudentNameHint('账号已禁用：' + (result.data.name || studentId), 'error');
+            return;
+        }
+        setStudentNameHint('姓名：' + (result.data.name || '（未填写）'), null);
+    } catch (e) {
+        if (seq !== _studentLookupSeq) return;
+        setStudentNameHint('无法核对学号', 'muted');
+    }
+}
+
 async function studentLogin() {
     const studentId = document.getElementById('studentId').value.trim();
     const password = document.getElementById('studentPassword').value;
@@ -55,11 +100,14 @@ async function studentLogin() {
             body: JSON.stringify({ student_id: studentId, password: password })
         });
         if (result.error || !result.data || !result.data.student) {
-            showToast((result.error && result.error.message) || '学号或密码错误', 'error');
+            var msg = (result.error && result.error.message) || '登录失败';
+            if (msg === '学号不存在') setStudentNameHint('学号不存在', 'error');
+            showToast(msg, 'error');
             return;
         }
         currentStudent = result.data.student;
         rememberStudentSession(result.data.student);
+        setStudentNameHint('姓名：' + (currentStudent.name || ''), null);
         if (!result.data.student.is_password_changed) {
             showChangePasswordModal(true);
         } else {
@@ -514,6 +562,10 @@ function openTaskItem(planItemId) {
         showToast('该单元暂无学习链接', 'error');
         return;
     }
+    // 听力同义替换：强制刷新学习页缓存（听完再选题 / 隐藏题干）
+    if (/daanjutingxie\/index\.html/i.test(url) && !/[?&]v=20261124listen4\b/.test(url)) {
+        url += (url.indexOf('?') >= 0 ? '&' : '?') + 'v=20261124listen4';
+    }
     window._currentTaskContext = {
         plan_item_id: it.plan_item_id,
         unit_id: it.unit_id,
@@ -772,7 +824,7 @@ function openWritingCorrectionHistory() {
     openGenericIframe(
         'writing_correction',
         '作文批改历史',
-        '../xiezuopigai/ielts-writing-backend/teacher.html?role=student&v=12',
+        '../xiezuopigai/ielts-writing-backend/teacher.html?role=student&v=16',
         'history'
     );
 }
@@ -1101,7 +1153,7 @@ async function openWrongBook(moduleId) {
     ensureWrongBookScreen();
     showScreen('wrongBookScreen');
     document.getElementById('wrongBookTitle').textContent = m.name + ' · 错题本';
-    document.getElementById('wrongBookSub').textContent = '连对 3 次后移出；再错则连对清零。';
+    document.getElementById('wrongBookSub').textContent = '连对 3 次后移出；答错/跳过/超时会重新计入。';
     document.getElementById('wrongBookList').innerHTML = '<p style="color:#666;padding:20px;text-align:center;">加载中…</p>';
     document.getElementById('wrongBookActions').innerHTML = '';
     const result = await apiFetch('/api/student/wrong-items?module_type=' + encodeURIComponent(m.id) + '&unmastered=1');
@@ -1529,12 +1581,13 @@ function autoSubmit() {
     try { speechSynthesis.cancel(); } catch(e) {}
     const userAnswer = document.getElementById('answerInput').value.trim().toLowerCase();
     const correctAnswer = testWords[currentTestIndex].toLowerCase();
-    const isCorrect = userAnswer === correctAnswer;
+    const isCorrect = userAnswer === correctAnswer && userAnswer !== '';
+    // 超时未作答按答错计入错题本（不要标 skipped，否则旧后端会丢弃）
     testResults.push({
         word: testWords[currentTestIndex],
         userAnswer: userAnswer || '(未作答)',
         isCorrect: isCorrect,
-        skipped: userAnswer === ''
+        skipped: false
     });
     nextQuestion();
 }
@@ -1548,12 +1601,13 @@ function submitAnswer() {
     try { speechSynthesis.cancel(); } catch(e) {}
     const userAnswer = document.getElementById('answerInput').value.trim().toLowerCase();
     const correctAnswer = testWords[currentTestIndex].toLowerCase();
-    const isCorrect = userAnswer === correctAnswer;
+    const isCorrect = userAnswer === correctAnswer && userAnswer !== '';
+    // 空提交与超时一样按答错入本；显式「跳过」仍走 skipWord
     testResults.push({
         word: testWords[currentTestIndex],
         userAnswer: userAnswer || '(未作答)',
         isCorrect: isCorrect,
-        skipped: userAnswer === ''
+        skipped: false
     });
     nextQuestion();
 }
@@ -1717,10 +1771,13 @@ function applyDictationWrongBookResults(results, moduleId) {
         body: JSON.stringify({
             module_type: moduleId,
             results: results.map(function(r) {
+                var ans = String(r.userAnswer == null ? '' : r.userAnswer).trim();
+                var emptyOrSkip = !ans || ans === '(未作答)' || ans === '(跳过)';
+                // 空提交/跳过一律按答错入本，避免 skipped 被后端丢弃
                 return {
                     word: r.word,
-                    is_correct: !!r.isCorrect,
-                    skipped: !!r.skipped
+                    is_correct: !!r.isCorrect && !emptyOrSkip,
+                    skipped: false
                 };
             })
         })
@@ -2682,6 +2739,7 @@ function phraseBackToCategory() {
 
 function openPhraseIframe() {
     showScreen('phraseScreen');
+    document.body.classList.add('module-iframe-open');
     document.getElementById('phraseIframe').src = 'https://raysu672-glitch.github.io/xiezuocihuo/';
 }
 
@@ -2717,6 +2775,7 @@ async function openGenericIframe(moduleId, moduleName, url, mode) {
     }
     const finalUrl = appendModuleParams(url, paramObj);
     showScreen('genericScreen');
+    document.body.classList.add('module-iframe-open');
     const titleSuffix = finalMode === 'test' ? '测试' : (finalMode === 'history' ? '' : '学习');
     document.getElementById('genericScreenTitle').textContent = moduleName + titleSuffix;
     const genericIframe = document.getElementById('genericIframe');
@@ -2752,6 +2811,7 @@ function finishGenericIframeClose() {
     stopPracticeClock();
     window._currentModule = null;
     document.body.classList.remove('student-jianya-wide');
+    document.body.classList.remove('module-iframe-open');
     try { document.getElementById('genericIframe').src = ''; } catch(e) {}
     const returnId = window._wrongBookReturn;
     window._wrongBookReturn = null;
@@ -2802,6 +2862,7 @@ function exitPhrase() {
     } catch(e) {}
     setTimeout(function() {
         document.getElementById('phraseIframe').src = '';
+        document.body.classList.remove('module-iframe-open');
         showScreen('studentHome');
         try { loadProgressTable(); } catch(e) {}
     }, 700);
@@ -2822,6 +2883,7 @@ function openListeningIframe(moduleId, taskOpts) {
     };
     startPracticeClock();
     showScreen('listeningScreen');
+    document.body.classList.add('module-iframe-open');
     const listeningTitle = document.querySelector('#listeningScreen h2');
     if (listeningTitle) listeningTitle.textContent = dictation.name + '学习';
     const params = {
@@ -2855,6 +2917,7 @@ function exitListening() {
         stopPracticeClock();
         window._currentModule = null;
         document.getElementById('listeningIframe').src = '';
+        document.body.classList.remove('module-iframe-open');
         showStudentHome();
         try { loadTodayTasks(); } catch(e) {}
     }, 700);

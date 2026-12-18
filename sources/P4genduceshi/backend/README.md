@@ -1,89 +1,105 @@
 # P4 跟读测试 - 后端说明
 
-本目录包含两个后端版本，二选一即可。
+**默认路径（推荐）**：主站 `scripts/local_server.py` 已在 `/api/p4/transcribe` **本地**调用 DeepSeek ASR（读仓库 `config/ai.env`），口语与跟读都走主站，**不必再跑本目录进程**。
+
+本目录保留可选独立后端（单独 p4 机 / 排障），**同一时间只跑一个**。
 
 ## 版本对比
 
 | 文件 | 识别方式 | 服务器要求 | 特点 |
 |---|---|---|---|
-| `app.py` | 本地 Whisper small.en | 内存 ≥ 4G 较稳 | 完全免费，离线可用，首启慢 |
-| `app_tencent.py` | 腾讯云 ASR 录音文件识别 | 2 核 2G 足够 | 按量计费，识别快，无需下载模型 |
+| 主站 `/api/p4/transcribe` | DeepSeek（`scripts/deepseek_asr.py`） | 主站需 ffmpeg | **当前默认**；Key 即 `config/ai.env` |
+| `app_deepseek.py` | 同上逻辑的 FastAPI 包装 | 2 核 2G + ffmpeg | 可选独立部署 |
+| `app_tencent.py` | 腾讯云 ASR | 2 核 2G + ffmpeg | 旧版 |
+| `app.py` | 本地 Whisper | 内存 ≥ 4G | 离线备用 |
 
-## 腾讯云 ASR 版（推荐 2 核 2G 服务器）
+前端 / 主站代理约定不变：`POST /transcribe`，返回
 
-### 1. 开通服务
+```json
+{
+  "score": 85.2,
+  "matched": 120,
+  "total": 141,
+  "recognizedText": "...",
+  "elapsedSeconds": 12.3
+}
+```
 
-1. 登录 [腾讯云语音识别控制台](https://console.cloud.tencent.com/asr)
-2. 开通「录音文件识别」服务
-3. 进入 [API 密钥管理](https://console.cloud.tencent.com/cam/capi) 创建 SecretId 和 SecretKey
-4. （可选）关闭后付费，使用每月 10 小时免费额度
+可选 Form 字段：`text`（本课原文，用于 LCS）、`hotwords`（DeepSeek 版忽略，兼容前端）。
 
-### 2. 安装依赖
+---
+
+## DeepSeek ASR 版（推荐）
+
+### 1. 依赖
+
+- 系统：`ffmpeg` + `ffprobe`（须在 PATH，或把可执行文件放在本 `backend/` 目录）
+- Python：
 
 ```bash
-cd g:\P4跟读\P4genduceshi\backend
-python -m pip install -r requirements_tencent.txt
+cd sources/P4genduceshi/backend
+python -m pip install -r requirements_deepseek.txt
 ```
 
-### 3. 配置密钥
+### 2. 配置密钥
 
-**方式一：命令行临时设置（测试用）**
+与主站相同，优先读仓库根目录 `config/ai.env`：
 
-```powershell
-$env:TENCENT_SECRET_ID="你的 SecretId"
-$env:TENCENT_SECRET_KEY="你的 SecretKey"
-$env:TENCENT_REGION="ap-shanghai"
+```ini
+AI_API_KEY=你的DeepSeek_API_Key
+AI_BASE_URL=https://api.deepseek.com
 ```
 
-**方式二：PowerShell 永久配置（推荐）**
+也可在本目录复制 `.env.example` → `.env`，或用 systemd `Environment=`（见 `p4-backend-deepseek.service`）。
 
-```powershell
-[Environment]::SetEnvironmentVariable("TENCENT_SECRET_ID", "你的 SecretId", "User")
-[Environment]::SetEnvironmentVariable("TENCENT_SECRET_KEY", "你的 SecretKey", "User")
-[Environment]::SetEnvironmentVariable("TENCENT_REGION", "ap-shanghai", "User")
-```
-
-设置后需要重新打开终端。
-
-### 4. 启动后端
+### 3. 启动
 
 ```bash
-cd g:\P4跟读\P4genduceshi\backend
+cd sources/P4genduceshi/backend
+python -m uvicorn app_deepseek:app --host 0.0.0.0 --port 8000
+```
+
+健康检查：`GET http://127.0.0.1:8000/health`
+
+### 4. 切段说明
+
+DeepSeek 单次最长 **120 秒**。跟读课文约 4～6 分钟时，后端会：
+
+1. 转成 16 kHz 单声道 PCM WAV  
+2. 按约 110 秒一段、重叠 0.4 秒切开  
+3. 逐段调用 `/v1/tools/asr`  
+4. 拼接文本后做 LCS 打分  
+
+口语短录音通常一段即可。
+
+### 5. 从腾讯版切换（p4 机）
+
+1. 安装依赖与 ffmpeg/ffprobe  
+2. 配置 `AI_API_KEY`  
+3. 停掉旧进程：`systemctl stop p4-backend`（名称以实机为准）  
+4. 使用 `p4-backend-deepseek.service` 或把 `ExecStart` 改为 `uvicorn app_deepseek:app ...`  
+5. 主站 `/api/p4/*` 代理**不用改**（仍指向 `p4.oyenglish.com.cn`）
+
+---
+
+## 腾讯云 ASR 版（旧）
+
+见历史说明：开通腾讯录音文件识别，配置 `TENCENT_SECRET_ID` / `TENCENT_SECRET_KEY`，启动：
+
+```bash
 python -m uvicorn app_tencent:app --host 0.0.0.0 --port 8000
 ```
 
-### 5. 启动前端
-
-```bash
-cd g:\P4跟读\P4genduceshi
-python -m http.server 8080
-```
-
-浏览器打开：http://localhost:8080
-
-### 6. 费用说明
-
-- 每月免费 10 小时录音文件识别额度
-- 超出后约 1.75 元/小时（后付费）
-- 4 分钟音频一次约 0.12 元
+依赖：`requirements_tencent.txt`。
 
 ## 本地 Whisper 版
 
-适合配置较高的服务器或本机测试。
-
 ```bash
-cd g:\P4跟读\P4genduceshi\backend
 python -m uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
-首次启动会自动加载 `models/small.en.pb`（约 466MB），需要 4G 以上内存更稳。
+首次启动会加载 `models/small.en.pb`（约 466MB）。
 
 ## 前端 API 地址
 
-前端 `index.html` 中的 `API_BASE` 默认是：
-
-```javascript
-const API_BASE = 'http://localhost:8000';
-```
-
-部署到服务器时，改成你的后端地址即可。
+跟读测试页 `API_BASE` 经主站时常为同源 `/api/p4`；口语练习同样走主站代理。切换 ASR 供应商只换 p4 上游进程即可。

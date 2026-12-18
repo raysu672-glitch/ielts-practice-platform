@@ -8,17 +8,20 @@
 
 ### 1. 备份数据库
 
-部署前先把线上 SQLite 拉到本地，**不要**只依赖 `deploy.py` 的整站 tar 备份。
+部署前执行本地脚本，**不要**只依赖 `deploy.py` 的整站 tar 备份。
 
 ```powershell
-$stamp = Get-Date -Format "yyyyMMdd_HHmmss"
-$dir = "backups/aliyun_$stamp"
-New-Item -ItemType Directory -Force -Path $dir | Out-Null
-# 用已配置的 SSH 密钥/密码，将服务器 /var/www/ielts/data/*.db 下载到 $dir
-# 示例（密钥路径按本机实际修改）：
-# scp -i "你的.pem" root@服务器IP:/var/www/ielts/data/*.db $dir/
-Get-FileHash "$dir\*.db" -Algorithm SHA256 | Tee-Object -FilePath "$dir\SHA256SUMS"
+python scripts/backup_remote_db.py
+# 强制重拉主库（例如刚改过后端/库结构，或怀疑当日复用过期）：
+# python scripts/backup_remote_db.py --fresh-main
 ```
+
+策略（减少日常上线卡在 ~200MB SCP）：
+
+1. **判断要不要重拉主库**：默认若「今天」已有完整可用的 `ielts_local.db` 备份，且本次改动未触及后端/库相关路径，则复用当日主库，不重拉；小库（如写作 `ielts_data.db`）仍每次拉取。
+2. **真要拉主库时压缩**：服务器 SQLite 在线快照后 `gzip -1`，再下载解压；校验 SHA256 + `PRAGMA integrity_check`。
+
+环境变量与 `deploy.py` 相同：`IELTS_DEPLOY_HOST` / `IELTS_DEPLOY_KEY`（或 `IELTS_DEPLOY_PASSWORD`）等。
 
 ### 2. 本地跑测试
 
@@ -41,6 +44,8 @@ push 到 `main` 后，GitHub Actions 会自动运行 `scripts/deploy.py`。也�
 本地紧急热修仍可用 `python scripts/deploy.py`，但事后必须立刻补 commit 并 push 到 `main`，保证 GitHub 与线上一致。不要直接在服务器上改业务代码。
 
 默认部署**不会**覆盖线上 `data/*.db`、`config/ai.env`、`config/oss.env` 与音频文件。
+
+作文批改库默认在 `data/writing_ielts_data.db`（不再放在 `sources/.../ielts_data.db`），`deploy.py` 会在发布前后快照并对 `practice_records` 行数做防丢校验；行数变少会自动回滚快照并中止部署。
 
 ### 5. 检查 `/api/health`
 
@@ -102,6 +107,7 @@ gh secret set IELTS_DEPLOY_KEY < "d:\Download\雅思训练.pem"
 | 服务器文件 | `/var/www/ielts/config/ai.env` |
 | 变量 | `AI_API_KEY`、`AI_BASE_URL`、`AI_MODEL` |
 | 当前默认 | `https://api.deepseek.com` + `deepseek-v4-flash` |
+| 口语 Omni（可选） | 同文件增加 `SPEAKING_AI_API_KEY` / `SPEAKING_AI_BASE_URL` / `SPEAKING_AI_MODEL`（硅基流动 `Qwen/Qwen3-Omni-30B-A3B-Instruct`）；仅口语打分听原音，不替代 DeepSeek ASR |
 | 默认部署 | **不会**覆盖服务器上的 `config/ai.env` |
 | 首次/更换 Key | `python scripts/deploy.py --sync-ai-env` |
 

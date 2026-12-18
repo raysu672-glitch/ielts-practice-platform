@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import AudioSpeedControls from '../components/AudioSpeedControls'
 import PartWorkspace from '../components/PartWorkspace'
+import {
+  applyListeningSpeed,
+  loadListeningSpeed,
+  saveListeningSpeed,
+  type ListeningSpeed,
+} from '../lib/audioSpeed'
 import type { GradeItem } from '../lib/grade'
 import {
   formatClock,
@@ -44,12 +51,15 @@ export default function MockExam() {
   const [scores, setScores] = useState<MockPartScore[] | null>(null)
   const [submitHint, setSubmitHint] = useState('')
   const [reloadToken, setReloadToken] = useState(0)
+  const [audioSpeed, setAudioSpeed] = useState<ListeningSpeed>(() => loadListeningSpeed())
 
   const startedAtRef = useRef(0)
   const submittingRef = useRef(false)
   const answersRef = useRef(answers)
   const loadedRef = useRef(loaded)
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const audioSpeedRef = useRef(audioSpeed)
+  audioSpeedRef.current = audioSpeed
   const tickRef = useRef<number | null>(null)
   const deadlineRef = useRef(0)
   const playIndexRef = useRef(0)
@@ -189,11 +199,24 @@ export default function MockExam() {
     }
     ignoreAudioRef.current = false
     audio.src = url
+    applyListeningSpeed(audio, audioSpeedRef.current)
     const play = audio.play()
     if (play && typeof play.catch === 'function') {
       play.catch(() => {
         window.setTimeout(() => afterAudioEnded(index), 400)
       })
+    }
+  }
+
+  const onAudioSpeed = (speed: ListeningSpeed) => {
+    const next = saveListeningSpeed(speed)
+    setAudioSpeed(next)
+    const audio = audioRef.current
+    if (!audio) return
+    const wasPlaying = !audio.paused
+    applyListeningSpeed(audio, next)
+    if (wasPlaying && audio.paused) {
+      void audio.play().catch(() => {})
     }
   }
 
@@ -489,10 +512,12 @@ export default function MockExam() {
         <footer className="audio-dock mock-audio-dock">
           <div className="audio-dock-label">Audio</div>
           <div className="mock-audio-status">{listeningStatusText(phase)}</div>
+          <AudioSpeedControls value={audioSpeed} onChange={onAudioSpeed} />
           <audio
             ref={audioRef}
             preload="auto"
             onEnded={onAudioEnded}
+            onLoadedMetadata={() => applyListeningSpeed(audioRef.current, audioSpeedRef.current)}
             onError={() => {
               if (ignoreAudioRef.current || lockedRef.current) return
               afterAudioEnded(playIndexRef.current)

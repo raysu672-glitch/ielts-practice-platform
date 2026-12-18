@@ -346,12 +346,19 @@ function sentenceWasAttempted(sIdx) {
 }
 
 function collectSentenceDetails() {
+  // 未作答句子也写入 details（is_correct=false），否则中途退出/未检查的题进不了错题本
   return testSentences.map(function(s, sIdx) {
-    if (!sentenceWasAttempted(sIdx)) return null;
     var boxes = s.challenge1.boxes;
-    var allOk = true;
-    for (var b = 0; b < boxes.length; b++) {
-      if (!isBlankCorrect(userAnswers[sIdx].answers[b], boxes[b].answer)) allOk = false;
+    var answers = (userAnswers[sIdx] && userAnswers[sIdx].answers) || [];
+    var attempted = sentenceWasAttempted(sIdx);
+    var allOk = attempted;
+    if (attempted) {
+      for (var b = 0; b < boxes.length; b++) {
+        if (!isBlankCorrect(answers[b], boxes[b].answer)) {
+          allOk = false;
+          break;
+        }
+      }
     }
     return {
       item_key: String(s.num),
@@ -361,7 +368,7 @@ function collectSentenceDetails() {
       pattern: s.pattern,
       is_correct: allOk
     };
-  }).filter(Boolean);
+  });
 }
 
 function sendTestComplete(scorePercent, correctCount, totalCount, details) {

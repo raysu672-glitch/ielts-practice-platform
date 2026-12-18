@@ -27,6 +27,45 @@ export default function PaperHost({
     if (!el) return
     el.innerHTML = normalizePaperHtml(html)
 
+    // 听力地图/过程图：点击放大，方便看清标注文字
+    el.querySelectorAll<HTMLImageElement>(
+      'img.qt-img, img.ptImg, .qt-h img, .paper-section img',
+    ).forEach((img) => {
+      if (img.closest('.answer-checkbox')) return
+      img.classList.add('paper-zoomable')
+      img.setAttribute('title', '点击放大查看')
+      if (!img.alt) img.alt = '题目配图'
+    })
+
+    const openZoom = (src: string) => {
+      const existing = document.querySelector('.paper-img-lightbox')
+      existing?.remove()
+      const overlay = document.createElement('div')
+      overlay.className = 'paper-img-lightbox'
+      overlay.innerHTML = `<button type="button" class="paper-img-lightbox-close" aria-label="关闭">×</button><img src="${src.replace(/"/g, '&quot;')}" alt="题目配图放大" />`
+      const close = () => {
+        overlay.remove()
+        document.removeEventListener('keydown', onKey)
+      }
+      const onKey = (ev: KeyboardEvent) => {
+        if (ev.key === 'Escape') close()
+      }
+      overlay.addEventListener('click', (ev) => {
+        const t = ev.target as HTMLElement
+        if (t === overlay || t.classList.contains('paper-img-lightbox-close')) close()
+      })
+      document.addEventListener('keydown', onKey)
+      document.body.appendChild(overlay)
+    }
+
+    const onImgClick = (e: Event) => {
+      const t = e.target as HTMLElement
+      if (!(t instanceof HTMLImageElement) || !t.classList.contains('paper-zoomable')) return
+      e.preventDefault()
+      openZoom(t.currentSrc || t.src)
+    }
+    el.addEventListener('click', onImgClick)
+
     const applyMultiSelect = (label: HTMLLabelElement) => {
       const start = label.dataset.qStart
       const end = label.dataset.qEnd
@@ -77,6 +116,8 @@ export default function PaperHost({
     return () => {
       el.removeEventListener('input', handler)
       el.removeEventListener('change', handler)
+      el.removeEventListener('click', onImgClick)
+      document.querySelector('.paper-img-lightbox')?.remove()
       el.innerHTML = ''
     }
   }, [html, NORMALIZE_VERSION, readOnly])
@@ -131,10 +172,20 @@ export default function PaperHost({
       if (!item || painted.has(num)) return
       painted.add(num)
 
-      const host =
-        (inp.closest('.qt-a, .gap, .blank, label.opt-label, .opt-list') as HTMLElement | null) ||
-        inp.parentElement
-      if (!host) return
+      // 只挂到「只含一个题号」的紧包裹（单选/判断整题着色）；
+      // 多空共用 td、或多选题共用 opt-list 时挂在本题 input 后，避免 hint 挤成一团倒序。
+      const wrap = inp.closest(
+        '.gap, .blank, label.opt-label, .qt-a, .opt-list',
+      ) as HTMLElement | null
+      let host: HTMLElement = inp
+      if (wrap) {
+        const nums = new Set<string>()
+        wrap.querySelectorAll('input[data-question-num]').forEach((n) => {
+          const q = n.getAttribute('data-question-num')
+          if (q) nums.add(q)
+        })
+        if (nums.size === 1) host = wrap
+      }
 
       host.classList.add('asg-review-mark', `is-${item.status}`)
 
@@ -149,7 +200,7 @@ export default function PaperHost({
     })
   }, [reviewItems, html, answers])
 
-  return <div className="paper-html paper-host" ref={ref} />
+  return <div className="paper-html paper-host" ref={ref} data-highlight-scope="questions" />
 }
 
 function escapeHtml(s: string) {

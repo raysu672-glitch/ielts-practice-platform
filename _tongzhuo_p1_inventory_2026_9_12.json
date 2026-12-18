@@ -1,0 +1,534 @@
+{
+  "source": "同桌英语 queryMktTopicIssues.do + queryTopicIssuesProblem.do",
+  "season": "2026年9-12月",
+  "part": 1,
+  "topicCount": 34,
+  "totalQuestions": 219,
+  "topics": {
+    "Advertisement": {
+      "id": 722,
+      "newFlag": 238,
+      "under": "98",
+      "canonical": "Advertisements",
+      "questions": [
+        "Do you like advertisements?",
+        "What kind of advertising do you like?",
+        "Do you often see advertisements when you are on your phone or computer?",
+        "Is there an advertisement that made an impression on you when you were a child?",
+        "Do you see a lot of advertising on trains or other transport?",
+        "Have you ever bought something because of an advertisement?"
+      ],
+      "qCount": 6
+    },
+    "Cars": {
+      "id": 472,
+      "newFlag": 93,
+      "under": "98,102,103",
+      "canonical": "Cars",
+      "questions": [
+        "Did you enjoy traveling by car when you were a kid?",
+        "What types of cars do you like?",
+        "Do you prefer to be a driver or a passenger?",
+        "What do you usually do when there is a traffic jam?",
+        "Do you think car colours are important?"
+      ],
+      "qCount": 5
+    },
+    "Clothing": {
+      "id": 272,
+      "newFlag": 93,
+      "under": "98,102,103",
+      "canonical": "Clothing",
+      "questions": [
+        "What kind of clothes do you like to wear?",
+        "Do you prefer to wear comfortable and casual clothes or formal clothes?",
+        "Do you like wearing T-shirts?",
+        "Do you spend a lot of time choosing clothes?",
+        "Do you wear clothes of different styles on weekdays and weekends?",
+        "What colour clothing do you like?"
+      ],
+      "qCount": 6
+    },
+    "Feeling bored": {
+      "id": 723,
+      "newFlag": 93,
+      "under": "100",
+      "canonical": "Feeling bored",
+      "questions": [
+        "Do you often feel bored?",
+        "Did you ever find school boring when you were a child?",
+        "What sort of things do you find most boring now?",
+        "What do you do to stop yourself feeling bored?",
+        "When would you feel bored?",
+        "What do you do when you feel bored?",
+        "Do you think childhood is boring or adulthood is boring?"
+      ],
+      "qCount": 7
+    },
+    "Fruit and vegetables": {
+      "id": 1055,
+      "newFlag": 238,
+      "under": "98",
+      "canonical": "Fruit and vegetables",
+      "questions": [
+        "Do you like eating vegetables?",
+        "How often do you eat fruit and vegetables?",
+        "Did you like eating vegetables when you were a child?",
+        "Were there any kind of fruits and vegetables you disliked as a child?",
+        "Do people often grow vegetables by themselves?",
+        "Where do you usually buy fruit and vegetables?"
+      ],
+      "qCount": 6
+    },
+    "Headphone": {
+      "id": 400,
+      "newFlag": 93,
+      "under": "98,103",
+      "canonical": "Headphones",
+      "questions": [
+        "Do you use headphones?",
+        "How often do you wear headphones?",
+        "Do you think headphones are useful?",
+        "Are headphones popular in your country?",
+        "In what situations should people not wear headphones?"
+      ],
+      "qCount": 5
+    },
+    "Home/Accommodation": {
+      "id": 28,
+      "newFlag": 300,
+      "under": "99,102,103",
+      "canonical": "Home & Accommodation",
+      "questions": [
+        "Do you live in a house or an apartment?",
+        "Do you prefer living in a house or an apartment?",
+        "Do you live with anyone else? Why/Why not?",
+        "Do you like the place you currently live in? Why/Why not?",
+        "What is your favourite room in your house/apartment?",
+        "Would you like to change anything in your house/apartment?",
+        "Would you like to move to a different house/apartment in the future?",
+        "What do you think makes a place comfortable to live in?",
+        "Can you describe the place where you live?",
+        "How long have you lived there?",
+        "Who do you live with?",
+        "Do you plan to live there for a long time?",
+        "What is the difference between where you are living now and where you have lived in the past?",
+        "What do you usually do in your flat?",
+        "Which room does your family spend most of the time in?",
+        "Is the transport to your home very good?",
+        "What kinds of accommodation do you live in?",
+        "Please describe the room you live in?"
+      ],
+      "qCount": 18
+    },
+    "Hometown": {
+      "id": 29,
+      "newFlag": 300,
+      "under": "98,99,102,103",
+      "canonical": "Hometown",
+      "questions": [
+        "Where is your hometown?",
+        "What kind of place is it?",
+        "How long have you lived there?",
+        "What is one of the best things about living there?",
+        "Is there anything you dislike about it?",
+        "Do you know many people who live nearby?",
+        "Do you have any relatives who still live in your hometown? Why/Why not?",
+        "Do you often go back to visit your hometown? Why/Why not?",
+        "Can you describe your hometown a little bit?",
+        "Do you like it?",
+        "Did you like living there?",
+        "Do you think you will continue living there for a long time?"
+      ],
+      "qCount": 12
+    },
+    "Mirrors": {
+      "id": 435,
+      "newFlag": 93,
+      "under": "98,102,103",
+      "canonical": "Mirrors",
+      "questions": [
+        "Do you like looking at yourself in the mirror? How often?",
+        "Have you ever bought mirrors?",
+        "Do you usually take a mirror with you?",
+        "Would you use mirrors to decorate your room?"
+      ],
+      "qCount": 4
+    },
+    "Music": {
+      "id": 1013,
+      "newFlag": 93,
+      "under": "98",
+      "canonical": "Music",
+      "questions": [
+        "Do you like music?",
+        "What kinds of music do you listen to?",
+        "Do you prefer sad or happy music?",
+        "Does happy music make you feel more excited?",
+        "Have you taken any music classes?",
+        "Do you listen to music while doing other things?"
+      ],
+      "qCount": 6
+    },
+    "Name": {
+      "id": 352,
+      "newFlag": 238,
+      "under": "98,100,102,103",
+      "canonical": "Name",
+      "questions": [
+        "Is it easy for you to remember people's names?",
+        "How do you remember people's names?",
+        "How do you feel when people can't remember your name?",
+        "Do you often forget people's names?"
+      ],
+      "qCount": 4
+    },
+    "Opportunities": {
+      "id": 1071,
+      "newFlag": 238,
+      "under": "98",
+      "canonical": "Opportunities",
+      "questions": [
+        "Did you have any opportunities to take part in new activities as a child?",
+        "Should people try as many different things as they can?",
+        "Do you like taking on new opportunities?",
+        "Do you often get new opportunities?"
+      ],
+      "qCount": 4
+    },
+    "Outer space and stars": {
+      "id": 563,
+      "newFlag": 93,
+      "under": "98,102,103",
+      "canonical": "Outer space and stars",
+      "questions": [
+        "Have you ever learnt about outer space and stars?",
+        "Do you enjoy watching science-fiction films/movies set in space?",
+        "Do you want to know more about outer space?",
+        "Would you like to go into outer space in the future?"
+      ],
+      "qCount": 4
+    },
+    "Paper": {
+      "id": 1056,
+      "newFlag": 238,
+      "under": "98",
+      "canonical": "Paper",
+      "questions": [
+        "Have you made any crafts with paper?",
+        "What did you like to do with paper as a child?",
+        "Do you still write physical letters?",
+        "Do people still keep handwritten letters today?",
+        "Do you carry paper and pens with you when you go out?"
+      ],
+      "qCount": 5
+    },
+    "Parks": {
+      "id": 1016,
+      "newFlag": 93,
+      "under": "99",
+      "canonical": "Public gardens and parks",
+      "questions": [
+        "Did you like going to parks as a child?",
+        "Do you still like going to parks now?",
+        "Would you like to see more parks in your city?",
+        "Are there any parks you want to go to in the future?",
+        "Would you prefer to play in a personal garden or public garden?",
+        "How are the parks today different from those you visited as a kid?",
+        "What do you like to do when visiting a park?",
+        "Would you like to play in a public garden or park?"
+      ],
+      "qCount": 8
+    },
+    "Politeness": {
+      "id": 1046,
+      "newFlag": 238,
+      "under": "97",
+      "canonical": "Politeness",
+      "questions": [
+        "How did you learn to be polite as a child?",
+        "Do you think being polite is very important?",
+        "On what occasions should we be polite?",
+        "What did you do to show your politeness as a child?"
+      ],
+      "qCount": 4
+    },
+    "Rubbish and Recycling": {
+      "id": 1057,
+      "newFlag": 238,
+      "under": "98",
+      "canonical": "Rubbish and Recycling",
+      "questions": [
+        "Is waste sorting common in your country?",
+        "Did you recycle when you were a kid?",
+        "What do you do when you see rubbish on the street?",
+        "How do you recycle things like paper and plastic?"
+      ],
+      "qCount": 4
+    },
+    "Science": {
+      "id": 405,
+      "newFlag": 93,
+      "under": "98,102,103",
+      "canonical": "Science",
+      "questions": [
+        "Do you like science?",
+        "When did you start to learn about science?",
+        "Which science subject is interesting to you?",
+        "What kinds of interesting things have you done with science?",
+        "Do you like watching science TV programs?",
+        "Do Chinese people often visit science museums?"
+      ],
+      "qCount": 6
+    },
+    "Secondary school": {
+      "id": 1045,
+      "newFlag": 238,
+      "under": "100",
+      "canonical": "Secondary school",
+      "questions": [
+        "Do you remember your first day at secondary school?",
+        "Were there any subjects that you found difficult at secondary school?",
+        "What was your favourite subject at secondary school?",
+        "Is there anything you miss about your secondary school?"
+      ],
+      "qCount": 4
+    },
+    "Shoes": {
+      "id": 961,
+      "newFlag": 238,
+      "under": "98",
+      "canonical": "Shoes",
+      "questions": [
+        "Do you like buying shoes? How often?",
+        "Have you ever bought shoes online?",
+        "How much money do you usually spend on shoes?",
+        "Which do you prefer, fashionable shoes or comfortable shoes?"
+      ],
+      "qCount": 4
+    },
+    "Shopping": {
+      "id": 234,
+      "newFlag": 93,
+      "under": "100,102,103",
+      "canonical": "Shopping",
+      "questions": [
+        "Do you like shopping?",
+        "How often do you go shopping?",
+        "Do you prefer online shopping or in-store shopping?",
+        "Do you compare prices when you shop? Why?",
+        "Is it difficult for you to make choices when you shop?",
+        "Do you think expensive products are always better than cheaper ones?",
+        "Have you ever returned anything you bought online?"
+      ],
+      "qCount": 7
+    },
+    "Singing": {
+      "id": 731,
+      "newFlag": 93,
+      "under": "98",
+      "canonical": "Singing",
+      "questions": [
+        "Did you like singing when you were a child?",
+        "Do you like singing now?",
+        "Do you enjoy singing in the car?",
+        "Do you like listening to other people sing?",
+        "Did you learn to sing when you were at school?"
+      ],
+      "qCount": 5
+    },
+    "Social media": {
+      "id": 698,
+      "newFlag": 93,
+      "under": "98",
+      "canonical": "Social media",
+      "questions": [
+        "Have you ever posted anything on social media?",
+        "When did you start using social media?",
+        "Do you think you spend too much time on social media?",
+        "Do your friends use social media?",
+        "What do people often do on social media?"
+      ],
+      "qCount": 5
+    },
+    "Street Markets": {
+      "id": 1072,
+      "newFlag": 238,
+      "under": "99",
+      "canonical": "Street Markets",
+      "questions": [
+        "What do people usually buy at street markets?",
+        "Do you prefer shopping at a mall or at a street market?",
+        "When was the last time you went to a street market?",
+        "Are there many street markets in China?"
+      ],
+      "qCount": 4
+    },
+    "Teachers": {
+      "id": 816,
+      "newFlag": 93,
+      "under": "97",
+      "canonical": "Teachers",
+      "questions": [
+        "Do you have a favorite teacher?",
+        "Do you want to be a teacher in the future?",
+        "Do you have a teacher from your past that you still remember?",
+        "Are you still in touch with your primary school teachers?",
+        "In what way has your favourite teacher helped you?",
+        "Do you like your primary school teachers more than your high school teachers?"
+      ],
+      "qCount": 6
+    },
+    "Telling Jokes": {
+      "id": 1029,
+      "newFlag": 93,
+      "under": "98",
+      "canonical": "Jokes & Comedies",
+      "questions": [
+        "Are you good at telling jokes?",
+        "Do your friends like to tell jokes?",
+        "Do you like to watch comedies?",
+        "Have you ever watched a live show?",
+        "Are comedy shows popular in your country?"
+      ],
+      "qCount": 5
+    },
+    "The area you live in": {
+      "id": 47,
+      "newFlag": 300,
+      "under": "99,102,103",
+      "canonical": "The area you live in",
+      "questions": [
+        "Where are you living at the moment?",
+        "What kind of area is it?",
+        "How long have you lived there?",
+        "Do you know any of your neighbours?",
+        "What do you like about living there?",
+        "What changes have taken place in the area recently?",
+        "Would you like to change anything about your area? Why/Why not?",
+        "Would you like to continue living there in the future? Why/Why not?"
+      ],
+      "qCount": 8
+    },
+    "The city you live in": {
+      "id": 644,
+      "newFlag": 300,
+      "under": "99,102,103",
+      "canonical": "The city you live in",
+      "questions": [
+        "What city do you live in?",
+        "Do you like this city? Why?",
+        "How long have you lived in this city?",
+        "Are there big changes in this city?",
+        "Is this city your permanent residence?",
+        "Are there people of different ages living in this city?"
+      ],
+      "qCount": 6
+    },
+    "Tidiness": {
+      "id": 1014,
+      "newFlag": 93,
+      "under": "98",
+      "canonical": "Tidiness",
+      "questions": [
+        "Do you like to keep things tidy?",
+        "Did you use to keep your room tidy as a child?",
+        "Are you a tidy person now?",
+        "How do you keep your work or study space tidy?",
+        "Do you think that it is necessary to be tidy?",
+        "What do you think of those who don't care about tidiness?",
+        "What do you think of those who are overly concerned about tidiness?"
+      ],
+      "qCount": 7
+    },
+    "Tiredness": {
+      "id": 1047,
+      "newFlag": 238,
+      "under": "100",
+      "canonical": "Tiredness",
+      "questions": [
+        "Do you often feel tired?",
+        "When would you feel tired?",
+        "What do you do when you feel tired?",
+        "When you feel tired, do you still go out with your friends?"
+      ],
+      "qCount": 4
+    },
+    "Travelling": {
+      "id": 1002,
+      "newFlag": 238,
+      "under": "100",
+      "canonical": "Travelling",
+      "questions": [
+        "Do you prefer to sit by the window when travelling?",
+        "Did you have a long journey with your family as a child?",
+        "Do you often ride a bicycle?",
+        "What transport do you often use when travelling?"
+      ],
+      "qCount": 4
+    },
+    "Watch": {
+      "id": 487,
+      "newFlag": 93,
+      "under": "98,102,103",
+      "canonical": "Watch",
+      "questions": [
+        "Do you wear a watch?",
+        "Have you ever got a watch as a gift?",
+        "Why do some people wear expensive watches?",
+        "Do you think it is important to wear a watch? Why?"
+      ],
+      "qCount": 4
+    },
+    "Websites": {
+      "id": 466,
+      "newFlag": 93,
+      "under": "98,102,103",
+      "canonical": "Websites",
+      "questions": [
+        "What kinds of websites do you often visit?",
+        "What is your favourite website?",
+        "Are there any changes to the websites you often visit?",
+        "What kinds of websites are popular in your country?",
+        "Do you prefer getting information from websites or books?",
+        "Would you like to have your own website?"
+      ],
+      "qCount": 6
+    },
+    "Work/studies": {
+      "id": 27,
+      "newFlag": 300,
+      "under": "98,102,103",
+      "canonical": "Work or studies",
+      "questions": [
+        "Do you work or are you a student?",
+        "What subjects are you studying?",
+        "Why did you choose to study this subject?",
+        "What do you like about your course?",
+        "Are you enjoying your studies at the moment? Why/why not?",
+        "How much time do you spend on your studies each week?",
+        "Do you prefer to study in the mornings or in the afternoons?",
+        "What technology do you use when you study?",
+        "What changes would you like to see at your school?",
+        "Do you want to change your major? Why/why not?",
+        "Do you have any plans for your studies in the next five years?",
+        "What would you like to do after you finish your course?",
+        "Do you think you will miss being a student once you finish your studies? Why/why not?",
+        "What do you do?",
+        "Why did you choose to do this type of work?",
+        "Do you like your job? Why/Why not?",
+        "What do you find the most interesting about the work you do? Why?",
+        "Where do you work?",
+        "Is it a good place to work?",
+        "Would you like the place where you work to make any changes?",
+        "What technology do you use at work?",
+        "What requirements did you need to meet to get your current job?",
+        "Will you need to do any more study for your job?",
+        "Do you have any plans for your work in the next five years?",
+        "Do you want to change to another job? Why/why not?",
+        "Do you miss being a student? Why/why not?"
+      ],
+      "qCount": 26
+    }
+  }
+}

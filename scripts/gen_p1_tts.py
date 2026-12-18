@@ -122,9 +122,32 @@ def iter_questions(data: dict) -> list[dict]:
     return items
 
 
+def load_manifest_text_map() -> dict[str, Path]:
+    """Reuse clips already keyed by question text in the current manifest."""
+    mapping: dict[str, Path] = {}
+    if not MANIFEST_JS.is_file():
+        return mapping
+    raw = MANIFEST_JS.read_text(encoding="utf-8")
+    m = re.search(r"const P1_AUDIO_MANIFEST\s*=\s*(\{[\s\S]*\});?\s*$", raw)
+    if not m:
+        return mapping
+    try:
+        data = json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return mapping
+    for key, rel in data.items():
+        if not isinstance(key, str) or not key.startswith("q:"):
+            continue
+        nkey = key[2:]
+        path = ROOT / "sources" / "kouyulianxi" / str(rel).replace("\\", "/")
+        if path.is_file() and path.stat().st_size > 500:
+            mapping[nkey] = path
+    return mapping
+
+
 def build_text_to_path(old_data: dict | None) -> dict[str, Path]:
     """Map normalized question text -> existing mp3 path."""
-    mapping: dict[str, Path] = {}
+    mapping: dict[str, Path] = load_manifest_text_map()
     if not old_data:
         return mapping
     for cat in old_data.get("categories") or []:
@@ -133,9 +156,22 @@ def build_text_to_path(old_data: dict | None) -> dict[str, Path]:
             qtext = (q.get("q") or "").strip()
             if not qtext:
                 continue
+            nkey = norm_q(qtext)
+            if nkey in mapping:
+                continue
             path = AUDIO_DIR / cid / f"{q['id']}.mp3"
             if path.is_file() and path.stat().st_size > 500:
-                mapping[norm_q(qtext)] = path
+                mapping[nkey] = path
+    # Sidecar .txt next to mp3: authoritative text for that clip
+    for mp3 in AUDIO_DIR.rglob("*.mp3"):
+        if mp3.parent.name in ("p2", "p3") or "p2" in mp3.parts:
+            continue
+        side = mp3.with_suffix(".txt")
+        if not side.is_file() or mp3.stat().st_size <= 500:
+            continue
+        nkey = norm_q(side.read_text(encoding="utf-8"))
+        if nkey and nkey not in mapping:
+            mapping[nkey] = mp3
     return mapping
 
 
@@ -196,11 +232,24 @@ async def main() -> None:
     remapped = 0
     reused = 0
     need_gen: list[dict] = []
+    # Stage reusable clips by text first so remaps cannot overwrite a still-needed source
+    stage_dir = AUDIO_DIR / "_stage_by_text"
+    if stage_dir.exists():
+        shutil.rmtree(stage_dir)
+    stage_dir.mkdir(parents=True, exist_ok=True)
+    staged: dict[str, Path] = {}
+
+    for nkey, src in text_map.items():
+        if not (src.is_file() and src.stat().st_size > 500):
+            continue
+        staged_path = stage_dir / f"{nkey}.mp3"
+        shutil.copy2(src, staged_path)
+        staged[nkey] = staged_path
 
     for it in items:
         dest: Path = it["path"]
         nkey = norm_q(it["q"])
-        src = text_map.get(nkey)
+        src = staged.get(nkey)
 
         if args.force_all:
             need_gen.append(it)
@@ -222,6 +271,7 @@ async def main() -> None:
         # Existing file at dest is likely WRONG text after rebuild — regenerate
         need_gen.append(it)
 
+    print(f"Staged reusable texts: {len(staged)}")
     print(f"Remapped/copied: {remapped}")
     print(f"Already aligned: {reused}")
     print(f"Need generate: {len(need_gen)}")
@@ -258,6 +308,8 @@ async def main() -> None:
         + ";\n",
         encoding="utf-8",
     )
+    if stage_dir.exists():
+        shutil.rmtree(stage_dir, ignore_errors=True)
     print(f"Manifest keys: {len(manifest)} (id+text) -> {MANIFEST_JS}")
     print(f"Questions with audio: {sum(1 for it in items if it['key'] in manifest)}/{len(items)}")
     if missing:

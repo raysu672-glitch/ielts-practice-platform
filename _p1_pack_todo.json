@@ -1,0 +1,1682 @@
+[
+  {
+    "topicEn": "Name",
+    "topicZh": "名字",
+    "cat": "shishi",
+    "q": "Is it easy for you to remember people's names?",
+    "kits": [
+      "name_nickname_school",
+      "polite_thank_you"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Name",
+    "topicZh": "名字",
+    "cat": "shishi",
+    "q": "How do you remember people's names?",
+    "kits": [
+      "name_nickname_school",
+      "polite_thank_you"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Name",
+    "topicZh": "名字",
+    "cat": "shishi",
+    "q": "How do you feel when people can't remember your name?",
+    "kits": [
+      "name_nickname_school",
+      "polite_thank_you"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Name",
+    "topicZh": "名字",
+    "cat": "shishi",
+    "q": "Do you often forget people's names?",
+    "kits": [
+      "name_nickname_school",
+      "polite_thank_you"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Rubbish and Recycling",
+    "topicZh": "垃圾与回收",
+    "cat": "shishi",
+    "q": "Is waste sorting common in your country?",
+    "kits": [
+      "recycle_bins_floor",
+      "handwritten_notes_paper"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Rubbish and Recycling",
+    "topicZh": "垃圾与回收",
+    "cat": "shishi",
+    "q": "Did you recycle when you were a kid?",
+    "kits": [
+      "recycle_bins_floor",
+      "handwritten_notes_paper"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Paper",
+    "topicZh": "纸",
+    "cat": "shishi",
+    "q": "Have you made any crafts with paper?",
+    "kits": [
+      "handwritten_notes_paper",
+      "fruit_groceries"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Paper",
+    "topicZh": "纸",
+    "cat": "shishi",
+    "q": "Do you still write physical letters?",
+    "kits": [
+      "handwritten_notes_paper",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Paper",
+    "topicZh": "纸",
+    "cat": "shishi",
+    "q": "Do people still keep handwritten letters today?",
+    "kits": [
+      "handwritten_notes_paper",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Paper",
+    "topicZh": "纸",
+    "cat": "shishi",
+    "q": "Do you carry paper and pens with you when you go out?",
+    "kits": [
+      "handwritten_notes_paper",
+      "recycle_bins_floor"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Advertisements",
+    "topicZh": "广告",
+    "cat": "shishi",
+    "q": "Do you often see advertisements when you are on your phone or computer?",
+    "kits": [
+      "subway_screen_ads",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Advertisements",
+    "topicZh": "广告",
+    "cat": "shishi",
+    "q": "Is there an advertisement that made an impression on you when you were a child?",
+    "kits": [
+      "subway_screen_ads",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Advertisements",
+    "topicZh": "广告",
+    "cat": "shishi",
+    "q": "Do you see a lot of advertising on trains or other transport?",
+    "kits": [
+      "subway_screen_ads",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Advertisements",
+    "topicZh": "广告",
+    "cat": "shishi",
+    "q": "Have you ever bought something because of an advertisement?",
+    "kits": [
+      "phone_xiaohongshu_wechat",
+      "subway_screen_ads"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Tiredness",
+    "topicZh": "疲惫",
+    "cat": "shishi",
+    "q": "Do you often feel tired?",
+    "kits": [
+      "light_sports_walk",
+      "nearby_park_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Tiredness",
+    "topicZh": "疲惫",
+    "cat": "shishi",
+    "q": "When would you feel tired?",
+    "kits": [
+      "light_sports_walk",
+      "nearby_park_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Politeness",
+    "topicZh": "礼貌",
+    "cat": "shishi",
+    "q": "How did you learn to be polite as a child?",
+    "kits": [
+      "polite_thank_you",
+      "patient_teacher_help"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Politeness",
+    "topicZh": "礼貌",
+    "cat": "shishi",
+    "q": "What did you do to show your politeness as a child?",
+    "kits": [
+      "polite_thank_you",
+      "patient_teacher_help"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Secondary school",
+    "topicZh": "中学",
+    "cat": "shishi",
+    "q": "Do you remember your first day at secondary school?",
+    "kits": [
+      "yellow_bike_gift",
+      "study_library_classes"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Secondary school",
+    "topicZh": "中学",
+    "cat": "shishi",
+    "q": "Were there any subjects that you found difficult at secondary school?",
+    "kits": [
+      "study_library_classes",
+      "patient_teacher_help"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Secondary school",
+    "topicZh": "中学",
+    "cat": "shishi",
+    "q": "Is there anything you miss about your secondary school?",
+    "kits": [
+      "study_library_classes",
+      "patient_teacher_help"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Shoes",
+    "topicZh": "鞋子",
+    "cat": "shishi",
+    "q": "Have you ever bought shoes online?",
+    "kits": [
+      "campus_sneakers",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Fruit and vegetables",
+    "topicZh": "水果蔬菜",
+    "cat": "shishi",
+    "q": "Were there any kind of fruits and vegetables you disliked as a child?",
+    "kits": [
+      "fruit_groceries",
+      "canteen_and_takeaways"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Fruit and vegetables",
+    "topicZh": "水果蔬菜",
+    "cat": "shishi",
+    "q": "Do people often grow vegetables by themselves?",
+    "kits": [
+      "fruit_groceries",
+      "nearby_park_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Travelling",
+    "topicZh": "旅行",
+    "cat": "shishi",
+    "q": "Do you prefer to sit by the window when travelling?",
+    "kits": [
+      "subway_bus_commute",
+      "family_car_passenger"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Travelling",
+    "topicZh": "旅行",
+    "cat": "shishi",
+    "q": "Did you have a long journey with your family as a child?",
+    "kits": [
+      "family_car_passenger",
+      "hometown_local_food"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Travelling",
+    "topicZh": "旅行",
+    "cat": "shishi",
+    "q": "Do you often ride a bicycle?",
+    "kits": [
+      "yellow_bike_gift",
+      "light_sports_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Travelling",
+    "topicZh": "旅行",
+    "cat": "shishi",
+    "q": "What transport do you often use when travelling?",
+    "kits": [
+      "subway_bus_commute",
+      "family_car_passenger"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Clothing",
+    "topicZh": "衣服",
+    "cat": "shishi",
+    "q": "Do you spend a lot of time choosing clothes?",
+    "kits": [
+      "hallway_mirror_routine",
+      "campus_tee_coat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Clothing",
+    "topicZh": "衣服",
+    "cat": "shishi",
+    "q": "Do you wear clothes of different styles on weekdays and weekends?",
+    "kits": [
+      "campus_tee_coat",
+      "campus_sweatshirt"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Singing",
+    "topicZh": "唱歌",
+    "cat": "shishi",
+    "q": "Did you learn to sing when you were at school?",
+    "kits": [
+      "school_choir_songs",
+      "singing_ktv_songs"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Headphones",
+    "topicZh": "耳机",
+    "cat": "shishi",
+    "q": "Are headphones popular in your country?",
+    "kits": [
+      "wireless_earbuds_music",
+      "focus_wired_headphones"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Jokes & Comedies",
+    "topicZh": "笑话与喜剧",
+    "cat": "shishi",
+    "q": "Have you ever watched a live show?",
+    "kits": [
+      "comedy_hang_out",
+      "singing_ktv_songs"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Jokes & Comedies",
+    "topicZh": "笑话与喜剧",
+    "cat": "shishi",
+    "q": "Are comedy shows popular in your country?",
+    "kits": [
+      "comedy_hang_out",
+      "douyin_scroll_habit"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Mirrors",
+    "topicZh": "镜子",
+    "cat": "shishi",
+    "q": "Have you ever bought mirrors?",
+    "kits": [
+      "hallway_mirror_routine",
+      "dressing_mirror_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Mirrors",
+    "topicZh": "镜子",
+    "cat": "shishi",
+    "q": "Would you use mirrors to decorate your room?",
+    "kits": [
+      "hallway_mirror_routine",
+      "dressing_mirror_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Science",
+    "topicZh": "科学",
+    "cat": "shishi",
+    "q": "When did you start to learn about science?",
+    "kits": [
+      "daily_tech_science",
+      "school_science_lab"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Science",
+    "topicZh": "科学",
+    "cat": "shishi",
+    "q": "Which science subject is interesting to you?",
+    "kits": [
+      "daily_tech_science",
+      "school_science_lab"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Science",
+    "topicZh": "科学",
+    "cat": "shishi",
+    "q": "What kinds of interesting things have you done with science?",
+    "kits": [
+      "daily_tech_science",
+      "school_science_lab"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Science",
+    "topicZh": "科学",
+    "cat": "shishi",
+    "q": "Do Chinese people often visit science museums?",
+    "kits": [
+      "school_science_lab",
+      "space_docs_night"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Outer space and stars",
+    "topicZh": "外太空与星星",
+    "cat": "shishi",
+    "q": "Do you want to know more about outer space?",
+    "kits": [
+      "space_docs_night",
+      "school_science_lab"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Public gardens and parks",
+    "topicZh": "公园与公共花园",
+    "cat": "shishi",
+    "q": "Are there any parks you want to go to in the future?",
+    "kits": [
+      "nearby_park_walk",
+      "yellow_bike_gift"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Feeling bored",
+    "topicZh": "感到无聊",
+    "cat": "shishi",
+    "q": "Did you ever find school boring when you were a child?",
+    "kits": [
+      "yellow_bike_gift",
+      "nearby_park_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Feeling bored",
+    "topicZh": "感到无聊",
+    "cat": "shishi",
+    "q": "What sort of things do you find most boring now?",
+    "kits": [
+      "nearby_park_walk",
+      "douyin_scroll_habit"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Feeling bored",
+    "topicZh": "感到无聊",
+    "cat": "shishi",
+    "q": "What do you do to stop yourself feeling bored?",
+    "kits": [
+      "nearby_park_walk",
+      "douyin_scroll_habit"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Shopping",
+    "topicZh": "购物",
+    "cat": "shishi",
+    "q": "Do you compare prices when you shop? Why?",
+    "kits": [
+      "mall_street_market",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Shopping",
+    "topicZh": "购物",
+    "cat": "shishi",
+    "q": "Is it difficult for you to make choices when you shop?",
+    "kits": [
+      "mall_street_market",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Websites",
+    "topicZh": "网站",
+    "cat": "shishi",
+    "q": "What kinds of websites do you often visit?",
+    "kits": [
+      "study_websites_search",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Websites",
+    "topicZh": "网站",
+    "cat": "shishi",
+    "q": "Are there any changes to the websites you often visit?",
+    "kits": [
+      "study_websites_search",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Websites",
+    "topicZh": "网站",
+    "cat": "shishi",
+    "q": "What kinds of websites are popular in your country?",
+    "kits": [
+      "study_websites_search",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Tidiness",
+    "topicZh": "整洁",
+    "cat": "shishi",
+    "q": "Did you use to keep your room tidy as a child?",
+    "kits": [
+      "parents_tidy_home",
+      "tidy_desk_habit"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Tidiness",
+    "topicZh": "整洁",
+    "cat": "shishi",
+    "q": "Are you a tidy person now?",
+    "kits": [
+      "tidy_desk_habit",
+      "parents_tidy_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Tidiness",
+    "topicZh": "整洁",
+    "cat": "shishi",
+    "q": "How do you keep your work or study space tidy?",
+    "kits": [
+      "tidy_desk_habit",
+      "parents_tidy_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Music",
+    "topicZh": "音乐",
+    "cat": "shishi",
+    "q": "What kinds of music do you listen to?",
+    "kits": [
+      "wireless_earbuds_music",
+      "singing_ktv_songs"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Music",
+    "topicZh": "音乐",
+    "cat": "shishi",
+    "q": "Does happy music make you feel more excited?",
+    "kits": [
+      "wireless_earbuds_music",
+      "singing_ktv_songs"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Music",
+    "topicZh": "音乐",
+    "cat": "shishi",
+    "q": "Have you taken any music classes?",
+    "kits": [
+      "school_choir_songs",
+      "wireless_earbuds_music"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Music",
+    "topicZh": "音乐",
+    "cat": "shishi",
+    "q": "Do you listen to music while doing other things?",
+    "kits": [
+      "wireless_earbuds_music",
+      "singing_ktv_songs"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Social media",
+    "topicZh": "社交媒体",
+    "cat": "shishi",
+    "q": "Have you ever posted anything on social media?",
+    "kits": [
+      "phone_xiaohongshu_wechat",
+      "douyin_scroll_habit"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Social media",
+    "topicZh": "社交媒体",
+    "cat": "shishi",
+    "q": "When did you start using social media?",
+    "kits": [
+      "phone_xiaohongshu_wechat",
+      "douyin_scroll_habit"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Social media",
+    "topicZh": "社交媒体",
+    "cat": "shishi",
+    "q": "Do your friends use social media?",
+    "kits": [
+      "phone_xiaohongshu_wechat",
+      "douyin_scroll_habit"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Teachers",
+    "topicZh": "老师",
+    "cat": "shishi",
+    "q": "Do you want to be a teacher in the future?",
+    "kits": [
+      "patient_teacher_help",
+      "study_library_classes"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Teachers",
+    "topicZh": "老师",
+    "cat": "shishi",
+    "q": "Do you have a teacher from your past that you still remember?",
+    "kits": [
+      "patient_teacher_help",
+      "study_library_classes"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Teachers",
+    "topicZh": "老师",
+    "cat": "shishi",
+    "q": "Are you still in touch with your primary school teachers?",
+    "kits": [
+      "patient_teacher_help",
+      "polite_thank_you"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "The city you live in",
+    "topicZh": "你住的城市",
+    "cat": "shishi",
+    "q": "What city do you live in?",
+    "kits": [
+      "subway_bus_commute",
+      "nearby_park_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "The city you live in",
+    "topicZh": "你住的城市",
+    "cat": "shishi",
+    "q": "How long have you lived in this city?",
+    "kits": [
+      "subway_bus_commute",
+      "nearby_park_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "The city you live in",
+    "topicZh": "你住的城市",
+    "cat": "shishi",
+    "q": "Are there big changes in this city?",
+    "kits": [
+      "subway_bus_commute",
+      "subway_screen_ads"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "The city you live in",
+    "topicZh": "你住的城市",
+    "cat": "shishi",
+    "q": "Is this city your permanent residence?",
+    "kits": [
+      "subway_bus_commute",
+      "nearby_park_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "The city you live in",
+    "topicZh": "你住的城市",
+    "cat": "shishi",
+    "q": "Are there people of different ages living in this city?",
+    "kits": [
+      "subway_bus_commute",
+      "nearby_park_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Home & Accommodation",
+    "topicZh": "住宿",
+    "cat": "shishi",
+    "q": "Do you live in a house or an apartment?",
+    "kits": [
+      "dorm_apartment_life",
+      "parents_tidy_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Home & Accommodation",
+    "topicZh": "住宿",
+    "cat": "shishi",
+    "q": "Do you live with anyone else? Why/Why not?",
+    "kits": [
+      "dorm_apartment_life",
+      "parents_tidy_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Hometown",
+    "topicZh": "家乡",
+    "cat": "shishi",
+    "q": "What kind of place is it?",
+    "kits": [
+      "hometown_local_food",
+      "family_car_passenger"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "The area you live in",
+    "topicZh": "你住的区域",
+    "cat": "shishi",
+    "q": "Where are you living at the moment?",
+    "kits": [
+      "dorm_apartment_life",
+      "subway_bus_commute"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "The area you live in",
+    "topicZh": "你住的区域",
+    "cat": "shishi",
+    "q": "What kind of area is it?",
+    "kits": [
+      "dorm_apartment_life",
+      "subway_bus_commute"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Work or studies",
+    "topicZh": "工作/学习",
+    "cat": "shishi",
+    "q": "What subjects are you studying?",
+    "kits": [
+      "study_library_classes",
+      "business_major_path"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Paper",
+    "topicZh": "纸",
+    "cat": "xihao",
+    "q": "What did you like to do with paper as a child?",
+    "kits": [
+      "handwritten_notes_paper",
+      "fruit_groceries"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Advertisements",
+    "topicZh": "广告",
+    "cat": "xihao",
+    "q": "Do you like advertisements?",
+    "kits": [
+      "subway_screen_ads",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Advertisements",
+    "topicZh": "广告",
+    "cat": "xihao",
+    "q": "What kind of advertising do you like?",
+    "kits": [
+      "subway_screen_ads",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Secondary school",
+    "topicZh": "中学",
+    "cat": "xihao",
+    "q": "What was your favourite subject at secondary school?",
+    "kits": [
+      "study_library_classes",
+      "patient_teacher_help"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Shoes",
+    "topicZh": "鞋子",
+    "cat": "xihao",
+    "q": "Do you like buying shoes? How often?",
+    "kits": [
+      "campus_sneakers",
+      "style_shoes_weekend"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Fruit and vegetables",
+    "topicZh": "水果蔬菜",
+    "cat": "xihao",
+    "q": "Did you like eating vegetables when you were a child?",
+    "kits": [
+      "fruit_groceries",
+      "mall_street_market"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Clothing",
+    "topicZh": "衣服",
+    "cat": "xihao",
+    "q": "What colour clothing do you like?",
+    "kits": [
+      "campus_tee_coat",
+      "campus_sweatshirt"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Singing",
+    "topicZh": "唱歌",
+    "cat": "xihao",
+    "q": "Did you like singing when you were a child?",
+    "kits": [
+      "school_choir_songs",
+      "singing_ktv_songs"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Singing",
+    "topicZh": "唱歌",
+    "cat": "xihao",
+    "q": "Do you like singing now?",
+    "kits": [
+      "school_choir_songs",
+      "singing_ktv_songs"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Singing",
+    "topicZh": "唱歌",
+    "cat": "xihao",
+    "q": "Do you enjoy singing in the car?",
+    "kits": [
+      "singing_ktv_songs",
+      "family_car_passenger"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Singing",
+    "topicZh": "唱歌",
+    "cat": "xihao",
+    "q": "Do you like listening to other people sing?",
+    "kits": [
+      "school_choir_songs",
+      "singing_ktv_songs"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Jokes & Comedies",
+    "topicZh": "笑话与喜剧",
+    "cat": "xihao",
+    "q": "Do your friends like to tell jokes?",
+    "kits": [
+      "comedy_hang_out",
+      "douyin_scroll_habit"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Jokes & Comedies",
+    "topicZh": "笑话与喜剧",
+    "cat": "xihao",
+    "q": "Do you like to watch comedies?",
+    "kits": [
+      "comedy_hang_out",
+      "douyin_scroll_habit"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Mirrors",
+    "topicZh": "镜子",
+    "cat": "xihao",
+    "q": "Do you like looking at yourself in the mirror? How often?",
+    "kits": [
+      "hallway_mirror_routine",
+      "dressing_mirror_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Science",
+    "topicZh": "科学",
+    "cat": "xihao",
+    "q": "Do you like science?",
+    "kits": [
+      "daily_tech_science",
+      "school_science_lab"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Science",
+    "topicZh": "科学",
+    "cat": "xihao",
+    "q": "Do you like watching science TV programs?",
+    "kits": [
+      "space_docs_night",
+      "daily_tech_science"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Outer space and stars",
+    "topicZh": "外太空与星星",
+    "cat": "xihao",
+    "q": "Do you enjoy watching science-fiction films/movies set in space?",
+    "kits": [
+      "space_docs_night",
+      "douyin_scroll_habit"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Outer space and stars",
+    "topicZh": "外太空与星星",
+    "cat": "xihao",
+    "q": "Would you like to go into outer space in the future?",
+    "kits": [
+      "space_docs_night",
+      "school_science_lab"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Cars",
+    "topicZh": "汽车",
+    "cat": "xihao",
+    "q": "Did you enjoy traveling by car when you were a kid?",
+    "kits": [
+      "family_car_passenger",
+      "subway_bus_commute"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Cars",
+    "topicZh": "汽车",
+    "cat": "xihao",
+    "q": "What types of cars do you like?",
+    "kits": [
+      "family_car_passenger",
+      "subway_bus_commute"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Public gardens and parks",
+    "topicZh": "公园与公共花园",
+    "cat": "xihao",
+    "q": "Do you still like going to parks now?",
+    "kits": [
+      "nearby_park_walk",
+      "yellow_bike_gift"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Public gardens and parks",
+    "topicZh": "公园与公共花园",
+    "cat": "xihao",
+    "q": "Would you like to see more parks in your city?",
+    "kits": [
+      "nearby_park_walk",
+      "yellow_bike_gift"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Shopping",
+    "topicZh": "购物",
+    "cat": "xihao",
+    "q": "Do you like shopping?",
+    "kits": [
+      "mall_street_market",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Music",
+    "topicZh": "音乐",
+    "cat": "xihao",
+    "q": "Do you like music?",
+    "kits": [
+      "wireless_earbuds_music",
+      "singing_ktv_songs"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Teachers",
+    "topicZh": "老师",
+    "cat": "xihao",
+    "q": "Do you have a favorite teacher?",
+    "kits": [
+      "patient_teacher_help",
+      "study_library_classes"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Teachers",
+    "topicZh": "老师",
+    "cat": "xihao",
+    "q": "Do you like your primary school teachers more than your high school teachers?",
+    "kits": [
+      "patient_teacher_help",
+      "polite_thank_you"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "The city you live in",
+    "topicZh": "你住的城市",
+    "cat": "xihao",
+    "q": "Do you like this city? Why?",
+    "kits": [
+      "nearby_park_walk",
+      "subway_bus_commute"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Home & Accommodation",
+    "topicZh": "住宿",
+    "cat": "xihao",
+    "q": "Do you like the place you currently live in? Why/Why not?",
+    "kits": [
+      "dorm_apartment_life",
+      "parents_tidy_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Hometown",
+    "topicZh": "家乡",
+    "cat": "xihao",
+    "q": "Do you like it?",
+    "kits": [
+      "hometown_local_food",
+      "family_car_passenger"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Hometown",
+    "topicZh": "家乡",
+    "cat": "xihao",
+    "q": "Did you like living there?",
+    "kits": [
+      "hometown_local_food",
+      "family_car_passenger"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "The area you live in",
+    "topicZh": "你住的区域",
+    "cat": "xihao",
+    "q": "What do you like about living there?",
+    "kits": [
+      "nearby_park_walk",
+      "subway_bus_commute"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "The area you live in",
+    "topicZh": "你住的区域",
+    "cat": "xihao",
+    "q": "Would you like to change anything about your area? Why/Why not?",
+    "kits": [
+      "dorm_apartment_life",
+      "subway_bus_commute"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "The area you live in",
+    "topicZh": "你住的区域",
+    "cat": "xihao",
+    "q": "Would you like to continue living there in the future? Why/Why not?",
+    "kits": [
+      "dorm_apartment_life",
+      "subway_bus_commute"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Work or studies",
+    "topicZh": "工作/学习",
+    "cat": "xihao",
+    "q": "What do you like about your course?",
+    "kits": [
+      "study_library_classes",
+      "business_major_path"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Work or studies",
+    "topicZh": "工作/学习",
+    "cat": "xihao",
+    "q": "What changes would you like to see at your school?",
+    "kits": [
+      "study_library_classes",
+      "business_major_path"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Street Markets",
+    "topicZh": "街头市场",
+    "cat": "xingwei",
+    "q": "What do people usually buy at street markets?",
+    "kits": [
+      "mall_street_market",
+      "hometown_local_food"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Rubbish and Recycling",
+    "topicZh": "垃圾与回收",
+    "cat": "xingwei",
+    "q": "What do you do when you see rubbish on the street?",
+    "kits": [
+      "recycle_bins_floor",
+      "nearby_park_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Tiredness",
+    "topicZh": "疲惫",
+    "cat": "xingwei",
+    "q": "What do you do when you feel tired?",
+    "kits": [
+      "light_sports_walk",
+      "wireless_earbuds_music"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Tiredness",
+    "topicZh": "疲惫",
+    "cat": "xingwei",
+    "q": "When you feel tired, do you still go out with your friends?",
+    "kits": [
+      "comedy_hang_out",
+      "nearby_park_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Shoes",
+    "topicZh": "鞋子",
+    "cat": "xingwei",
+    "q": "How much money do you usually spend on shoes?",
+    "kits": [
+      "campus_sneakers",
+      "style_shoes_weekend"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Fruit and vegetables",
+    "topicZh": "水果蔬菜",
+    "cat": "xingwei",
+    "q": "How often do you eat fruit and vegetables?",
+    "kits": [
+      "fruit_groceries",
+      "mall_street_market"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Fruit and vegetables",
+    "topicZh": "水果蔬菜",
+    "cat": "xingwei",
+    "q": "Where do you usually buy fruit and vegetables?",
+    "kits": [
+      "fruit_groceries",
+      "mall_street_market"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Headphones",
+    "topicZh": "耳机",
+    "cat": "xingwei",
+    "q": "How often do you wear headphones?",
+    "kits": [
+      "wireless_earbuds_music",
+      "focus_wired_headphones"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Mirrors",
+    "topicZh": "镜子",
+    "cat": "xingwei",
+    "q": "Do you usually take a mirror with you?",
+    "kits": [
+      "hallway_mirror_routine",
+      "dressing_mirror_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Cars",
+    "topicZh": "汽车",
+    "cat": "xingwei",
+    "q": "What do you usually do when there is a traffic jam?",
+    "kits": [
+      "subway_bus_commute",
+      "family_car_passenger"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Shopping",
+    "topicZh": "购物",
+    "cat": "xingwei",
+    "q": "How often do you go shopping?",
+    "kits": [
+      "mall_street_market",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Home & Accommodation",
+    "topicZh": "住宿",
+    "cat": "xingwei",
+    "q": "What do you usually do in your flat?",
+    "kits": [
+      "dorm_apartment_life",
+      "parents_tidy_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Politeness",
+    "topicZh": "礼貌",
+    "cat": "guandian",
+    "q": "Do you think being polite is very important?",
+    "kits": [
+      "polite_thank_you",
+      "patient_teacher_help"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Headphones",
+    "topicZh": "耳机",
+    "cat": "guandian",
+    "q": "Do you think headphones are useful?",
+    "kits": [
+      "wireless_earbuds_music",
+      "focus_wired_headphones"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Cars",
+    "topicZh": "汽车",
+    "cat": "guandian",
+    "q": "Do you think car colours are important?",
+    "kits": [
+      "family_car_passenger",
+      "subway_bus_commute"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Feeling bored",
+    "topicZh": "感到无聊",
+    "cat": "guandian",
+    "q": "Do you think childhood is boring or adulthood is boring?",
+    "kits": [
+      "yellow_bike_gift",
+      "nearby_park_walk"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Shopping",
+    "topicZh": "购物",
+    "cat": "guandian",
+    "q": "Do you think expensive products are always better than cheaper ones?",
+    "kits": [
+      "mall_street_market",
+      "phone_xiaohongshu_wechat"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Tidiness",
+    "topicZh": "整洁",
+    "cat": "guandian",
+    "q": "What do you think of those who don't care about tidiness?",
+    "kits": [
+      "tidy_desk_habit",
+      "parents_tidy_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Home & Accommodation",
+    "topicZh": "住宿",
+    "cat": "guandian",
+    "q": "What do you think makes a place comfortable to live in?",
+    "kits": [
+      "dorm_apartment_life",
+      "parents_tidy_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Hometown",
+    "topicZh": "家乡",
+    "cat": "guandian",
+    "q": "Do you think you will continue living there for a long time?",
+    "kits": [
+      "hometown_local_food",
+      "family_car_passenger"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Work or studies",
+    "topicZh": "工作/学习",
+    "cat": "guandian",
+    "q": "Do you think you will miss being a student once you finish your studies? Why/why not?",
+    "kits": [
+      "study_library_classes",
+      "business_major_path"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Street Markets",
+    "topicZh": "街头市场",
+    "cat": "duibi",
+    "q": "Do you prefer shopping at a mall or at a street market?",
+    "kits": [
+      "mall_street_market",
+      "hometown_local_food"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Shoes",
+    "topicZh": "鞋子",
+    "cat": "duibi",
+    "q": "Which do you prefer, fashionable shoes or comfortable shoes?",
+    "kits": [
+      "campus_sneakers",
+      "style_shoes_weekend"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Clothing",
+    "topicZh": "衣服",
+    "cat": "duibi",
+    "q": "Do you prefer to wear comfortable and casual clothes or formal clothes?",
+    "kits": [
+      "campus_tee_coat",
+      "campus_sweatshirt"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Public gardens and parks",
+    "topicZh": "公园与公共花园",
+    "cat": "duibi",
+    "q": "Would you prefer to play in a personal garden or public garden?",
+    "kits": [
+      "nearby_park_walk",
+      "parents_tidy_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Public gardens and parks",
+    "topicZh": "公园与公共花园",
+    "cat": "duibi",
+    "q": "How are the parks today different from those you visited as a kid?",
+    "kits": [
+      "nearby_park_walk",
+      "yellow_bike_gift"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Shopping",
+    "topicZh": "购物",
+    "cat": "duibi",
+    "q": "Do you prefer online shopping or in-store shopping?",
+    "kits": [
+      "phone_xiaohongshu_wechat",
+      "mall_street_market"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Websites",
+    "topicZh": "网站",
+    "cat": "duibi",
+    "q": "Do you prefer getting information from websites or books?",
+    "kits": [
+      "study_websites_search",
+      "handwritten_notes_paper"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Music",
+    "topicZh": "音乐",
+    "cat": "duibi",
+    "q": "Do you prefer sad or happy music?",
+    "kits": [
+      "wireless_earbuds_music",
+      "singing_ktv_songs"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Home & Accommodation",
+    "topicZh": "住宿",
+    "cat": "duibi",
+    "q": "Do you prefer living in a house or an apartment?",
+    "kits": [
+      "dorm_apartment_life",
+      "parents_tidy_home"
+    ],
+    "needPack": true,
+    "needKits": false
+  },
+  {
+    "topicEn": "Work or studies",
+    "topicZh": "工作/学习",
+    "cat": "duibi",
+    "q": "Do you prefer to study in the mornings or in the afternoons?",
+    "kits": [
+      "study_library_classes",
+      "business_major_path"
+    ],
+    "needPack": true,
+    "needKits": false
+  }
+]

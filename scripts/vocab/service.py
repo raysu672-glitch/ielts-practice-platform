@@ -5,7 +5,7 @@ local_server.py — 背单词本地服务（纯 Python stdlib, 无第三方依�
 技术栈复用 ielts-practice-platform: ThreadingHTTPServer + SQLite + 静态前端
 
 API:
-  GET  /api/next            下一张卡（优先: 到期复习 > 新词; 无到期无新词 → wait/done）
+  GET  /api/next            下一张卡（优先: 今日学习步 > 旧词复习 > 新词; 无到期无新词 → wait/done）
   POST /api/review          评分 {word_id, rating(1..4)} 并返回下一张卡
   POST /api/extra_dose      赶进度「再学一组」：今天的新词上限再加一个档位（只加今天，不改档位）
   GET  /api/stats           学习统计
@@ -15,6 +15,7 @@ API:
   - 新卡懒建: 首次评分才写 cards 表, 无行=未学
   - 新词顺序 = words.id = 词频降序
   - 每日新词上限: meta['new_per_day'], 普通班默认 40（方案 C1）；零基础从 10 爬坡；可用 POST /api/config 改档（每 10 一档）
+  - 旧词复习日额度 = 新词档位 × REVIEW_TO_NEW_RATIO（当前 1，即复习词数不超过新词档）
   - 目标保持率: meta['desired_retention'] 0.9/0.85（方案 C2）
   - 学习步(60s/600s)的卡到期前不挡新词; 全部处理完才 wait
 """
@@ -116,7 +117,7 @@ def get_meta(conn, key, default):
 
 
 # ---- 剂量 / 零基础（模块 4 + 8 结构层）----
-GEAR_MIN, GEAR_MAX, GEAR_STEP = 10, 80, 10
+GEAR_MIN, GEAR_MAX, GEAR_STEP = 10, 100, 10
 # 方案 C1：默认从 60 下调到 40（质量档）。60+ 仍可选，界面标「赶进度」。
 # 已手选/已写入 meta 的档位不改；只影响缺省与新编组。
 DEFAULT_NORMAL = 40          # 普通班默认新词/天（推荐质量档）
@@ -169,6 +170,11 @@ NEW_RESERVE_AFTER = 12
 # 会话提前收尾而不是原地空转。正常新词当天最多 3~4 次，5 已是宽裕的余量。
 MAX_REVIEWS_PER_WORD_PER_DAY = 5
 
+# 旧词复习日额度 = 新词档位 × 本系数（先定 1：复习词数不超过新词档位）。
+# 只限制「今天之前已建卡」的复习；今日新词的学习步不占此额度。
+# 超额到期不删、不改 due，推到明日再投（避免 Anki 式永久藏卡，但当天压力封顶）。
+REVIEW_TO_NEW_RATIO = 1
+
 SHELTER_THRESHOLD = 6   # 钉子户阈值：跨天累计 lapses >= 6 进收容所（模块 7）
 TEACHER_NOTE_MAX = 80   # 教师批注长度上限（T09）：学生卡片背面的一条提示，不是作文本
 # 赶进度（学生主动「再学一组」）：学完当天额度后，还允许再要一个档位的词。
@@ -197,7 +203,7 @@ RECOVER_MIN_DAYS = 3    # 连续几天把额度用满 → 往回加一档
 RECOVER_RATIO = 0.9
 
 
-def _due_queue(conn, deadline: str) -> int:
+def _due_queue(conn, deadline: str, only_old: bool = False) -> int:
     """deadline 前到期的「可清理」卡数 —— 必须与 next_card 的投卡口径一致。
 
     排除两类：
@@ -206,17 +212,58 @@ def _due_queue(conn, deadline: str) -> int:
          gate_block_new 永久为 1（新词永久停投），界面上「还有 N 张」也永远清不掉。
       2) 今天已经评够 MAX_REVIEWS_PER_WORD_PER_DAY 次的卡（缺陷 B3）：
          当日不再投它，否则卡壳学生会把整个会话耗在同一张卡上。
+    only_old=True 时只计「今日之前已建卡」的旧词（占用复习日额度的那部分）。
     """
+    today = beijing_day_start_iso()
+    old_sql = ' AND c.created_at < ? ' if only_old else ''
+    params = [deadline, SHELTER_THRESHOLD]
+    if only_old:
+        params.append(today)
+    params.extend([today, MAX_REVIEWS_PER_WORD_PER_DAY])
     return conn.execute(
-        'SELECT COUNT(*) c FROM cards c WHERE c.due <= ? AND c.lapses < ? '
+        'SELECT COUNT(*) c FROM cards c JOIN words w ON w.id = c.word_id '
+        'WHERE c.due <= ? AND c.lapses < ? AND ifnull(w.screened,0) != 1 '
+        + old_sql +
         'AND (SELECT COUNT(*) FROM reviews r WHERE r.word_id = c.word_id AND r.ts >= ?) < ?',
-        (deadline, SHELTER_THRESHOLD, beijing_day_start_iso(),
-         MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()['c']
+        tuple(params)).fetchone()['c']
 
 
 def _capped_word_ids_sql() -> str:
     """当日评分次数未超上限的过滤子句（参数：学习日起点、上限）。"""
     return ('(SELECT COUNT(*) FROM reviews r WHERE r.word_id = c.word_id AND r.ts >= ?) < ?')
+
+
+def _eff_new_cap(conn) -> int:
+    """今日有效新词档（含疲劳/空转临时限流，不含「再学一组」加成）。"""
+    cap = _gear(conn)
+    thr = _throttle_cap(conn)
+    return cap if thr < 0 else min(cap, thr)
+
+
+def _review_limit(conn) -> int:
+    """旧词复习日额度：不超过新词档位（REVIEW_TO_NEW_RATIO，当前为 1）。"""
+    return max(0, int(_eff_new_cap(conn) * REVIEW_TO_NEW_RATIO))
+
+
+def _review_words_today(conn) -> int:
+    """今日已复习的旧词数（去重）。不含今日新词学习步、不含探针。"""
+    today = beijing_day_start_iso()
+    return conn.execute(
+        'SELECT COUNT(DISTINCT r.word_id) c FROM reviews r '
+        'JOIN cards c ON c.word_id = r.word_id '
+        'WHERE r.ts >= ? AND c.created_at < ? '
+        "AND (r.kind IS NULL OR r.kind != 'probe')",
+        (today, today)).fetchone()['c']
+
+
+def _review_budget_left(conn, c=None) -> int:
+    lim = (c or {}).get('review_limit')
+    if lim is None:
+        lim = _review_limit(conn)
+    done = (c or {}).get('review_today')
+    if done is None:
+        done = _review_words_today(conn)
+    return max(0, int(lim) - int(done))
 
 
 def _shelter_count(conn) -> int:
@@ -324,13 +371,20 @@ def _extra_left(conn) -> int:
 
 def new_pool_left(conn, track: str = 'normal') -> int:
     """还能投出去的新词数。不能只看 learned < total —— 快筛自报"认识"的词
-    不建卡、也不该被算成可学，否则学生点了「再学一组」只会拿到一张空完成页。"""
+    不建卡、也不该被算成可学，否则学生点了「再学一组」只会拿到一张空完成页。
+
+    快筛冻结(screen_freeze=1)时，未筛词(screened=0)也不算可学，避免边筛边投。
+    """
     now = now_iso()
     book_sql = ' AND (w.book = 1 OR w.book IS NULL) ' if track == 'beginner' else ''
+    if _screen_freeze_on(conn):
+        screen_sql = 'AND (w.screened IN (2, 3) OR (w.screened = 1 AND w.screen_due <= ?))'
+    else:
+        screen_sql = 'AND (w.screened != 1 OR w.screen_due <= ?)'
     return conn.execute(
         'SELECT COUNT(*) c FROM words w LEFT JOIN cards c ON c.word_id = w.id '
-        'WHERE c.word_id IS NULL AND w.is_head = 1 ' + book_sql +
-        'AND (w.screened != 1 OR w.screen_due <= ?)', (now,)).fetchone()['c']
+        'WHERE c.word_id IS NULL AND w.is_head = 1 ' + book_sql + ' '
+        + screen_sql, (now,)).fetchone()['c']
 
 
 def grant_extra_dose(conn) -> dict:
@@ -730,11 +784,14 @@ def apply_dose_rollover(conn) -> None:
     block = '1' if due_start > 0 and ratio < thresh else '0'
     _meta_set(conn, 'gate_block_new', block)
     now = now_iso()
-    due_now = _due_queue(conn, now)
-    # 欠账增长感知（缺陷 B5 延伸）：完成率会被"当天新增的到期"盖住 ——
-    # 当天晚些才到期的卡也算进 due_done，于是清不完也显示"完成"（同缺陷②的机制）。
-    # 直接比较两天的到期基数，看学生到底有没有在往前走。
-    grew = due_start > 0 and due_now > due_start
+    due_raw = _due_queue(conn, now, only_old=True)
+    # 门控分母用「当日承认该清的旧词复习」= min(真实到期, 复习日额度)，
+    # 否则复习封顶后分母永远大于可清量，gate 会永久停投新词。
+    review_lim = _review_limit(conn)
+    due_admit = min(due_raw, review_lim) if review_lim > 0 else 0
+    # 欠账增长感知（缺陷 B5 延伸）：用未封顶的旧词到期总量比，看债有没有在涨。
+    prev_raw = as_int(get_meta(conn, 'due_raw_at_start', '0'), 0)
+    grew = prev_raw > 0 and due_raw > prev_raw
     gd = as_int(get_meta(conn, 'backlog_grew_days', '0'), 0)
     _meta_set(conn, 'backlog_grew_days', (gd + 1) if grew else 0)
     # 疲劳只设"今日临时上限"，不再介入爬坡（⑦）：两者一旦耦合，
@@ -747,7 +804,8 @@ def apply_dose_rollover(conn) -> None:
     # 卡死检测（缺陷 B6）：连续"有额度却学不上新词"→ 自动降档 / 出手选建议
     _eval_squeeze(conn, prev_gated=prev_gated)
     maybe_rampup(conn)
-    _meta_set(conn, 'due_at_start', due_now)
+    _meta_set(conn, 'due_raw_at_start', due_raw)
+    _meta_set(conn, 'due_at_start', due_admit)
     _meta_set(conn, 'due_done', 0)
     _meta_set(conn, 'dose_day', today)
     conn.commit()
@@ -787,6 +845,9 @@ def counts(conn) -> dict:
     # 限流/门控时不给加成 —— 那些状态正是"今天别加量"的信号。
     extra = _extra_sets(conn)
     new_limit = 0 if gated else eff_cap + extra * cap
+    review_limit = max(0, int(eff_cap * REVIEW_TO_NEW_RATIO))
+    review_today = _review_words_today(conn)
+    review_left = max(0, review_limit - review_today)
     track = get_meta(conn, 'track', 'normal')
     # 里程碑"恰好跨过"用的昨日基数：跨日时把当前已学词数滚存为 popup_prev_words。
     # 语义 = 今日起始已学基数，done 结算天然触发（counts 每次取卡都被调）。
@@ -797,14 +858,23 @@ def counts(conn) -> dict:
         _meta_set(conn, 'popup_prev_words', learned_now)
         _meta_set(conn, snap_key, today_str)
         conn.commit()
+    due_all = _due_queue(conn, now)
+    due_old = _due_queue(conn, now, only_old=True)
+    due_learn = max(0, due_all - due_old)  # 今日新词学习步到期
+    due_admit = min(due_old, review_left)
     c = {
         'total': conn.execute('SELECT COUNT(*) c FROM words').fetchone()['c'],
         'learned': conn.execute('SELECT COUNT(*) c FROM cards').fetchone()['c'],
-        'due_now': _due_queue(conn, now),
+        # due_now：今日还会投给你的到期量（旧词受复习额度限制 + 今日新词学习步）
+        'due_now': due_admit + due_learn,
+        'due_old': due_old,
+        'due_deferred': max(0, due_old - review_left),
         'new_today': conn.execute(
             'SELECT COUNT(*) c FROM cards WHERE created_at >= ?', (today,)).fetchone()['c'],
         'reviews_today': conn.execute(
             'SELECT COUNT(*) c FROM reviews WHERE ts >= ?', (today,)).fetchone()['c'],
+        'review_today': review_today,
+        'review_limit': review_limit,
         'new_limit': new_limit,
     }
     # 明日到期预告：明日 0 点（北京时间）之前到期的可清理卡数（含今日剩余）
@@ -891,6 +961,22 @@ def counts(conn) -> dict:
     return c
 
 
+def _pick_due_card(conn, now: str, created_op: str, created_bound: str):
+    """取一张到期卡。created_op 为 '>='（今日学习步）或 '<'（旧词复习）。
+
+    快筛标成「会」(screened=1) 的词已休眠，即使误留下 cards 也不再投复习。
+    """
+    return conn.execute(
+        'SELECT c.word_id, c.card, c.reps, c.lapses, w.word, w.variants, w.gloss, w.teacher_note, w.p, w.is_head, w.syll, w.book '
+        'FROM cards c JOIN words w ON w.id = c.word_id '
+        'WHERE c.due <= ? AND c.lapses < ? AND ifnull(w.screened,0) != 1 '
+        'AND c.created_at ' + created_op + ' ? AND ' +
+        _capped_word_ids_sql() +
+        ' ORDER BY c.due ASC LIMIT 1',
+        (now, SHELTER_THRESHOLD, created_bound, beijing_day_start_iso(),
+         MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
+
+
 def next_card(conn, force=False) -> dict:
     """
     取下一张卡。返回 {mode, card?, wait_seconds?, counts}
@@ -898,19 +984,20 @@ def next_card(conn, force=False) -> dict:
     force=True 时忽略等待时间, 直接给最早到期的卡。
     """
     now = now_iso()
+    today = beijing_day_start_iso()
     c = counts(conn)
-
-    # 1) 到期复习卡: 最过期者优先（排除钉子户 lapses>=6，它们去收容所，不每日反复刺痛）
-    #    B3：同时排除今天已经评够次数的卡，否则卡壳学生会把整个会话耗在同一张卡上。
     reserve_new = _new_reserve_due(conn, c)
-    if c['due_now'] > 0 and not reserve_new:
-        r = conn.execute(
-            'SELECT c.word_id, c.card, c.reps, c.lapses, w.word, w.variants, w.gloss, w.teacher_note, w.p, w.is_head, w.syll, w.book '
-            'FROM cards c JOIN words w ON w.id = c.word_id '
-            'WHERE c.due <= ? AND c.lapses < ? AND ' + _capped_word_ids_sql() +
-            ' ORDER BY c.due ASC LIMIT 1',
-            (now, SHELTER_THRESHOLD, beijing_day_start_iso(),
-             MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
+    review_left = _review_budget_left(conn, c)
+
+    # 1a) 今日新词的学习步到期：不占旧词复习额度，始终优先清掉
+    if not reserve_new:
+        r = _pick_due_card(conn, now, '>=', today)
+        if r is not None:
+            return _payload(conn, 'review', r, c)
+
+    # 1b) 旧词到期复习：受「复习 ≤ 新词档位」日额度限制
+    if review_left > 0 and not reserve_new:
+        r = _pick_due_card(conn, now, '<', today)
         if r is not None:
             return _payload(conn, 'review', r, c)
 
@@ -930,11 +1017,16 @@ def next_card(conn, force=False) -> dict:
         # 互锁条件：命中任一已学规则，且非不规则词（irr 不参与规则互锁）
         ph_or = ' OR '.join(['w.phonics LIKE ?'] * len(prio)) or '0'
         ph_pats = ['%"' + rid + '"%' for rid in prio]
+        # 快筛冻结时：未筛(0)不投；只投不认识(3)/模糊(2)，认识冒头走 probes
+        if _screen_freeze_on(conn):
+            screen_sql = 'AND (w.screened IN (2, 3) OR w.id IN (' + marks + ')) '
+        else:
+            screen_sql = 'AND (w.screened != 1 OR w.id IN (' + marks + ')) '
         r = conn.execute(
             'SELECT w.id word_id, w.word, w.variants, w.gloss, w.teacher_note, w.p, w.is_head, w.syll, w.book FROM words w '
             'LEFT JOIN cards c ON c.word_id = w.id '
             'WHERE c.word_id IS NULL AND w.is_head = 1 ' + book_sql +
-            'AND (w.screened != 1 OR w.id IN (' + marks + ')) '
+            screen_sql +
             'ORDER BY CASE '
             '  WHEN w.id IN (' + marks + ') THEN 0 '
             '  WHEN (' + ph_or + ') AND (w.irr IS NULL OR w.irr = "" OR w.irr = "0") THEN 1 '
@@ -957,42 +1049,60 @@ def next_card(conn, force=False) -> dict:
             p['card']['rehab'] = True
             return p
 
-    # 4) 无到期无新词: 看最早将来到期（同样排除钉子户与今日已评够的卡，
-    #    否则它们会绕过收容所/上限被投出）
-    r = conn.execute(
-        'SELECT c.word_id, c.due, c.card FROM cards c WHERE c.lapses < ? AND ' +
-        _capped_word_ids_sql() + ' ORDER BY c.due ASC LIMIT 1',
-        (SHELTER_THRESHOLD, beijing_day_start_iso(), MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
+    # 4) 无到期无新词: 看最早将来到期。
+    #    旧词复习额度用尽时，只盯今日新词的学习步；force 也不突破旧词日额度。
+    if review_left > 0:
+        r = conn.execute(
+            'SELECT c.word_id, c.due, c.card, c.created_at FROM cards c '
+            'JOIN words w ON w.id = c.word_id '
+            'WHERE c.lapses < ? AND ifnull(w.screened,0) != 1 AND ' +
+            _capped_word_ids_sql() + ' ORDER BY c.due ASC LIMIT 1',
+            (SHELTER_THRESHOLD, today, MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
+    else:
+        r = conn.execute(
+            'SELECT c.word_id, c.due, c.card, c.created_at FROM cards c '
+            'JOIN words w ON w.id = c.word_id '
+            'WHERE c.lapses < ? AND ifnull(w.screened,0) != 1 AND c.created_at >= ? AND ' +
+            _capped_word_ids_sql() + ' ORDER BY c.due ASC LIMIT 1',
+            (SHELTER_THRESHOLD, today, today, MAX_REVIEWS_PER_WORD_PER_DAY)).fetchone()
     if r is not None:
         wait = fsrs_api.due_in_seconds(json.loads(r['card']))
-        if force or wait <= 0:
+        is_today_card = (r['created_at'] or '') >= today
+        can_pull = is_today_card or review_left > 0
+        if can_pull and (force or wait <= 0):
             rr = conn.execute(
                 'SELECT c.word_id, c.card, c.reps, c.lapses, w.word, w.variants, w.gloss, w.teacher_note, w.p, w.is_head, w.syll, w.book '
                 'FROM cards c JOIN words w ON w.id = c.word_id '
-                'WHERE c.word_id = ?', (r['word_id'],)).fetchone()
-            return _payload(conn, 'review', rr, c)
-        # 学习步内短等待（≤15 分钟）优先于探针，别打断当天复查循环
-        if wait <= 900:
+                'WHERE c.word_id = ? AND ifnull(w.screened,0) != 1', (r['word_id'],)).fetchone()
+            if rr is not None:
+                return _payload(conn, 'review', rr, c)
+        elif can_pull and wait <= 900:
+            # 学习步内短等待（≤15 分钟）优先于探针，别打断当天复查循环
             return {'mode': 'wait', 'wait_seconds': int(wait) + 1,
                     'next_due': r['due'], 'counts': c}
-        # 下一张还远：插延时探针（方案 A4），答对不改间隔
-        pr = _pick_probe_card(conn)
-        if pr is not None:
-            p = _payload(conn, 'review', pr, c)
-            p['probe'] = True
-            p['card']['probe'] = True
-            return p
-        return {'mode': 'wait', 'wait_seconds': int(wait) + 1,
-                'next_due': r['due'], 'counts': c}
+        elif can_pull:
+            # 下一张还远：插延时探针（方案 A4），答对不改间隔
+            pr = _pick_probe_card(conn)
+            if pr is not None:
+                p = _payload(conn, 'review', pr, c)
+                p['probe'] = True
+                p['card']['probe'] = True
+                return p
+            return {'mode': 'wait', 'wait_seconds': int(wait) + 1,
+                    'next_due': r['due'], 'counts': c}
 
     # 5) 库里没有任何可投卡：仍可探针；否则 done
+    #    若旧词复习已达日额度但仍有到期债，标记 review_capped，完成页好解释。
     pr = _pick_probe_card(conn)
     if pr is not None:
         p = _payload(conn, 'review', pr, c)
         p['probe'] = True
         p['card']['probe'] = True
         return p
-    return {'mode': 'done', 'counts': c}
+    out = {'mode': 'done', 'counts': c}
+    if c.get('due_deferred'):
+        out['review_capped'] = True
+    return out
 
 
 def _new_reserve_due(conn, c: dict) -> bool:
@@ -1014,10 +1124,14 @@ def _new_reserve_due(conn, c: dict) -> bool:
     book_sql = ''
     if c.get('track') == 'beginner':
         book_sql = ' AND (w.book = 1 OR w.book IS NULL) '
+    if _screen_freeze_on(conn):
+        screen_sql = 'AND (w.screened IN (2, 3) OR w.id IN (' + marks + ')) '
+    else:
+        screen_sql = 'AND (w.screened != 1 OR w.id IN (' + marks + ')) '
     r = conn.execute(
         'SELECT w.id FROM words w LEFT JOIN cards c2 ON c2.word_id = w.id '
         'WHERE c2.word_id IS NULL AND w.is_head = 1 ' + book_sql +
-        'AND (w.screened != 1 OR w.id IN (' + marks + ')) LIMIT 1',
+        screen_sql + 'LIMIT 1',
         probes).fetchone()
     return r is not None
 
@@ -1319,26 +1433,32 @@ def _settle(conn) -> None:
         pass
 
 
-# ---- 快筛（模块 1）：新词首次自报三态，认识休眠、模糊快班、不认识入池 ----
-SCREEN_NO_KNOW_STOP = 200   # 连续 N 词无"认识"→ 提前终止快筛。
-# 原为 130，对中等水平学生偏紧：实测高中生（词汇量约 1500）在 id=860 处就被截停，
-# 剩下的词里夹着大量"其实认识"的，全部被当全新词从零学，白费功夫（缺陷⑥）。
-# 放宽到 200，配合 screen_pending 的续筛与教师端重置，把"停下还是继续"交回学生。
+# ---- 快筛（模块 1）：词频序表单批量二态（认识/不认识）----
+# 每页 20 词；本页认识比例 < 50% 结束；未筛词可冻结不进新词池。
+SCREEN_PAGE_SIZE = 20
+SCREEN_PAGE_SIZE_MAX = 40  # 电脑端两列可一次筛两页量；手机仍用 20
+SCREEN_STOP_RATIO = 0.5
 # 方案 C4：首次标「认识」→ 7~14 天全量抽查；通过后再进 30~60 天长休眠
 SCREEN_FIRST_MIN_DAYS = 7
 SCREEN_FIRST_MAX_DAYS = 14
-SCREEN_DUE_MIN_DAYS = 30    # 复核通过后的长休眠
+SCREEN_DUE_MIN_DAYS = 30
 SCREEN_DUE_MAX_DAYS = 60
-SCREEN_RESURFACE_DAY_CAP = 40  # 到期认识词单日最多冒头张数（尽量全量）
-SCREEN_HIST_MAX = 30        # 自报历史栈深度（供「撤销上一词」用）
+SCREEN_RESURFACE_DAY_CAP = 40
+SCREEN_HIST_MAX = 30
+# 旧单卡早停阈值（兼容旧客户端）；新表单走本页比例
+SCREEN_NO_KNOW_STOP = 200
+
+
+def _screen_freeze_on(conn) -> bool:
+    return get_meta(conn, 'screen_freeze', '0') == '1'
+
+
+def _set_screen_freeze(conn, on: bool) -> None:
+    _meta_set(conn, 'screen_freeze', '1' if on else '0')
 
 
 def _screen_hist(conn) -> list:
-    """最近若干次自报的记录 [{'w': word_id, 'a': answer}, ...]。
-
-    存在 meta 里而不是前端 JS 变量里：一刷新页面就丢的撤销等于没有，
-    学生"误点了"往往正是在手速快、来回翻的时候。
-    """
+    """最近若干次自报的记录 [{'w': word_id, 'a': answer}, ...]。"""
     try:
         h = json.loads(get_meta(conn, 'screen_hist', '[]'))
         return h if isinstance(h, list) else []
@@ -1352,8 +1472,138 @@ def _screen_hist_push(conn, word_id: int, answer: str) -> None:
     _meta_set(conn, 'screen_hist', json.dumps(h[-SCREEN_HIST_MAX:], ensure_ascii=False))
 
 
+def _mark_know(conn, word_id: int) -> None:
+    days = random.randint(SCREEN_FIRST_MIN_DAYS, SCREEN_FIRST_MAX_DAYS)
+    due = datetime.now(timezone.utc) + timedelta(days=days)
+    conn.execute('UPDATE words SET screened=1, screen_due=? WHERE id=?',
+                 (due.isoformat(), word_id))
+
+
+def _mark_no(conn, word_id: int) -> None:
+    conn.execute('UPDATE words SET screened=3, screen_due=NULL WHERE id=?', (word_id,))
+
+
+def screen_page(conn, limit: int = None) -> dict:
+    """取下一页待筛词（词频升序，默认 20；电脑可到 40）。进入快筛即冻结未筛词。"""
+    n = as_int(limit, SCREEN_PAGE_SIZE, 1, SCREEN_PAGE_SIZE_MAX) or SCREEN_PAGE_SIZE
+    _set_screen_freeze(conn, True)
+    _meta_set(conn, 'screened_done', 1)
+    # 主动取页 = 继续筛：清早停，避免上一轮 <50% 后卡死
+    if get_meta(conn, 'screen_terminated', '0') == '1':
+        _meta_set(conn, 'screen_terminated', 0)
+        _meta_set(conn, 'screen_no_known_streak', 0)
+    conn.commit()
+    rows = conn.execute(
+        'SELECT w.id word_id, w.word, w.variants, w.gloss, w.p FROM words w '
+        'WHERE w.screened = 0 AND w.is_head = 1' + _screen_book_cond(conn) +
+        ' ORDER BY w.id ASC LIMIT ?', (n,)).fetchall()
+    if not rows:
+        _set_screen_freeze(conn, False)
+        conn.commit()
+        return {'mode': 'done', 'screen_done': True, 'words': [],
+                'progress': screen_progress(conn)}
+    words = []
+    for r in rows:
+        words.append({
+            'word_id': r['word_id'],
+            'word': r['word'],
+            'p': r['p'],
+            'gloss': r['gloss'] or '',
+            'variants': json.loads(r['variants']) if r['variants'] else [],
+        })
+    return {
+        'mode': 'page',
+        'page_size': n,
+        'words': words,
+        'progress': screen_progress(conn),
+    }
+
+
+def screen_batch(conn, page_ids, known_ids) -> dict:
+    """批量二态提交：勾选=认识休眠，未勾=不认识入池。
+
+    只看本页：认识数 / 本页词数 < 50% → terminated，未筛词继续冻结。
+    """
+    if not isinstance(page_ids, list) or not page_ids:
+        return {'error': 'page_ids required'}
+    if known_ids is None:
+        known_ids = []
+    if not isinstance(known_ids, list):
+        return {'error': 'known_ids must be a list'}
+
+    ids = []
+    for x in page_ids:
+        wid = as_int(x, None, 1, SQLITE_MAX_INT)
+        if wid is None:
+            return {'error': 'invalid page_ids'}
+        if wid not in ids:
+            ids.append(wid)
+    known_set = set()
+    for x in known_ids:
+        wid = as_int(x, None, 1, SQLITE_MAX_INT)
+        if wid is None:
+            return {'error': 'invalid known_ids'}
+        known_set.add(wid)
+    # 勾选必须属于本页
+    known_set &= set(ids)
+
+    # 仅处理仍为未筛的族长，避免重提把已学状态冲掉
+    placeholders = ','.join('?' * len(ids))
+    rows = conn.execute(
+        'SELECT id, is_head, screened FROM words WHERE id IN (' + placeholders + ')',
+        ids).fetchall()
+    by_id = {r['id']: r for r in rows}
+    applied = []
+    for wid in ids:
+        r = by_id.get(wid)
+        if r is None or not r['is_head']:
+            continue
+        if int(r['screened'] or 0) != 0:
+            continue
+        if wid in known_set:
+            _mark_know(conn, wid)
+            ans = 'know'
+        else:
+            _mark_no(conn, wid)
+            ans = 'no'
+        _screen_hist_push(conn, wid, ans)
+        applied.append(wid)
+
+    page_n = len(ids)
+    know_n = len([w for w in ids if w in known_set])
+    ratio = (know_n / page_n) if page_n else 0.0
+    terminated = page_n > 0 and ratio < SCREEN_STOP_RATIO
+
+    _set_screen_freeze(conn, True)
+    _meta_set(conn, 'screened_done', 1)
+    _meta_set(conn, 'screen_last_page', json.dumps({
+        'ids': ids, 'known': sorted(known_set),
+    }, ensure_ascii=False))
+
+    left = screen_left(conn)
+    if left <= 0:
+        terminated = False
+        _set_screen_freeze(conn, False)
+        _meta_set(conn, 'screen_terminated', 0)
+    elif terminated:
+        _meta_set(conn, 'screen_terminated', 1)
+    else:
+        _meta_set(conn, 'screen_terminated', 0)
+
+    conn.commit()
+    return {
+        'ok': True,
+        'terminated': terminated,
+        'know_count': know_n,
+        'page_count': page_n,
+        'ratio': round(ratio, 4),
+        'applied': len(applied),
+        'progress': screen_progress(conn),
+    }
+
+
 def screen_next(conn) -> dict:
-    """取下一张待筛词（未筛族长，词频序）。零基础只筛第一册。"""
+    """兼容旧单卡客户端：取下一张待筛词。"""
     r = conn.execute(
         'SELECT w.id word_id, w.word, w.variants, w.gloss, w.p FROM words w '
         'WHERE w.screened = 0 AND w.is_head = 1' + _screen_book_cond(conn) +
@@ -1371,8 +1621,7 @@ def screen_next(conn) -> dict:
 
 
 def screen_submit(conn, word_id: int, answer: str) -> dict:
-    """三态入库：know→首次 7~14 天抽查休眠；fuzzy→标记快班(暂入正常池)；no→清标记。
-    返回 {'ok':..,'terminated':..,'know_streak':..}——terminated=True 表示连续无认识已达终止线。"""
+    """兼容旧单卡客户端（三态）。新前端走 screen_batch 二态。"""
     if answer not in ('know', 'fuzzy', 'no'):
         return {'error': 'answer must be know|fuzzy|no'}
     r = conn.execute('SELECT id, is_head FROM words WHERE id=?', (word_id,)).fetchone()
@@ -1380,21 +1629,18 @@ def screen_submit(conn, word_id: int, answer: str) -> dict:
         return {'error': 'word not found or not head'}
     streak = int(get_meta(conn, 'screen_no_known_streak', '0'))
     if answer == 'know':
-        # 方案 C4：先短休眠做首次全量抽查，通过后再由 review 路径续 30~60 天
-        days = random.randint(SCREEN_FIRST_MIN_DAYS, SCREEN_FIRST_MAX_DAYS)
-        due = datetime.now(timezone.utc) + timedelta(days=days)
-        conn.execute('UPDATE words SET screened=1, screen_due=? WHERE id=?',
-                     (due.isoformat(), word_id))
+        _mark_know(conn, word_id)
         streak = 0
     elif answer == 'fuzzy':
         conn.execute('UPDATE words SET screened=2, screen_due=NULL WHERE id=?', (word_id,))
         streak += 1
-    else:  # no
-        conn.execute('UPDATE words SET screened=3, screen_due=NULL WHERE id=?', (word_id,))
+    else:
+        _mark_no(conn, word_id)
         streak += 1
+    _set_screen_freeze(conn, True)
     _meta_set(conn, 'screen_no_known_streak', streak)
-    _meta_set(conn, 'screened_done', 1)  # 至少筛过一词，快筛会话不再重置
-    _screen_hist_push(conn, word_id, answer)   # 供「撤销上一词」
+    _meta_set(conn, 'screened_done', 1)
+    _screen_hist_push(conn, word_id, answer)
     conn.commit()
     terminated = streak >= SCREEN_NO_KNOW_STOP
     if terminated:
@@ -1465,22 +1711,56 @@ def screen_progress(conn) -> dict:
     total = conn.execute('SELECT COUNT(*) c FROM words WHERE is_head=1'
                          + _screen_book_cond(conn)).fetchone()['c']
     left = screen_left(conn)
+    book = _screen_book_cond(conn)
+    know_all = conn.execute(
+        'SELECT COUNT(*) c FROM words WHERE is_head=1 AND screened=1' + book
+    ).fetchone()['c']
+    no_all = conn.execute(
+        'SELECT COUNT(*) c FROM words WHERE is_head=1 AND screened IN (2,3)' + book
+    ).fetchone()['c']
+    no_learning = conn.execute(
+        'SELECT COUNT(*) c FROM words w JOIN cards c ON c.word_id=w.id '
+        'WHERE w.is_head=1 AND w.screened IN (2,3)' + _screen_book_cond(conn, 'w')
+    ).fetchone()['c']
     return {'total': total, 'screened': total - left, 'left': left,
+            'know_all': know_all,
+            'no_all': no_all,
+            'no_learning': no_learning,
             'know': screen_redoable(conn, 'know'),
             'redo_all': screen_redoable(conn, 'all'),
             'undoable': len(_screen_hist(conn)),
             'intro': get_meta(conn, 'screened_intro', ''),
             'skipped': get_meta(conn, 'screened_intro', '') == 'skipped',
-            'terminated': get_meta(conn, 'screen_terminated', '0') == '1'}
+            'terminated': get_meta(conn, 'screen_terminated', '0') == '1',
+            'freeze': _screen_freeze_on(conn),
+            'page_size': SCREEN_PAGE_SIZE,
+            'stop_ratio': SCREEN_STOP_RATIO}
 
 
 def screen_undo(conn) -> dict:
-    """撤销上一次自报（「误点了」的直接解法）：把那个词放回待筛池。
+    """撤销上一页批量提交（优先），否则回退到单卡历史栈。"""
+    raw = get_meta(conn, 'screen_last_page', '')
+    if raw:
+        try:
+            last = json.loads(raw)
+        except ValueError:
+            last = None
+        ids = (last or {}).get('ids') or []
+        if ids:
+            placeholders = ','.join('?' * len(ids))
+            conn.execute(
+                'UPDATE words SET screened=0, screen_due=NULL WHERE is_head=1 AND id IN ('
+                + placeholders + ') AND id NOT IN (SELECT word_id FROM cards)', ids)
+            # 同步裁剪 hist
+            h = [x for x in _screen_hist(conn) if x.get('w') not in set(ids)]
+            _meta_set(conn, 'screen_hist', json.dumps(h[-SCREEN_HIST_MAX:], ensure_ascii=False))
+            _meta_set(conn, 'screen_last_page', '')
+            _meta_set(conn, 'screen_terminated', 0)
+            _set_screen_freeze(conn, True)
+            _meta_set(conn, 'screened_done', 1)
+            conn.commit()
+            return {'ok': True, 'undone': len(ids), 'progress': screen_progress(conn)}
 
-    历史栈存在 meta.screen_hist，所以刷新页面、换设备都还能撤。
-    撤销「不认识/模糊」时把"连续无认识"计数一并回退 —— 否则撤了词、早停还卡着
-    （streak 已到 200），点一下又被终止，等于没救回来。
-    """
     h = _screen_hist(conn)
     if not h:
         return {'error': 'nothing to undo'}
@@ -1528,14 +1808,11 @@ def screen_redo(conn, scope: str = 'know') -> dict:
 
 
 def screen_resume(conn) -> dict:
-    """明确「接着筛」：清早停标记与连续计数，让学生再拿一轮。
-
-    没有这一步，被早停的学生点进来筛一个词就又立刻触发终止（streak 还是 200），
-    等于按钮能点、点了没用。
-    """
+    """明确「接着筛」：清早停，重新冻结未筛词。"""
     _meta_set(conn, 'screen_no_known_streak', 0)
     _meta_set(conn, 'screen_terminated', 0)
     _meta_set(conn, 'screened_done', 1)
+    _set_screen_freeze(conn, True)
     conn.commit()
     return {'ok': True, 'progress': screen_progress(conn)}
 
@@ -1547,9 +1824,12 @@ def screen_reset(conn) -> dict:
     不动已筛结果（words.screened），学生可接着筛；要彻底重来用 screen_redo('all')
     或 scripts/reset_db.py。
     """
-    conn.execute("DELETE FROM meta WHERE key IN ('screen_terminated','screened_intro')")
+    conn.execute(
+        "DELETE FROM meta WHERE key IN "
+        "('screen_terminated','screened_intro','screen_freeze','screen_last_page')")
     conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('screened_done','1')")
     conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('screen_no_known_streak','0')")
+    conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('screen_freeze','1')")
     conn.commit()
     return {'ok': True, 'progress': screen_progress(conn)}
 
@@ -1570,6 +1850,28 @@ def load_phonics_rules() -> dict:
 def phonics_day_index(conn) -> int:
     d = int(get_meta(conn, 'phonics_day', '1'))
     return max(1, min(15, d))
+
+
+def _phonics_catch_up(conn) -> int:
+    """跳过已全部学会的课日，避免卡在「全是已完成、按钮点不了」.
+
+    旧逻辑只在 phonics_complete 里 +1，且每天只能推进一次；若某日课已学完
+    但序号没跳（同日多课、或隔很多天再进），打开拼读会永远全灰。
+    """
+    data = load_phonics_rules()
+    max_day = int(data.get('meta', {}).get('days', 15))
+    learned = _phonics_learned(conn)
+    day = phonics_day_index(conn)
+    start = day
+    while day < max_day:
+        day_ids = [r['id'] for r in data['rules'] if r['day'] == day]
+        if not day_ids or not all(i in learned for i in day_ids):
+            break
+        day += 1
+    if day != start:
+        _meta_set(conn, 'phonics_day', day)
+        conn.commit()
+    return day
 
 
 def syll_mode_for(conn) -> str:
@@ -1602,9 +1904,9 @@ def _phonics_learned(conn) -> set:
 
 
 def phonics_today(conn) -> dict:
-    """今日拼读课：按 phonics_day 取 2~3 条规则。"""
+    """今日拼读课：按 phonics_day 取 2~3 条规则（先 catch-up 已学完的课日）。"""
     data = load_phonics_rules()
-    day = phonics_day_index(conn)
+    day = _phonics_catch_up(conn)
     rules = [r for r in data['rules'] if r['day'] == day]
     # 全局已学 ∪ 当日已学（后者兼容旧数据，避免升级瞬间丢进度）
     done = _phonics_learned(conn) | set(
@@ -1635,7 +1937,7 @@ def phonics_today(conn) -> dict:
 
 
 def phonics_complete(conn, rule_id: str) -> dict:
-    """完成一条规则：记入全局已学 + 加入互锁优先列表；当日全完成后 phonics_day+1。"""
+    """完成一条规则：记入全局已学 + 加入互锁优先列表；课日学完则跳到下一未完成课。"""
     if not rule_id:
         return {'error': 'rule_id required'}
     data = load_phonics_rules()
@@ -1658,14 +1960,9 @@ def phonics_complete(conn, rule_id: str) -> dict:
         # 只保留最近 6 条，避免优先集过大
         prio = prio[-6:]
         _meta_set(conn, 'phonics_priority', json.dumps(prio, ensure_ascii=False))
-    day = phonics_day_index(conn)
-    day_ids = [r['id'] for r in data['rules'] if r['day'] == day]
-    if day_ids and all(i in learned for i in day_ids):
-        if get_meta(conn, 'phonics_advanced_' + today, '0') != '1':
-            nxt = min(15, day + 1)
-            _meta_set(conn, 'phonics_day', nxt)
-            _meta_set(conn, 'phonics_advanced_' + today, '1')
     conn.commit()
+    # catch-up 会跳过本课日及此前已学完的课（不再用「每天只 +1」门闩卡死）
+    _phonics_catch_up(conn)
     return {'ok': True, 'today': phonics_today(conn)}
 
 
@@ -1895,8 +2192,13 @@ class Handler(BaseHTTPRequestHandler):
             with _LOCK:
                 ex = as_int(q.get('exclude', [None])[0], None, 1, SQLITE_MAX_INT)
                 return self._json(speed_next(_CONN, exclude_id=ex))
+        if u.path == '/api/screen/page':
+            # 快筛表单：取下一页（默认 20；电脑端可传 40）
+            with _LOCK:
+                lim = as_int(q.get('limit', [None])[0], SCREEN_PAGE_SIZE, 1, SCREEN_PAGE_SIZE_MAX)
+                return self._json(screen_page(_CONN, lim))
         if u.path == '/api/screen/next':
-            # 快筛取词（模块 1）
+            # 兼容旧单卡客户端
             with _LOCK:
                 return self._json(screen_next(_CONN))
         if u.path == '/api/screen/start':
@@ -1956,8 +2258,20 @@ class Handler(BaseHTTPRequestHandler):
                 if pp:
                     res['popup'] = pp
             return self._json(res)
+        if u.path == '/api/screen/batch':
+            # 快筛表单批量二态：page_ids + known_ids（勾选=认识）
+            with _LOCK:
+                res = screen_batch(_CONN, body.get('page_ids'), body.get('known_ids'))
+            if 'error' in res:
+                return self._json(res, 400)
+            with _LOCK:
+                if res.get('terminated') or screen_left(_CONN) <= 0:
+                    res['next'] = {'mode': 'done'}
+                else:
+                    res['next'] = screen_page(_CONN)
+            return self._json(res)
         if u.path == '/api/screen':
-            # 快筛三态入库（模块 1）：know=认识休眠 / fuzzy=模糊 / no=不认识
+            # 兼容旧单卡：know / fuzzy / no
             with _LOCK:
                 res = screen_submit(_CONN, body.get('word_id'), body.get('answer'))
             if 'error' in res:
@@ -2043,6 +2357,12 @@ class Handler(BaseHTTPRequestHandler):
                     val = str(body['screened_intro'])[:40]
                     _meta_set(_CONN, 'screened_intro', val)
                     apply_track_from_intro(_CONN, val)
+                    # 跳过=不冻结未筛词，可直接学；开始快筛则冻结
+                    if val == 'skipped':
+                        _set_screen_freeze(_CONN, False)
+                    else:
+                        _set_screen_freeze(_CONN, True)
+                        _meta_set(_CONN, 'screened_done', 1)
                 _CONN.commit()
             return self._json({
                 'ok': True,

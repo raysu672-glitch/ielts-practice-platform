@@ -11,6 +11,7 @@ import sqlite3
 import traceback
 from contextlib import asynccontextmanager
 from datetime import datetime
+from pathlib import Path
 from typing import List, Optional
 
 import httpx
@@ -19,6 +20,8 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse, HTMLResponse
 from pydantic import BaseModel
+
+from db_path import ensure_writing_db, resolve_writing_db_path
 
 _BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
 # 仓库根目录：.../sources/xiezuopigai/ielts-writing-backend -> ../../..
@@ -31,7 +34,14 @@ load_dotenv(override=False)  # 兼容进程环境 / systemd EnvironmentFile
 logger = logging.getLogger("ielts-backend")
 
 # ===== 数据库 =====
-DB_PATH = os.path.join(_BACKEND_DIR, "ielts_data.db")
+# 默认落在 data/writing_ielts_data.db，避免部署解压 sources 时冲掉作文报告。
+_LEGACY_DB_PATH = os.path.join(_BACKEND_DIR, "ielts_data.db")
+DB_PATH = str(
+    ensure_writing_db(
+        resolve_writing_db_path(backend_dir=_BACKEND_DIR, project_root=_PROJECT_ROOT),
+        Path(_LEGACY_DB_PATH),
+    )
+)
 
 
 def init_db():
@@ -57,10 +67,34 @@ def init_db():
         "teacher_updated_at": "ALTER TABLE practice_records ADD COLUMN teacher_updated_at TIMESTAMP",
         "student_feedback_seen_at": "ALTER TABLE practice_records ADD COLUMN student_feedback_seen_at TIMESTAMP",
         "topic": "ALTER TABLE practice_records ADD COLUMN topic TEXT DEFAULT ''",
+        # 显式「已完成批改」标记：暂存修正稿时仍为 0，列表继续显示待批改
+        "teacher_reviewed": "ALTER TABLE practice_records ADD COLUMN teacher_reviewed INTEGER NOT NULL DEFAULT 0",
     }
+    added_reviewed = "teacher_reviewed" not in cols
     for col, sql in migrations.items():
         if col not in cols:
             c.execute(sql)
+    if added_reviewed:
+        # 历史数据：已有修正/评语的视为已完成批改，避免全部变回待批改
+        c.execute(
+            """
+            UPDATE practice_records
+            SET teacher_reviewed = 1
+            WHERE COALESCE(teacher_reviewed, 0) = 0
+              AND (
+                TRIM(COALESCE(teacher_revision, '')) != ''
+                OR TRIM(COALESCE(teacher_comment, '')) != ''
+              )
+            """
+        )
+    c.execute("""
+        CREATE TABLE IF NOT EXISTS practice_drafts (
+            student_id TEXT PRIMARY KEY,
+            student_name TEXT DEFAULT '',
+            payload TEXT NOT NULL,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
     conn.commit()
     conn.close()
     logger.info("数据库初始化完成: %s", DB_PATH)
@@ -105,7 +139,18 @@ def normalize_topic_key(topic: str) -> str:
     return re.sub(r"\s+", " ", (topic or "").strip()).lower()
 
 
-def is_teacher_reviewed(revision: str, comment: str) -> bool:
+def is_teacher_reviewed_flag(flag) -> bool:
+    """是否已对学生可见地完成批改（与是否暂存过修正稿无关）。"""
+    try:
+        return int(flag or 0) == 1
+    except (TypeError, ValueError):
+        return bool(flag)
+
+
+def is_teacher_reviewed(revision: str, comment: str, reviewed_flag=None) -> bool:
+    """兼容旧调用：优先看显式标记；无标记时回退到「修正/评语非空」。"""
+    if reviewed_flag is not None:
+        return is_teacher_reviewed_flag(reviewed_flag)
     return bool(str(revision or "").strip() or str(comment or "").strip())
 
 
@@ -222,6 +267,19 @@ class GrammarCheckResponse(BaseModel):
     success: bool
     data: List[dict]
     meta: dict
+
+
+class VerifyAnswerRequest(BaseModel):
+    originalSentence: str = ""
+    highlight: str = ""
+    expectedLocal: str = ""
+    expectedFull: str = ""
+    studentAnswer: str
+    category: str = ""
+    explanation: str = ""
+
+
+from verify_parse import parse_verify_answer_content  # noqa: E402
 
 
 # ===== 服务层 =====
@@ -509,6 +567,84 @@ class SiliconFlowClient:
             logger.debug(traceback.format_exc())
             return None
 
+    async def verify_student_answer(self, payload: VerifyAnswerRequest) -> tuple:
+        """本地规则未判对时，请 AI 宽松复核。返回 (result_dict|None, failed, message)。"""
+        if not self.api_key or self.api_key in (
+            "your_siliconflow_api_key_here",
+            "your_deepseek_api_key_here",
+        ):
+            return None, True, "未配置 AI API Key"
+
+        student = (payload.studentAnswer or "").strip()
+        if not student:
+            return {"correct": False, "reason": "答案为空"}, False, ""
+
+        prompt = f"""你是 IELTS 写作改错判分助手。学生只需改正句中这一处错误。
+
+原句：{payload.originalSentence or "（无）"}
+错误片段：{payload.highlight or "（无）"}
+参考局部改正：{payload.expectedLocal or "（无）"}
+参考整句：{payload.expectedFull or "（无）"}
+错误类型：{payload.category or "（无）"}
+说明：{payload.explanation or "（无）"}
+学生提交：{student}
+
+判断学生提交是否已正确修正该处错误。宽松标准：
+1. 只写改正后的词/短语即可，不必写整句；
+2. 允许少写冠词 a/an/the、虚词 it 等；
+3. 允许意思等价的正确改法（如 at low prices / at a low price）；
+4. 若仍保留原错误，或改正方向明显错误，判 incorrect。
+
+只返回 JSON：{{"correct": true或false, "reason": "不超过30字"}}"""
+
+        try:
+            body = {
+                "model": self.model,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": "你是严格但公平的 IELTS 改错判分助手。只返回 JSON，不要 markdown。",
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+                "temperature": 0.1,
+                "max_tokens": 200,
+                "response_format": {"type": "json_object"},
+            }
+            if AI_THINKING in ("0", "false", "off", "disabled", "no"):
+                body["thinking"] = {"type": "disabled"}
+            elif AI_THINKING in ("1", "true", "on", "enabled", "yes"):
+                body["thinking"] = {"type": "enabled"}
+
+            response = await self.client.post(
+                f"{self.base_url}/chat/completions",
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {self.api_key}",
+                },
+                json=body,
+                timeout=8.0,
+            )
+            response.raise_for_status()
+            data = response.json()
+            choice = (data.get("choices") or [{}])[0]
+            message = choice.get("message") or {}
+            content = (message.get("content") or "").strip()
+            parsed = parse_verify_answer_content(content)
+            if not parsed:
+                logger.warning("verify-answer 解析失败: %s", content[:200])
+                return None, True, "AI 复核返回格式异常"
+            logger.info(
+                "verify-answer correct=%s reason=%s",
+                parsed.get("correct"),
+                (parsed.get("reason") or "")[:40],
+            )
+            return parsed, False, ""
+        except Exception as exc:
+            logger.warning("verify-answer 异常: %s: %s", type(exc).__name__, exc)
+            logger.debug(traceback.format_exc())
+            return None, True, "AI 复核超时或调用失败"
+
 
 siliconflow_client = SiliconFlowClient()
 
@@ -667,6 +803,34 @@ async def grammar_check(payload: GrammarCheckRequest):
     }
 
 
+@app.post("/api/verify-answer")
+async def verify_answer(payload: VerifyAnswerRequest):
+    """本地规则判错后的 AI 宽松复核，用于减少误杀。"""
+    student = (payload.studentAnswer or "").strip()
+    if not student:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "message": "缺少 studentAnswer"},
+        )
+
+    result, failed, message = await siliconflow_client.verify_student_answer(payload)
+    if failed or result is None:
+        return {
+            "success": True,
+            "data": {"correct": False, "reason": "", "skipped": True},
+            "meta": {"aiFailed": True, "aiMessage": message or "AI 复核不可用"},
+        }
+    return {
+        "success": True,
+        "data": {
+            "correct": bool(result.get("correct")),
+            "reason": str(result.get("reason") or ""),
+            "skipped": False,
+        },
+        "meta": {"aiFailed": False, "aiMessage": ""},
+    }
+
+
 # ===== 练习题生成 =====
 class ExerciseRequest(BaseModel):
     category: str
@@ -796,9 +960,16 @@ class PracticeRecord(BaseModel):
     topic: Optional[str] = ""
 
 
+class PracticeDraftRequest(BaseModel):
+    studentId: str
+    studentName: Optional[str] = ""
+    payload: dict
+
+
 RECORD_SELECT_SQL = """
     SELECT id, student_name, student_id, essay, topic, checkpoints, total_stats, created_at,
-           teacher_revision, teacher_comment, teacher_updated_at, student_feedback_seen_at
+           teacher_revision, teacher_comment, teacher_updated_at, student_feedback_seen_at,
+           teacher_reviewed
     FROM practice_records
 """
 
@@ -808,14 +979,16 @@ def serialize_practice_row(row: sqlite3.Row) -> dict:
     comment = row["teacher_comment"] or ""
     teacher_updated = row["teacher_updated_at"] or ""
     seen_at = row["student_feedback_seen_at"] or ""
-    teacher_reviewed = is_teacher_reviewed(revision, comment)
+    keys = set(row.keys())
+    reviewed_flag = row["teacher_reviewed"] if "teacher_reviewed" in keys else None
+    teacher_reviewed = is_teacher_reviewed(revision, comment, reviewed_flag)
+    has_draft = bool(str(revision).strip() or str(comment).strip())
     has_unseen = False
     if teacher_reviewed:
         if not seen_at:
             has_unseen = True
         elif teacher_updated and str(seen_at) < str(teacher_updated):
             has_unseen = True
-    keys = set(row.keys())
     topic = (row["topic"] if "topic" in keys else "") or ""
     topic_key = normalize_topic_key(topic)
     checkpoints = json.loads(row["checkpoints"])
@@ -834,6 +1007,7 @@ def serialize_practice_row(row: sqlite3.Row) -> dict:
         "teacherComment": comment,
         "teacherUpdatedAt": teacher_updated,
         "teacherReviewed": teacher_reviewed,
+        "hasTeacherDraft": has_draft and not teacher_reviewed,
         "studentFeedbackSeenAt": seen_at,
         "hasUnseenFeedback": has_unseen,
         "attempt": 1,
@@ -843,6 +1017,20 @@ def serialize_practice_row(row: sqlite3.Row) -> dict:
         "topicCompleted": is_topic_completed_by_errors(error_count),
         "canRewrite": False,
     }
+
+
+def redact_unpublished_feedback(record: dict) -> dict:
+    """学生端：未完成批改的修正稿不外露。"""
+    if record.get("teacherReviewed"):
+        out = dict(record)
+        out["hasTeacherDraft"] = False
+        return out
+    out = dict(record)
+    out["teacherRevision"] = ""
+    out["teacherComment"] = ""
+    out["hasTeacherDraft"] = False
+    out["hasUnseenFeedback"] = False
+    return out
 
 
 def attach_attempt_meta(records: List[dict]) -> List[dict]:
@@ -888,7 +1076,8 @@ def fetch_topic_attempts(conn: sqlite3.Connection, student_id: str, topic_key: s
     c = conn.cursor()
     c.execute(
         """
-        SELECT id, topic, teacher_revision, teacher_comment, checkpoints, created_at
+        SELECT id, topic, teacher_revision, teacher_comment, teacher_reviewed,
+               checkpoints, created_at
         FROM practice_records
         WHERE student_id = ?
         ORDER BY created_at ASC, id ASC
@@ -900,6 +1089,118 @@ def fetch_topic_attempts(conn: sqlite3.Connection, student_id: str, topic_key: s
         if normalize_topic_key(row["topic"] or "") == topic_key:
             rows.append(row)
     return rows
+
+
+@app.post("/api/save-draft")
+async def save_draft(payload: PracticeDraftRequest):
+    """保存未完成的改错进度，供下次继续。"""
+    student_id = (payload.studentId or "").strip()
+    if not student_id:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "message": "缺少 studentId"},
+        )
+    if not isinstance(payload.payload, dict) or not payload.payload:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "message": "缺少 payload"},
+        )
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        c = conn.cursor()
+        c.execute(
+            """
+            INSERT INTO practice_drafts (student_id, student_name, payload, updated_at)
+            VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+            ON CONFLICT(student_id) DO UPDATE SET
+                student_name = excluded.student_name,
+                payload = excluded.payload,
+                updated_at = CURRENT_TIMESTAMP
+            """,
+            (
+                student_id,
+                (payload.studentName or "").strip(),
+                json.dumps(payload.payload, ensure_ascii=False),
+            ),
+        )
+        conn.commit()
+        conn.close()
+        return {"success": True, "studentId": student_id}
+    except Exception as exc:
+        logger.error("保存草稿失败: %s", exc)
+        return JSONResponse(
+            status_code=500,
+            content={"success": False, "message": f"保存草稿失败: {type(exc).__name__}"},
+        )
+
+
+@app.get("/api/student/draft")
+async def get_student_draft(studentId: str = ""):
+    """读取学生未完成的改错进度。"""
+    student_id = (studentId or "").strip()
+    if not student_id:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "message": "缺少 studentId"},
+        )
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
+        c = conn.cursor()
+        c.execute(
+            "SELECT student_id, student_name, payload, updated_at FROM practice_drafts WHERE student_id = ?",
+            (student_id,),
+        )
+        row = c.fetchone()
+        conn.close()
+        if not row:
+            return {"success": True, "data": None}
+        try:
+            body = json.loads(row["payload"] or "{}")
+        except Exception:
+            body = None
+        if not isinstance(body, dict):
+            return {"success": True, "data": None}
+        return {
+            "success": True,
+            "data": {
+                "studentId": row["student_id"],
+                "studentName": row["student_name"] or "",
+                "payload": body,
+                "updatedAt": row["updated_at"],
+            },
+        }
+    except Exception as exc:
+        logger.error("读取草稿失败: %s", exc)
+        return JSONResponse(
+            status_code=500,
+            content={"success": False, "message": f"读取草稿失败: {type(exc).__name__}"},
+        )
+
+
+@app.delete("/api/student/draft")
+async def delete_student_draft(studentId: str = ""):
+    """清除未完成进度（完成训练或主动放弃时）。"""
+    student_id = (studentId or "").strip()
+    if not student_id:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "message": "缺少 studentId"},
+        )
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        c = conn.cursor()
+        c.execute("DELETE FROM practice_drafts WHERE student_id = ?", (student_id,))
+        conn.commit()
+        deleted = c.rowcount
+        conn.close()
+        return {"success": True, "deleted": deleted}
+    except Exception as exc:
+        logger.error("删除草稿失败: %s", exc)
+        return JSONResponse(
+            status_code=500,
+            content={"success": False, "message": f"删除草稿失败: {type(exc).__name__}"},
+        )
 
 
 @app.post("/api/save-practice")
@@ -931,9 +1232,14 @@ async def save_practice(record: PracticeRecord):
                             "attemptCount": len(same_topic),
                         },
                     )
+                latest_keys = set(latest.keys())
+                latest_flag = (
+                    latest["teacher_reviewed"] if "teacher_reviewed" in latest_keys else None
+                )
                 if not is_teacher_reviewed(
                     latest["teacher_revision"] or "",
                     latest["teacher_comment"] or "",
+                    latest_flag,
                 ):
                     conn.close()
                     return JSONResponse(
@@ -965,6 +1271,9 @@ async def save_practice(record: PracticeRecord):
         conn.commit()
         record_id = c.lastrowid
         attempt = (len(same_topic) + 1) if (topic_key and student_id) else 1
+        if student_id:
+            c.execute("DELETE FROM practice_drafts WHERE student_id = ?", (student_id,))
+            conn.commit()
         conn.close()
         logger.info(
             "保存练习记录成功: 学生=%s, 学号=%s, 记录ID=%s, attempt=%s",
@@ -1037,7 +1346,12 @@ async def get_student_records(student_id: str):
         )
         rows = c.fetchall()
         conn.close()
-        records = attach_attempt_meta([serialize_practice_row(row) for row in rows])
+        records = attach_attempt_meta(
+            [
+                redact_unpublished_feedback(serialize_practice_row(row))
+                for row in rows
+            ]
+        )
         unseen_count = sum(1 for r in records if r.get("hasUnseenFeedback"))
         return {
             "success": True,
@@ -1110,42 +1424,75 @@ async def ack_student_feedback(record_id: int, payload: StudentAckFeedback):
 class TeacherFeedback(BaseModel):
     teacherRevision: str = ""
     teacherComment: str = ""
+    # False=暂存（列表仍待批改，学生不可见）；True=完成批改（对学生可见）
+    publish: bool = False
 
 
 @app.post("/api/teacher/records/{record_id}/feedback")
 async def save_teacher_feedback(record_id: int, payload: TeacherFeedback):
-    """保存老师对学生作文的修正稿与评语（可反复修改）"""
+    """保存老师修正稿。publish=false 仅暂存；publish=true 标记已完成批改。"""
     try:
         conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
         c = conn.cursor()
-        c.execute("SELECT id FROM practice_records WHERE id = ?", (record_id,))
-        if not c.fetchone():
+        c.execute(
+            "SELECT id, teacher_reviewed FROM practice_records WHERE id = ?",
+            (record_id,),
+        )
+        row = c.fetchone()
+        if not row:
             conn.close()
             return JSONResponse(
                 status_code=404,
                 content={"success": False, "message": "记录不存在"},
             )
         updated_at = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+        already = is_teacher_reviewed_flag(row["teacher_reviewed"])
+        # 已发布过的记录再次保存仍保持已批改；暂存不会把已批改打回待批改
+        reviewed = 1 if (payload.publish or already) else 0
+        if payload.publish:
+            # 完成批改要求至少有修正稿或评语
+            if not (
+                str(payload.teacherRevision or "").strip()
+                or str(payload.teacherComment or "").strip()
+            ):
+                conn.close()
+                return JSONResponse(
+                    status_code=400,
+                    content={
+                        "success": False,
+                        "message": "完成批改前请先填写修正稿",
+                    },
+                )
         c.execute(
             """
             UPDATE practice_records
-            SET teacher_revision = ?, teacher_comment = ?, teacher_updated_at = ?
+            SET teacher_revision = ?, teacher_comment = ?, teacher_updated_at = ?,
+                teacher_reviewed = ?
             WHERE id = ?
             """,
             (
                 payload.teacherRevision or "",
                 payload.teacherComment or "",
                 updated_at,
+                reviewed,
                 record_id,
             ),
         )
         conn.commit()
         conn.close()
-        logger.info("老师评语已保存: record_id=%s", record_id)
+        logger.info(
+            "老师评语已保存: record_id=%s publish=%s reviewed=%s",
+            record_id,
+            payload.publish,
+            reviewed,
+        )
         return {
             "success": True,
             "recordId": record_id,
             "teacherUpdatedAt": updated_at,
+            "teacherReviewed": bool(reviewed),
+            "published": bool(reviewed),
         }
     except Exception as exc:
         logger.error("保存老师评语失败: %s", exc)
@@ -1175,6 +1522,7 @@ if __name__ == "__main__":
     服务启动于: http://localhost:{port}
     健康检查:  http://localhost:{port}/api/health
     语法检查:  POST http://localhost:{port}/api/grammar-check
+    答案复核:  POST http://localhost:{port}/api/verify-answer
     ========================================
     """.format(port=PORT)
     )

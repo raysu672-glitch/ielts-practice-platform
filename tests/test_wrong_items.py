@@ -174,7 +174,7 @@ class WrongBookTests(unittest.TestCase):
             0,
         )
 
-    def test_skip_breaks_streak_but_does_not_add(self) -> None:
+    def test_skip_adds_like_wrong_for_dictation(self) -> None:
         conn = _connect()
         apply_wrong_word_results(
             conn, "s1", "dictation", [{"word": "apple", "is_correct": False}]
@@ -191,10 +191,14 @@ class WrongBookTests(unittest.TestCase):
                 {"word": "banana", "is_correct": False, "skipped": True},
             ],
         )
-        items = load_wrong_book_items(conn, "s1", "dictation", unmastered_only=True)
-        self.assertEqual(len(items), 1)
-        self.assertEqual(items[0]["item_key"], "apple")
-        self.assertEqual(items[0]["correct_streak"], 0)
+        items = {
+            it["item_key"]: it
+            for it in load_wrong_book_items(conn, "s1", "dictation", unmastered_only=True)
+        }
+        self.assertEqual(sorted(items), ["apple", "banana"])
+        self.assertEqual(items["apple"]["correct_streak"], 0)
+        self.assertEqual(items["apple"]["wrong_count"], 2)
+        self.assertEqual(items["banana"]["wrong_count"], 1)
 
     def test_counts(self) -> None:
         conn = _connect()
@@ -255,7 +259,8 @@ class WrongBookTests(unittest.TestCase):
         self.assertEqual(items[0]["correct_streak"], 0)
         self.assertEqual(items[0]["wrong_count"], 1)
 
-    def test_skip_mastered_does_not_reenter(self) -> None:
+    def test_item_skip_mastered_does_not_reenter(self) -> None:
+        # wrong_items 仍保持：跳过已掌握不重新入本（听写词表走 wrong_words，见下）
         conn = _connect()
         apply_wrong_item_results(
             conn, "s1", "sentence", [{"item_key": "1", "title": "A", "is_correct": False}]
@@ -272,6 +277,30 @@ class WrongBookTests(unittest.TestCase):
             [{"item_key": "1", "title": "A", "is_correct": False, "skipped": True}],
         )
         self.assertEqual(load_wrong_book_items(conn, "s1", "sentence", unmastered_only=True), [])
+
+    def test_dictation_skip_mastered_reenters(self) -> None:
+        conn = _connect()
+        apply_wrong_word_results(
+            conn, "s1", "listening_basic", [{"word": "trace", "is_correct": False}]
+        )
+        for _ in range(3):
+            apply_wrong_word_results(
+                conn, "s1", "listening_basic", [{"word": "trace", "is_correct": True}]
+            )
+        self.assertEqual(
+            load_wrong_book_items(conn, "s1", "listening_basic", unmastered_only=True), []
+        )
+        apply_wrong_word_results(
+            conn,
+            "s1",
+            "listening_basic",
+            [{"word": "trace", "is_correct": False, "skipped": True}],
+        )
+        items = load_wrong_book_items(conn, "s1", "listening_basic", unmastered_only=True)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["item_key"], "trace")
+        self.assertEqual(items[0]["correct_streak"], 0)
+        self.assertFalse(items[0]["is_mastered"])
 
     def test_dictation_official_mix(self) -> None:
         conn = _connect()

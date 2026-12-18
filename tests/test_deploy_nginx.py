@@ -19,11 +19,24 @@ class DeployNginxBodySizeTests(unittest.TestCase):
             conf = build_nginx_conf(with_https=with_https)
             with self.subTest(with_https=with_https):
                 start = conf.index("location /api/p4/")
+                end = conf.index("location /api/speaking/", start)
+                block = conf[start:end]
+                self.assertIn("client_max_body_size 32m;", block)
+                self.assertIn("client_body_timeout 300s;", block)
+                self.assertIn(f"proxy_pass http://127.0.0.1:{SERVICE_PORT};", block)
+
+    def test_speaking_omni_upload_location_allows_practice_audio(self) -> None:
+        for with_https in (False, True):
+            conf = build_nginx_conf(with_https=with_https)
+            with self.subTest(with_https=with_https):
+                self.assertIn("client_max_body_size 32m;", conf)
+                start = conf.index("location /api/speaking/")
                 end = conf.index("location / {", start)
                 block = conf[start:end]
                 self.assertIn("client_max_body_size 32m;", block)
                 self.assertIn("client_body_timeout 300s;", block)
                 self.assertIn(f"proxy_pass http://127.0.0.1:{SERVICE_PORT};", block)
+                # location / 本身不必再写一遍；server / speaking 已抬高
                 self.assertNotIn("client_max_body_size", conf[end:])
 
     def test_http_redirect_does_not_proxy_uploads(self) -> None:
@@ -32,3 +45,4 @@ class DeployNginxBodySizeTests(unittest.TestCase):
         self.assertIn("return 301 https://$host$request_uri;", redirect)
         self.assertNotIn("location /api/p4/", redirect)
         self.assertIn("location /api/p4/", https)
+        self.assertIn("location /api/speaking/", https)

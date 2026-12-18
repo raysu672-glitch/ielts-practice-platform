@@ -56,7 +56,7 @@ function buildTestUrl(lesson) {
     } catch (e) {}
     url.searchParams.set('lessonId', lesson.code);
     url.searchParams.set('part', lesson.part || '');
-    url.searchParams.set('v', '20260904g');
+    url.searchParams.set('v', '20261204speed');
     return url.href;
 }
 
