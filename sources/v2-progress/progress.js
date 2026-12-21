@@ -139,7 +139,29 @@
         if (!href) {
             return `<button class="secondary" disabled title="${esc(title || '暂不可用')}">${esc(label)}</button>`;
         }
-        return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+        // 当前页打开：新标签会丢掉 Cursor 端口转发，浏览器就会拒绝连接
+        return `<a class="${cls}" href="${esc(href)}" data-open-content="${esc(href)}">${esc(label)}</a>`;
+    }
+    function openContent(href, title) {
+        const viewer = $('viewer');
+        const frame = $('viewerFrame');
+        if (!viewer || !frame) {
+            location.assign(href);
+            return;
+        }
+        $('dialog').close();
+        $('viewerTitle').textContent = title || '学习内容';
+        frame.src = href;
+        viewer.hidden = false;
+        document.body.classList.add('viewer-open');
+    }
+    function closeContent() {
+        const viewer = $('viewer');
+        const frame = $('viewerFrame');
+        if (!viewer) return;
+        viewer.hidden = true;
+        if (frame) frame.src = 'about:blank';
+        document.body.classList.remove('viewer-open');
     }
     function unitActions(u) {
         // 三项都进真实页面：学习页 / 测试页 / 学生端本单元错题本（需登录）
@@ -153,7 +175,7 @@
             ${linkBtn('primary', testHref, u.route === 'passed' ? '复测' : '测试', '需助教按一单元一测补上单测')}
             ${linkBtn('secondary', wrongHref, '错题本专练', '')}
         </div>
-        <p class="hint">先学或先测都行；测未过的题目会进本单元错题本，可专练后再测。过关只认本单元测试达标。学习/测试打开真实内容页；错题本需先登录学生端。</p>`;
+        <p class="hint">先学或先测都行；测未过的题目会进本单元错题本，可专练后再测。过关只认本单元测试达标。学习/测试在当前页打开真实内容；错题本需先登录学生端。</p>`;
     }
     function stored(key, value) {
         if (demo) return;
@@ -543,11 +565,18 @@
         accept(demoRaw, action);
     }
     document.addEventListener('click', event => {
+        const openLink = event.target.closest('[data-open-content]');
+        if (openLink) {
+            event.preventDefault();
+            openContent(openLink.getAttribute('data-open-content'), openLink.textContent.trim());
+            return;
+        }
         const button = event.target.closest('[data-action]');
         if (!button) return;
         const {action, id} = button.dataset;
         if (action === 'refresh') return refresh();
         if (action === 'close') return $('dialog').close();
+        if (action === 'close-viewer') return closeContent();
         if (action === 'rules') return openPanel(action);
         if (!view?.units.length) return;
         const u = view.unitById[id];

@@ -297,6 +297,22 @@ summary { font-size: 14px; font-weight: 650 }
     color: white; background: var(--teal); border-color: var(--teal);
 }
 .unit-actions [disabled] { opacity: .45; cursor: not-allowed }
+body.viewer-open { overflow: hidden }
+#viewer {
+    position: fixed; inset: 0; z-index: 40;
+    display: grid; grid-template-rows: auto 1fr;
+    background: #f4f7f6;
+}
+#viewer[hidden] { display: none }
+#viewer header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; background: white; border-bottom: 1px solid var(--line);
+}
+#viewer header button {
+    min-height: 36px; padding: 0 12px; border: 1px solid var(--line);
+    background: white; color: var(--teal-deep); font-weight: 700;
+}
+#viewer iframe { width: 100%; height: 100%; border: 0; background: white }
 #content .hint { font-size: 13px; color: var(--muted); margin: 0 0 8px; line-height: 1.45 }
 #content .buttons.extra { margin-top: 8px; padding-top: 12px; border-top: 1px dashed var(--line) }
 .wrong-demo {

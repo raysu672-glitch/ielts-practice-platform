@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>闯关地图 · 藕叶英语</title>
-  <link rel="stylesheet" href="./progress.css?v=20261218h">
-  <script defer src="./progress_model.js?v=20261218h"></script>
-  <script defer src="./demo_data.js?v=20261218h"></script>
-  <script defer src="./progress.js?v=20261218h"></script>
+  <link rel="stylesheet" href="./progress.css?v=20261221a">
+  <script defer src="./progress_model.js?v=20261221a"></script>
+  <script defer src="./demo_data.js?v=20261221a"></script>
+  <script defer src="./progress.js?v=20261221a"></script>
 </head>
 <body>
   <a href="#main" class="skip">跳到地图</a>
@@ -82,6 +82,13 @@
     <header><h2 id="dialogTitle"></h2><button class="close" data-action="close" aria-label="关闭">×</button></header>
     <div id="content"></div>
   </dialog>
+  <div id="viewer" hidden>
+    <header>
+      <button type="button" data-action="close-viewer">返回地图</button>
+      <strong id="viewerTitle">学习内容</strong>
+    </header>
+    <iframe id="viewerFrame" title="学习或测试内容" allow="microphone; autoplay"></iframe>
+  </div>
   <template id="rules">
     <h3>一单元一测，测过才算完成</h3>
     <p>每一格是一个训练单元。该单元自己的过关测试达标，这一格才算完成。学完只标记「已学」，不算过关。整段每格都过关，才点亮段徽章。</p>
