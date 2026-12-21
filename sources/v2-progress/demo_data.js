@@ -67,9 +67,15 @@
             return '../changnanju/index.html?from=' + s + '&to=' + (s + 4);
         }
         if (mt === 'writing_phrase') {
-            return '../xiezuocihuo/index.html?v=20260920phrasealt';
+            var phrase = writingPhraseScope(unitIndex);
+            return '../xiezuocihuo/index.html?v=20260920phrasealt&categoryId=' +
+                encodeURIComponent(phrase.categoryId) + '&from=' + phrase.from + '&to=' + phrase.to;
         }
-        if (mt === 'writing_translate') return '../juzifanyixin/index.html';
+        if (mt === 'writing_translate') {
+            var tr = writingTranslateScope(unitIndex);
+            return '../juzifanyixin/index.html?category=' + encodeURIComponent(tr.category) +
+                '&ids=' + tr.itemIds.join(',');
+        }
         if (mt === 'listening_p4_speed') return '../P4gendu/index.html';
         if (mt === 'speaking_p1') return '/kouyulianxi/index.html?part=p1';
         if (mt === 'speaking_complex') {
@@ -113,7 +119,77 @@
             var from = unitIndex * 5;
             return { questionIndexes: [from, from + 1, from + 2, from + 3, from + 4], scope_total: 5 };
         }
+        if (mt === 'writing_phrase') return writingPhraseScope(unitIndex);
+        if (mt === 'writing_translate') return writingTranslateScope(unitIndex);
         return { scope_total: 1 };
+    }
+
+    /** 与 task_api 词伙切分一致：每类 10 个一组，政府社会类最后一组 8 个 */
+    function writingPhraseScope(unitIndex) {
+        var cats = [
+            ['__foundation__', 20],
+            ['小作文词伙一', 20], ['小作文词伙二', 20], ['小作文词伙三', 20],
+            ['暴力犯罪类', 20], ['家庭旅游类', 20], ['健康饮食类', 20],
+            ['媒体广告类', 20], ['能源环保类', 20], ['品格教育类', 20],
+            ['人文历史类', 20], ['商业职场类', 20], ['网络科技类', 20],
+            ['政府社会类', 18]
+        ];
+        var left = unitIndex;
+        for (var i = 0; i < cats.length; i++) {
+            var total = cats[i][1];
+            var units = Math.ceil(total / 10);
+            if (left < units) {
+                var from = left * 10 + 1;
+                var to = Math.min(total, from + 9);
+                var indexes = [];
+                for (var k = from - 1; k < to; k++) indexes.push(k);
+                return {
+                    categoryId: cats[i][0],
+                    itemIndexes: indexes,
+                    from: from,
+                    to: to,
+                    scope_total: to - from + 1
+                };
+            }
+            left -= units;
+        }
+        return { scope_total: 1 };
+    }
+
+    /** 与 task_api 翻译切分一致：超过 10 句按 5 句一组 */
+    function writingTranslateScope(unitIndex) {
+        var chunks = [
+            ['网络科技类', [1, 2, 3, 4, 5]],
+            ['网络科技类', [6, 7, 8, 9, 10]],
+            ['网络科技类', [11, 12, 13, 14, 15]],
+            ['健康饮食类', [16, 17, 18, 19]],
+            ['媒体商业类', [20, 21, 22, 23, 24]],
+            ['文史音艺类', [25, 26, 27, 28, 29, 30]],
+            ['体育奥运类', [31, 32, 33, 34, 35, 36, 37]],
+            ['政府社会类', [38, 39, 40, 41, 42]],
+            ['政府社会类', [43, 44, 45, 46, 47]],
+            ['政府社会类', [48, 49, 50, 51, 52]],
+            ['政府社会类', [53, 54, 55, 56, 57]],
+            ['政府社会类', [58, 59, 60, 61, 62]],
+            ['政府社会类', [63, 64, 65, 66, 67]],
+            ['政府社会类', [68, 69, 70, 71, 72]],
+            ['政府社会类', [73, 74, 75, 76, 77]],
+            ['政府社会类', [78, 79, 80]],
+            ['城市交通类', [81, 82, 83, 84, 85, 86, 87]],
+            ['教育学习类', [88, 89, 90, 91, 92]],
+            ['教育学习类', [93, 94, 95, 96, 97]],
+            ['教育学习类', [98, 99, 100, 101, 102]],
+            ['教育学习类', [103, 104, 105, 106, 107]],
+            ['教育学习类', [108, 109, 110, 111, 112]],
+            ['教育学习类', [113, 114]]
+        ];
+        var row = chunks[unitIndex] || chunks[0];
+        return {
+            category: row[0],
+            itemIds: row[1].slice(),
+            itemIndexes: row[1].map(function (_, i) { return i; }),
+            scope_total: row[1].length
+        };
     }
 
     function iso(ms) { return new Date(ms).toISOString(); }

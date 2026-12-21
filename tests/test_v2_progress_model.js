@@ -39,6 +39,14 @@ const demoView = Model.build(Demo.create(T0), T0);
 assert.equal(demoView.unitById.dictation_u01.contentRef.groupIndex, 0);
 assert.equal(demoView.unitById.listening_synonym_u03.contentRef.startId, 11);
 assert.equal(demoView.unitById.listening_synonym_u03.contentRef.endId, 15);
+assert.equal(demoView.unitById.writing_phrase_u02.contentRef.categoryId, '__foundation__');
+assert.equal(demoView.unitById.writing_phrase_u02.contentRef.from, 11);
+assert.equal(demoView.unitById.writing_phrase_u02.contentRef.to, 20);
+assert.equal(demoView.unitById.writing_phrase_u02.contentRef.scope_total, 10);
+assert.match(demoView.unitById.writing_phrase_u02.studyUrl, /categoryId=__foundation__/);
+assert.match(demoView.unitById.writing_phrase_u02.studyUrl, /from=11/);
+assert.match(demoView.unitById.writing_phrase_u02.studyUrl, /to=20/);
+assert.deepEqual(demoView.unitById.writing_translate_u01.contentRef.itemIds, [1, 2, 3, 4, 5]);
 
 // 学完打勾不算过关；没有任何测试记录时路程为 0
 let v = Model.build(rawFacts([]), T0);

@@ -389,7 +389,7 @@ function renderQuiz() {
 
   app.innerHTML =
     '<div class="header">' +
-      '<h1> 写作词伙 · 随机测试</h1>' +
+      '<h1> 写作词伙 · ' + (unitScopedVocab(getAllVocab()) ? '本单元测试' : '随机测试') + '</h1>' +
       '<div class="sub">共 ' + TOTAL + ' 题 · 英文拼写测试</div>' +
     '</div>' +
     '<div class="progress-wrap">' +
@@ -505,12 +505,16 @@ function unitScopedVocab(all) {
   var from = parseInt(getQueryParam('from') || '', 10);
   var to = parseInt(getQueryParam('to') || '', 10);
   var refRaw = getQueryParam('content_ref');
+  var itemIndexes = null;
   if (refRaw) {
     try {
       var ref = JSON.parse(refRaw);
       if (ref && ref.categoryId) catId = String(ref.categoryId);
       if (ref && ref.from != null) from = parseInt(ref.from, 10);
       if (ref && ref.to != null) to = parseInt(ref.to, 10);
+      if (ref && Array.isArray(ref.itemIndexes) && ref.itemIndexes.length) {
+        itemIndexes = ref.itemIndexes;
+      }
     } catch (e) {}
   }
   if (!catId) return null;
@@ -519,6 +523,9 @@ function unitScopedVocab(all) {
   // from/to 是分类内 1-based 序号
   if (!isNaN(from) && !isNaN(to) && to >= from) {
     return inCat.slice(from - 1, to);
+  }
+  if (itemIndexes) {
+    return itemIndexes.map(function(i) { return inCat[i]; }).filter(Boolean);
   }
   return inCat.length ? inCat : null;
 }

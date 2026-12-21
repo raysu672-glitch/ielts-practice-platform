@@ -110,6 +110,13 @@
             // 演示数据的 plan_item_id 不在库里；正式登录才带，便于打勾
             if (!demo && u.studyPlanItemId) q.set('plan_item_id', String(u.studyPlanItemId));
             if (u.studyUrl) q.set('study_url', u.studyUrl);
+            if (u.contentRef && Object.keys(u.contentRef).length) {
+                try { q.set('content_ref', JSON.stringify(u.contentRef)); } catch (e) {}
+                const flat = contentRefParams(u.contentRef);
+                Object.keys(flat).forEach(function(k) {
+                    if (k !== 'content_ref') q.set(k, flat[k]);
+                });
+            }
         }
         if (action === 'test' && !demo && u.testPlanItemId) {
             q.set('plan_item_id', String(u.testPlanItemId));
@@ -134,6 +141,25 @@
         Object.keys(flat).forEach(function(k) { q.set(k, flat[k]); });
         const join = base.includes('?') ? '&' : '?';
         return `${base}${join}${q}`;
+    }
+    /** 学习/测试链接都带上本单元范围，避免打开整库 */
+    function withUnitScope(href, u) {
+        if (!href) return '';
+        const abs = absStudyUrl(href);
+        try {
+            const url = new URL(abs, location.origin);
+            const flat = contentRefParams((u && u.contentRef) || {});
+            Object.keys(flat).forEach(function(k) {
+                if (!url.searchParams.has(k) || k === 'content_ref') url.searchParams.set(k, flat[k]);
+            });
+            if (u && u.unitId && !url.searchParams.has('unit_id')) url.searchParams.set('unit_id', u.unitId);
+            if (u && u.moduleType && !url.searchParams.has('module_type')) {
+                url.searchParams.set('module_type', u.moduleType);
+            }
+            return url.pathname + url.search + url.hash;
+        } catch (e) {
+            return abs;
+        }
     }
     function linkBtn(cls, href, label, title) {
         if (!href) {
@@ -165,9 +191,12 @@
     }
     function unitActions(u) {
         // 三项都进真实页面：学习页 / 测试页 / 学生端本单元错题本（需登录）
-        const studyHref = u.studyUrl ? absStudyUrl(u.studyUrl) : studentOpenUrl('study', u);
+        const studyHref = withUnitScope(
+            u.studyUrl ? u.studyUrl : studentOpenUrl('study', u),
+            u
+        );
         const testHref = u.hasUnitTest
-            ? (!demo && u.testPlanItemId ? studentOpenUrl('test', u) : testPageUrl(u))
+            ? withUnitScope(!demo && u.testPlanItemId ? studentOpenUrl('test', u) : testPageUrl(u), u)
             : '';
         const wrongHref = studentOpenUrl('wrong', u);
         return `<div class="unit-actions" role="group" aria-label="本单元可选">
