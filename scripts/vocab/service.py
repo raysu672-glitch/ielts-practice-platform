@@ -933,6 +933,8 @@ def counts(conn) -> dict:
         'SELECT COUNT(*) c FROM words w LEFT JOIN cards c ON c.word_id = w.id '
         'WHERE c.word_id IS NULL AND w.is_head = 1 AND w.screened = 1 AND w.screen_due <= ?',
         (now,)).fetchone()['c']
+    c['know_quiz_left'] = _know_quiz_left_today(conn)
+    c['know_quiz_due'] = know_quiz_eligible_count(conn)
     c['syll_mode'] = syll_mode_for(conn)
     if track == 'beginner':
         c['total'] = conn.execute(
@@ -1001,11 +1003,16 @@ def next_card(conn, force=False) -> dict:
         if r is not None:
             return _payload(conn, 'review', r, c)
 
+    # 认识词隔日四选一：放在到期复习之后、新词之前，每天只抽一小批
+    quiz = pick_know_quiz(conn)
+    if quiz is not None:
+        return {'mode': 'know_quiz', 'card': quiz, 'counts': counts(conn)}
+
     # 2) 新词(每日限额内), 按词频降序取最小 id 未学词；只取族长(is_head=1)，族员随族长卡背面展示
-    #    快筛：认识休眠不建卡；冒头仅从到期休眠池抽 5% 优先复核
+    #    快筛：认识休眠不建卡；认识词改走隔日四选一，不再以自评卡冒头
     #    零基础：新词限制在第一册（book=1）
     if c['new_today'] < c['new_limit']:
-        probes = probe_ids_today(conn, now)
+        probes = []
         book_sql = ''
         if c.get('track') == 'beginner':
             book_sql = ' AND (w.book = 1 OR w.book IS NULL) '
@@ -1091,8 +1098,11 @@ def next_card(conn, force=False) -> dict:
             return {'mode': 'wait', 'wait_seconds': int(wait) + 1,
                     'next_due': r['due'], 'counts': c}
 
-    # 5) 库里没有任何可投卡：仍可探针；否则 done
+    # 5) 库里没有任何可投卡：仍可抽认识词四选一 / 探针；否则 done
     #    若旧词复习已达日额度但仍有到期债，标记 review_capped，完成页好解释。
+    quiz = pick_know_quiz(conn)
+    if quiz is not None:
+        return {'mode': 'know_quiz', 'card': quiz, 'counts': counts(conn)}
     pr = _pick_probe_card(conn)
     if pr is not None:
         p = _payload(conn, 'review', pr, c)
@@ -1119,7 +1129,7 @@ def _new_reserve_due(conn, c: dict) -> bool:
     if c['reviews_today'] < (c['new_today'] + 1) * NEW_RESERVE_AFTER:
         return False
     # 确认真有新词可取，免得空转（与第 2 优先级同口径，只做存在性判断）
-    probes = probe_ids_today(conn, now_iso())
+    probes = []
     marks = (','.join('?' * len(probes))) or '-1'
     book_sql = ''
     if c.get('track') == 'beginner':
@@ -1167,10 +1177,42 @@ def _payload(conn, mode, row, c) -> dict:
         card['reps'] = 0
         card['lapses'] = 0
         card['state'] = 'new'
-    # 前端封顶提示（方案 A）：新词首次见面封顶模糊；前 EASY_MIN_REPS 次不见秒懂
-    card['first_cap'] = (mode == 'new') or (card['reps'] == 0 and card['state'] == 'new')
-    card['easy_cap'] = card['reps'] < EASY_MIN_REPS
+    # 记得/秒懂按新规则走，不再把第一次见面封成模糊
+    card['first_cap'] = False
+    card['easy_cap'] = False
     return {'mode': mode, 'card': card, 'counts': c}
+
+
+def _card_still_learning(card) -> bool:
+    """新词或仍在学习/重学步：点「记得」当天收工，转天四选一。"""
+    if card is None:
+        return True
+    return fsrs_api.card_state_str(card) in ('learning', 'relearning')
+
+
+def _seconds_until_next_study_day() -> int:
+    nxt = datetime.fromisoformat(beijing_day_start_iso_next())
+    if nxt.tzinfo is None:
+        nxt = nxt.replace(tzinfo=timezone.utc)
+    return max(0, int((nxt - datetime.now(timezone.utc)).total_seconds()))
+
+
+def _promote_known_for_quiz(conn, word_id: int, card, rating: int, dur_ms, kind, slow) -> dict:
+    """记得/秒懂：标成认识，当天不再出这张卡，下一学习日起四选一。"""
+    if card is None:
+        card = fsrs_api.new_card()
+    card = dict(card)
+    card['due'] = beijing_day_start_iso_next()
+    db.save_card(conn, word_id, card, rating, dur_ms, kind, slow)
+    _mark_know(conn, word_id, quiz_next_day=(rating == 3))
+    conn.commit()
+    return {
+        'ok': True,
+        'state': 'known',
+        'due_in': _seconds_until_next_study_day(),
+        'know_sleep': True,
+        'know_sleep_kind': 'easy' if rating == 4 else 'remember',
+    }
 
 
 def do_review(conn, word_id: int, rating: int, dur_ms=None, kind=None, slow=None,
@@ -1202,17 +1244,8 @@ def do_review(conn, word_id: int, rating: int, dur_ms=None, kind=None, slow=None
         row_reps = conn.execute(
             'SELECT reps FROM cards WHERE word_id=?', (word_id,)).fetchone()
         reps_before = row_reps['reps'] if row_reps else 0
-    # A1：新词第一次评分（尚无卡）最高「模糊」——翻面后短期记忆不能当「记得」
-    # 系统自动超时(slow=1)本来就是 2，不受影响。
-    if card is None and rating > 2 and not slow:
-        rating = 2
-        if kind not in ('seen', 'taught'):
-            kind = 'first_cap'
-    # A2：前 EASY_MIN_REPS 次见面不允许「秒懂」
-    if reps_before < EASY_MIN_REPS and rating == 4 and not slow:
-        rating = 3
-        if kind not in ('seen', 'taught', 'timeout', 'first_cap'):
-            kind = 'easy_cap'
+    # 新词第一次也可以点记得/秒懂：记得当天收工、转天四选一；秒懂按筛词认识处理。
+    # 系统自动超时(slow=1)仍记模糊，不受这条影响。
     # 门控：今日首次评一张"当天之前就存在、且当时已到期"的卡，才计入 due_done。
     # 必须排除当天新建的卡（缺陷②）：新学卡的学习步当天就会到期，
     # 若算进"清旧账"，分子会被自己当天的新卡灌水
@@ -1248,6 +1281,11 @@ def do_review(conn, word_id: int, rating: int, dur_ms=None, kind=None, slow=None
         return {'ok': True, 'state': fsrs_api.card_state_str(updated),
                 'due_in': int(fsrs_api.due_in_seconds(updated)), 'probe': True,
                 'probe_kept_due': True}
+    # 秒懂：一律按筛词「认识」处理。记得：学习中的词当天不再出现，转天四选一。
+    if not is_probe and not slow and rating == 4:
+        return _promote_known_for_quiz(conn, word_id, card, rating, dur_ms, kind, slow)
+    if not is_probe and not slow and rating == 3 and _card_still_learning(card):
+        return _promote_known_for_quiz(conn, word_id, card, rating, dur_ms, kind, slow)
     # 系统代评（背面 10s slow / 正面 5s timeout）：不算学生主动「模糊」，调度要分开
     is_auto = bool(slow) or kind == 'timeout'
     # 当天已有主动模糊次数（不含本条）：用于「再插一次」与「别无限循环」
@@ -1444,6 +1482,10 @@ SCREEN_FIRST_MAX_DAYS = 14
 SCREEN_DUE_MIN_DAYS = 30
 SCREEN_DUE_MAX_DAYS = 60
 SCREEN_RESURFACE_DAY_CAP = 40
+# 认识词隔日四选一：每天只抽一小批，避免拖慢主进度
+KNOW_QUIZ_PER_DAY = 8
+KNOW_QUIZ_PASS_MIN_DAYS = 30
+KNOW_QUIZ_PASS_MAX_DAYS = 60
 SCREEN_HIST_MAX = 30
 # 旧单卡早停阈值（兼容旧客户端）；新表单走本页比例
 SCREEN_NO_KNOW_STOP = 200
@@ -1472,15 +1514,219 @@ def _screen_hist_push(conn, word_id: int, answer: str) -> None:
     _meta_set(conn, 'screen_hist', json.dumps(h[-SCREEN_HIST_MAX:], ensure_ascii=False))
 
 
-def _mark_know(conn, word_id: int) -> None:
+def _mark_know(conn, word_id: int, quiz_next_day: bool = False) -> None:
     days = random.randint(SCREEN_FIRST_MIN_DAYS, SCREEN_FIRST_MAX_DAYS)
     due = datetime.now(timezone.utc) + timedelta(days=days)
-    conn.execute('UPDATE words SET screened=1, screen_due=? WHERE id=?',
-                 (due.isoformat(), word_id))
+    now = datetime.now(timezone.utc).isoformat()
+    # 筛词/秒懂是熟悉词：先休眠 7~14 天，到期再核对。
+    # 学习中点「记得」把握没那么稳，下一个学习日就四选一。
+    quiz_due = beijing_day_start_iso_next() if quiz_next_day else due.isoformat()
+    conn.execute(
+        'UPDATE words SET screened=1, screen_due=?, screen_at=?, know_quiz_due=? WHERE id=?',
+        (due.isoformat(), now, quiz_due, word_id))
 
 
 def _mark_no(conn, word_id: int) -> None:
-    conn.execute('UPDATE words SET screened=3, screen_due=NULL WHERE id=?', (word_id,))
+    conn.execute(
+        'UPDATE words SET screened=3, screen_due=NULL, know_quiz_due=NULL WHERE id=?',
+        (word_id,))
+
+
+def _know_quiz_done_today(conn) -> int:
+    if get_meta(conn, 'know_quiz_day', '') != _today_str():
+        return 0
+    return as_int(get_meta(conn, 'know_quiz_n', '0'), 0) or 0
+
+
+def _know_quiz_left_today(conn) -> int:
+    return max(0, KNOW_QUIZ_PER_DAY - _know_quiz_done_today(conn))
+
+
+def _know_quiz_eligible_sql() -> str:
+    """认识且未建卡：当天刚标的不算；到期或旧数据未排期的可抽。"""
+    return (
+        "w.is_head = 1 AND w.screened = 1 "
+        "AND (w.screen_at IS NULL OR w.screen_at < ?) "
+        "AND w.know_quiz_due IS NOT NULL AND w.know_quiz_due <= ?"
+    )
+
+
+def know_quiz_eligible_count(conn) -> int:
+    today = beijing_day_start_iso()
+    now = now_iso()
+    book = ''
+    if get_meta(conn, 'track', 'normal') == 'beginner':
+        book = ' AND (w.book = 1 OR w.book IS NULL) '
+    return conn.execute(
+        'SELECT COUNT(*) c FROM words w LEFT JOIN cards c ON c.word_id = w.id WHERE '
+        + _know_quiz_eligible_sql() + book,
+        (today, now)).fetchone()['c']
+
+
+def _know_quiz_distractors(conn, word_id: int, gloss: str) -> list:
+    """抽 3 个像样干扰项：释义不同、尽量不是过短虚词。"""
+    rows = conn.execute(
+        'SELECT gloss FROM words WHERE id != ? AND is_head = 1 '
+        'AND gloss IS NOT NULL AND gloss != "" AND gloss != ? '
+        'AND length(gloss) >= 2 '
+        'ORDER BY RANDOM() LIMIT 24',
+        (word_id, gloss)).fetchall()
+    out = []
+    seen = {gloss}
+    for r in rows:
+        g = (r['gloss'] or '').strip()
+        if not g or g in seen:
+            continue
+        seen.add(g)
+        out.append(g)
+        if len(out) >= 3:
+            break
+    # 词库异常时兜底，保证总能组成四选一
+    filler = ['放弃', '出现', '决定', '环境', '方法', '结果']
+    for g in filler:
+        if len(out) >= 3:
+            break
+        if g not in seen:
+            seen.add(g)
+            out.append(g)
+    return out[:3]
+
+
+def _know_quiz_build(conn, row) -> dict:
+    gloss = (row['gloss'] or '').strip()
+    options = [gloss] + _know_quiz_distractors(conn, row['word_id'], gloss)
+    rng = random.Random(_today_str() + ':kq:' + str(row['word_id']))
+    rng.shuffle(options)
+    active = {
+        'word_id': row['word_id'],
+        'options': options,
+        'answer': gloss,
+    }
+    _meta_set(conn, 'know_quiz_active', json.dumps(active, ensure_ascii=False))
+    conn.commit()
+    return {
+        'word_id': row['word_id'],
+        'word': row['word'],
+        'phonetic': row['p'],
+        'options': options,
+        'know_quiz': True,
+    }
+
+
+def pick_know_quiz(conn) -> dict:
+    """取一张今日认识词四选一；有未答完的题则继续同一题。"""
+    if _know_quiz_left_today(conn) <= 0:
+        return None
+    raw = get_meta(conn, 'know_quiz_active', '')
+    if raw:
+        try:
+            active = json.loads(raw)
+        except ValueError:
+            active = None
+        if active and active.get('word_id'):
+            row = conn.execute(
+                'SELECT w.id AS word_id, w.word, w.gloss, w.p, w.screened FROM words w '
+                'WHERE w.id = ? AND w.screened = 1',
+                (active['word_id'],)).fetchone()
+            if row is not None and active.get('options'):
+                return {
+                    'word_id': row['word_id'],
+                    'word': row['word'],
+                    'phonetic': row['p'],
+                    'options': active['options'],
+                    'know_quiz': True,
+                }
+        _meta_set(conn, 'know_quiz_active', '')
+    today = beijing_day_start_iso()
+    now = now_iso()
+    book = ''
+    if get_meta(conn, 'track', 'normal') == 'beginner':
+        book = ' AND (w.book = 1 OR w.book IS NULL) '
+    # 今天已抽过的不再出
+    done_ids = []
+    try:
+        done_ids = json.loads(get_meta(conn, 'know_quiz_done_ids_' + _today_str(), '[]'))
+    except ValueError:
+        done_ids = []
+    exclude = ''
+    params = [today, now]
+    if done_ids:
+        exclude = ' AND w.id NOT IN (' + ','.join('?' * len(done_ids)) + ') '
+        params.extend(int(x) for x in done_ids)
+    row = conn.execute(
+        'SELECT w.id AS word_id, w.word, w.gloss, w.p FROM words w '
+        'LEFT JOIN cards c ON c.word_id = w.id WHERE '
+        + _know_quiz_eligible_sql() + book + exclude +
+        ' ORDER BY RANDOM() LIMIT 1',
+        params).fetchone()
+    if row is None:
+        return None
+    return _know_quiz_build(conn, row)
+
+
+def submit_know_quiz(conn, word_id: int, choice: str) -> dict:
+    """提交四选一。错：打回不会并进入学习；对：只算这次通过，再拉长间隔。"""
+    word_id = as_int(word_id, None, 1, SQLITE_MAX_INT)
+    if word_id is None:
+        return {'error': 'word_id required'}
+    choice = (choice or '').strip()
+    if not choice:
+        return {'error': 'choice required'}
+    raw = get_meta(conn, 'know_quiz_active', '')
+    try:
+        active = json.loads(raw) if raw else None
+    except ValueError:
+        active = None
+    if not active or int(active.get('word_id') or 0) != word_id:
+        return {'error': 'no active quiz'}
+    options = active.get('options') or []
+    if choice not in options:
+        return {'error': 'invalid choice'}
+    answer = (active.get('answer') or '').strip()
+    ok = choice == answer
+    today = _today_str()
+    if get_meta(conn, 'know_quiz_day', '') != today:
+        _meta_set(conn, 'know_quiz_day', today)
+        _meta_set(conn, 'know_quiz_n', 0)
+    _meta_set(conn, 'know_quiz_n', _know_quiz_done_today(conn) + 1)
+    done_key = 'know_quiz_done_ids_' + today
+    try:
+        done_ids = json.loads(get_meta(conn, done_key, '[]'))
+    except ValueError:
+        done_ids = []
+    if word_id not in done_ids:
+        done_ids.append(word_id)
+    _meta_set(conn, done_key, json.dumps(done_ids))
+    _meta_set(conn, 'know_quiz_active', '')
+    if ok:
+        days = random.randint(KNOW_QUIZ_PASS_MIN_DAYS, KNOW_QUIZ_PASS_MAX_DAYS)
+        due = (datetime.now(timezone.utc) + timedelta(days=days)).isoformat()
+        conn.execute(
+            'UPDATE words SET screened=1, screen_due=?, know_quiz_due=? WHERE id=?',
+            (due, due, word_id))
+    else:
+        # 选错：不当成已会，打回不会，重新学。不区分当初瞎点还是后来忘了。
+        conn.execute(
+            'UPDATE words SET screened=3, screen_due=NULL, know_quiz_due=NULL WHERE id=?',
+            (word_id,))
+        row = conn.execute('SELECT card FROM cards WHERE word_id=?', (word_id,)).fetchone()
+        if row is not None:
+            due_now = now_iso()
+            try:
+                card = json.loads(row['card'])
+            except (TypeError, ValueError):
+                card = {}
+            card['due'] = due_now
+            conn.execute(
+                'UPDATE cards SET due=?, card=? WHERE word_id=?',
+                (due_now, json.dumps(card, ensure_ascii=False), word_id))
+    conn.commit()
+    return {
+        'ok': True,
+        'correct': ok,
+        'answer': answer,
+        'know_quiz_left': _know_quiz_left_today(conn),
+    }
 
 
 def screen_page(conn, limit: int = None) -> dict:
@@ -2279,6 +2525,14 @@ class Handler(BaseHTTPRequestHandler):
             with _LOCK:
                 res['next'] = screen_next(_CONN) if not res['terminated'] else {'mode': 'done'}
                 res['progress'] = screen_progress(_CONN)
+            return self._json(res)
+        if u.path == '/api/know_quiz':
+            with _LOCK:
+                res = submit_know_quiz(_CONN, body.get('word_id'), body.get('choice'))
+            if 'error' in res:
+                return self._json(res, 400)
+            with _LOCK:
+                res['next'] = next_card(_CONN)
             return self._json(res)
         if u.path == '/api/phonics/complete':
             with _LOCK:
