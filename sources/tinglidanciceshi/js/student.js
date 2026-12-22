@@ -2884,6 +2884,7 @@ function openListeningIframe(moduleId, taskOpts) {
     startPracticeClock();
     showScreen('listeningScreen');
     document.body.classList.add('module-iframe-open');
+    document.body.classList.add('listening-iframe-open');
     const listeningTitle = document.querySelector('#listeningScreen h2');
     if (listeningTitle) listeningTitle.textContent = dictation.name + '学习';
     const params = {
@@ -2891,7 +2892,7 @@ function openListeningIframe(moduleId, taskOpts) {
         module_type: dictation.id,
         module_name: dictation.name,
         mode: 'study',
-        v: '20260828spell'
+        v: '20261222input'
     };
     if (taskOpts && typeof taskOpts === 'object') {
         if (taskOpts.group != null && taskOpts.group !== '') params.group = taskOpts.group;
@@ -2900,8 +2901,10 @@ function openListeningIframe(moduleId, taskOpts) {
         if (taskOpts.unit_id) params.unit_id = taskOpts.unit_id;
         if (taskOpts.content_version) params.content_version = taskOpts.content_version;
     }
-    document.getElementById('listeningIframe').src = appendModuleParams(dictation.studyPage, params);
-    bindIframePracticeClock(document.getElementById('listeningIframe'));
+    const listeningIframe = document.getElementById('listeningIframe');
+    listeningIframe.setAttribute('scrolling', 'yes');
+    listeningIframe.src = appendModuleParams(dictation.studyPage, params);
+    bindIframePracticeClock(listeningIframe);
 }
 
 function exitListening() {
@@ -2918,6 +2921,7 @@ function exitListening() {
         window._currentModule = null;
         document.getElementById('listeningIframe').src = '';
         document.body.classList.remove('module-iframe-open');
+        document.body.classList.remove('listening-iframe-open');
         showStudentHome();
         try { loadTodayTasks(); } catch(e) {}
     }, 700);
