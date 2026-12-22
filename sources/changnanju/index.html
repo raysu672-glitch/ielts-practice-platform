@@ -993,31 +993,6 @@ function checkABC(bi) {
   const value = input.value.trim().toLowerCase();
   if (!value) return;
 
-  // Check trap words first
-  if (box.trap) {
-    const trapWords = box.trap.match(/[a-zA-Z]+/g) || [];
-    for (const tw of trapWords) {
-      if (tw.length > 3 && value === tw.toLowerCase()) {
-        // Fell into trap!
-        input.classList.add('wrong-input');
-        input.classList.remove('correct-input');
-        document.getElementById('abcItem' + bi).classList.add('wrong');
-        document.getElementById('icon' + bi).textContent = '\u274C';
-        document.getElementById('icon' + bi).classList.add('show');
-        if (document.getElementById('err' + bi)) {
-          document.getElementById('err' + bi + 'msg').textContent = box.trap;
-          document.getElementById('err' + bi).classList.add('show');
-        }
-        setTimeout(() => {
-          input.classList.remove('wrong-input');
-          document.getElementById('abcItem' + bi).classList.remove('wrong');
-          document.getElementById('icon' + bi).classList.remove('show');
-        }, 5000);
-        return;
-      }
-    }
-  }
-
   // Core-word matching: input must match a word/phrase in en[] or cn[]
   // en[] contains ONLY the core words from the answer (no filler words like "the"/"a")
   // Exception: when the answer itself IS a short function word (it, we, they, is, are...)
@@ -1092,16 +1067,47 @@ function checkABC(bi) {
     document.getElementById('icon' + bi).classList.add('show');
     document.getElementById('abcItem' + bi).classList.add('wrong');
     _activityLog('sentence.abc_submit', '主谓宾填空错误 #' + bi, { box_index: bi, correct: false });
-    // Show generic error if no trap bubble
-    if (!box.trap || !document.getElementById('err' + bi)) {
-      // Just mark wrong temporarily
+    // 陷阱提示只拦错误答案。提示原文里常出现正确答案（如 learning），
+    // 先判对再判陷阱，避免正确答案被自己的提示词误伤。
+    const hitTrap = abcInputHitsTrap(value, box, boxKey);
+    if (hitTrap && document.getElementById('err' + bi)) {
+      document.getElementById('err' + bi + 'msg').textContent = abcTrapStudentMessage(box.trap);
+      document.getElementById('err' + bi).classList.add('show');
     }
     setTimeout(() => {
       input.classList.remove('wrong-input');
       document.getElementById('abcItem' + bi).classList.remove('wrong');
       document.getElementById('icon' + bi).classList.remove('show');
-    }, 1500);
+    }, hitTrap ? 5000 : 1500);
   }
+}
+
+function abcAcceptedAnswerWords(box, boxKey) {
+  const words = new Set();
+  const add = (text) => {
+    String(text || '').toLowerCase().match(/[a-z]+/g)?.forEach((w) => words.add(w));
+  };
+  (boxKey && boxKey.en ? boxKey.en : []).forEach(add);
+  add(box && box.answer);
+  add(boxKey && boxKey.raw);
+  return words;
+}
+
+function abcInputHitsTrap(value, box, boxKey) {
+  if (!box || !box.trap) return false;
+  const accepted = abcAcceptedAnswerWords(box, boxKey);
+  const trapWords = box.trap.match(/[a-zA-Z]+/g) || [];
+  for (const tw of trapWords) {
+    const word = tw.toLowerCase();
+    if (word.length > 3 && value === word && !accepted.has(word)) return true;
+  }
+  return false;
+}
+
+function abcTrapStudentMessage(trap) {
+  const text = String(trap || '');
+  const quoted = text.match(/[“"]([^”"]+)[”"]/);
+  return quoted ? quoted[1].trim() : text;
 }
 
 function unlockNextBox(bi) {
