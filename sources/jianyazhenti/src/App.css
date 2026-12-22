@@ -543,9 +543,126 @@
 }
 
 /* 听力地图 / 过程图 / 柱状图：原站 OSS 防盗链会 403，需走本地 exam-data */
+.paper-html input.answer[type='text'],
+.paper-html input[type='text'][data-question-num],
+.fallback-input {
+  border: 1px solid #c5d0dc;
+  border-radius: 6px;
+  background: #fff;
+  padding: 0.28rem 0.5rem;
+  min-width: 6.5rem;
+}
+
 .paper-html .qt-h,
 .paper-html .qt-topic {
   margin: 0.75rem 0 1rem;
+}
+
+.paper-html .match-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1rem 1.5rem;
+  align-items: start;
+  margin: 0.85rem 0 0.4rem;
+}
+
+.paper-html .match-pane {
+  min-width: 0;
+}
+
+.paper-html .qt-d {
+  border: 1px solid #c9d3e0;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.75rem 0.9rem 0.55rem;
+}
+
+.paper-html .qt-d2,
+.paper-html .qt-f {
+  margin: 0 0 0.55rem;
+  font-weight: 700;
+  color: #1b2430;
+}
+
+.paper-html .qt-d3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.38rem 0.15rem;
+  border-bottom: 1px solid #eef2f6;
+  line-height: 1.45;
+}
+
+.paper-html .qt-d3:last-child {
+  border-bottom: 0;
+}
+
+.paper-html .qt-d3 span {
+  flex: 0 0 1.25rem;
+  font-weight: 700;
+}
+
+.paper-html .qt-g {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.4rem 0;
+}
+
+.paper-html .qt-g2 {
+  flex: 0 0 auto;
+  min-width: 1.4rem;
+  font-weight: 700;
+}
+
+.paper-html .match-questions .qt-g2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.paper-html .qt-g > div[style*='flex'] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.paper-html .qt-g input.answer[type='text'],
+.paper-html .qt-g input[type='text'][data-question-num],
+.paper-html .match-questions input.answer[type='text'],
+.paper-html .match-questions input[type='text'][data-question-num] {
+  flex: 0 0 5.6rem;
+  width: 5.6rem;
+  min-width: 5.6rem;
+  max-width: 5.6rem;
+  margin-left: auto;
+  text-align: center;
+}
+
+.paper-html .match-split table {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+.paper-html .match-options td,
+.paper-html .match-questions td {
+  border-color: #d5dde7;
+}
+
+.question-pane {
+  container-type: inline-size;
+}
+
+@container (max-width: 640px) {
+  .paper-html .match-split {
+    grid-template-columns: 1fr;
+  }
 }
 
 .paper-html .qt-img,
