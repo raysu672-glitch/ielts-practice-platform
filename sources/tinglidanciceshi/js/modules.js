@@ -670,16 +670,25 @@ function appendModuleParams(url, params) {
         const finalUrl = new URL(url, window.location.href);
         Object.keys(params).forEach(function(key) {
             if (params[key] !== undefined && params[key] !== null && params[key] !== '') {
+                // 口语 P2 用 mode=apply|memorize 区分套题/素材；不要被学生壳的 mode=study 盖掉
+                if (key === 'mode') {
+                    const existing = finalUrl.searchParams.get('mode');
+                    if (existing === 'apply' || existing === 'memorize') return;
+                }
                 finalUrl.searchParams.set(key, params[key]);
             }
         });
         return finalUrl.href;
     } catch (e) {
+        const keepP2Mode = /[?&]mode=(apply|memorize)\b/.test(url);
         const query = Object.keys(params).filter(function(key) {
-            return params[key] !== undefined && params[key] !== null && params[key] !== '';
+            if (params[key] === undefined || params[key] === null || params[key] === '') return false;
+            if (keepP2Mode && key === 'mode') return false;
+            return true;
         }).map(function(key) {
             return encodeURIComponent(key) + '=' + encodeURIComponent(params[key]);
         }).join('&');
+        if (!query) return url;
         return url + (url.indexOf('?') >= 0 ? '&' : '?') + query;
     }
 }
