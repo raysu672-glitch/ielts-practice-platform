@@ -871,6 +871,25 @@
             border: none;
         }
 
+        /* iOS / 微信：fixed + overflow:hidden 会让 iframe 里的输入框点不进去、键盘不弹 */
+        @supports (-webkit-touch-callout: none) {
+            body.listening-iframe-open {
+                overflow: auto;
+                height: auto;
+                max-height: none;
+            }
+            #listeningScreen.active {
+                position: absolute;
+                overflow: visible;
+                height: 100%;
+                max-height: none;
+            }
+            #listeningScreen iframe {
+                overflow: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+
         #progressTable {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;

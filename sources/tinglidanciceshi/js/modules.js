@@ -418,7 +418,7 @@ var MODULES = [
     { id: 'ielts_core', name: '雅思核心800词', target_type: 'dynamic', targets: { 6: 65, 6.5: 80, 7: 95 }, unit: '%', url: '', icon: 'star' },
     { id: 'grammar', name: '基础语法', target_type: 'dynamic', targets: { 6: 75, 6.5: 85, 7: 85 }, unit: '%', url: '', icon: 'academic' },
     { id: 'reading_synonym', name: '阅读同义替换', target_type: 'dynamic', targets: { 6: 70, 6.5: 80, 7: 90 }, unit: '%', url: '../tongyitihuan/index.html?v=20261215preview', test_url: '../tongyitihuanceshi/index.html?v=20260918syn', icon: 'eye' },
-    { id: 'sentence', name: '长难句分析', target_type: 'dynamic', targets: { 6: 60, 6.5: 80, 7: 80 }, unit: '%', url: '../changnanju/index.html?v=20261216en', test_url: '../changnanjuceshi/index.html?v=20261215wb', icon: 'analysis' },
+    { id: 'sentence', name: '长难句分析', target_type: 'dynamic', targets: { 6: 60, 6.5: 80, 7: 80 }, unit: '%', url: '../changnanju/index.html?v=20261222trap', test_url: '../changnanjuceshi/index.html?v=20261215wb', icon: 'analysis' },
     { id: 'dictation', name: '听力1000词', target_type: 'dynamic', targets: { 6: 70, 6.5: 80, 7: 90 }, unit: '%', url: '', icon: 'headphones' },
     { id: 'listening_basic', name: '听力基础词汇', target_type: 'dynamic', targets: { 6: 70, 6.5: 80, 7: 90 }, unit: '%', url: '', icon: 'headphones' },
     { id: 'listening_synonym', name: '听力同义替换', target_type: 'dynamic', targets: { 6: 70, 6.5: 80, 7: 90 }, unit: '%', url: '../daanjutingxie/index.html?v=20261124listen4', test_url: '../daanjutingxieceshi/index.html?v=20261215wb', icon: 'headphones' },
@@ -670,16 +670,25 @@ function appendModuleParams(url, params) {
         const finalUrl = new URL(url, window.location.href);
         Object.keys(params).forEach(function(key) {
             if (params[key] !== undefined && params[key] !== null && params[key] !== '') {
+                // 口语 P2 用 mode=apply|memorize 区分套题/素材；不要被学生壳的 mode=study 盖掉
+                if (key === 'mode') {
+                    const existing = finalUrl.searchParams.get('mode');
+                    if (existing === 'apply' || existing === 'memorize') return;
+                }
                 finalUrl.searchParams.set(key, params[key]);
             }
         });
         return finalUrl.href;
     } catch (e) {
+        const keepP2Mode = /[?&]mode=(apply|memorize)\b/.test(url);
         const query = Object.keys(params).filter(function(key) {
-            return params[key] !== undefined && params[key] !== null && params[key] !== '';
+            if (params[key] === undefined || params[key] === null || params[key] === '') return false;
+            if (keepP2Mode && key === 'mode') return false;
+            return true;
         }).map(function(key) {
             return encodeURIComponent(key) + '=' + encodeURIComponent(params[key]);
         }).join('&');
+        if (!query) return url;
         return url + (url.indexOf('?') >= 0 ? '&' : '?') + query;
     }
 }

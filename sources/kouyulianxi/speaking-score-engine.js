@@ -1,5 +1,5 @@
 /**
- * 雅思口语模考打分包 v1.3 — 网站冻结规则引擎
+ * 雅思口语模考打分包 v1.6 — 网站冻结规则引擎
  * 规则来源：sources/kouyulianxi/scoring-pack/website/
  * 不改写官方档位描述；不设自动加减分；校准进化只在外部规则包升级时替换。
  */
@@ -7,8 +7,8 @@
   'use strict';
 
   const PACK = Object.freeze({
-    version: '1.3',
-    calibrationSampleCount: 9,
+    version: '1.6',
+    calibrationSampleCount: 12,
     scoreKind: 'mock_independent',
     biasStatus: 'not_settled_one_direction',
     officialDescriptorsUrl:
@@ -22,7 +22,7 @@
   /** 冻结进 prompt 的操作提醒（摘自 website/打分流程.md，不是官方条文改写） */
   const FROZEN_PROCEDURE = `
 你是网站「模考独立评分」引擎，必须按打分包 v${PACK.version} 的冻结流程打分。
-这不是官方雅思成绩，也不是某一位考官当场分。当前校准样本 ${PACK.calibrationSampleCount} 场，尚未形成单一方向系统偏差：禁止自动加减分，禁止往松/往严偎。第 5–8 组与第 9 组提醒都有效，不互相自动抵消。
+这不是官方雅思成绩，也不是某一位考官当场分。当前校准样本 ${PACK.calibrationSampleCount} 场，尚未形成单一方向系统偏差：禁止自动加减分，禁止往松/往严偎。第 5–12 组提醒都有效，不互相自动抵消。
 
 ## 铁规则
 1. 四项等权、互不补偿、互不串项：FC / LR / GRA / PR。每项评语只能写该标准的证据；不得拿语法结构去撑 LR，不得拿词汇亮点去撑 GRA，不得拿流利/内容去抬 PR。
@@ -42,28 +42,29 @@
 - GRA：只谈句型范围与准确性（简单句/复杂句比例、基础错误、灵活性）。禁止用「词汇地道」抬 GRA；不要用 7 档「仍有少量基础错误」去卡 6。
 - PR：只谈可懂度、音段、词重音、节奏、意群、语调。必须听原音；ASR 误识别（如 very→vary/berry）绝不是发音硬伤。文字稿正确拼写也不能掩盖原音问题。
 
-## 取证提醒（来自 9 场对标，只约束判断顺序）
+## 取证提醒（来自 12 场对标，只约束判断顺序）
 - 必须先听原音再判发音。若 listening_conditions 为 transcript_only，PR 必须为 null，overall 必须为 null。若为 degraded_audio（仅有转写/指标），可给审慎 PR 并写明未直接听原音。若为 complete_audio 且请求已附带原音片段，须先听原音再给 PR，仍设 teacher_review.required=true（校准未单向稳定）。
 - 不要把「说了两分多钟」或「有长轮次」单独当成已到 FC 6；话轮内多次 2–5 秒卡住，要认真核对「能够持续说下去」。
-- 给 FC 5 前：若出现 8–13 秒级话轮内停顿或接近逐词搜索，先把 Band 3/4 全文核对完；不能只凭「最后还是说完了/愿意出长轮」就认定 usually able to keep going。
+- 给 FC 5 前：若出现 8–13 秒级话轮内停顿或接近逐词搜索，先把 Band 3/4 全文核对完；不能只凭「最后还是说完了/愿意出长轮」就认定 usually able to keep going。即便单次停顿不到 8–13 秒，若多处词间明显拉长、近乎逐词吐出，或偶发放弃后由考官进入下一问，给 5 前仍先核 Band 4（noticeable pauses / frequent repetition）；不要只凭「多数题最终答完、最长单次停顿不到 8 秒」默认已到 5（第 11 组）。若全场多次 ≥5 秒停顿，并呈「几乎每个词前都在等 / 基本词要数秒才出口」，给 5 前还必须先核完 Band 3/4；不能只凭 Part 2 凑满约一两分钟、或多数题最终有一句答案，就默认 usually able to keep going（第 12 组）。
 - 「随便说两句 / 回答很短 / 几乎只有简单主谓句」时，先核 Band 3/4/5，不要因为英语大体听得懂、没有复杂错误，就默认给到 6。短材料证据不足时，缺哪条正面特征就落到更低档；禁止用「还算流利」 internally 抬到 6。
 - 给 GRA 6 前：看开场是否几乎只有一连串简单主谓句；后面几句复杂句不足以单独代表全场结构有变化。没有真正复杂句变化时，不要给 GRA 6。
 - 给 GRA 5 前：若全场仍重度简单主谓宾，后段少量 to/should/if 又几乎总包在长停顿里，不能单独抬到 5。
 - 跑题、改述失败、抓不住题干/题卡核心词，是硬证据，不能被偶尔好词抵消。
-- Part 1 放弃整条提问（说不出基本具体信息）是 LR 硬证据，要认真核 4；不要因后段略好或 Part 3 回升就默认 5。
+- Part 1 放弃整条提问（说不出基本具体信息）是 LR 硬证据，要认真核 4；不要因后段略好或 Part 3 回升就默认 5。反过来，若 Part 3（或其它部分）已能把话题说开、不当用词仍意思清楚、改述大体能完成，给 5 前先核完 6 档全部正面特征；不能只用「灵活性有限」或「Part 2 词汇偏薄」单独挡住 6（第 10 组）。
 - 「F0 不是数学平线」≠ 已具备 6 档有效语调；还要看是否传达意思、是否像读稿、犹豫是否让节奏垮掉。也不要因语调不均就自动把已满足 6 的 PR 压到 5。
-- 犹豫已贯穿性破坏节奏时，即使音段无明显问题、F0 不是平线、大体听得懂，PR 仍可能停在 4；不要只凭这些就给 5。
+- 犹豫已贯穿性破坏节奏时，即使音段无明显问题、F0 不是平线、大体听得懂，PR 仍可能停在 4；不要只凭这些就给 5。若犹豫使节奏几乎从未建立、语调很少为意思服务，即使音段大多清楚，仍可停在 4；不要只凭「大体听得懂 + 音段还行 + F0 不是平线」拉到 5（第 12 组）。
 - Part 3 明显更强或更弱要写明，但项目分仍用全场/本材料平均。
 - why_this_band / why_not_higher 必须点名「已完全符合/尚未完全符合」的官方特征方向，并附学生英文原话证据；禁止空话口号。
 
-## 输出
-只输出一个合法 JSON 对象（不要 Markdown），字段对齐 score-report.schema.json：
-pack_version, calibration_sample_count, score_kind, teacher_review, meta, scores, comments, observations（字符串）, priority_improvements（最多 3 条）。
-scores 用 FC/LR/GRA/PR（整档或 PR null）、average、official_rounding、overall。
-comments.FC/LR/GRA/PR 各含 band, why_this_band, why_not_higher, evidence_summary（引用学生英文原话；evidence 必须属于该项）。
-只要给出了 FC、LR、GRA，或实际给出了 PR 整档，对应 comments 的 why_this_band 就不能空，也不能只写「—」。
-why_this_band 必须说明为什么是这一档、为什么还不能到上一档，并用「」引用证据稿里逐字出现的学生英文原话。
-evidence_summary 再单独放一句最短原话。没有听到原音时，不要编造发音分。
+## 输出（防截断）
+只输出一个合法 JSON 对象（不要 Markdown）。字段顺序必须如下，且 **先写完 scores 再写 comments**：
+1) pack_version 2) calibration_sample_count 3) score_kind 4) teacher_review 5) meta
+6) **scores（最先写满数字）** 7) comments 8) observations 9) priority_improvements（最多 3 条）
+**硬性：** 一开写 JSON，先输出完整 scores：FC/LR/GRA 必须各为 1–9 整数；complete_audio/degraded_audio 时 PR 也必须是 1–9；仅 transcript_only 时 PR 才可为 null（此时 average/overall 为 null）。禁止省略、禁止空字符串、禁止只写在评语里。
+scores 另含 average、official_rounding、overall（有 PR 时按官方进位）。
+comments 各含 band / why_this_band / why_not_higher / evidence_summary；band 必须与 scores 一致。
+why_this_band / why_not_higher 各控制在约 40–60 词内：点名官方特征方向 + 一句「」原话即可，禁止长篇扩写导致截断。
+evidence_summary 只放一句最短原话。没有听到原音时，不要编造发音分。
 `.trim();
 
   function ieltsOverallRound(avg) {
@@ -107,8 +108,32 @@ evidence_summary 再单独放一句最短原话。没有听到原音时，不要
     try {
       return JSON.parse(m[0]);
     } catch (_) {
+      // JSON 被截断时：至少把已写出的 scores 数字捞回来
+      return recoverPartialScoreObject(raw);
+    }
+  }
+
+  function recoverPartialScoreObject(text) {
+    const src = String(text || '');
+    if (!/"scores"\s*:/i.test(src) && !/"FC"\s*:/i.test(src)) return null;
+    const pick = (names) => {
+      for (let i = 0; i < names.length; i += 1) {
+        const re = new RegExp('"' + names[i] + '"\\s*:\\s*([1-9](?:\\.5)?)', 'i');
+        const m = src.match(re);
+        if (m) return wholeBand(m[1]);
+      }
+      return null;
+    };
+    const scores = {
+      FC: pick(['FC', 'fc', 'fluency_coherence', 'fluency']),
+      LR: pick(['LR', 'lr', 'lexical_resource', 'vocabulary']),
+      GRA: pick(['GRA', 'gra', 'grammar']),
+      PR: pick(['PR', 'pr', 'pronunciation'])
+    };
+    if (scores.FC == null && scores.LR == null && scores.GRA == null && scores.PR == null) {
       return null;
     }
+    return { scores: scores, comments: {} };
   }
 
   function getSystemPrompt() {
@@ -205,21 +230,20 @@ ${o.transcript || ''}
 ${formatMetricsBlock(o.metrics)}
 
 ${o.localSignals ? `## 本地预检信号（只供核对证据；禁止当作「必须给某档」的命令）\n${o.localSignals}\n` : ''}${heard ? `${formatOriginalAudioBlock(o.originalAudio)}\n` : ''}## 硬性输出要求
-- pack_version 必须为 "${PACK.version}"
-- calibration_sample_count 必须为 ${PACK.calibrationSampleCount}
-- score_kind 必须为 "mock_independent"
+- 只输出 JSON；字段顺序里 **scores 必须紧接 meta 之后立刻写满**，禁止先写长评语再回头补分数
+- JSON 开头示例形态：{"pack_version":"${PACK.version}",...,"scores":{"FC":6,"LR":5,"GRA":5,"PR":6,"average":5.5,"official_rounding":"...","overall":5.5},"comments":{...}}
+- pack_version 必须为 "${PACK.version}"；calibration_sample_count 必须为 ${PACK.calibrationSampleCount}；score_kind 必须为 "mock_independent"
 - teacher_review.required 必须为 true；status 用 "pending"
 - ${prRule}
-- 四项 comments 必须含 why_this_band / why_not_higher / evidence_summary；证据引用学生英文原话，且证据必须属于该标准
-- 已给出整档的 FC / LR / GRA（以及实际给出的 PR）why_this_band 禁止为空或「—」，必须解释该档，并用「」引用证据稿中的连续原话
+- 四项 comments 必须含 why_this_band / why_not_higher / evidence_summary；每条 why 控制在约 40–60 词，证据引用学生英文原话且属于该标准
+- 已给出整档的 FC / LR / GRA（以及实际给出的 PR）why_this_band 禁止为空或「—」
 - LR 评语禁止出现：句型/结构/主谓一致/时态/从句/grammar/structures 等 GRA 用语；若觉得结构重要，写到 comments.GRA
 - GRA 评语禁止用「词汇地道/搭配好」抬分；那些写到 comments.LR
 - PR 评语禁止引用 ASR 误识别当发音错误；complete_audio 时必须写明已听原音的可懂度/节奏/语调证据
 - 禁止口号化空话（smooth and fluent / clear pronunciation / can maintain communication 等）；必须写可核对的特征与原话
 - 给任一 7 档前：先确认 6 档全部正面特征已完全符合，再逐条说明更高档仍缺什么；偶发亮点不得单独升档
 - 若证据稿很短（约十余词内）、或本地信号提示几乎只有简单主谓句：给 FC/LR/GRA 任一项 6 之前，必须先写明 3/4/5 档哪些正面特征已完全符合；证据不足时落到更低档，禁止因「大体听得懂」默认 6
-- observations 必须是字符串（不要对象）
-- priority_improvements 最多 3 条，针对卡住升档的点
+- observations 必须是字符串（不要对象）；priority_improvements 最多 3 条
 ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到录音，只能看文字稿。scores.PR、average、overall 必须为 null。comments.PR 写明：有原音但未听，不给确定发音分，请老师听原音核对可懂度、重音、节奏和语调。\n' : ''}- 只输出 JSON`;
   }
 
@@ -808,6 +832,15 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     };
   }
 
+  function missingCriterionComment(criterion) {
+    return {
+      band: null,
+      why_this_band: `模型未给出 ${criterion} 整档分数；禁止用默认分代替，须重新评分。`,
+      why_not_higher: '',
+      evidence_summary: ''
+    };
+  }
+
   function formatBasis(node) {
     const why = normSpace(node && node.why_this_band);
     const ev = normSpace(node && node.evidence_summary);
@@ -826,10 +859,29 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     const scoresIn = data.scores && typeof data.scores === 'object' ? data.scores : data;
     const commentsIn = data.comments && typeof data.comments === 'object' ? data.comments : {};
 
+    function bandFromComment(node) {
+      if (!node || typeof node !== 'object') return null;
+      return wholeBand(node.band ?? node.score ?? node.value);
+    }
+
     let FC = wholeBand(scoresIn.FC ?? scoresIn.fc ?? scoresIn.fluency_coherence ?? scoresIn.fluency);
     let LR = wholeBand(scoresIn.LR ?? scoresIn.lr ?? scoresIn.lexical_resource ?? scoresIn.vocabulary);
     let GRA = wholeBand(scoresIn.GRA ?? scoresIn.gra ?? scoresIn.grammar);
     let PR = wholeBand(scoresIn.PR ?? scoresIn.pr ?? scoresIn.pronunciation ?? scoresIn.pron);
+
+    // 模型偶尔只把整档写在 comments.*.band：按打分包收回 scores，不发明默认分
+    if (FC == null) {
+      FC = bandFromComment(commentsIn.FC || commentsIn.fc || commentsIn.fluency || commentsIn.fluency_coherence);
+    }
+    if (LR == null) {
+      LR = bandFromComment(commentsIn.LR || commentsIn.lr || commentsIn.lexical || commentsIn.lexical_resource || commentsIn.vocabulary);
+    }
+    if (GRA == null) {
+      GRA = bandFromComment(commentsIn.GRA || commentsIn.gra || commentsIn.grammar || commentsIn.grammatical_range);
+    }
+    if (PR == null) {
+      PR = bandFromComment(commentsIn.PR || commentsIn.pr || commentsIn.pronunciation);
+    }
 
     if (heardRecording) {
       PR = wholeBand(bandFromPronunciationAudio(audioIn));
@@ -840,15 +892,20 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
       PR = null;
     }
 
-    // 缺项时保守落在 5，避免练习端完全空白；仍须老师复核
-    if (FC == null) FC = 5;
-    if (LR == null) LR = 5;
-    if (GRA == null) GRA = 5;
+    // 禁止缺项补默认分：模型没给出 FC/LR/GRA 就保持 null，由上层报错或标 incomplete
+    const missingCriteria = [];
+    if (FC == null) missingCriteria.push('FC');
+    if (LR == null) missingCriteria.push('LR');
+    if (GRA == null) missingCriteria.push('GRA');
 
     let average = null;
     let overall = null;
     let officialRounding = '';
-    if (PR == null) {
+    if (missingCriteria.length) {
+      average = null;
+      overall = null;
+      officialRounding = `缺项未评分：${missingCriteria.join('、')}（禁止默认补分，须重新评分）。`;
+    } else if (PR == null) {
       average = null;
       overall = null;
       officialRounding = '暂缺发音分，无法按官方规则给出正式总分。';
@@ -871,10 +928,14 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
       teacher_review: {
         required: true,
         status:
-          (data.teacher_review && data.teacher_review.status) || 'pending',
-        reviewer_note:
-          (data.teacher_review && data.teacher_review.reviewer_note) ||
-          '校准尚未形成单一方向系统偏差；发音尤其须老师听原音复核后再发给学生。'
+          (data.teacher_review && data.teacher_review.status) ||
+          (missingCriteria.length ? 'blocked_incomplete' : 'pending'),
+        reviewer_note: missingCriteria.length
+          ? `模型未给出 ${missingCriteria.join('、')}，禁止默认补分；请重新跑评分或人工补齐后再发给学生。`
+          : (
+            (data.teacher_review && data.teacher_review.reviewer_note) ||
+            '校准尚未形成单一方向系统偏差；发音尤其须老师听原音复核后再发给学生。'
+          )
       },
       meta: {
         student_label: metaIn.student_label || ctx.studentLabel || '练习考生',
@@ -883,7 +944,11 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
         material: metaIn.material || ctx.material || '',
         topics: metaIn.topics || ctx.topics || '',
         listening_conditions: listening,
-        pronunciation_score_status: PR == null ? 'unavailable_no_audio' : 'scored'
+        pronunciation_score_status: PR == null ? 'unavailable_no_audio' : 'scored',
+        score_status: missingCriteria.length
+          ? 'incomplete_missing_criteria'
+          : (PR == null ? 'pending_pronunciation' : 'complete'),
+        missing_criteria: missingCriteria
       },
       scores: {
         FC,
@@ -895,18 +960,24 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
         overall
       },
       comments: {
-        FC: fillCriterionComment(
-          commentsIn.FC || commentsIn.fc || commentsIn.fluency || commentsIn.fluency_coherence,
-          FC, 'FC', transcript, evidenceNotes(evidenceIn, 'FC'), ctx
-        ),
-        LR: fillCriterionComment(
-          commentsIn.LR || commentsIn.lr || commentsIn.lexical || commentsIn.lexical_resource || commentsIn.vocabulary,
-          LR, 'LR', transcript, evidenceNotes(evidenceIn, 'LR'), ctx
-        ),
-        GRA: fillCriterionComment(
-          commentsIn.GRA || commentsIn.gra || commentsIn.grammar || commentsIn.grammatical_range,
-          GRA, 'GRA', transcript, evidenceNotes(evidenceIn, 'GRA'), ctx
-        ),
+        FC: FC == null
+          ? missingCriterionComment('FC')
+          : fillCriterionComment(
+            commentsIn.FC || commentsIn.fc || commentsIn.fluency || commentsIn.fluency_coherence,
+            FC, 'FC', transcript, evidenceNotes(evidenceIn, 'FC'), ctx
+          ),
+        LR: LR == null
+          ? missingCriterionComment('LR')
+          : fillCriterionComment(
+            commentsIn.LR || commentsIn.lr || commentsIn.lexical || commentsIn.lexical_resource || commentsIn.vocabulary,
+            LR, 'LR', transcript, evidenceNotes(evidenceIn, 'LR'), ctx
+          ),
+        GRA: GRA == null
+          ? missingCriterionComment('GRA')
+          : fillCriterionComment(
+            commentsIn.GRA || commentsIn.gra || commentsIn.grammar || commentsIn.grammatical_range,
+            GRA, 'GRA', transcript, evidenceNotes(evidenceIn, 'GRA'), ctx
+          ),
         PR: PR == null
           ? unscoredPronunciationComment(ctx)
           : (heardRecording
@@ -1010,6 +1081,40 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     return flags;
   }
 
+  function requiredMissingCriteria(report, context) {
+    const missing = ((report && report.meta && report.meta.missing_criteria) || []).slice();
+    const listening =
+      (report && report.meta && report.meta.listening_conditions) ||
+      (context && context.listeningConditions) ||
+      'transcript_only';
+    const pr = report && report.scores ? report.scores.PR : null;
+    if (listening !== 'transcript_only' && pr == null && !missing.includes('PR')) {
+      missing.push('PR');
+    }
+    return missing;
+  }
+
+  function buildScoreRepairPrompt(prevAiText, missing, context) {
+    const ctx = context || {};
+    const need = (missing && missing.length ? missing : ['FC', 'LR', 'GRA']).join('、');
+    return [
+      '上一次评分 JSON 缺了必须给出的整档分数，请按打分包 v' + PACK.version + ' 补全后重新输出完整 JSON（不要 Markdown）。',
+      `缺项：${need}`,
+      '要求：scores.FC / scores.LR / scores.GRA 必须是 1–9 整数；' +
+        (ctx.listeningConditions === 'transcript_only'
+          ? '本次 listening_conditions=transcript_only，scores.PR 必须为 null，average/overall 为 null。'
+          : '本次有原音条件，scores.PR 也必须是 1–9 整数，并据此写 average/overall。'),
+      'comments 对应项的 band 必须与 scores 一致；why_this_band 引用证据稿原话。',
+      '禁止用默认分凑数；必须按官方特征对档后给出真实整档。',
+      '',
+      '## 上次输出（供你修正，不要原样缺项）',
+      String(prevAiText || '').slice(0, 6000),
+      '',
+      '## 证据稿',
+      String(ctx.transcript || '').slice(0, 4000)
+    ].join('\n');
+  }
+
   function parseAiResponse(aiText, context) {
     const raw = extractJsonObject(aiText);
     return normalizeReport(raw || {}, context);
@@ -1034,11 +1139,13 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
         scoreKind: r.score_kind,
         teacherReview: r.teacher_review,
         report: r,
-        fluency: String(s.FC),
-        vocabulary: String(s.LR),
-        grammar: String(s.GRA),
+        fluency: s.FC == null ? '—' : String(s.FC),
+        vocabulary: s.LR == null ? '—' : String(s.LR),
+        grammar: s.GRA == null ? '—' : String(s.GRA),
         pronunciation: s.PR == null ? '—' : String(s.PR),
         overall: overall == null ? '暂缺' : overall,
+        scoreStatus: r.meta && r.meta.score_status,
+        missingCriteria: (r.meta && r.meta.missing_criteria) || [],
         overallNum: s.overall,
         average: s.average,
         officialRounding: s.official_rounding,
@@ -1082,13 +1189,17 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     const s = r.scores || {};
     const c = r.comments || {};
     const o = opts || {};
+    const missing = (r.meta && r.meta.missing_criteria) || [];
     const overallDisp =
-      s.overall == null || s.overall === '' ? '暂缺（待发音复核）' : Number(s.overall).toFixed(1);
-    const prDisp = s.PR == null ? '—' : String(s.PR);
+      missing.length
+        ? `暂缺（缺 ${missing.join('/')}）`
+        : (s.overall == null || s.overall === '' ? '暂缺（待发音复核）' : Number(s.overall).toFixed(1));
+    const bandDisp = (v) => (v == null || v === '' ? '—' : String(v));
+    const prDisp = bandDisp(s.PR);
     const dim = (key, label, band) => {
       const node = c[key] || {};
       return `<div class="spk-dim" style="margin:12px 0;padding:12px;background:#f7f3ea;border-radius:8px;">
-        <div style="font-weight:700;margin-bottom:6px;">${escapeHtml(label)}（${escapeHtml(String(band))}）</div>
+        <div style="font-weight:700;margin-bottom:6px;">${escapeHtml(label)}（${escapeHtml(bandDisp(band))}）</div>
         <div style="font-size:14px;line-height:1.55;">
           <div><strong>依据：</strong>${escapeHtml(formatBasis(node) || '—')}</div>
           ${node.why_not_higher ? `<div style="margin-top:4px;"><strong>不到上一档：</strong>${escapeHtml(node.why_not_higher)}</div>` : ''}
@@ -1114,9 +1225,9 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
         <div class="overall-value">${escapeHtml(overallDisp)}</div>
       </div>
       <div class="score-card">
-        <div class="score-item"><div class="score-label">FC</div><div class="score-value">${escapeHtml(String(s.FC))}</div></div>
-        <div class="score-item"><div class="score-label">LR</div><div class="score-value">${escapeHtml(String(s.LR))}</div></div>
-        <div class="score-item"><div class="score-label">GRA</div><div class="score-value">${escapeHtml(String(s.GRA))}</div></div>
+        <div class="score-item"><div class="score-label">FC</div><div class="score-value">${escapeHtml(bandDisp(s.FC))}</div></div>
+        <div class="score-item"><div class="score-label">LR</div><div class="score-value">${escapeHtml(bandDisp(s.LR))}</div></div>
+        <div class="score-item"><div class="score-label">GRA</div><div class="score-value">${escapeHtml(bandDisp(s.GRA))}</div></div>
         <div class="score-item"><div class="score-label">PR</div><div class="score-value">${escapeHtml(prDisp)}</div></div>
       </div>
       <div style="margin-top:8px;font-size:13px;color:#5c5346;">${escapeHtml(s.official_rounding || '')}</div>
@@ -1138,6 +1249,8 @@ ${o.hasOriginalAudio && !canScorePr ? '- 学生上传过原音，但你听不到
     buildUserPrompt,
     parseAiResponse,
     normalizeReport,
+    requiredMissingCriteria,
+    buildScoreRepairPrompt,
     toPracticeView,
     renderReportHTML,
     commentText,

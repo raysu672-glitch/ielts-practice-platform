@@ -38,6 +38,11 @@ class P2Practice {
         this.bestScores = {}; // scoreKey -> band
 
         this.progress = this.loadProgress();
+        this.taskFrom = null;
+        this.taskTo = null;
+        this.applyRecorded = new Set();
+        this.readTaskQuestionRange();
+        this.loadApplyRecorded();
         this.bindShell();
         this.bindMemorize();
         this.bindApply();
@@ -226,6 +231,60 @@ class P2Practice {
         }
     }
 
+    /** 套题任务：?from=&to= 限定本单元那几题（0 起算，含两端）。 */
+    readTaskQuestionRange() {
+        this.taskFrom = null;
+        this.taskTo = null;
+        try {
+            const params = new URLSearchParams(window.location.search || '');
+            const fromRaw = params.get('from');
+            const toRaw = params.get('to');
+            if (fromRaw == null && toRaw == null) return;
+            const n = (this.data.questions || []).length;
+            if (n <= 0) return;
+            let from = Number(fromRaw);
+            let to = Number(toRaw);
+            if (!Number.isFinite(from)) from = 0;
+            if (!Number.isFinite(to)) to = n - 1;
+            from = Math.max(0, Math.min(n - 1, Math.floor(from)));
+            to = Math.max(from, Math.min(n - 1, Math.floor(to)));
+            this.taskFrom = from;
+            this.taskTo = to;
+            if (this.questionIndex < from || this.questionIndex > to) {
+                this.questionIndex = from;
+            }
+        } catch (_) {
+            this.taskFrom = null;
+            this.taskTo = null;
+        }
+    }
+
+    inTaskQuestionRange(idx) {
+        if (this.taskFrom == null || this.taskTo == null) return true;
+        return idx >= this.taskFrom && idx <= this.taskTo;
+    }
+
+    questionNavMin() {
+        return this.taskFrom != null ? this.taskFrom : 0;
+    }
+
+    questionNavMax() {
+        const last = Math.max(0, (this.data.questions || []).length - 1);
+        return this.taskTo != null ? this.taskTo : last;
+    }
+
+    /** 任务链接用 mode=apply|memorize；学生壳若改成 mode=study，仍按 from/to 或 material 判断。 */
+    preferredP2Mode() {
+        try {
+            const params = new URLSearchParams(window.location.search || '');
+            const mode = (params.get('mode') || '').trim();
+            if (mode === 'apply' || mode === 'memorize') return mode;
+            if (params.get('from') != null || params.get('to') != null) return 'apply';
+            if (params.get('material')) return 'memorize';
+        } catch (_) { /* ignore */ }
+        return this.mode || 'memorize';
+    }
+
     showPart(part) {
         const p1 = document.getElementById('part1View');
         const p2 = document.getElementById('part2View');
@@ -262,7 +321,7 @@ class P2Practice {
             if (p3Nav) p3Nav.style.display = 'none';
             if (title) title.textContent = '口语 P2 练习';
             if (progress) progress.style.display = 'none';
-            this.setMode(this.mode || 'memorize');
+            this.setMode(this.preferredP2Mode());
             this.updateProgressLabel();
         } else {
             if (p1) p1.style.display = 'flex';
@@ -387,8 +446,8 @@ class P2Practice {
 
         if (mode === 'apply') {
             this.maybeShowGuide();
-            if (this.data.questions.length && !document.getElementById('p2ApplyCard')?.style.display) {
-                // keep current if already open
+            if (this.taskFrom != null && !this.inTaskQuestionRange(this.questionIndex)) {
+                this.questionIndex = this.taskFrom;
             }
             this.renderQuestionList();
             if (this.data.questions[this.questionIndex]) {
@@ -881,6 +940,87 @@ class P2Practice {
         });
     }
 
+    applyRecordedStorageKey() {
+        try {
+            const params = new URLSearchParams(window.location.search || '');
+            const planItemId = params.get('plan_item_id') || '';
+            if (!planItemId || this.taskFrom == null || this.taskTo == null) return '';
+            return `p2_apply_recorded_${planItemId}_${this.taskFrom}_${this.taskTo}`;
+        } catch (_) {
+            return '';
+        }
+    }
+
+    loadApplyRecorded() {
+        this.applyRecorded = new Set();
+        const key = this.applyRecordedStorageKey();
+        if (!key) return;
+        try {
+            const raw = localStorage.getItem(key);
+            const arr = raw ? JSON.parse(raw) : [];
+            (Array.isArray(arr) ? arr : []).forEach((v) => {
+                const idx = Number(v);
+                if (this.inTaskQuestionRange(idx)) this.applyRecorded.add(String(idx));
+            });
+        } catch (_) {
+            this.applyRecorded = new Set();
+        }
+    }
+
+    saveApplyRecorded() {
+        const key = this.applyRecordedStorageKey();
+        if (!key) return;
+        try {
+            localStorage.setItem(key, JSON.stringify([...this.applyRecorded]));
+        } catch (_) { /* ignore quota */ }
+    }
+
+    /** 套题任务：本题有录音即计入；5 题都录过才打勾。 */
+    markApplyRecorded(index) {
+        if (this.taskFrom == null || !this.inTaskQuestionRange(index)) return;
+        if (!this.applyRecorded) this.applyRecorded = new Set();
+        this.applyRecorded.add(String(index));
+        this.saveApplyRecorded();
+        this.maybeReportTaskApplyProgress();
+    }
+
+    maybeReportTaskApplyProgress() {
+        try {
+            if (!window.parent || window.parent === window) return;
+            if (this.taskFrom == null || this.taskTo == null) return;
+            const params = new URLSearchParams(window.location.search || '');
+            const planItemId = params.get('plan_item_id');
+            if (!planItemId) return;
+            const total = this.taskTo - this.taskFrom + 1;
+            let done = 0;
+            for (let i = this.taskFrom; i <= this.taskTo; i++) {
+                if (this.applyRecorded && this.applyRecorded.has(String(i))) done += 1;
+            }
+            if (total <= 0) return;
+            const contentVersion = params.get('content_version') || '1';
+            const unitId = params.get('unit_id') || '';
+            window.parent.postMessage({
+                type: 'taskScopeProgress',
+                plan_item_id: Number(planItemId),
+                unit_id: unitId,
+                content_version: contentVersion,
+                scope_done: done
+            }, '*');
+            if (done >= total && !this._taskApplyCompletePosted) {
+                this._taskApplyCompletePosted = true;
+                window.parent.postMessage({
+                    type: 'taskUnitComplete',
+                    plan_item_id: Number(planItemId),
+                    unit_id: unitId,
+                    content_version: contentVersion,
+                    scope_done: done
+                }, '*');
+            }
+        } catch (e) {
+            console.warn('p2 apply task progress report failed', e);
+        }
+    }
+
     maybeReportTaskMaterialComplete(m) {
         try {
             if (!m || !window.parent || window.parent === window) return;
@@ -922,12 +1062,12 @@ class P2Practice {
             this.selectQuestion(Number(item.dataset.qIndex));
         });
         document.getElementById('p2NextQBtn')?.addEventListener('click', () => {
-            if (this.questionIndex < this.data.questions.length - 1) {
+            if (this.questionIndex < this.questionNavMax()) {
                 this.selectQuestion(this.questionIndex + 1);
             }
         });
         document.getElementById('p2PrevQBtn')?.addEventListener('click', () => {
-            if (this.questionIndex > 0) {
+            if (this.questionIndex > this.questionNavMin()) {
                 this.selectQuestion(this.questionIndex - 1);
             }
         });
@@ -1108,6 +1248,9 @@ class P2Practice {
                     this.recordingStream.getTracks().forEach((t) => t.stop());
                     this.recordingStream = null;
                 }
+                if (this.recordingBlob && this.recordingBlob.size > 0 && this._recordingQIndex != null) {
+                    this.markApplyRecorded(this._recordingQIndex);
+                }
                 this.uploadAndTranscribe();
             };
 
@@ -1283,7 +1426,11 @@ class P2Practice {
         const box = document.getElementById('p2QuestionList');
         if (!box) return;
         box.innerHTML = '';
+        let shown = 0;
         (this.data.questions || []).forEach((q, idx) => {
+            if (!this.inTaskQuestionRange(idx)) return;
+            shown += 1;
+            const labelNo = this.taskFrom == null ? (idx + 1) : shown;
             const mid = this.selectedApplyMaterialId(q) || q.materialId;
             const mat = this.getMaterial(mid);
             const opts = this.applyMaterialIds(q);
@@ -1309,7 +1456,7 @@ class P2Practice {
             div.classList.add('p2-q-item');
             const bestBadge = this.bestScoreBadgeHtml(q);
             div.innerHTML = `
-                <div class="question-item-title">${idx + 1}. ${this.escapeHtml(q.title || q.q)}${bestBadge ? ' ' + bestBadge : ''}</div>
+                <div class="question-item-title">${labelNo}. ${this.escapeHtml(q.title || q.q)}${bestBadge ? ' ' + bestBadge : ''}</div>
                 <div class="p2-q-meta">
                     <span class="p2-side-type">${sideNote}</span>
                     ${heatLine}
@@ -1321,6 +1468,7 @@ class P2Practice {
 
     selectQuestion(index) {
         if (index < 0 || index >= (this.data.questions || []).length) return;
+        if (!this.inTaskQuestionRange(index)) return;
         if (this.isRecording) {
             this.stopRecording();
         }
@@ -1571,8 +1719,8 @@ class P2Practice {
 
         const prev = document.getElementById('p2PrevQBtn');
         const next = document.getElementById('p2NextQBtn');
-        if (prev) prev.disabled = this.questionIndex <= 0;
-        if (next) next.disabled = this.questionIndex >= this.data.questions.length - 1;
+        if (prev) prev.disabled = this.questionIndex <= this.questionNavMin();
+        if (next) next.disabled = this.questionIndex >= this.questionNavMax();
     }
 
     /** Pick material steps that match applyMaterialAngle (e.g. 「店」→ 姨妈的店 / 叔叔的店). */
@@ -1624,7 +1772,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.p2Practice.showPart('p3');
     } else if (part === 'p2') {
         window.p2Practice.showPart('p2');
-        window.p2Practice.setMode('memorize');
+        window.p2Practice.maybeReportTaskApplyProgress();
     } else {
         window.p2Practice.showPart('p1');
         if (params.get('p1') === 'complex' && window.p2Practice.isStudyMode()) {

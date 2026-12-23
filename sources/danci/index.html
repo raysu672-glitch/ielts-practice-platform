@@ -379,6 +379,17 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-ite
   background:linear-gradient(135deg,#065f46,#10b981); color:#fff; cursor:pointer;}
 .phbtn:disabled{opacity:.4; cursor:default;}
 .sylltap{font-size:13px; color:var(--accent); cursor:pointer; margin-top:4px;}
+.kqopts{display:grid; grid-template-columns:1fr; gap:10px; width:min(520px,92vw); margin-top:18px;}
+@media (min-width:720px){ .kqopts{grid-template-columns:1fr 1fr;} }
+.kqopt{
+  min-height:52px; padding:12px 14px; border-radius:14px; border:1px solid #33415580;
+  background:var(--card); color:var(--txt); font-size:16px; font-weight:600; cursor:pointer;
+  text-align:left; font-family:inherit;
+}
+.kqopt:active{transform:scale(.98);}
+.kqopt.ok{background:#065f46; border-color:#10b981;}
+.kqopt.bad{background:#7f1d1d; border-color:#f87171;}
+.kqopt:disabled{cursor:default; opacity:.9;}
 </style>
 </head>
 <body>
@@ -589,19 +600,11 @@ async function rate(r, kind){
   clearFrontTimer();
   const dur_ms = revealedAt ? Date.now() - revealedAt : null;
   const card = cur.card;
-  // 方案 A 评分封顶（服务端也会再拦一遍）：
-  // A1 新词首次见面 → 最高模糊；A-timeout 复习卡 5 秒没翻面 → 最高模糊；
-  // A2 前几次见面 → 秒懂降为记得。求助键保留原 kind。
+  // 复习卡 5 秒没翻面 → 最高模糊。记得/秒懂按点的算。求助键保留原 kind。
   let capped = false, capWhy = '';
-  if (card.first_cap && r > 2){
-    r = 2; capped = true; capWhy = 'first';
-    if (!kind) kind = 'first_cap';
-  } else if (capActive() && r > 2){
+  if (capActive() && r > 2){
     r = 2; capped = true; capWhy = 'timeout';
     if (!kind) kind = 'timeout';
-  } else if (card.easy_cap && r === 4){
-    r = 3; capped = true; capWhy = 'easy';
-    if (!kind) kind = 'easy_cap';
   }
   const body = {word_id: card.word_id, rating: r, dur_ms: dur_ms, kind: kind || null};
   if (card.probe) body.probe = 1;
@@ -614,15 +617,13 @@ async function rate(r, kind){
   if (res.error){ toast('出错: ' + res.error); return; }
   if (r >= 3) streak++; else streak = 0;
   // 封顶时把两条 toast 合成一条，否则"X后见"会把原因顶掉
-  if (capWhy === 'first'){
-    toast('新词第一次见面 → 记「模糊」' +
-      (res.due_in != null ? '，' + fmtSec(Math.max(0, res.due_in)) + '后再见' : ''));
-  } else if (capWhy === 'timeout'){
+  if (capWhy === 'timeout'){
     toast('⏱ 5 秒没翻面 → 先记「模糊」，稍后重出' +
       (res.due_in != null ? '（' + fmtSec(Math.max(0, res.due_in)) + '）' : ''));
-  } else if (capWhy === 'easy'){
-    toast('前几次见面还不能点「秒懂」→ 记「记得」' +
-      (res.due_in != null ? '，' + fmtSec(Math.max(0, res.due_in)) + '后见' : ''));
+  } else if (res.know_sleep){
+    toast(res.know_sleep_kind === 'easy'
+      ? '已按筛词认识处理'
+      : '今天不再出现，明天四选一');
   } else if (res.probe_kept_due){
     toast('抽查通过，原计划不变');
   } else if (res.due_in != null){
@@ -863,6 +864,10 @@ function render(){
     if (cur && cur.error) toast('刷新页面重试');
     return;
   }
+  if (cur.mode === 'know_quiz'){
+    renderKnowQuiz();
+    return;
+  }
   if (cur.mode === 'wait'){
     showKeys(false);
     const w = cur.wait_seconds || 0;
@@ -907,8 +912,9 @@ function doneScreen(extraNote){
       '（约 7~14 天后会冒头抽查，确认是真认识；通过后再进 30~60 天长休眠）。' +
       '想提前开始学，可以点顶栏的「⚡继续快筛」把不确定的词标出来。</span>'
     : '';
-  const probeNote = c.probe_due
-    ? '<br>复核池里有 <b>' + c.probe_due + '</b> 个词到了冒头期，今天会尽量抽查完。' : '';
+  const probeNote = c.know_quiz_due
+    ? '<br>认识词里有 <b>' + c.know_quiz_due + '</b> 个待四选一核对，今天最多抽 '
+      + (c.know_quiz_left != null ? c.know_quiz_left : 8) + ' 个。' : '';
   // 延时探针周报（方案 A4）：有样本才显示，避免 0/0 吓到学生
   const probeRateNote = (c.probe_n > 0)
     ? '<br>本周抽查保留率 <b style="color:#a5f3fc">' + (c.probe_rate != null ? c.probe_rate + '%' : '—') +
@@ -1036,6 +1042,55 @@ const card = cur.card || {};
   showKeys(revealed);
   applyCapHint();
   if (!revealed) startFrontTimer();
+}
+function renderKnowQuiz(){
+  const m = $('#main');
+  const card = (cur && cur.card) || {};
+  showKeys(false);
+  const opts = card.options || [];
+  m.innerHTML =
+    '<div class="tag">认识核对</div>' +
+    '<div class="word">' + esc(card.word || '') +
+      '<button class="btnspk" type="button" title="朗读">🔊</button></div>' +
+    (card.phonetic ? '<div class="phonetic">' + esc(card.phonetic) + '</div>' : '') +
+    '<div class="meta" style="margin-top:10px">选出正确意思。选错会打回重学；选对只算这次通过。</div>' +
+    '<div class="kqopts">' +
+      opts.map((g, i) =>
+        '<button type="button" class="kqopt" data-choice="' + esc(g) + '">' +
+        (i + 1) + '. ' + esc(g) + '</button>').join('') +
+    '</div>';
+  const spk = m.querySelector('.btnspk');
+  if (spk) spk.onclick = e => { e.stopPropagation(); speak(card.word); };
+  m.querySelectorAll('.kqopt').forEach(btn => {
+    btn.onclick = () => submitKnowQuiz(btn.getAttribute('data-choice'));
+  });
+}
+async function submitKnowQuiz(choice){
+  if (busy || !cur || cur.mode !== 'know_quiz' || !cur.card) return;
+  busy = true;
+  const wordId = cur.card.word_id;
+  const buttons = Array.from(document.querySelectorAll('.kqopt'));
+  buttons.forEach(b => { b.disabled = true; });
+  const res = await api('/api/vocab/know_quiz', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({word_id: wordId, choice: choice})
+  });
+  busy = false;
+  if (res.error){
+    toast('出错: ' + res.error);
+    buttons.forEach(b => { b.disabled = false; });
+    return;
+  }
+  buttons.forEach(b => {
+    const g = b.getAttribute('data-choice');
+    if (g === res.answer) b.classList.add('ok');
+    else if (g === choice && !res.correct) b.classList.add('bad');
+  });
+  toast(res.correct ? '这次核对通过，过一阵再抽' : '没选对，先当作不会，重新学');
+  setTimeout(() => {
+    if (res.next){ cur = res.next; render(); }
+    else loadNext();
+  }, 900);
 }
 function wireStudyCard(card){
   const m = $('#main');
@@ -1213,21 +1268,13 @@ function reveal(){
   applyCapHint();
   startSlowTimer();
 }
-/* ---- 评分封顶提示（方案 A）----
-   timeout：复习卡正面 5 秒没翻 → 记得/秒懂压暗
-   first_cap：新词第一次见面 → 记得/秒懂压暗（翻面后短期记忆不能当「会了」）
-   easy_cap：前几次见面 → 只压暗秒懂 */
+/* ---- 评分封顶提示：复习卡正面 5 秒没翻 → 记得/秒懂压暗 ---- */
 function capActive(){ return frontTimeout && !!cur && cur.mode === 'review'; }
 function applyCapHint(){
-  const card = (cur && cur.card) || {};
   const hint = $('#caphint');
-  const first = !!card.first_cap;
   const timeout = capActive();
-  const easy = !first && !timeout && !!card.easy_cap;
-  let msg = '', maxR = 4;
-  if (first){ msg = '新词第一次见面 → 本次最高只记「模糊」'; maxR = 2; }
-  else if (timeout){ msg = '⏱ 5 秒没翻面 → 本次最高只记「模糊」'; maxR = 2; }
-  else if (easy){ msg = '前几次见面还不能点「秒懂」'; maxR = 3; }
+  const msg = timeout ? '⏱ 5 秒没翻面 → 本次最高只记「模糊」' : '';
+  const maxR = timeout ? 2 : 4;
   if (hint){
     hint.textContent = msg;
     hint.classList.toggle('hidden', !msg);
@@ -1267,6 +1314,10 @@ document.body.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.repeat || sentinelActive) return;
   if (e.code === 'Space'){ e.preventDefault(); if (cur && (cur.mode==='review'||cur.mode==='new')) reveal(); }
+  else if (cur && cur.mode === 'know_quiz' && e.key >= '1' && e.key <= '4'){
+    const btn = document.querySelectorAll('.kqopt')[parseInt(e.key, 10) - 1];
+    if (btn && !btn.disabled) submitKnowQuiz(btn.getAttribute('data-choice'));
+  }
   else if (e.key >= '1' && e.key <= '4') rate(parseInt(e.key, 10));
 });
 document.addEventListener('visibilitychange', () => {

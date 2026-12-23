@@ -2388,7 +2388,7 @@ class P1Practice {
                     ...practiceAudioMeta,
                     system: this.getSpeakingSystemPrompt(),
                     user: prompt,
-                    max_tokens: 4500
+                    max_tokens: 8000
                 }));
                 const response = await fetch(this.speakingScorePath || '/api/speaking/omni-score', {
                     method: 'POST',
@@ -2464,7 +2464,7 @@ class P1Practice {
                     credentials: 'include',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        max_tokens: 4000,
+                        max_tokens: 8000,
                         messages: [{ role: 'user', content: prompt }],
                         system: this.getSpeakingSystemPrompt(),
                         temperature: 0.3
@@ -2494,6 +2494,10 @@ class P1Practice {
                 aiResponse = JSON.stringify(data);
             }
             if (loadingDiv) loadingDiv.style.display = 'none';
+            aiResponse = await this.ensurePackScoresComplete(aiResponse, this._scoreContext || {
+                listeningConditions: useOmni ? 'complete_audio' : 'transcript_only',
+                transcript: fullTranscript
+            });
             const parsed = this.parseAIEvaluation(aiResponse);
             parsed.transcript = parsed.transcript || fullTranscript;
             if (savedAudio) {
@@ -3045,14 +3049,16 @@ class P1Practice {
         }, '*');
     }
     
-    // 单项分：1–9 整数；0/空/0.5 视为无效后取整或回落
-    pickBandScore(v, fallback = 5) {
+    // 单项分：1–9 整数；无效时返回 null（禁止默认补 5）
+    pickBandScore(v, fallback = null) {
         const toInt = (x) => Math.max(1, Math.min(9, Math.round(Number(x))));
         const n = Number(v);
         if (!isNaN(n) && n > 0) return toInt(n);
-        const f = Number(fallback);
-        if (!isNaN(f) && f > 0) return toInt(f);
-        return 5;
+        if (fallback != null && fallback !== '') {
+            const f = Number(fallback);
+            if (!isNaN(f) && f > 0) return toInt(f);
+        }
+        return null;
     }
 
     // 雅思 overall：四项平均后 .25 进 .5，.75 进整
@@ -3086,6 +3092,60 @@ class P1Practice {
             if (node[k]) parts.push(String(node[k]));
         }
         return parts.filter(Boolean).join(' ');
+    }
+
+    /**
+     * 打分包要求 FC/LR/GRA（及有原音时的 PR）必须有整档。
+     * 若首轮 JSON 缺项：不报错、不补默认 5，按打分包再要模型补全一次。
+     */
+    async ensurePackScoresComplete(aiResponse, scoreCtx) {
+        const engine = window.SpeakingScoreEngine;
+        if (!engine || typeof engine.parseAiResponse !== 'function') return aiResponse;
+        const ctx = Object.assign({
+            listeningConditions: 'transcript_only',
+            transcript: this.transcript || ''
+        }, scoreCtx || this._scoreContext || {});
+        let text = String(aiResponse || '');
+        let report = engine.parseAiResponse(text, ctx);
+        let missing = engine.requiredMissingCriteria(report, ctx);
+        if (!missing.length) return text;
+
+        if (!this.aiConfigured) {
+            console.warn('评分缺项且无文本 AI 可补全：', missing.join('、'));
+            return text;
+        }
+        try {
+            const repairPrompt = engine.buildScoreRepairPrompt(text, missing, ctx);
+            const response = await fetch('/api/ai/messages', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    max_tokens: 8000,
+                    temperature: 0.1,
+                    system: this.getSpeakingSystemPrompt(),
+                    messages: [{ role: 'user', content: repairPrompt }]
+                })
+            });
+            if (!response.ok) return text;
+            const data = await response.json();
+            const repaired =
+                (data.content && data.content[0] && data.content[0].text) ||
+                (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) ||
+                data.text ||
+                data.output ||
+                '';
+            if (!repaired) return text;
+            const repairedReport = engine.parseAiResponse(repaired, ctx);
+            const stillMissing = engine.requiredMissingCriteria(repairedReport, ctx);
+            if (stillMissing.length) {
+                console.warn('补全后仍缺分项：', stillMissing.join('、'));
+            }
+            return repaired;
+        } catch (err) {
+            console.warn('打分包缺项补全失败', err);
+            return text;
+        }
     }
 
     // 从 AI 返回中提取结构化评分（兼容新旧 JSON）
@@ -4382,7 +4442,11 @@ class P1Practice {
     clampScoresForShortAnswer(transcript, scores) {
         const maxOverall = this.maxOverallForTranscript(transcript);
         const maxDim = Math.max(1, Math.min(9, Math.round(maxOverall)));
-        const clamp = (v) => Math.min(maxDim, this.pickBandScore(v, 4));
+        const clamp = (v) => {
+            const n = this.pickBandScore(v, null);
+            if (n == null) return null;
+            return Math.min(maxDim, n);
+        };
         return {
             fluency: clamp(scores.fluency),
             vocabulary: clamp(scores.vocabulary),

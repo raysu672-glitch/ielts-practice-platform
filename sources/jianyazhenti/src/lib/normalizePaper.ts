@@ -1,5 +1,5 @@
 /** 规范化原站题干 HTML，兼容听力单选/多选与阅读判断题。 */
-export const NORMALIZE_VERSION = 5
+export const NORMALIZE_VERSION = 6
 
 function stripLayoutStyles(root: Element) {
   root.querySelectorAll('[style]').forEach((node) => {
@@ -58,18 +58,12 @@ function groupPaperSections(root: Element) {
       return
     }
 
-    if (
-      section &&
-      (node.classList.contains('st-c') ||
-        node.classList.contains('qt-a') ||
-        node.classList.contains('qt-h') ||
-        node.classList.contains('qt-topic'))
-    ) {
+    // 同一题组直到下一题号标题：匹配题选项盒、题干表、无 class 包裹层都留在 section 里
+    if (section) {
       section.appendChild(node)
       return
     }
 
-    flushSection()
     root.appendChild(node)
   })
 
@@ -211,6 +205,133 @@ export function normalizePaperHtml(html: string): string {
 
   stripLayoutStyles(root)
   groupPaperSections(root)
+  layoutMatchingBlocks(root)
 
   return root.innerHTML
+}
+
+function isIgnorableMatchNode(node: Element): boolean {
+  if (node.tagName === 'BR') return true
+  if (node.tagName === 'P' && !(node.textContent || '').replace(/\s+/g, '')) {
+    return !node.querySelector('input, table, img')
+  }
+  return false
+}
+
+function wrapMatchSplit(
+  doc: Document,
+  parent: Element,
+  leftNodes: Element[],
+  rightNodes: Element[],
+) {
+  const split = doc.createElement('div')
+  split.className = 'match-split'
+  const left = doc.createElement('div')
+  left.className = 'match-pane match-questions'
+  const right = doc.createElement('div')
+  right.className = 'match-pane match-options'
+  const anchor = leftNodes[0] || rightNodes[0]
+  parent.insertBefore(split, anchor)
+  leftNodes.forEach((n) => left.appendChild(n))
+  rightNodes.forEach((n) => right.appendChild(n))
+  split.appendChild(left)
+  split.appendChild(right)
+}
+
+function layoutQtMatching(container: Element) {
+  const doc = container.ownerDocument
+  for (;;) {
+    const kids = [...container.children]
+    const i = kids.findIndex((node) => node.classList.contains('qt-d'))
+    if (i < 0) return
+    const node = kids[i]
+    const leftNodes: Element[] = []
+    let j = i + 1
+    if (kids[j]?.classList.contains('qt-f')) {
+      leftNodes.push(kids[j])
+      j += 1
+    }
+    if (
+      kids[j]?.classList.contains('qt-topic') &&
+      kids[j].querySelector('.qt-g, input[data-question-num]')
+    ) {
+      leftNodes.push(kids[j])
+    } else {
+      while (kids[j]?.classList.contains('qt-g')) {
+        leftNodes.push(kids[j])
+        j += 1
+      }
+    }
+    if (!leftNodes.length) return
+    wrapMatchSplit(doc, container, leftNodes, [node])
+  }
+}
+
+function tableLooksLikeOptionBox(table: Element): boolean {
+  if (table.querySelector('input, textarea, select')) return false
+  const text = (table.textContent || '').replace(/\s+/g, ' ')
+  if (text.length < 8 || text.length > 2500) return false
+  return /(?:^|\s)A(?:\s|[.、:：)])/.test(` ${text} `) && /(?:^|\s)B(?:\s|[.、:：)])/.test(` ${text} `)
+}
+
+function tableLooksLikeMatchQuestions(table: Element): boolean {
+  return table.querySelectorAll('input[data-question-num]').length >= 3
+}
+
+function layoutTableMatching(container: Element) {
+  const doc = container.ownerDocument
+  const kids = [...container.children]
+  for (let i = 0; i < kids.length; i++) {
+    const node = kids[i]
+    if (node.classList.contains('match-split')) continue
+
+    // 同一包裹层里：选项表在前、题目表在后
+    if (node.tagName !== 'TABLE') {
+      const inner = [...node.children].filter((c) => !isIgnorableMatchNode(c))
+      const tables = inner.filter((c) => c.tagName === 'TABLE')
+      if (
+        tables.length === 2 &&
+        tableLooksLikeOptionBox(tables[0]) &&
+        tableLooksLikeMatchQuestions(tables[1])
+      ) {
+        wrapMatchSplit(doc, node, [tables[1]], [tables[0]])
+        continue
+      }
+    }
+
+    if (node.tagName === 'TABLE' && tableLooksLikeOptionBox(node)) {
+      let k = i + 1
+      while (k < kids.length && isIgnorableMatchNode(kids[k])) k += 1
+      const next = kids[k]
+      if (next?.tagName === 'TABLE' && tableLooksLikeMatchQuestions(next)) {
+        wrapMatchSplit(doc, container, [next], [node])
+      }
+    }
+  }
+}
+
+function layoutMatchingBlocks(root: Element) {
+  const containers: Element[] = [root, ...root.querySelectorAll('.paper-section, .paper-body')]
+  containers.forEach((box) => {
+    layoutQtMatching(box)
+    layoutTableMatching(box)
+    ;[...box.children].forEach((child) => {
+      if (child.classList.contains('match-split') || child.classList.contains('paper-section')) return
+      layoutTableMatching(child)
+    })
+  })
+
+  root.querySelectorAll<HTMLElement>('.match-split table').forEach((table) => {
+    table.style.removeProperty('width')
+    table.style.removeProperty('max-width')
+    table.style.removeProperty('margin')
+    table.removeAttribute('width')
+  })
+
+  root.querySelectorAll<HTMLInputElement>('.match-questions input[data-question-num], .qt-g input[data-question-num]').forEach((inp) => {
+    const num = inp.getAttribute('data-question-num')
+    if (num && (!inp.placeholder || inp.placeholder === 'answers here')) {
+      inp.placeholder = num
+    }
+  })
 }

@@ -134,6 +134,22 @@ def init_db(path=None) -> sqlite3.Connection:
     return conn
 
 
+def _repair_screen_know_quiz_due(conn: sqlite3.Connection) -> None:
+    """筛词/秒懂的熟悉词不转天四选一，改回到 7~14 天休眠到期再核对。"""
+    cols = {r['name'] for r in conn.execute('PRAGMA table_info(words)')}
+    if 'know_quiz_due' not in cols or 'screen_due' not in cols:
+        return
+    conn.execute(
+        """
+        UPDATE words SET know_quiz_due = screen_due
+        WHERE screened = 1
+          AND screen_due IS NOT NULL
+          AND (know_quiz_due IS NULL OR know_quiz_due < screen_due)
+          AND id NOT IN (SELECT word_id FROM reviews WHERE rating = 3)
+        """
+    )
+
+
 def _migrate(conn: sqlite3.Connection) -> None:
     """旧库增量迁移：缺列则 ALTER 补齐（幂等）。"""
     cols = {r['name'] for r in conn.execute('PRAGMA table_info(reviews)')}
@@ -160,9 +176,12 @@ def _migrate(conn: sqlite3.Connection) -> None:
     # T05+T10 快筛（模块 1）：screened 0=未筛 1=认识休眠 2=模糊 3=不认识；screen_due=休眠冒头到期
     for col, ddl in (('screened', 'ALTER TABLE words ADD COLUMN screened INTEGER NOT NULL DEFAULT 0'),
                      ('screen_due', 'ALTER TABLE words ADD COLUMN screen_due TEXT'),
-                     ('phonics', 'ALTER TABLE words ADD COLUMN phonics TEXT')):  # 拼读规则 id JSON 列表
+                     ('phonics', 'ALTER TABLE words ADD COLUMN phonics TEXT'),  # 拼读规则 id JSON 列表
+                     ('screen_at', 'ALTER TABLE words ADD COLUMN screen_at TEXT'),  # 标成认识的时刻
+                     ('know_quiz_due', 'ALTER TABLE words ADD COLUMN know_quiz_due TEXT')):  # 认识词四选一到期
         if col not in wcols:
             conn.execute(ddl)
+    _repair_screen_know_quiz_due(conn)
 
 
 def import_words(conn: sqlite3.Connection, json_path=None) -> int:

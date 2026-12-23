@@ -700,8 +700,9 @@ utter.lang = 'en-GB';
         };
 
         if (!fullText || fullText.length < 20) {
-            this.scoreReport = engine.normalizeReport({}, scoreCtx);
+            this.scoreReport = null;
             this.overall = null;
+            this.scoreError = '转写过短，证据不足，无法评分';
             return;
         }
 
@@ -732,7 +733,7 @@ utter.lang = 'en-GB';
                     mode: 'mock',
                     system: engine.getSystemPrompt(),
                     user: prompt,
-                    max_tokens: 4500,
+                    max_tokens: 8000,
                     segment_ranges: segmentRanges
                 }));
                 const aiRes = await fetch(this.config.speakingScorePath || '/api/speaking/omni-score', {
@@ -757,7 +758,7 @@ utter.lang = 'en-GB';
                     credentials: 'include',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        max_tokens: 4500,
+                        max_tokens: 8000,
                         messages: [{ role: 'user', content: prompt }],
                         system: engine.getSystemPrompt(),
                         temperature: 0.2
@@ -769,7 +770,44 @@ utter.lang = 'en-GB';
                     || (aiData.choices && aiData.choices[0] && aiData.choices[0].message && aiData.choices[0].message.content)
                     || aiData.output || aiData.text || '';
             }
-            this.scoreReport = engine.parseAiResponse(text, scoreCtx);
+            let report = engine.parseAiResponse(text, scoreCtx);
+            let missing = engine.requiredMissingCriteria(report, scoreCtx);
+            if (missing.length) {
+                // 不报错、不补默认 5：按打分包再要模型补齐全部分项
+                try {
+                    const repairPrompt = engine.buildScoreRepairPrompt(text, missing, scoreCtx);
+                    const repairRes = await fetch(this.config.aiMessagesPath || '/api/ai/messages', {
+                        method: 'POST',
+                        credentials: 'include',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            max_tokens: 8000,
+                            temperature: 0.1,
+                            system: engine.getSystemPrompt(),
+                            messages: [{ role: 'user', content: repairPrompt }]
+                        })
+                    });
+                    if (repairRes.ok) {
+                        const repairData = await repairRes.json();
+                        const repaired =
+                            (repairData.content && repairData.content[0] && repairData.content[0].text) ||
+                            (repairData.choices && repairData.choices[0] && repairData.choices[0].message && repairData.choices[0].message.content) ||
+                            repairData.text ||
+                            '';
+                        if (repaired) {
+                            text = repaired;
+                            report = engine.parseAiResponse(text, scoreCtx);
+                            missing = engine.requiredMissingCriteria(report, scoreCtx);
+                        }
+                    }
+                } catch (repairErr) {
+                    console.warn('打分包缺项补全失败', repairErr);
+                }
+            }
+            this.scoreReport = report;
+            this.scoreError = missing.length
+                ? `仍缺分项：${missing.join('、')}（未用默认分代替）`
+                : null;
             const s = this.scoreReport.scores || {};
             this.overall = {
                 fc: s.FC,
@@ -782,8 +820,9 @@ utter.lang = 'en-GB';
             };
         } catch (e) {
             console.warn('打分包评分失败', e);
-            this.scoreReport = engine.normalizeReport({}, scoreCtx);
+            this.scoreReport = null;
             this.overall = null;
+            this.scoreError = (e && e.message) || String(e);
         }
     }
 
