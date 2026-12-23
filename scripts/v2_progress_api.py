@@ -54,7 +54,7 @@ FALLBACK_MODULE_NAMES = {
 MODULE_TEST_URLS = {
     "dictation": "",  # 学生端内置听写测
     "listening_basic": "",
-    "reading_synonym": "/tongyitihuanceshi/index.html?v=20260918syn",
+    "reading_synonym": "/tongyitihuanceshi/index.html?v=20261223synset",
     "listening_synonym": "/daanjutingxieceshi/index.html?v=20261215wb",
     "sentence": "/changnanjuceshi/index.html?v=20261215wb",
     "writing_phrase": "/xiezuocihuoceshi/index.html?v=20260920phrasealt",

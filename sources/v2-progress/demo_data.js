@@ -38,7 +38,7 @@
     var MODULE_TEST_URLS = {
         dictation: '',
         listening_basic: '',
-        reading_synonym: '/tongyitihuanceshi/index.html?v=20260918syn',
+        reading_synonym: '/tongyitihuanceshi/index.html?v=20261223synset',
         listening_synonym: '/daanjutingxieceshi/index.html?v=20261215wb',
         sentence: '/changnanjuceshi/index.html?v=20261215wb',
         writing_phrase: '/xiezuocihuoceshi/index.html?v=20260920phrasealt',

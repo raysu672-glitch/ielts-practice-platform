@@ -10,7 +10,7 @@ try {
     JSDOM = require('../sources/jianyazhenti/node_modules/jsdom').JSDOM
   } catch {
     console.log('test_jianya_text_highlight.js skip (no jsdom)')
-    process.exit(0)
+    return
   }
 }
 
