@@ -857,7 +857,7 @@ function loadChallengeMapFrame() {
     var frame = document.getElementById('challengeMapIframe');
     if (!frame) return;
     // 学生已在主站登录，地图用同一会话读取真实计划，不走演示数据
-    var next = '/v2-progress/?embed=1&v=20261223map';
+    var next = '/v2-progress/?embed=1&v=20261223map2';
     if (frame.getAttribute('data-src') !== next) {
         frame.src = next;
         frame.setAttribute('data-src', next);

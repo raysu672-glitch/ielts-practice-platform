@@ -3,8 +3,9 @@
     const Model = window.V2ProgressModel;
     const Demo = window.V2ProgressDemo;
     const params = new URLSearchParams(location.search);
-    const demo = params.get('demo') === '1';
     const embed = params.get('embed') === '1';
+    // 学生端嵌入只显示本人真实进度，不进入示例演示页
+    const demo = params.get('demo') === '1' && !embed;
     if (embed) document.body.classList.add('embed');
     const startZone = params.get('zone');
     const startModule = params.get('module');
@@ -233,7 +234,7 @@
         $('feedback').textContent = '';
         $('plan').textContent = '';
     }
-    const demoLink = '<a href="?demo=1">交互演示 · 示例数据</a>';
+    const demoLink = embed ? '' : '<a href="?demo=1">交互演示 · 示例数据</a>';
     async function refresh() {
         if (loading || demo || document.hidden) return;
         clearTimeout(poll);
@@ -305,7 +306,11 @@
         if (!view.units.length) {
             selectedId = null;
             $('dialog').close();
-            showState('还没有计划清单', '助教排好单元后，这里会自动显示你的路线。', demoLink);
+            showState(
+                '还没有计划清单',
+                embed ? '助教排好单元后，这里会显示你的闯关路线。' : '助教排好单元后，这里会自动显示你的路线。',
+                demoLink
+            );
             return;
         }
         $('state').hidden = true;

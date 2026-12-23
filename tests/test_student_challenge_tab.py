@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = (ROOT / "sources" / "tinglidanciceshi" / "index.html").read_text(encoding="utf-8")
 STUDENT_JS = (ROOT / "sources" / "tinglidanciceshi" / "js" / "student.js").read_text(encoding="utf-8")
+PROGRESS_JS = (ROOT / "sources" / "v2-progress" / "progress.js").read_text(encoding="utf-8")
 
 
 class StudentChallengeTabTest(unittest.TestCase):
@@ -27,6 +28,11 @@ class StudentChallengeTabTest(unittest.TestCase):
         self.assertIn("/v2-progress/?embed=1", STUDENT_JS)
         self.assertNotIn("/v2-progress/?demo=1", STUDENT_JS)
         self.assertIn("tab === 'challenge'", STUDENT_JS)
+
+    def test_embedded_map_does_not_open_demo_page(self) -> None:
+        self.assertIn("const demo = params.get('demo') === '1' && !embed;", PROGRESS_JS)
+        self.assertIn("const demoLink = embed ? '' :", PROGRESS_JS)
+        self.assertIn("这里会显示你的闯关路线", PROGRESS_JS)
 
 
 if __name__ == "__main__":
