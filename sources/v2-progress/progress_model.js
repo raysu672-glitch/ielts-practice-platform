@@ -140,6 +140,21 @@
             return subjectByType[mt];
         }
 
+        var wrongBooks = raw.wrong_books || {};
+        var wrongModules = (wrongBooks.student_id && raw.student &&
+            String(wrongBooks.student_id) !== String(raw.student.id || ''))
+            ? {}
+            : (wrongBooks.modules || {});
+        function unitWrongCount(moduleType, unitId) {
+            var mod = wrongModules[moduleType] || {};
+            var unitsMap = mod.units || {};
+            return Number(unitsMap[unitId] || 0);
+        }
+        function moduleWrongCount(moduleType) {
+            var mod = wrongModules[moduleType] || {};
+            return Number(mod.count || 0);
+        }
+
         items.forEach(function (it) {
             if (it.item_type !== 'study' || !it.unit_id || unitById[it.unit_id]) return;
             var subj = subjectFor(it.module_type);
@@ -162,7 +177,8 @@
                 route: 'open',
                 evidence: null,
                 mastery: { value: null, state: 'none', lastPassAt: null },
-                stageKey: null
+                stageKey: null,
+                wrongCount: unitWrongCount(it.module_type, it.unit_id)
             };
             units.push(u);
             unitById[u.unitId] = u;
@@ -277,6 +293,7 @@
                 ? withMastery.reduce(function (s, u) { return s + u.mastery.value; }, 0) / withMastery.length
                 : null;
             subj.review = counted.filter(function (u) { return u.mastery.state === 'review'; }).length;
+            subj.wrongCount = moduleWrongCount(subj.moduleType);
             subj.fading = counted.filter(function (u) { return u.mastery.state === 'fading'; }).length;
             subj.currentStage = subj.stages.filter(function (s) { return !s.complete; })[0] || null;
         });
@@ -304,6 +321,10 @@
             badges: badges,
             activity: activity(units, raw.test_attempts || [], now, 7),
             student: raw.student || {},
+            wrongBooks: {
+                studentId: (wrongBooks && wrongBooks.student_id) || ((raw.student && raw.student.id) || ''),
+                modules: wrongModules
+            },
             planMeta: raw.plan_meta || {},
             moduleTestUrls: raw.module_test_urls || {},
             route: route,

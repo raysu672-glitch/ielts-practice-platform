@@ -213,6 +213,24 @@ assert.equal(d0.badges.earned, stageDone);
 assert.ok(d0.badges.earned >= 2);
 assert.equal(d0.units[0].unitNo, 1);
 
+// 错题本只认当前账号：小关计数分开，训练项计数是各小关加总
+const wrongRaw = rawFacts([]);
+wrongRaw.wrong_books = {
+    student_id: 's1',
+    modules: {
+        dictation: { count: 3, untagged: 1, units: { d1: 1, d2: 1 } }
+    }
+};
+const wrongView = Model.build(wrongRaw, T0);
+assert.equal(wrongView.unitById.d1.wrongCount, 1);
+assert.equal(wrongView.unitById.d2.wrongCount, 1);
+assert.equal(wrongView.unitById.d3.wrongCount, 0);
+assert.equal(wrongView.subjects.find((s) => s.moduleType === 'dictation').wrongCount, 3);
+wrongRaw.wrong_books.student_id = 'other';
+const ignored = Model.build(wrongRaw, T0);
+assert.equal(ignored.unitById.d1.wrongCount, 0);
+assert.equal(ignored.subjects.find((s) => s.moduleType === 'dictation').wrongCount, 0);
+
 // 近 7 天：只数窗口内的测试；首次达标算新过关，之后的达标算复测描深
 let a7 = Model.build(rawFacts([
     attempt(1, 'U1 单元测试', true, T0 - 20 * DAY),

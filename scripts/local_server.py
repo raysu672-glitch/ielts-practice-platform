@@ -3597,6 +3597,7 @@ class LocalHandler(SimpleHTTPRequestHandler):
         with closing(connect(self.db_path)) as conn:
             ensure_task_tables(conn)
             seed_mvp_units(conn)
+            ensure_wrong_source_unit_columns(conn)
             self.send_json({"data": v2_build_route_facts(conn, session["id"]), "error": None})
 
     def handle_task_me_complete_study(self) -> None:

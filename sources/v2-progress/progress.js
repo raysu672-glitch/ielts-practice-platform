@@ -133,6 +133,31 @@
         }
         return `/tinglidanciceshi/?${q}`;
     }
+    function studentModuleWrongUrl(moduleType) {
+        const q = new URLSearchParams({
+            v2_action: 'wrong',
+            module_type: moduleType || ''
+        });
+        return `/tinglidanciceshi/?${q}`;
+    }
+    function wrongLabel(base, count) {
+        const n = Number(count || 0);
+        return n > 0 ? `${base} · ${n}` : base;
+    }
+    function accountText() {
+        const s = view && view.student ? view.student : {};
+        const name = String(s.name || '').trim();
+        const id = String(s.id || '').trim();
+        if (name && id) return `${name} · ${id}`;
+        return name || id || '';
+    }
+    function renderAccount() {
+        const el = $('account');
+        if (!el) return;
+        const text = accountText();
+        el.hidden = !text;
+        el.textContent = text ? `当前账号 ${text}` : '';
+    }
     function testPageUrl(u) {
         const base = u.testUrl || view.moduleTestUrls?.[u.moduleType] || '';
         if (!base) return studentOpenUrl('test', u); // 听写等内置测走学生端
@@ -202,12 +227,16 @@
             ? withUnitScope(!demo && u.testPlanItemId ? studentOpenUrl('test', u) : testPageUrl(u), u)
             : '';
         const wrongHref = studentOpenUrl('wrong', u);
+        const moduleHref = studentModuleWrongUrl(u.moduleType);
+        const unitWrong = wrongLabel('本关错题本', u.wrongCount);
+        const moduleWrong = wrongLabel(`${u.subjectName}错题本`, (view.subjects.find(s => s.moduleType === u.moduleType) || {}).wrongCount);
         return `<div class="unit-actions" role="group" aria-label="本单元可选">
             ${linkBtn('primary', studyHref, '学习', '暂无学习链接')}
             ${linkBtn('primary', testHref, u.route === 'passed' ? '复测' : '测试', '需助教按一单元一测补上单测')}
-            ${linkBtn('secondary', wrongHref, '错题本专练', '')}
+            ${linkBtn('secondary', wrongHref, unitWrong, '')}
         </div>
-        <p class="hint">先学或先测都行；测未过的题目会进本单元错题本，可专练后再测。过关只认本单元测试达标。学习/测试在当前页打开真实内容；错题本需先登录学生端。</p>`;
+        <p class="hint">先学或先测都行；测未过的题目会进本关错题本，并汇总到「${esc(u.subjectName)}」训练错题本。过关只认本单元测试达标。学习/测试在当前页打开真实内容。</p>
+        <p class="hint"><a href="${esc(moduleHref)}" data-open-content="${esc(moduleHref)}">${esc(moduleWrong)}</a> · 汇总本训练各小关错题</p>`;
     }
     function stored(key, value) {
         if (demo) return;
@@ -233,6 +262,10 @@
         $('draft').hidden = $('plan').hidden = $('error').hidden = true;
         $('feedback').textContent = '';
         $('plan').textContent = '';
+        if ($('account')) {
+            $('account').hidden = true;
+            $('account').textContent = '';
+        }
     }
     const demoLink = embed ? '' : '<a href="?demo=1">交互演示 · 示例数据</a>';
     async function refresh() {
@@ -255,7 +288,8 @@
             if (!res.ok || !result.data) throw new Error(result.error?.message || '暂时读不到进度');
             accept(result.data);
             $('error').hidden = true;
-            $('status').textContent = `平台数据库 · 计划清单与阶段测记录 · ${time.format(Date.now())} 更新（北京时间）· 前台每 15 秒查询`;
+            const who = accountText();
+            $('status').textContent = `${who ? who + ' · ' : ''}平台数据库 · 计划清单、阶段测与错题本 · ${time.format(Date.now())} 更新（北京时间）· 前台每 15 秒查询`;
         } catch {
             if (!view) {
                 $('status').textContent = '平台数据库 · 读取失败';
@@ -303,6 +337,7 @@
         seen = new Set(raw.test_attempts.map(a => a.id));
         const achievedId = changes.passed.find(id => id === goalId);
         if (goalId && view.unitById[goalId]?.route !== 'open') setGoal(null);
+        renderAccount();
         if (!view.units.length) {
             selectedId = null;
             $('dialog').close();
@@ -454,7 +489,10 @@
                         <p>${sub.passed}/${sub.total} 关 · ${sub.stages.length} 段
                         ${sub.pending ? ` · 折算待定 ${sub.pending}` : ''}</p>
                     </div>
-                    <button data-action="subject" data-id="${esc(sub.moduleType)}">${active ? '当前板块' : '看这个板块'}</button>
+                    <div class="module-actions">
+                        <a href="${esc(studentModuleWrongUrl(sub.moduleType))}" data-open-content="${esc(studentModuleWrongUrl(sub.moduleType))}">${esc(wrongLabel('训练错题本', sub.wrongCount))}</a>
+                        <button data-action="subject" data-id="${esc(sub.moduleType)}">${active ? '当前板块' : '看这个板块'}</button>
+                    </div>
                 </header>
                 ${stages}
             </article>`;

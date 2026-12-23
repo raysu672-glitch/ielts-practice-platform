@@ -2,7 +2,8 @@
 
 只读、不改任何旧系统数据。三层进度（单元 → 科目阶段 → 总路线）和掌握度
 都在前端 ``sources/v2-progress/progress_model.js`` 里由同一套规则推导，
-服务端只负责把「计划清单 + 阶段测尝试记录」原样交出去，避免两处口径漂移。
+服务端只负责把「计划清单 + 阶段测尝试记录 + 该生错题本计数」原样交出去，
+避免两处口径漂移。错题本只返回当前会话学生自己的数据。
 
 口径约束（见 ``docs/v2-pass-system-rules.md``）：
 - 总路线 = 旧系统该生的 live 计划清单（``plan_items`` 未移除条目）。
@@ -17,6 +18,7 @@ import sqlite3
 from datetime import datetime, timezone
 from typing import Any
 
+from student_api import load_wrong_book_scope
 from task_api import _parse_json_list, ensure_task_tables
 
 
@@ -198,6 +200,7 @@ def build_route_facts(conn: sqlite3.Connection, student_id: str) -> dict[str, An
         "pass_thresholds": _pass_thresholds(conn, target_score),
         "plan_items": plan_items,
         "test_attempts": attempts,
+        "wrong_books": load_wrong_book_scope(conn, sid),
         "plan_meta": {
             "applied_at": applied_at,
             "draft_pending": bool(draft_n),

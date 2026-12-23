@@ -619,6 +619,7 @@ def _word_row_to_item(row: dict[str, Any]) -> dict[str, Any]:
         "correct_streak": int(row.get("correct_streak") or 0),
         "last_tested": row.get("last_tested"),
         "is_mastered": bool(row.get("is_mastered")),
+        "source_unit_id": str(row.get("source_unit_id") or ""),
     }
 
 
@@ -656,6 +657,33 @@ def load_wrong_items(
     return [_item_row_to_dict(item) for item in rows]
 
 
+def attach_wrong_book_unit_titles(conn: Any, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """给错题补上来源小关标题，训练项错题本按关汇总时用来标明出处。"""
+    ids = sorted(
+        {
+            str(item.get("source_unit_id") or "").strip()
+            for item in items
+            if str(item.get("source_unit_id") or "").strip()
+        }
+    )
+    titles: dict[str, str] = {}
+    if ids:
+        try:
+            placeholders = ",".join("?" for _ in ids)
+            for row in conn.execute(
+                f"SELECT unit_id, title FROM task_units WHERE unit_id IN ({placeholders})",
+                ids,
+            ):
+                titles[str(row["unit_id"])] = str(row["title"] or "")
+        except Exception:
+            titles = {}
+    for item in items:
+        unit_id = str(item.get("source_unit_id") or "").strip()
+        item["source_unit_id"] = unit_id
+        item["source_unit_title"] = titles.get(unit_id, "")
+    return items
+
+
 def load_wrong_book_items(
     conn: Any,
     student_id: str,
@@ -672,14 +700,65 @@ def load_wrong_book_items(
             unmastered_only=unmastered_only,
             source_unit_id=source_unit_id,
         )
-        return [_word_row_to_item(row) for row in rows]
-    return load_wrong_items(
-        conn,
-        student_id,
-        module_type=module_type,
-        unmastered_only=unmastered_only,
-        source_unit_id=source_unit_id,
-    )
+        items = [_word_row_to_item(row) for row in rows]
+    else:
+        items = load_wrong_items(
+            conn,
+            student_id,
+            module_type=module_type,
+            unmastered_only=unmastered_only,
+            source_unit_id=source_unit_id,
+        )
+    return attach_wrong_book_unit_titles(conn, items)
+
+
+def load_wrong_book_scope(conn: Any, student_id: str) -> dict[str, Any]:
+    """当前账号未掌握错题：按训练项汇总，并拆到每个小关。
+
+    小关错题本只计带 source_unit_id 的条目；训练项错题本计入该科全部未掌握错题，
+    因此等于各小关错题本的并集，再加上尚未标记小关的旧错题。
+    """
+    sid = str(student_id or "").strip()
+    modules: dict[str, dict[str, Any]] = {}
+
+    def bump(module_type: str, unit_id: str) -> None:
+        key = str(module_type or "").strip()
+        if not key:
+            return
+        bucket = modules.setdefault(key, {"count": 0, "untagged": 0, "units": {}})
+        bucket["count"] += 1
+        unit = str(unit_id or "").strip()
+        if unit:
+            units = bucket["units"]
+            units[unit] = int(units.get(unit) or 0) + 1
+        else:
+            bucket["untagged"] += 1
+
+    try:
+        _ensure_source_unit_id_column(conn, "wrong_words")
+        for row in conn.execute(
+            """
+            SELECT module_type, source_unit_id FROM wrong_words
+            WHERE student_id = ? AND is_mastered = 0
+            """,
+            (sid,),
+        ):
+            bump(str(row["module_type"] or ""), str(row["source_unit_id"] or ""))
+    except Exception:
+        pass
+    try:
+        _ensure_source_unit_id_column(conn, "wrong_items")
+        for row in conn.execute(
+            """
+            SELECT module_type, source_unit_id FROM wrong_items
+            WHERE student_id = ? AND is_mastered = 0
+            """,
+            (sid,),
+        ):
+            bump(str(row["module_type"] or ""), str(row["source_unit_id"] or ""))
+    except Exception:
+        pass
+    return {"student_id": sid, "modules": modules}
 
 
 def load_wrong_book_counts(conn: Any, student_id: str) -> dict[str, int]:

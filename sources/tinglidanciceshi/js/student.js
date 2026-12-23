@@ -856,8 +856,9 @@ function switchStudentTab(tab, opts) {
 function loadChallengeMapFrame() {
     var frame = document.getElementById('challengeMapIframe');
     if (!frame) return;
-    // 学生已在主站登录，地图用同一会话读取真实计划，不走演示数据
-    var next = '/v2-progress/?embed=1&v=20261223map2';
+    // 学生已在主站登录，地图用同一会话读取本人计划与错题本，不走演示数据
+    var sid = (currentStudent && currentStudent.student_id) ? encodeURIComponent(currentStudent.student_id) : '';
+    var next = '/v2-progress/?embed=1&v=20261223map3' + (sid ? ('&student=' + sid) : '');
     if (frame.getAttribute('data-src') !== next) {
         frame.src = next;
         frame.setAttribute('data-src', next);
@@ -1257,11 +1258,14 @@ async function openWrongBook(moduleId, unitId) {
     window._wrongBookUnitId = unitId ? String(unitId) : '';
     ensureWrongBookScreen();
     showScreen('wrongBookScreen');
-    const unitLabel = window._wrongBookUnitId ? '本单元错题本' : '错题本';
+    const who = (currentStudent && (currentStudent.name || currentStudent.student_id))
+        ? ((currentStudent.name || '') + (currentStudent.student_id ? (' · ' + currentStudent.student_id) : ''))
+        : '';
+    const unitLabel = window._wrongBookUnitId ? '本关错题本' : '训练错题本';
     document.getElementById('wrongBookTitle').textContent = m.name + ' · ' + unitLabel;
-    document.getElementById('wrongBookSub').textContent = window._wrongBookUnitId
-        ? '只含本单元测试产生的错题。连对 3 次后移出；答错/跳过/超时会重新计入。'
-        : '连对 3 次后移出；答错/跳过/超时会重新计入。';
+    document.getElementById('wrongBookSub').textContent = (who ? ('当前账号 ' + who + '。') : '') + (window._wrongBookUnitId
+        ? '只含本关测试产生的错题，同时计入本项训练错题本。连对 3 次后移出；答错/跳过/超时会重新计入。'
+        : '汇总本训练各小关错题本。连对 3 次后移出；答错/跳过/超时会重新计入。');
     document.getElementById('wrongBookList').innerHTML = '<p style="color:#666;padding:20px;text-align:center;">加载中…</p>';
     document.getElementById('wrongBookActions').innerHTML = '';
     let wrongUrl = '/api/student/wrong-items?module_type=' + encodeURIComponent(m.id) + '&unmastered=1';
@@ -1307,6 +1311,9 @@ async function openWrongBook(moduleId, unitId) {
         const clickable = m.id === 'listening_synonym';
         html += '<div class="wrong-book-item"' + (clickable ? ' onclick="openWrongBookLearn(\'' + m.id + '\',\'' + escapeJsString(item.item_key) + '\')"' : '') + '>';
         html += '<div class="wrong-book-item-title">' + escapeHtml(item.title || item.item_key) + '</div>';
+        if (!window._wrongBookUnitId && (item.source_unit_title || item.source_unit_id)) {
+            html += '<div class="wrong-book-item-sub">来自 ' + escapeHtml(item.source_unit_title || item.source_unit_id) + '</div>';
+        }
         if (m.id === 'writing_phrase' && payload.en) {
             html += '<div class="wrong-book-item-sub">' + escapeHtml(payload.en) + '</div>';
         }
@@ -1399,6 +1406,11 @@ function studentLogout() {
     if (mockFrame) {
         mockFrame.src = '';
         mockFrame.removeAttribute('data-src');
+    }
+    var challengeFrame = document.getElementById('challengeMapIframe');
+    if (challengeFrame) {
+        challengeFrame.src = '';
+        challengeFrame.removeAttribute('data-src');
     }
     clearStudentSession();
     authLogout('student').finally(function() {
@@ -1829,6 +1841,8 @@ async function finishTest() {
     testFinished = true;
     stopPracticeClock();
 
+    // 阶段测回写会清掉任务上下文，先记下本关，错题才能进对应小关错题本
+    const wrongBookUnitId = (window._currentTaskContext && window._currentTaskContext.unit_id) || '';
     // 阶段测：听写走内置随机测（无独立测试页），同样用真实得分与题数回写计划条目
     await maybeSubmitStageTest({
         score: score,
@@ -1838,7 +1852,7 @@ async function finishTest() {
     });
 
     let newWrongCount = 0;
-    const applyResult = await applyDictationWrongBookResults(testResults, dictation.id);
+    const applyResult = await applyDictationWrongBookResults(testResults, dictation.id, wrongBookUnitId);
     if (applyResult && applyResult.error) {
         console.error('同步错题失败:', applyResult.error);
         showToast('测试已保存，但错题同步失败', 'error');
@@ -2068,7 +2082,7 @@ async function consumeV2OpenRequest() {
     }
 }
 
-function applyDictationWrongBookResults(results, moduleId) {
+function applyDictationWrongBookResults(results, moduleId, unitId) {
     if (!results || !results.length) return Promise.resolve(null);
     const ctx = window._currentTaskContext || {};
     const body = {
@@ -2084,7 +2098,8 @@ function applyDictationWrongBookResults(results, moduleId) {
             };
         })
     };
-    if (ctx.unit_id) body.unit_id = ctx.unit_id;
+    const scopedUnit = unitId || ctx.unit_id || '';
+    if (scopedUnit) body.unit_id = scopedUnit;
     return apiFetch('/api/student/wrong-words/apply', {
         method: 'POST',
         body: JSON.stringify(body)

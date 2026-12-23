@@ -179,6 +179,51 @@ class WrongBookUnitScopeTest(unittest.TestCase):
         all_items = load_wrong_book_items(conn, "s1", "writing_phrase")
         self.assertEqual(sorted(i["item_key"] for i in all_items), ["a1", "b1"])
 
+    def test_route_facts_include_account_wrong_books(self) -> None:
+        from student_api import apply_wrong_word_results
+
+        conn = _connect()
+        conn.execute(
+            """
+            CREATE TABLE wrong_words (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                student_id TEXT NOT NULL,
+                module_type TEXT NOT NULL DEFAULT 'dictation',
+                word TEXT NOT NULL,
+                wrong_count INTEGER DEFAULT 1,
+                correct_streak INTEGER DEFAULT 0,
+                last_tested TEXT,
+                is_mastered INTEGER DEFAULT 0,
+                source_unit_id TEXT NOT NULL DEFAULT '',
+                UNIQUE(student_id, module_type, word)
+            )
+            """
+        )
+        conn.execute("INSERT INTO students (student_id, name) VALUES ('s2', '另一人')")
+        apply_wrong_word_results(
+            conn, "s1", "dictation", [{"word": "apple", "is_correct": False}],
+            source_unit_id="dictation_u01",
+        )
+        apply_wrong_word_results(
+            conn, "s1", "dictation", [{"word": "banana", "is_correct": False}],
+            source_unit_id="dictation_u02",
+        )
+        apply_wrong_word_results(
+            conn, "s2", "dictation", [{"word": "secret", "is_correct": False}],
+            source_unit_id="dictation_u01",
+        )
+        facts = build_route_facts(conn, "s1")
+        self.assertEqual(facts["student"]["id"], "s1")
+        books = facts["wrong_books"]
+        self.assertEqual(books["student_id"], "s1")
+        self.assertEqual(books["modules"]["dictation"]["count"], 2)
+        self.assertEqual(books["modules"]["dictation"]["units"]["dictation_u01"], 1)
+        self.assertEqual(books["modules"]["dictation"]["units"]["dictation_u02"], 1)
+        other = build_route_facts(conn, "s2")
+        self.assertEqual(other["wrong_books"]["student_id"], "s2")
+        self.assertEqual(other["wrong_books"]["modules"]["dictation"]["count"], 1)
+        self.assertNotIn("dictation_u02", other["wrong_books"]["modules"]["dictation"]["units"])
+
 
 if __name__ == "__main__":
     unittest.main()

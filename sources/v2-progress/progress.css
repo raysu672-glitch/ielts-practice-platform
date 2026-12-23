@@ -55,6 +55,10 @@ button:disabled { opacity: .4; cursor: default }
     color: #7a4a08; background: #fff3ce; font-size: 12px;
     padding: 4px 10px; border: 1px solid #ecd28a;
 }
+#account {
+    color: var(--teal-deep); background: var(--teal-soft); font-size: 12px;
+    padding: 4px 10px; border: 1px solid #b7d4cc; font-weight: 700;
+}
 #summary { gap: 18px; margin-left: auto; font-size: 14px }
 #summary small { font-size: 13px; color: var(--muted); font-weight: 550 }
 .total { gap: 10px }
@@ -159,7 +163,8 @@ button:disabled { opacity: .4; cursor: default }
 }
 .module-head h4 { font-size: 16px; letter-spacing: -.02em }
 .module-head p { color: var(--muted); font-size: 12px; margin-top: 3px }
-.module-head button {
+.module-head .module-actions { display: flex; gap: 8px; flex: none; flex-wrap: wrap; justify-content: flex-end }
+.module-head button, .module-head a {
     flex: none; min-height: 34px; padding: 0 12px; font-size: 13px;
     border: 1px solid var(--line); background: white; color: var(--teal);
 }
@@ -369,5 +374,6 @@ body.viewer-open { overflow: hidden }
 }
 body.embed { min-height: 100% }
 body.embed .top .brand { display: none }
+body.embed #account { margin-right: auto }
 body.embed .wrap { width: min(1180px, calc(100% - 16px)) }
 body.embed header.top { padding-top: 8px }

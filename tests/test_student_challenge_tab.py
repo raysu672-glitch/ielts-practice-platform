@@ -34,6 +34,17 @@ class StudentChallengeTabTest(unittest.TestCase):
         self.assertIn("const demoLink = embed ? '' :", PROGRESS_JS)
         self.assertIn("这里会显示你的闯关路线", PROGRESS_JS)
 
+    def test_map_binds_account_and_rolls_unit_wrong_books(self) -> None:
+        progress_html = (ROOT / "sources" / "v2-progress" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="account"', progress_html)
+        self.assertIn("当前账号", PROGRESS_JS)
+        self.assertIn("本关错题本", PROGRESS_JS)
+        self.assertIn("训练错题本", PROGRESS_JS)
+        self.assertIn("studentModuleWrongUrl", PROGRESS_JS)
+        self.assertIn("student=' + sid", STUDENT_JS.replace('"', "'"))
+        self.assertIn("汇总本训练各小关错题本", STUDENT_JS)
+        self.assertIn("wrongBookUnitId", STUDENT_JS)
+
 
 if __name__ == "__main__":
     unittest.main()
