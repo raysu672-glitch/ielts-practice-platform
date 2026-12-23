@@ -1,5 +1,7 @@
+import { layoutReadingMatching } from './matchingInteraction'
+
 /** 规范化原站题干 HTML，兼容听力单选/多选与阅读判断题。 */
-export const NORMALIZE_VERSION = 6
+export const NORMALIZE_VERSION = 9
 
 function stripLayoutStyles(root: Element) {
   root.querySelectorAll('[style]').forEach((node) => {
@@ -206,6 +208,7 @@ export function normalizePaperHtml(html: string): string {
   stripLayoutStyles(root)
   groupPaperSections(root)
   layoutMatchingBlocks(root)
+  layoutReadingMatching(root)
 
   return root.innerHTML
 }

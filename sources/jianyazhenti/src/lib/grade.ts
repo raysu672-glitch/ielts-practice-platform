@@ -103,7 +103,42 @@ const ALIASES: Record<string, string[]> = {
   police: ['police', 'Police'],
 }
 
-function matchAnswer(user: string, correct: string) {
+const HEADING_ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv']
+
+function headingIndex(value: string) {
+  const roman = HEADING_ROMAN.indexOf(value)
+  if (roman >= 0) return roman
+  if (/^[a-o]$/.test(value)) return value.charCodeAt(0) - 97
+  if (/^\d{1,2}$/.test(value)) {
+    const n = Number(value)
+    if (n >= 1 && n <= HEADING_ROMAN.length) return n - 1
+  }
+  const digit = DIGIT_BY_NUMBER_WORD[value]
+  if (digit) {
+    const n = Number(digit)
+    if (n >= 1 && n <= HEADING_ROMAN.length) return n - 1
+  }
+  return -1
+}
+
+function headingQuestionNumbers(part: PartData) {
+  const nums = new Set<number>()
+  const html = part.paperHtml || ''
+  if (!html || !/list of headings|correct headings?|suitable heading/i.test(html)) return nums
+  const chunks = html.split(/<p[^>]*class="[^"]*st-c2[^"]*"[^>]*>/i)
+  for (const chunk of chunks) {
+    const text = chunk.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ')
+    const head = text.match(/^\s*Questions?\s*(\d+)\s*[-–]\s*(\d+)/i)
+    if (!head) continue
+    const instr = text.slice(0, 500)
+    if (!/heading/i.test(instr) || !/list of headings|correct headings?|suitable heading/i.test(instr)) continue
+    if (!/list of headings/i.test(text)) continue
+    for (let n = Number(head[1]); n <= Number(head[2]); n++) nums.add(n)
+  }
+  return nums
+}
+
+function matchAnswer(user: string, correct: string, heading = false) {
   const u = norm(user)
   if (!u) return false
   const alts = correct
@@ -114,6 +149,11 @@ function matchAnswer(user: string, correct: string) {
   return candidates.some((ans) => {
     const c = norm(ans)
     if (u === c) return true
+    if (heading) {
+      const ui = headingIndex(u)
+      const ci = headingIndex(c)
+      if (ui >= 0 && ui === ci) return true
+    }
     const uForms = new Set([
       ...numberForms(u),
       ...(ALIASES[u] || []),
@@ -136,13 +176,14 @@ export function gradePart(
   userAnswers: Record<string, string>,
   key: AnswerKey,
 ): GradeResult {
+  const headingNums = headingQuestionNumbers(part)
   const items: GradeItem[] = part.questions.map((q) => {
     const num = String(q.number)
     const user = (userAnswers[num] || '').trim()
     const correct = (key.answers[num] || '').trim()
     let status: GradeStatus = 'blank'
     if (!user) status = 'blank'
-    else if (matchAnswer(user, correct)) status = 'correct'
+    else if (matchAnswer(user, correct, headingNums.has(q.number))) status = 'correct'
     else status = 'wrong'
     return { number: q.number, user, correct, status }
   })
