@@ -4,6 +4,8 @@
     const Demo = window.V2ProgressDemo;
     const params = new URLSearchParams(location.search);
     const demo = params.get('demo') === '1';
+    const embed = params.get('embed') === '1';
+    if (embed) document.body.classList.add('embed');
     const startZone = params.get('zone');
     const startModule = params.get('module');
     const $ = id => document.getElementById(id);
@@ -242,8 +244,10 @@
             if (res.status === 401) {
                 clearSession();
                 $('status').textContent = '平台数据库 · 未登录';
-                showState('登录后，看看你的下一关', '地图会根据你的计划清单和测试记录生成。',
-                    `<a class="primary" target="_blank" rel="noopener" href="/tinglidanciceshi/">去学生端登录 ↗</a>${demoLink}`);
+                showState('登录后，看看你的下一关', embed
+                    ? '登录状态已失效，请回到学生端重新登录。'
+                    : '地图会根据你的计划清单和测试记录生成。',
+                    embed ? '' : `<a class="primary" target="_blank" rel="noopener" href="/tinglidanciceshi/">去学生端登录 ↗</a>${demoLink}`);
                 return;
             }
             const result = await res.json();

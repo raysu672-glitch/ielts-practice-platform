@@ -367,3 +367,7 @@ body.viewer-open { overflow: hidden }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important }
 }
+body.embed { min-height: 100% }
+body.embed .top .brand { display: none }
+body.embed .wrap { width: min(1180px, calc(100% - 16px)) }
+body.embed header.top { padding-top: 8px }

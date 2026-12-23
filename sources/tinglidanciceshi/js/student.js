@@ -819,6 +819,8 @@ function switchStudentTab(tab, opts) {
     var tasksEl = document.getElementById('studentTabTasks');
     if (tasksEl) tasksEl.style.display = tab === 'tasks' ? 'block' : 'none';
     document.getElementById('studentTabProgress').style.display = tab === 'progress' ? 'block' : 'none';
+    var challengeEl = document.getElementById('studentTabChallenge');
+    if (challengeEl) challengeEl.style.display = tab === 'challenge' ? 'block' : 'none';
     document.getElementById('studentTabHistory').style.display = tab === 'history' ? 'block' : 'none';
     var jianyaEl = document.getElementById('studentTabJianya');
     if (jianyaEl) jianyaEl.style.display = tab === 'jianya' ? 'block' : 'none';
@@ -826,7 +828,7 @@ function switchStudentTab(tab, opts) {
     if (mockEl) mockEl.style.display = tab === 'mock' ? 'block' : 'none';
     var lubokeEl = document.getElementById('studentTabLuboke');
     if (lubokeEl) lubokeEl.style.display = tab === 'luboke' ? 'block' : 'none';
-    document.body.classList.toggle('student-jianya-wide', tab === 'jianya' || tab === 'mock' || tab === 'luboke');
+    document.body.classList.toggle('student-jianya-wide', tab === 'jianya' || tab === 'mock' || tab === 'luboke' || tab === 'challenge');
     if (tab === 'history') {
         loadStudentHistory();
     }
@@ -845,6 +847,20 @@ function switchStudentTab(tab, opts) {
     }
     if (tab === 'luboke') {
         loadLubokeStudentFrame();
+    }
+    if (tab === 'challenge') {
+        loadChallengeMapFrame();
+    }
+}
+
+function loadChallengeMapFrame() {
+    var frame = document.getElementById('challengeMapIframe');
+    if (!frame) return;
+    // 学生已在主站登录，地图用同一会话读取真实计划，不走演示数据
+    var next = '/v2-progress/?embed=1&v=20261223map';
+    if (frame.getAttribute('data-src') !== next) {
+        frame.src = next;
+        frame.setAttribute('data-src', next);
     }
 }
 

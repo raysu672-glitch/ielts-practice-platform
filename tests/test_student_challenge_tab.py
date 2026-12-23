@@ -1,0 +1,33 @@
+"""学生端闯关地图入口：放在学习进度右侧，并嵌入真实地图页。"""
+
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+INDEX = (ROOT / "sources" / "tinglidanciceshi" / "index.html").read_text(encoding="utf-8")
+STUDENT_JS = (ROOT / "sources" / "tinglidanciceshi" / "js" / "student.js").read_text(encoding="utf-8")
+
+
+class StudentChallengeTabTest(unittest.TestCase):
+    def test_challenge_tab_sits_immediately_right_of_progress(self) -> None:
+        progress = INDEX.find('data-student-tab="progress"')
+        challenge = INDEX.find('data-student-tab="challenge"')
+        history = INDEX.find('data-student-tab="history"')
+        self.assertGreater(progress, 0)
+        self.assertGreater(challenge, progress)
+        self.assertGreater(history, challenge)
+        self.assertIn(">闯关地图</div>", INDEX)
+        self.assertIn('id="challengeMapIframe"', INDEX)
+        self.assertIn('id="studentTabChallenge"', INDEX)
+
+    def test_challenge_tab_loads_embedded_real_map(self) -> None:
+        self.assertIn("function loadChallengeMapFrame()", STUDENT_JS)
+        self.assertIn("/v2-progress/?embed=1", STUDENT_JS)
+        self.assertNotIn("/v2-progress/?demo=1", STUDENT_JS)
+        self.assertIn("tab === 'challenge'", STUDENT_JS)
+
+
+if __name__ == "__main__":
+    unittest.main()
