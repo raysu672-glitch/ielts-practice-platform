@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { NORMALIZE_VERSION, normalizePaperHtml } from '../lib/normalizePaper'
+import { attachMatchingInteractions, syncMatchingInteractions } from '../lib/matchingInteraction'
+import '../lib/matchingInteraction.css'
 import type { GradeItem } from '../lib/grade'
 
 type Props = {
@@ -113,7 +115,9 @@ export default function PaperHost({
     }
     el.addEventListener('input', handler)
     el.addEventListener('change', handler)
+    const detachMatching = attachMatchingInteractions(el, () => readOnly)
     return () => {
+      detachMatching()
       el.removeEventListener('input', handler)
       el.removeEventListener('change', handler)
       el.removeEventListener('click', onImgClick)
@@ -152,6 +156,7 @@ export default function PaperHost({
         inp.readOnly = true
       }
     })
+    syncMatchingInteractions(el)
   }, [answers, html, readOnly])
 
   useEffect(() => {

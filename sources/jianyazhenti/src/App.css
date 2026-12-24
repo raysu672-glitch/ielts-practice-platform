@@ -351,25 +351,37 @@
 }
 
 .passage-block {
-  margin-bottom: 0.75rem;
+  margin: 0 0 1rem;
   line-height: 1.7;
   font-size: 15px;
 }
 
 .passage-block.has-label {
-  display: grid;
-  grid-template-columns: 1.4rem 1fr;
-  gap: 0.45rem;
+  display: block;
 }
 
 .passage-label {
+  display: block;
   font-weight: 700;
-  padding-top: 0.05rem;
+  margin: 0 0 0.15rem;
 }
 
+.passage-html,
 .passage-html p,
 .passage-text {
-  margin: 0 0 0.45rem;
+  margin: 0;
+  text-indent: 0;
+}
+
+.passage-html + .passage-html {
+  margin-top: 0.75rem;
+}
+
+.passage-html img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.55rem 0;
 }
 
 .paper-html {
