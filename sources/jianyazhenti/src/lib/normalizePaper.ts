@@ -1,7 +1,10 @@
 import { layoutReadingMatching } from './matchingInteraction'
 
 /** 规范化原站题干 HTML，兼容听力单选/多选与阅读判断题。 */
-export const NORMALIZE_VERSION = 9
+export const NORMALIZE_VERSION = 10
+
+/** 判断题短标签：原站常把 value 和旁边文案写成同一词，必须按短选项渲染，否则会显示成 YESYES。 */
+const SHORT_OPTION_LABEL = /^(TRUE|FALSE|YES|NO|NOT GIVEN|T|F|NG|Y|N)$/i
 
 function stripLayoutStyles(root: Element) {
   root.querySelectorAll('[style]').forEach((node) => {
@@ -117,7 +120,12 @@ export function normalizePaperHtml(html: string): string {
     if (embedded.length) {
       const shortLabels = embedded.every((row) => {
         const t = optionText(row)
-        return !t || /^(TRUE|FALSE|NOT GIVEN|T|F|NG)$/i.test(t)
+        if (!t || SHORT_OPTION_LABEL.test(t)) return true
+        const input = row.querySelector<HTMLInputElement>(
+          'input[type="radio"], input[type="checkbox"]',
+        )
+        const value = (input?.value || '').trim()
+        return !!value && t.toUpperCase() === value.toUpperCase()
       })
       const opts = doc.createElement('div')
       opts.className = shortLabels ? 'opt-row' : 'opt-list'
