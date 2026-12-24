@@ -30,8 +30,12 @@ assert.match(progressJs, /ref\.questionKeys/);
 assert.match(progressJs, /out\.keys = ref\.questionKeys\.join/);
 assert.match(progressJs, /ref\.materialId/);
 assert.match(studentJs, /function speakingUnitTestUrl\(/);
+assert.match(studentJs, /function speakingContentRefForUnits\(/);
 assert.match(studentJs, /out\.keys = ref\.questionKeys\.join/);
 assert.match(studentJs, /rawModuleType/);
+assert.match(studentJs, /part=p1&mode=test/);
+assert.match(progressJs, /speakingScoped/);
+assert.match(progressJs, /q\.set\('mode', 'test'\)/);
 assert.match(demoJs, /function speakingP1Scope\(/);
 assert.match(demoJs, /keys=' \+ p1\.questionKeys/);
 assert.match(kouyuHtml, /app\.js\?v=20261224speak/);
@@ -96,12 +100,13 @@ const helperSrc = [
   extractFn(studentJs, 'speakingP1AllKeys'),
   extractFn(studentJs, 'speakingP1KeysForUnit'),
   extractFn(studentJs, 'inferContentRefFromUnitId'),
+  extractFn(studentJs, 'speakingContentRefForUnits'),
   extractFn(studentJs, 'speakingUnitTestUrl'),
   extractFn(studentJs, 'contentRefToQueryParams')
 ].join('\n');
 const helperCtx = {};
 vm.createContext(helperCtx);
-vm.runInContext(helperSrc + '\nthis.api = { inferContentRefFromUnitId, speakingUnitTestUrl, contentRefToQueryParams, speakingP1KeysForUnit };', helperCtx);
+vm.runInContext(helperSrc + '\nthis.api = { inferContentRefFromUnitId, speakingUnitTestUrl, contentRefToQueryParams, speakingP1KeysForUnit, speakingContentRefForUnits };', helperCtx);
 
 assert.deepEqual(Array.from(helperCtx.api.speakingP1KeysForUnit(1)), keys.slice(0, 10));
 assert.deepEqual(Array.from(helperCtx.api.inferContentRefFromUnitId('speaking_p1_u01', 'speaking_p1').questionKeys), keys.slice(0, 10));
@@ -114,8 +119,17 @@ const matParams = helperCtx.api.contentRefToQueryParams({ materialId: 'yumeng', 
 assert.equal(matParams.material, 'yumeng');
 assert.match(
   helperCtx.api.speakingUnitTestUrl('speaking_p1', { questionKeys: keys.slice(0, 10) }, 'speaking_p1_u01'),
-  /part=p1/
+  /part=p1&mode=test/
 );
+const stageRef = helperCtx.api.speakingContentRefForUnits(
+  'speaking_p1',
+  ['speaking_p1_u01', 'speaking_p1_u02', 'speaking_p1_u03'],
+  null
+);
+assert.deepEqual(Array.from(stageRef.questionKeys), keys.slice(0, 30));
+assert.equal(stageRef.scope_total, 30);
+const unitRef = helperCtx.api.speakingContentRefForUnits('speaking_p1', ['speaking_p1_u02'], null);
+assert.deepEqual(Array.from(unitRef.questionKeys), keys.slice(10, 20));
 assert.match(
   helperCtx.api.speakingUnitTestUrl('speaking_complex', { kind: 'pattern', id: 'p1' }, 'speaking_complex_pattern_p1'),
   /kind=pattern&id=p1/

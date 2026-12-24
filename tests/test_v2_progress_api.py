@@ -116,6 +116,31 @@ class RouteFactsTest(unittest.TestCase):
         self.assertTrue(all(a["test_title"] for a in facts["test_attempts"]))
         self.assertEqual(facts["module_names"]["dictation"], "听力1000词")
 
+    def test_speaking_p1_test_keeps_unit_question_keys(self) -> None:
+        conn = _connect()
+        _plan(
+            conn,
+            ["speaking_p1_u01", "speaking_p1_u02", "speaking_p1_u03"],
+            [["speaking_p1_u01"], ["speaking_p1_u01", "speaking_p1_u02", "speaking_p1_u03"]],
+        )
+        facts = build_route_facts(conn, "s1")
+        study = next(i for i in facts["plan_items"] if i["unit_id"] == "speaking_p1_u01")
+        self.assertEqual(study["content_ref"]["questionKeys"][:2], ["shishi:1", "shishi:2"])
+        self.assertEqual(len(study["content_ref"]["questionKeys"]), 10)
+        unit_test = next(
+            i for i in facts["plan_items"]
+            if i["item_type"] == "test" and i["test_unit_ids"] == ["speaking_p1_u01"]
+        )
+        self.assertEqual(unit_test["content_ref"]["questionKeys"], study["content_ref"]["questionKeys"])
+        self.assertEqual(unit_test["content_ref"]["scope_total"], 10)
+        stage = next(
+            i for i in facts["plan_items"]
+            if i["item_type"] == "test" and len(i["test_unit_ids"]) == 3
+        )
+        self.assertEqual(len(stage["content_ref"]["questionKeys"]), 30)
+        self.assertEqual(stage["content_ref"]["questionKeys"][0], "shishi:1")
+        self.assertEqual(stage["content_ref"]["questionKeys"][-1], "shishi:30")
+
     def test_attempts_survive_plan_reapply(self) -> None:
         conn = _connect()
         _plan(conn, ["dictation_u01"], [["dictation_u01"]])

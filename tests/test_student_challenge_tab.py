@@ -49,7 +49,9 @@ class StudentChallengeTabTest(unittest.TestCase):
         self.assertIn("questionKeys", PROGRESS_JS)
         self.assertIn("materialId", PROGRESS_JS)
         self.assertIn("speakingUnitTestUrl", STUDENT_JS)
+        self.assertIn("speakingContentRefForUnits", STUDENT_JS)
         self.assertIn("rawModuleType", STUDENT_JS)
+        self.assertIn("speakingScoped", PROGRESS_JS)
 
 
 if __name__ == "__main__":

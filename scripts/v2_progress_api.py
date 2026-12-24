@@ -22,6 +22,36 @@ from student_api import load_wrong_book_scope
 from task_api import _parse_json_list, ensure_task_tables
 
 
+def _test_content_ref(conn: sqlite3.Connection, module_type: str, unit_ids: list[Any]) -> dict[str, Any]:
+    """测试条目带上覆盖单元的题目范围，口语阶段测也不要退回整库。"""
+    ids = [str(uid) for uid in (unit_ids or []) if uid]
+    if not ids:
+        return {}
+    refs: list[dict[str, Any]] = []
+    for uid in ids:
+        row = conn.execute(
+            "SELECT content_ref, module_type FROM task_units WHERE unit_id=?",
+            (uid,),
+        ).fetchone()
+        if row:
+            refs.append(_parse_content_ref(row["content_ref"]))
+    mt = str(module_type or "")
+    if mt == "speaking_p1" or (ids and all(uid.startswith("speaking_p1_") for uid in ids)):
+        keys: list[str] = []
+        seen: set[str] = set()
+        for ref in refs:
+            for key in ref.get("questionKeys") or []:
+                text = str(key)
+                if text and text not in seen:
+                    seen.add(text)
+                    keys.append(text)
+        if keys:
+            return {"questionKeys": keys, "scope_total": len(keys)}
+    if len(refs) == 1:
+        return refs[0]
+    return {}
+
+
 def _parse_content_ref(raw: Any) -> dict[str, Any]:
     if isinstance(raw, dict):
         return raw
@@ -137,7 +167,10 @@ def build_route_facts(conn: sqlite3.Connection, student_id: str) -> dict[str, An
         created = r["created_at"]
         if created and (applied_at is None or created > applied_at):
             applied_at = created
-        content_ref = _parse_content_ref(r["unit_content_ref"]) if r["item_type"] == "study" else {}
+        if r["item_type"] == "study":
+            content_ref = _parse_content_ref(r["unit_content_ref"])
+        else:
+            content_ref = _test_content_ref(conn, r["module_type"] or "", _parse_json_list(r["test_unit_ids"]))
         plan_items.append(
             {
                 "id": int(r["id"]),

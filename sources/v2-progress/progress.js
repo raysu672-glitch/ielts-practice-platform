@@ -169,6 +169,9 @@
             unit_id: u.unitId || '',
             module_type: u.moduleType || ''
         });
+        if ((u.moduleType === 'speaking_p1' || u.moduleType === 'speaking_complex') && !/[?&]mode=/.test(base)) {
+            q.set('mode', 'test');
+        }
         const flat = contentRefParams(u.contentRef || {});
         Object.keys(flat).forEach(function(k) { q.set(k, flat[k]); });
         const join = base.includes('?') ? '&' : '?';
@@ -227,7 +230,9 @@
             u.studyUrl ? u.studyUrl : studentOpenUrl('study', u),
             u
         );
-        const testHref = u.hasUnitTest
+        const speakingScoped = /^speaking_/.test(u.moduleType || '') && u.contentRef && Object.keys(u.contentRef).length > 0;
+        const canOpenTest = u.hasUnitTest || speakingScoped;
+        const testHref = canOpenTest
             ? withUnitScope(!demo && u.testPlanItemId ? studentOpenUrl('test', u) : testPageUrl(u), u)
             : '';
         const wrongHref = studentOpenUrl('wrong', u);
@@ -236,7 +241,7 @@
         const moduleWrong = wrongLabel(`${u.subjectName}错题本`, (view.subjects.find(s => s.moduleType === u.moduleType) || {}).wrongCount);
         return `<div class="unit-actions" role="group" aria-label="本单元可选">
             ${linkBtn('primary', studyHref, '学习', '暂无学习链接')}
-            ${linkBtn('primary', testHref, u.route === 'passed' ? '复测' : '测试', '需助教按一单元一测补上单测')}
+            ${linkBtn('primary', testHref, u.route === 'passed' ? '复测' : '测试', speakingScoped ? '暂无本单元测试页' : '需助教按一单元一测补上单测')}
             ${linkBtn('secondary', wrongHref, unitWrong, '')}
         </div>
         <p class="hint">先学或先测都行；测未过的题目会进本关错题本，并汇总到「${esc(u.subjectName)}」训练错题本。过关只认本单元测试达标。学习/测试在当前页打开真实内容。</p>
@@ -571,9 +576,14 @@
         } else if (u.route === 'pending') {
             info += `<p>「${esc(u.evidence.testTitle)}」一次覆盖 ${u.evidence.coveredCount} 个单元，已经达标。但过关按「一单元一测」：多单元阶段测<strong>不算</strong>本格完成，还须做本单元自己的过关测试。</p>`;
         } else if (!u.hasUnitTest) {
-            info += `<p>${u.stageTests
-                ? '清单里只有多单元阶段测，没有本单元的过关测试。可先学习；请助教按「一单元一测」补上单测后再冲关。'
-                : '还没有安排本单元的过关测试，可以先学习，并请助教补上单测。'}</p>`;
+            const speakingScoped = /^speaking_/.test(u.moduleType || '') && u.contentRef && Object.keys(u.contentRef).length > 0;
+            info += `<p>${speakingScoped
+                ? (u.stageTests
+                    ? '清单里只有多单元阶段测。可以先测本单元这几题；过关仍须补上本单元自己的过关测试。'
+                    : '可以先测本单元这几题。过关仍须安排本单元的过关测试。')
+                : (u.stageTests
+                    ? '清单里只有多单元阶段测，没有本单元的过关测试。可先学习；请助教按「一单元一测」补上单测后再冲关。'
+                    : '还没有安排本单元的过关测试，可以先学习，并请助教补上单测。')}</p>`;
         }
         info += unitActions(u);
         if (u.route === 'open') {

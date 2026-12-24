@@ -528,11 +528,40 @@ function speakingP1KeysForUnit(no) {
     return all.slice(start, start + 10);
 }
 
+function speakingContentRefForUnits(moduleType, unitIds, existing) {
+    const mt = String(moduleType || '');
+    const ids = (unitIds || []).map(function(id) { return String(id || ''); }).filter(Boolean);
+    const p1 = mt === 'speaking_p1' || (ids.length > 0 && ids.every(function(id) {
+        return /^speaking_p1_u\d+$/i.test(id);
+    }));
+    if (p1) {
+        if (ids.length <= 1 && existing && Array.isArray(existing.questionKeys) && existing.questionKeys.length) {
+            return existing;
+        }
+        const keys = [];
+        const seen = {};
+        ids.forEach(function(uid) {
+            const m = /speaking_p1_u(\d+)$/i.exec(uid);
+            if (!m) return;
+            speakingP1KeysForUnit(parseInt(m[1], 10)).forEach(function(k) {
+                if (seen[k]) return;
+                seen[k] = true;
+                keys.push(k);
+            });
+        });
+        if (keys.length) return { questionKeys: keys, scope_total: keys.length };
+        if (existing && Array.isArray(existing.questionKeys) && existing.questionKeys.length) return existing;
+        return existing || null;
+    }
+    if (ids.length === 1) return existing || inferContentRefFromUnitId(ids[0], mt);
+    return existing || null;
+}
+
 function speakingUnitTestUrl(moduleType, contentRef, unitId) {
     const mt = String(moduleType || '');
     const ref = contentRef || {};
     if (mt === 'speaking_p1' || /^speaking_p1_/.test(String(unitId || ''))) {
-        return '/kouyulianxi/index.html?build=20260827d&part=p1';
+        return '/kouyulianxi/index.html?build=20260827d&part=p1&mode=test';
     }
     if (mt === 'speaking_complex' || /^speaking_complex_/.test(String(unitId || ''))) {
         let url = '/kouyulianxi/index.html?part=p1&p1=complex';
@@ -615,7 +644,13 @@ async function openStageTest(it) {
     const modName = (mod && mod.name) || it.title || moduleType;
     const covered = it.test_unit_ids || it.testUnitIds || [];
     const unitFromTest = (!it.unit_id && covered.length === 1) ? covered[0] : it.unit_id;
-    const contentRef = resolveUnitContentRef(it, rawModuleType || moduleType, unitFromTest);
+    let contentRef = resolveUnitContentRef(it, rawModuleType || moduleType, unitFromTest);
+    const speakingRef = speakingContentRefForUnits(
+        rawModuleType || moduleType,
+        covered.length ? covered : (unitFromTest ? [unitFromTest] : []),
+        contentRef
+    );
+    if (speakingRef) contentRef = speakingRef;
     window._currentTaskContext = {
         plan_item_id: it.plan_item_id,
         unit_id: unitFromTest || '',
@@ -925,7 +960,7 @@ function loadChallengeMapFrame() {
     if (!frame) return;
     // 学生已在主站登录，地图用同一会话读取本人计划与错题本，不走演示数据
     var sid = (currentStudent && currentStudent.student_id) ? encodeURIComponent(currentStudent.student_id) : '';
-    var next = '/v2-progress/?embed=1&v=20261224speak' + (sid ? ('&student=' + sid) : '');
+    var next = '/v2-progress/?embed=1&v=20261224p1unit' + (sid ? ('&student=' + sid) : '');
     if (frame.getAttribute('data-src') !== next) {
         frame.src = next;
         frame.setAttribute('data-src', next);
@@ -2049,7 +2084,7 @@ function clearV2OpenFromUrl() {
         const url = new URL(window.location.href);
         ['v2_action', 'unit_id', 'plan_item_id', 'module_type', 'study_url', 'content_ref',
             'group', 'startId', 'endId', 'questionIds', 'unit', 'from', 'to', 'categoryId', 'ids',
-            'category', 'lessonId', 'part', 'kind', 'id'].forEach(function(k) {
+            'category', 'lessonId', 'part', 'kind', 'id', 'keys', 'material'].forEach(function(k) {
             url.searchParams.delete(k);
         });
         const next = url.pathname + (url.searchParams.toString() ? ('?' + url.searchParams.toString()) : '') + url.hash;
@@ -2081,11 +2116,17 @@ async function consumeV2OpenRequest() {
         return;
     }
     if (req.action === 'test') {
-        const contentRef = resolveUnitContentRef(
+        let contentRef = resolveUnitContentRef(
             { content_ref: req.contentRef },
             rawModuleType || moduleType,
             req.unitId
         );
+        const speakingRef = speakingContentRefForUnits(
+            rawModuleType || moduleType,
+            req.unitId ? [req.unitId] : [],
+            contentRef
+        );
+        if (speakingRef) contentRef = speakingRef;
         window._currentTaskContext = {
             plan_item_id: req.planItemId || null,
             unit_id: req.unitId || '',
