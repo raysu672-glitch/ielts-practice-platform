@@ -28,6 +28,6 @@ assert.match(studentJs, /v:\s*'20261222input'/);
 assert.match(css, /body\.listening-iframe-open/);
 assert.match(css, /#listeningScreen\.active[\s\S]*position:\s*absolute/);
 assert.match(indexHtml, /main\.css\?v=20261222input/);
-assert.match(indexHtml, /student\.js\?v=20261222input/);
+assert.match(indexHtml, /student\.js\?v=20261224write3/);
 
 console.log('listening_basic input focus wiring ok');

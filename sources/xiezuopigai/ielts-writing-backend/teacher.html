@@ -121,8 +121,8 @@
       flex: 1;
       min-height: 420px;
       display: grid !important;
-      /* 左：老师修正（宽）· 中：学生作文 · 右：错误统计（约半宽） */
-      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) minmax(200px, 0.55fr) !important;
+      /* 左：学生作文 · 中：错误统计 · 右：老师修正（三栏等宽） */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) !important;
       gap: 12px;
       width: 100%;
     }
@@ -201,7 +201,7 @@
     }
     .stats-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -432,18 +432,12 @@
     }
     .topic-group .list-table { box-shadow: none; border-radius: 0; }
 
-    @media (max-width: 1100px) {
-      .split-board {
-        grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.3fr) minmax(180px, 0.6fr) !important;
-      }
-    }
     @media (max-width: 720px) {
       .split-board {
         grid-template-columns: 1fr !important;
         overflow: auto;
       }
       .pane { min-height: 280px; }
-      .pane-stats .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .container.detail-mode { height: auto; }
     }
   </style>
@@ -886,8 +880,8 @@
       document.getElementById('detailView').classList.remove('hidden');
       document.getElementById('detailView').style.display = 'flex';
       document.getElementById('pageSubtitle').textContent = isStudentMode
-        ? '左：老师修正 · 中：原文 · 右：错误统计与改错记录'
-        : '左：老师修正 · 中：学生原文 · 右：错误统计与改错记录';
+        ? '左：原文 · 中：错误统计与改错记录 · 右：老师修正'
+        : '左：学生原文 · 中：错误统计与改错记录 · 右：老师修正';
       document.getElementById('detailView').innerHTML = renderRecord(record);
       ackFeedbackIfNeeded(record);
     }
@@ -1104,14 +1098,12 @@
         <div class="detail-head">
           <div>
             <div class="detail-title">${identity} ${attemptLabel}</div>
-            <div class="meta">提交于 ${escapeHtml(formatDate(record.createdAt))} · 点击红色错误可定位到中间作文</div>
+            <div class="meta">提交于 ${escapeHtml(formatDate(record.createdAt))} · 点击红色错误可定位到左侧作文</div>
             <div class="detail-topic"><strong>题目：</strong>${topicFull ? escapeHtml(topicFull) : '（未填写题目）'}</div>
           </div>
           ${rewriteAction}
         </div>
         <div class="split-board">
-          ${teacherPane}
-
           <section class="pane pane-essay">
             <div class="pane-head">学生作文<span class="meta">红色标注为错误位置</span></div>
             <div class="pane-body" id="essayPaneBody">
@@ -1181,6 +1173,8 @@
               </div>
             </div>
           </section>
+
+          ${teacherPane}
         </div>
       `;
     }
