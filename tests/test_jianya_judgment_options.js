@@ -14,7 +14,7 @@ try {
     JSDOM = require('../sources/jianyazhenti/node_modules/jsdom').JSDOM
   } catch {
     console.log('test_jianya_judgment_options.js skip (no jsdom)')
-    process.exit(0)
+    return
   }
 }
 
@@ -26,7 +26,7 @@ try {
     ts = require('../sources/jianyazhenti/node_modules/typescript')
   } catch {
     console.log('test_jianya_judgment_options.js skip (no typescript)')
-    process.exit(0)
+    return
   }
 }
 
