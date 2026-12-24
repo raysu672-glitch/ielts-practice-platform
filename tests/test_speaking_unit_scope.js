@@ -19,7 +19,11 @@ assert.match(appJs, /readTaskQuestionKeys\(/);
 assert.match(appJs, /questionInTaskScope\(/);
 assert.match(appJs, /scopedQuestionPositions\(/);
 assert.match(appJs, /params\.get\('keys'\)/);
+assert.match(appJs, /params\.get\('content_ref'\)/);
+assert.match(appJs, /speakingP1KeysFromUnitId/);
+assert.match(appJs, /historyInTaskScope/);
 assert.match(appJs, /params\.get\('p1'\) === 'complex'/);
+assert.match(p2Js, /speaking_p1_u\\d\+/);
 assert.match(p2Js, /readTaskMaterial\(/);
 assert.match(p2Js, /taskMaterial/);
 assert.match(p2Js, /unitScopeKind\(/);
@@ -38,8 +42,8 @@ assert.match(progressJs, /speakingScoped/);
 assert.match(progressJs, /q\.set\('mode', 'test'\)/);
 assert.match(demoJs, /function speakingP1Scope\(/);
 assert.match(demoJs, /keys=' \+ p1\.questionKeys/);
-assert.match(kouyuHtml, /app\.js\?v=20261224speak/);
-assert.match(kouyuHtml, /p2-app\.js\?v=20261224speak/);
+assert.match(kouyuHtml, /app\.js\?v=20261224p1scope/);
+assert.match(kouyuHtml, /p2-app\.js\?v=20261224p1scope/);
 
 const p1ctx = {};
 vm.createContext(p1ctx);
@@ -79,6 +83,21 @@ assert.equal(applyLast.content_ref.to, 55);
 
 function extractFn(src, name) {
   const start = src.indexOf('function ' + name + '(');
+  assert.ok(start >= 0, name + ' missing');
+  let i = src.indexOf('{', start);
+  let depth = 0;
+  for (; i < src.length; i++) {
+    if (src[i] === '{') depth++;
+    else if (src[i] === '}') {
+      depth--;
+      if (depth === 0) return src.slice(start, i + 1);
+    }
+  }
+  throw new Error('unclosed ' + name);
+}
+
+function extractMethod(src, name) {
+  const start = src.indexOf('    ' + name + '(');
   assert.ok(start >= 0, name + ' missing');
   let i = src.indexOf('{', start);
   let depth = 0;
@@ -134,5 +153,26 @@ assert.match(
   helperCtx.api.speakingUnitTestUrl('speaking_complex', { kind: 'pattern', id: 'p1' }, 'speaking_complex_pattern_p1'),
   /kind=pattern&id=p1/
 );
+
+const scopeCtx = { window: { location: { search: '' } }, URLSearchParams };
+vm.createContext(scopeCtx);
+vm.runInContext(
+  'class ScopeProbe {\n' +
+  extractMethod(appJs, 'speakingP1KeysFromUnitId') + '\n' +
+  extractMethod(appJs, 'readTaskQuestionKeys') + '\n' +
+  '}\nthis.ScopeProbe = ScopeProbe;',
+  scopeCtx
+);
+function keysFor(search) {
+  scopeCtx.window.location.search = search;
+  return Array.from(new scopeCtx.ScopeProbe().readTaskQuestionKeys());
+}
+assert.deepEqual(keysFor('?part=p1&unit_id=speaking_p1_u08'), keys.slice(70, 80));
+assert.deepEqual(
+  keysFor('?part=p1&content_ref=' + encodeURIComponent(JSON.stringify({ questionKeys: keys.slice(70, 80) }))),
+  keys.slice(70, 80)
+);
+assert.deepEqual(keysFor('?part=p1&keys=' + keys.slice(0, 10).join(',')), keys.slice(0, 10));
+assert.deepEqual(keysFor('?part=p1'), []);
 
 console.log('speaking unit scope ok');

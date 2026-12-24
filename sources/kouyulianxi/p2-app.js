@@ -291,6 +291,11 @@ class P2Practice {
         try {
             const params = new URLSearchParams(window.location.search || '');
             if ((params.get('keys') || '').trim()) return 'p1';
+            if (/^speaking_p1_u\d+$/i.test(String(params.get('unit_id') || '').trim())) return 'p1';
+            try {
+                const ref = JSON.parse(params.get('content_ref') || '');
+                if (ref && Array.isArray(ref.questionKeys) && ref.questionKeys.length) return 'p1';
+            } catch (_) { /* 没有题目范围 */ }
             if (params.get('p1') === 'complex' && params.get('kind') && params.get('id')) return 'complex';
             if (this.taskMaterial) return 'p2mat';
             if (this.taskFrom != null || this.taskTo != null) return 'p2apply';

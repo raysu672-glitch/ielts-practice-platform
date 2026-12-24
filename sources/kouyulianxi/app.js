@@ -146,6 +146,19 @@ class P1Practice {
         
         this.init();
     }
+
+    speakingP1KeysFromUnitId(unitId) {
+        const matched = /^speaking_p1_u(\d+)$/i.exec(String(unitId || '').trim());
+        if (!matched) return [];
+        const unitNo = Number(matched[1]);
+        if (!unitNo) return [];
+        const cats = [['shishi', 89], ['xihao', 45], ['xingwei', 14], ['guandian', 15], ['duibi', 11]];
+        const all = [];
+        cats.forEach(function(row) {
+            for (let i = 1; i <= row[1]; i++) all.push(row[0] + ':' + i);
+        });
+        return all.slice((unitNo - 1) * 10, unitNo * 10);
+    }
     
     init() {
         this.setupEmbeddedLayout();
@@ -153,6 +166,7 @@ class P1Practice {
         this.bindEvents();
         this.bindMobileQuestionNav();
         this.loadFromStorage();
+        this.ensureScopedCurrentQuestion();
         this.loadBestScoresFromServer();
         this.resetStudyReportBaseline();
         this.bindParentStudySave();
@@ -195,7 +209,20 @@ class P1Practice {
     readTaskQuestionKeys() {
         try {
             const params = new URLSearchParams(window.location.search || '');
-            return (params.get('keys') || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+            const fromKeys = (params.get('keys') || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+            if (fromKeys.length) return fromKeys;
+            // 旧入口可能只带 content_ref 或 unit_id，不能因此摊开全部 174 题
+            const rawRef = params.get('content_ref');
+            if (rawRef) {
+                try {
+                    const ref = JSON.parse(rawRef);
+                    const fromRef = ref && Array.isArray(ref.questionKeys)
+                        ? ref.questionKeys.map(function(s) { return String(s || '').trim(); }).filter(Boolean)
+                        : [];
+                    if (fromRef.length) return fromRef;
+                } catch (_) { /* 不是题目范围 */ }
+            }
+            return this.speakingP1KeysFromUnitId(params.get('unit_id'));
         } catch (_) {
             return [];
         }
@@ -203,6 +230,35 @@ class P1Practice {
 
     taskKeySet() {
         return this.taskKeys && this.taskKeys.length ? new Set(this.taskKeys) : null;
+    }
+
+    ensureScopedCurrentQuestion() {
+        if (!this.taskKeys || !this.taskKeys.length) return;
+        const cat = this.data.categories[this.currentCategoryIndex];
+        const q = cat && cat.questions[this.currentQuestionIndex];
+        if (q && this.questionInTaskScope(cat, q)) return;
+        const first = this.scopedQuestionPositions()[0];
+        if (!first) return;
+        this.currentCategoryIndex = first.catIdx;
+        this.currentQuestionIndex = first.qIdx;
+    }
+
+    historyInTaskScope(item) {
+        const keys = this.taskKeySet();
+        if (!keys) return true;
+        const title = String((item && item.title) || '');
+        const questionKey = String((item && item.questionKey) || '');
+        for (let catIndex = 0; catIndex < (this.data.categories || []).length; catIndex++) {
+            const cat = this.data.categories[catIndex];
+            const questions = (cat && cat.questions) || [];
+            for (let i = 0; i < questions.length; i++) {
+                const q = questions[i];
+                if (!this.questionInTaskScope(cat, q)) continue;
+                if (title && (title === q.title || title === q.q)) return true;
+                if (questionKey && questionKey === this.scoreKeyForQuestion(q)) return true;
+            }
+        }
+        return false;
     }
 
     questionTaskKey(cat, q) {
@@ -1830,7 +1886,9 @@ class P1Practice {
             const params = new URLSearchParams(window.location.search || '');
             const planItemId = params.get('plan_item_id');
             if (!planItemId) return;
-            const keysRaw = (params.get('keys') || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+            const keysRaw = (this.taskKeys && this.taskKeys.length)
+                ? this.taskKeys.slice()
+                : (params.get('keys') || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
             let total = 0;
             let done = 0;
             if (keysRaw.length) {
@@ -4918,7 +4976,12 @@ class P1Practice {
         
         let assignedLegacyId = false;
         const activeId = this._activeHistoryId ? String(this._activeHistoryId) : '';
-        list.innerHTML = this.practiceHistory.slice(0, 20).map((item, idx) => {
+        const visibleHistory = this.practiceHistory.filter((item) => this.historyInTaskScope(item));
+        if (!visibleHistory.length) {
+            list.innerHTML = '<div class="empty-history" style="color:#94a3b8;font-size:13px;padding:8px 0;">暂无练习记录（完成录音并 AI 评分后，可点选查看录音与报告）</div>';
+            return;
+        }
+        list.innerHTML = visibleHistory.slice(0, 20).map((item, idx) => {
             const id = item.id || `legacy_${idx}_${String(item.time || idx).replace(/\W/g, '')}`;
             if (!item.id) {
                 item.id = id;
@@ -4974,6 +5037,7 @@ class P1Practice {
     }
 
     getTotalQuestionCount() {
+        if (this.taskKeys && this.taskKeys.length) return this.scopedQuestionPositions().length;
         const p1 = (this.data.categories || []).reduce((sum, cat) => sum + (cat.questions || []).length, 0);
         return p1;
     }
