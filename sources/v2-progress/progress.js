@@ -96,6 +96,10 @@
         if (ref.part) out.part = String(ref.part);
         if (ref.kind) out.kind = String(ref.kind);
         if (ref.id) out.id = String(ref.id);
+        if (Array.isArray(ref.questionKeys) && ref.questionKeys.length) {
+            out.keys = ref.questionKeys.join(',');
+        }
+        if (ref.materialId) out.material = String(ref.materialId);
         if (Array.isArray(ref.questionIndexes) && ref.questionIndexes.length) {
             out.from = String(ref.questionIndexes[0]);
             out.to = String(ref.questionIndexes[ref.questionIndexes.length - 1]);

@@ -25,7 +25,7 @@
         { mt: 'sentence', name: '长难句分析', units: ["第1单元 · 句1-5", "第2单元 · 句6-10", "第3单元 · 句11-15", "第4单元 · 句16-20", "第5单元 · 句21-25", "第6单元 · 句26-30", "第7单元 · 句31-35", "第8单元 · 句36-40", "第9单元 · 句41-45", "第10单元 · 句46-50", "第11单元 · 句51-55", "第12单元 · 句56-60"] },
         { mt: 'writing_phrase', name: '写作词伙', units: ["基础必背 · 1-10", "基础必背 · 11-20", "小作文词伙一 · 1-10", "小作文词伙一 · 11-20", "小作文词伙二 · 1-10", "小作文词伙二 · 11-20", "小作文词伙三 · 1-10", "小作文词伙三 · 11-20", "暴力犯罪类 · 1-10", "暴力犯罪类 · 11-20", "家庭旅游类 · 1-10", "家庭旅游类 · 11-20", "健康饮食类 · 1-10", "健康饮食类 · 11-20", "媒体广告类 · 1-10", "媒体广告类 · 11-20", "能源环保类 · 1-10", "能源环保类 · 11-20", "品格教育类 · 1-10", "品格教育类 · 11-20", "人文历史类 · 1-10", "人文历史类 · 11-20", "商业职场类 · 1-10", "商业职场类 · 11-20", "网络科技类 · 1-10", "网络科技类 · 11-20", "政府社会类 · 1-10", "政府社会类 · 11-18"] },
         { mt: 'writing_translate', name: '写作句子翻译', units: ["网络科技类 · 5句 · #1", "网络科技类 · 5句 · #2", "网络科技类 · 5句 · #3", "健康饮食类 · 4句", "媒体商业类 · 5句", "文史音艺类 · 6句", "体育奥运类 · 7句", "政府社会类 · 5句 · #8", "政府社会类 · 5句 · #9", "政府社会类 · 5句 · #10", "政府社会类 · 5句 · #11", "政府社会类 · 5句 · #12", "政府社会类 · 5句 · #13", "政府社会类 · 5句 · #14", "政府社会类 · 5句 · #15", "政府社会类 · 3句", "城市交通类 · 7句", "教育学习类 · 5句 · #18", "教育学习类 · 5句 · #19", "教育学习类 · 5句 · #20", "教育学习类 · 5句 · #21", "教育学习类 · 5句 · #22", "教育学习类 · 2句"] },
-        { mt: 'speaking_p1', name: '口语P1', units: ["P1 第1单元 · 10题", "P1 第2单元 · 10题", "P1 第3单元 · 10题", "P1 第4单元 · 10题", "P1 第5单元 · 10题", "P1 第6单元 · 10题", "P1 第7单元 · 10题", "P1 第8单元 · 10题", "P1 第9单元 · 10题", "P1 第10单元 · 10题", "P1 第11单元 · 10题", "P1 第12单元 · 10题", "P1 第13单元 · 10题", "P1 第14单元 · 10题", "P1 第15单元 · 10题", "P1 第16单元 · 10题", "P1 第17单元 · 10题", "P1 第18单元 · 4题", "P1 第19单元 · 10题", "P1 第20单元 · 10题", "P1 第21单元 · 10题", "P1 第22单元 · 10题", "P1 第23单元 · 10题", "P1 第24单元 · 1题"] },
+        { mt: 'speaking_p1', name: '口语P1', units: ["P1 第1单元 · 10题", "P1 第2单元 · 10题", "P1 第3单元 · 10题", "P1 第4单元 · 10题", "P1 第5单元 · 10题", "P1 第6单元 · 10题", "P1 第7单元 · 10题", "P1 第8单元 · 10题", "P1 第9单元 · 10题", "P1 第10单元 · 10题", "P1 第11单元 · 10题", "P1 第12单元 · 10题", "P1 第13单元 · 10题", "P1 第14单元 · 10题", "P1 第15单元 · 10题", "P1 第16单元 · 10题", "P1 第17单元 · 10题", "P1 第18单元 · 4题"] },
         { mt: 'speaking_complex', name: '口语复合句', units: ["复合句 · 句型p1", "复合句 · 句型p2", "复合句 · 句型p3", "复合句 · 句型p4", "复合句 · 句型p5", "复合句 · 句型p6", "复合句 · 句型p7", "复合句 · 词组a1", "复合句 · 词组a2", "复合句 · 词组a3", "复合句 · 词组a4", "复合句 · 词组a5", "复合句 · 词组a6", "复合句 · 词组a7", "复合句 · 词组a8", "复合句 · 词组a9", "复合句 · 词组a10"] },
         { mt: 'speaking_p2_material', name: '口语P2素材', units: ["朋友·雨萌", "明星·孙颖莎", "影视·夏洛特烦恼", "运动·羽毛球", "动物·熊", "运动·篮球", "地点·天池", "科技·机器人"] },
         { mt: 'speaking_p2_apply', name: '口语P2套题', units: ["P2套题 第1单元 · 5题", "P2套题 第2单元 · 5题", "P2套题 第3单元 · 5题", "P2套题 第4单元 · 5题", "P2套题 第5单元 · 5题", "P2套题 第6单元 · 5题", "P2套题 第7单元 · 5题", "P2套题 第8单元 · 5题", "P2套题 第9单元 · 5题", "P2套题 第10单元 · 5题", "P2套题 第11单元 · 5题", "P2套题 第12单元 · 1题"] },
@@ -77,18 +77,22 @@
                 '&ids=' + tr.itemIds.join(',');
         }
         if (mt === 'listening_p4_speed') return '../P4gendu/index.html';
-        if (mt === 'speaking_p1') return '/kouyulianxi/index.html?part=p1';
+        if (mt === 'speaking_p1') {
+            var p1 = speakingP1Scope(unitIndex);
+            return '/kouyulianxi/index.html?part=p1&keys=' + p1.questionKeys.join(',');
+        }
         if (mt === 'speaking_complex') {
             return unitIndex < 7
                 ? '/kouyulianxi/index.html?part=p1&p1=complex&kind=pattern&id=p' + (unitIndex + 1)
                 : '/kouyulianxi/index.html?part=p1&p1=complex&kind=adv&id=a' + (unitIndex - 6);
         }
         if (mt === 'speaking_p2_material') {
-            return '/kouyulianxi/index.html?part=p2&mode=memorize';
+            var mats = ['yumeng', 'sun', 'movie', 'badminton', 'bear', 'basketball', 'tianchi', 'robot'];
+            return '/kouyulianxi/index.html?part=p2&mode=memorize&material=' + (mats[unitIndex] || mats[0]);
         }
         if (mt === 'speaking_p2_apply') {
-            var from = unitIndex * 5;
-            return '/kouyulianxi/index.html?part=p2&mode=apply&from=' + from + '&to=' + (from + 4);
+            var apply = speakingP2ApplyScope(unitIndex);
+            return '/kouyulianxi/index.html?part=p2&mode=apply&from=' + apply.from + '&to=' + apply.to;
         }
         return '';
     }
@@ -110,18 +114,39 @@
             var s = unitIndex * 5 + 1;
             return { sentenceNums: [s, s + 1, s + 2, s + 3, s + 4], scope_total: 5 };
         }
+        if (mt === 'speaking_p1') return speakingP1Scope(unitIndex);
         if (mt === 'speaking_complex') {
             return unitIndex < 7
                 ? { kind: 'pattern', id: 'p' + (unitIndex + 1), scope_total: 10 }
                 : { kind: 'adv', id: 'a' + (unitIndex - 6), scope_total: 10 };
         }
-        if (mt === 'speaking_p2_apply') {
-            var from = unitIndex * 5;
-            return { questionIndexes: [from, from + 1, from + 2, from + 3, from + 4], scope_total: 5 };
+        if (mt === 'speaking_p2_material') {
+            var matIds = ['yumeng', 'sun', 'movie', 'badminton', 'bear', 'basketball', 'tianchi', 'robot'];
+            return { materialId: matIds[unitIndex] || matIds[0], scope_total: 1 };
         }
+        if (mt === 'speaking_p2_apply') return speakingP2ApplyScope(unitIndex);
         if (mt === 'writing_phrase') return writingPhraseScope(unitIndex);
         if (mt === 'writing_translate') return writingTranslateScope(unitIndex);
         return { scope_total: 1 };
+    }
+
+    /** 与当前 P1 题库一致：每 10 题一组，最后一组 4 题 */
+    function speakingP1Scope(unitIndex) {
+        var cats = [['shishi', 89], ['xihao', 45], ['xingwei', 14], ['guandian', 15], ['duibi', 11]];
+        var keys = [];
+        cats.forEach(function (row) {
+            for (var i = 1; i <= row[1]; i++) keys.push(row[0] + ':' + i);
+        });
+        var chunk = keys.slice(unitIndex * 10, unitIndex * 10 + 10);
+        return { questionKeys: chunk, scope_total: chunk.length };
+    }
+
+    function speakingP2ApplyScope(unitIndex) {
+        var from = unitIndex * 5;
+        var to = Math.min(55, from + 4);
+        var indexes = [];
+        for (var i = from; i <= to; i++) indexes.push(i);
+        return { questionIndexes: indexes, from: from, to: to, scope_total: indexes.length };
     }
 
     /** 与 task_api 词伙切分一致：每类 10 个一组，政府社会类最后一组 8 个 */

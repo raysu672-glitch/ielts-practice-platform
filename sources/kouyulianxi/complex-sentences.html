@@ -740,7 +740,9 @@ app.innerHTML=`
 <div class="grid">${cards}</div>
 <button class="btn ghost" onclick="go('home')">← 返回首页</button>`;
 }
+function taskLocked(){ return !!(TASK.kind && TASK.id); }
 function startCombo(id, kind){
+if(taskLocked() && String(id)!==String(TASK.id)) return;
 clearSpeakTimer();
 G.mode='combo'; G.step='assemble'; G.kind=kind||'pattern'; G.listKind=kind||'pattern';
 G.pid=id; G.idx=0; G.selected=[]; G.done=false; G.results=[];
@@ -1207,6 +1209,11 @@ function go(s){
 clearSpeakTimer();
 if(SH.recording) stopShadowRec();
 if(SH.stream) SH.stream.getTracks().forEach(t=>t.stop());
+if(taskLocked() && (s==='home' || s==='list' || s==='advlist')){
+const kind=TASK.kind==='adv'?'adv':'pattern';
+startCombo(TASK.id, kind);
+return;
+}
 G.screen=s;
 if(s==='advlist') G.listKind='adv';
 if(s==='list') G.listKind='pattern';
@@ -1217,6 +1224,10 @@ render(); window.scrollTo(0,0);
 }
 
 function openTrack(mode, kind){
+if(taskLocked()){
+startCombo(TASK.id, TASK.kind==='adv'?'adv':'pattern');
+return;
+}
 G.mode='combo';
 G.step='assemble';
 G.listKind=kind==='adv'?'adv':'pattern';
@@ -1327,7 +1338,7 @@ app.innerHTML=`
 <button class="btn ghost" onclick="selectAllChecks(false)">清空</button>
 </div>
 <div class="sent-list">${rows}</div>
-<button class="btn ghost" onclick="go('${G.listKind==='adv'?'advlist':'list'}')">← 返回${G.listKind==='adv'?'词组':'句型'}列表</button>`;
+${taskLocked()?'':`<button class="btn ghost" onclick="go('${G.listKind==='adv'?'advlist':'list'}')">← 返回${G.listKind==='adv'?'词组':'句型'}列表</button>`}`;
 }
 
 function quitSpeak(){
@@ -1449,7 +1460,7 @@ app.innerHTML=`
 <button class="listen" onclick="speakAll()">🔊 一句句听全部</button>
 <button class="btn sm" onclick="practiceAllInOrder()" style="margin-top:0;background:var(--gold);color:#0b0e1f">🔁 再按顺序练</button>
 <button class="btn ghost" onclick="backToPicker()" style="margin-top:0">← 全部句子</button>
-<button class="btn ghost" onclick="go('${isAdv?'advlist':'list'}')" style="margin-top:0">选其他${isAdv?'词组':'句型'} →</button>
+${taskLocked()?'':`<button class="btn ghost" onclick="go('${isAdv?'advlist':'list'}')" style="margin-top:0">选其他${isAdv?'词组':'句型'} →</button>`}
 </div>
 </div>`;
 window.scrollTo(0,0);

@@ -464,12 +464,24 @@ function resolveStageTestModule(moduleType) {
 // 另用一个独立的 _pendingStageTest 标记，避免与模块页自己的测试串味。
 /** 从 unit_id / content_ref 推出本单元抽题范围（与 task_api seed 对齐） */
 function inferContentRefFromUnitId(unitId, moduleType) {
-    const m = /_u(\d+)$/i.exec(String(unitId || ''));
+    const uid = String(unitId || '');
+    const complex = /^speaking_complex_(pattern|adv)_([a-z0-9]+)$/i.exec(uid);
+    if (complex) {
+        return {
+            kind: complex[1].toLowerCase() === 'adv' ? 'adv' : 'pattern',
+            id: complex[2],
+            scope_total: 10
+        };
+    }
+    const mat = /^speaking_p2_mat_(.+)$/i.exec(uid);
+    if (mat) return { materialId: mat[1], scope_total: 1 };
+    const m = /_u(\d+)$/i.exec(uid);
     if (!m) return null;
     const no = parseInt(m[1], 10);
     if (!no) return null;
     const idx = no - 1;
-    const mt = normalizeModuleType(moduleType || '');
+    const rawMt = String(moduleType || '');
+    const mt = normalizeModuleType(rawMt);
     if (mt === 'dictation') return { groupIndex: idx, scope_total: 20 };
     if (mt === 'listening_basic') return { groupIndex: idx, scope_total: 50 };
     if (mt === 'listening_synonym') {
@@ -487,7 +499,56 @@ function inferContentRefFromUnitId(unitId, moduleType) {
     if (mt === 'reading_synonym') {
         return { setId: no, scope_total: no === 23 ? 5 : 10 };
     }
+    if (rawMt === 'speaking_p1' || /^speaking_p1_u\d+$/i.test(String(unitId || ''))) {
+        const keys = speakingP1KeysForUnit(no);
+        if (keys.length) return { questionKeys: keys, scope_total: keys.length };
+    }
+    if (rawMt === 'speaking_p2_apply' || /^speaking_p2_apply_u\d+$/i.test(String(unitId || ''))) {
+        const from = idx * 5;
+        const to = Math.min(55, from + 4);
+        const indexes = [];
+        for (let i = from; i <= to; i++) indexes.push(i);
+        return { questionIndexes: indexes, from: from, to: to, scope_total: indexes.length };
+    }
     return null;
+}
+
+function speakingP1AllKeys() {
+    const cats = [['shishi', 89], ['xihao', 45], ['xingwei', 14], ['guandian', 15], ['duibi', 11]];
+    const keys = [];
+    cats.forEach(function(row) {
+        for (let i = 1; i <= row[1]; i++) keys.push(row[0] + ':' + i);
+    });
+    return keys;
+}
+
+function speakingP1KeysForUnit(no) {
+    const all = speakingP1AllKeys();
+    const start = (Number(no) - 1) * 10;
+    return all.slice(start, start + 10);
+}
+
+function speakingUnitTestUrl(moduleType, contentRef, unitId) {
+    const mt = String(moduleType || '');
+    const ref = contentRef || {};
+    if (mt === 'speaking_p1' || /^speaking_p1_/.test(String(unitId || ''))) {
+        return '/kouyulianxi/index.html?build=20260827d&part=p1';
+    }
+    if (mt === 'speaking_complex' || /^speaking_complex_/.test(String(unitId || ''))) {
+        let url = '/kouyulianxi/index.html?part=p1&p1=complex';
+        if (ref.kind) url += '&kind=' + encodeURIComponent(ref.kind);
+        if (ref.id) url += '&id=' + encodeURIComponent(ref.id);
+        return url;
+    }
+    if (mt === 'speaking_p2_material' || /^speaking_p2_mat_/.test(String(unitId || ''))) {
+        let url = '/kouyulianxi/index.html?part=p2&mode=memorize';
+        if (ref.materialId) url += '&material=' + encodeURIComponent(ref.materialId);
+        return url;
+    }
+    if (mt === 'speaking_p2_apply' || /^speaking_p2_apply_/.test(String(unitId || ''))) {
+        return '/kouyulianxi/index.html?part=p2&mode=apply';
+    }
+    return '';
 }
 
 function parseContentRef(raw) {
@@ -534,6 +595,10 @@ function contentRefToQueryParams(ref) {
     if (ref.part) out.part = String(ref.part);
     if (ref.kind) out.kind = String(ref.kind);
     if (ref.id) out.id = String(ref.id);
+    if (Array.isArray(ref.questionKeys) && ref.questionKeys.length) {
+        out.keys = ref.questionKeys.join(',');
+    }
+    if (ref.materialId) out.material = String(ref.materialId);
     if (Array.isArray(ref.questionIndexes) && ref.questionIndexes.length) {
         out.from = String(ref.questionIndexes[0]);
         out.to = String(ref.questionIndexes[ref.questionIndexes.length - 1]);
@@ -543,13 +608,14 @@ function contentRefToQueryParams(ref) {
 }
 
 async function openStageTest(it) {
-    const moduleType = normalizeModuleType(it.module_type);
+    const rawModuleType = String(it.module_type || '');
+    const moduleType = normalizeModuleType(rawModuleType);
     const mod = resolveStageTestModule(moduleType);
     const modId = (mod && mod.id) || moduleType;
     const modName = (mod && mod.name) || it.title || moduleType;
     const covered = it.test_unit_ids || it.testUnitIds || [];
     const unitFromTest = (!it.unit_id && covered.length === 1) ? covered[0] : it.unit_id;
-    const contentRef = resolveUnitContentRef(it, moduleType, unitFromTest);
+    const contentRef = resolveUnitContentRef(it, rawModuleType || moduleType, unitFromTest);
     window._currentTaskContext = {
         plan_item_id: it.plan_item_id,
         unit_id: unitFromTest || '',
@@ -566,7 +632,8 @@ async function openStageTest(it) {
         await startTest(hasGroup ? 'unit' : 'random', modId, { content_ref: contentRef });
         return;
     }
-    const testUrl = (mod && mod.test_url) || '';
+    const speakingUrl = speakingUnitTestUrl(rawModuleType, contentRef, unitFromTest);
+    const testUrl = speakingUrl || ((mod && mod.test_url) || '');
     if (!testUrl) {
         window._currentTaskContext = null;
         window._pendingStageTest = null;
@@ -858,7 +925,7 @@ function loadChallengeMapFrame() {
     if (!frame) return;
     // 学生已在主站登录，地图用同一会话读取本人计划与错题本，不走演示数据
     var sid = (currentStudent && currentStudent.student_id) ? encodeURIComponent(currentStudent.student_id) : '';
-    var next = '/v2-progress/?embed=1&v=20261223map3' + (sid ? ('&student=' + sid) : '');
+    var next = '/v2-progress/?embed=1&v=20261224speak' + (sid ? ('&student=' + sid) : '');
     if (frame.getAttribute('data-src') !== next) {
         frame.src = next;
         frame.setAttribute('data-src', next);
@@ -1933,7 +2000,8 @@ function peekV2OpenRequest() {
     if (!contentRef) {
         const flat = {};
         ['group', 'startId', 'endId', 'questionIds', 'unit', 'from', 'to',
-            'categoryId', 'ids', 'category', 'lessonId', 'part', 'kind', 'id'].forEach(function(k) {
+            'categoryId', 'ids', 'category', 'lessonId', 'part', 'kind', 'id',
+            'keys', 'material'].forEach(function(k) {
             if (params.has(k)) flat[k] = params.get(k);
         });
         if (Object.keys(flat).length) {
@@ -1958,6 +2026,12 @@ function peekV2OpenRequest() {
             if (flat.part) contentRef.part = flat.part;
             if (flat.kind) contentRef.kind = flat.kind;
             if (flat.id) contentRef.id = flat.id;
+            if (flat.keys) {
+                contentRef.questionKeys = flat.keys.split(',').map(function(s) {
+                    return String(s || '').trim();
+                }).filter(Boolean);
+            }
+            if (flat.material) contentRef.materialId = flat.material;
         }
     }
     return {
@@ -1999,7 +2073,8 @@ async function consumeV2OpenRequest() {
     window._pendingV2Open = null;
     if (!req || !req.action || !currentStudent) return;
     clearV2OpenFromUrl();
-    const moduleType = normalizeModuleType(req.moduleType || '');
+    const rawModuleType = String(req.moduleType || '');
+    const moduleType = normalizeModuleType(rawModuleType);
     const mod = getModuleById(moduleType) || { id: moduleType, name: moduleType };
     if (req.action === 'wrong') {
         openWrongBook(mod.id, req.unitId);
@@ -2008,7 +2083,7 @@ async function consumeV2OpenRequest() {
     if (req.action === 'test') {
         const contentRef = resolveUnitContentRef(
             { content_ref: req.contentRef },
-            moduleType,
+            rawModuleType || moduleType,
             req.unitId
         );
         window._currentTaskContext = {
@@ -2022,7 +2097,7 @@ async function consumeV2OpenRequest() {
             await openStageTest({
                 plan_item_id: req.planItemId,
                 unit_id: req.unitId,
-                module_type: moduleType,
+                module_type: rawModuleType || moduleType,
                 test_unit_ids: req.unitId ? [req.unitId] : [],
                 title: (mod.name || moduleType) + ' · 单元测试',
                 content_version: '1',
@@ -2037,9 +2112,10 @@ async function consumeV2OpenRequest() {
             await startTest(contentRef ? 'unit' : 'random', mod.id, { content_ref: contentRef });
             return;
         }
-        if (mod.test_url) {
+        const speakingUrl = speakingUnitTestUrl(rawModuleType, contentRef, req.unitId);
+        if (speakingUrl || mod.test_url) {
             clearPendingStageTest();
-            let url = appendModuleParams(mod.test_url, Object.assign(
+            let url = appendModuleParams(speakingUrl || mod.test_url, Object.assign(
                 { unit_id: req.unitId || '' },
                 contentRefToQueryParams(contentRef)
             ));
@@ -2062,10 +2138,19 @@ async function consumeV2OpenRequest() {
             showToast('该单元暂无学习链接', 'error');
             return;
         }
+        const studyRef = resolveUnitContentRef(
+            { content_ref: req.contentRef },
+            rawModuleType || moduleType,
+            req.unitId
+        );
+        if (studyRef) {
+            url = appendModuleParams(url, contentRefToQueryParams(studyRef));
+        }
         window._currentTaskContext = {
             plan_item_id: req.planItemId || null,
             unit_id: req.unitId || '',
-            content_version: '1'
+            content_version: '1',
+            content_ref: studyRef || null
         };
         if ((moduleType === 'dictation' || moduleType === 'listening_basic') &&
             typeof openListeningIframe === 'function') {

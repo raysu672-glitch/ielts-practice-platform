@@ -45,6 +45,12 @@ class StudentChallengeTabTest(unittest.TestCase):
         self.assertIn("汇总本训练各小关错题本", STUDENT_JS)
         self.assertIn("wrongBookUnitId", STUDENT_JS)
 
+    def test_speaking_unit_links_keep_scope(self) -> None:
+        self.assertIn("questionKeys", PROGRESS_JS)
+        self.assertIn("materialId", PROGRESS_JS)
+        self.assertIn("speakingUnitTestUrl", STUDENT_JS)
+        self.assertIn("rawModuleType", STUDENT_JS)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -100,6 +100,7 @@ class P1Practice {
     constructor() {
         this.data = P1_DATA;
         this.mode = 'sequential';
+        this.taskKeys = this.readTaskQuestionKeys();
         this.currentCategoryIndex = 0;
         this.currentQuestionIndex = 0;
         this.practiceHistory = [];
@@ -191,6 +192,40 @@ class P1Practice {
         return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
     }
     
+    readTaskQuestionKeys() {
+        try {
+            const params = new URLSearchParams(window.location.search || '');
+            return (params.get('keys') || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+        } catch (_) {
+            return [];
+        }
+    }
+
+    taskKeySet() {
+        return this.taskKeys && this.taskKeys.length ? new Set(this.taskKeys) : null;
+    }
+
+    questionTaskKey(cat, q) {
+        if (!cat || !q) return '';
+        return `${cat.id}:${q.id}`;
+    }
+
+    questionInTaskScope(cat, q) {
+        const keys = this.taskKeySet();
+        if (!keys) return true;
+        return keys.has(this.questionTaskKey(cat, q));
+    }
+
+    scopedQuestionPositions() {
+        const out = [];
+        (this.data.categories || []).forEach((cat, catIdx) => {
+            (cat.questions || []).forEach((q, qIdx) => {
+                if (this.questionInTaskScope(cat, q)) out.push({ catIdx, qIdx, cat, q });
+            });
+        });
+        return out;
+    }
+
     // 渲染左侧类别列表
     renderCategories(expandedIds = null) {
         const container = document.getElementById('categoryList');
@@ -202,8 +237,16 @@ class P1Practice {
         }
         container.innerHTML = '';
 
+        try {
+            const params = new URLSearchParams(window.location.search || '');
+            if (params.get('p1') === 'complex' && params.get('kind') && params.get('id')) {
+                return;
+            }
+        } catch (_) { /* ignore */ }
+
         const study = this.isStudyMode();
-        if (study) {
+        const scoped = !!(this.taskKeys && this.taskKeys.length);
+        if (study && !scoped) {
             const entry = document.createElement('div');
             entry.className = 'category-item complex-entry';
             entry.innerHTML = `
@@ -216,16 +259,20 @@ class P1Practice {
         }
         
         const season = (this.data.meta && this.data.meta.season) || '';
+        let firstScopedCat = null;
         this.data.categories.forEach((cat, catIndex) => {
+            const scopedQuestions = cat.questions.filter((q) => this.questionInTaskScope(cat, q));
+            if (!scopedQuestions.length) return;
+            if (firstScopedCat == null) firstScopedCat = catIndex;
             const catDiv = document.createElement('div');
             catDiv.className = 'category-item';
             
-            const completedCount = cat.questions.filter(q => 
+            const completedCount = scopedQuestions.filter(q => 
                 this.usedQuestions.has(`${catIndex}-${q.id}`)
             ).length;
 
             let lastTopic = null;
-            const qHtml = cat.questions.map(q => {
+            const qHtml = scopedQuestions.map(q => {
                 let topicHead = '';
                 if (q.topicEn && q.topicEn !== lastTopic) {
                     lastTopic = q.topicEn;
@@ -253,10 +300,10 @@ class P1Practice {
             catDiv.innerHTML = `
                 <div class="category-header" data-category="${catIndex}">
                     <span class="category-name">${this.escapeHtml(cat.name)}</span>
-                    <span class="category-count">${completedCount}/${cat.questions.length}</span>
+                    <span class="category-count">${completedCount}/${scopedQuestions.length}</span>
                 </div>
                 <div class="question-list" id="questions-${catIndex}">
-                    ${season && catIndex === 0 ? `<div class="p1-season-note">${this.escapeHtml(season)}在考 · 同类按热度排序</div>` : ''}
+                    ${season && catIndex === firstScopedCat ? `<div class="p1-season-note">${this.escapeHtml(season)}在考 · 同类按热度排序</div>` : ''}
                     ${qHtml}
                 </div>
             `;
@@ -267,7 +314,7 @@ class P1Practice {
         if (expandedIds && expandedIds.length) {
             expandedIds.forEach((id) => document.getElementById(id)?.classList.add('expanded'));
         } else {
-            const firstList = document.getElementById('questions-0');
+            const firstList = document.getElementById(`questions-${firstScopedCat == null ? 0 : firstScopedCat}`);
             if (firstList) firstList.classList.add('expanded');
         }
     }
@@ -633,6 +680,7 @@ class P1Practice {
         if (!cat) return;
         const qIndex = cat.questions.findIndex(q => Number(q.id) === Number(qId));
         if (qIndex < 0) return;
+        if (!this.questionInTaskScope(cat, cat.questions[qIndex])) return;
 
         if (this.isRecording) this.stopRecording();
         
@@ -989,33 +1037,37 @@ class P1Practice {
         this.updateProgress();
         this.renderCategories();
         
+        const scoped = this.scopedQuestionPositions();
         if (this.mode === 'sequential') {
-            this.currentQuestionIndex++;
-            if (this.currentQuestionIndex >= this.data.categories[this.currentCategoryIndex].questions.length) {
-                this.currentQuestionIndex = 0;
-                this.currentCategoryIndex++;
-                if (this.currentCategoryIndex >= this.data.categories.length) {
-                    this.currentCategoryIndex = 0;
-                    alert('恭喜！已完成所有题目一遍，可以切换随机模式复习了！');
+            if (scoped.length) {
+                const cur = scoped.findIndex((p) =>
+                    p.catIdx === this.currentCategoryIndex && p.qIdx === this.currentQuestionIndex
+                );
+                const nextIdx = cur < 0 ? 0 : cur + 1;
+                if (nextIdx >= scoped.length) {
+                    alert(this.taskKeys && this.taskKeys.length
+                        ? '本单元题目已练完一遍，可以切换随机模式复习了！'
+                        : '恭喜！已完成所有题目一遍，可以切换随机模式复习了！');
+                }
+                const next = scoped[nextIdx % scoped.length];
+                this.currentCategoryIndex = next.catIdx;
+                this.currentQuestionIndex = next.qIdx;
+            } else {
+                this.currentQuestionIndex++;
+                if (this.currentQuestionIndex >= this.data.categories[this.currentCategoryIndex].questions.length) {
+                    this.currentQuestionIndex = 0;
+                    this.currentCategoryIndex++;
+                    if (this.currentCategoryIndex >= this.data.categories.length) {
+                        this.currentCategoryIndex = 0;
+                        alert('恭喜！已完成所有题目一遍，可以切换随机模式复习了！');
+                    }
                 }
             }
         } else {
-            const allQuestions = [];
-            this.data.categories.forEach((cat, catIdx) => {
-                cat.questions.forEach((q, qIdx) => {
-                    if (!this.usedQuestions.has(`${catIdx}-${q.id}`)) {
-                        allQuestions.push({ catIdx, qIdx });
-                    }
-                });
-            });
-            
-            if (allQuestions.length === 0) {
-                const catIdx = Math.floor(Math.random() * this.data.categories.length);
-                const qIdx = Math.floor(Math.random() * this.data.categories[catIdx].questions.length);
-                this.currentCategoryIndex = catIdx;
-                this.currentQuestionIndex = qIdx;
-            } else {
-                const randomPick = allQuestions[Math.floor(Math.random() * allQuestions.length)];
+            const unused = scoped.filter((p) => !this.usedQuestions.has(`${p.catIdx}-${p.q.id}`));
+            const pool = unused.length ? unused : scoped;
+            if (pool.length) {
+                const randomPick = pool[Math.floor(Math.random() * pool.length)];
                 this.currentCategoryIndex = randomPick.catIdx;
                 this.currentQuestionIndex = randomPick.qIdx;
             }
@@ -4826,8 +4878,11 @@ class P1Practice {
         let completed = 0;
         
         this.data.categories.forEach((cat, catIdx) => {
-            total += cat.questions.length;
-            completed += cat.questions.filter(q => this.usedQuestions.has(`${catIdx}-${q.id}`)).length;
+            cat.questions.forEach((q) => {
+                if (!this.questionInTaskScope(cat, q)) return;
+                total += 1;
+                if (this.usedQuestions.has(`${catIdx}-${q.id}`)) completed += 1;
+            });
         });
         
         const progressEl = document.getElementById('progressText');

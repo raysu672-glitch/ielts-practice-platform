@@ -40,8 +40,10 @@ class P2Practice {
         this.progress = this.loadProgress();
         this.taskFrom = null;
         this.taskTo = null;
+        this.taskMaterial = '';
         this.applyRecorded = new Set();
         this.readTaskQuestionRange();
+        this.readTaskMaterial();
         this.loadApplyRecorded();
         this.bindShell();
         this.bindMemorize();
@@ -203,6 +205,17 @@ class P2Practice {
     updateProgressLabel() {
         const el = document.getElementById('p2ProgressText');
         if (!el) return;
+        if (this.taskMaterial) {
+            const m = this.getMaterial(this.taskMaterial);
+            const need = m ? (m.steps || []).length : 0;
+            const done = m ? this.materialDoneCount(m.id) : 0;
+            el.textContent = `本单元素材 ${done} / ${need}`;
+            return;
+        }
+        if (this.taskFrom != null && this.taskTo != null) {
+            el.textContent = `本单元 ${this.taskTo - this.taskFrom + 1} 题`;
+            return;
+        }
         const total = this.mainMaterials().length;
         el.textContent = `素材 ${this.totalMaterialsDone()} / ${total}`;
     }
@@ -264,6 +277,55 @@ class P2Practice {
         return idx >= this.taskFrom && idx <= this.taskTo;
     }
 
+    readTaskMaterial() {
+        this.taskMaterial = '';
+        try {
+            const params = new URLSearchParams(window.location.search || '');
+            this.taskMaterial = String(params.get('material') || '').trim();
+        } catch (_) {
+            this.taskMaterial = '';
+        }
+    }
+
+    unitScopeKind() {
+        try {
+            const params = new URLSearchParams(window.location.search || '');
+            if ((params.get('keys') || '').trim()) return 'p1';
+            if (params.get('p1') === 'complex' && params.get('kind') && params.get('id')) return 'complex';
+            if (this.taskMaterial) return 'p2mat';
+            if (this.taskFrom != null || this.taskTo != null) return 'p2apply';
+        } catch (_) { /* ignore */ }
+        return '';
+    }
+
+    applyUnitScopeChrome() {
+        const kind = this.unitScopeKind();
+        if (!kind) return;
+        document.querySelectorAll('.part-tab').forEach((btn) => {
+            const part = btn.dataset.part;
+            const allow = (kind === 'p1' || kind === 'complex') ? part === 'p1' : part === 'p2';
+            btn.style.display = allow ? '' : 'none';
+        });
+        if (kind === 'p2mat' || kind === 'p2apply') {
+            document.querySelectorAll('.p2-mode-tab').forEach((btn) => {
+                const mode = btn.dataset.p2Mode;
+                const allow = kind === 'p2mat' ? mode === 'memorize' : mode === 'apply';
+                btn.style.display = allow ? '' : 'none';
+            });
+        }
+        if (kind === 'p1') {
+            const entry = document.getElementById('complexSentenceEntry');
+            if (entry) entry.style.display = 'none';
+        }
+        document.documentElement.classList.toggle('speaking-unit-complex', kind === 'complex');
+        if (kind === 'complex') {
+            const sidebar = document.querySelector('#part1View .sidebar');
+            if (sidebar) sidebar.style.display = 'none';
+            const entry = document.querySelector('#part1View .complex-entry');
+            if (entry) entry.style.display = 'none';
+        }
+    }
+
     questionNavMin() {
         return this.taskFrom != null ? this.taskFrom : 0;
     }
@@ -286,6 +348,9 @@ class P2Practice {
     }
 
     showPart(part) {
+        const scoped = this.unitScopeKind();
+        if (scoped === 'p1' || scoped === 'complex') part = 'p1';
+        if (scoped === 'p2mat' || scoped === 'p2apply') part = 'p2';
         const p1 = document.getElementById('part1View');
         const p2 = document.getElementById('part2View');
         const p3 = document.getElementById('part3View');
@@ -323,6 +388,7 @@ class P2Practice {
             if (progress) progress.style.display = 'none';
             this.setMode(this.preferredP2Mode());
             this.updateProgressLabel();
+            this.applyUnitScopeChrome();
         } else {
             if (p1) p1.style.display = 'flex';
             if (p2) p2.style.display = 'none';
@@ -335,11 +401,15 @@ class P2Practice {
             this.stopSpeak();
             const study = this.isStudyMode();
             this.setP1Mode(study ? (this.p1Mode || 'questions') : 'questions');
+            this.applyUnitScopeChrome();
         }
     }
 
     setP1Mode(mode) {
         const study = this.isStudyMode();
+        const scoped = this.unitScopeKind();
+        if (scoped === 'p1') mode = 'questions';
+        if (scoped === 'complex') mode = 'complex';
         this.p1Mode = study && mode === 'complex' ? 'complex' : 'questions';
         const practiceArea = document.getElementById('practiceArea');
         const dataPanel = document.getElementById('dataPanel');
@@ -394,7 +464,7 @@ class P2Practice {
         if (!frame) return;
         const params = new URLSearchParams(window.location.search || '');
         const qs = new URLSearchParams();
-        qs.set('v', '20261011complex');
+        qs.set('v', '20261224speak');
         ['kind', 'id', 'plan_item_id', 'unit_id', 'content_version', 'scope_total'].forEach((k) => {
             const val = params.get(k);
             if (val != null && val !== '') qs.set(k, val);
@@ -435,6 +505,9 @@ class P2Practice {
     }
 
     setMode(mode) {
+        const scoped = this.unitScopeKind();
+        if (scoped === 'p2mat') mode = 'memorize';
+        if (scoped === 'p2apply') mode = 'apply';
         this.mode = mode;
         document.querySelectorAll('.p2-mode-tab').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.p2Mode === mode);
@@ -456,7 +529,8 @@ class P2Practice {
         } else {
             if (this.isRecording) this.stopRecording();
             this.renderMaterialList();
-            if (this.materialId) this.selectMaterial(this.materialId);
+            const locked = this.taskMaterial || this.materialId;
+            if (locked) this.selectMaterial(locked);
         }
     }
 
@@ -587,6 +661,26 @@ class P2Practice {
     renderMaterialList() {
         const box = document.getElementById('p2MaterialList');
         if (!box) return;
+        if (this.taskMaterial) {
+            const locked = this.getMaterial(this.taskMaterial);
+            box.innerHTML = '';
+            if (locked) {
+                const done = this.materialDoneCount(locked.id);
+                const total = (locked.steps || []).length;
+                const div = document.createElement('div');
+                div.className = 'category-item' + (locked.id === this.materialId ? ' active' : '');
+                div.dataset.materialId = locked.id;
+                div.innerHTML = `
+                    <div class="category-header">
+                        <span class="category-name">${this.escapeHtml(locked.name)}</span>
+                        <span class="category-count">${done}/${total}</span>
+                    </div>
+                    <div class="p2-side-type">${this.escapeHtml(locked.type || '')}</div>
+                `;
+                box.appendChild(div);
+            }
+            return;
+        }
         const mains = this.mainMaterials();
         const usingPacks = this.corePacks().length > 0;
         const optional = usingPacks ? [] : (this.data.materials || []).filter(m => m.optional);
@@ -620,6 +714,7 @@ class P2Practice {
     }
 
     selectMaterial(id) {
+        if (this.taskMaterial && String(id) !== String(this.taskMaterial)) return;
         const m = this.getMaterial(id);
         if (!m) return;
         this.materialId = id;
@@ -1768,15 +1863,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // 默认仍在 P1；URL ?part=p2|p3 时打开对应 Part
     const params = new URLSearchParams(window.location.search);
     const part = params.get('part');
-    if (part === 'p3') {
-        window.p2Practice.showPart('p3');
-    } else if (part === 'p2') {
+    const scoped = window.p2Practice.unitScopeKind();
+    if (scoped === 'p2mat' || scoped === 'p2apply' || part === 'p2') {
         window.p2Practice.showPart('p2');
         window.p2Practice.maybeReportTaskApplyProgress();
+    } else if (part === 'p3' && !scoped) {
+        window.p2Practice.showPart('p3');
     } else {
         window.p2Practice.showPart('p1');
-        if (params.get('p1') === 'complex' && window.p2Practice.isStudyMode()) {
+        if ((scoped === 'complex' || params.get('p1') === 'complex') && window.p2Practice.isStudyMode()) {
             window.p2Practice.setP1Mode('complex');
         }
     }
+    window.p2Practice.applyUnitScopeChrome();
 });
