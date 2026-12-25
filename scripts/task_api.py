@@ -4658,6 +4658,7 @@ def _enrich_daily(
                 "scope_keys": scope_keys,
                 "scope_unit": scope_unit,
                 "study_url": study_url,
+                "test_unit_ids": _parse_json_list(item.get("test_unit_ids")),
                 "est_minutes": item.get("plan_est") or item.get("unit_est") or 15,
             }
         if str(item.get("module_type") or "") == GENDU_MODULE:

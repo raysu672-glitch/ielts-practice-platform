@@ -214,6 +214,33 @@ function renderStart() {
     '<div class="center"><button class="start-btn" onclick="startTest()">开始测试</button></div>';
 }
 
+function unitScopedTranslate() {
+  var idsParam = getQueryParam('ids') || '';
+  var category = getQueryParam('category') || '';
+  var refRaw = getQueryParam('content_ref');
+  if (refRaw) {
+    try {
+      var ref = JSON.parse(refRaw);
+      if (ref && Array.isArray(ref.itemIds) && ref.itemIds.length) {
+        idsParam = ref.itemIds.join(',');
+      }
+      if (ref && ref.category) category = String(ref.category);
+    } catch (e) {}
+  }
+  if (idsParam) {
+    var want = {};
+    idsParam.split(',').forEach(function(s) {
+      var n = parseInt(s, 10);
+      if (!isNaN(n)) want[n] = true;
+    });
+    return allSentences.filter(function(s) { return want[s.id]; });
+  }
+  if (category) {
+    return allSentences.filter(function(s) { return String(s.category || '') === category; });
+  }
+  return null;
+}
+
 function startTest() {
   var run = function(list) {
     questions = list;
@@ -241,6 +268,11 @@ function startTest() {
         run(picked);
       })
       .catch(function() { showLoadError('加载错题失败'); });
+    return;
+  }
+  var scoped = unitScopedTranslate();
+  if (scoped && scoped.length) {
+    run(shuffle(scoped.slice()));
     return;
   }
   run(shuffle(allSentences).slice(0, TOTAL));

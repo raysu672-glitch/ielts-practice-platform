@@ -408,6 +408,28 @@ window.addEventListener('message', function(event) {
   );
 });
 
+function unitScopedSentences() {
+  var from = parseInt(getQueryParam('from') || '', 10);
+  var to = parseInt(getQueryParam('to') || '', 10);
+  var refRaw = getQueryParam('content_ref');
+  if (refRaw) {
+    try {
+      var ref = JSON.parse(refRaw);
+      if (ref && Array.isArray(ref.sentenceNums) && ref.sentenceNums.length) {
+        var want = {};
+        ref.sentenceNums.forEach(function(n) { want[Number(n)] = true; });
+        return SENTENCES.filter(function(s) { return want[s.num]; });
+      }
+      if (ref && ref.from != null) from = parseInt(ref.from, 10);
+      if (ref && ref.to != null) to = parseInt(ref.to, 10);
+    } catch (e) {}
+  }
+  if (!isNaN(from) && !isNaN(to) && to >= from) {
+    return SENTENCES.filter(function(s) { return s.num >= from && s.num <= to; });
+  }
+  return null;
+}
+
 function startTest() {
   if (getQueryParam('wrongbook') === '1' || getQueryParam('mode') === 'wrongbook') {
     var mt = getQueryParam('module_type') || 'sentence';
@@ -426,6 +448,11 @@ function startTest() {
         beginSentenceTest(picked);
       })
       .catch(function() { alert('加载错题失败'); });
+    return;
+  }
+  var scoped = unitScopedSentences();
+  if (scoped && scoped.length) {
+    beginSentenceTest(scoped.slice().sort(function() { return Math.random() - 0.5; }));
     return;
   }
   beginSentenceTest([...SENTENCES].sort(function() { return Math.random() - 0.5; }).slice(0, 5));

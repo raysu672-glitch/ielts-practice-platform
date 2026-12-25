@@ -5013,6 +5013,19 @@
             completedIds: new Set(),
             reportedFinish: new Set()
         };
+        try {
+            var _refRaw = _taskParams.get('content_ref');
+            if (_refRaw) {
+                var _ref = JSON.parse(_refRaw);
+                if (_ref && _ref.category && !_taskMode.category) _taskMode.category = String(_ref.category);
+                if (_ref && Array.isArray(_ref.itemIds) && _ref.itemIds.length && !_taskMode.ids.length) {
+                    _taskMode.ids = _ref.itemIds.map(Number).filter(function(n) { return n > 0; });
+                }
+            }
+        } catch (e) {}
+        function _taskHasScope() {
+            return !!(_taskMode.plan_item_id || _taskMode.ids.length || _taskMode.category);
+        }
 
         function _taskPost(type, extra) {
             if (!_taskMode.plan_item_id) return;
@@ -5118,7 +5131,7 @@
 
         var _origShowSentences = showSentences;
         showSentences = function(category) {
-            if (_taskMode.plan_item_id) {
+            if (_taskHasScope()) {
                 _taskRenderAssignedList();
                 return;
             }
@@ -5126,7 +5139,7 @@
         };
 
         function _taskBoot() {
-            if (!_taskMode.plan_item_id) return;
+            if (!_taskHasScope()) return;
             var assigned = _taskAssignedSentences();
             if (!assigned.length) return;
             _taskRenderAssignedList();

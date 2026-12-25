@@ -266,6 +266,9 @@ function backToCategory() {
     alert('试用仅开放「' + (window._trialMode.categoryName || '本组') + '」，开通后可练习全部词伙。');
     return;
   }
+  if (window._unitScope) {
+    return;
+  }
   // 发送学习时长给父页面（中途退出也记录）
   reportPhraseStudy(5);
   
@@ -1694,13 +1697,35 @@ buildCategoryPage();
     var params = new URLSearchParams(window.location.search || '');
     var isTrial = params.get('trial') === '1' || params.get('mode') === 'trial';
     var catId = params.get('categoryId') || params.get('category') || '';
-    if (isTrial && !catId) catId = '健康饮食类';
-    if (!catId) return;
     var fromRaw = params.get('from');
     var toRaw = params.get('to');
+    var refRaw = params.get('content_ref');
+    if (refRaw) {
+      try {
+        var ref = JSON.parse(refRaw);
+        if (ref && ref.categoryId && !catId) catId = String(ref.categoryId);
+        if (ref && ref.from != null && (fromRaw == null || fromRaw === '')) fromRaw = String(ref.from);
+        if (ref && ref.to != null && (toRaw == null || toRaw === '')) toRaw = String(ref.to);
+      } catch (e) {}
+    }
+    if (isTrial && !catId) catId = '健康饮食类';
+    if (!catId) return;
     var opts = {};
     if (fromRaw != null && fromRaw !== '') opts.from = Number(fromRaw);
     if (toRaw != null && toRaw !== '') opts.to = Number(toRaw);
+    // 从闯关地图进来时锁在本单元，避免返回分类页看到全部词伙
+    if (params.get('unit_id') || (opts.from != null && opts.to != null)) {
+      window._unitScope = {
+        categoryId: catId,
+        from: opts.from,
+        to: opts.to
+      };
+      setTimeout(function () {
+        document.querySelectorAll('.btn-back-cat').forEach(function (btn) {
+          btn.style.display = 'none';
+        });
+      }, 80);
+    }
     if (isTrial) {
       var cat = (typeof allCategories !== 'undefined')
         ? allCategories.find(function (c) { return c.id === catId; })

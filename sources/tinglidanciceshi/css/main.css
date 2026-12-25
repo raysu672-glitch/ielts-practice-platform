@@ -683,6 +683,16 @@
             margin-bottom: 20px;
             border-bottom: 1.5px solid var(--border);
         }
+        #studentHome .tab-bar { flex-wrap: wrap; }
+        #studentTabChallenge { margin: 0 -4px; }
+        #challengeMapIframe {
+            width: 100%;
+            height: calc(100vh - 180px);
+            min-height: 640px;
+            border: none;
+            border-radius: 8px;
+            background: #eef2f1;
+        }
         .tab {
             padding: 9px 18px;
             cursor: pointer;

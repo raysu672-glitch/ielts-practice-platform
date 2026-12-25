@@ -62,7 +62,7 @@
     .card { padding: 20px 18px; }
     #home h1 { font-size: 1.8rem; }
   }
-</style></head><body><script src="/shared/debug_trace.js?v=20260924trace"></script><div id="home"><h1>听力答案句测试</h1><p class="sub">从120句中随机抽取10句进行测试<br>完成后显示正确率</p><button class="start-btn" onclick="startTest()">开始测试</button></div><div id="quiz"><div class="quiz-header"><button class="back-btn" onclick="goHome()">&#8592; 返回</button><span class="quiz-title">答案句测试</span><span class="progress-text" id="progressText"></span></div><div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div><div class="card"><div class="audio-area"><button class="play-btn" id="playBtn" onclick="playAudio()">&#9654;</button><div class="audio-hint"><strong>必须听完原句才能选题</strong>
+</style></head><body><script src="/shared/debug_trace.js?v=20260924trace"></script><div id="home"><h1>听力答案句测试</h1><p class="sub" id="homeSub">从120句中随机抽取10句进行测试<br>完成后显示正确率</p><button class="start-btn" onclick="startTest()">开始测试</button></div><div id="quiz"><div class="quiz-header"><button class="back-btn" onclick="goHome()">&#8592; 返回</button><span class="quiz-title">答案句测试</span><span class="progress-text" id="progressText"></span></div><div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div><div class="card"><div class="audio-area"><button class="play-btn" id="playBtn" onclick="playAudio()">&#9654;</button><div class="audio-hint"><strong>必须听完原句才能选题</strong>
         听懂原句后，从四句完整改写中选出意思相同的一句
       </div></div><div class="para-label" id="paraLabel">题干</div><div class="para-text" id="paraText">听录音中的原句，选出与原句<strong>意思相同</strong>的改写句。</div></div><div class="options-wrap"><div id="listenGateHint" style="display:none;margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#fff8e6;color:#8a5a00;font-size:0.82rem;text-align:center;">请先听完整段原句录音，再选择</div><div class="options-grid" id="optionsGrid"></div></div><button class="confirm-btn" id="confirmBtn" onclick="nextQuestion()">确认答案</button></div><div id="result"><div class="result-emoji" id="resultEmoji"></div><div class="result-score" id="resultScore"></div><div class="result-label" id="resultLabel"></div><div class="result-details" id="resultDetails"></div><div><button class="result-btn primary" onclick="startTest()">再测一次</button><button class="result-btn secondary" onclick="goHome()">返回主页</button></div></div><script>
 // 120题数据 - 所有题目合并为一个数组
@@ -143,6 +143,44 @@ function goHome() {
   document.getElementById('result').style.display = 'none';
 }
 
+function unitScopedPool() {
+  var idsParam = getQueryParam('questionIds');
+  var startId = parseInt(getQueryParam('startId') || '', 10);
+  var endId = parseInt(getQueryParam('endId') || '', 10);
+  var refRaw = getQueryParam('content_ref');
+  if (refRaw) {
+    try {
+      var ref = JSON.parse(refRaw);
+      if (ref && Array.isArray(ref.questionIds) && ref.questionIds.length) {
+        idsParam = ref.questionIds.join(',');
+      }
+      if (ref && ref.startId != null) startId = parseInt(ref.startId, 10);
+      if (ref && ref.endId != null) endId = parseInt(ref.endId, 10);
+    } catch (e) {}
+  }
+  if (idsParam) {
+    var want = {};
+    idsParam.split(',').forEach(function(s) {
+      var n = parseInt(s, 10);
+      if (!isNaN(n)) want[n] = true;
+    });
+    return ALL_QUESTIONS.filter(function(q) { return want[q.id]; });
+  }
+  if (!isNaN(startId) && !isNaN(endId) && endId >= startId) {
+    return ALL_QUESTIONS.filter(function(q) { return q.id >= startId && q.id <= endId; });
+  }
+  return null;
+}
+
+(function updateHomeSub() {
+  var pool = unitScopedPool();
+  var el = document.getElementById('homeSub');
+  if (!el || !pool || !pool.length) return;
+  var lo = Math.min.apply(null, pool.map(function(q) { return q.id; }));
+  var hi = Math.max.apply(null, pool.map(function(q) { return q.id; }));
+  el.innerHTML = '本单元题 ' + lo + '–' + hi + '（共 ' + pool.length + ' 句）<br>测完整单元内容后显示正确率';
+})();
+
 function startTest() {
   var run = function(list) {
     testQuestions = list;
@@ -171,6 +209,12 @@ function startTest() {
         run(picked);
       })
       .catch(function() { alert('加载错题失败'); });
+    return;
+  }
+  var scoped = unitScopedPool();
+  if (scoped && scoped.length) {
+    // 单元测：打乱后测本单元全部，不再从 120 句整库抽
+    run(shuffle(scoped.slice()));
     return;
   }
   run(shuffle([...ALL_QUESTIONS]).slice(0, 10));

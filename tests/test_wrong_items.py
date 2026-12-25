@@ -13,6 +13,7 @@ from student_api import (  # noqa: E402
     apply_wrong_word_results,
     load_wrong_book_counts,
     load_wrong_book_items,
+    load_wrong_book_scope,
 )
 
 
@@ -373,6 +374,47 @@ class WrongBookTests(unittest.TestCase):
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]["correct_streak"], 1)
         self.assertEqual(items[0]["wrong_count"], 1)
+
+    def test_unit_books_roll_up_into_module_book_for_same_account(self) -> None:
+        conn = _connect()
+        conn.execute(
+            "CREATE TABLE task_units (unit_id TEXT PRIMARY KEY, title TEXT NOT NULL)"
+        )
+        conn.execute(
+            "INSERT INTO task_units (unit_id, title) VALUES ('dictation_u01', '第1组'), ('dictation_u02', '第2组')"
+        )
+        apply_wrong_word_results(
+            conn, "s1", "dictation", [{"word": "apple", "is_correct": False}],
+            source_unit_id="dictation_u01",
+        )
+        apply_wrong_word_results(
+            conn, "s1", "dictation", [{"word": "banana", "is_correct": False}],
+            source_unit_id="dictation_u02",
+        )
+        apply_wrong_word_results(
+            conn, "s1", "dictation", [{"word": "legacy", "is_correct": False}]
+        )
+        apply_wrong_word_results(
+            conn, "s2", "dictation", [{"word": "other", "is_correct": False}],
+            source_unit_id="dictation_u01",
+        )
+
+        u1 = load_wrong_book_items(conn, "s1", "dictation", source_unit_id="dictation_u01")
+        self.assertEqual([i["item_key"] for i in u1], ["apple"])
+        self.assertEqual(u1[0]["source_unit_title"], "第1组")
+        module_book = load_wrong_book_items(conn, "s1", "dictation")
+        self.assertEqual(sorted(i["item_key"] for i in module_book), ["apple", "banana", "legacy"])
+        self.assertNotIn("other", [i["item_key"] for i in module_book])
+
+        scope = load_wrong_book_scope(conn, "s1")
+        self.assertEqual(scope["student_id"], "s1")
+        self.assertEqual(scope["modules"]["dictation"]["count"], 3)
+        self.assertEqual(scope["modules"]["dictation"]["untagged"], 1)
+        self.assertEqual(scope["modules"]["dictation"]["units"]["dictation_u01"], 1)
+        self.assertEqual(scope["modules"]["dictation"]["units"]["dictation_u02"], 1)
+        other = load_wrong_book_scope(conn, "s2")
+        self.assertEqual(other["modules"]["dictation"]["count"], 1)
+        self.assertNotIn("dictation_u02", other["modules"]["dictation"]["units"])
 
 
 if __name__ == "__main__":

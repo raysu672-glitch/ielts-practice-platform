@@ -1256,6 +1256,18 @@ let combo = 0;
 let maxCombo = 0;
 let groupWrongCount = 0;
 
+function groupIndicesForReadingSet(setId) {
+  // 与学习页 getGroupSet 相同：单元号 1-based，每单元连续 10 组，最后一单元收到词库末尾。
+  if (!setId || setId < 1) return null;
+  var setSize = 10;
+  var startIdx = (setId - 1) * setSize;
+  if (startIdx >= ALL_GROUPS.length) return null;
+  var endIdx = Math.min(startIdx + setSize, ALL_GROUPS.length);
+  var indices = [];
+  for (var i = startIdx; i < endIdx; i++) indices.push(i);
+  return indices;
+}
+
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -1284,12 +1296,31 @@ function startGame() {
   groupWrongCount = 0;
 
   var indices;
+  var unitScoped = false;
   if (wrongBookKeys && wrongBookKeys.length) {
     indices = shuffle(wrongBookKeys.map(function(k) { return parseInt(k, 10); }).filter(function(i) {
       return i >= 0 && i < ALL_GROUPS.length;
     })).slice(0, 10);
   } else {
-    indices = shuffle([...Array(ALL_GROUPS.length).keys()]).slice(0, 10);
+    // 单元测：unit / setId 与学习页同一套大组。每单元 10 组，第 23 单元 5 组。
+    var setId = parseInt(
+      (function() {
+        try {
+          var ref = JSON.parse(new URLSearchParams(location.search).get('content_ref') || '');
+          if (ref && ref.setId != null) return ref.setId;
+        } catch (e) {}
+        var params = new URLSearchParams(location.search);
+        return params.get('unit') || params.get('setId') || '';
+      })(),
+      10
+    );
+    var scoped = groupIndicesForReadingSet(setId);
+    if (scoped) {
+      indices = scoped;
+      unitScoped = true;
+    } else {
+      indices = shuffle([...Array(ALL_GROUPS.length).keys()]).slice(0, 10);
+    }
   }
   if (!indices.length) {
     setHint('暂无错题');
@@ -1321,7 +1352,9 @@ function startGame() {
 
   document.getElementById('progressText').textContent = wrongBookKeys
     ? ('错题本 · ' + activeGroups.length + ' 组')
-    : (`第 ${round} 轮 · 随机抽取 10 组`);
+    : (unitScoped
+      ? ('本单元 · ' + activeGroups.length + ' 组')
+      : (`第 ${round} 轮 · 随机抽取 10 组`));
   document.getElementById('sTotal').textContent = allWords.length;
 
   renderGrid();
