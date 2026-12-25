@@ -15,6 +15,7 @@ import {
   type PartRef,
   type TeacherStudent,
 } from '../lib/assignments'
+import ExamPackName from '../components/ExamPackName'
 import StudentPicker, { selectedIds } from '../components/StudentPicker'
 import SubjectTabs from '../components/SubjectTabs'
 import {
@@ -96,7 +97,9 @@ function PackCard({
       <input type="checkbox" checked={checked} onChange={onToggle} />
       <div className="pack-card-body">
         <div className="pack-card-top">
-          <strong>{pack.title}</strong>
+          <strong>
+            <ExamPackName subject={pack.subject} parts={pack.parts} title={pack.title} />
+          </strong>
           <span className={`pill ${kind === '管理员' ? 'ok' : pack.builtin ? '' : 'ok'}`}>
             {kind}
           </span>
@@ -431,7 +434,9 @@ export function TeacherAssignmentList() {
                   <li key={a.id}>
                     <Link to={`/assignment/${a.id}?from=teacher`} className="asg-list-card">
                       <div>
-                        <strong>{a.title}</strong>
+                        <strong>
+                          <ExamPackName subject={a.subject} parts={a.parts} title={a.title} />
+                        </strong>
                         <span>
                           {subjectLabel(a.subject)} · {a.parts.length} Part · 已布置{' '}
                           {a.assignedCount || 0} 人 / 已交 {a.submittedCount || 0} 人
@@ -472,7 +477,9 @@ export function TeacherAssignmentList() {
                 {pickedPacks.map((p) => (
                   <li key={p.id}>
                     <div>
-                      <strong>{p.title}</strong>
+                      <strong>
+                        <ExamPackName subject={p.subject} parts={p.parts} title={p.title} />
+                      </strong>
                       <span>{packKindLabel(p)}</span>
                     </div>
                     <button type="button" className="btn-text" onClick={() => removePack(p.id)}>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import BankCatalog from '../components/BankCatalog'
+import ExamPackName from '../components/ExamPackName'
 import { listMyAssignments, type Assignment } from '../lib/assignments'
 import {
   listPartsForFilter,
@@ -178,7 +179,9 @@ export default function Home() {
                   <li key={a.id}>
                     <Link to={`/assignment/${a.id}`} className="asg-list-card">
                       <div>
-                        <strong>{a.title}</strong>
+                        <strong>
+                          <ExamPackName subject={a.subject} parts={a.parts} title={a.title} />
+                        </strong>
                         <span>
                           {subjectLabel(a.subject)} · {a.parts.length}{' '}
                           {isWritingSubject(a.subject) ? '题' : 'Part'} · 已交{' '}
@@ -200,7 +203,9 @@ export default function Home() {
                   <li key={a.id}>
                     <Link to={`/assignment/${a.id}`} className="asg-list-card">
                       <div>
-                        <strong>{a.title}</strong>
+                        <strong>
+                          <ExamPackName subject={a.subject} parts={a.parts} title={a.title} />
+                        </strong>
                         <span>
                           {subjectLabel(a.subject)} · {a.parts.length}{' '}
                           {isWritingSubject(a.subject) ? '题' : 'Part'} · 已交{' '}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { absoluteAppUrl } from '../lib/embed'
+import ExamPackName from '../components/ExamPackName'
 import StudentPicker, { selectedIds } from '../components/StudentPicker'
 import { isWritingSubject, subjectLabel } from '../lib/packSubjects'
 import { writingTaskLabel } from '../lib/writingTopics'
@@ -195,7 +196,13 @@ export default function AssignmentHub() {
               </Link>
             )}
           </div>
-          <h1>{assignment.title}</h1>
+          <h1>
+            <ExamPackName
+              subject={assignment.subject}
+              parts={assignment.parts}
+              title={assignment.title}
+            />
+          </h1>
           <p>
             {subjectLabel(assignment.subject)} · {assignment.parts.length}{' '}
             {isWritingSubject(assignment.subject) ? '题' : 'Part'}

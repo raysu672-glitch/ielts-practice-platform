@@ -1684,6 +1684,16 @@
   gap: 0.5rem;
 }
 
+.exam-ctp,
+.asg-list-card .exam-ctp,
+.pack-card .exam-ctp,
+h1 .exam-ctp {
+  margin-left: 0.45em;
+  color: #b0b7c3;
+  font-weight: 500;
+  font-size: 0.86em;
+}
+
 .pack-card-body > p {
   margin: 0;
   color: var(--ink-soft);

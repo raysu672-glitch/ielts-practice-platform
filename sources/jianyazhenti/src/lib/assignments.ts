@@ -142,6 +142,41 @@ export function packQuestionCount(pack: AssignmentPack) {
   return pack.parts.reduce((s, p) => s + (p.questionCount || 0), 0)
 }
 
+export function examPackTitle(parts: Array<Pick<PartRef, 'bookId' | 'testNo' | 'sPart'>>) {
+  const rows: Array<[number, number, number]> = []
+  const seen = new Set<string>()
+  for (const part of parts || []) {
+    const book = Number(part.bookId)
+    const test = Number(part.testNo)
+    const sPart = Number(part.sPart)
+    const key = `${book}:${test}:${sPart}`
+    if (!book || !test || !sPart || seen.has(key)) continue
+    seen.add(key)
+    rows.push([book, test, sPart])
+  }
+  const groups: string[] = []
+  for (let i = 0; i < rows.length; ) {
+    const [book, test, start] = rows[i]
+    let end = start
+    let j = i + 1
+    while (j < rows.length && rows[j][0] === book && rows[j][1] === test && rows[j][2] === end + 1) {
+      end = rows[j][2]
+      j += 1
+    }
+    groups.push(start === end ? `C${book} T${test} P${start}` : `C${book} T${test} P${start}-${end}`)
+    i = j
+  }
+  return groups.join(' · ')
+}
+
+export function examPackCode(
+  subject: string,
+  parts: Array<Pick<PartRef, 'bookId' | 'testNo' | 'sPart'>> | undefined,
+) {
+  if (subject !== 'listening' && subject !== 'reading') return ''
+  return examPackTitle(parts || [])
+}
+
 export async function listAssignments(): Promise<Assignment[]> {
   return api<Assignment[]>('/api/jianya/assignments')
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import ExamPackName from '../components/ExamPackName'
 import SubjectTabs from '../components/SubjectTabs'
 import {
   getRoster,
@@ -156,7 +157,9 @@ export default function TeacherHome() {
                 <li key={a.id}>
                   <Link to={`/assignment/${a.id}?from=teacher`} className="asg-list-card">
                     <div>
-                      <strong>{a.title}</strong>
+                      <strong>
+                        <ExamPackName subject={a.subject} parts={a.parts} title={a.title} />
+                      </strong>
                       <span>
                         {subjectLabel(a.subject)} · {a.parts.length} Part · 已布置 {assigned} 人
                         / 已交 {submitted} 人
