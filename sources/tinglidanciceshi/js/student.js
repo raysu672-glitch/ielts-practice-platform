@@ -178,6 +178,40 @@ async function refreshJianyaHomeworkState() {
     }
 }
 
+function jianyaExamPackCode(a) {
+    if (!a || (a.subject !== 'listening' && a.subject !== 'reading')) return '';
+    var parts = a.parts || [];
+    var rows = [];
+    var seen = {};
+    for (var i = 0; i < parts.length; i++) {
+        var part = parts[i] || {};
+        var book = Number(part.bookId);
+        var test = Number(part.testNo);
+        var sPart = Number(part.sPart);
+        var key = book + ':' + test + ':' + sPart;
+        if (!book || !test || !sPart || seen[key]) continue;
+        seen[key] = true;
+        rows.push([book, test, sPart]);
+    }
+    var groups = [];
+    for (var j = 0; j < rows.length; ) {
+        var startBook = rows[j][0];
+        var startTest = rows[j][1];
+        var start = rows[j][2];
+        var end = start;
+        var k = j + 1;
+        while (k < rows.length && rows[k][0] === startBook && rows[k][1] === startTest && rows[k][2] === end + 1) {
+            end = rows[k][2];
+            k += 1;
+        }
+        groups.push(start === end
+            ? ('C' + startBook + ' T' + startTest + ' P' + start)
+            : ('C' + startBook + ' T' + startTest + ' P' + start + '-' + end));
+        j = k;
+    }
+    return groups.join(' · ');
+}
+
 function renderJianyaHomeworkBanner(pending) {
     if (!pending || !pending.length) return '';
     var html = '<div style="margin-bottom:14px;background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:16px;">';
@@ -190,8 +224,12 @@ function renderJianyaHomeworkBanner(pending) {
         var subj = jianyaSubjectLabel(a.subject);
         var unit = jianyaProgressUnit(a.subject);
         var aid = String(a.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+        var code = jianyaExamPackCode(a);
         html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0 0;border-top:1px solid #fed7aa;margin-top:10px;">';
         html += '<div><strong>' + escapeHtml(a.title || '作业') + '</strong>';
+        if (code) {
+            html += ' <span style="color:#b0b7c3;font-weight:500;">' + escapeHtml(code) + '</span>';
+        }
         html += '<div style="color:#9a3412;font-size:0.9rem;margin-top:2px;">' +
             subj + ' · 已交 ' + done + '/' + total + ' ' + unit + '</div></div>';
         html += '<button class="btn btn-primary" type="button" onclick="openJianyaHomework(\'' +
