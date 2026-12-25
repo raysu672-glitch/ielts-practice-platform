@@ -293,7 +293,8 @@
 }
 
 .exam-stage.is-listening.with-sheet {
-  grid-template-columns: minmax(0, 1fr) 200px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
 }
 
 .exam-stage.is-listening.no-sheet {
@@ -301,7 +302,8 @@
 }
 
 .exam-stage.is-reading.with-sheet {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 200px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
 }
 
 .exam-stage.is-reading.no-sheet {
@@ -489,6 +491,85 @@
   flex-wrap: wrap;
   gap: 0.55rem 0.85rem;
   margin-top: 0.55rem;
+}
+
+/* 阅读/听力判断题：题号与陈述同一行，TRUE/FALSE/YES/NO 选项竖排在下方 */
+.paper-html .qt-a .qt-b {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.paper-html .qt-a .qt-b > strong {
+  flex: 0 0 auto;
+  min-width: 1.1rem;
+  line-height: 1.55;
+}
+
+.paper-html .qt-a .qt-b > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.55;
+}
+
+.paper-html .qt-a .opt-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 0.1rem;
+  margin: 0.4rem 0 0 1.55rem;
+}
+
+.paper-html .qt-a .opt-row .opt-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.12rem 0.1rem;
+  color: #8b939c;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.paper-html .qt-a .opt-row .opt-label input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: static;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid #c8ced6;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 1;
+  clip: auto;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.paper-html .qt-a .opt-row .opt-label input:checked {
+  border-color: #6b7280;
+  background:
+    radial-gradient(circle, #4b5563 0 38%, #fff 41%);
+}
+
+.paper-html .qt-a .opt-row .opt-label:has(input:checked),
+.paper-html .qt-a .opt-row .opt-label.is-on {
+  background: transparent;
+  border-color: transparent;
+  color: #1c2430;
+}
+
+.paper-html .qt-a .opt-row .opt-label:focus-within {
+  outline: 2px solid #1d4f91;
+  outline-offset: 1px;
 }
 
 .opt-list {
@@ -759,32 +840,41 @@
 }
 
 .answer-sheet {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
   background: #fff;
   border: 1px solid #9aa8ba;
   border-radius: 4px;
-  padding: 0.7rem;
+  padding: 0.4rem 0.7rem;
   min-height: 0;
-  overflow: auto;
+  overflow-x: auto;
   align-self: stretch;
   opacity: 1;
 }
 
 .answer-sheet-title {
+  flex: 0 0 auto;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  margin-bottom: 0.55rem;
-  text-align: center;
+  margin: 0;
+  text-align: left;
 }
 
 .sheet-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.3rem;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .sheet-item {
-  aspect-ratio: 1;
+  width: 1.7rem;
+  height: 1.7rem;
   border-radius: 4px;
   border: 1px solid #b7c0cc;
   background: #fff;
@@ -793,6 +883,7 @@
   font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
+  padding: 0;
 }
 
 .sheet-item.filled {
@@ -802,8 +893,9 @@
 }
 
 .sheet-meta {
-  margin-top: 0.55rem;
-  text-align: center;
+  flex: 0 0 auto;
+  margin: 0;
+  text-align: right;
   font-size: 0.85rem;
   color: #526070;
 }
@@ -948,8 +1040,13 @@
     grid-template-columns: 1fr;
   }
 
+  .exam-stage.is-reading.with-sheet {
+    grid-template-rows: auto auto auto;
+  }
+
   .exam-stage.is-listening.with-sheet {
     grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
   }
 
   .answer-sheet {
