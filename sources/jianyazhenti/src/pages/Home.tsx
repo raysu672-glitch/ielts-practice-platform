@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import BankCatalog from '../components/BankCatalog'
 import ExamPackName from '../components/ExamPackName'
 import { listMyAssignments, type Assignment } from '../lib/assignments'
+import { formatDueDate, isOverdue } from '../lib/dueDate'
 import {
   listPartsForFilter,
   loadLocalDoneKeys,
@@ -188,6 +189,12 @@ export default function Home() {
                           {a.mySubmittedParts || 0}/{a.myTotalParts || a.parts.length}
                           {a.comment ? ' · 老师已点评' : ''}
                         </span>
+                        {formatDueDate(a.dueAt) ? (
+                          <span className={isOverdue(a.dueAt) ? 'due-overdue' : 'due-note'}>
+                            截止 {formatDueDate(a.dueAt)}
+                            {isOverdue(a.dueAt) ? ' · 已逾期' : ''}
+                          </span>
+                        ) : null}
                       </div>
                       <span className="asg-id">去完成</span>
                     </Link>
@@ -211,6 +218,7 @@ export default function Home() {
                           {isWritingSubject(a.subject) ? '题' : 'Part'} · 已交{' '}
                           {a.mySubmittedParts || 0}/{a.myTotalParts || a.parts.length}
                           {a.comment ? ' · 老师已点评' : ''}
+                          {formatDueDate(a.dueAt) ? ` · 截止 ${formatDueDate(a.dueAt)}` : ''}
                         </span>
                       </div>
                       <span className="asg-id">已交</span>

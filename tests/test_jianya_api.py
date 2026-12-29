@@ -23,6 +23,7 @@ from jianya_api import (  # noqa: E402
     get_assignment,
     get_draft,
     get_roster,
+    update_assignment_due,
     get_submission,
     list_all_packs,
     list_assignments,
@@ -54,6 +55,9 @@ PART = {
 }
 
 
+DUE = "2099-12-31"
+
+
 class JianyaApiTests(unittest.TestCase):
     def test_create_list_delete_assignment(self) -> None:
         conn = _conn()
@@ -64,6 +68,7 @@ class JianyaApiTests(unittest.TestCase):
             parts=[PART],
             created_by="zhangxiaodong",
             student_ids=["2025001"],
+            due_at=DUE,
         )
         self.assertTrue(created["id"].startswith("a"))
         listed = list_assignments(conn)
@@ -86,7 +91,7 @@ class JianyaApiTests(unittest.TestCase):
         conn = _conn()
         asg = create_assignment(
             conn, title="t", subject="listening", parts=[PART], student_ids=["2025001"]
-        )
+        , due_at=DUE)
         first = save_submission(
             conn,
             assignment_id=asg["id"],
@@ -126,7 +131,7 @@ class JianyaApiTests(unittest.TestCase):
         conn = _conn()
         asg = create_assignment(
             conn, title="听力作业", subject="listening", parts=[PART], student_ids=["2025001"]
-        )
+        , due_at=DUE)
         save_submission(
             conn,
             assignment_id=asg["id"],
@@ -151,7 +156,7 @@ class JianyaApiTests(unittest.TestCase):
         conn = _conn()
         asg = create_assignment(
             conn, title="t", subject="listening", parts=[PART], student_ids=["2025001"]
-        )
+        , due_at=DUE)
         save_draft(
             conn,
             assignment_id=asg["id"],
@@ -203,6 +208,7 @@ class JianyaApiTests(unittest.TestCase):
             title_prefix="Week 1",
             created_by="admin",
             student_ids=["2025001", "2025002"],
+            due_at=DUE,
         )
         self.assertEqual(len(created), 1)
         self.assertEqual(created[0]["title"], "Week 1 · 自建包")
@@ -244,6 +250,7 @@ class JianyaApiTests(unittest.TestCase):
             subject="listening",
             parts=[PART],
             student_ids=["2025001"],
+            due_at=DUE,
         )
         self.assertEqual(list_student_assignments(conn, "2025001")[0]["id"], asg["id"])
         self.assertEqual(list_student_assignments(conn, "2025002"), [])
@@ -271,6 +278,7 @@ class JianyaApiTests(unittest.TestCase):
             subject="listening",
             parts=[PART],
             student_ids=["2025001"],
+            due_at=DUE,
         )
         roster = add_recipients(conn, asg["id"], ["2025002"])
         self.assertEqual(roster["assignedCount"], 2)
@@ -351,6 +359,7 @@ class JianyaApiTests(unittest.TestCase):
             parts=[PART],
             created_by="lisi",
             student_ids=["2025001"],
+            due_at=DUE,
         )
         mine_asg = create_assignment(
             conn,
@@ -359,6 +368,7 @@ class JianyaApiTests(unittest.TestCase):
             parts=[PART],
             created_by="zhangxiaodong",
             student_ids=["2025001"],
+            due_at=DUE,
         )
         listed = list_assignments(conn, created_by="zhangxiaodong")
         self.assertEqual([row["id"] for row in listed], [mine_asg["id"]])
@@ -415,6 +425,7 @@ class JianyaApiTests(unittest.TestCase):
             parts=[{"sId": 1}],
             created_by="zhangxiaodong",
             student_ids=["2025001"],
+            due_at=DUE,
         )
         self.assertEqual(asg["parts"][0]["sId"], 1)
         saved = save_submission(
@@ -459,6 +470,32 @@ class JianyaApiTests(unittest.TestCase):
             conn, asg["id"], "2025001", asg["parts"][0]["bookId"], "writing", 1
         )
         self.assertEqual(reloaded["correction"]["count"], 1)
+
+
+    def test_assignment_has_one_due_date(self) -> None:
+        conn = _conn()
+        with self.assertRaisesRegex(ValueError, "提交截止时间"):
+            create_assignment(
+                conn, title="无期限", subject="listening", parts=[PART], student_ids=["2025001"]
+            )
+        asg = create_assignment(
+            conn,
+            title="有期限",
+            subject="listening",
+            parts=[PART],
+            student_ids=["2025001"],
+            due_at="2026-12-28",
+        )
+        self.assertEqual(asg["dueAt"], "2026-12-28")
+        roster = add_recipients(conn, asg["id"], ["2025002"])
+        self.assertEqual(roster["dueAt"], "2026-12-28")
+        self.assertEqual(list_student_assignments(conn, "2025002")[0]["dueAt"], "2026-12-28")
+        roster = update_assignment_due(conn, asg["id"], "2027-01-02")
+        self.assertEqual(roster["dueAt"], "2027-01-02")
+        for sid in ("2025001", "2025002"):
+            self.assertEqual(list_student_assignments(conn, sid)[0]["dueAt"], "2027-01-02")
+        with self.assertRaisesRegex(ValueError, "提交截止时间"):
+            update_assignment_due(conn, asg["id"], "")
 
 
 if __name__ == "__main__":

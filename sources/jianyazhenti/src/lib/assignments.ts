@@ -37,6 +37,8 @@ export interface Assignment {
   subject: PackSubject
   parts: PartRef[]
   createdAt: string
+  assignedAt?: string
+  dueAt?: string
   packId?: string
   assignedCount?: number
   submittedCount?: number
@@ -203,12 +205,14 @@ export interface RosterStudent {
   submittedParts: number
   totalParts: number
   submittedAt: string
+  assignedAt?: string
   comment: string
   reviewedAt: string
 }
 
 export interface AssignmentRoster {
   assignmentId: string
+  dueAt?: string
   assignedCount: number
   submittedCount: number
   students: RosterStudent[]
@@ -229,6 +233,19 @@ export async function addRecipients(
     {
       method: 'POST',
       body: JSON.stringify({ studentIds }),
+    },
+  )
+}
+
+export async function updateAssignmentDue(
+  assignmentId: string,
+  dueAt: string,
+): Promise<AssignmentRoster> {
+  return api<AssignmentRoster>(
+    `/api/jianya/assignments/${encodeURIComponent(assignmentId)}/due`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ dueAt }),
     },
   )
 }
@@ -290,6 +307,7 @@ export async function createAssignment(input: {
   parts: PartRef[]
   packId?: string
   studentIds: string[]
+  dueAt: string
 }): Promise<Assignment> {
   return api<Assignment>('/api/jianya/assignments', {
     method: 'POST',
@@ -301,6 +319,7 @@ export async function publishFromPacks(
   packs: AssignmentPack[],
   titlePrefix = '',
   studentIds: string[] = [],
+  dueAt = '',
 ): Promise<Assignment[]> {
   if (!packs.length) throw new Error('请至少选择一个作业包')
   if (!studentIds.length) throw new Error('请至少选择一名学生')
@@ -310,6 +329,7 @@ export async function publishFromPacks(
       packIds: packs.map((p) => p.id),
       titlePrefix,
       studentIds,
+      dueAt,
     }),
   })
 }

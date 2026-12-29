@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { absoluteAppUrl } from '../lib/embed'
 import ExamPackName from '../components/ExamPackName'
+import { AssignmentDueEditor, RosterTimes } from '../components/DuePlanner'
 import StudentPicker, { selectedIds } from '../components/StudentPicker'
+import { formatDueDate, isOverdue } from '../lib/dueDate'
 import { isWritingSubject, subjectLabel } from '../lib/packSubjects'
 import { writingTaskLabel } from '../lib/writingTopics'
 import {
@@ -14,6 +16,7 @@ import {
   listSubmissions,
   listTeacherStudents,
   saveReview,
+  updateAssignmentDue,
   type Assignment,
   type AssignmentRoster,
   type AssignmentSubmission,
@@ -139,6 +142,14 @@ export default function AssignmentHub() {
     }
   }
 
+  const dueAt = roster?.dueAt ?? assignment?.dueAt ?? ''
+  const saveDue = async (next: string) => {
+    if (!assignment) return
+    const updated = await updateAssignmentDue(assignment.id, next)
+    setRoster(updated)
+    setAssignment({ ...assignment, dueAt: updated.dueAt })
+  }
+
   const saveComment = async () => {
     if (!assignment || !reviewStudentId) return
     setSavingComment(true)
@@ -210,7 +221,20 @@ export default function AssignmentHub() {
               ? ' · 完成后提交'
               : ' · 任意顺序完成 · 每 Part 交卷后锁定'}
             {fromTeacher ? ` · 已布置 ${assignedCount} 人 / 已交 ${submittedCount} 人` : ''}
+            {fromTeacher && reviewStudentId && dueAt ? ` · 截止 ${formatDueDate(dueAt)}` : ''}
           </p>
+          {!fromTeacher && formatDueDate(assignment.dueAt) ? (
+            <p
+              className={
+                doneCount < assignment.parts.length && isOverdue(assignment.dueAt)
+                  ? 'due-overdue'
+                  : 'due-note'
+              }
+            >
+              提交截止 {formatDueDate(assignment.dueAt)}
+              {doneCount < assignment.parts.length && isOverdue(assignment.dueAt) ? ' · 已逾期' : ''}
+            </p>
+          ) : null}
         </div>
         <div className="asg-hub-actions">
           {fromTeacher && !reviewStudentId ? (
@@ -241,6 +265,9 @@ export default function AssignmentHub() {
             </h2>
             <span>{statusLabel(reviewStudent)}</span>
           </div>
+          <p className="roster-times-line">
+            <RosterTimes row={reviewStudent} dueAt={dueAt} />
+          </p>
           <label className="field">
             <span>点评</span>
             <textarea
@@ -258,6 +285,9 @@ export default function AssignmentHub() {
 
       {fromTeacher && !reviewStudentId ? (
         <>
+          {roster ? (
+            <AssignmentDueEditor dueAt={dueAt} hasPending={missing.length > 0} onSave={saveDue} />
+          ) : null}
           <section className="teacher-section">
             <div className="teacher-section-head">
               <h2>未交明细</h2>
@@ -273,6 +303,7 @@ export default function AssignmentHub() {
                       <div>
                         <strong>{row.name}</strong>
                         <span>{row.studentId}</span>
+                        <RosterTimes row={row} dueAt={dueAt} />
                       </div>
                       <span className={`pill ${row.status === 'partial' ? '' : 'warn'}`}>
                         {statusLabel(row)}
@@ -302,6 +333,7 @@ export default function AssignmentHub() {
                           {row.studentId}
                           {row.comment ? ' · 已点评' : ''}
                         </span>
+                        <RosterTimes row={row} dueAt={dueAt} />
                       </div>
                       <span className="pill ok">查看并点评</span>
                     </button>

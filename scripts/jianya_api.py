@@ -37,6 +37,18 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+def normalize_due_date(value: Any) -> str:
+    text = str(value or "").strip()
+    if not text:
+        raise ValueError("请选择提交截止时间")
+    day = text[:10]
+    try:
+        parsed = datetime.strptime(day, "%Y-%m-%d")
+    except ValueError as exc:
+        raise ValueError("提交截止时间无效") from exc
+    return parsed.strftime("%Y-%m-%d")
+
+
 def new_id(prefix: str) -> str:
     return prefix + uuid.uuid4().hex[:8]
 
@@ -60,7 +72,8 @@ def ensure_jianya_tables(conn: sqlite3.Connection) -> None:
             parts_json TEXT NOT NULL,
             pack_id TEXT,
             created_by TEXT NOT NULL DEFAULT '',
-            created_at TEXT NOT NULL
+            created_at TEXT NOT NULL,
+            due_at TEXT NOT NULL DEFAULT ''
         );
         CREATE TABLE IF NOT EXISTS jianya_submissions (
             assignment_id TEXT NOT NULL,
@@ -114,6 +127,21 @@ def ensure_jianya_tables(conn: sqlite3.Connection) -> None:
     )
     conn.commit()
     _ensure_column(conn, "jianya_submissions", "correction_json", "TEXT")
+    assignment_cols = {row["name"] for row in conn.execute("PRAGMA table_info(jianya_assignments)")}
+    if "due_at" not in assignment_cols:
+        _ensure_column(conn, "jianya_assignments", "due_at", "TEXT NOT NULL DEFAULT ''")
+        recipient_cols = {row["name"] for row in conn.execute("PRAGMA table_info(jianya_recipients)")}
+        if "due_at" in recipient_cols:
+            conn.execute(
+                """
+                UPDATE jianya_assignments SET due_at = COALESCE(
+                    (SELECT MAX(r.due_at) FROM jianya_recipients r
+                     WHERE r.assignment_id = jianya_assignments.id),
+                    ''
+                )
+                """
+            )
+            conn.commit()
 
 
 def _ensure_column(
@@ -377,6 +405,7 @@ def _assignment_row(row: sqlite3.Row) -> dict[str, Any]:
         "packId": row["pack_id"] or None,
         "createdBy": row["created_by"],
         "createdAt": row["created_at"],
+        "dueAt": str(row["due_at"] or ""),
     }
 
 
@@ -534,15 +563,18 @@ def _enrich_assignments(
     placeholders = ",".join("?" * len(ids))
     rec_rows = conn.execute(
         f"""
-        SELECT assignment_id, student_id FROM jianya_recipients
+        SELECT assignment_id, student_id, assigned_at FROM jianya_recipients
         WHERE assignment_id IN ({placeholders})
         ORDER BY assigned_at, student_id
         """,
         ids,
     ).fetchall()
     rec_map: dict[str, list[str]] = {aid: [] for aid in ids}
+    assigned_map: dict[tuple[str, str], str] = {}
     for row in rec_rows:
-        rec_map[str(row["assignment_id"])].append(str(row["student_id"]))
+        aid, sid = str(row["assignment_id"]), str(row["student_id"])
+        rec_map[aid].append(sid)
+        assigned_map[(aid, sid)] = str(row["assigned_at"] or "")
     sub_map = _submitted_part_map(conn, ids)
     review_map: dict[str, dict[str, str]] = {}
     if for_student_id:
@@ -572,6 +604,11 @@ def _enrich_assignments(
                 submitted_count += 1
         assignment["assignedCount"] = len(recipients)
         assignment["submittedCount"] = submitted_count
+        assignment["dueAt"] = str(assignment.get("dueAt") or "")
+        if for_student_id:
+            assignment["assignedAt"] = assigned_map.get((str(assignment["id"]), for_student_id), "")
+        else:
+            assignment["assignedAt"] = str(assignment.get("createdAt") or "")
         if for_student_id:
             done = sub_map.get((str(assignment["id"]), for_student_id), set())
             submitted_parts = len(part_set & done) if part_set else 0
@@ -804,19 +841,21 @@ def create_assignment(
     pack_id: Optional[str] = None,
     created_by: str = "",
     student_ids: Any = None,
+    due_at: Any = None,
 ) -> dict[str, Any]:
     cleaned = _validate_parts(parts, subject)
     ids = _normalize_student_ids(student_ids)
     if not ids:
         raise ValueError("请至少选择一名学生")
+    due = normalize_due_date(due_at)
     _assert_students_exist(conn, ids)
     assignment_id = new_id("a")
     created_at = utc_now()
     title_text = (title or "").strip() or "未命名作业"
     conn.execute(
         """
-        INSERT INTO jianya_assignments (id, title, subject, parts_json, pack_id, created_by, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO jianya_assignments (id, title, subject, parts_json, pack_id, created_by, created_at, due_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             assignment_id,
@@ -826,6 +865,7 @@ def create_assignment(
             pack_id or None,
             created_by,
             created_at,
+            due,
         ),
     )
     _insert_recipients(conn, assignment_id, ids, assigned_at=created_at)
@@ -839,6 +879,7 @@ def create_assignment(
         "packId": pack_id or None,
         "createdBy": created_by,
         "createdAt": created_at,
+        "dueAt": due,
         "studentIds": ids,
         "assignedCount": len(ids),
         "submittedCount": 0,
@@ -853,12 +894,14 @@ def publish_from_packs(
     created_by: str = "",
     packs_path: Optional[Path] = None,
     student_ids: Any = None,
+    due_at: Any = None,
 ) -> list[dict[str, Any]]:
     if not pack_ids:
         raise ValueError("请至少选择一个作业包")
     ids = _normalize_student_ids(student_ids)
     if not ids:
         raise ValueError("请至少选择一名学生")
+    due = normalize_due_date(due_at)
     created: list[dict[str, Any]] = []
     prefix = (title_prefix or "").strip()
     for pack_id in pack_ids:
@@ -875,13 +918,16 @@ def publish_from_packs(
                 pack_id=pack["id"],
                 created_by=created_by,
                 student_ids=ids,
+                due_at=due,
             )
         )
     return created
 
 
 def add_recipients(
-    conn: sqlite3.Connection, assignment_id: str, student_ids: Any
+    conn: sqlite3.Connection,
+    assignment_id: str,
+    student_ids: Any,
 ) -> dict[str, Any]:
     assignment = get_assignment(conn, assignment_id)
     if not assignment:
@@ -895,12 +941,33 @@ def add_recipients(
     return get_roster(conn, assignment_id)
 
 
+def update_assignment_due(
+    conn: sqlite3.Connection, assignment_id: str, due_at: Any
+) -> dict[str, Any]:
+    due = normalize_due_date(due_at)
+    cur = conn.execute(
+        "UPDATE jianya_assignments SET due_at = ? WHERE id = ?",
+        (due, assignment_id),
+    )
+    if cur.rowcount <= 0:
+        raise ValueError("作业不存在或已删除")
+    conn.commit()
+    return get_roster(conn, assignment_id)
+
+
 def get_roster(conn: sqlite3.Connection, assignment_id: str) -> dict[str, Any]:
     assignment = get_assignment(conn, assignment_id)
     if not assignment:
         raise ValueError("作业不存在或已删除")
     recipients = list_recipient_ids(conn, assignment_id)
     names = _student_name_map(conn, recipients)
+    assigned_rows = conn.execute(
+        "SELECT student_id, assigned_at FROM jianya_recipients WHERE assignment_id = ?",
+        (assignment_id,),
+    ).fetchall()
+    assigned_info = {
+        str(row["student_id"]): str(row["assigned_at"] or "") for row in assigned_rows
+    }
     part_set = set(_part_keys(assignment))
     sub_map = _submitted_part_map(conn, [assignment_id])
     time_rows = conn.execute(
@@ -951,6 +1018,7 @@ def get_roster(conn: sqlite3.Connection, assignment_id: str) -> dict[str, Any]:
                 "submittedParts": submitted_parts,
                 "totalParts": total_parts,
                 "submittedAt": submitted_at_map.get(sid) or "",
+                "assignedAt": assigned_info.get(sid, ""),
                 "comment": review.get("comment") or "",
                 "reviewedAt": review.get("reviewedAt") or "",
             }
@@ -959,6 +1027,7 @@ def get_roster(conn: sqlite3.Connection, assignment_id: str) -> dict[str, Any]:
     students.sort(key=lambda row: (order.get(str(row["status"]), 9), str(row["studentId"])))
     return {
         "assignmentId": assignment_id,
+        "dueAt": str(assignment.get("dueAt") or ""),
         "assignedCount": len(recipients),
         "submittedCount": submitted_count,
         "students": students,

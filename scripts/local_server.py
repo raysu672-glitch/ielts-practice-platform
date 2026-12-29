@@ -261,6 +261,7 @@ from jianya_api import (  # noqa: E402
     save_review as jianya_save_review,
     save_submission as jianya_save_submission,
     teacher_owns_assignment as jianya_teacher_owns_assignment,
+    update_assignment_due as jianya_update_assignment_due,
 )
 from mock_speaking_api import (  # noqa: E402
     cleanup_old_audio,
@@ -2844,6 +2845,7 @@ class LocalHandler(SimpleHTTPRequestHandler):
                         pack_id=payload.get("packId") or payload.get("pack_id"),
                         created_by=str(session.get("id") or ""),
                         student_ids=payload.get("studentIds") or payload.get("student_ids"),
+                        due_at=payload.get("dueAt") or payload.get("due_at"),
                     )
                     self.send_json({"data": data, "error": None})
                     return
@@ -2866,13 +2868,14 @@ class LocalHandler(SimpleHTTPRequestHandler):
                         ),
                         created_by=str(session.get("id") or ""),
                         student_ids=payload.get("studentIds") or payload.get("student_ids"),
+                        due_at=payload.get("dueAt") or payload.get("due_at"),
                     )
                     self.send_json({"data": data, "error": None})
                     return
                 if (
                     len(rest) == 3
                     and rest[0] == "assignments"
-                    and rest[2] == "recipients"
+                    and rest[2] in ("recipients", "due")
                 ):
                     session = self.require_teacher_session()
                     if not session:
@@ -2887,11 +2890,18 @@ class LocalHandler(SimpleHTTPRequestHandler):
                             status=404,
                         )
                         return
-                    data = jianya_add_recipients(
-                        conn,
-                        assignment_id,
-                        payload.get("studentIds") or payload.get("student_ids"),
-                    )
+                    if rest[2] == "due":
+                        data = jianya_update_assignment_due(
+                            conn,
+                            assignment_id,
+                            payload.get("dueAt") or payload.get("due_at"),
+                        )
+                    else:
+                        data = jianya_add_recipients(
+                            conn,
+                            assignment_id,
+                            payload.get("studentIds") or payload.get("student_ids"),
+                        )
                     self.send_json({"data": data, "error": None})
                     return
                 if rest == ["submissions"]:

@@ -16,6 +16,15 @@ import {
   type TeacherStudent,
 } from '../lib/assignments'
 import ExamPackName from '../components/ExamPackName'
+import {
+  AssignmentFilterBar,
+  AssignmentFilterEmpty,
+  AssignmentLoadMore,
+  useAssignmentFilter,
+} from '../components/AssignmentFilter'
+import { DEFAULT_ASSIGNMENT_FILTER, assignmentDateLabel } from '../lib/assignmentFilter'
+import DuePlanner from '../components/DuePlanner'
+import { assignmentDueLabel, defaultDueDate } from '../lib/dueDate'
 import StudentPicker, { selectedIds } from '../components/StudentPicker'
 import SubjectTabs from '../components/SubjectTabs'
 import {
@@ -139,6 +148,8 @@ export function TeacherAssignmentList() {
   const [publishing, setPublishing] = useState(false)
   const [students, setStudents] = useState<TeacherStudent[]>([])
   const [pickedStudents, setPickedStudents] = useState<Record<string, boolean>>({})
+  const pickedIds = selectedIds(pickedStudents)
+  const [dueAt, setDueAt] = useState(defaultDueDate)
 
   const refreshPacks = () => {
     setLoading(true)
@@ -197,6 +208,12 @@ export function TeacherAssignmentList() {
     [items, subject],
   )
 
+  const studentNames = useMemo(
+    () => Object.fromEntries(students.map((s) => [s.student_id, s.name || ''])),
+    [students],
+  )
+  const assigned = useAssignmentFilter(visibleAssignments, studentNames, subject)
+
   const lessonOptions = useMemo(() => {
     const set = new Set<number>()
     for (const p of packs) {
@@ -234,9 +251,13 @@ export function TeacherAssignmentList() {
       alert('请选择要布置的学生')
       return
     }
+    if (!dueAt) {
+      alert('请选择提交截止时间')
+      return
+    }
     setPublishing(true)
     try {
-      const created = await publishFromPacks(pickedPacks, titlePrefix.trim(), studentIds)
+      const created = await publishFromPacks(pickedPacks, titlePrefix.trim(), studentIds, dueAt)
       setSelected({})
       setItems(await listAssignments())
       if (created.length === 1) navigate(`/assignment/${created[0].id}?from=teacher`)
@@ -420,17 +441,22 @@ export function TeacherAssignmentList() {
           <section className="teacher-section">
             <div className="teacher-section-head">
               <h2>已布置</h2>
-              <span>{visibleAssignments.length} 份</span>
+              <span>{assigned.countLabel}</span>
             </div>
+            {visibleAssignments.length > 0 ? (
+              <AssignmentFilterBar filter={assigned.filter} onChange={assigned.setFilter} />
+            ) : null}
             {visibleAssignments.length === 0 ? (
               <p className="empty-hint">
                 {canBuildPacks(subject)
                   ? '这个科目还没有你布置的作业。勾选作业包并在右侧选择学生后即可发布。'
                   : '口语作业即将开放。'}
               </p>
+            ) : assigned.matched.length === 0 ? (
+              <AssignmentFilterEmpty onReset={() => assigned.setFilter(DEFAULT_ASSIGNMENT_FILTER)} />
             ) : (
               <ul className="asg-list">
-                {visibleAssignments.map((a) => (
+                {assigned.shown.map((a) => (
                   <li key={a.id}>
                     <Link to={`/assignment/${a.id}?from=teacher`} className="asg-list-card">
                       <div>
@@ -440,6 +466,10 @@ export function TeacherAssignmentList() {
                         <span>
                           {subjectLabel(a.subject)} · {a.parts.length} Part · 已布置{' '}
                           {a.assignedCount || 0} 人 / 已交 {a.submittedCount || 0} 人
+                          {assignmentDateLabel(a.createdAt)
+                            ? ` · 布置 ${assignmentDateLabel(a.createdAt)}`
+                            : ''}
+                          {assignmentDueLabel(a) ? ` · ${assignmentDueLabel(a)}` : ''}
                         </span>
                       </div>
                       <span className="asg-id">#{a.id}</span>
@@ -461,6 +491,7 @@ export function TeacherAssignmentList() {
                 ))}
               </ul>
             )}
+            <AssignmentLoadMore remaining={assigned.remaining} onMore={assigned.loadMore} />
           </section>
         </div>
 
@@ -501,6 +532,7 @@ export function TeacherAssignmentList() {
               onChange={setPickedStudents}
               emptyHint="还没有学生账号。请先在教师端添加学生。"
             />
+            <DuePlanner value={dueAt} onChange={setDueAt} />
             <label className="field pack-prefix">
               <span>标题前缀（可选）</span>
               <input
@@ -516,7 +548,7 @@ export function TeacherAssignmentList() {
               <button
                 type="button"
                 className="btn teacher-publish"
-                disabled={!pickedPacks.length || !selectedIds(pickedStudents).length || publishing}
+                disabled={!pickedPacks.length || !pickedIds.length || !dueAt || publishing}
                 onClick={publish}
               >
                 {publishing ? '布置中…' : '布置所选作业包'}
@@ -546,6 +578,8 @@ function PartPickerPage({ mode }: { mode: PickerMode }) {
   const [saving, setSaving] = useState(false)
   const [students, setStudents] = useState<TeacherStudent[]>([])
   const [pickedStudents, setPickedStudents] = useState<Record<string, boolean>>({})
+  const pickedIds = selectedIds(pickedStudents)
+  const [dueAt, setDueAt] = useState(defaultDueDate)
 
   useEffect(() => {
     let cancelled = false
@@ -642,11 +676,17 @@ function PartPickerPage({ mode }: { mode: PickerMode }) {
           setSaving(false)
           return
         }
+        if (!dueAt) {
+          alert('请选择提交截止时间')
+          setSaving(false)
+          return
+        }
         const asg = await createAssignment({
           title: title.trim() || defaultAssignTitle(subject, picked.length),
           subject,
           parts: picked,
           studentIds,
+          dueAt,
         })
         navigate(`/assignment/${asg.id}?from=teacher`)
       }
@@ -857,6 +897,7 @@ function PartPickerPage({ mode }: { mode: PickerMode }) {
                 />
               </div>
             )}
+            {!isPack && <DuePlanner value={dueAt} onChange={setDueAt} />}
             <div className="teacher-stats">
               <div>
                 <strong>{picked.length}</strong>
@@ -876,7 +917,7 @@ function PartPickerPage({ mode }: { mode: PickerMode }) {
                 !canBuildPacks(subject) ||
                 !picked.length ||
                 saving ||
-                (!isPack && !selectedIds(pickedStudents).length)
+                (!isPack && (!pickedIds.length || !dueAt))
               }
               onClick={save}
             >
