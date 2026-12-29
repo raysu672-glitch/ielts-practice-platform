@@ -22,6 +22,8 @@ class StudentChallengeTabTest(unittest.TestCase):
         self.assertIn(">闯关地图</div>", INDEX)
         self.assertIn('id="challengeMapIframe"', INDEX)
         self.assertIn('id="studentTabChallenge"', INDEX)
+        self.assertEqual(INDEX.count("<html"), 1)
+        self.assertEqual(INDEX.count('id="studentLoginScreen"'), 1)
 
     def test_challenge_tab_loads_embedded_real_map(self) -> None:
         self.assertIn("function loadChallengeMapFrame()", STUDENT_JS)
