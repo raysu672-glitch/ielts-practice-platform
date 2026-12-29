@@ -2082,6 +2082,39 @@ h1 .exam-ctp {
   justify-items: center;
 }
 
+.asg-filter {
+  gap: 0.65rem;
+}
+
+.asg-filter-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.asg-filter-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+}
+
+.asg-filter .book-chip {
+  padding: 0.22rem 0.7rem;
+  font-size: 0.86rem;
+}
+
+.asg-load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.9rem;
+}
+
 .asg-list {
   list-style: none;
   margin: 0;
@@ -3006,6 +3039,60 @@ html.embedded .exam-shell {
 .roster-row span {
   color: var(--ink-soft);
   font-size: 0.85rem;
+}
+
+.due-planner {
+  margin: 0.85rem 0;
+}
+
+.assignment-due {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-bottom: 1.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.assignment-due > span {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.assignment-due input {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+  background: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.roster-times-line {
+  margin: 0 0 0.85rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.roster-times em {
+  font-style: normal;
+}
+
+.due-note,
+.asg-list-card .due-note,
+.teacher-header .due-note {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.due-overdue,
+.asg-list-card .due-overdue,
+.teacher-header .due-overdue {
+  color: #dc2626;
+  font-weight: 600;
 }
 
 .teacher-comment-card {

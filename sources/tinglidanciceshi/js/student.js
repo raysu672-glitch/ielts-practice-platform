@@ -230,8 +230,12 @@ function renderJianyaHomeworkBanner(pending) {
         if (code) {
             html += ' <span style="color:#b0b7c3;font-weight:500;">' + escapeHtml(code) + '</span>';
         }
+        var dueMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(a.dueAt || ''));
+        var dueText = dueMatch
+            ? ' · 截止 ' + new Date(Number(dueMatch[1]), Number(dueMatch[2]) - 1, Number(dueMatch[3])).toLocaleDateString('zh-CN')
+            : '';
         html += '<div style="color:#9a3412;font-size:0.9rem;margin-top:2px;">' +
-            subj + ' · 已交 ' + done + '/' + total + ' ' + unit + '</div></div>';
+            subj + ' · 已交 ' + done + '/' + total + ' ' + unit + dueText + '</div></div>';
         html += '<button class="btn btn-primary" type="button" onclick="openJianyaHomework(\'' +
             aid + '\')">去完成</button></div>';
     });

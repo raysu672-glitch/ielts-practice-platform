@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ExamPackName from '../components/ExamPackName'
+import {
+  AssignmentFilterBar,
+  AssignmentFilterEmpty,
+  AssignmentLoadMore,
+  useAssignmentFilter,
+} from '../components/AssignmentFilter'
+import { DEFAULT_ASSIGNMENT_FILTER, assignmentDateLabel } from '../lib/assignmentFilter'
+import { assignmentDueLabel } from '../lib/dueDate'
 import SubjectTabs from '../components/SubjectTabs'
 import {
   getRoster,
@@ -14,6 +22,7 @@ import { loadTeacherPackSubject, peekLocalPackSubject, saveTeacherPackSubject } 
 type StatusRow = Assignment & {
   missing: RosterStudent[]
   partial: RosterStudent[]
+  roster?: RosterStudent[]
 }
 
 function studentLabel(row: RosterStudent) {
@@ -53,6 +62,7 @@ export default function TeacherHome() {
                 submittedCount: roster.submittedCount,
                 missing: roster.students.filter((s) => s.status === 'missing'),
                 partial: roster.students.filter((s) => s.status === 'partial'),
+                roster: roster.students,
               }
             } catch {
               return { ...item, missing: [], partial: [] }
@@ -76,6 +86,15 @@ export default function TeacherHome() {
     () => rows.filter((row) => row.subject === subject),
     [rows, subject],
   )
+
+  const studentNames = useMemo(() => {
+    const names: Record<string, string> = {}
+    for (const row of rows) {
+      for (const s of row.roster || []) names[s.studentId] = s.name || ''
+    }
+    return names
+  }, [rows])
+  const list = useAssignmentFilter(visible, studentNames, subject)
 
   const changeSubject = (next: PackSubject) => {
     setSubject(next)
@@ -137,8 +156,11 @@ export default function TeacherHome() {
       <section className="teacher-section teacher-home-status">
         <div className="teacher-section-head">
           <h2>提交情况 · {subjectLabel(subject)}</h2>
-          <span>{loading ? '加载中' : `${visible.length} 份`}</span>
+          <span>{loading ? '加载中' : list.countLabel}</span>
         </div>
+        {!loading && visible.length > 0 ? (
+          <AssignmentFilterBar filter={list.filter} onChange={list.setFilter} />
+        ) : null}
         {loading ? (
           <p className="empty-hint">加载提交情况…</p>
         ) : visible.length === 0 ? (
@@ -147,9 +169,11 @@ export default function TeacherHome() {
               ? '这个科目还没有你布置的作业。布置后，这里会显示每个学生的提交进度。'
               : '口语作业即将开放。'}
           </p>
+        ) : list.matched.length === 0 ? (
+          <AssignmentFilterEmpty onReset={() => list.setFilter(DEFAULT_ASSIGNMENT_FILTER)} />
         ) : (
           <ul className="asg-list">
-            {visible.map((a) => {
+            {list.shown.map((a) => {
               const assigned = a.assignedCount || 0
               const submitted = a.submittedCount || 0
               const done = assigned > 0 && submitted >= assigned
@@ -163,6 +187,10 @@ export default function TeacherHome() {
                       <span>
                         {subjectLabel(a.subject)} · {a.parts.length} Part · 已布置 {assigned} 人
                         / 已交 {submitted} 人
+                        {assignmentDateLabel(a.createdAt)
+                          ? ` · 布置 ${assignmentDateLabel(a.createdAt)}`
+                          : ''}
+                        {assignmentDueLabel(a) ? ` · ${assignmentDueLabel(a)}` : ''}
                       </span>
                       {done ? (
                         <span className="status-line ok">已交齐</span>
@@ -187,6 +215,7 @@ export default function TeacherHome() {
             })}
           </ul>
         )}
+        {!loading ? <AssignmentLoadMore remaining={list.remaining} onMore={list.loadMore} /> : null}
       </section>
     </div>
   )
