@@ -438,6 +438,34 @@
             display: block;
         }
 
+        .reference-panel {
+            margin-top: 12px;
+            padding: 14px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            display: none;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .reference-panel.show {
+            display: block;
+        }
+
+        .reference-text {
+            color: var(--text-primary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .reference-note {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
         .keywords-title {
             font-size: 0.85rem;
             color: var(--text-muted);
@@ -4848,7 +4876,7 @@
                                onpaste="return false"
                                ondrop="return false"
                                autocomplete="off"
-                               spellcheck="false"></div><div class="action-buttons"><button class="btn btn-primary" onclick="checkAnswer(${stepNum})">提交</button><button class="btn btn-secondary" onclick="toggleKeywords(${stepNum})"> 关键词提示</button></div><div class="feedback" id="feedback-${stepNum}"></div><div class="keywords-panel" id="keywords-${stepNum}"><div class="keywords-title">关键词提示</div>
+                               spellcheck="false"></div><div class="action-buttons"><button class="btn btn-primary" onclick="checkAnswer(${stepNum})">提交</button><button class="btn btn-secondary" onclick="toggleKeywords(${stepNum})"> 关键词提示</button><button class="btn btn-secondary" id="reference-btn-${stepNum}" onclick="toggleReference(${stepNum})" disabled title="用上全部关键词提交一次且未答对后，才能查看参考答案">参考答案</button></div><div class="feedback" id="feedback-${stepNum}"></div><div class="reference-panel answer-nosel" id="reference-${stepNum}" oncopy="return false" oncut="return false" onselectstart="return false" ondragstart="return false" oncontextmenu="return false"><div class="keywords-title">本步参考答案</div><div class="reference-text" id="reference-text-${stepNum}"></div><div class="reference-note">参考答案不可复制，开始输入时会自动隐藏</div></div><div class="keywords-panel" id="keywords-${stepNum}"><div class="keywords-title">关键词提示</div>
                         ${step.keywords.map(k => `<span class="keyword-tag">${k}</span>`).join('')}
                     </div><div class="next-step-btn" id="next-btn-${stepNum}"><button class="btn btn-primary" onclick="nextStep()">下一步</button></div></div>
             `;
@@ -4873,15 +4901,38 @@
             return false;
         }
 
-        /** 点击/聚焦输入框：清空输入并隐藏答案；再次提交且仍错才会再出现 */
-        function onRetryInputFocus(stepNum) {
-            const feedback = document.getElementById('feedback-' + stepNum);
+        function hideReference(stepNum) {
+            const panel = document.getElementById('reference-' + stepNum);
+            const text = document.getElementById('reference-text-' + stepNum);
+            const btn = document.getElementById('reference-btn-' + stepNum);
+            if (panel) panel.classList.remove('show');
+            if (text) text.textContent = '';
+            if (btn) btn.textContent = '参考答案';
+        }
+
+        function toggleReference(stepNum) {
+            const panel = document.getElementById('reference-' + stepNum);
+            const text = document.getElementById('reference-text-' + stepNum);
+            const btn = document.getElementById('reference-btn-' + stepNum);
             const input = document.getElementById('step-input-' + stepNum);
-            if (!feedback || feedback.dataset.answerRevealed !== '1') return;
-            if (input) input.value = '';
-            feedback.innerHTML = '答案已隐藏。再次提交后才会显示。';
-            feedback.className = 'feedback error show';
-            delete feedback.dataset.answerRevealed;
+            if (!panel || !text || !btn || !input) return;
+            if (btn.dataset.unlocked !== '1' || input.disabled) return;
+            if (panel.classList.contains('show')) {
+                hideReference(stepNum);
+                return;
+            }
+            try { input.blur(); } catch (e) {}
+            text.textContent = currentSentence.steps[stepNum - 1].correctAnswer;
+            panel.classList.add('show');
+            btn.textContent = '隐藏参考答案';
+        }
+
+        function lockReference(stepNum) {
+            hideReference(stepNum);
+            const btn = document.getElementById('reference-btn-' + stepNum);
+            if (!btn) return;
+            delete btn.dataset.unlocked;
+            btn.disabled = true;
         }
 
         function bindStepAntiCheat(stepNum) {
@@ -4890,25 +4941,79 @@
             input.dataset.antiCheatBound = '1';
             input.addEventListener('paste', _blockPaste);
             input.addEventListener('drop', _blockPaste);
-            input.addEventListener('focus', function() { onRetryInputFocus(stepNum); });
-            input.addEventListener('pointerdown', function() { onRetryInputFocus(stepNum); });
+            ['focus', 'pointerdown', 'input', 'keydown'].forEach(function(type) {
+                input.addEventListener(type, function() { hideReference(stepNum); });
+            });
         }
 
-        /** 展示学生原文 + 不可复制的正确答案；输入框暂不清空，点输入时再清 */
-        function revealAnswerKeepInput(stepNum, userAnswer, correctAnswer) {
+        // ===== 关键词覆盖检查 =====
+        function keywordTokens(s) {
+            return String(s || '').toLowerCase()
+                .replace(/[’‘]/g, "'")
+                .replace(/'s\b/g, '')
+                .replace(/s'(?=\s|$)/g, 's')
+                .replace(/[^a-z0-9']+/g, ' ')
+                .trim().split(/\s+/).filter(Boolean);
+        }
+
+        const BE_FORMS = ['be', 'am', 'is', 'are', 'was', 'were', 'been', 'being'];
+
+        function keywordStem(w) {
+            if (w.length < 4) return w;
+            let s = w;
+            if (/ies$|ied$/.test(s)) s = s.slice(0, -3) + 'y';
+            else if (/ing$/.test(s) && s.length > 5) s = s.slice(0, -3);
+            else if (/ed$/.test(s) && s.length > 4) s = s.slice(0, -2);
+            else if (/(ch|sh|ss|x|z)es$/.test(s)) s = s.slice(0, -2);
+            else if (/s$/.test(s) && !/ss$/.test(s)) s = s.slice(0, -1);
+            if (/([b-df-hj-np-tv-z])\1$/.test(s) && !/(ll|ss|ff)$/.test(s)) s = s.slice(0, -1);
+            return s.replace(/e$/, '');
+        }
+
+        function keywordWordMatches(word, token) {
+            if (word === token) return true;
+            if (BE_FORMS.indexOf(word) >= 0) return BE_FORMS.indexOf(token) >= 0;
+            if (word.length < 4 || token.length < 4) return false;
+            return keywordStem(word) === keywordStem(token);
+        }
+
+        function missingKeywords(step, userAnswer) {
+            const userTokens = keywordTokens(userAnswer);
+            const refTokens = keywordTokens(step.correctAnswer);
+            const has = function(tokens, w) {
+                return tokens.some(function(t) { return keywordWordMatches(w, t); });
+            };
+            return (step.keywords || []).filter(function(k) {
+                const english = String(k).split(/[(（]/)[0];
+                const words = keywordTokens(english);
+                let required = words.filter(function(w) { return ['a', 'an', 'the'].indexOf(w) < 0; });
+                if (!required.length) required = words;
+                // 参考答案本身没有用到的词不强制要求
+                const reachable = required.filter(function(w) { return has(refTokens, w); });
+                if (reachable.length) required = reachable;
+                return !required.every(function(w) { return has(userTokens, w); });
+            });
+        }
+
+        function handleWrongAnswer(stepNum, userAnswer) {
             const input = document.getElementById('step-input-' + stepNum);
             const feedback = document.getElementById('feedback-' + stepNum);
-            if (!feedback || !input) return;
-            bindStepAntiCheat(stepNum);
-            feedback.innerHTML =
-                '不正确<br>你的：<span class="answer-nosel">' + _escapeHtml(userAnswer) + '</span>' +
-                '<br>正确答案：<span class="answer-nosel">' + _escapeHtml(correctAnswer) + '</span>' +
-                '<br><span style="opacity:.85;font-size:.9em">点击输入框重试时将清空并隐藏答案</span>';
+            const btn = document.getElementById('reference-btn-' + stepNum);
+            const step = currentSentence.steps[stepNum - 1];
+            const missing = missingKeywords(step, userAnswer);
+            if (btn && !missing.length) {
+                btn.dataset.unlocked = '1';
+                btn.disabled = false;
+                btn.title = '查看本步参考答案';
+            }
+            if (btn && btn.dataset.unlocked === '1') {
+                feedback.textContent = '不正确。可以点击「参考答案」查看本步参考答案。';
+            } else {
+                feedback.innerHTML = '不正确。用上本步全部关键词后提交仍不对，才能查看参考答案。' +
+                    '<br>还没用上：' + _escapeHtml(missing.join('、'));
+            }
             feedback.className = 'feedback error show';
-            feedback.dataset.answerRevealed = '1';
-            // 保留输入内容便于对照；主动失焦，需再点输入框才清空并藏答案
             input.className = 'wrong';
-            try { input.blur(); } catch (e) {}
             setTimeout(function() { if (input && !input.disabled) input.className = ''; }, 1000);
         }
 
@@ -4920,7 +5025,11 @@
             var el = node && (node.nodeType === 3 ? node.parentElement : node);
             if (el && el.closest && el.closest('.answer-nosel')) {
                 e.preventDefault();
+                return;
             }
+            var range = sel.rangeCount ? sel.getRangeAt(0) : null;
+            var open = document.querySelector('.reference-panel.show');
+            if (range && open && range.intersectsNode(open)) e.preventDefault();
         });
         document.addEventListener('contextmenu', function(e) {
             if (e.target && e.target.closest && e.target.closest('.answer-nosel')) {
@@ -4934,12 +5043,12 @@
             const feedback = document.getElementById(`feedback-${stepNum}`);
             const nextBtn = document.getElementById(`next-btn-${stepNum}`);
             bindStepAntiCheat(stepNum);
+            hideReference(stepNum);
             const userAnswer = input.value.trim();
             
             if (!userAnswer) {
                 feedback.textContent = '请输入翻译内容';
                 feedback.className = 'feedback error show';
-                delete feedback.dataset.answerRevealed;
                 return;
             }
             
@@ -4955,7 +5064,7 @@
             
             if (userStrict === correctStrict) {
                 // 完全正确
-                delete feedback.dataset.answerRevealed;
+                lockReference(stepNum);
                 input.className = 'correct';
                 input.disabled = true;
                 feedback.textContent = ' 正确！';
@@ -4968,7 +5077,7 @@
                 });
             } else if (normalizeFuzzy(userAnswer) === normalizeFuzzy(correctAnswer)) {
                 // 基本正确（标点/空格差异）——已过关，参考句禁复制
-                delete feedback.dataset.answerRevealed;
+                lockReference(stepNum);
                 input.className = 'almost';
                 input.disabled = true;
                 feedback.innerHTML = '翻译基本正确，注意标点符号<br>你的: <strong class="answer-nosel">' +
@@ -4983,8 +5092,8 @@
                     almost: true
                 });
             } else {
-                // 不正确：对照显示你的/正确答案（禁复制）；点输入框才清空并藏答案
-                revealAnswerKeepInput(stepNum, userAnswer, correctAnswer);
+                // 不正确：用上全部关键词后才解锁本步参考答案
+                handleWrongAnswer(stepNum, userAnswer);
                 _activityLog('translate.step_submit', '翻译步骤错误', {
                     sentence_id: currentSentence && currentSentence.id,
                     step: stepNum,

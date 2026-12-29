@@ -59,6 +59,15 @@ assert.equal(v.subjects[0].stages.length, 2);
 assert.equal(v.subjects[1].stages[0].noStageTest, true);
 assert.equal(v.unitById.d1.hasUnitTest, true);
 assert.equal(v.unitById.d2.hasUnitTest, false);
+assert.equal(v.unitById.d1.lastScore, null);
+
+const failedOnly = Model.build(rawFacts([
+    attempt(1, 'U1 单元测试', false, T0, 70)
+]), T0);
+assert.equal(failedOnly.unitById.d1.route, 'open');
+assert.equal(failedOnly.unitById.d1.lastScore, 70);
+assert.equal(failedOnly.unitById.d1.lastThreshold, 80);
+assert.equal(failedOnly.route.passed, 0);
 
 // 一单元一测：过关线挂在单元上；多单元阶段测达标仍是 pending，不算单格过关
 const withThr = rawFacts([]);
@@ -211,6 +220,8 @@ const stageDone = d0.subjects.reduce((n, s) => n + s.stages.filter((st) => st.co
 assert.equal(d0.badges.total, stageCount);
 assert.equal(d0.badges.earned, stageDone);
 assert.ok(d0.badges.earned >= 2);
+assert.equal(d0.route.passed, 37);
+assert.ok(d0.subjects.every((s) => s.passed > 0));
 assert.equal(d0.units[0].unitNo, 1);
 
 // 错题本只认当前账号：小关计数分开，训练项计数是各小关加总
@@ -248,5 +259,39 @@ a7 = Model.build(rawFacts([
 ]), T0).activity;
 assert.equal(a7.newPasses, 1);
 assert.equal(a7.retestPasses, 1);
+
+// 全部关卡：计划外的单元也要出现；下一关仍优先指向计划里未过的单元
+const catalogRaw = rawFacts([]);
+catalogRaw.catalog_units = [
+    { unit_id: 'd0', module_type: 'dictation', unit_no: 0, title: '第0组', content_ref: { groupIndex: 9 } },
+    { unit_id: 'd1', module_type: 'dictation', unit_no: 1, title: '第1组', content_ref: { groupIndex: 0 } },
+    { unit_id: 'd2', module_type: 'dictation', unit_no: 2, title: '第2组', content_ref: { groupIndex: 1 } },
+    { unit_id: 'd3', module_type: 'dictation', unit_no: 3, title: '第3组', content_ref: { groupIndex: 2 } },
+    { unit_id: 'd4', module_type: 'dictation', unit_no: 4, title: '第4组', content_ref: { groupIndex: 3 } },
+    { unit_id: 's1', module_type: 'sentence', unit_no: 1, title: '句1-5', content_ref: { sentenceNums: [1, 2, 3, 4, 5] } },
+    { unit_id: 's2', module_type: 'sentence', unit_no: 2, title: '句6-10', content_ref: { sentenceNums: [6, 7, 8, 9, 10] } }
+];
+const catalogView = Model.build(catalogRaw, T0);
+assert.equal(catalogView.route.total, 7);
+assert.equal(catalogView.unitById.d4.inPlan, false);
+assert.equal(catalogView.unitById.d1.inPlan, true);
+assert.equal(catalogView.unitById.d4.hasUnitTest, true);
+assert.equal(catalogView.nextMilestone.nextUnitId, 'd1');
+assert.deepEqual(catalogView.planUnitIds.slice().sort(), ['d1', 'd2', 'd3', 's1']);
+assert.equal(catalogView.planSignature, 'd1|d2|d3|s1');
+
+// 带单元编号的记录：计划外单元也能过关，计划内单测不重复计数
+const unitRaw = Object.assign({}, catalogRaw, {
+    test_attempts: [
+        Object.assign(attempt(1, '第4组 背诵测试', true, T0 - DAY), { unit_id: 'd4' }),
+        Object.assign(attempt(2, 'U1 单元测试', true, T0 - DAY), { unit_id: 'd1' }),
+        Object.assign(attempt(3, '第0组 背诵测试', false, T0 - DAY), { unit_id: 'd0' })
+    ]
+});
+const unitView = Model.build(unitRaw, T0);
+assert.equal(unitView.unitById.d4.route, 'passed');
+assert.equal(unitView.unitById.d1.route, 'passed');
+assert.equal(unitView.unitById.d1.evidence.attempts.length, 1);
+assert.notEqual(unitView.unitById.d0.route, 'passed');
 
 console.log('test_v2_progress_model.js ok');

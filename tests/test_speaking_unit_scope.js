@@ -37,13 +37,14 @@ assert.match(studentJs, /function speakingUnitTestUrl\(/);
 assert.match(studentJs, /function speakingContentRefForUnits\(/);
 assert.match(studentJs, /out\.keys = ref\.questionKeys\.join/);
 assert.match(studentJs, /rawModuleType/);
-assert.match(studentJs, /part=p1&mode=test/);
+assert.match(studentJs, /part=p1&p1test=1/);
 assert.match(progressJs, /speakingScoped/);
-assert.match(progressJs, /q\.set\('mode', 'test'\)/);
+assert.match(demoJs, /part=p1&p1test=1/);
+assert.match(kouyuHtml, /p1-test\.js\?v=20261228p1test/);
 assert.match(demoJs, /function speakingP1Scope\(/);
 assert.match(demoJs, /keys=' \+ p1\.questionKeys/);
 assert.match(kouyuHtml, /app\.js\?v=20261224p1scope/);
-assert.match(kouyuHtml, /p2-app\.js\?v=20261224p1scope/);
+assert.match(kouyuHtml, /p2-app\.js\?v=20261228complex/);
 
 const p1ctx = {};
 vm.createContext(p1ctx);
@@ -72,14 +73,22 @@ assert.match(p1Items[0].study_url, /keys=shishi:1,shishi:2/);
 assert.deepEqual(Array.from(p1Items[17].content_ref.questionKeys), keys.slice(170));
 assert.equal(p1Items[17].content_ref.scope_total, 4);
 
-const mat = raw.plan_items.find((it) => it.item_type === 'study' && it.module_type === 'speaking_p2_material');
-assert.equal(mat.content_ref.materialId, 'yumeng');
-assert.match(mat.study_url, /material=yumeng/);
+const anchorCtx = {};
+vm.createContext(anchorCtx);
+vm.runInContext(
+  fs.readFileSync(path.join(root, 'sources/kouyulianxi/p2-anchors-data.js'), 'utf8') + '\nthis.bank = P2_ANCHOR_BANK;',
+  anchorCtx
+);
+const packs = Array.from(anchorCtx.bank.packs);
+const mats = raw.plan_items.filter((it) => it.item_type === 'study' && it.module_type === 'speaking_p2_material');
+assert.deepEqual(mats.map((it) => it.content_ref.materialId), packs.map((p) => p.id));
+assert.deepEqual(mats.map((it) => it.unit_title), packs.map((p) => p.name));
+mats.forEach((it) => assert.ok(it.study_url.endsWith('material=' + it.content_ref.materialId)));
 
 const applyLast = raw.plan_items.filter((it) => it.item_type === 'study' && it.module_type === 'speaking_p2_apply').pop();
-assert.deepEqual(Array.from(applyLast.content_ref.questionIndexes), [55]);
-assert.equal(applyLast.content_ref.from, 55);
-assert.equal(applyLast.content_ref.to, 55);
+assert.deepEqual(Array.from(applyLast.content_ref.questionIndexes), [60, 61, 62]);
+assert.equal(applyLast.content_ref.from, 60);
+assert.equal(applyLast.content_ref.to, 62);
 
 function extractFn(src, name) {
   const start = src.indexOf('function ' + name + '(');
@@ -131,14 +140,14 @@ assert.deepEqual(Array.from(helperCtx.api.speakingP1KeysForUnit(1)), keys.slice(
 assert.deepEqual(Array.from(helperCtx.api.inferContentRefFromUnitId('speaking_p1_u01', 'speaking_p1').questionKeys), keys.slice(0, 10));
 assert.equal(helperCtx.api.inferContentRefFromUnitId('speaking_complex_pattern_p1', 'speaking_complex').kind, 'pattern');
 assert.equal(helperCtx.api.inferContentRefFromUnitId('speaking_complex_pattern_p1', 'speaking_complex').id, 'p1');
-assert.equal(helperCtx.api.inferContentRefFromUnitId('speaking_p2_mat_yumeng', 'speaking_p2_material').materialId, 'yumeng');
+assert.equal(helperCtx.api.inferContentRefFromUnitId('speaking_p2_mat_spirit-1', 'speaking_p2_material').materialId, 'spirit-1');
 const p1Params = helperCtx.api.contentRefToQueryParams({ questionKeys: keys.slice(0, 10), scope_total: 10 });
 assert.equal(p1Params.keys, keys.slice(0, 10).join(','));
-const matParams = helperCtx.api.contentRefToQueryParams({ materialId: 'yumeng', scope_total: 1 });
-assert.equal(matParams.material, 'yumeng');
+const matParams = helperCtx.api.contentRefToQueryParams({ materialId: 'spirit-1', scope_total: 1 });
+assert.equal(matParams.material, 'spirit-1');
 assert.match(
   helperCtx.api.speakingUnitTestUrl('speaking_p1', { questionKeys: keys.slice(0, 10) }, 'speaking_p1_u01'),
-  /part=p1&mode=test/
+  /part=p1&p1test=1/
 );
 const stageRef = helperCtx.api.speakingContentRefForUnits(
   'speaking_p1',
@@ -151,8 +160,12 @@ const unitRef = helperCtx.api.speakingContentRefForUnits('speaking_p1', ['speaki
 assert.deepEqual(Array.from(unitRef.questionKeys), keys.slice(10, 20));
 assert.match(
   helperCtx.api.speakingUnitTestUrl('speaking_complex', { kind: 'pattern', id: 'p1' }, 'speaking_complex_pattern_p1'),
-  /kind=pattern&id=p1/
+  /complex-sentences\.html\?complextest=1&.*kind=pattern&id=p1/
 );
+const complexItems = raw.plan_items.filter((it) => it.item_type === 'study' && it.module_type === 'speaking_complex');
+const complexNames = Array.from(complexHtml.matchAll(/id:"[pa]\d+", name:"([^"]+)"/g), (m) => '复合句 · ' + m[1]);
+assert.equal(complexNames.length, 17);
+assert.deepEqual(complexItems.map((it) => it.unit_title), complexNames);
 
 const scopeCtx = { window: { location: { search: '' } }, URLSearchParams };
 vm.createContext(scopeCtx);

@@ -469,7 +469,7 @@ class P2Practice {
         if (!frame) return;
         const params = new URLSearchParams(window.location.search || '');
         const qs = new URLSearchParams();
-        qs.set('v', '20261224speak');
+        qs.set('v', '20261228complex');
         ['kind', 'id', 'plan_item_id', 'unit_id', 'content_version', 'scope_total'].forEach((k) => {
             const val = params.get(k);
             if (val != null && val !== '') qs.set(k, val);
@@ -1534,7 +1534,10 @@ class P2Practice {
             const mid = this.selectedApplyMaterialId(q) || q.materialId;
             const mat = this.getMaterial(mid);
             const opts = this.applyMaterialIds(q);
-            const sideNote = opts.length > 1
+            const spirit = q.spiritNum ? this.getMaterial(`spirit-${q.spiritNum}`) : null;
+            const sideNote = spirit
+                ? this.escapeHtml(spirit.name)
+                : opts.length > 1
                 ? `${this.escapeHtml(mat ? mat.name : mid || '')}（可换）`
                 : this.escapeHtml(mat ? mat.name : q.materialId || '');
             const div = document.createElement('div');
@@ -1678,9 +1681,11 @@ class P2Practice {
         }
 
         const spiritPack = q.spiritNum ? this.getMaterial(`spirit-${q.spiritNum}`) : null;
-        const spiritEnSteps = (spiritPack && Array.isArray(spiritPack.enSteps) && spiritPack.enSteps.length)
-            ? spiritPack.enSteps
-            : [];
+        const spiritEnSteps = (Array.isArray(q.spiritEnSteps) && q.spiritEnSteps.length)
+            ? q.spiritEnSteps
+            : ((spiritPack && Array.isArray(spiritPack.enSteps) && spiritPack.enSteps.length)
+                ? spiritPack.enSteps
+                : []);
         const spiritMem = spiritZhSteps.length
             ? `<ol class="p2-spirit-mem">${spiritZhSteps.map((z, i) => {
                 const enLine = spiritEnSteps[i] || '';
@@ -1814,7 +1819,10 @@ class P2Practice {
                 || q.materialId
                 || '';
             this.setMode('memorize');
-            if (mid) this.selectMaterial(mid);
+            if (mid) {
+                this.variantId = q.spiritVariant || null;
+                this.selectMaterial(mid);
+            }
         });
 
         const prev = document.getElementById('p2PrevQBtn');

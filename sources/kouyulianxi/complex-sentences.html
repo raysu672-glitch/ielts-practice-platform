@@ -164,6 +164,16 @@ h1{font-size:34px}
 .compare-pass{color:var(--green);font-weight:800;font-size:16px;margin-top:10px}
 .compare-fail{color:#ff6b6b;font-weight:800;font-size:16px;margin-top:10px}
 
+.cx-panel{max-width:760px;margin:12px auto}
+.step-pill.bad{border-color:rgba(255,107,107,.5);color:#ff6b6b;background:rgba(255,107,107,.1)}
+.cx-feedback{font-size:20px;margin:18px 0 8px}
+.cx-result{font-size:24px;font-weight:800;margin:8px 0 4px}
+.cx-list{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.cx-item{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7}
+.cx-item.fail{border-left-color:#ff6b6b}
+.cx-cn{font-weight:700;font-size:15px;margin-bottom:4px}
+.cx-note{color:#ff8a8a;margin-top:4px}
+.cx-item .listen{padding:6px 12px;font-size:13px}
 @media (max-width:640px){
 h1{font-size:24px}
 .card,.panel{padding:16px}
@@ -189,12 +199,12 @@ slots:[
 ],
 items:[
   {part:"P1",q:"What do you usually do on weekends?",cn:"对我来说，周末和死党去商场闲逛很开心愉悦。",ans:["cheerful and enjoyable","me","hang out with my besties in the shopping mall at weekends"]},
-  {part:"P1",q:"Do you like drinking coffee / going to cafes?",cn:"对我来说，周末和好姐妹去星巴克喝咖啡很开心愉悦。",ans:["cheerful and enjoyable","me","go to Starbucks to have a cup of coffee with my besties at weekends"]},
+  {part:"P1",q:"Do you like drinking coffee / going to cafes?",cn:"对我来说，周末和好姐妹去星巴克喝杯咖啡很开心愉悦。",ans:["cheerful and enjoyable","me","go to Starbucks to have a cup of coffee with my besties at weekends"]},
   {part:"P1",q:"Do you like doing sports / going to the gym?",cn:"对我来说，和朋友去健身房锻炼很放松。",ans:["relaxing","me","take exercise in the gym with my friends"]},
   {part:"P1",q:"Do you have any plans for the next five years?",cn:"对我来说，每天努力学习很有必要。",ans:["necessary","me","strive in my studies every day"]},
   {part:"P3",q:"What are the differences between old and young peoples shopping habits?",cn:"对老人来说，使用数字支付很难。",ans:["difficult","old people","use digital payments"]},
   {part:"P3",q:"Do you think schools should teach children to do household chores?",cn:"对孩子来说，做一些家务很实用。",ans:["practical","children","do some household chores"]},
-  {part:"P3",q:"Why do people like to walk in parks?",cn:"对许多人来说，逃离城市喧嚣很放松。",ans:["relaxing","everyone","escape from the city's hustle and bustle"]},
+  {part:"P3",q:"Why do people like to walk in parks?",cn:"对每个人来说，逃离城市的喧嚣都很放松。",ans:["relaxing","everyone","escape from the city's hustle and bustle"]},
   {part:"P3",q:"How does the internet benefit people?",cn:"对年轻人来说，足不出户网购很实用。",ans:["practical","young people","shop online without going out"]},
   {part:"P1",q:"Why do many people like listening to music while doing sports?",cn:"对我来说，慢跑时听音乐很有益。",ans:["beneficial","me","listen to music while jogging"]},
   {part:"P3",q:"Why do people like to walk in parks?",cn:"对我来说，和家人一起在公园散步很有意义。",ans:["meaningful","me","walk in the park with my family"]}
@@ -213,11 +223,11 @@ items:[
   {part:"P3",q:"What are the differences between old and young peoples shopping habits?",cn:"我觉得使用数字支付很难。",ans:["difficult","use digital payments"]},
   {part:"P1",q:"Do you have any plans for the next five years?",cn:"我觉得努力学习很有必要。",ans:["necessary","strive in my studies"]},
   {part:"P1",q:"What can children do to help their parents?",cn:"我觉得独立完成作业很实用。",ans:["practical","complete homework independently"]},
-  {part:"P1",q:"What are your favourite activities?",cn:"我觉得下班后放松一下很重要。",ans:["important","chill out and loosen up after work"]},
+  {part:"P1",q:"What are your favourite activities?",cn:"我觉得下班后放松一下、松弛下来很重要。",ans:["important","chill out and loosen up after work"]},
   {part:"P1",q:"What are your favourite activities?",cn:"我觉得空闲时追剧很放松。",ans:["relaxing","binge-watch TV shows in my free time"]},
   {part:"P3",q:"How does the internet benefit people?",cn:"我觉得网购很实用。",ans:["practical","shop online"]},
   {part:"P3",q:"Why are employees reluctant to ask their managers for help?",cn:"我觉得向经理求助挺困难的。",ans:["difficult","ask managers for help"]},
-  {part:"P3",q:"Are there any occasions when people need to pretend to smile?",cn:"我觉得在公共场合假笑有点遗憾。",ans:["a pity","pretend to smile in public"]}
+  {part:"P3",q:"Are there any occasions when people need to pretend to smile?",cn:"我觉得在公共场合假装微笑是件遗憾的事。",ans:["a pity","pretend to smile in public"]}
 ]
 },
 {
@@ -228,13 +238,13 @@ slots:[
   ["fascinating","fascinating and spectacular","responsible and reliable","full of beans","relaxing","practical","convenient","a great stress buster","enjoyable","meaningful"]
 ],
 items:[
-  {part:"P1",q:"Do you like watching movies?",cn:"我觉得这项活动非常迷人。",ans:["this activity","fascinating"]},
+  {part:"P1",q:"Do you like watching movies?",cn:"我觉得这项活动很迷人。",ans:["this activity","fascinating"]},
   {part:"P2",q:"Describe a place you enjoy visiting",cn:"我觉得这个地方迷人又壮观。",ans:["this place","fascinating and spectacular"]},
   {part:"P2",q:"Describe a film you watched recently",cn:"我觉得这部电影迷人又壮观。",ans:["this movie","fascinating and spectacular"]},
-  {part:"P2",q:"Describe a person you admire",cn:"我觉得他很靠谱、负责任。",ans:["him","responsible and reliable"]},
+  {part:"P2",q:"Describe a person you admire",cn:"我觉得他既负责任又靠谱。",ans:["him","responsible and reliable"]},
   {part:"P2",q:"Describe a person who is full of energy",cn:"我觉得她精力充沛。",ans:["her","full of beans"]},
   {part:"P1",q:"Do you like watching movies?",cn:"我觉得看电影很放松。",ans:["watching movies","relaxing"]},
-  {part:"P1",q:"Do you like doing sports?",cn:"我觉得慢跑是很好的解压方式。",ans:["going jogging","a great stress buster"]},
+  {part:"P1",q:"Do you like doing sports?",cn:"我觉得去慢跑是很好的解压方式。",ans:["going jogging","a great stress buster"]},
   {part:"P3",q:"How does the internet benefit people?",cn:"我觉得网购很实用。",ans:["shopping online","practical"]},
   {part:"P1",q:"Do you want to live in a tall building?",cn:"我觉得住高楼很便利。",ans:["living in a tall building","convenient"]},
   {part:"P1",q:"What did you often do with your friends in your childhood?",cn:"我觉得打游戏很开心。",ans:["playing video games","enjoyable"]}
@@ -248,16 +258,16 @@ slots:[
   ["I think running can be seen as a good way for me to chill out","I am under great pressure from study on weekdays","it is more time-saving and labor-saving","sports can be a bit boring without music","it is more convenient with shopping malls nearby","it offers me a decent chance to chill out","it is practical for my future","it helps me escape from the city's hustle and bustle","it is faster and more reliable","it helps me relax my mind after a long day","modern people maintain a sedentary lifestyle"]
 ],
 items:[
-  {part:"P1",q:"Do you like running / doing sports?",cn:"我热衷跑步，因为我认为跑步是放松的好方式。",ans:["I am keen on running","I think running can be seen as a good way for me to chill out"]},
-  {part:"P1",q:"What do you usually do on weekends?",cn:"我周末常出去玩，因为工作日学习压力大。",ans:["I usually hang out at weekends","I am under great pressure from study on weekdays"]},
+  {part:"P1",q:"Do you like running / doing sports?",cn:"我热衷跑步，因为我认为跑步可以被看作让我放松的好方式。",ans:["I am keen on running","I think running can be seen as a good way for me to chill out"]},
+  {part:"P1",q:"What do you usually do on weekends?",cn:"我周末通常出去玩，因为工作日我承受着很大的学习压力。",ans:["I usually hang out at weekends","I am under great pressure from study on weekdays"]},
   {part:"P3",q:"What are the differences between old and young peoples shopping habits?",cn:"我更喜欢网购，因为它更省时省力。",ans:["I prefer shopping online","it is more time-saving and labor-saving"]},
   {part:"P1",q:"Why do many people like listening to music while doing sports?",cn:"我慢跑时爱听音乐，因为没音乐运动会有点枯燥。",ans:["I enjoy listening to music while jogging","sports can be a bit boring without music"]},
-  {part:"P1",q:"Do you want to live in a tall building?",cn:"我想住高楼，因为附近有商超更方便。",ans:["I want to live in a tall building","it is more convenient with shopping malls nearby"]},
+  {part:"P1",q:"Do you want to live in a tall building?",cn:"我想住高楼，因为附近有商场，会更方便。",ans:["I want to live in a tall building","it is more convenient with shopping malls nearby"]},
   {part:"P1",q:"Do you like watching movies?",cn:"我常去电影院，因为它给了我很好的放松机会。",ans:["I often go to the cinema","it offers me a decent chance to chill out"]},
-  {part:"P1",q:"Do you have any plans for the next five years?",cn:"我努力学习，因为这对未来很实用。",ans:["I strive in my studies","it is practical for my future"]},
+  {part:"P1",q:"Do you have any plans for the next five years?",cn:"我努力学习，因为这对我的未来很实用。",ans:["I strive in my studies","it is practical for my future"]},
   {part:"P3",q:"Why do people like to walk in parks?",cn:"我喜欢在公园散步，因为这能帮我逃离城市喧嚣。",ans:["I like walking in parks","it helps me escape from the city's hustle and bustle"]},
   {part:"P3",q:"Why do more people own and drive private vehicles now?",cn:"很多年轻人开私家车，因为更快更可靠。",ans:["Many young people drive private cars","it is faster and more reliable"]},
-  {part:"P1",q:"What are your favourite activities?",cn:"我超级爱追剧，因为它能帮我放松大脑。",ans:["I am a big fan of binge-watching","it helps me relax my mind after a long day"]}
+  {part:"P1",q:"What are your favourite activities?",cn:"我超级爱追剧，因为在漫长的一天后，它能帮我放松大脑。",ans:["I am a big fan of binge-watching","it helps me relax my mind after a long day"]}
 ]
 },
 {
@@ -268,16 +278,16 @@ slots:[
   ["gives me a decent chance to chill out and loosen up","offers me a great time to chill out","offers me a great time to chill out and loosen up","gives them a decent chance to boost family ties","affects their normal work and study","also satisfies my vanity","lights up my mood after a stressful week","helps me de-stress and keep going","helps them develop self-care skills","makes people feel more comfortable and friendly"]
 ],
 items:[
-  {part:"P1",q:"Do you like watching movies?",cn:"我常去电影院看电影，这给了我很好的放松机会。",ans:["I often go to the cinema to watch movies","gives me a decent chance to chill out and loosen up"]},
-  {part:"P1",q:"Do you like watching movies?",cn:"我超爱和好姐妹看精彩电影，这给我绝佳放松时间。",ans:["I am crazy about going to the cinema to watch a stunning movie with my besties","offers me a great time to chill out"]},
-  {part:"P1",q:"Do you like watching movies?",cn:"我觉得这活动很迷人，它提供了放松时间。",ans:["I find this activity fascinating","offers me a great time to chill out and loosen up"]},
-  {part:"P3",q:"Why do people like to walk in parks?",cn:"许多人与家人公园散步，这增进了家庭感情。",ans:["Many people walk in the park with their family","gives them a decent chance to boost family ties"]},
-  {part:"P3",q:"How does the internet benefit / affect people?",cn:"许多人沉迷网络，这影响了正常工作学习。",ans:["Many people are addicted to the internet","affects their normal work and study"]},
-  {part:"P1",q:"What do you usually do on weekends?",cn:"逛街可以被看作解乏最佳方式，也能满足虚荣心。",ans:["Doing window shopping can be seen as the best way to relieve fatigue","also satisfies my vanity"]},
-  {part:"P1",q:"What do you usually do on weekends?",cn:"我和死党去商场闲逛，这能点亮一周的心情。",ans:["I hang out with my besties in the shopping mall","lights up my mood after a stressful week"]},
+  {part:"P1",q:"Do you like watching movies?",cn:"我常去电影院看电影，这给了我很好的机会去放松、松弛下来。",ans:["I often go to the cinema to watch movies","gives me a decent chance to chill out and loosen up"]},
+  {part:"P1",q:"Do you like watching movies?",cn:"我超爱和好姐妹去电影院看一场精彩的电影，这给了我一段很棒的放松时间。",ans:["I am crazy about going to the cinema to watch a stunning movie with my besties","offers me a great time to chill out"]},
+  {part:"P1",q:"Do you like watching movies?",cn:"我觉得这项活动很迷人，它给了我一段很棒的时间去放松、松弛下来。",ans:["I find this activity fascinating","offers me a great time to chill out and loosen up"]},
+  {part:"P3",q:"Why do people like to walk in parks?",cn:"许多人和家人在公园散步，这给了他们增进家庭感情的好机会。",ans:["Many people walk in the park with their family","gives them a decent chance to boost family ties"]},
+  {part:"P3",q:"How does the internet benefit / affect people?",cn:"许多人沉迷网络，这影响了他们正常的工作和学习。",ans:["Many people are addicted to the internet","affects their normal work and study"]},
+  {part:"P1",q:"What do you usually do on weekends?",cn:"逛街可以被看作缓解疲劳的最佳方式，这也能满足我的虚荣心。",ans:["Doing window shopping can be seen as the best way to relieve fatigue","also satisfies my vanity"]},
+  {part:"P1",q:"What do you usually do on weekends?",cn:"我和死党去商场闲逛，这能在紧张的一周后点亮我的心情。",ans:["I hang out with my besties in the shopping mall","lights up my mood after a stressful week"]},
   {part:"P1",q:"Why do many people like listening to music while doing sports?",cn:"我慢跑时听音乐，这帮我解压并坚持下去。",ans:["I listen to music while jogging","helps me de-stress and keep going"]},
-  {part:"P3",q:"Do you think schools should teach children to do household chores?",cn:"孩子做家务，这能培养自我照顾能力。",ans:["Children do some household chores","helps them develop self-care skills"]},
-  {part:"P3",q:"Is smiling important in your culture?",cn:"微笑在日常交谈中很重要，这让人更舒服友好。",ans:["Smiling is important in daily conversations","makes people feel more comfortable and friendly"]}
+  {part:"P3",q:"Do you think schools should teach children to do household chores?",cn:"孩子们做一些家务，这能帮他们培养自我照顾的能力。",ans:["Children do some household chores","helps them develop self-care skills"]},
+  {part:"P3",q:"Is smiling important in your culture?",cn:"微笑在日常交谈中很重要，这让人们感觉更舒服、更友好。",ans:["Smiling is important in daily conversations","makes people feel more comfortable and friendly"]}
 ]
 },
 {
@@ -288,11 +298,11 @@ slots:[
   ["watch a stunning movie with my besties","spend our holiday","go running","take some exercise","get what they want without going out","catch up and share experiences","get a sense of achievement","relax my mind when I feel bored","gain some practical experience","de-stress while jogging"]
 ],
 items:[
-  {part:"P1",q:"Do you like watching movies?",cn:"我超爱去电影院，是为了和好姐妹看精彩电影。",ans:["I am crazy about going to the cinema","watch a stunning movie with my besties"]},
-  {part:"P2",q:"Describe a holiday you enjoyed",cn:"我和父亲去海南，是为了度假。",ans:["My father and I went to Hainan","spend our holiday"]},
+  {part:"P1",q:"Do you like watching movies?",cn:"我超爱去电影院，是为了和好姐妹看一场精彩的电影。",ans:["I am crazy about going to the cinema","watch a stunning movie with my besties"]},
+  {part:"P2",q:"Describe a holiday you enjoyed",cn:"我和父亲去了海南，是为了在那里度假。",ans:["My father and I went to Hainan","spend our holiday"]},
   {part:"P1",q:"Do you like doing sports?",cn:"我晚饭后常去公园，是为了跑步。",ans:["I often go to the park after dinner","go running"]},
   {part:"P3",q:"Why do people like to walk in parks?",cn:"他们去公园，是为了锻炼身体。",ans:["They go to the park","take some exercise"]},
-  {part:"P3",q:"What are the differences between old and young peoples shopping habits?",cn:"网购被视为省时方式，是为了足不出户买到想要的东西。",ans:["Shopping online is regarded as a time-saving way","get what they want without going out"]},
+  {part:"P3",q:"What are the differences between old and young peoples shopping habits?",cn:"网购被认为是一种省时的方式，用来足不出户买到他们想要的东西。",ans:["Shopping online is regarded as a time-saving way","get what they want without going out"]},
   {part:"P1",q:"What did you often do with your friends?",cn:"我和朋友出去玩，是为了叙旧分享经历。",ans:["I hang out with my friends","catch up and share experiences"]},
   {part:"P1",q:"Do you have any plans for the next five years?",cn:"我努力学习，是为了获得成就感。",ans:["I strive in my studies","get a sense of achievement"]},
   {part:"P1",q:"What are your favourite activities?",cn:"我刷短视频，是为了无聊时放松大脑。",ans:["I browse short videos","relax my mind when I feel bored"]},
@@ -312,9 +322,9 @@ items:[
   {part:"P1",q:"What do you usually do on weekends?",cn:"购物可以被看作缓解疲劳的最佳方式。",ans:["Shopping","the best way to relieve fatigue"]},
   {part:"P1",q:"What do you usually do on weekends?",cn:"逛街可以被看作解乏并满足虚荣心的最佳方式。",ans:["Doing window shopping","the best way to relieve fatigue and satisfy my vanity"]},
   {part:"P1",q:"What do you usually do on weekends / holidays?",cn:"假期可以被看作放松的最佳时间。",ans:["Holidays","the best time to relax"]},
-  {part:"P1",q:"Do you like drinking coffee?",cn:"咖啡可以被看作年轻人提神的好饮品。",ans:["Coffee","a good beverage for young people to refresh themselves"]},
-  {part:"P3",q:"How does the internet benefit people?",cn:"互联网可以被看作网购点外卖的实用工具。",ans:["The internet","a practical tool to shop online and order takeaways"]},
-  {part:"P3",q:"What do you think of the future of electric cars?",cn:"电动车可以被看作减排的环保选择。",ans:["Electric cars","an eco-friendly choice to reduce emissions"]},
+  {part:"P1",q:"Do you like drinking coffee?",cn:"咖啡可以被看作年轻人用来提神的好饮品。",ans:["Coffee","a good beverage for young people to refresh themselves"]},
+  {part:"P3",q:"How does the internet benefit people?",cn:"互联网可以被看作网购和点外卖的实用工具。",ans:["The internet","a practical tool to shop online and order takeaways"]},
+  {part:"P3",q:"What do you think of the future of electric cars?",cn:"电动车可以被看作减少排放的环保选择。",ans:["Electric cars","an eco-friendly choice to reduce emissions"]},
   {part:"P3",q:"Is smiling important in your culture?",cn:"微笑可以被看作我们文化中友好的标志。",ans:["Smiling","a sign of friendliness in my culture"]},
   {part:"P1",q:"What did you often do with your friends in your childhood?",cn:"打游戏可以被看作开怀大笑的好方式。",ans:["Playing video games","a nice way to enjoy a good laugh"]},
   {part:"P1",q:"Why do many people like listening to music while doing sports?",cn:"听音乐可以被看作运动时很好的解压方式。",ans:["Listening to music","a great stress buster during workouts"]}
@@ -330,9 +340,9 @@ slots:[
   ["movies","music","sports","binge-watching TV shows","shopping online","playing basketball","traveling","coffee","reading novels","cooking at home"]
 ],
 items:[
-  {part:"P1",q:"Do you like watching movies?",cn:"我是一个超级影迷。",ans:["movies"]},
-  {part:"P1",q:"Do you like music?",cn:"我是一个超级音乐迷。",ans:["music"]},
-  {part:"P1",q:"Do you like doing sports?",cn:"我是一个超级体育迷。",ans:["sports"]},
+  {part:"P1",q:"Do you like watching movies?",cn:"我超级爱电影。",ans:["movies"]},
+  {part:"P1",q:"Do you like music?",cn:"我超级爱音乐。",ans:["music"]},
+  {part:"P1",q:"Do you like doing sports?",cn:"我超级爱运动。",ans:["sports"]},
   {part:"P1",q:"What are your favourite activities?",cn:"我超级爱追剧。",ans:["binge-watching TV shows"]},
   {part:"P3",q:"How does the internet benefit people?",cn:"我超级爱网购。",ans:["shopping online"]},
   {part:"P1",q:"Do you like playing basketball?",cn:"我超级爱打篮球。",ans:["playing basketball"]},
@@ -349,7 +359,7 @@ slots:[
   ["going to the cinema to watch a stunning movie with my besties","listening to various music at home","hanging out in the shopping mall","jogging after dinner","browsing short videos","playing video games","eating out in a restaurant","taking photos","practicing yoga","learning new recipes"]
 ],
 items:[
-  {part:"P1",q:"Do you like watching movies?",cn:"我超爱和好姐妹去电影院看精彩电影。",ans:["going to the cinema to watch a stunning movie with my besties"]},
+  {part:"P1",q:"Do you like watching movies?",cn:"我超爱和好姐妹去电影院看一场精彩的电影。",ans:["going to the cinema to watch a stunning movie with my besties"]},
   {part:"P1",q:"Whenever you have days off, what do you do?",cn:"我超爱在家听各种音乐。",ans:["listening to various music at home"]},
   {part:"P1",q:"What do you usually do on weekends?",cn:"我超爱去商场闲逛。",ans:["hanging out in the shopping mall"]},
   {part:"P1",q:"Do you like doing sports?",cn:"我超爱晚饭后慢跑。",ans:["jogging after dinner"]},
@@ -373,7 +383,7 @@ items:[
   {part:"P1",q:"What did you often do with your friends?",cn:"我喜欢和朋友聊天。",ans:["having a chat with friends"]},
   {part:"P1",q:"Do you like watching movies?",cn:"我喜欢看电影。",ans:["watching movies"]},
   {part:"P1",q:"Do you like music?",cn:"我喜欢听音乐。",ans:["listening to music"]},
-  {part:"P3",q:"Do you think schools should teach children to do household chores?",cn:"我喜欢做家务（练自理）。",ans:["doing household chores"]},
+  {part:"P3",q:"Do you think schools should teach children to do household chores?",cn:"我喜欢做家务。",ans:["doing household chores"]},
   {part:"P1",q:"How do you keep in touch with classmates?",cn:"我喜欢和同学叙旧。",ans:["catching up with classmates"]},
   {part:"P1",q:"Do you like trying local food?",cn:"我喜欢尝街头小吃。",ans:["trying street food"]},
   {part:"P1",q:"Do you like visiting museums?",cn:"我喜欢去博物馆。",ans:["going to museums"]},
@@ -394,7 +404,7 @@ items:[
   {part:"P1",q:"Do you have any plans for the next five years?",cn:"我热衷于努力学习。",ans:["striving in my studies"]},
   {part:"P1",q:"What do you usually do on weekends?",cn:"我热衷于和死党出去玩。",ans:["hanging out with my besties"]},
   {part:"P3",q:"How does the internet benefit people?",cn:"我热衷于网购。",ans:["shopping online"]},
-  {part:"P1",q:"Do you like doing sports?",cn:"我热衷于慢跑。",ans:["going jogging"]},
+  {part:"P1",q:"Do you like doing sports?",cn:"我热衷于去慢跑。",ans:["going jogging"]},
   {part:"P1",q:"Do you like swimming?",cn:"我热衷于游泳。",ans:["swimming"]},
   {part:"P1",q:"Do you keep a diary?",cn:"我热衷于写日记。",ans:["writing diaries"]}
 ]
@@ -407,15 +417,15 @@ slots:[
   ["I think running can be seen as a good way for me to chill out","I am under great pressure from study on weekdays","it is more convenient with shopping malls nearby","sports can be a bit boring without music","it gives me a decent chance to chill out and loosen up","it is a time-saving and labor-saving way to get what they want","it is practical for my future career","it helps me escape from the city's hustle and bustle","it helps me stay focused","it makes me feel warm and supported"]
 ],
 items:[
-  {part:"P1",q:"Do you like running?",cn:"我热衷跑步，因为跑步是放松的好方式。",ans:["I am keen on running","I think running can be seen as a good way for me to chill out"]},
-  {part:"P1",q:"What do you usually do on weekends?",cn:"周末我常做很多事，因为工作日学习压力大。",ans:["I usually do lots of things at weekends","I am under great pressure from study on weekdays"]},
-  {part:"P1",q:"Do you want to live in a tall building?",cn:"我更想住高楼，因为附近商超更方便。",ans:["I prefer living in a tall building","it is more convenient with shopping malls nearby"]},
-  {part:"P1",q:"Why do many people like listening to music while doing sports?",cn:"运动时我爱听音乐，因为没音乐会枯燥。",ans:["I enjoy listening to music while doing sports","sports can be a bit boring without music"]},
-  {part:"P1",q:"Do you like watching movies?",cn:"我常去电影院，因为它给了我放松机会。",ans:["I often go to the cinema","it gives me a decent chance to chill out and loosen up"]},
-  {part:"P3",q:"What are the differences between old and young peoples shopping habits?",cn:"年轻人更爱网购，因为省时省力。",ans:["Young people prefer shopping online","it is a time-saving and labor-saving way to get what they want"]},
-  {part:"P1",q:"Do you have any plans for the next five years?",cn:"我努力学习，因为对未来职业实用。",ans:["I strive in my studies","it is practical for my future career"]},
-  {part:"P3",q:"Why do people like to walk in parks?",cn:"我喜欢公园散步，因为这能帮我逃离城市喧嚣。",ans:["I like walking in parks","it helps me escape from the city's hustle and bustle"]},
-  {part:"P1",q:"Where do you usually study?",cn:"我更爱在图书馆学习，因为这能让我更专注。",ans:["I prefer studying in the library","it helps me stay focused"]},
+  {part:"P1",q:"Do you like running?",cn:"我热衷跑步，因为我认为跑步可以被看作让我放松的好方式。",ans:["I am keen on running","I think running can be seen as a good way for me to chill out"]},
+  {part:"P1",q:"What do you usually do on weekends?",cn:"我周末通常做很多事，因为工作日我承受着很大的学习压力。",ans:["I usually do lots of things at weekends","I am under great pressure from study on weekdays"]},
+  {part:"P1",q:"Do you want to live in a tall building?",cn:"我更喜欢住高楼，因为附近有商场，会更方便。",ans:["I prefer living in a tall building","it is more convenient with shopping malls nearby"]},
+  {part:"P1",q:"Why do many people like listening to music while doing sports?",cn:"我喜欢运动时听音乐，因为没有音乐，运动会有点枯燥。",ans:["I enjoy listening to music while doing sports","sports can be a bit boring without music"]},
+  {part:"P1",q:"Do you like watching movies?",cn:"我常去电影院，因为它给了我很好的机会去放松、松弛下来。",ans:["I often go to the cinema","it gives me a decent chance to chill out and loosen up"]},
+  {part:"P3",q:"What are the differences between old and young peoples shopping habits?",cn:"年轻人更喜欢网购，因为这是他们买到想要东西的一种省时省力的方式。",ans:["Young people prefer shopping online","it is a time-saving and labor-saving way to get what they want"]},
+  {part:"P1",q:"Do you have any plans for the next five years?",cn:"我努力学习，因为这对我未来的职业很实用。",ans:["I strive in my studies","it is practical for my future career"]},
+  {part:"P3",q:"Why do people like to walk in parks?",cn:"我喜欢在公园散步，因为这能帮我逃离城市的喧嚣。",ans:["I like walking in parks","it helps me escape from the city's hustle and bustle"]},
+  {part:"P1",q:"Where do you usually study?",cn:"我更喜欢在图书馆学习，因为这能帮我保持专注。",ans:["I prefer studying in the library","it helps me stay focused"]},
   {part:"P1",q:"Do you like eating with your family?",cn:"我喜欢和家人一起吃饭，因为这让我感到温暖和支持。",ans:["I enjoy eating with my family","it makes me feel warm and supported"]}
 ]
 },
@@ -427,16 +437,16 @@ slots:[
   ["they go to the park to take some exercise","I prefer hanging out in the park","it is cheerful and enjoyable for me to hang out with my besties in the shopping mall at weekends","they find it difficult to use digital payments","many people prefer shopping online and ordering takeaways","it is important in daily conversations","I am optimistic about their future","schools should teach them to do household chores","they prefer convenient shopping online","people like to relax there without spending much"]
 ],
 items:[
-  {part:"P3",q:"Why do people like to walk in parks?",cn:"既然现代人久坐，他们去公园锻炼。",ans:["modern people maintain a sedentary lifestyle","they go to the park to take some exercise"]},
-  {part:"P1",q:"Do you like going to parks?",cn:"既然那里更安静平和，我更爱去公园。",ans:["it is more tranquil and peaceful there","I prefer hanging out in the park"]},
-  {part:"P1",q:"What do you usually do on weekends?",cn:"既然工作日学习压力大，周末和死党去商场闲逛很开心。",ans:["I am under great pressure from study on weekdays","it is cheerful and enjoyable for me to hang out with my besties in the shopping mall at weekends"]},
-  {part:"P3",q:"What are the differences between old and young peoples shopping habits?",cn:"既然老人不擅长高科技，他们觉得数字支付很难。",ans:["old people are not good at using high-tech products","they find it difficult to use digital payments"]},
-  {part:"P3",q:"How does the internet benefit people?",cn:"既然互联网很方便，很多人爱网购点外卖。",ans:["the internet is so convenient","many people prefer shopping online and ordering takeaways"]},
-  {part:"P3",q:"Is smiling important in your culture?",cn:"既然微笑表示友好，日常交谈中它很重要。",ans:["smiling shows friendliness","it is important in daily conversations"]},
-  {part:"P3",q:"What do you think of the future of electric cars?",cn:"既然电动车能减排，我对它们的未来很乐观。",ans:["electric cars can reduce emissions","I am optimistic about their future"]},
-  {part:"P3",q:"Do you think schools should teach children to do household chores?",cn:"既然孩子需要自理能力，学校应教他们做家务。",ans:["children need self-care skills","schools should teach them to do household chores"]},
-  {part:"P3",q:"Why do young people prefer shopping online?",cn:"既然年轻人工作很忙，他们更爱方便的网购。",ans:["young people are busy with work","they prefer convenient shopping online"]},
-  {part:"P3",q:"Why do people like to walk in parks?",cn:"既然公园免费开放，人们喜欢不花钱就能放松。",ans:["parks are free to enter","people like to relax there without spending much"]}
+  {part:"P3",q:"Why do people like to walk in parks?",cn:"既然现代人过着久坐的生活方式，他们会去公园做些锻炼。",ans:["modern people maintain a sedentary lifestyle","they go to the park to take some exercise"]},
+  {part:"P1",q:"Do you like going to parks?",cn:"既然那里更宁静平和，我更喜欢去公园闲逛。",ans:["it is more tranquil and peaceful there","I prefer hanging out in the park"]},
+  {part:"P1",q:"What do you usually do on weekends?",cn:"既然工作日我承受着很大的学习压力，对我来说周末和死党去商场闲逛很开心愉悦。",ans:["I am under great pressure from study on weekdays","it is cheerful and enjoyable for me to hang out with my besties in the shopping mall at weekends"]},
+  {part:"P3",q:"What are the differences between old and young peoples shopping habits?",cn:"既然老人不擅长使用高科技产品，他们觉得使用数字支付很难。",ans:["old people are not good at using high-tech products","they find it difficult to use digital payments"]},
+  {part:"P3",q:"How does the internet benefit people?",cn:"既然互联网这么方便，很多人更喜欢网购和点外卖。",ans:["the internet is so convenient","many people prefer shopping online and ordering takeaways"]},
+  {part:"P3",q:"Is smiling important in your culture?",cn:"既然微笑表示友好，它在日常交谈中很重要。",ans:["smiling shows friendliness","it is important in daily conversations"]},
+  {part:"P3",q:"What do you think of the future of electric cars?",cn:"既然电动车能减少排放，我对它们的未来很乐观。",ans:["electric cars can reduce emissions","I am optimistic about their future"]},
+  {part:"P3",q:"Do you think schools should teach children to do household chores?",cn:"既然孩子需要自我照顾的能力，学校应该教他们做家务。",ans:["children need self-care skills","schools should teach them to do household chores"]},
+  {part:"P3",q:"Why do young people prefer shopping online?",cn:"既然年轻人忙于工作，他们更喜欢方便的网购。",ans:["young people are busy with work","they prefer convenient shopping online"]},
+  {part:"P3",q:"Why do people like to walk in parks?",cn:"既然公园免费进入，人们喜欢在那里放松，不用花很多钱。",ans:["parks are free to enter","people like to relax there without spending much"]}
 ]
 },
 {
@@ -447,13 +457,13 @@ slots:[
   ["I am crazy about listening to various music at home","I am crazy about going to the cinema to watch a stunning movie","I listen to music to de-stress","I like to go for a walk in the park","we enjoy a good laugh together","I binge-watch TV shows","I browse short videos on my phone","I am keen on listening to music","I like to have a cup of coffee","I stay at home and read books"]
 ],
 items:[
-  {part:"P1",q:"What do you usually do when you have days off?",cn:"每当我有几天假，我就超爱在家听音乐。",ans:["I have some days off","I am crazy about listening to various music at home"]},
+  {part:"P1",q:"What do you usually do when you have days off?",cn:"每当我有几天假，我就超爱在家听各种音乐。",ans:["I have some days off","I am crazy about listening to various music at home"]},
   {part:"P1",q:"Do you like watching movies?",cn:"每当我有空，我就超爱去电影院看一场精彩的电影。",ans:["I have spare time","I am crazy about going to the cinema to watch a stunning movie"]},
   {part:"P1",q:"How do you relax?",cn:"每当我压力大，我就听音乐解压。",ans:["I feel stressed","I listen to music to de-stress"]},
-  {part:"P1",q:"What do you usually do after class?",cn:"每当我下完课，我就喜欢去公园散步。",ans:["I finish my classes","I like to go for a walk in the park"]},
-  {part:"P1",q:"What did you often do with your friends?",cn:"每当我和死党出去玩，我们都会开怀大笑。",ans:["I hang out with my besties","we enjoy a good laugh together"]},
+  {part:"P1",q:"What do you usually do after class?",cn:"每当我上完课，我就喜欢去公园散步。",ans:["I finish my classes","I like to go for a walk in the park"]},
+  {part:"P1",q:"What did you often do with your friends?",cn:"每当我和死党出去玩，我们都会一起开怀大笑。",ans:["I hang out with my besties","we enjoy a good laugh together"]},
   {part:"P1",q:"What are your favourite activities?",cn:"每当我无聊，我就追剧。",ans:["I feel bored","I binge-watch TV shows"]},
-  {part:"P1",q:"What do you do in your free time?",cn:"每当我有属于自己的时间，我就刷短视频。",ans:["I have time for myself","I browse short videos on my phone"]},
+  {part:"P1",q:"What do you do in your free time?",cn:"每当我有属于自己的时间，我就在手机上刷短视频。",ans:["I have time for myself","I browse short videos on my phone"]},
   {part:"P1",q:"Why do many people like listening to music while doing sports?",cn:"每当我慢跑，我就热衷听音乐。",ans:["I go jogging","I am keen on listening to music"]},
   {part:"P1",q:"Do you like drinking coffee?",cn:"每当我早起，我就喜欢喝杯咖啡。",ans:["I wake up early","I like to have a cup of coffee"]},
   {part:"P1",q:"What do you do on rainy days?",cn:"每当下大雨，我就待在家看书。",ans:["it rains heavily","I stay at home and read books"]}
@@ -467,16 +477,16 @@ slots:[
   ["I am fond of hanging out in the park","I am crazy about going to the cinema","I like going jogging in the park","I listen to music to chill out","I hang out with my besties in the shopping mall","I binge-watch TV shows","we catch up and share experiences","I play video games to enjoy a good laugh","I like to travel with my family","I ride my bike to school"]
 ],
 items:[
-  {part:"P1",q:"What do you usually do in your spare time?",cn:"只要我有空，我就喜欢去公园。",ans:["I have spare time","I am fond of hanging out in the park"]},
+  {part:"P1",q:"What do you usually do in your spare time?",cn:"只要我有空，我就喜欢去公园闲逛。",ans:["I have spare time","I am fond of hanging out in the park"]},
   {part:"P1",q:"Do you like watching movies?",cn:"只要我有几天假，我就超爱去电影院。",ans:["I have some days off","I am crazy about going to the cinema"]},
   {part:"P1",q:"Do you like doing sports outdoors?",cn:"只要天气好，我就喜欢在公园慢跑。",ans:["the weather is fine","I like going jogging in the park"]},
   {part:"P1",q:"How do you relax?",cn:"只要我压力大，我就听音乐放松。",ans:["I feel stressed","I listen to music to chill out"]},
-  {part:"P1",q:"What do you usually do on weekends?",cn:"只要周末有空，我就和死党去商场。",ans:["I am free at weekends","I hang out with my besties in the shopping mall"]},
+  {part:"P1",q:"What do you usually do on weekends?",cn:"只要我周末有空，我就和死党去商场闲逛。",ans:["I am free at weekends","I hang out with my besties in the shopping mall"]},
   {part:"P1",q:"What are your favourite activities?",cn:"只要我有时间打发，我就追剧。",ans:["I have time to kill","I binge-watch TV shows"]},
   {part:"P1",q:"What do you do with your friends?",cn:"只要朋友有空，我们就叙旧分享经历。",ans:["my friends are available","we catch up and share experiences"]},
-  {part:"P1",q:"What did you often do with your friends in your childhood?",cn:"只要作业做完，我就打游戏开怀大笑。",ans:["I finish my homework","I play video games to enjoy a good laugh"]},
-  {part:"P1",q:"Do you like traveling?",cn:"只要钱够，我就喜欢和家人去旅行。",ans:["I have enough money","I like to travel with my family"]},
-  {part:"P1",q:"How do you go to school?",cn:"只要交通不堵，我就骑车上学。",ans:["the traffic is not bad","I ride my bike to school"]}
+  {part:"P1",q:"What did you often do with your friends in your childhood?",cn:"只要我做完作业，我就打游戏开怀大笑。",ans:["I finish my homework","I play video games to enjoy a good laugh"]},
+  {part:"P1",q:"Do you like traveling?",cn:"只要我有足够的钱，我就喜欢和家人去旅行。",ans:["I have enough money","I like to travel with my family"]},
+  {part:"P1",q:"How do you go to school?",cn:"只要交通不堵，我就骑自行车去上学。",ans:["the traffic is not bad","I ride my bike to school"]}
 ]
 },
 {
@@ -487,16 +497,16 @@ slots:[
   ["a kind of stunning aerobic exercise","the best way to relieve fatigue","the best way to relieve fatigue and satisfy my vanity","the best time to relax","a practical tool to make life more convenient","an eco-friendly choice to reduce emissions","a sign of friendliness in my culture","a great stress buster during workouts","a wonderful way to broaden my horizons","a good way to build teamwork"]
 ],
 items:[
-  {part:"P1",q:"Do you like running?",cn:"跑步可以被看作很棒的有氧运动。",ans:["Running","a kind of stunning aerobic exercise"]},
-  {part:"P1",q:"What do you usually do on weekends?",cn:"购物可以被看作解乏的最佳方式。",ans:["Shopping","the best way to relieve fatigue"]},
-  {part:"P1",q:"What do you usually do on weekends?",cn:"逛街可以被看作解乏并满足虚荣心的方式。",ans:["Doing window shopping","the best way to relieve fatigue and satisfy my vanity"]},
+  {part:"P1",q:"Do you like running?",cn:"跑步可以被看作一种很棒的有氧运动。",ans:["Running","a kind of stunning aerobic exercise"]},
+  {part:"P1",q:"What do you usually do on weekends?",cn:"购物可以被看作缓解疲劳的最佳方式。",ans:["Shopping","the best way to relieve fatigue"]},
+  {part:"P1",q:"What do you usually do on weekends?",cn:"逛街可以被看作缓解疲劳并满足我虚荣心的最佳方式。",ans:["Doing window shopping","the best way to relieve fatigue and satisfy my vanity"]},
   {part:"P1",q:"What do you usually do on holidays?",cn:"假期可以被看作放松的最佳时间。",ans:["Holidays","the best time to relax"]},
   {part:"P3",q:"How does the internet benefit people?",cn:"互联网可以被看作让生活更便利的实用工具。",ans:["The internet","a practical tool to make life more convenient"]},
-  {part:"P3",q:"What do you think of the future of electric cars?",cn:"电动车可以被看作减排的环保选择。",ans:["Electric cars","an eco-friendly choice to reduce emissions"]},
-  {part:"P3",q:"Is smiling important in your culture?",cn:"微笑可以被看作友好的标志。",ans:["Smiling","a sign of friendliness in my culture"]},
-  {part:"P1",q:"Why do many people like listening to music while doing sports?",cn:"听音乐可以被看作运动时的解压利器。",ans:["Listening to music","a great stress buster during workouts"]},
-  {part:"P1",q:"Do you like traveling?",cn:"旅行可以被看作开阔眼界的好方式。",ans:["Traveling","a wonderful way to broaden my horizons"]},
-  {part:"P1",q:"Do you like team sports?",cn:"团队运动可以被看作培养合作精神的好方式。",ans:["Team sports","a good way to build teamwork"]}
+  {part:"P3",q:"What do you think of the future of electric cars?",cn:"电动车可以被看作减少排放的环保选择。",ans:["Electric cars","an eco-friendly choice to reduce emissions"]},
+  {part:"P3",q:"Is smiling important in your culture?",cn:"微笑可以被看作我们文化中友好的标志。",ans:["Smiling","a sign of friendliness in my culture"]},
+  {part:"P1",q:"Why do many people like listening to music while doing sports?",cn:"听音乐可以被看作运动时很好的解压方式。",ans:["Listening to music","a great stress buster during workouts"]},
+  {part:"P1",q:"Do you like traveling?",cn:"旅行可以被看作开阔我眼界的绝佳方式。",ans:["Traveling","a wonderful way to broaden my horizons"]},
+  {part:"P1",q:"Do you like team sports?",cn:"团队运动可以被看作培养团队合作的好方式。",ans:["Team sports","a good way to build teamwork"]}
 ]
 },
 {
@@ -507,12 +517,12 @@ slots:[
   ["a good beverage for young people to refresh themselves","a time-saving and labor-saving way to get what they want","the key to future opportunities","a treasure in our daily life","a great virtue in my culture","a window to the world","a key to physical and mental health","a source of peace and relaxation","a driving force of social progress","a bridge to success"]
 ],
 items:[
-  {part:"P1",q:"Do you like drinking coffee?",cn:"咖啡被认为是年轻人提神的好饮品。",ans:["Coffee","a good beverage for young people to refresh themselves"]},
-  {part:"P3",q:"What are the differences between old and young peoples shopping habits?",cn:"网购被认为是省时省力买到想要东西的方式。",ans:["Shopping online","a time-saving and labor-saving way to get what they want"]},
+  {part:"P1",q:"Do you like drinking coffee?",cn:"咖啡被认为是年轻人用来提神的好饮品。",ans:["Coffee","a good beverage for young people to refresh themselves"]},
+  {part:"P3",q:"What are the differences between old and young peoples shopping habits?",cn:"网购被认为是一种省时省力、买到他们想要东西的方式。",ans:["Shopping online","a time-saving and labor-saving way to get what they want"]},
   {part:"P3",q:"Is it important for schools to identify and develop each students talents?",cn:"教育被认为是未来机会的关键。",ans:["Education","the key to future opportunities"]},
-  {part:"P1",q:"Is friendship important to you?",cn:"友谊被认为是日常生活中的财富。",ans:["Friendship","a treasure in our daily life"]},
-  {part:"P3",q:"What qualities are important?",cn:"诚实被认为是我们文化中的美德。",ans:["Honesty","a great virtue in my culture"]},
-  {part:"P1",q:"Do you like reading?",cn:"阅读被认为是看世界的窗口。",ans:["Reading","a window to the world"]},
+  {part:"P1",q:"Is friendship important to you?",cn:"友谊被认为是我们日常生活中的财富。",ans:["Friendship","a treasure in our daily life"]},
+  {part:"P3",q:"What qualities are important?",cn:"诚实被认为是我们文化中的一大美德。",ans:["Honesty","a great virtue in my culture"]},
+  {part:"P1",q:"Do you like reading?",cn:"阅读被认为是通向世界的窗口。",ans:["Reading","a window to the world"]},
   {part:"P1",q:"Do you like doing sports?",cn:"锻炼被认为是身心健康的关键。",ans:["Exercise","a key to physical and mental health"]},
   {part:"P3",q:"Why do people like to walk in parks?",cn:"自然被认为是平静放松的源泉。",ans:["Nature","a source of peace and relaxation"]},
   {part:"P3",q:"How does technology affect our lives?",cn:"科技被认为是社会进步的推动力。",ans:["Technology","a driving force of social progress"]},
@@ -1477,7 +1487,11 @@ next();
 }
 /* ============ 启动 ============ */
 load();
-if(TASK.kind && TASK.id){
+if(new URLSearchParams(location.search||'').get('complextest')==='1'){
+const s=document.createElement('script');
+s.src='complex-test.js?v=20261228complex';
+document.body.appendChild(s);
+}else if(TASK.kind && TASK.id){
 const kind=TASK.kind==='adv'?'adv':'pattern';
 startCombo(TASK.id, kind);
 // 把本机已练完的句子同步到任务进度（跨设备仍以服务端为准）

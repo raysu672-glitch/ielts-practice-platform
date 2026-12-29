@@ -238,6 +238,11 @@ from task_api import (  # noqa: E402
     update_scope_progress as task_update_scope_progress,
 )
 from v2_progress_api import build_route_facts as v2_build_route_facts  # noqa: E402
+from p2_material_test import handle_attempt as p2_material_handle_attempt  # noqa: E402
+from p2_apply_test import GraderUnavailable as P2GraderUnavailable, handle as p2_apply_handle  # noqa: E402
+from complex_test import handle as complex_test_handle  # noqa: E402
+from p1_test import handle as p1_test_handle  # noqa: E402
+from v2_unit_test import handle as v2_unit_test_handle  # noqa: E402
 from jianya_api import (  # noqa: E402
     add_recipients as jianya_add_recipients,
     create_assignment as jianya_create_assignment,
@@ -262,6 +267,7 @@ from jianya_api import (  # noqa: E402
     save_review as jianya_save_review,
     save_submission as jianya_save_submission,
     teacher_owns_assignment as jianya_teacher_owns_assignment,
+    update_assignment_due as jianya_update_assignment_due,
 )
 from mock_speaking_api import (  # noqa: E402
     cleanup_old_audio,
@@ -2864,6 +2870,7 @@ class LocalHandler(SimpleHTTPRequestHandler):
                         pack_id=payload.get("packId") or payload.get("pack_id"),
                         created_by=str(session.get("id") or ""),
                         student_ids=payload.get("studentIds") or payload.get("student_ids"),
+                        due_at=payload.get("dueAt") or payload.get("due_at"),
                     )
                     self.send_json({"data": data, "error": None})
                     return
@@ -2886,13 +2893,14 @@ class LocalHandler(SimpleHTTPRequestHandler):
                         ),
                         created_by=str(session.get("id") or ""),
                         student_ids=payload.get("studentIds") or payload.get("student_ids"),
+                        due_at=payload.get("dueAt") or payload.get("due_at"),
                     )
                     self.send_json({"data": data, "error": None})
                     return
                 if (
                     len(rest) == 3
                     and rest[0] == "assignments"
-                    and rest[2] == "recipients"
+                    and rest[2] in ("recipients", "due")
                 ):
                     session = self.require_teacher_session()
                     if not session:
@@ -2907,11 +2915,18 @@ class LocalHandler(SimpleHTTPRequestHandler):
                             status=404,
                         )
                         return
-                    data = jianya_add_recipients(
-                        conn,
-                        assignment_id,
-                        payload.get("studentIds") or payload.get("student_ids"),
-                    )
+                    if rest[2] == "due":
+                        data = jianya_update_assignment_due(
+                            conn,
+                            assignment_id,
+                            payload.get("dueAt") or payload.get("due_at"),
+                        )
+                    else:
+                        data = jianya_add_recipients(
+                            conn,
+                            assignment_id,
+                            payload.get("studentIds") or payload.get("student_ids"),
+                        )
                     self.send_json({"data": data, "error": None})
                     return
                 if rest == ["submissions"]:
@@ -3812,6 +3827,76 @@ class LocalHandler(SimpleHTTPRequestHandler):
         except ValueError as exc:
             self.send_json({"data": None, "error": {"message": str(exc)}}, status=400)
 
+    def handle_p2_material_test(self) -> None:
+        payload = self.read_json_body()
+        session = self.current_session("student")
+        if not session or session.get("role") != "student":
+            if payload.get("practice"):
+                session = self.require_logged_in_session()
+                if not session:
+                    return
+            else:
+                self.send_json({"data": None, "error": {"message": "需要学生登录后才能记录测试成绩"}}, status=401)
+                return
+        try:
+            with closing(connect(self.db_path)) as conn:
+                data = p2_material_handle_attempt(conn, str(session.get("id") or ""), payload)
+            self.send_json({"data": data, "error": None})
+        except ValueError as exc:
+            self.send_json({"data": None, "error": {"message": str(exc)}}, status=400)
+
+    def handle_p2_apply_test(self) -> None:
+        session = self.require_student_session()
+        if not session:
+            return
+        payload = self.read_json_body()
+        try:
+            with closing(connect(self.db_path)) as conn:
+                data = p2_apply_handle(conn, str(session["id"]), payload)
+            self.send_json({"data": data, "error": None})
+        except ValueError as exc:
+            self.send_json({"data": None, "error": {"message": str(exc)}}, status=400)
+        except P2GraderUnavailable as exc:
+            self.send_json({"data": None, "error": {"message": str(exc)}}, status=503)
+
+    def handle_complex_test(self) -> None:
+        session = self.require_student_session()
+        if not session:
+            return
+        payload = self.read_json_body()
+        try:
+            with closing(connect(self.db_path)) as conn:
+                data = complex_test_handle(conn, str(session["id"]), payload)
+            self.send_json({"data": data, "error": None})
+        except ValueError as exc:
+            self.send_json({"data": None, "error": {"message": str(exc)}}, status=400)
+
+    def handle_p1_test(self) -> None:
+        session = self.require_student_session()
+        if not session:
+            return
+        payload = self.read_json_body()
+        try:
+            with closing(connect(self.db_path)) as conn:
+                data = p1_test_handle(conn, str(session["id"]), payload)
+            self.send_json({"data": data, "error": None})
+        except ValueError as exc:
+            self.send_json({"data": None, "error": {"message": str(exc)}}, status=400)
+        except P2GraderUnavailable as exc:
+            self.send_json({"data": None, "error": {"message": str(exc)}}, status=503)
+
+    def handle_v2_unit_test(self) -> None:
+        session = self.require_student_session()
+        if not session:
+            return
+        payload = self.read_json_body()
+        try:
+            with closing(connect(self.db_path)) as conn:
+                data = v2_unit_test_handle(conn, str(session["id"]), payload)
+            self.send_json({"data": data, "error": None})
+        except ValueError as exc:
+            self.send_json({"data": None, "error": {"message": str(exc)}}, status=400)
+
     def handle_task_me_submit_test(self) -> None:
         session = self.require_student_session()
         if not session:
@@ -4449,6 +4534,21 @@ class LocalHandler(SimpleHTTPRequestHandler):
             return
         if path == "/api/task/me/scope-progress":
             self.handle_task_me_scope_progress()
+            return
+        if path == "/api/v2/unit-test":
+            self.handle_v2_unit_test()
+            return
+        if path == "/api/v2/p1/test":
+            self.handle_p1_test()
+            return
+        if path == "/api/v2/complex/test":
+            self.handle_complex_test()
+            return
+        if path == "/api/v2/p2-apply/test":
+            self.handle_p2_apply_test()
+            return
+        if path == "/api/v2/p2-material/test":
+            self.handle_p2_material_test()
             return
         if path == "/api/task/me/submit-test":
             self.handle_task_me_submit_test()

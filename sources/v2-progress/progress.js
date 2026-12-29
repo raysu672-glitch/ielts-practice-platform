@@ -37,8 +37,25 @@
         <circle cx="20" cy="20" r="18" fill="#0b6b5c"/>
         <circle cx="20" cy="20" r="13" fill="none" stroke="#d9efe9" stroke-width="2"/>
         <path fill="#fff" d="m20 10 2.6 5.4 6 .9-4.3 4.2 1 5.9L20 23.2 14.7 26.4l1-5.9-4.3-4.2 6-.9z"/></svg>`;
+    const figureMark = `<svg class="figure-mark" aria-hidden="true" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="18" fill="#8a5a12"/>
+        <circle cx="20" cy="14" r="5" fill="#fff6de"/>
+        <path fill="#fff6de" d="M12 30c1.2-6 4.2-9 8-9s6.8 3 8 9z"/></svg>`;
+    const Hall = window.V2FigureHall;
+    // 过关抽取尚未接入，收藏先为空。格位和计划稀有度按收藏馆展柜。
+    const ownedFigures = () => new Set();
+    const figureCount = () => ownedFigures().size;
+    let hallZone = 'all';
+    let hallRarity = 'all';
+    function renderHall() {
+        const body = $('hallBody');
+        if (!body || !Hall) return;
+        const owned = Hall.render(body, {owned: ownedFigures(), zone: hallZone, rarity: hallRarity});
+        $('hallCount').textContent = `${owned} / ${Hall.slots.length}`;
+    }
     let view, selectedId, goalId, demoRaw, demoNow, panel, poll, loading, resultTitle;
     let seen = new Set();
+    let restoreScroll = false;
     const stageFor = unit => {
         const subject = view.subjects.find(s => s.moduleType === unit.moduleType);
         return {subject, stage: subject.stages.find(st => st.unitIds.includes(unit.unitId))};
@@ -53,13 +70,31 @@
     function label(u) {
         if (u.route === 'passed') return '已过关 · ' + mastery(u);
         if (u.route === 'pending') return '阶段测不算 · 需单测';
-        return u.studied ? '已学未过' : '未过关';
+        const base = u.studied ? '已学未过' : '未过关';
+        return u.lastScore == null ? base : `${base} · ${Math.round(u.lastScore)}%`;
+    }
+    const GENDU = 'listening_p4_speed';
+    // 这些测试页由地图接收成绩并记到本单元
+    const MAP_RECORDED = new Set(['reading_synonym', 'listening_synonym', 'sentence', 'writing_phrase', 'writing_translate']);
+    function scoreText(value) {
+        const n = Number(value);
+        return Number.isInteger(n) ? String(n) : String(n);
+    }
+    function modulePassText(moduleType, threshold) {
+        if (moduleType === GENDU) return `用 1 倍速及以上跟读整篇，识别率达到 ${scoreText(threshold ?? 70)}%`;
+        if (moduleType === 'speaking_complex') return '本单元抽 5 句，看中文说英文，通过 4 句';
+        if (moduleType === 'speaking_p1') return '本单元抽 5 题，通过 4 题；最后一组 4 题须通过 3 题';
+        if (moduleType === 'speaking_p2_material') return '按步骤背完标准版，每步都说到且顺序正确';
+        if (moduleType === 'speaking_p2_apply') return '本单元抽 2 题，两题都通过';
+        if (threshold == null) return '以该科达标线为准（交卷时判定）';
+        return `本单元测试正确率达到 ${scoreText(threshold)}%`;
     }
     function passLine(u) {
-        if (u.passThreshold == null) return '过关条件：以该科达标线为准（交卷时判定）';
-        const target = view.student?.target_score;
-        const band = target == null ? '' : `（目标 ${target} 分）`;
-        return `过关条件：本单元测试达到 ${u.passThreshold} 分${band}`;
+        return `过关条件：${modulePassText(u.moduleType, u.passThreshold)}`;
+    }
+    function subjectPassLine(sub) {
+        const thr = sub.units?.[0]?.passThreshold;
+        return `过关条件：${modulePassText(sub.moduleType, thr ?? null)}`;
     }
     /** 相对 tinglidanciceshi/ 或 ../xxx → 站点绝对路径 */
     function absStudyUrl(url) {
@@ -125,6 +160,7 @@
                 });
             }
         }
+        if (action === 'test' && demo) q.set('v2demo', '1');
         if (action === 'test' && !demo && u.testPlanItemId) {
             q.set('plan_item_id', String(u.testPlanItemId));
         }
@@ -169,8 +205,10 @@
             unit_id: u.unitId || '',
             module_type: u.moduleType || ''
         });
-        if ((u.moduleType === 'speaking_p1' || u.moduleType === 'speaking_complex') && !/[?&]mode=/.test(base)) {
-            q.set('mode', 'test');
+        if (!demo && MAP_RECORDED.has(u.moduleType)) {
+            q.set('v2unit', '1');
+            if (view.student?.id) q.set('student_id', view.student.id);
+            if (u.passThreshold != null) q.set('pass_threshold', String(u.passThreshold));
         }
         const flat = contentRefParams(u.contentRef || {});
         Object.keys(flat).forEach(function(k) { q.set(k, flat[k]); });
@@ -212,17 +250,87 @@
         }
         $('dialog').close();
         $('viewerTitle').textContent = title || '学习内容';
+        viewerUnit = null;
+        try {
+            const url = new URL(href, location.origin);
+            const unit = view?.unitById[url.searchParams.get('unit_id')];
+            if (!demo && unit && (url.searchParams.get('v2unit') === '1' || unit.moduleType === GENDU)) viewerUnit = unit;
+        } catch { /* 无法解析的链接不记录成绩 */ }
         frame.src = href;
         viewer.hidden = false;
         document.body.classList.add('viewer-open');
+    }
+    let viewerUnit = null;
+    let savingResult = Promise.resolve();
+    async function postJson(url, body) {
+        const res = await fetch(url, {
+            method: 'POST', credentials: 'same-origin',
+            headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+        });
+        const out = await res.json().catch(() => null);
+        if (!res.ok || !out?.data) throw new Error(out?.error?.message || '请求失败');
+        return out.data;
+    }
+    function onViewerMessage(event) {
+        const frame = $('viewerFrame');
+        const u = viewerUnit;
+        const data = event.data;
+        if (!u || !data || event.origin !== location.origin || event.source !== frame?.contentWindow) return;
+        const score = Number(data.scorePercent ?? data.score);
+        if (u.moduleType === GENDU) {
+            if (data.type === 'genduPractice' && u.studyPlanItemId) {
+                savingResult = savingResult.then(() => postJson('/api/task/me/gendu-practice', {
+                    plan_item_id: Number(u.studyPlanItemId), score: score || 0
+                })).catch(() => {});
+            }
+            return;
+        }
+        if (data.type !== 'genericTestComplete' || data.completed !== true || data.isExit || data.testType === 'wrong_words') return;
+        const total = Number(data.totalCount) || 0;
+        if (!total || !Number.isFinite(score)) return;
+        const title = $('viewerTitle');
+        title.textContent = '测试 · 正在保存成绩…';
+        savingResult = savingResult.then(async () => {
+            try {
+                const r = await postJson('/api/v2/unit-test', {
+                    unit_id: u.unitId,
+                    score,
+                    correct_count: Number(data.correctCount) || 0,
+                    total_count: total,
+                    duration_seconds: Number(data.durationSeconds) || 0,
+                    details: Array.isArray(data.details) ? data.details : [],
+                    wrong_items: window.extractWrongItemResults(u.moduleType, data.details || [])
+                });
+                if (viewerUnit === u) title.textContent = r.passed
+                    ? `测试 · 已过关（${scoreText(r.score)}%）`
+                    : `测试 · 未过关（${scoreText(r.score)}%，需达到 ${scoreText(r.threshold)}%）`;
+            } catch (err) {
+                if (viewerUnit === u) title.textContent = `测试 · 成绩保存失败：${err.message}`;
+            }
+        });
     }
     function closeContent() {
         const viewer = $('viewer');
         const frame = $('viewerFrame');
         if (!viewer) return;
         viewer.hidden = true;
+        viewerUnit = null;
         if (frame) frame.src = 'about:blank';
         document.body.classList.remove('viewer-open');
+        savingResult.finally(() => refresh());
+    }
+    function openHall() {
+        $('dialog').close();
+        renderHall();
+        $('hall').hidden = false;
+        document.body.classList.add('viewer-open');
+        $('hall').querySelector('[data-action="close-hall"]').focus();
+    }
+    function closeHall() {
+        const hall = $('hall');
+        if (!hall || hall.hidden) return;
+        hall.hidden = true;
+        if ($('viewer').hidden) document.body.classList.remove('viewer-open');
     }
     function unitActions(u) {
         // 三项都进真实页面：学习页 / 测试页 / 学生端本单元错题本（需登录）
@@ -230,11 +338,35 @@
             u.studyUrl ? u.studyUrl : studentOpenUrl('study', u),
             u
         );
+        if (u.moduleType === GENDU) {
+            const href = demo && studyHref ? `${studyHref}${studyHref.includes('?') ? '&' : '?'}v2demo=1` : studyHref;
+            return `<div class="unit-actions" role="group" aria-label="本单元可选">
+            ${linkBtn('primary', href, u.route === 'passed' ? '再练一遍' : '开始跟读', '暂无跟读链接')}
+        </div>
+        <p class="hint">跟读没有单独的测试。练习时可以看原文、调语速，用 1 倍速及以上跟读整篇并达到过关线，这一关就会点亮。</p>`;
+        }
         const speakingScoped = /^speaking_/.test(u.moduleType || '') && u.contentRef && Object.keys(u.contentRef).length > 0;
         const canOpenTest = u.hasUnitTest || speakingScoped;
+        const p2Hints = {
+            speaking_p1: '测试从本单元随机抽 5 题，通过 4 题就过关。每题只给题目和四步名称，要扣题、四步都答到，并说出至少 30 个词。',
+            speaking_complex: '测试从本单元随机抽 5 句，只给中文，限时说出英文。骨架说对、其余内容大体一致算这句通过，5 句里通过 4 句就过关。',
+            speaking_p2_material: '先学素材、逐句说英文，再做背诵测试。测试只给步骤名称，一口气背完整段英文，各步都到位才算过关。',
+            speaking_p2_apply: '测试从本单元随机抽 2 道题，两道都通过才过关。每道题要说满 1 分钟、答全小问，并用上合适的素材。'
+        };
+        const p1Keys = (u.contentRef && u.contentRef.questionKeys) || [];
+        const p2Hint = u.moduleType === 'speaking_p1' && p1Keys.length > 1 && p1Keys.length < 5
+            ? `测试考本单元全部 ${p1Keys.length} 题，通过 ${p1Keys.length - 1} 题就过关。每题只给题目和四步名称，要扣题、四步都答到，并说出至少 30 个词。`
+            : p2Hints[u.moduleType];
         const testHref = canOpenTest
-            ? withUnitScope(!demo && u.testPlanItemId ? studentOpenUrl('test', u) : testPageUrl(u), u)
+            ? withUnitScope(!demo && u.testPlanItemId && !p2Hint && !MAP_RECORDED.has(u.moduleType) ? studentOpenUrl('test', u) : testPageUrl(u), u)
             : '';
+        if (p2Hint) {
+            return `<div class="unit-actions" role="group" aria-label="本单元可选">
+            ${linkBtn('primary', studyHref, '学习', '暂无学习链接')}
+            ${linkBtn('primary', testHref, u.route === 'passed' ? '复测' : '测试', '暂无本单元测试页')}
+        </div>
+        <p class="hint">${p2Hint}</p>`;
+        }
         const wrongHref = studentOpenUrl('wrong', u);
         const moduleHref = studentModuleWrongUrl(u.moduleType);
         const unitWrong = wrongLabel('本关错题本', u.wrongCount);
@@ -256,11 +388,25 @@
             else localStorage.setItem(name, value);
         } catch { /* 禁用本地存储时仅在当前页记忆选择 */ }
     }
+    function rememberFocus() {
+        const u = selected();
+        if (u) stored('focus', JSON.stringify({ unitId: u.unitId, moduleType: u.moduleType }));
+    }
+    function lastFocus() {
+        try {
+            const saved = JSON.parse(stored('focus') || 'null');
+            if (!saved) return null;
+            if (view.unitById[saved.unitId]) return saved.unitId;
+            const sub = view.subjects.find(s => s.moduleType === saved.moduleType);
+            return sub ? candidate(sub.units)?.unitId : null;
+        } catch { return null; }
+    }
     function setGoal(id) {
         goalId = id;
         stored('goal', id);
     }
     function showState(title, text, buttons = '') {
+        closeHall();
         $('board').hidden = $('summary').hidden = true;
         $('state').hidden = false;
         $('state').innerHTML = `<h2>${title}</h2><p>${esc(text)}</p>${buttons}`;
@@ -268,6 +414,7 @@
     function clearSession() {
         view = selectedId = goalId = resultTitle = null;
         $('dialog').close();
+        closeHall();
         $('draft').hidden = $('plan').hidden = $('error').hidden = true;
         $('feedback').textContent = '';
         $('plan').textContent = '';
@@ -298,7 +445,7 @@
             accept(result.data);
             $('error').hidden = true;
             const who = accountText();
-            $('status').textContent = `${who ? who + ' · ' : ''}平台数据库 · 计划清单、阶段测与错题本 · ${time.format(Date.now())} 更新（北京时间）· 前台每 15 秒查询`;
+            $('status').textContent = `${who ? who + ' · ' : ''}平台数据库 · 全部关卡、阶段测与错题本 · ${time.format(Date.now())} 更新（北京时间）· 前台每 15 秒查询`;
         } catch {
             if (!view) {
                 $('status').textContent = '平台数据库 · 读取失败';
@@ -340,7 +487,7 @@
                 }
             } catch { /* 无有效快照时只显示当前清单 */ }
         }
-        stored('plan', JSON.stringify(view.units.map(u => u.unitId)));
+        stored('plan', JSON.stringify(view.planUnitIds || []));
         planNotice(changes.plan);
         const fresh = prev ? raw.test_attempts.filter(a => !seen.has(a.id)) : [];
         seen = new Set(raw.test_attempts.map(a => a.id));
@@ -361,13 +508,15 @@
         $('board').hidden = $('summary').hidden = false;
         // 从原学生端返回时，关掉对应单元的说明，露出地图上的过关反馈。
         if (panel === 'unit' && $('dialog').open && selected() &&
-            fresh.some(a => a.module_type === selected().moduleType &&
+            fresh.some(a => a.unit_id === selected().unitId || a.module_type === selected().moduleType &&
                 [...(selected().unitTests || []), ...(selected().stageTests || [])].some(t => t.title === a.test_title))) {
             $('dialog').close();
         }
         const just = achievedId || changes.passed[0] || changes.restored[0] || changes.pending[0];
         if (!selected() || (just && !changes.plan && !$('dialog').open)) {
-            let pick = just || goal()?.unitId || view.units[0].unitId;
+            const remembered = !prev && lastFocus();
+            restoreScroll = !!remembered;
+            let pick = just || remembered || goal()?.unitId || view.units[0].unitId;
             if (!prev && (startModule || startZone)) {
                 const fromModule = startModule && view.subjects.find(s => s.moduleType === startModule);
                 const fromZone = startZone && view.zones.find(z => z.key === startZone);
@@ -406,7 +555,7 @@
                 : `${changes.dropped.length} 个单元进入复测区，已过的关都在。`;
         } else if (fresh.length) {
             const a = fresh.at(-1);
-            note = `${a.test_title} · ${a.score} 分，达标线 ${a.threshold} 分。` +
+            note = `${a.test_title} · 正确率 ${scoreText(a.score)}%，达标 ${scoreText(a.threshold)}%。` +
                 (a.passed ? '已达标。' : '可以先练错题，再来试试。');
         } else if (event === 'time') note = '已模拟 10 天后的掌握度，过关数不变。';
         if (note) line.innerHTML = `${icon('bolt')}<strong>刚刚</strong><span>${esc(note)}</span>`;
@@ -417,13 +566,29 @@
     }
 
     function render(changes) {
+        rememberFocus();
         const focus = document.activeElement?.dataset;
         const {route, badges} = view;
         const {subject, stage} = stageFor(selected());
         const zone = view.zones.find(z => z.key === subject.zoneKey);
-        $('count').innerHTML = `${route.passed}<small> / ${route.total}</small>`;
-        $('fill').style.width = `${route.total ? route.passed * 100 / route.total : 0}%`;
+        const share = route.total ? route.passed * 100 / route.total : 0;
+        const shown = route.passed && share < 1 ? '<1' : Math.floor(share);
+        $('count').textContent = route.passed;
+        $('left').textContent = route.remaining;
+        $('fill').style.width = `${share}%`;
+        $('fill').classList.toggle('empty', !route.passed);
+        $('overall').style.setProperty('--share-n', share / 100);
+        $('overall').classList.toggle('lit-bar', route.passed > 0);
+        $('barStart').textContent = route.passed;
+        $('barEnd').textContent = route.total;
+        $('overallNote').textContent = route.remaining ? `已完成 ${shown}%` : '已全部过关';
+        $('overall').setAttribute('aria-label', `查看全程进度：已过关 ${route.passed} 关，还差 ${route.remaining} 关，共 ${route.total} 关`);
         $('awards').innerHTML = `${medal}<span>段徽章</span> ${badges.earned}<small>/ ${badges.total}</small>`;
+        const owned = figureCount();
+        $('figures').innerHTML = `${figureMark}<span>手办馆</span> ${owned}`;
+        $('figures').setAttribute('aria-label', `手办收藏馆，已收藏 ${owned} 个`);
+        $('hallCount').textContent = Hall ? `${owned} / ${Hall.slots.length}` : String(owned);
+        if (!$('hall').hidden) renderHall();
         $('zones').innerHTML = view.zones.map(z => `<button data-action="zone" data-id="${z.key}"
             aria-pressed="${subject.zoneKey === z.key}">${icon(z.key)}${z.name}<small>${z.passed}/${z.total}</small></button>`).join('');
         $('subjects').innerHTML = zone.subjects.map(s => `<button data-action="subject" data-id="${esc(s.moduleType)}"
@@ -431,7 +596,8 @@
             <strong>${esc(s.name)}</strong><small>${s.passed}/${s.total}</small></button>`).join('');
         $('subject').innerHTML = `<h3>${esc(zone.name)} · ${zone.subjects.length} 个训练板块</h3>
             <p>本区 ${zone.passed}/${zone.total} 关 · 当前看 <b>${esc(subject.name)}</b>
-            （${subject.passed}/${subject.total} · ${stage.label}${stage.complete ? '徽章已点亮' : `距徽章差 ${stage.total - stage.passed}`}）</p>`;
+            （${subject.passed}/${subject.total} · ${stage.label}${stage.complete ? '徽章已点亮' : `距徽章差 ${stage.total - stage.passed}`}）</p>
+            <p class="module-pass">${esc(subjectPassLine(subject))}</p>`;
         $('pager').innerHTML = `<button data-action="prev" aria-label="上一段" ${stage.index ? '' : 'disabled'}>${icon('prev')}</button>
             <button data-action="modules">${stage.index + 1} / ${subject.stages.length}</button>
             <button data-action="next" aria-label="下一段" ${stage.index + 1 === subject.stages.length ? 'disabled' : ''}>${icon('next')}</button>`;
@@ -452,6 +618,13 @@
         const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
         const focusUnit = [...$('trail').querySelectorAll('.unit[data-id]')].find(el => el.dataset.id === selectedId);
         const board = $('trail').querySelector(`.module-board[data-module="${subject.moduleType}"]`);
+        if (restoreScroll && board) {
+            restoreScroll = false;
+            if (board !== $('trail').firstElementChild) board.scrollIntoView({block: 'start', inline: 'nearest'});
+            focusUnit?.scrollIntoView({block: 'nearest', inline: 'nearest'});
+            return;
+        }
+        restoreScroll = false;
         (focusUnit || board)?.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: smooth});
     }
 
@@ -462,13 +635,15 @@
         const studied = !passed && u.route !== 'pending' && u.studied;
         const num = u.unitNo || u.indexInSubject + 1;
         const tip = u.mastery.value === null || !passed ? label(u) : `${label(u)} · ${pct(u.mastery.value)}`;
+        const shown = passed && u.mastery.value !== null ? pct(u.mastery.value)
+            : (!passed && u.lastScore != null ? `${Math.round(u.lastScore)}%` : tip);
         return `<button class="unit ${u.route} ${studied ? 'studied' : ''} ${target ? 'target' : ''} ${lit ? 'lit' : ''} ${u.mastery.state}"
             data-action="unit" data-id="${esc(u.unitId)}" aria-current="${selected() === u}"
             title="${esc(u.title)} · ${tip}"
             aria-label="${esc(u.title)}，${tip}${target ? '，当前目标' : ''}">
             <span class="no">${passed ? icon('check') : num}</span>
             <span class="name">${esc(u.title)}</span>
-            <span class="st">${target ? (goalId ? '我的目标' : '下一关') : (passed && u.mastery.value !== null ? pct(u.mastery.value) : tip)}</span>
+            <span class="st">${target && u.lastScore == null && !(passed && u.mastery.value !== null) ? (goalId ? '我的目标' : '下一关') : shown}</span>
         </button>`;
     }
 
@@ -497,9 +672,10 @@
                         <h4>${esc(sub.name)}</h4>
                         <p>${sub.passed}/${sub.total} 关 · ${sub.stages.length} 段
                         ${sub.pending ? ` · 折算待定 ${sub.pending}` : ''}</p>
+                        <p class="module-pass">${esc(subjectPassLine(sub))}</p>
                     </div>
                     <div class="module-actions">
-                        <a href="${esc(studentModuleWrongUrl(sub.moduleType))}" data-open-content="${esc(studentModuleWrongUrl(sub.moduleType))}">${esc(wrongLabel('训练错题本', sub.wrongCount))}</a>
+                        ${sub.moduleType === GENDU || /^speaking_(p1$|p2_|complex$)/.test(sub.moduleType) ? '' : `<a href="${esc(studentModuleWrongUrl(sub.moduleType))}" data-open-content="${esc(studentModuleWrongUrl(sub.moduleType))}">${esc(wrongLabel('训练错题本', sub.wrongCount))}</a>`}
                         <button data-action="subject" data-id="${esc(sub.moduleType)}">${active ? '当前板块' : '看这个板块'}</button>
                     </div>
                 </header>
@@ -525,6 +701,8 @@
         if (u.route === 'pending') text = '多单元阶段测已达标，仍需本单元单测过关才计入';
         if (passed) text = (u.mastery.value === null ? '暂无掌握度估算' : `掌握度 <b>${pct(u.mastery.value)}</b> · ${mastery(u)}`) +
             (st.complete ? ' · 本段徽章已点亮' : ' · 复测不影响过关数');
+        else if (u.lastScore != null) text = `上次正确率 <b>${Math.round(u.lastScore)}%</b>，未过关` +
+            (u.lastThreshold == null ? '' : ` · 达标 ${scoreText(u.lastThreshold)}%`);
         let kicker = resultTitle || (current ? (goalId ? '我的目标' : '下一关') : passed ? '已过关' : '查看单元');
         if (!next && !resultTitle) {
             kicker = view.route.pending ? `还有 ${view.route.pending} 关待折算` : '已全部过关';
@@ -548,7 +726,8 @@
     }
 
     function unitRow(u) {
-        const data = u.mastery.value === null ? '' : ' ' + pct(u.mastery.value);
+        const data = u.mastery.value !== null ? ' ' + pct(u.mastery.value)
+            : (u.lastScore == null ? '' : ' ' + Math.round(u.lastScore) + '%');
         const n = u.unitNo || u.indexInSubject + 1;
         return `<button class="row ${u.route}" data-action="unit" data-id="${esc(u.unitId)}">
             <b>${u.route === 'passed' ? icon('check') : n}</b>
@@ -556,7 +735,7 @@
             ${u === goal() ? '<em>目标</em>' : ''}${icon('next')}</button>`;
     }
     function catalog(subjects) {
-        return subjects.map(s => `<h3>${esc(s.name)} · ${s.passed}/${s.total} 关</h3>` +
+        return subjects.map(s => `<h3>${esc(s.name)} · ${s.passed}/${s.total} 关</h3><p class="module-pass">${esc(subjectPassLine(s))}</p>` +
             s.stages.map(st => `<details ${st.unitIds.includes(selectedId) ? 'open' : ''}>
                 <summary>${st.label}　${st.passed}/${st.total} 关　${st.complete ? '徽章已点亮' :
                     st.pending ? `待定 ${st.pending} 关` : `还差 ${st.total-st.passed} 关`}</summary>
@@ -572,10 +751,14 @@
             const m = u.mastery;
             const last = u.evidence.attempts.filter(a => a.passed).at(-1);
             info += m.value === null ? `<p>${esc(m.note)}</p>` :
-                `<h3>掌握度 ${pct(m.value)} · ${mastery(u)}</h3><p>「${esc(last.test_title)}」${date.format(m.lastPassAt)} 达标：${m.lastPassScore} 分，达标线 ${last.threshold} 分。${m.retestFailed ? '上次复测未达标。' : ''}复测不影响过关数。</p>`;
-        } else if (u.route === 'pending') {
+                `<h3>掌握度 ${pct(m.value)} · ${mastery(u)}</h3><p>「${esc(last.test_title)}」${date.format(m.lastPassAt)} 达标：正确率 ${scoreText(m.lastPassScore)}%，达标 ${scoreText(last.threshold)}%。${m.retestFailed ? '上次复测未达标。' : ''}复测不影响过关数。</p>`;
+        } else if (u.lastScore != null) {
+            info += `<p>上次测试正确率 <strong>${Math.round(u.lastScore)}%</strong>${
+                u.lastThreshold == null ? '' : `，达标 ${scoreText(u.lastThreshold)}%`}，未过关。</p>`;
+        }
+        if (u.route === 'pending') {
             info += `<p>「${esc(u.evidence.testTitle)}」一次覆盖 ${u.evidence.coveredCount} 个单元，已经达标。但过关按「一单元一测」：多单元阶段测<strong>不算</strong>本格完成，还须做本单元自己的过关测试。</p>`;
-        } else if (!u.hasUnitTest) {
+        } else if (u.route !== 'passed' && !u.hasUnitTest) {
             const speakingScoped = /^speaking_/.test(u.moduleType || '') && u.contentRef && Object.keys(u.contentRef).length > 0;
             info += `<p>${speakingScoped
                 ? (u.stageTests
@@ -667,7 +850,11 @@
         if (action === 'refresh') return refresh();
         if (action === 'close') return $('dialog').close();
         if (action === 'close-viewer') return closeContent();
+        if (action === 'close-hall') return closeHall();
         if (action === 'rules') return openPanel(action);
+        if (action === 'figures') return openHall();
+        if (action === 'hall-zone') { hallZone = id; renderHall(); return; }
+        if (action === 'hall-rarity') { hallRarity = id; renderHall(); return; }
         if (!view?.units.length) return;
         const u = view.unitById[id];
         const {subject, stage} = stageFor(selected());
@@ -691,7 +878,7 @@
         case 'pick': setGoal(id); navigate(u); break;
         case 'clear': setGoal(null); navigate(goal()); break;
         case 'stage':
-            if (u) selectedId = u.unitId;
+            if (u) { selectedId = u.unitId; rememberFocus(); }
             openPanel(action, u || selected());
             break;
         case 'review': case 'catalog': case 'awards': case 'modules':
@@ -701,8 +888,10 @@
     });
 
     $('catalog').innerHTML = `${icon('map')}全部关卡`;
+    window.addEventListener('resize', () => { if (!$('hall').hidden) renderHall(); });
     if (demo) startDemo();
     else {
+        window.addEventListener('message', onViewerMessage);
         document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
         window.addEventListener('focus', refresh);
         refresh();

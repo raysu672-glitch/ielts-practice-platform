@@ -78,7 +78,6 @@ LISTENING_SYNONYM_QUESTION_COUNT = 120
 LISTENING_SYNONYM_PER_UNIT = 5
 SENTENCE_COUNT = 60
 SENTENCE_PER_UNIT = 5
-SPEAKING_P2_APPLY_QUESTION_COUNT = 56
 SPEAKING_P2_APPLY_PER_UNIT = 5
 
 WRITING_PHRASE_CATEGORIES = [
@@ -104,15 +103,16 @@ _PHRASE_ITEM_RE = re.compile(
 )
 SPEAKING_COMPLEX_PATTERNS = [f"p{i}" for i in range(1, 8)]
 SPEAKING_COMPLEX_ADV = [f"a{i}" for i in range(1, 11)]
-SPEAKING_P2_MATERIALS = [
-    ("yumeng", "朋友·雨萌"),
-    ("sun", "明星·孙颖莎"),
-    ("movie", "影视·夏洛特烦恼"),
-    ("badminton", "运动·羽毛球"),
-    ("bear", "动物·熊"),
-    ("basketball", "运动·篮球"),
-    ("tianchi", "地点·天池"),
-    ("robot", "科技·机器人"),
+_SPEAKING_P2_MATERIALS_FALLBACK = [
+    ("spirit-1", "喜欢、放松、还想再来"),
+    ("spirit-2", "佩服、感激、有好感"),
+    ("spirit-3", "满意、放心、觉得值得"),
+    ("spirit-4", "着急、卡住、无奈"),
+    ("spirit-5", "无聊、失望、不想再来"),
+    ("spirit-6", "支持、觉得有必要（只用于法律题）"),
+    ("spirit-7", "为什么觉得是这样（判断，不是心情）"),
+    ("spirit-8", "为什么这样选 / 为什么这样做（理由）"),
+    ("spirit-gain", "可选：一句能力收获"),
 ]
 LISTENING_GENDU_LESSONS = [
     ("p1", "C4T1S1", "学校出行"),
@@ -194,6 +194,75 @@ LISTENING_BASIC_GROUP_COUNT = _listening_group_count(
     "listening_basic.html", LISTENING_BASIC_WORDS_PER_GROUP, _LISTENING_BASIC_GROUP_FALLBACK
 )
 
+def _load_p2_materials() -> list[tuple[str, str]]:
+    """读口语 P2 背素材页同一份素材库（p2-anchors-data.js）。"""
+    path = _REPO_ROOT / "sources" / "kouyulianxi" / "p2-anchors-data.js"
+    try:
+        text = path.read_text(encoding="utf-8")
+        start = text.find("{", text.index("P2_ANCHOR_BANK ="))
+        data, _ = json.JSONDecoder().raw_decode(text[start:])
+        packs = [
+            (str(p["id"]), str(p.get("name") or p["id"]))
+            for p in data.get("packs") or []
+            if isinstance(p, dict) and p.get("id")
+        ]
+    except (OSError, ValueError, AttributeError):
+        packs = []
+    return packs or list(_SPEAKING_P2_MATERIALS_FALLBACK)
+
+
+SPEAKING_P2_MATERIALS = _load_p2_materials()
+
+
+def load_p2_questions() -> list[dict[str, Any]]:
+    """读口语 P2 套题页同一份题库（p2-data.js）。"""
+    path = _REPO_ROOT / "sources" / "kouyulianxi" / "p2-data.js"
+    marker = "\n  questions: "
+    try:
+        text = path.read_text(encoding="utf-8")
+        data, _ = json.JSONDecoder().raw_decode(text[text.index(marker) + len(marker):])
+    except (OSError, ValueError):
+        return []
+    return [q for q in data if isinstance(q, dict)] if isinstance(data, list) else []
+
+
+SPEAKING_P2_APPLY_QUESTION_COUNT = len(load_p2_questions()) or 63
+
+
+def load_complex_bank() -> dict[str, dict[str, Any]]:
+    """读口语复合句页同一份题库（complex-sentences.html），按 p1 / a1 等 id 索引。"""
+    path = _REPO_ROOT / "sources" / "kouyulianxi" / "complex-sentences.html"
+    try:
+        text = path.read_text(encoding="utf-8")
+        block = text[text.index("const PATTERNS = ["):text.index("let G = {")]
+    except (OSError, ValueError):
+        return {}
+    bank: dict[str, dict[str, Any]] = {}
+    for m in re.finditer(
+        r'id:"([pa]\d+)",\s*name:"([^"]+)"[\s\S]*?skeleton:"([^"]+)"[\s\S]*?items:\[([\s\S]*?)\n\]', block
+    ):
+        pid, name, skeleton, body = m.groups()
+        items = []
+        for im in re.finditer(r'cn:"([^"]*)",\s*ans:(\[[^\]]*\])', body):
+            try:
+                ans = [str(a) for a in json.loads(im.group(2))]
+            except ValueError:
+                continue
+            en = re.sub(r"\[(\d+)\]", lambda s: ans[int(s.group(1))], skeleton)
+            en = re.sub(r"\s{2,}", " ", re.sub(r"\s+([.,!?])", r"\1", en)).strip()
+            items.append({"cn": im.group(1), "ans": ans, "en": en})
+        if items:
+            bank[pid] = {"id": pid, "name": name, "skeleton": skeleton, "items": items}
+    return bank
+
+
+SPEAKING_COMPLEX_NAMES = {pid: row["name"] for pid, row in load_complex_bank().items()}
+
+
+def speaking_complex_title(kind: str, pid: str) -> str:
+    fallback = f"{'词组' if kind == 'adv' else '句型'}{pid}"
+    return f"复合句 · {SPEAKING_COMPLEX_NAMES.get(pid) or fallback}"
+
 EXPECTED_TASK_UNIT_COUNTS = {
     "reading_synonym": 23,
     "dictation": DICTATION_GROUP_COUNT,
@@ -205,8 +274,8 @@ EXPECTED_TASK_UNIT_COUNTS = {
     "listening_p4_speed": 24,
     "speaking_complex": 17,
     "speaking_p1": 18,
-    "speaking_p2_material": 8,
-    "speaking_p2_apply": 12,
+    "speaking_p2_material": len(SPEAKING_P2_MATERIALS),
+    "speaking_p2_apply": -(-SPEAKING_P2_APPLY_QUESTION_COUNT // SPEAKING_P2_APPLY_PER_UNIT),
 }
 
 
@@ -222,7 +291,83 @@ def _task_units_seed_complete(conn: sqlite3.Connection) -> bool:
     for mt, n in EXPECTED_TASK_UNIT_COUNTS.items():
         if got.get(mt, 0) < n:
             return False
-    return True
+    active_p2 = {
+        r["unit_id"]: r["title"]
+        for r in conn.execute(
+            "SELECT unit_id, title FROM task_units WHERE module_type='speaking_p2_material' AND is_active=1"
+        )
+    }
+    if active_p2 != {f"speaking_p2_mat_{mid}": name for mid, name in SPEAKING_P2_MATERIALS}:
+        return False
+    active_complex = {
+        r["unit_id"]: r["title"]
+        for r in conn.execute(
+            "SELECT unit_id, title FROM task_units WHERE module_type='speaking_complex' AND is_active=1"
+        )
+    }
+    for kind, ids in (("pattern", SPEAKING_COMPLEX_PATTERNS), ("adv", SPEAKING_COMPLEX_ADV)):
+        for pid in ids:
+            if active_complex.get(f"speaking_complex_{kind}_{pid}") != speaking_complex_title(kind, pid):
+                return False
+    last = conn.execute(
+        "SELECT study_url FROM task_units WHERE module_type='speaking_p2_apply' AND is_active=1 "
+        "ORDER BY unit_no DESC LIMIT 1"
+    ).fetchone()
+    return bool(last) and str(last["study_url"] or "").endswith(f"&to={SPEAKING_P2_APPLY_QUESTION_COUNT - 1}")
+
+
+def _retire_stale_p2_materials(conn: sqlite3.Connection) -> None:
+    """停用旧 P2 素材单元，并把仍在排课里的条目按原顺序换到现行素材。"""
+    current = [f"speaking_p2_mat_{mid}" for mid, _ in SPEAKING_P2_MATERIALS]
+    keep = set(current)
+    stale = [
+        r for r in conn.execute(
+            "SELECT unit_id, unit_no FROM task_units WHERE module_type='speaking_p2_material' AND is_active=1"
+        ).fetchall()
+        if r["unit_id"] not in keep
+    ]
+    if not stale:
+        return
+    mapping = {
+        r["unit_id"]: current[min(max(int(r["unit_no"] or 1), 1), len(current)) - 1]
+        for r in stale
+    }
+    for table in ("plan_items", "plan_items_draft"):
+        rows = conn.execute(
+            f"""
+            SELECT id, student_id, unit_id, test_unit_ids FROM {table}
+            WHERE status!='removed'
+              AND (unit_id LIKE 'speaking_p2_mat_%' OR test_unit_ids LIKE '%speaking_p2_mat_%')
+            """
+        ).fetchall()
+        taken = {(r["student_id"], r["unit_id"]) for r in rows if r["unit_id"] in keep}
+        for r in rows:
+            uid = r["unit_id"]
+            if uid in mapping:
+                new_uid = mapping[uid]
+                if (r["student_id"], new_uid) in taken:
+                    conn.execute(f"UPDATE {table} SET status='removed' WHERE id=?", (r["id"],))
+                    if table == "plan_items":
+                        conn.execute(
+                            "DELETE FROM daily_tasks WHERE plan_item_id=? AND state IN ('todo', 'in_progress')",
+                            (r["id"],),
+                        )
+                    continue
+                taken.add((r["student_id"], new_uid))
+                conn.execute(f"UPDATE {table} SET unit_id=? WHERE id=?", (new_uid, r["id"]))
+                if table == "plan_items":
+                    conn.execute("DELETE FROM task_unit_progress WHERE plan_item_id=?", (r["id"],))
+            covered = _parse_json_list(r["test_unit_ids"])
+            if any(u in mapping for u in covered):
+                remapped = list(dict.fromkeys(mapping.get(u, u) for u in covered))
+                conn.execute(
+                    f"UPDATE {table} SET test_unit_ids=? WHERE id=?",
+                    (json.dumps(remapped, ensure_ascii=False), r["id"]),
+                )
+    conn.executemany(
+        "UPDATE task_units SET is_active=0 WHERE unit_id=?",
+        [(uid,) for uid in mapping],
+    )
 
 
 def _has_excess_units(conn: sqlite3.Connection) -> bool:
@@ -1048,7 +1193,7 @@ def seed_mvp_units(conn: sqlite3.Connection) -> None:
             module_type="speaking_complex",
             parent_module="speaking",
             unit_no=c_no,
-            title=f"复合句 · 句型{pid}",
+            title=speaking_complex_title("pattern", pid),
             content_ref={"kind": "pattern", "id": pid, "scope_total": 10},
             est_minutes=25,
             completion_rule="three_tracks",
@@ -1062,12 +1207,23 @@ def seed_mvp_units(conn: sqlite3.Connection) -> None:
             module_type="speaking_complex",
             parent_module="speaking",
             unit_no=c_no,
-            title=f"复合句 · 词组{aid}",
+            title=speaking_complex_title("adv", aid),
             content_ref={"kind": "adv", "id": aid, "scope_total": 10},
             est_minutes=25,
             completion_rule="three_tracks",
             study_url=f"/kouyulianxi/index.html?part=p1&p1=complex&kind=adv&id={aid}",
         )
+    for table in ("plan_items", "plan_items_draft"):
+        for r in conn.execute(
+            f"SELECT id, test_title FROM {table} WHERE test_title LIKE '%复合句 · %'"
+        ).fetchall():
+            new_title = re.sub(
+                r"复合句 · (句型|词组)([pa]\d+)",
+                lambda m: speaking_complex_title("adv" if m.group(1) == "词组" else "pattern", m.group(2)),
+                r["test_title"],
+            )
+            if new_title != r["test_title"]:
+                conn.execute(f"UPDATE {table} SET test_title=? WHERE id=?", (new_title, r["id"]))
 
     p1_keys = _load_p1_question_keys()
     if not p1_keys:
@@ -1109,6 +1265,7 @@ def seed_mvp_units(conn: sqlite3.Connection) -> None:
             completion_rule="material_once",
             study_url=f"/kouyulianxi/index.html?part=p2&mode=memorize&material={mid}",
         )
+    _retire_stale_p2_materials(conn)
 
     for i in range(0, SPEAKING_P2_APPLY_QUESTION_COUNT, SPEAKING_P2_APPLY_PER_UNIT):
         unit_no = i // SPEAKING_P2_APPLY_PER_UNIT + 1

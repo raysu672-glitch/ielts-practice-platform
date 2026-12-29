@@ -73,14 +73,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '',
                          'spiritNote': '第 7 类，约 30 秒',
                          'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                                           '从他做事的方式能看出来，不像做给别人看',
-                                           '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                                           '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                                           '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                                            '所以我才觉得她是有创造力的人'],
                          'spiritEn': 'I think so because this is how he/she usually is, not just once. You '
                                      "can see it in the way he/she does things, and it doesn't feel like a "
-                                     'show for other people. Over time, that same quality keeps showing up, '
-                                     "so it isn't a lucky moment. I didn't come to this idea after only one "
-                                     "day. That's why I think he/she is a creative person.",
+                                     'show for other people. It comes across as something completely '
+                                     'natural, even in small everyday situations. Over time, that same '
+                                     "quality keeps showing up, so it isn't a lucky moment. I didn't come to "
+                                     'this idea after only one day. Other people who know him/her would '
+                                     "probably say the same. That's why I think he/she is a creative person.",
                          'gainEn': ''},
              '擅长做手工的人': {'num': 2,
                          'title': '擅长做手工的人',
@@ -138,14 +140,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '',
                          'spiritNote': '第 7 类，约 30 秒',
                          'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                                           '从他做事的方式能看出来，不像做给别人看',
-                                           '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                                           '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                                           '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                                            '所以我才觉得她擅长做手工'],
                          'spiritEn': 'I think so because this is how he/she usually is, not just once. You '
                                      "can see it in the way he/she does things, and it doesn't feel like a "
-                                     'show for other people. Over time, that same quality keeps showing up, '
-                                     "so it isn't a lucky moment. I didn't come to this idea after only one "
-                                     "day. That's why I think he/she is good at making things by hand.",
+                                     'show for other people. It comes across as something completely '
+                                     'natural, even in small everyday situations. Over time, that same '
+                                     "quality keeps showing up, so it isn't a lucky moment. I didn't come to "
+                                     'this idea after only one day. Other people who know him/her would '
+                                     "probably say the same. That's why I think he/she is good at making "
+                                     'things by hand.',
                          'gainEn': ''},
              '送朋友的礼物': {'num': 3,
                         'title': '送朋友的礼物',
@@ -199,15 +204,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                         'spiritNum': 8,
                         'spiritSub': '8A',
                         'spiritNote': '8A，约 30 秒',
-                        'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用',
-                                          '不是只图一时好看',
-                                          '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通',
+                        'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用，不是只图一时好看',
+                                          '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在',
+                                          '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适',
                                           '所以我会这样选'],
                         'spiritEn': 'I would go with this because it actually fits the situation, and it '
                                     'would be useful, not just something that looks good at first. I also '
                                     "think it matters in the long run, so it wouldn't be forgotten after a "
-                                    'short time. When I compare it with other options, this one still makes '
-                                    "more sense to me. That's why I would choose it.",
+                                    'short time. The value should still be there months or even years later. '
+                                    'When I compare it with other options, this one still makes more sense '
+                                    'to me. Other choices have good points, but none of them feels as right '
+                                    "as this one. That's why I would choose it.",
                         'gainEn': ''},
              '和朋友度过的愉快夜晚': {'num': 4,
                             'title': '和朋友度过的愉快夜晚',
@@ -268,14 +275,15 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                             'spiritNote': '第 1 类，约 30 秒',
                             'spiritZhSteps': ['喜欢这里',
                                               '一到就放松，能暂时忘掉平时的压力，也不用赶',
-                                              '离开时这感觉还在，已经想再来',
+                                              '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
                                               '所以我喜欢，还想再去'],
                             'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can "
                                         "forget about my usual stress for a while. I don't have to rush, and "
                                         'my mind feels clearer than it does on a normal day. When I leave, I '
                                         'already want to go again, because that easy feeling stays with me '
-                                        "for a bit. That's why I enjoy it, and that's why I'd like to go "
-                                        'back.',
+                                        'for a bit. Even on a busy day, just thinking about it can put me in '
+                                        "a better mood and make me smile. That's why I enjoy it, and that's "
+                                        "why I'd like to go back.",
                             'gainEn': ''},
              '印象深刻的聚会': {'num': 5,
                          'title': '印象深刻的聚会',
@@ -328,12 +336,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritNum': 1,
                          'spiritSub': '',
                          'spiritNote': '第 1 类／换词版，约 30 秒',
-                         'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以这件事才让我印象深刻'],
+                         'spiritZhSteps': ['喜欢这里',
+                                           '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                                           '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                                           '所以这件事才让我印象深刻'],
                          'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                                      "about my usual stress for a while. I don't have to rush, and my mind "
                                      'feels clearer than it does on a normal day. When I leave, I already '
                                      'want to go again, because that easy feeling stays with me for a bit. '
-                                     "That's why it impressed me.",
+                                     'Even on a busy day, just thinking about it can put me in a better mood '
+                                     "and make me smile. That's why it impressed me.",
                          'gainEn': ''},
              '喜欢拜访但不想住的家': {'num': 6,
                             'title': '喜欢拜访但不想住的家',
@@ -392,15 +404,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                             'spiritSub': '',
                             'spiritNote': '第 4 类／换词版，约 30 秒',
                             'spiritZhSteps': ['不想住，因为不适合日常',
-                                              '短住可以，长住就放松不了，也难按自己的方式做事',
-                                              '住几天也会一直觉得不对劲',
+                                              '短住可以，长住就放松不了，也难按自己的方式做事；大概很快就会想念平时的生活节奏',
+                                              '住几天也会一直觉得不对劲；一开始无所谓的小事也会开始让我难受',
                                               '所以我喜欢去，但不想住'],
                             'spiritEn': "I wouldn't like to live there because it doesn't feel comfortable "
                                         'for daily life. A short visit is fine, but if I stayed there, I '
                                         "don't think I could really relax or get things done in my own way. "
-                                        "I'd keep feeling it wasn't quite right for me, even after a few "
-                                        "days. That's why I like to visit, but I wouldn't like to live "
-                                        'there.',
+                                        "I'd probably miss my usual routine quite quickly. I'd keep feeling "
+                                        "it wasn't quite right for me, even after a few days. Small things "
+                                        "that seem fine at first would start to bother me. That's why I like "
+                                        "to visit, but I wouldn't like to live there.",
                             'gainEn': ''},
              '有健康习惯和作息的人': {'num': 7,
                             'title': '有健康习惯和作息的人',
@@ -458,15 +471,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                             'spiritSub': '',
                             'spiritNote': '第 2 类，约 30 秒',
                             'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                                              '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                                              '现在还记得从他那儿学到的，仍然看得上他',
+                                              '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                                              '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                                               '这就是我对他的感觉'],
                             'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for "
                                         'me. When I think about this person, I feel I was lucky to meet '
                                         'him/her, not just because of one moment, but because of the way '
-                                        'he/she treats people. I still look up to him/her, and I often '
-                                        "remember the things I learned from this person. That's how I feel "
-                                        'about him/her.',
+                                        'he/she treats people. He/she is always patient and kind, even when '
+                                        'things get difficult. I still look up to him/her, and I often '
+                                        'remember the things I learned from this person. Sometimes I try to '
+                                        "follow that example in my own life. That's how I feel about "
+                                        'him/her.',
                             'gainEn': ''},
              '喜欢在家/花园种植物的人': {'num': 8,
                               'title': '喜欢在家/花园种植物的人',
@@ -525,15 +540,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                               'spiritSub': '',
                               'spiritNote': '第 7 类，约 30 秒',
                               'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                                                '从他做事的方式能看出来，不像做给别人看',
-                                                '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                                                '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                                                '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                                                 '所以我才觉得她爱种植物'],
                               'spiritEn': 'I think so because this is how he/she usually is, not just once. '
                                           "You can see it in the way he/she does things, and it doesn't feel "
-                                          'like a show for other people. Over time, that same quality keeps '
-                                          "showing up, so it isn't a lucky moment. I didn't come to this "
-                                          "idea after only one day. That's why I think he/she loves growing "
-                                          'plants.',
+                                          'like a show for other people. It comes across as something '
+                                          'completely natural, even in small everyday situations. Over time, '
+                                          "that same quality keeps showing up, so it isn't a lucky moment. I "
+                                          "didn't come to this idea after only one day. Other people who "
+                                          "know him/her would probably say the same. That's why I think "
+                                          'he/she loves growing plants.',
                               'gainEn': ''},
              '有条理的人': {'num': 9,
                        'title': '有条理的人',
@@ -589,13 +606,15 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                        'spiritSub': '',
                        'spiritNote': '第 7 类，约 30 秒',
                        'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                                         '从他做事的方式能看出来，不像做给别人看',
-                                         '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                                         '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                                         '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                                          '所以我才觉得条理对她很重要'],
                        'spiritEn': 'I think so because this is how he/she usually is, not just once. You can '
                                    "see it in the way he/she does things, and it doesn't feel like a show "
-                                   'for other people. Over time, that same quality keeps showing up, so it '
-                                   "isn't a lucky moment. I didn't come to this idea after only one day. "
+                                   'for other people. It comes across as something completely natural, even '
+                                   'in small everyday situations. Over time, that same quality keeps showing '
+                                   "up, so it isn't a lucky moment. I didn't come to this idea after only "
+                                   'one day. Other people who know him/her would probably say the same. '
                                    "That's why I think being organized is important to him/her.",
                        'gainEn': ''},
              '尊敬的比你年长的人': {'num': 10,
@@ -647,15 +666,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                            'spiritSub': '',
                            'spiritNote': '第 2 类，约 30 秒',
                            'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                                             '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                                             '现在还记得从他那儿学到的，仍然看得上他',
+                                             '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                                             '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                                              '这就是我对他的感觉'],
                            'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for "
                                        'me. When I think about this person, I feel I was lucky to meet '
                                        'him/her, not just because of one moment, but because of the way '
-                                       'he/she treats people. I still look up to him/her, and I often '
-                                       "remember the things I learned from this person. That's how I feel "
-                                       'about him/her.',
+                                       'he/she treats people. He/she is always patient and kind, even when '
+                                       'things get difficult. I still look up to him/her, and I often '
+                                       'remember the things I learned from this person. Sometimes I try to '
+                                       "follow that example in my own life. That's how I feel about him/her.",
                            'gainEn': ''},
              '特别场合的食物': {'num': 11,
                          'title': '特别场合的食物',
@@ -712,14 +732,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '8B',
                          'spiritNote': '8B，约 30 秒',
                          'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合',
-                                           '不是随便做的，人们有理由在意',
-                                           '这么看就很自然，也不难理解',
+                                           '不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西',
+                                           '这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感',
                                            '所以人们才会关心'],
                          'spiritEn': 'I think they do it because it means something to them, and it fits '
                                      "that situation or that occasion. It isn't just a random choice; people "
-                                     'have a reason to care about it. When you look at it that way, it feels '
-                                     "natural that they would do this, and it isn't hard to understand. "
-                                     "That's why people care about it.",
+                                     'have a reason to care about it. There is usually something behind it '
+                                     'that connects with their own lives or values. When you look at it that '
+                                     "way, it feels natural that they would do this, and it isn't hard to "
+                                     'understand. In the same position, I think many people would feel the '
+                                     "same way. That's why people care about it.",
                          'gainEn': ''},
              '印象深刻的课程': {'num': 12,
                          'title': '印象深刻的课程',
@@ -774,12 +796,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritNum': 1,
                          'spiritSub': '',
                          'spiritNote': '第 1 类／换词版，约 30 秒',
-                         'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以这件事才让我印象深刻'],
+                         'spiritZhSteps': ['喜欢这里',
+                                           '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                                           '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                                           '所以这件事才让我印象深刻'],
                          'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                                      "about my usual stress for a while. I don't have to rush, and my mind "
                                      'feels clearer than it does on a normal day. When I leave, I already '
                                      'want to go again, because that easy feeling stays with me for a bit. '
-                                     "That's why it impressed me.",
+                                     'Even on a busy day, just thinking about it can put me in a better mood '
+                                     "and make me smile. That's why it impressed me.",
                          'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I '
                                    'became more careful, and I also learned to deal with it instead of just '
                                    "getting stuck. That's what I got from this experience."},
@@ -836,12 +862,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                             'spiritNum': 3,
                             'spiritSub': '',
                             'spiritNote': '第 3 类，约 30 秒',
-                            'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-                            'spiritEn': "I'm happy with the result. It felt worth it, because I used to "
-                                        "worry about it a lot, and I wasn't sure it would work out. Now I "
-                                        "feel more settled, and I don't regret the time I spent on it. When "
-                                        "I look back, I can see it was the right thing to do. That's how I "
-                                        'feel about it.',
+                            'spiritZhSteps': ['对结果满意，觉得值得',
+                                              '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                                              '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                                              '回看也觉得这件事做对了'],
+                            'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about "
+                                        "it a lot, and I wasn't sure it would work out. There were times "
+                                        'when I wondered if I should just give up. Now I feel more settled, '
+                                        "and I don't regret the time I spent on it. Looking at where things "
+                                        'are today, I can finally relax and enjoy the outcome. When I look '
+                                        "back, I can see it was the right thing to do. That's how I feel "
+                                        'about it.',
                             'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I '
                                       'became more careful, and I also learned to deal with it instead of '
                                       "just getting stuck. That's what I got from this experience."},
@@ -896,14 +927,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                           'spiritSub': '',
                           'spiritNote': '第 4 类，约 30 秒',
                           'spiritZhSteps': ['当时又着急又无奈',
-                                            '觉得自己该能处理好，可就是做不到，反而更急',
-                                            '不知道还要卡多久，只想快点结束',
+                                            '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                                            '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
                                             '后来好一点，但还记得当时有多卡住'],
                           'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept '
                                       "thinking I should be able to handle it, but I just couldn't, and that "
-                                      "made me more anxious. I didn't know how long it would take, so I just "
-                                      'wanted the situation to be over. Later I felt a bit better, but I '
-                                      "still remember how stuck I was. That's how I felt about it.",
+                                      'made me more anxious. The more I tried, the more nervous I became. I '
+                                      "didn't know how long it would take, so I just wanted the situation to "
+                                      'be over. It was hard to focus on anything else at that point. Later I '
+                                      "felt a bit better, but I still remember how stuck I was. That's how I "
+                                      'felt about it.',
                           'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I '
                                     'became more careful, and I also learned to deal with it instead of just '
                                     "getting stuck. That's what I got from this experience."},
@@ -957,14 +990,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '',
                          'spiritNote': '第 4 类，约 30 秒。先把解决过程说完；本段接在「怎么解决」之后，不能用来替换解决过程',
                          'spiritZhSteps': ['当时又着急又无奈',
-                                           '觉得自己该能处理好，可就是做不到，反而更急',
-                                           '不知道还要卡多久，只想快点结束',
+                                           '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                                           '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
                                            '后来好一点，但还记得当时有多卡住'],
                          'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept '
                                      "thinking I should be able to handle it, but I just couldn't, and that "
-                                     "made me more anxious. I didn't know how long it would take, so I just "
-                                     'wanted the situation to be over. Later I felt a bit better, but I '
-                                     "still remember how stuck I was. That's how I felt about it.",
+                                     'made me more anxious. The more I tried, the more nervous I became. I '
+                                     "didn't know how long it would take, so I just wanted the situation to "
+                                     'be over. It was hard to focus on anything else at that point. Later I '
+                                     "felt a bit better, but I still remember how stuck I was. That's how I "
+                                     'felt about it.',
                          'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I '
                                    'became more careful, and I also learned to deal with it instead of just '
                                    "getting stuck. That's what I got from this experience."},
@@ -1018,15 +1053,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                         'spiritNum': 8,
                         'spiritSub': '8A',
                         'spiritNote': '8A／换词版，约 30 秒',
-                        'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用',
-                                          '不是只图一时好看',
-                                          '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通',
+                        'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用，不是只图一时好看',
+                                          '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在',
+                                          '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适',
                                           '所以我才会在这个小组里做'],
                         'spiritEn': 'I would go with this because it actually fits the situation, and it '
                                     'would be useful, not just something that looks good at first. I also '
                                     "think it matters in the long run, so it wouldn't be forgotten after a "
-                                    'short time. When I compare it with other options, this one still makes '
-                                    "more sense to me. That's why I worked in the group.",
+                                    'short time. The value should still be there months or even years later. '
+                                    'When I compare it with other options, this one still makes more sense '
+                                    'to me. Other choices have good points, but none of them feels as right '
+                                    "as this one. That's why I worked in the group.",
                         'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I '
                                   'became more careful, and I also learned to deal with it instead of just '
                                   "getting stuck. That's what I got from this experience."},
@@ -1080,15 +1117,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                       'spiritNum': 8,
                       'spiritSub': '8A',
                       'spiritNote': '8A／换词版，约 30 秒',
-                      'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用',
-                                        '不是只图一时好看',
-                                        '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通',
+                      'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用，不是只图一时好看',
+                                        '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在',
+                                        '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适',
                                         '所以这件事才重要'],
                       'spiritEn': 'I would go with this because it actually fits the situation, and it would '
                                   'be useful, not just something that looks good at first. I also think it '
                                   "matters in the long run, so it wouldn't be forgotten after a short time. "
-                                  'When I compare it with other options, this one still makes more sense to '
-                                  "me. That's why it was important.",
+                                  'The value should still be there months or even years later. When I '
+                                  'compare it with other options, this one still makes more sense to me. '
+                                  'Other choices have good points, but none of them feels as right as this '
+                                  "one. That's why it was important.",
                       'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became '
                                 'more careful, and I also learned to deal with it instead of just getting '
                                 "stuck. That's what I got from this experience."},
@@ -1144,12 +1183,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                             'spiritNum': 3,
                             'spiritSub': '',
                             'spiritNote': '第 3 类，约 30 秒',
-                            'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-                            'spiritEn': "I'm happy with the result. It felt worth it, because I used to "
-                                        "worry about it a lot, and I wasn't sure it would work out. Now I "
-                                        "feel more settled, and I don't regret the time I spent on it. When "
-                                        "I look back, I can see it was the right thing to do. That's how I "
-                                        'feel about it.',
+                            'spiritZhSteps': ['对结果满意，觉得值得',
+                                              '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                                              '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                                              '回看也觉得这件事做对了'],
+                            'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about "
+                                        "it a lot, and I wasn't sure it would work out. There were times "
+                                        'when I wondered if I should just give up. Now I feel more settled, '
+                                        "and I don't regret the time I spent on it. Looking at where things "
+                                        'are today, I can finally relax and enjoy the outcome. When I look '
+                                        "back, I can see it was the right thing to do. That's how I feel "
+                                        'about it.',
                             'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I '
                                       'became more careful, and I also learned to deal with it instead of '
                                       "just getting stuck. That's what I got from this experience."},
@@ -1202,15 +1246,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritNum': 8,
                          'spiritSub': '8A',
                          'spiritNote': '8A／换词版，约 30 秒',
-                         'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用',
-                                           '不是只图一时好看',
-                                           '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通',
+                         'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用，不是只图一时好看',
+                                           '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在',
+                                           '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适',
                                            '所以我才定了这个目标'],
                          'spiritEn': 'I would go with this because it actually fits the situation, and it '
                                      'would be useful, not just something that looks good at first. I also '
                                      "think it matters in the long run, so it wouldn't be forgotten after a "
-                                     'short time. When I compare it with other options, this one still makes '
-                                     "more sense to me. That's why I set this goal.",
+                                     'short time. The value should still be there months or even years '
+                                     'later. When I compare it with other options, this one still makes more '
+                                     'sense to me. Other choices have good points, but none of them feels as '
+                                     "right as this one. That's why I set this goal.",
                          'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I '
                                    'became more careful, and I also learned to deal with it instead of just '
                                    "getting stuck. That's what I got from this experience."},
@@ -1265,14 +1311,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '',
                          'spiritNote': '第 2 类，约 30 秒',
                          'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                                           '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                                           '现在还记得从他那儿学到的，仍然看得上他',
+                                           '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                                           '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                                            '这就是我对他的感觉'],
                          'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. "
                                      'When I think about this person, I feel I was lucky to meet him/her, '
                                      'not just because of one moment, but because of the way he/she treats '
-                                     'people. I still look up to him/her, and I often remember the things I '
-                                     "learned from this person. That's how I feel about him/her.",
+                                     'people. He/she is always patient and kind, even when things get '
+                                     'difficult. I still look up to him/her, and I often remember the things '
+                                     'I learned from this person. Sometimes I try to follow that example in '
+                                     "my own life. That's how I feel about him/her.",
                          'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I '
                                    'became more careful, and I also learned to deal with it instead of just '
                                    "getting stuck. That's what I got from this experience."},
@@ -1331,13 +1379,15 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritNote': '第 1 类，约 30 秒',
                          'spiritZhSteps': ['喜欢这里（这座市中心公共图书馆）',
                                            '一到就放松，能暂时忘掉平时的压力，也不用赶',
-                                           '离开时这感觉还在，已经想再来',
+                                           '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
                                            '所以我喜欢，还想再去'],
                          'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                                      "about my usual stress for a while. I don't have to rush, and my mind "
                                      'feels clearer than it does on a normal day. When I leave, I already '
                                      'want to go again, because that easy feeling stays with me for a bit. '
-                                     "That's why I enjoy it, and that's why I'd like to go back.",
+                                     'Even on a busy day, just thinking about it can put me in a better mood '
+                                     "and make me smile. That's why I enjoy it, and that's why I'd like to "
+                                     'go back.',
                          'gainEn': ''},
              '拥挤地方': {'num': 22,
                       'title': '拥挤地方',
@@ -1399,14 +1449,15 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                       'spiritSub': '',
                       'spiritNote': '第 4 类，约 30 秒',
                       'spiritZhSteps': ['当时又着急又无奈',
-                                        '觉得自己该能处理好，可就是做不到，反而更急',
-                                        '不知道还要卡多久，只想快点结束',
+                                        '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                                        '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
                                         '后来好一点，但还记得当时有多卡住'],
                       'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
                                   "I should be able to handle it, but I just couldn't, and that made me more "
-                                  "anxious. I didn't know how long it would take, so I just wanted the "
-                                  'situation to be over. Later I felt a bit better, but I still remember how '
-                                  "stuck I was. That's how I felt about it.",
+                                  "anxious. The more I tried, the more nervous I became. I didn't know how "
+                                  'long it would take, so I just wanted the situation to be over. It was '
+                                  'hard to focus on anything else at that point. Later I felt a bit better, '
+                                  "but I still remember how stuck I was. That's how I felt about it.",
                       'gainEn': ''},
              '嘈杂地': {'num': 23,
                      'title': '嘈杂地',
@@ -1463,14 +1514,15 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                      'spiritSub': '',
                      'spiritNote': '第 7 类／换词版，约 30 秒',
                      'spiritZhSteps': ['我觉得吵，是因为声音几乎一直有，不是一下子',
-                                       '人声车声都在，想专心做别的也难忽略',
-                                       '声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵',
+                                       '人声车声都在，想专心做别的也难忽略；有时得提高嗓门才能和人说话',
+                                       '声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；待久了会有点累',
                                        '所以我觉得这里吵'],
                      'spiritEn': "I think it's noisy because the sound is almost always there, not just for "
                                  "a moment. You can hear people and traffic, and it's hard to ignore, even "
-                                 "if you try to focus on something else. The noise doesn't really stop, so "
-                                 'the place never feels quiet. After a while, that is the first thing you '
-                                 "notice. That's why I feel it's a noisy place.",
+                                 'if you try to focus on something else. Sometimes I have to raise my voice '
+                                 "to talk to someone. The noise doesn't really stop, so the place never "
+                                 'feels quiet. After a while, that is the first thing you notice. Staying '
+                                 "too long can make me feel tired. That's why I feel it's a noisy place.",
                      'gainEn': ''},
              '浪费时间的活动': {'num': 24,
                          'title': '浪费时间的活动',
@@ -1526,14 +1578,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '',
                          'spiritNote': '第 5 类，约 30 秒',
                          'spiritZhSteps': ['觉得无聊，不想再来一次',
-                                           '老看时间，感觉没完没了，其实时间并没有那么长',
-                                           '满脑子想做别的，只想快点结束',
+                                           '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉',
+                                           '满脑子想做别的，只想快点结束；更想待在能真正享受的地方',
                                            '事后也觉得不值，所以不喜欢'],
                          'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep "
                                      "looking at the time, and it feels like it's going on forever, even "
-                                     "when it isn't actually that long. I start thinking about other things "
-                                     "I'd rather do, and I just want it to be over. Afterwards I usually "
-                                     "feel it wasn't worth my time. That's why I don't really like it.",
+                                     "when it isn't actually that long. Nothing really holds my attention, "
+                                     "so my mind keeps wandering. I start thinking about other things I'd "
+                                     "rather do, and I just want it to be over. I'd much rather be somewhere "
+                                     "I can actually enjoy myself. Afterwards I usually feel it wasn't worth "
+                                     "my time. That's why I don't really like it.",
                          'gainEn': ''},
              '喜欢或不喜欢的高建筑': {'num': 25,
                             'title': '喜欢或不喜欢的高建筑',
@@ -1590,13 +1644,15 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                             'spiritSub': '',
                             'spiritNote': '第 5 类，约 30 秒',
                             'spiritZhSteps': ['觉得无聊，不想再来一次',
-                                              '老看时间，感觉没完没了，其实时间并没有那么长',
-                                              '满脑子想做别的，只想快点结束',
+                                              '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉',
+                                              '满脑子想做别的，只想快点结束；更想待在能真正享受的地方',
                                               '事后也觉得不值，所以不喜欢'],
                             'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I "
                                         "keep looking at the time, and it feels like it's going on forever, "
-                                        "even when it isn't actually that long. I start thinking about other "
-                                        "things I'd rather do, and I just want it to be over. Afterwards I "
+                                        "even when it isn't actually that long. Nothing really holds my "
+                                        'attention, so my mind keeps wandering. I start thinking about other '
+                                        "things I'd rather do, and I just want it to be over. I'd much "
+                                        'rather be somewhere I can actually enjoy myself. Afterwards I '
                                         "usually feel it wasn't worth my time. That's why I don't really "
                                         'like it.',
                             'gainEn': ''},
@@ -1656,14 +1712,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                           'spiritSub': '',
                           'spiritNote': '第 5 类，约 30 秒',
                           'spiritZhSteps': ['觉得无聊，不想再来一次',
-                                            '老看时间，感觉没完没了，其实时间并没有那么长',
-                                            '满脑子想做别的，只想快点结束',
+                                            '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉',
+                                            '满脑子想做别的，只想快点结束；更想待在能真正享受的地方',
                                             '事后也觉得不值，所以不喜欢'],
                           'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep "
                                       "looking at the time, and it feels like it's going on forever, even "
-                                      "when it isn't actually that long. I start thinking about other things "
-                                      "I'd rather do, and I just want it to be over. Afterwards I usually "
-                                      "feel it wasn't worth my time. That's why I don't really like it.",
+                                      "when it isn't actually that long. Nothing really holds my attention, "
+                                      "so my mind keeps wandering. I start thinking about other things I'd "
+                                      "rather do, and I just want it to be over. I'd much rather be "
+                                      'somewhere I can actually enjoy myself. Afterwards I usually feel it '
+                                      "wasn't worth my time. That's why I don't really like it.",
                           'gainEn': ''},
              '想再去一次的城市': {'num': 27,
                           'title': '想再去一次的城市',
@@ -1719,12 +1777,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                           'spiritNum': 1,
                           'spiritSub': '',
                           'spiritNote': '第 1 类，约 30 秒',
-                          'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+                          'spiritZhSteps': ['喜欢这里',
+                                            '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                                            '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                                            '所以我喜欢，还想再去'],
                           'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can "
                                       "forget about my usual stress for a while. I don't have to rush, and "
                                       'my mind feels clearer than it does on a normal day. When I leave, I '
                                       'already want to go again, because that easy feeling stays with me for '
-                                      "a bit. That's why I enjoy it, and that's why I'd like to go back.",
+                                      'a bit. Even on a busy day, just thinking about it can put me in a '
+                                      "better mood and make me smile. That's why I enjoy it, and that's why "
+                                      "I'd like to go back.",
                           'gainEn': ''},
              '推荐旅行过的地方': {'num': 28,
                           'title': '推荐旅行过的地方',
@@ -1781,13 +1844,15 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                           'spiritNote': '第 1 类／换词版，约 30 秒',
                           'spiritZhSteps': ['喜欢这里',
                                             '一到就放松，能暂时忘掉平时的压力，也不用赶',
-                                            '离开时这感觉还在，已经想再来',
+                                            '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
                                             '所以我愿意把它推荐给别人'],
                           'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can "
                                       "forget about my usual stress for a while. I don't have to rush, and "
                                       'my mind feels clearer than it does on a normal day. When I leave, I '
                                       'already want to go again, because that easy feeling stays with me for '
-                                      "a bit. That's why I would recommend it to others.",
+                                      'a bit. Even on a busy day, just thinking about it can put me in a '
+                                      "better mood and make me smile. That's why I would recommend it to "
+                                      'others.',
                           'gainEn': ''},
              '发小': {'num': 29,
                     'title': '发小',
@@ -1843,14 +1908,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                     'spiritSub': '',
                     'spiritNote': '第 2 类，约 30 秒',
                     'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                                      '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                                      '现在还记得从他那儿学到的，仍然看得上他',
+                                      '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                                      '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                                       '这就是我对他的感觉'],
                     'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When "
                                 'I think about this person, I feel I was lucky to meet him/her, not just '
-                                'because of one moment, but because of the way he/she treats people. I still '
-                                'look up to him/her, and I often remember the things I learned from this '
-                                "person. That's how I feel about him/her.",
+                                'because of one moment, but because of the way he/she treats people. He/she '
+                                'is always patient and kind, even when things get difficult. I still look up '
+                                'to him/her, and I often remember the things I learned from this person. '
+                                "Sometimes I try to follow that example in my own life. That's how I feel "
+                                'about him/her.',
                     'gainEn': ''},
              '小时候学到的新技能': {'num': 30,
                            'title': '小时候学到的新技能',
@@ -1900,12 +1967,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                            'spiritNum': 3,
                            'spiritSub': '',
                            'spiritNote': '第 3 类，约 30 秒',
-                           'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-                           'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry "
-                                       "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                                       "settled, and I don't regret the time I spent on it. When I look "
-                                       "back, I can see it was the right thing to do. That's how I feel "
-                                       'about it.',
+                           'spiritZhSteps': ['对结果满意，觉得值得',
+                                             '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                                             '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                                             '回看也觉得这件事做对了'],
+                           'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about "
+                                       "it a lot, and I wasn't sure it would work out. There were times when "
+                                       'I wondered if I should just give up. Now I feel more settled, and I '
+                                       "don't regret the time I spent on it. Looking at where things are "
+                                       'today, I can finally relax and enjoy the outcome. When I look back, '
+                                       "I can see it was the right thing to do. That's how I feel about it.",
                            'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I '
                                      'became more careful, and I also learned to deal with it instead of '
                                      "just getting stuck. That's what I got from this experience."},
@@ -1970,13 +2041,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                            'spiritNum': 1,
                            'spiritSub': '',
                            'spiritNote': '第 1 类，约 30 秒',
-                           'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+                           'spiritZhSteps': ['喜欢这里',
+                                             '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                                             '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                                             '所以我喜欢，还想再去'],
                            'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can "
                                        "forget about my usual stress for a while. I don't have to rush, and "
                                        'my mind feels clearer than it does on a normal day. When I leave, I '
                                        'already want to go again, because that easy feeling stays with me '
-                                       "for a bit. That's why I enjoy it, and that's why I'd like to go "
-                                       'back.',
+                                       'for a bit. Even on a busy day, just thinking about it can put me in '
+                                       "a better mood and make me smile. That's why I enjoy it, and that's "
+                                       "why I'd like to go back.",
                            'gainEn': ''},
              '一见且想继续了解的人': {'num': 32,
                             'title': '一见且想继续了解的人',
@@ -2035,15 +2110,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                             'spiritSub': '',
                             'spiritNote': '第 2 类，约 30 秒',
                             'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                                              '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                                              '现在还记得从他那儿学到的，仍然看得上他',
+                                              '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                                              '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                                               '这就是我对他的感觉'],
                             'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for "
                                         'me. When I think about this person, I feel I was lucky to meet '
                                         'him/her, not just because of one moment, but because of the way '
-                                        'he/she treats people. I still look up to him/her, and I often '
-                                        "remember the things I learned from this person. That's how I feel "
-                                        'about him/her.',
+                                        'he/she treats people. He/she is always patient and kind, even when '
+                                        'things get difficult. I still look up to him/her, and I often '
+                                        'remember the things I learned from this person. Sometimes I try to '
+                                        "follow that example in my own life. That's how I feel about "
+                                        'him/her.',
                             'gainEn': ''},
              '学习并喜欢历史的人': {'num': 33,
                            'title': '学习并喜欢历史的人',
@@ -2105,15 +2182,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                            'spiritSub': '',
                            'spiritNote': '第 2 类，约 30 秒',
                            'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                                             '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                                             '现在还记得从他那儿学到的，仍然看得上他',
+                                             '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                                             '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                                              '这就是我对他的感觉'],
                            'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for "
                                        'me. When I think about this person, I feel I was lucky to meet '
                                        'him/her, not just because of one moment, but because of the way '
-                                       'he/she treats people. I still look up to him/her, and I often '
-                                       "remember the things I learned from this person. That's how I feel "
-                                       'about him/her.',
+                                       'he/she treats people. He/she is always patient and kind, even when '
+                                       'things get difficult. I still look up to him/her, and I often '
+                                       'remember the things I learned from this person. Sometimes I try to '
+                                       "follow that example in my own life. That's how I feel about him/her.",
                            'gainEn': ''},
              '喜欢拍照的人': {'num': 34,
                         'title': '喜欢拍照的人',
@@ -2170,14 +2248,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                         'spiritSub': '',
                         'spiritNote': '第 2 类，约 30 秒',
                         'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                                          '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                                          '现在还记得从他那儿学到的，仍然看得上他',
+                                          '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                                          '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                                           '这就是我对他的感觉'],
                         'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. "
                                     'When I think about this person, I feel I was lucky to meet him/her, not '
                                     'just because of one moment, but because of the way he/she treats '
-                                    'people. I still look up to him/her, and I often remember the things I '
-                                    "learned from this person. That's how I feel about him/her.",
+                                    'people. He/she is always patient and kind, even when things get '
+                                    'difficult. I still look up to him/her, and I often remember the things '
+                                    'I learned from this person. Sometimes I try to follow that example in '
+                                    "my own life. That's how I feel about him/her.",
                         'gainEn': ''},
              '快乐人士': {'num': 35,
                       'title': '快乐人士',
@@ -2233,14 +2313,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                       'spiritSub': '',
                       'spiritNote': '第 7 类，约 30 秒',
                       'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                                        '从他做事的方式能看出来，不像做给别人看',
-                                        '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                                        '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                                        '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                                         '所以我才觉得他是个快乐的人'],
                       'spiritEn': 'I think so because this is how he/she usually is, not just once. You can '
                                   "see it in the way he/she does things, and it doesn't feel like a show for "
-                                  "other people. Over time, that same quality keeps showing up, so it isn't "
-                                  "a lucky moment. I didn't come to this idea after only one day. That's why "
-                                  'I think he/she is a happy person.',
+                                  'other people. It comes across as something completely natural, even in '
+                                  'small everyday situations. Over time, that same quality keeps showing up, '
+                                  "so it isn't a lucky moment. I didn't come to this idea after only one "
+                                  "day. Other people who know him/her would probably say the same. That's "
+                                  'why I think he/she is a happy person.',
                       'gainEn': ''},
              '受欢迎的人': {'num': 36,
                        'title': '受欢迎的人',
@@ -2300,13 +2382,15 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                        'spiritSub': '',
                        'spiritNote': '第 7 类，约 30 秒',
                        'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                                         '从他做事的方式能看出来，不像做给别人看',
-                                         '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                                         '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                                         '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                                          '所以我才觉得这个人受欢迎'],
                        'spiritEn': 'I think so because this is how he/she usually is, not just once. You can '
                                    "see it in the way he/she does things, and it doesn't feel like a show "
-                                   'for other people. Over time, that same quality keeps showing up, so it '
-                                   "isn't a lucky moment. I didn't come to this idea after only one day. "
+                                   'for other people. It comes across as something completely natural, even '
+                                   'in small everyday situations. Over time, that same quality keeps showing '
+                                   "up, so it isn't a lucky moment. I didn't come to this idea after only "
+                                   'one day. Other people who know him/her would probably say the same. '
                                    "That's why I think this person is popular.",
                        'gainEn': ''},
              '做困难事情并成功的人': {'num': 37,
@@ -2368,15 +2452,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                             'spiritSub': '',
                             'spiritNote': '第 2 类，约 30 秒',
                             'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                                              '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                                              '现在还记得从他那儿学到的，仍然看得上他',
+                                              '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                                              '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                                               '这就是我对他的感觉'],
                             'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for "
                                         'me. When I think about this person, I feel I was lucky to meet '
                                         'him/her, not just because of one moment, but because of the way '
-                                        'he/she treats people. I still look up to him/her, and I often '
-                                        "remember the things I learned from this person. That's how I feel "
-                                        'about him/her.',
+                                        'he/she treats people. He/she is always patient and kind, even when '
+                                        'things get difficult. I still look up to him/her, and I often '
+                                        'remember the things I learned from this person. Sometimes I try to '
+                                        "follow that example in my own life. That's how I feel about "
+                                        'him/her.',
                             'gainEn': ''},
              '擅长学习和说语言的人': {'num': 38,
                             'title': '擅长学习和说语言的人',
@@ -2435,15 +2521,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                             'spiritSub': '',
                             'spiritNote': '第 2 类，约 30 秒',
                             'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                                              '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                                              '现在还记得从他那儿学到的，仍然看得上他',
+                                              '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                                              '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                                               '这就是我对他的感觉'],
                             'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for "
                                         'me. When I think about this person, I feel I was lucky to meet '
                                         'him/her, not just because of one moment, but because of the way '
-                                        'he/she treats people. I still look up to him/her, and I often '
-                                        "remember the things I learned from this person. That's how I feel "
-                                        'about him/her.',
+                                        'he/she treats people. He/she is always patient and kind, even when '
+                                        'things get difficult. I still look up to him/her, and I often '
+                                        'remember the things I learned from this person. Sometimes I try to '
+                                        "follow that example in my own life. That's how I feel about "
+                                        'him/her.',
                             'gainEn': ''},
              '想从事医疗行业的人': {'num': 39,
                            'title': '想从事医疗行业的人',
@@ -2504,14 +2592,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                            'spiritSub': '8B',
                            'spiritNote': '8B，约 30 秒',
                            'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合',
-                                             '不是随便做的，人们有理由在意',
-                                             '这么看就很自然，也不难理解',
+                                             '不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西',
+                                             '这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感',
                                              '所以人们才会关心'],
                            'spiritEn': 'I think they do it because it means something to them, and it fits '
                                        "that situation or that occasion. It isn't just a random choice; "
-                                       'people have a reason to care about it. When you look at it that way, '
-                                       "it feels natural that they would do this, and it isn't hard to "
-                                       "understand. That's why people care about it.",
+                                       'people have a reason to care about it. There is usually something '
+                                       'behind it that connects with their own lives or values. When you '
+                                       'look at it that way, it feels natural that they would do this, and '
+                                       "it isn't hard to understand. In the same position, I think many "
+                                       "people would feel the same way. That's why people care about it.",
                            'gainEn': ''},
              '拥有成功商业的人': {'num': 40,
                           'title': '拥有成功商业的人',
@@ -2580,14 +2670,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                           'spiritSub': '',
                           'spiritNote': '第 7 类，约 30 秒',
                           'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                                            '从他做事的方式能看出来，不像做给别人看',
-                                            '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                                            '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                                            '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                                             '所以我才觉得这门生意是成功的'],
                           'spiritEn': 'I think so because this is how he/she usually is, not just once. You '
                                       "can see it in the way he/she does things, and it doesn't feel like a "
-                                      'show for other people. Over time, that same quality keeps showing up, '
-                                      "so it isn't a lucky moment. I didn't come to this idea after only one "
-                                      "day. That's why I think the business is successful.",
+                                      'show for other people. It comes across as something completely '
+                                      'natural, even in small everyday situations. Over time, that same '
+                                      "quality keeps showing up, so it isn't a lucky moment. I didn't come "
+                                      'to this idea after only one day. Other people who know him/her would '
+                                      "probably say the same. That's why I think the business is successful.",
                           'gainEn': ''},
              '钦佩的运动员': {'num': 41,
                         'title': '钦佩的运动员',
@@ -2653,14 +2745,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                         'spiritSub': '',
                         'spiritNote': '第 2 类，约 30 秒',
                         'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                                          '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                                          '现在还记得从他那儿学到的，仍然看得上他',
+                                          '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                                          '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                                           '这就是我对他的感觉'],
                         'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. "
                                     'When I think about this person, I feel I was lucky to meet him/her, not '
                                     'just because of one moment, but because of the way he/she treats '
-                                    'people. I still look up to him/her, and I often remember the things I '
-                                    "learned from this person. That's how I feel about him/her.",
+                                    'people. He/she is always patient and kind, even when things get '
+                                    'difficult. I still look up to him/her, and I often remember the things '
+                                    'I learned from this person. Sometimes I try to follow that example in '
+                                    "my own life. That's how I feel about him/her.",
                         'gainEn': ''},
              '喜欢的现场体育赛事': {'num': 42,
                            'title': '喜欢的现场体育赛事',
@@ -2719,13 +2813,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                            'spiritNum': 1,
                            'spiritSub': '',
                            'spiritNote': '第 1 类，约 30 秒',
-                           'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+                           'spiritZhSteps': ['喜欢这里',
+                                             '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                                             '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                                             '所以我喜欢，还想再去'],
                            'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can "
                                        "forget about my usual stress for a while. I don't have to rush, and "
                                        'my mind feels clearer than it does on a normal day. When I leave, I '
                                        'already want to go again, because that easy feeling stays with me '
-                                       "for a bit. That's why I enjoy it, and that's why I'd like to go "
-                                       'back.',
+                                       'for a bit. Even on a busy day, just thinking about it can put me in '
+                                       "a better mood and make me smile. That's why I enjoy it, and that's "
+                                       "why I'd like to go back.",
                            'gainEn': ''},
              '公共场所丢物品': {'num': 43,
                          'title': '公共场所丢物品',
@@ -2779,14 +2877,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '',
                          'spiritNote': '第 4 类，约 30 秒',
                          'spiritZhSteps': ['当时又着急又无奈',
-                                           '觉得自己该能处理好，可就是做不到，反而更急',
-                                           '不知道还要卡多久，只想快点结束',
+                                           '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                                           '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
                                            '后来好一点，但还记得当时有多卡住'],
                          'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept '
                                      "thinking I should be able to handle it, but I just couldn't, and that "
-                                     "made me more anxious. I didn't know how long it would take, so I just "
-                                     'wanted the situation to be over. Later I felt a bit better, but I '
-                                     "still remember how stuck I was. That's how I felt about it.",
+                                     'made me more anxious. The more I tried, the more nervous I became. I '
+                                     "didn't know how long it would take, so I just wanted the situation to "
+                                     'be over. It was hard to focus on anything else at that point. Later I '
+                                     "felt a bit better, but I still remember how stuck I was. That's how I "
+                                     'felt about it.',
                          'gainEn': ''},
              '听不感兴趣的话': {'num': 44,
                          'title': '听不感兴趣的话',
@@ -2844,14 +2944,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '',
                          'spiritNote': '第 4 类，约 30 秒',
                          'spiritZhSteps': ['当时又着急又无奈',
-                                           '觉得自己该能处理好，可就是做不到，反而更急',
-                                           '不知道还要卡多久，只想快点结束',
+                                           '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                                           '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
                                            '后来好一点，但还记得当时有多卡住'],
                          'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept '
                                      "thinking I should be able to handle it, but I just couldn't, and that "
-                                     "made me more anxious. I didn't know how long it would take, so I just "
-                                     'wanted the situation to be over. Later I felt a bit better, but I '
-                                     "still remember how stuck I was. That's how I felt about it.",
+                                     'made me more anxious. The more I tried, the more nervous I became. I '
+                                     "didn't know how long it would take, so I just wanted the situation to "
+                                     'be over. It was hard to focus on anything else at that point. Later I '
+                                     "felt a bit better, but I still remember how stuck I was. That's how I "
+                                     'felt about it.',
                          'gainEn': ''},
              '很久没收到回复的信息': {'num': 45,
                             'title': '很久没收到回复的信息',
@@ -2908,14 +3010,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                             'spiritSub': '',
                             'spiritNote': '第 4 类，约 30 秒',
                             'spiritZhSteps': ['当时又着急又无奈',
-                                              '觉得自己该能处理好，可就是做不到，反而更急',
-                                              '不知道还要卡多久，只想快点结束',
+                                              '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                                              '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
                                               '后来好一点，但还记得当时有多卡住'],
                             'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept '
                                         "thinking I should be able to handle it, but I just couldn't, and "
-                                        "that made me more anxious. I didn't know how long it would take, so "
-                                        'I just wanted the situation to be over. Later I felt a bit better, '
-                                        "but I still remember how stuck I was. That's how I felt about it.",
+                                        'that made me more anxious. The more I tried, the more nervous I '
+                                        "became. I didn't know how long it would take, so I just wanted the "
+                                        'situation to be over. It was hard to focus on anything else at that '
+                                        'point. Later I felt a bit better, but I still remember how stuck I '
+                                        "was. That's how I felt about it.",
                             'gainEn': ''},
              '帮助他人': {'num': 46,
                       'title': '帮助他人',
@@ -2966,11 +3070,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                       'spiritNum': 3,
                       'spiritSub': '',
                       'spiritNote': '第 3 类，约 30 秒',
-                      'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-                      'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry "
-                                  "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                                  "settled, and I don't regret the time I spent on it. When I look back, I "
-                                  "can see it was the right thing to do. That's how I feel about it.",
+                      'spiritZhSteps': ['对结果满意，觉得值得',
+                                        '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                                        '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                                        '回看也觉得这件事做对了'],
+                      'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                                  "lot, and I wasn't sure it would work out. There were times when I "
+                                  "wondered if I should just give up. Now I feel more settled, and I don't "
+                                  'regret the time I spent on it. Looking at where things are today, I can '
+                                  'finally relax and enjoy the outcome. When I look back, I can see it was '
+                                  "the right thing to do. That's how I feel about it.",
                       'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became '
                                 'more careful, and I also learned to deal with it instead of just getting '
                                 "stuck. That's what I got from this experience."},
@@ -3024,11 +3133,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritNum': 3,
                          'spiritSub': '',
                          'spiritNote': '第 3 类，约 30 秒',
-                         'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-                         'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry "
-                                     "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                                     "settled, and I don't regret the time I spent on it. When I look back, "
-                                     "I can see it was the right thing to do. That's how I feel about it.",
+                         'spiritZhSteps': ['对结果满意，觉得值得',
+                                           '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                                           '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                                           '回看也觉得这件事做对了'],
+                         'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it "
+                                     "a lot, and I wasn't sure it would work out. There were times when I "
+                                     'wondered if I should just give up. Now I feel more settled, and I '
+                                     "don't regret the time I spent on it. Looking at where things are "
+                                     'today, I can finally relax and enjoy the outcome. When I look back, I '
+                                     "can see it was the right thing to do. That's how I feel about it.",
                          'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I '
                                    'became more careful, and I also learned to deal with it instead of just '
                                    "getting stuck. That's what I got from this experience."},
@@ -3084,11 +3198,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                         'spiritNum': 3,
                         'spiritSub': '',
                         'spiritNote': '第 3 类，约 30 秒',
-                        'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-                        'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry "
-                                    "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                                    "settled, and I don't regret the time I spent on it. When I look back, I "
-                                    "can see it was the right thing to do. That's how I feel about it.",
+                        'spiritZhSteps': ['对结果满意，觉得值得',
+                                          '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                                          '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                                          '回看也觉得这件事做对了'],
+                        'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                                    "lot, and I wasn't sure it would work out. There were times when I "
+                                    "wondered if I should just give up. Now I feel more settled, and I don't "
+                                    'regret the time I spent on it. Looking at where things are today, I can '
+                                    'finally relax and enjoy the outcome. When I look back, I can see it was '
+                                    "the right thing to do. That's how I feel about it.",
                         'gainEn': ''},
              '近期改变': {'num': 49,
                       'title': '近期改变',
@@ -3140,11 +3259,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                       'spiritNum': 3,
                       'spiritSub': '',
                       'spiritNote': '第 3 类，约 30 秒',
-                      'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-                      'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry "
-                                  "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                                  "settled, and I don't regret the time I spent on it. When I look back, I "
-                                  "can see it was the right thing to do. That's how I feel about it.",
+                      'spiritZhSteps': ['对结果满意，觉得值得',
+                                        '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                                        '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                                        '回看也觉得这件事做对了'],
+                      'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                                  "lot, and I wasn't sure it would work out. There were times when I "
+                                  "wondered if I should just give up. Now I feel more settled, and I don't "
+                                  'regret the time I spent on it. Looking at where things are today, I can '
+                                  'finally relax and enjoy the outcome. When I look back, I can see it was '
+                                  "the right thing to do. That's how I feel about it.",
                       'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became '
                                 'more careful, and I also learned to deal with it instead of just getting '
                                 "stuck. That's what I got from this experience."},
@@ -3204,14 +3328,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '',
                          'spiritNote': '第 4 类，约 30 秒',
                          'spiritZhSteps': ['当时又着急又无奈',
-                                           '觉得自己该能处理好，可就是做不到，反而更急',
-                                           '不知道还要卡多久，只想快点结束',
+                                           '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                                           '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
                                            '后来好一点，但还记得当时有多卡住'],
                          'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept '
                                      "thinking I should be able to handle it, but I just couldn't, and that "
-                                     "made me more anxious. I didn't know how long it would take, so I just "
-                                     'wanted the situation to be over. Later I felt a bit better, but I '
-                                     "still remember how stuck I was. That's how I felt about it.",
+                                     'made me more anxious. The more I tried, the more nervous I became. I '
+                                     "didn't know how long it would take, so I just wanted the situation to "
+                                     'be over. It was hard to focus on anything else at that point. Later I '
+                                     "felt a bit better, but I still remember how stuck I was. That's how I "
+                                     'felt about it.',
                          'gainEn': ''},
              '改变重要想法': {'num': 51,
                         'title': '改变重要想法',
@@ -3263,11 +3389,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                         'spiritNum': 3,
                         'spiritSub': '',
                         'spiritNote': '第 3 类，约 30 秒',
-                        'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-                        'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry "
-                                    "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                                    "settled, and I don't regret the time I spent on it. When I look back, I "
-                                    "can see it was the right thing to do. That's how I feel about it.",
+                        'spiritZhSteps': ['对结果满意，觉得值得',
+                                          '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                                          '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                                          '回看也觉得这件事做对了'],
+                        'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                                    "lot, and I wasn't sure it would work out. There were times when I "
+                                    "wondered if I should just give up. Now I feel more settled, and I don't "
+                                    'regret the time I spent on it. Looking at where things are today, I can '
+                                    'finally relax and enjoy the outcome. When I look back, I can see it was '
+                                    "the right thing to do. That's how I feel about it.",
                         'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I '
                                   'became more careful, and I also learned to deal with it instead of just '
                                   "getting stuck. That's what I got from this experience."},
@@ -3322,14 +3453,15 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                       'spiritSub': '',
                       'spiritNote': '第 4 类，约 30 秒',
                       'spiritZhSteps': ['当时又着急又无奈',
-                                        '觉得自己该能处理好，可就是做不到，反而更急',
-                                        '不知道还要卡多久，只想快点结束',
+                                        '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                                        '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
                                         '后来好一点，但还记得当时有多卡住'],
                       'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
                                   "I should be able to handle it, but I just couldn't, and that made me more "
-                                  "anxious. I didn't know how long it would take, so I just wanted the "
-                                  'situation to be over. Later I felt a bit better, but I still remember how '
-                                  "stuck I was. That's how I felt about it.",
+                                  "anxious. The more I tried, the more nervous I became. I didn't know how "
+                                  'long it would take, so I just wanted the situation to be over. It was '
+                                  'hard to focus on anything else at that point. Later I felt a bit better, '
+                                  "but I still remember how stuck I was. That's how I felt about it.",
                       'gainEn': ''},
              '去过的无聊地方': {'num': 53,
                          'title': '去过的无聊地方',
@@ -3385,14 +3517,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '',
                          'spiritNote': '第 5 类，约 30 秒',
                          'spiritZhSteps': ['觉得无聊，不想再来一次',
-                                           '老看时间，感觉没完没了，其实时间并没有那么长',
-                                           '满脑子想做别的，只想快点结束',
+                                           '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉',
+                                           '满脑子想做别的，只想快点结束；更想待在能真正享受的地方',
                                            '事后也觉得不值，所以不喜欢'],
                          'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep "
                                      "looking at the time, and it feels like it's going on forever, even "
-                                     "when it isn't actually that long. I start thinking about other things "
-                                     "I'd rather do, and I just want it to be over. Afterwards I usually "
-                                     "feel it wasn't worth my time. That's why I don't really like it.",
+                                     "when it isn't actually that long. Nothing really holds my attention, "
+                                     "so my mind keeps wandering. I start thinking about other things I'd "
+                                     "rather do, and I just want it to be over. I'd much rather be somewhere "
+                                     "I can actually enjoy myself. Afterwards I usually feel it wasn't worth "
+                                     "my time. That's why I don't really like it.",
                          'gainEn': ''},
              '读起来开心的书': {'num': 54,
                          'title': '读起来开心的书',
@@ -3448,12 +3582,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritNum': 1,
                          'spiritSub': '',
                          'spiritNote': '第 1 类，约 30 秒',
-                         'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+                         'spiritZhSteps': ['喜欢这里',
+                                           '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                                           '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                                           '所以我喜欢，还想再去'],
                          'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                                      "about my usual stress for a while. I don't have to rush, and my mind "
                                      'feels clearer than it does on a normal day. When I leave, I already '
                                      'want to go again, because that easy feeling stays with me for a bit. '
-                                     "That's why I enjoy it, and that's why I'd like to go back.",
+                                     'Even on a busy day, just thinking about it can put me in a better mood '
+                                     "and make me smile. That's why I enjoy it, and that's why I'd like to "
+                                     'go back.',
                          'gainEn': ''},
              '包含动物的故事或书': {'num': 55,
                            'title': '包含动物的故事或书',
@@ -3509,13 +3648,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                            'spiritNum': 1,
                            'spiritSub': '',
                            'spiritNote': '第 1 类，约 30 秒',
-                           'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+                           'spiritZhSteps': ['喜欢这里',
+                                             '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                                             '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                                             '所以我喜欢，还想再去'],
                            'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can "
                                        "forget about my usual stress for a while. I don't have to rush, and "
                                        'my mind feels clearer than it does on a normal day. When I leave, I '
                                        'already want to go again, because that easy feeling stays with me '
-                                       "for a bit. That's why I enjoy it, and that's why I'd like to go "
-                                       'back.',
+                                       'for a bit. Even on a busy day, just thinking about it can put me in '
+                                       "a better mood and make me smile. That's why I enjoy it, and that's "
+                                       "why I'd like to go back.",
                            'gainEn': ''},
              '不喜欢的电影': {'num': 56,
                         'title': '不喜欢的电影',
@@ -3572,14 +3715,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                         'spiritSub': '',
                         'spiritNote': '第 5 类，约 30 秒',
                         'spiritZhSteps': ['觉得无聊，不想再来一次',
-                                          '老看时间，感觉没完没了，其实时间并没有那么长',
-                                          '满脑子想做别的，只想快点结束',
+                                          '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉',
+                                          '满脑子想做别的，只想快点结束；更想待在能真正享受的地方',
                                           '事后也觉得不值，所以不喜欢'],
                         'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep "
                                     "looking at the time, and it feels like it's going on forever, even when "
-                                    "it isn't actually that long. I start thinking about other things I'd "
-                                    'rather do, and I just want it to be over. Afterwards I usually feel it '
-                                    "wasn't worth my time. That's why I don't really like it.",
+                                    "it isn't actually that long. Nothing really holds my attention, so my "
+                                    "mind keeps wandering. I start thinking about other things I'd rather "
+                                    "do, and I just want it to be over. I'd much rather be somewhere I can "
+                                    "actually enjoy myself. Afterwards I usually feel it wasn't worth my "
+                                    "time. That's why I don't really like it.",
                         'gainEn': ''},
              '有趣视频': {'num': 57,
                       'title': '有趣视频',
@@ -3636,12 +3781,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                       'spiritNum': 1,
                       'spiritSub': '',
                       'spiritNote': '第 1 类，约 30 秒',
-                      'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+                      'spiritZhSteps': ['喜欢这里',
+                                        '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                                        '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                                        '所以我喜欢，还想再去'],
                       'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                                   "about my usual stress for a while. I don't have to rush, and my mind "
                                   'feels clearer than it does on a normal day. When I leave, I already want '
-                                  "to go again, because that easy feeling stays with me for a bit. That's "
-                                  "why I enjoy it, and that's why I'd like to go back.",
+                                  'to go again, because that easy feeling stays with me for a bit. Even on a '
+                                  'busy day, just thinking about it can put me in a better mood and make me '
+                                  "smile. That's why I enjoy it, and that's why I'd like to go back.",
                       'gainEn': ''},
              '看过的名人采访': {'num': 58,
                          'title': '看过的名人采访',
@@ -3699,12 +3848,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritNum': 1,
                          'spiritSub': '',
                          'spiritNote': '第 1 类，约 30 秒',
-                         'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+                         'spiritZhSteps': ['喜欢这里',
+                                           '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                                           '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                                           '所以我喜欢，还想再去'],
                          'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                                      "about my usual stress for a while. I don't have to rush, and my mind "
                                      'feels clearer than it does on a normal day. When I leave, I already '
                                      'want to go again, because that easy feeling stays with me for a bit. '
-                                     "That's why I enjoy it, and that's why I'd like to go back.",
+                                     'Even on a busy day, just thinking about it can put me in a better mood '
+                                     "and make me smile. That's why I enjoy it, and that's why I'd like to "
+                                     'go back.',
                          'gainEn': ''},
              '名人出演的广告': {'num': 59,
                          'title': '名人出演的广告',
@@ -3760,12 +3914,17 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritNum': 1,
                          'spiritSub': '',
                          'spiritNote': '第 1 类，约 30 秒',
-                         'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+                         'spiritZhSteps': ['喜欢这里',
+                                           '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                                           '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                                           '所以我喜欢，还想再去'],
                          'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                                      "about my usual stress for a while. I don't have to rush, and my mind "
                                      'feels clearer than it does on a normal day. When I leave, I already '
                                      'want to go again, because that easy feeling stays with me for a bit. '
-                                     "That's why I enjoy it, and that's why I'd like to go back.",
+                                     'Even on a busy day, just thinking about it can put me in a better mood '
+                                     "and make me smile. That's why I enjoy it, and that's why I'd like to "
+                                     'go back.',
                          'gainEn': ''},
              '当地新闻': {'num': 60,
                       'title': '当地新闻',
@@ -3822,14 +3981,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                       'spiritSub': '8B',
                       'spiritNote': '8B，约 30 秒',
                       'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合',
-                                        '不是随便做的，人们有理由在意',
-                                        '这么看就很自然，也不难理解',
+                                        '不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西',
+                                        '这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感',
                                         '所以人们才会关心'],
                       'spiritEn': 'I think they do it because it means something to them, and it fits that '
                                   "situation or that occasion. It isn't just a random choice; people have a "
-                                  'reason to care about it. When you look at it that way, it feels natural '
-                                  "that they would do this, and it isn't hard to understand. That's why "
-                                  'people care about it.',
+                                  'reason to care about it. There is usually something behind it that '
+                                  'connects with their own lives or values. When you look at it that way, it '
+                                  "feels natural that they would do this, and it isn't hard to understand. "
+                                  "In the same position, I think many people would feel the same way. That's "
+                                  'why people care about it.',
                       'gainEn': ''},
              '保护环境的法律': {'num': 61,
                          'title': '保护环境的法律',
@@ -3886,15 +4047,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '',
                          'spiritNote': '第 6 类，约 30 秒',
                          'spiritZhSteps': ['觉得这条法有用，有必要',
-                                           '不是处处方便，开始也可能不习惯，但我仍觉得重要',
-                                           '不说能立刻解决所有问题，但会好一点',
+                                           '不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯',
+                                           '不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果',
                                            '即便如此，还是需要这样的规定'],
                          'spiritEn': "I think this law is useful. It's not always convenient, and some "
-                                     'people may find it hard at first, but I still think it matters. If '
-                                     'more people followed it, things could be a bit better organised, '
-                                     "though I don't think it would solve everything overnight. Even so, I "
-                                     "still think we need this kind of rule. That's how I feel about this "
-                                     'law.',
+                                     'people may find it hard at first, but I still think it matters. '
+                                     "Without a clear rule, many people simply wouldn't change their habits. "
+                                     'If more people followed it, things could be a bit better organised, '
+                                     "though I don't think it would solve everything overnight. Over time, "
+                                     'small changes could add up to something useful. Even so, I still think '
+                                     "we need this kind of rule. That's how I feel about this law.",
                          'gainEn': ''},
              '想颁布的新法律': {'num': 62,
                          'title': '想颁布的新法律',
@@ -3958,15 +4120,16 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                          'spiritSub': '',
                          'spiritNote': '第 6 类，约 30 秒',
                          'spiritZhSteps': ['觉得这条法有用，有必要',
-                                           '不是处处方便，开始也可能不习惯，但我仍觉得重要',
-                                           '不说能立刻解决所有问题，但会好一点',
+                                           '不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯',
+                                           '不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果',
                                            '即便如此，还是需要这样的规定'],
                          'spiritEn': "I think this law is useful. It's not always convenient, and some "
-                                     'people may find it hard at first, but I still think it matters. If '
-                                     'more people followed it, things could be a bit better organised, '
-                                     "though I don't think it would solve everything overnight. Even so, I "
-                                     "still think we need this kind of rule. That's how I feel about this "
-                                     'law.',
+                                     'people may find it hard at first, but I still think it matters. '
+                                     "Without a clear rule, many people simply wouldn't change their habits. "
+                                     'If more people followed it, things could be a bit better organised, '
+                                     "though I don't think it would solve everything overnight. Over time, "
+                                     'small changes could add up to something useful. Even so, I still think '
+                                     "we need this kind of rule. That's how I feel about this law.",
                          'gainEn': ''},
              '想要颁布的环保法律': {'num': 63,
                            'title': '想要颁布的环保法律',
@@ -4026,13 +4189,15 @@ DEMO_BANK = {'titleMap': {'表现出色的运动员': '钦佩的运动员',
                            'spiritSub': '',
                            'spiritNote': '第 6 类，约 30 秒',
                            'spiritZhSteps': ['觉得这条法有用，有必要',
-                                             '不是处处方便，开始也可能不习惯，但我仍觉得重要',
-                                             '不说能立刻解决所有问题，但会好一点',
+                                             '不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯',
+                                             '不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果',
                                              '即便如此，还是需要这样的规定'],
                            'spiritEn': "I think this law is useful. It's not always convenient, and some "
-                                       'people may find it hard at first, but I still think it matters. If '
-                                       'more people followed it, things could be a bit better organised, '
-                                       "though I don't think it would solve everything overnight. Even so, I "
-                                       "still think we need this kind of rule. That's how I feel about this "
-                                       'law.',
+                                       'people may find it hard at first, but I still think it matters. '
+                                       "Without a clear rule, many people simply wouldn't change their "
+                                       'habits. If more people followed it, things could be a bit better '
+                                       "organised, though I don't think it would solve everything overnight. "
+                                       'Over time, small changes could add up to something useful. Even so, '
+                                       "I still think we need this kind of rule. That's how I feel about "
+                                       'this law.',
                            'gainEn': ''}}}

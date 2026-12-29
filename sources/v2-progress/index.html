@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>闯关地图 · 藕叶英语</title>
-  <link rel="stylesheet" href="./progress.css?v=20261223map3">
-  <script defer src="./progress_model.js?v=20261223map3"></script>
-  <script defer src="./demo_data.js?v=20261224speak"></script>
-  <script defer src="./progress.js?v=20261224p1unit"></script>
+  <link rel="stylesheet" href="./progress.css?v=20261229pass">
+  <script defer src="./progress_model.js?v=20261229score"></script>
+  <script defer src="./demo_data.js?v=20261228glow"></script>
+  <script defer src="/shared/wrong_items.js?v=20261228unit"></script>
+  <script defer src="./figure_hall.js?v=20261229cabinet"></script>
+  <script defer src="./progress.js?v=20261229pct"></script>
 </head>
 <body>
   <a href="#main" class="skip">跳到地图</a>
@@ -27,10 +29,8 @@
       <span id="brandDemo" hidden>交互演示 · 示例数据</span>
       <span id="account" hidden></span>
       <div id="summary" hidden>
-        <button data-action="catalog" class="total" aria-label="查看全程进度">
-          <span>全程</span><b id="count"></b><span class="track"><i id="fill"></i></span>
-        </button>
         <button data-action="awards" id="awards"></button>
+        <button data-action="figures" id="figures" aria-label="手办收藏馆"></button>
       </div>
       <button class="help" data-action="rules" aria-label="闯关规则" title="闯关规则">?</button>
     </div>
@@ -41,6 +41,21 @@
     <div class="notice error" id="error" role="alert" hidden></div>
     <section id="state" aria-live="polite"><h2>正在读取计划清单…</h2></section>
     <div id="board" hidden>
+      <section class="overall" aria-label="全程进度">
+        <button data-action="catalog" class="total" id="overall">
+          <span class="overall-head">
+            <span class="overall-title">全程进度</span>
+            <span class="overall-stat done"><small>已过关</small><b id="count"></b><small>关</small></span>
+            <span class="overall-stat left"><small>还差</small><b id="left"></b><small>关</small></span>
+            <span class="overall-note" id="overallNote"></span>
+          </span>
+          <span class="overall-bar">
+            <span class="overall-end" id="barStart"></span>
+            <span class="track"><b class="wake" aria-hidden="true"></b><b class="wake-core" aria-hidden="true"></b><b class="head" aria-hidden="true"></b><i id="fill"></i></span>
+            <span class="overall-end" id="barEnd"></span>
+          </span>
+        </button>
+      </section>
       <section class="mission" id="dock" aria-label="当前目标"></section>
       <nav class="nav" aria-label="技能区">
         <div id="zones"></div>
@@ -60,7 +75,7 @@
           <span><i class="lg target"></i>当前目标</span>
           <span><i class="lg fading"></i>掌握褪色</span>
         </div>
-        <p class="grain">每个训练板块单独成区；每一格 = 计划清单里的一个训练单元</p>
+        <p class="grain">每个训练板块单独成区；每一格 = 单元库里的一个训练单元</p>
         <div id="trail"></div>
       </section>
       <div class="rules">先学先测都可以 · 只有测试达标才过关 · 遗忘只降掌握度，过关不倒退</div>
@@ -83,6 +98,14 @@
     <header><h2 id="dialogTitle"></h2><button class="close" data-action="close" aria-label="关闭">×</button></header>
     <div id="content"></div>
   </dialog>
+  <section id="hall" hidden aria-labelledby="hallTitle">
+    <header>
+      <button type="button" data-action="close-hall">返回地图</button>
+      <strong id="hallTitle">虚拟手办收藏馆</strong>
+      <span id="hallCount">0 / 281</span>
+    </header>
+    <div id="hallBody"></div>
+  </section>
   <div id="viewer" hidden>
     <header>
       <button type="button" data-action="close-viewer">返回地图</button>
@@ -94,7 +117,7 @@
     <h3>一单元一测，测过才算完成</h3>
     <p>每一格是一个训练单元。该单元自己的过关测试达标，这一格才算完成。学完只标记「已学」，不算过关。整段每格都过关，才点亮段徽章。</p>
     <h3>过关条件</h3>
-    <p>每科按你的目标分取达标线（来自达标标准表）。点开某一格可以看到「过关条件：达到 X 分」。先学还是先测都可以。</p>
+    <p>每个训练板块都会标出过关条件。多数科目本单元测试正确率达到该板块标出的百分比即过关。先学还是先测都可以。听力跟读没有单独的测试，用 1 倍速及以上跟读整篇并达到 70% 就过关。口语复合句抽 5 句通过 4 句；口语 P1 抽 5 题通过 4 题，最后一组 4 题须通过 3 题；P2 素材按步骤背完且顺序正确；P2 套题抽 2 题且两题都通过。</p>
     <h3>多单元阶段测不算单格过关</h3>
     <p>琥珀斜纹表示旧的「一次测多个单元」已达标，但按一单元一测规则，仍须做本格单测才计入路程。不折算入学成绩，也不预测雅思分数。</p>
     <h3>过关不会因遗忘而撤销</h3>

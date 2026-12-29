@@ -79,6 +79,8 @@ class RouteFactsTest(unittest.TestCase):
         facts = build_route_facts(conn, "s1")
         self.assertEqual(facts["source"], "platform_db")
         self.assertEqual(facts["plan_items"], [])
+        self.assertTrue(facts["catalog_units"], "空计划也要带出全部关卡")
+        self.assertTrue(any(u["unit_id"] == "dictation_u01" for u in facts["catalog_units"]))
         self.assertEqual(facts["student"]["name"], "测试生")
         self.assertEqual(facts["student"]["target_score"], 6.5)
         self.assertIn("dictation", facts["pass_thresholds"])
@@ -115,6 +117,34 @@ class RouteFactsTest(unittest.TestCase):
         self.assertEqual([a["passed"] for a in facts["test_attempts"]], [True, False])
         self.assertTrue(all(a["test_title"] for a in facts["test_attempts"]))
         self.assertEqual(facts["module_names"]["dictation"], "听力1000词")
+        catalog_ids = [u["unit_id"] for u in facts["catalog_units"]]
+        self.assertIn("dictation_u01", catalog_ids)
+        self.assertIn("dictation_u03", catalog_ids, "未排进计划的单元也要出现在全部关卡里")
+        planned = next(u for u in facts["catalog_units"] if u["unit_id"] == "dictation_u01")
+        self.assertEqual(planned.get("content_ref", {}).get("groupIndex"), 0)
+
+    def test_p2_material_units_follow_current_bank(self) -> None:
+        conn = _connect()
+        conn.execute("DELETE FROM task_units WHERE module_type='speaking_p2_material'")
+        for no, mid in enumerate(["yumeng", "sun"], start=1):
+            conn.execute(
+                "INSERT INTO task_units (unit_id, module_type, parent_module, unit_no, title, is_active) "
+                "VALUES (?, 'speaking_p2_material', 'speaking', ?, ?, 1)",
+                (f"speaking_p2_mat_{mid}", no, mid),
+            )
+        _plan(conn, ["speaking_p2_mat_yumeng", "speaking_p2_mat_sun"], [])
+        apply_draft_to_live(conn, "s1")
+        seed_mvp_units(conn)
+
+        facts = build_route_facts(conn, "s1")
+        mats = [u for u in facts["catalog_units"] if u["module_type"] == "speaking_p2_material"]
+        self.assertEqual(len(mats), 9)
+        self.assertEqual(mats[0]["content_ref"]["materialId"], "spirit-1")
+        self.assertEqual(mats[0]["title"], "喜欢、放松、还想再来")
+        self.assertIn("material=spirit-1", mats[0]["study_url"])
+        self.assertEqual(mats[-1]["content_ref"]["materialId"], "spirit-gain")
+        planned = [i["unit_id"] for i in facts["plan_items"] if i["item_type"] == "study"]
+        self.assertEqual(planned, ["speaking_p2_mat_spirit-1", "speaking_p2_mat_spirit-2"])
 
     def test_speaking_p1_test_keeps_unit_question_keys(self) -> None:
         conn = _connect()

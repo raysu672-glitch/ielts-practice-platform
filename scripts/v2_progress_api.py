@@ -2,11 +2,12 @@
 
 只读、不改任何旧系统数据。三层进度（单元 → 科目阶段 → 总路线）和掌握度
 都在前端 ``sources/v2-progress/progress_model.js`` 里由同一套规则推导，
-服务端只负责把「计划清单 + 阶段测尝试记录 + 该生错题本计数」原样交出去，
+服务端只负责把「全部关卡 + 计划清单 + 阶段测尝试记录 + 该生错题本计数」原样交出去，
 避免两处口径漂移。错题本只返回当前会话学生自己的数据。
 
 口径约束（见 ``docs/v2-pass-system-rules.md``）：
-- 总路线 = 旧系统该生的 live 计划清单（``plan_items`` 未移除条目）。
+- 总路线 = 单元库里全部启用中的训练单元（``task_units.is_active=1``）。
+- 计划清单仍原样带出，供标记该生已排单元、学习打勾和单测回写。
 - 过关证据只来自测试；``study_completed``（学完打勾）原样带出，前端只作「已学」标记。
 - ``plan_items.test_passed`` 会在助教重新应用清单时被清零，所以过关证据以
   ``test_records`` 为准；它没有 plan_item_id，只能按（科目, 阶段测标题）对上。
@@ -19,7 +20,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from student_api import load_wrong_book_scope
-from task_api import _parse_json_list, ensure_task_tables
+from task_api import GENDU_MODULE, GENDU_PASS_SCORE, _parse_json_list, ensure_task_tables
 
 
 def _test_content_ref(conn: sqlite3.Connection, module_type: str, unit_ids: list[Any]) -> dict[str, Any]:
@@ -90,10 +91,10 @@ MODULE_TEST_URLS = {
     "writing_phrase": "/xiezuocihuoceshi/index.html?v=20260920phrasealt",
     "writing_translate": "/juzifanyixinceshi/index.html?v=20260920grade",
     "listening_p4_speed": "/P4genduceshi/index.html",
-    "speaking_p1": "/kouyulianxi/index.html?build=20260827d&part=p1",
-    "speaking_complex": "/kouyulianxi/index.html?part=p1&p1=complex",
-    "speaking_p2_material": "/kouyulianxi/index.html?part=p2&mode=memorize",
-    "speaking_p2_apply": "/kouyulianxi/index.html?part=p2&mode=apply",
+    "speaking_p1": "/kouyulianxi/index.html?build=20261228p1test&part=p1&p1test=1",
+    "speaking_complex": "/kouyulianxi/complex-sentences.html?complextest=1&cv=20261228complex",
+    "speaking_p2_material": "/kouyulianxi/index.html?part=p2&mode=memorize&p2test=1",
+    "speaking_p2_apply": "/kouyulianxi/index.html?part=p2&mode=apply&p2applytest=1",
     "speaking": "/kouyulianxi/index.html?build=20260827d",
 }
 
@@ -132,6 +133,12 @@ def _pass_thresholds(conn: sqlite3.Connection, target_score: float | None) -> di
                 out[str(row["module_type"])] = float(row["thr"])
     except sqlite3.OperationalError:
         pass
+    if out.get("speaking_p1", 0.0) <= 9:
+        out["speaking_p1"] = 80.0
+    out[GENDU_MODULE] = float(GENDU_PASS_SCORE)
+    out.setdefault("speaking_complex", 80.0)
+    out.setdefault("speaking_p2_material", 80.0)
+    out.setdefault("speaking_p2_apply", 80.0)
     return out
 
 
@@ -190,8 +197,18 @@ def build_route_facts(conn: sqlite3.Connection, student_id: str) -> dict[str, An
             }
         )
 
-    attempts = [
-        {
+    attempts = []
+    for r in conn.execute(
+        """
+        SELECT id, module_type, module_name, score, is_passed, pass_threshold, created_at,
+               CASE WHEN details LIKE '%"v2_unit_id"%' THEN details ELSE NULL END AS unit_details
+        FROM test_records
+        WHERE student_id=? AND test_type='stage_test'
+        ORDER BY created_at, id
+        """,
+        (sid,),
+    ).fetchall():
+        attempt = {
             "id": int(r["id"]),
             "module_type": r["module_type"] or "",
             "test_title": r["module_name"] or "",
@@ -200,14 +217,28 @@ def build_route_facts(conn: sqlite3.Connection, student_id: str) -> dict[str, An
             "passed": bool(r["is_passed"]),
             "at": r["created_at"],
         }
+        unit_id = _parse_content_ref(r["unit_details"]).get("v2_unit_id")
+        if unit_id:
+            attempt["unit_id"] = str(unit_id)
+        attempts.append(attempt)
+
+    catalog_units = [
+        {
+            "unit_id": r["unit_id"],
+            "module_type": r["module_type"] or "",
+            "unit_no": r["unit_no"],
+            "title": r["title"] or r["unit_id"],
+            "study_url": r["study_url"] or "",
+            "content_ref": _parse_content_ref(r["content_ref"]),
+            "test_url": r["test_url"] or "",
+        }
         for r in conn.execute(
             """
-            SELECT id, module_type, module_name, score, is_passed, pass_threshold, created_at
-            FROM test_records
-            WHERE student_id=? AND test_type='stage_test'
-            ORDER BY created_at, id
-            """,
-            (sid,),
+            SELECT unit_id, module_type, unit_no, title, study_url, content_ref, test_url
+            FROM task_units
+            WHERE is_active=1
+            ORDER BY module_type, unit_no, unit_id
+            """
         ).fetchall()
     ]
 
@@ -231,6 +262,7 @@ def build_route_facts(conn: sqlite3.Connection, student_id: str) -> dict[str, An
         "module_names": _module_names(conn),
         "module_test_urls": dict(MODULE_TEST_URLS),
         "pass_thresholds": _pass_thresholds(conn, target_score),
+        "catalog_units": catalog_units,
         "plan_items": plan_items,
         "test_attempts": attempts,
         "wrong_books": load_wrong_book_scope(conn, sid),

@@ -45,6 +45,40 @@ class StudentChallengeTabTest(unittest.TestCase):
         self.assertIn("汇总本训练各小关错题本", STUDENT_JS)
         self.assertIn("wrongBookUnitId", STUDENT_JS)
 
+    def test_map_header_opens_figure_hall(self) -> None:
+        progress_html = (ROOT / "sources" / "v2-progress" / "index.html").read_text(encoding="utf-8")
+        awards = progress_html.find('id="awards"')
+        figures = progress_html.find('id="figures"')
+        self.assertGreater(awards, 0)
+        self.assertGreater(figures, awards)
+        self.assertIn('data-action="figures"', progress_html)
+        self.assertIn('id="hall"', progress_html)
+        self.assertIn("虚拟手办收藏馆", progress_html)
+        self.assertIn("figure_hall.js", progress_html)
+        self.assertIn('id="hallBody"', progress_html)
+        self.assertIn("function openHall()", PROGRESS_JS)
+        self.assertIn("action === 'figures'", PROGRESS_JS)
+        self.assertIn("action === 'hall-zone'", PROGRESS_JS)
+        hall_js = (ROOT / "sources" / "v2-progress" / "figure_hall.js").read_text(encoding="utf-8")
+        self.assertIn("prefix: 'L'", hall_js)
+        self.assertIn("281", hall_js)
+        self.assertIn("展柜", hall_js)
+
+    def test_each_module_board_shows_pass_condition(self) -> None:
+        self.assertIn("function subjectPassLine(sub)", PROGRESS_JS)
+        self.assertIn('class="module-pass"', PROGRESS_JS)
+        self.assertIn("本单元抽 5 句，看中文说英文，通过 4 句", PROGRESS_JS)
+        self.assertIn("本单元抽 5 题，通过 4 题", PROGRESS_JS)
+        self.assertIn("本单元抽 2 题，两题都通过", PROGRESS_JS)
+        self.assertIn("按步骤背完标准版，每步都说到且顺序正确", PROGRESS_JS)
+        self.assertIn("用 1 倍速及以上跟读整篇", PROGRESS_JS)
+        self.assertIn("本单元测试正确率达到", PROGRESS_JS)
+        self.assertNotIn("目标 ${scoreText(target)}", PROGRESS_JS)
+
+    def test_map_restores_last_focus(self) -> None:
+        self.assertIn("stored('focus', JSON.stringify(", PROGRESS_JS)
+        self.assertIn("const remembered = !prev && lastFocus();", PROGRESS_JS)
+
     def test_speaking_unit_links_keep_scope(self) -> None:
         self.assertIn("questionKeys", PROGRESS_JS)
         self.assertIn("materialId", PROGRESS_JS)

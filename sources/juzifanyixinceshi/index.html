@@ -137,10 +137,11 @@
 </head>
 <body><script src="/shared/debug_trace.js?v=20260924trace"></script>
   <div class="container" id="app"></div>
-  <script src="match.js?v=20260920grade"></script>
+  <script src="match.js?v=20261228en"></script>
   <script>
 var TOTAL = 10;
 var DATA_URL = '../juzifanyixin/translation_data.json';
+var PRACTICE_URL = '../juzifanyixin/index.html';
 var allSentences = [];
 var questions = [];
 var currentIndex = 0;
@@ -200,16 +201,27 @@ window.addEventListener('message', function(event) {
   if (event.data && event.data.type === 'requestSave') sendTestComplete();
 });
 
+function isWrongbook() {
+  return getQueryParam('wrongbook') === '1' || getQueryParam('mode') === 'wrongbook';
+}
+
+function startSubtitle() {
+  if (isWrongbook()) return '从错题中随机抽最多 5 句';
+  var scoped = unitScopedTranslate();
+  if (scoped && scoped.length) return '本次测试共 ' + scoped.length + ' 句';
+  return '从 ' + allSentences.length + ' 句中随机抽 ' + Math.min(TOTAL, allSentences.length) + ' 句';
+}
+
 function renderStart() {
   var app = document.getElementById('app');
   app.innerHTML =
     '<div class="header">' +
       '<h1>写作句子翻译 · 测试</h1>' +
-      '<div class="sub">从 ' + allSentences.length + ' 句中随机抽 ' + TOTAL + ' 句</div>' +
+      '<div class="sub">' + startSubtitle() + '</div>' +
     '</div>' +
     '<div class="start-rules">' +
-      '给出英文，请写出对应的中文。<br>' +
-      '标点可以不同，用词需一致。' +
+      '给出中文，请写出对应的英文。<br>' +
+      '大小写和标点可以不同，用词与语序需和参考译文基本一致。' +
     '</div>' +
     '<div class="center"><button class="start-btn" onclick="startTest()">开始测试</button></div>';
 }
@@ -252,7 +264,7 @@ function startTest() {
     testReportSent = false;
     renderQuiz();
   };
-  if (getQueryParam('wrongbook') === '1' || getQueryParam('mode') === 'wrongbook') {
+  if (isWrongbook()) {
     var mt = getQueryParam('module_type') || 'writing_translate';
     fetch('/api/student/wrong-items?module_type=' + encodeURIComponent(mt) + '&unmastered=1', { credentials: 'include' })
       .then(function(r) { return r.json(); })
@@ -285,16 +297,16 @@ function renderQuiz() {
   app.innerHTML =
     '<div class="header">' +
       '<h1>写作句子翻译 · 测试</h1>' +
-      '<div class="sub">看英文，写中文</div>' +
+      '<div class="sub">看中文，写英文</div>' +
     '</div>' +
     '<div class="progress-wrap">' +
       '<div class="progress-bar"><div class="progress-fill" style="width:' + progress + '%"></div></div>' +
       '<div class="progress-text">' + currentIndex + ' / ' + questions.length + '</div>' +
     '</div>' +
     '<div class="card">' +
-      '<div class="en-label">英文</div>' +
-      '<div class="en-text">' + escapeHtml(q.en) + '</div>' +
-      '<textarea id="answerInput" placeholder="输入中文..." autocomplete="off"></textarea>' +
+      '<div class="en-label">中文</div>' +
+      '<div class="en-text">' + escapeHtml(q.zh) + '</div>' +
+      '<textarea id="answerInput" placeholder="输入英文..." lang="en" autocomplete="off" spellcheck="false"></textarea>' +
       '<div class="hint">Ctrl + Enter 提交</div>' +
       '<div class="feedback" id="feedback"></div>' +
     '</div>' +
@@ -310,9 +322,8 @@ function renderQuiz() {
     var val = input.value;
     if (!String(val).trim()) return;
     checked = true;
-    // 判分走「规则四径」（内容覆盖 / 语序 / 逻辑关系 / 关键信息），
-    // 不再是逐字全等。见 match.js 顶部注释与 gradeChinese()。
-    var grade = window.TranslateMatch.gradeChinese(val, q.zh);
+    // 中译英按词判分（内容覆盖 / 语序 / 逻辑关系 / 关键信息），见 match.js gradeEnglish()。
+    var grade = window.TranslateMatch.gradeEnglish(val, q.en);
     var correct = grade.ok;
     input.disabled = true;
     if (correct) {
@@ -329,7 +340,7 @@ function renderQuiz() {
         : '';
       document.getElementById('feedback').innerHTML =
         '不正确' + why +
-        '<div class="answer-box">正确答案：<b>' + escapeHtml(q.zh) + '</b></div>';
+        '<div class="answer-box">正确答案：<b>' + escapeHtml(q.en) + '</b></div>';
     }
     results.push({
       item_key: String(q.id),
@@ -378,8 +389,8 @@ function renderResult() {
     details +=
       '<div class="detail-item">' +
         '<div class="num">' + (i + 1) + ' · ' + (r.correct ? '<span class="hit">正确</span>' : '<span class="miss">错误</span>') + '</div>' +
-        '<div class="detail-en">' + escapeHtml(r.en) + '</div>' +
-        '<div>标准中文：' + escapeHtml(r.zh) + '</div>' +
+        '<div class="detail-en">' + escapeHtml(r.zh) + '</div>' +
+        '<div>标准英文：' + escapeHtml(r.en) + '</div>' +
         '<div class="muted">你的输入：' + escapeHtml(r.user || '（未作答）') + '</div>' +
       '</div>';
   }
@@ -395,7 +406,8 @@ function renderResult() {
         '<div class="stat"><b style="color:#f85149">' + (questions.length - score) + '</b><span>错误</span></div>' +
       '</div>' +
       details +
-      '<div class="btn-row"><button class="btn-retry" onclick="startTest()">换一批</button></div>' +
+      '<div class="btn-row"><button class="btn-retry" onclick="startTest()">' +
+        (!isWrongbook() && (unitScopedTranslate() || []).length ? '再测一次' : '换一批') + '</button></div>' +
     '</div>';
   sendTestComplete();
 }
@@ -406,11 +418,31 @@ function showLoadError(msg) {
     '<div class="error">' + escapeHtml(msg) + '</div>';
 }
 
-fetch(DATA_URL)
-  .then(function (res) {
+function loadJsonData() {
+  return fetch(DATA_URL).then(function (res) {
     if (!res.ok) throw new Error('题库加载失败');
     return res.json();
-  })
+  });
+}
+
+// 优先使用练习页里的题库，保证测试与学生学过的句子一致
+function loadPracticeData() {
+  return fetch(PRACTICE_URL).then(function (res) {
+    if (!res.ok) throw new Error('题库加载失败');
+    return res.text();
+  }).then(function (html) {
+    var marker = html.indexOf('const translationData');
+    var start = html.indexOf('[', marker);
+    var end = html.indexOf('// Group sentences by category', start);
+    if (marker < 0 || start < 0 || end < 0) throw new Error('题库格式不符');
+    var data = JSON.parse(html.slice(start, end).trim().replace(/;$/, ''));
+    if (!Array.isArray(data) || !data.length) throw new Error('题库为空');
+    return data;
+  });
+}
+
+loadPracticeData()
+  .catch(loadJsonData)
   .then(function (data) {
     allSentences = (data || []).map(function (item) {
       return {

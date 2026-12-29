@@ -1,7 +1,7 @@
 /*
  * 新版学习路线 · 进度推导（纯函数，浏览器与 node 共用）。
  *
- * 输入：/api/v2/progress/me 返回的原始事实（计划清单 + 阶段测尝试），或演示数据（同结构）。
+ * 输入：/api/v2/progress/me 返回的原始事实（全部关卡 + 计划清单 + 阶段测尝试），或演示数据（同结构）。
  * 输出：单元 → 科目阶段 → 总路线 三层，以及掌握度、复习队列、下一里程碑。
  *
  * 口径（docs/v2-pass-system-rules.md）：
@@ -115,9 +115,14 @@
         });
 
         var attemptsByKey = {};
+        var attemptsByUnit = {};
         (raw.test_attempts || []).slice().sort(function (a, b) {
             return (parseTime(a.at) || 0) - (parseTime(b.at) || 0) || (a.id || 0) - (b.id || 0);
         }).forEach(function (a) {
+            if (a.unit_id) {
+                (attemptsByUnit[a.unit_id] = attemptsByUnit[a.unit_id] || []).push(a);
+                return;
+            }
             var k = attemptKey(a.module_type, a.test_title);
             (attemptsByKey[k] = attemptsByKey[k] || []).push(a);
         });
@@ -155,34 +160,88 @@
             return Number(mod.count || 0);
         }
 
-        items.forEach(function (it) {
-            if (it.item_type !== 'study' || !it.unit_id || unitById[it.unit_id]) return;
-            var subj = subjectFor(it.module_type);
-            var thr = thresholds[it.module_type];
+        function addUnit(spec) {
+            if (!spec.unitId || unitById[spec.unitId]) return unitById[spec.unitId] || null;
+            var subj = subjectFor(spec.moduleType);
+            var thr = thresholds[spec.moduleType];
+            var moduleUrls = raw.module_test_urls || {};
             var u = {
-                unitId: it.unit_id,
-                title: it.unit_title || it.unit_id,
-                unitNo: it.unit_no || null,
-                moduleType: it.module_type,
+                unitId: spec.unitId,
+                title: spec.title || spec.unitId,
+                unitNo: spec.unitNo || null,
+                moduleType: spec.moduleType,
                 subjectName: subj.name,
                 passThreshold: typeof thr === 'number' ? thr : null,
-                studyUrl: it.study_url || '',
-                contentRef: it.content_ref || {},
-                testUrl: (raw.module_test_urls && raw.module_test_urls[it.module_type]) || '',
-                studyPlanItemId: it.id || null,
+                studyUrl: spec.studyUrl || '',
+                contentRef: spec.contentRef || {},
+                testUrl: Object.prototype.hasOwnProperty.call(moduleUrls, spec.moduleType)
+                    ? (moduleUrls[spec.moduleType] || '')
+                    : (spec.testUrl || ''),
+                studyPlanItemId: spec.studyPlanItemId || null,
                 testPlanItemId: null,
                 routeIndex: units.length,
                 indexInSubject: subj.units.length,
-                studied: !!it.study_completed,
+                studied: !!spec.studied,
+                inPlan: !!spec.inPlan,
                 route: 'open',
                 evidence: null,
+                lastScore: null,
+                lastThreshold: null,
                 mastery: { value: null, state: 'none', lastPassAt: null },
                 stageKey: null,
-                wrongCount: unitWrongCount(it.module_type, it.unit_id)
+                wrongCount: unitWrongCount(spec.moduleType, spec.unitId)
             };
             units.push(u);
             unitById[u.unitId] = u;
             subj.units.push(u);
+            return u;
+        }
+
+        var zoneOrder = { listening: 0, reading: 1, writing: 2, speaking: 3, other: 4 };
+        var catalog = (raw.catalog_units || []).filter(function (cu) { return cu && cu.unit_id; }).sort(function (a, b) {
+            return (zoneOrder[zoneKeyOf(a.module_type)] - zoneOrder[zoneKeyOf(b.module_type)]) ||
+                (moduleOrder(a.module_type) - moduleOrder(b.module_type)) ||
+                String(a.module_type || '').localeCompare(String(b.module_type || '')) ||
+                ((a.unit_no || 0) - (b.unit_no || 0)) ||
+                String(a.unit_id).localeCompare(String(b.unit_id));
+        });
+        catalog.forEach(function (cu) {
+            addUnit({
+                unitId: cu.unit_id,
+                title: cu.title || cu.unit_id,
+                unitNo: cu.unit_no || null,
+                moduleType: cu.module_type || '',
+                studyUrl: cu.study_url || '',
+                contentRef: cu.content_ref || {},
+                testUrl: cu.test_url || '',
+                inPlan: false
+            });
+        });
+
+        items.forEach(function (it) {
+            if (it.item_type !== 'study' || !it.unit_id) return;
+            var existing = unitById[it.unit_id];
+            if (existing) {
+                if (existing.inPlan) return;
+                existing.inPlan = true;
+                existing.studied = !!it.study_completed;
+                existing.studyPlanItemId = it.id || existing.studyPlanItemId;
+                if (it.unit_title) existing.title = it.unit_title;
+                if (it.study_url) existing.studyUrl = it.study_url;
+                if (it.content_ref && Object.keys(it.content_ref).length) existing.contentRef = it.content_ref;
+                return;
+            }
+            addUnit({
+                unitId: it.unit_id,
+                title: it.unit_title || it.unit_id,
+                unitNo: it.unit_no || null,
+                moduleType: it.module_type,
+                studyUrl: it.study_url || '',
+                contentRef: it.content_ref || {},
+                studyPlanItemId: it.id || null,
+                studied: !!it.study_completed,
+                inPlan: true
+            });
         });
 
         // 单单元测试 = 单元过关证据；多单元阶段测 = 旧清单的「阶段」，达标只算待定证据。
@@ -216,9 +275,35 @@
             }
         });
 
+        // 带单元编号的测试记录直接记到该单元，不依赖计划里有没有单测条目。
+        Object.keys(attemptsByUnit).forEach(function (id) {
+            var u = unitById[id];
+            if (!u) return;
+            var list = attemptsByUnit[id];
+            var own = u.unitTests || [];
+            if (own.length) {
+                var t = own[0];
+                t.attempts = t.attempts.concat(list).sort(function (a, b) {
+                    return (parseTime(a.at) || 0) - (parseTime(b.at) || 0) || (a.id || 0) - (b.id || 0);
+                });
+                t.everPassed = t.everPassed || list.some(function (a) { return a.passed; });
+                return;
+            }
+            u.unitTests = [{
+                id: 'unit:' + id,
+                title: list[list.length - 1].test_title || u.title,
+                covered: [id],
+                attempts: list,
+                everPassed: list.some(function (a) { return a.passed; }),
+                planPassed: false
+            }];
+        });
+
+        var catalogMode = catalog.length > 0;
         units.forEach(function (u) {
             var own = u.unitTests || [];
-            u.hasUnitTest = own.length > 0;
+            // 全部关卡模式下，每一格都能按本单元范围打开测试；过关仍只认单测达标。
+            u.hasUnitTest = own.length > 0 || catalogMode;
             var ownPassed = own.filter(function (t) { return t.everPassed; });
             if (ownPassed.length) {
                 var merged = [];
@@ -228,6 +313,17 @@
                 u.evidence = { kind: 'unit_test', testTitle: ownPassed[0].title, attempts: merged };
                 u.mastery = computeMastery(merged, now, ownPassed.some(function (t) { return t.planPassed; }));
                 return;
+            }
+            // 未过关也保留最近一次单测正确率，地图上要看得到。
+            var tried = [];
+            own.forEach(function (t) { tried = tried.concat(t.attempts || []); });
+            if (tried.length) {
+                tried.sort(function (a, b) {
+                    return (parseTime(a.at) || 0) - (parseTime(b.at) || 0) || (a.id || 0) - (b.id || 0);
+                });
+                var latest = tried[tried.length - 1];
+                u.lastScore = latest.score;
+                u.lastThreshold = latest.threshold;
             }
             var stagePassed = (u.stageTests || []).filter(function (t) { return t.everPassed; })[0];
             if (stagePassed) {
@@ -314,6 +410,8 @@
         var badges = { total: 0, earned: 0 };
         zones.forEach(function (z) { badges.total += z.badgesTotal; badges.earned += z.badges; });
 
+        var planUnitIds = units.filter(function (u) { return u.inPlan; }).map(function (u) { return u.unitId; });
+
         return {
             now: now,
             source: raw.source || 'unknown',
@@ -332,7 +430,8 @@
             units: units,
             reviewQueue: reviewQueue,
             nextMilestone: nextMilestone(subjects, units, unitById),
-            planSignature: units.map(function (u) { return u.unitId; }).slice().sort().join('|'),
+            planUnitIds: planUnitIds,
+            planSignature: planUnitIds.slice().sort().join('|'),
             unitById: unitById
         };
     }
@@ -344,6 +443,14 @@
         { key: 'writing', name: '写作区', modules: ['writing_phrase', 'writing_translate', 'writing_correction'] },
         { key: 'speaking', name: '口语区', modules: ['speaking', 'speaking_p1', 'speaking_complex', 'speaking_p2_material', 'speaking_p2_apply'] }
     ];
+
+    function moduleOrder(mt) {
+        for (var i = 0; i < ZONES.length; i++) {
+            var idx = ZONES[i].modules.indexOf(mt);
+            if (idx >= 0) return idx;
+        }
+        return 999;
+    }
 
     function zoneKeyOf(mt) {
         for (var i = 0; i < ZONES.length; i++) {
@@ -429,8 +536,10 @@
                 best = { subject: ctx.subject, stage: ctx.stage, unit: u, remaining: remaining, rank: rank };
             }
         }
+        var planOpen = units.some(function (u) { return u.inPlan && u.route === 'open'; });
         units.forEach(function (u) {
             if (u.route !== 'open') return;
+            if (planOpen && !u.inPlan) return;
             var ctx = stageByUnit(subjects, u);
             var started = ctx.stage && ctx.stage.passed > 0;
             if (u.hasUnitTest && started) consider(u, 0);
@@ -473,7 +582,7 @@
             }
         });
         if (prev.planSignature !== next.planSignature) {
-            out.plan = planChange(prev.units.map(function (u) { return u.unitId; }), next);
+            out.plan = planChange(prev.planUnitIds || prev.units.map(function (u) { return u.unitId; }), next);
         }
         return out;
     }
@@ -481,11 +590,14 @@
     function planChange(prevUnitIds, next) {
         var before = {};
         prevUnitIds.forEach(function (id) { before[id] = true; });
-        var added = next.units.filter(function (u) { return !before[u.unitId]; }).map(function (u) { return u.unitId; });
-        var removed = prevUnitIds.filter(function (id) { return !next.unitById[id]; });
+        var nextIds = next.planUnitIds || next.units.map(function (u) { return u.unitId; });
+        var nextSet = {};
+        nextIds.forEach(function (id) { nextSet[id] = true; });
+        var added = nextIds.filter(function (id) { return !before[id]; });
+        var removed = prevUnitIds.filter(function (id) { return !nextSet[id]; });
         return {
             totalBefore: prevUnitIds.length,
-            totalAfter: next.units.length,
+            totalAfter: nextIds.length,
             added: added,
             removed: removed
         };

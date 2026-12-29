@@ -227,7 +227,155 @@
     return ua.length > 0 && ua === ca;
   }
 
+  // ===== 中译英判分 =====
+  var EN_STOP = {};
+  ('a an the of to in on at for with by from and or is am are was were be been being ' +
+    'it its this that these those as do does did has have had will would can could ' +
+    'may might shall should').split(' ').forEach(function (w) { EN_STOP[w] = 1; });
+
+  var EN_LOGIC_GROUPS = [
+    ['because', 'since', 'due to', 'owing to', 'as a result of'],
+    ['therefore', 'thus', 'hence', 'consequently', 'as a result', 'so that'],
+    ['but', 'however', 'whereas', 'nevertheless', 'nonetheless'],
+    ['although', 'though', 'despite', 'in spite of', 'even if', 'even though'],
+    ['if', 'unless', 'provided that', 'as long as'],
+    ['for example', 'for instance', 'such as', 'like'],
+    ['moreover', 'furthermore', 'in addition', 'additionally', 'besides', 'what is more'],
+    ['in order to', 'so as to']
+  ];
+
+  function englishTokens(s) {
+    var t = String(s || '').toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/n't\b/g, ' not')
+      .replace(/\bcannot\b/g, 'can not')
+      .replace(/'s\b/g, '')
+      .replace(/'(?=\s|$)/g, '')
+      .replace(/[^a-z0-9']+/g, ' ')
+      .trim();
+    return t ? t.split(' ') : [];
+  }
+
+  function englishStem(w) {
+    if (w.length < 4) return w;
+    var s = w;
+    if (/ies$|ied$/.test(s)) s = s.slice(0, -3) + 'y';
+    else if (/ing$/.test(s) && s.length > 5) s = s.slice(0, -3);
+    else if (/ed$/.test(s) && s.length > 4) s = s.slice(0, -2);
+    else if (/(ch|sh|ss|x|z)es$/.test(s)) s = s.slice(0, -2);
+    else if (/s$/.test(s) && !/ss$/.test(s)) s = s.slice(0, -1);
+    if (/([b-df-hj-np-tv-z])\1$/.test(s) && !/(ll|ss|ff)$/.test(s)) s = s.slice(0, -1);
+    return s.replace(/e$/, '');
+  }
+
+  function contentStems(tokens) {
+    var out = [];
+    for (var i = 0; i < tokens.length; i++) {
+      if (!EN_STOP[tokens[i]]) out.push(englishStem(tokens[i]));
+    }
+    return out.length ? out : tokens.map(englishStem);
+  }
+
+  function wordBagHit(ref, ans) {
+    var counts = {};
+    var i, hit = 0;
+    for (i = 0; i < ref.length; i++) counts[ref[i]] = (counts[ref[i]] || 0) + 1;
+    for (i = 0; i < ans.length; i++) {
+      if (counts[ans[i]]) { counts[ans[i]] -= 1; hit += 1; }
+    }
+    return hit;
+  }
+
+  function wordLcs(ref, ans) {
+    var prev = new Array(ans.length + 1).fill(0);
+    for (var i = 1; i <= ref.length; i++) {
+      var cur = [0];
+      for (var j = 1; j <= ans.length; j++) {
+        cur[j] = ref[i - 1] === ans[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
+      }
+      prev = cur;
+    }
+    return prev[ans.length];
+  }
+
+  function hasEnglishPhrase(joined, phrase) {
+    return joined.indexOf(' ' + phrase + ' ') >= 0;
+  }
+
+  var EN_MIN_COVERAGE = 0.75;
+  var EN_MIN_PRECISION = 0.6;
+  var EN_MIN_ORDER = 0.8;
+  var EN_MIN_LEN_RATIO = 0.7;
+
+  /** 判一句中译英：按词比较内容覆盖、语序、逻辑关系与硬信息。 */
+  function gradeEnglish(user, answer) {
+    var rawUser = String(user || '');
+    var rawRef = String(answer || '');
+    var refTok = englishTokens(rawRef);
+    var ansTok = englishTokens(rawUser);
+    var fail = function (reason) {
+      return { ok: false, score: 0, coverage: 0, order: 0, lenRatio: 0, missingLogic: [], missingHard: [], reasons: [reason] };
+    };
+    if (!refTok.length) return fail('题目缺少参考译文');
+    if (/[\u4e00-\u9fff]/.test(rawUser)) return fail('请用英文作答');
+    if (!ansTok.length) return fail('没有作答');
+    if (ansTok.length > refTok.length * 3) ansTok = ansTok.slice(0, refTok.length * 3);
+
+    var ref = contentStems(refTok);
+    var ans = contentStems(ansTok);
+    var bag = wordBagHit(ref, ans);
+    var coverage = bag / ref.length;
+    var precision = bag / ans.length;
+    var order = bag ? wordLcs(ref, ans) / bag : 0;
+    var lenRatio = ansTok.length / refTok.length;
+
+    var refJoined = ' ' + refTok.join(' ') + ' ';
+    var ansJoined = ' ' + ansTok.join(' ') + ' ';
+    var missingLogic = [];
+    EN_LOGIC_GROUPS.forEach(function (group) {
+      var hit = group.filter(function (p) { return hasEnglishPhrase(refJoined, p); });
+      // like 常作动词，参考里只有 like 时不强制
+      if (!hit.length || (hit.length === 1 && hit[0] === 'like')) return;
+      if (!group.some(function (p) { return hasEnglishPhrase(ansJoined, p); })) missingLogic.push(hit[0]);
+    });
+
+    var missingHard = [];
+    var ansSet = {};
+    ansTok.forEach(function (w) { ansSet[w] = 1; });
+    (rawRef.match(/\d+(?:\.\d+)?|\b[A-Z]{2,}\b|\b[A-Z][a-z]+[A-Z][A-Za-z]*\b/g) || []).forEach(function (tok) {
+      var parts = englishTokens(tok);
+      if (!parts.every(function (p) { return ansSet[p]; }) && missingHard.indexOf(tok) < 0) missingHard.push(tok);
+    });
+
+    var reasons = [];
+    if (lenRatio < EN_MIN_LEN_RATIO) {
+      reasons.push('答得太短，只写了参考译文约 ' + Math.round(lenRatio * 100) + '% 的长度，疑似漏译');
+    }
+    if (coverage < EN_MIN_COVERAGE) {
+      reasons.push('内容覆盖只有 ' + Math.round(coverage * 100) + '%，漏译或用词偏差较多');
+    } else if (precision < EN_MIN_PRECISION) {
+      reasons.push('与参考译文无关的内容过多');
+    }
+    if (bag && order < EN_MIN_ORDER) {
+      reasons.push('语序与参考译文不一致');
+    }
+    if (missingLogic.length) reasons.push('少了逻辑关系词：' + missingLogic.join('、'));
+    if (missingHard.length) reasons.push('漏了关键信息：' + missingHard.join('、'));
+
+    return {
+      ok: reasons.length === 0,
+      score: Math.round(coverage * order * 100),
+      coverage: coverage,
+      order: order,
+      lenRatio: lenRatio,
+      missingLogic: missingLogic,
+      missingHard: missingHard,
+      reasons: reasons
+    };
+  }
+
   var api = {
+    gradeEnglish: gradeEnglish,
     normalizeChinese: normalizeChinese,
     isChineseMatch: isChineseMatch,
     gradeChinese: gradeChinese,

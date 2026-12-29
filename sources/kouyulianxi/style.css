@@ -1807,6 +1807,44 @@ html.speaking-unit-complex .p1-complex-pane {
 .p2-step-item.passed {
     outline: 1px solid rgba(61, 122, 90, 0.35);
 }
+.p2-recite-tip { margin: 0 0 12px; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+.p2-translate-zh { margin: 10px 0 12px; font-size: 17px; font-weight: 600; color: var(--text-primary); line-height: 1.6; }
+.p2-recite-live { margin: 8px 0 12px; color: #b45309; font-size: 14px; font-weight: 600; }
+.p2-recite-error { margin: 8px 0 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: #fef2f2; color: #b91c1c; font-size: 14px; }
+.p2-recite-stop { background: #dc2626; border-color: #dc2626; color: #fff; }
+.p2-recite-feedback, .p2-recite-result { margin: 8px 0 12px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 14px; line-height: 1.7; color: var(--text-primary); }
+.p2-recite-feedback.ok, .p2-recite-result.ok { background: #ecfdf3; border: 1px solid #86d3a5; }
+.p2-recite-feedback.bad, .p2-recite-result.bad { background: #fff7ed; border: 1px solid #fdba74; }
+.p2-recite-score { font-size: 20px; font-weight: 700; }
+.p2-recite-transcript { margin-top: 6px; color: var(--text-secondary); }
+.p2-recite-steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.p2-recite-step { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.p2-recite-step .step-number { flex: none; }
+.p2-recite-step.ok { border-color: #86d3a5; }
+.p2-recite-step.bad { border-color: #fdba74; }
+.p2-recite-step.ok .p2-recite-mark { color: #15803d; }
+.p2-recite-step.bad .p2-recite-mark { color: #c2410c; }
+.p2-recite-note { margin-top: 4px; font-size: 13px; color: #c2410c; }
+.p2-recite-ref { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.p2-recite-next { margin-top: 12px; }
+.p2-exam-clock { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.p2-exam-notes { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text-primary); font: inherit; font-size: 14px; resize: vertical; }
+.p2-exam-cues { list-style: none; margin: 6px 0 0; padding: 0; font-size: 14px; line-height: 1.7; }
+.p2-exam-cues .ok { color: var(--text-secondary); }
+.p2-exam-cues .bad { color: #c2410c; }
+html.p1-exam-mode #part1View .sidebar,
+html.p1-exam-mode #dataPanel,
+html.p1-exam-mode #p1NavRight,
+html.p1-exam-mode #emptyState,
+html.p1-exam-mode #practiceCard { display: none !important; }
+html.p1-exam-mode #practiceArea { display: block !important; flex: 1 1 auto; width: 100%; }
+#p1ExamCard { max-width: 760px; margin: 0 auto; }
+.p1-exam-dots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.p1-exam-dot { min-width: 36px; padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 600; text-align: center; color: var(--text-secondary); }
+.p1-exam-dot.on { border-color: var(--text-primary); color: var(--text-primary); }
+.p1-exam-dot.ok { border-color: #86d3a5; background: #ecfdf3; color: #15803d; }
+.p1-exam-dot.bad { border-color: #fdba74; background: #fff7ed; color: #c2410c; }
+.p1-exam-steps .p2-recite-step { align-items: center; padding: 8px 12px; }
 .p2-guide-banner {
     display: flex;
     align-items: flex-start;

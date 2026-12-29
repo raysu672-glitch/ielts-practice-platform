@@ -229,8 +229,8 @@ class TaskApiTests(unittest.TestCase):
             "listening_p4_speed": 24,
             "speaking_complex": 17,
             "speaking_p1": 18,
-            "speaking_p2_material": 8,
-            "speaking_p2_apply": 12,
+            "speaking_p2_material": 9,
+            "speaking_p2_apply": 13,
         }
         for mt, n in expected.items():
             got = conn.execute(

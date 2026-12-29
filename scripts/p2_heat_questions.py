@@ -23,17 +23,19 @@ QUESTIONS = [{'id': 1,
               'saved things in the wrong place. I had to learn how to name files properly and '
               'where to put them. Now it saves me time, though I had to get used to it. I can find '
               "things faster now, and I don't have to search through paper notes. That makes my "
-              "day feel less rushed. I'm happy with the result. It felt worth it, because I used "
-              "to worry about it a lot, and I wasn't sure it would work out. Now I feel more "
-              "settled, and I don't regret the time I spent on it. When I look back, I can see it "
-              "was the right thing to do. That's how I feel about it. After that, I felt I could "
-              'handle this kind of thing a bit better. I became more careful, and I also learned '
-              "to deal with it instead of just getting stuck. That's what I got from this "
-              'experience.',
+              "day feel less rushed. I'm happy with the result. It felt worth it. I used to worry "
+              "about it a lot, and I wasn't sure it would work out. There were times when I "
+              "wondered if I should just give up. Now I feel more settled, and I don't regret the "
+              'time I spent on it. Looking at where things are today, I can finally relax and '
+              "enjoy the outcome. When I look back, I can see it was the right thing to do. That's "
+              'how I feel about it. After that, I felt I could handle this kind of thing a bit '
+              'better. I became more careful, and I also learned to deal with it instead of just '
+              "getting stuck. That's what I got from this experience.",
   'sampleZh': '用电脑/平板管笔记和待办，并学会备份；What it is（正面回答 → 来源或举例）；How you implement it（正面回答 → '
               '时间线+行为描述）；How difficult it is（正面回答 → 原因或特点）；And explain how you feel about the '
-              'way/change（正面回答 → 原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
-  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+              'way/change（正面回答 → '
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'materialHint': '',
   'directionId': 'group-C',
   'directionName': '用电脑/平板管笔记和待办，并学会备份',
@@ -44,22 +46,28 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 3,
   'spiritName': '满意、放心、觉得值得',
   'spiritNote': '第3类',
-  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
-              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
-              'regret the time I spent on it. When I look back, I can see it was the right thing '
-              "to do. That's how I feel about it.",
-  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritZhSteps': ['对结果满意，觉得值得',
+                    '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                    '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                    '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a lot, and I "
+              "wasn't sure it would work out. There were times when I wondered if I should just "
+              "give up. Now I feel more settled, and I don't regret the time I spent on it. "
+              'Looking at where things are today, I can finally relax and enjoy the outcome. When '
+              "I look back, I can see it was the right thing to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成；有时甚至想过要不要放弃', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果', 'en': ''},
                   {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
                   {'id': 'spirit-3-en',
                    'zh': '口说英文',
-                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
-                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                         "settled, and I don't regret the time I spent on it. When I look back, I "
-                         "can see it was the right thing to do. That's how I feel about it."}],
+                   'en': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                         "lot, and I wasn't sure it would work out. There were times when I "
+                         "wondered if I should just give up. Now I feel more settled, and I don't "
+                         'regret the time I spent on it. Looking at where things are today, I can '
+                         'finally relax and enjoy the outcome. When I look back, I can see it was '
+                         "the right thing to do. That's how I feel about it."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -174,7 +182,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：Now it saves me time, though I had to get used to it → 原因：I can '
                             "find things faster now, and I don't have to search through paper "
                             'notes. That makes my day feel less rushed',
-                    'cue': 'And explain how you feel about the way/change'}]},
+                    'cue': 'And explain how you feel about the way/change'}],
+  'spiritEnSteps': ["I'm happy with the result. It felt worth it.",
+                    "I used to worry about it a lot, and I wasn't sure it would work out. There "
+                    'were times when I wondered if I should just give up.',
+                    "Now I feel more settled, and I don't regret the time I spent on it. Looking "
+                    'at where things are today, I can finally relax and enjoy the outcome.',
+                    "When I look back, I can see it was the right thing to do. That's how I feel "
+                    'about it.'],
+  'spiritVariant': ''},
  {'id': 2,
   'title': '不会用的科技产品',
   'q': 'Describe a piece of technology (not a phone) that you do not know how to use properly',
@@ -197,17 +213,18 @@ QUESTIONS = [{'id': 1,
               'learned step by step, and after a few weeks I could make slides. At the time I felt '
               'stuck and a bit helpless. Later I felt better when I could finish a simple slide. '
               'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
-              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
-              'know how long it would take, so I just wanted the situation to be over. Later I '
-              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
-              'it. After that, I felt I could handle this kind of thing a bit better. I became '
-              'more careful, and I also learned to deal with it instead of just getting stuck. '
-              "That's what I got from this experience.",
+              "be able to handle it, but I just couldn't, and that made me more anxious. The more "
+              "I tried, the more nervous I became. I didn't know how long it would take, so I just "
+              'wanted the situation to be over. It was hard to focus on anything else at that '
+              "point. Later I felt a bit better, but I still remember how stuck I was. That's how "
+              'I felt about it. After that, I felt I could handle this kind of thing a bit better. '
+              'I became more careful, and I also learned to deal with it instead of just getting '
+              "stuck. That's what I got from this experience.",
   'sampleZh': '电脑/平板：以前只会用手机，后来学会做幻灯片；What it was（正面回答 → 来源或举例）；Why you didn’t know how to use '
               'it（正面回答 → 原因）；Whether you learned to use it at last（正面回答 → 原因或特点）；And explain how '
               'you felt about it（正面回答 → '
-              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住；可选收获一句',
-  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住；可选收获一句',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'materialHint': '',
   'directionId': 'group-C',
   'directionName': '电脑/平板：以前只会用手机，后来学会做幻灯片',
@@ -218,24 +235,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 4,
   'spiritName': '着急、卡住、无奈',
   'spiritNote': '第4类',
-  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritZhSteps': ['当时又着急又无奈',
+                    '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                    '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
+                    '后来好一点，但还记得当时有多卡住'],
   'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
-              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
-              'know how long it would take, so I just wanted the situation to be over. Later I '
-              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
-              'it.',
-  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              "be able to handle it, but I just couldn't, and that made me more anxious. The more "
+              "I tried, the more nervous I became. I didn't know how long it would take, so I just "
+              'wanted the situation to be over. It was hard to focus on anything else at that '
+              "point. Later I felt a bit better, but I still remember how stuck I was. That's how "
+              'I felt about it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束；那时很难专心做别的事', 'en': ''},
                   {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
                   {'id': 'spirit-4-en',
                    'zh': '口说英文',
                    'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
                          "I should be able to handle it, but I just couldn't, and that made me "
-                         "more anxious. I didn't know how long it would take, so I just wanted the "
-                         'situation to be over. Later I felt a bit better, but I still remember '
-                         "how stuck I was. That's how I felt about it."}],
+                         "more anxious. The more I tried, the more nervous I became. I didn't know "
+                         'how long it would take, so I just wanted the situation to be over. It '
+                         'was hard to focus on anything else at that point. Later I felt a bit '
+                         "better, but I still remember how stuck I was. That's how I felt about "
+                         'it.'}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -338,7 +361,15 @@ QUESTIONS = [{'id': 1,
                    {'label': '喜好',
                     'line': '正面回答：At the time I felt stuck and a bit helpless → 原因：Later I felt '
                             'better when I could finish a simple slide',
-                    'cue': 'And explain how you felt about it'}]},
+                    'cue': 'And explain how you felt about it'}],
+  'spiritEnSteps': ['At the time I felt quite frustrated, and a bit helpless.',
+                    "I kept thinking I should be able to handle it, but I just couldn't, and that "
+                    'made me more anxious. The more I tried, the more nervous I became.',
+                    "I didn't know how long it would take, so I just wanted the situation to be "
+                    'over. It was hard to focus on anything else at that point.',
+                    "Later I felt a bit better, but I still remember how stuck I was. That's how I "
+                    'felt about it.'],
+  'spiritVariant': ''},
  {'id': 3,
   'title': '公共场所丢物品',
   'q': 'Describe an occasion that you lost something in a public place',
@@ -365,13 +396,15 @@ QUESTIONS = [{'id': 1,
               "have to buy a new one, and I didn't like that feeling. So when I got it back at the "
               'service desk, I felt really relieved. At the time I felt quite frustrated, and a '
               "bit helpless. I kept thinking I should be able to handle it, but I just couldn't, "
-              "and that made me more anxious. I didn't know how long it would take, so I just "
-              'wanted the situation to be over. Later I felt a bit better, but I still remember '
-              "how stuck I was. That's how I felt about it.",
+              'and that made me more anxious. The more I tried, the more nervous I became. I '
+              "didn't know how long it would take, so I just wanted the situation to be over. It "
+              'was hard to focus on anything else at that point. Later I felt a bit better, but I '
+              "still remember how stuck I was. That's how I felt about it.",
   'sampleZh': '在商场或食堂丢了水杯/卡套；What you lost（正面回答 → 来源或举例）；When and where you lost it（正面回答 → '
               '来源或举例）；What you did to find it（正面回答 → 时间线+行为描述）；And explain how you felt about '
-              'it（正面回答 → 原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
-  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              'it（正面回答 → '
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'materialHint': '',
   'directionId': 'group-H',
   'directionName': '在商场或食堂丢了水杯/卡套',
@@ -382,24 +415,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 4,
   'spiritName': '着急、卡住、无奈',
   'spiritNote': '第4类',
-  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritZhSteps': ['当时又着急又无奈',
+                    '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                    '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
+                    '后来好一点，但还记得当时有多卡住'],
   'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
-              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
-              'know how long it would take, so I just wanted the situation to be over. Later I '
-              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
-              'it.',
-  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              "be able to handle it, but I just couldn't, and that made me more anxious. The more "
+              "I tried, the more nervous I became. I didn't know how long it would take, so I just "
+              'wanted the situation to be over. It was hard to focus on anything else at that '
+              "point. Later I felt a bit better, but I still remember how stuck I was. That's how "
+              'I felt about it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束；那时很难专心做别的事', 'en': ''},
                   {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
                   {'id': 'spirit-4-en',
                    'zh': '口说英文',
                    'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
                          "I should be able to handle it, but I just couldn't, and that made me "
-                         "more anxious. I didn't know how long it would take, so I just wanted the "
-                         'situation to be over. Later I felt a bit better, but I still remember '
-                         "how stuck I was. That's how I felt about it."}],
+                         "more anxious. The more I tried, the more nervous I became. I didn't know "
+                         'how long it would take, so I just wanted the situation to be over. It '
+                         'was hard to focus on anything else at that point. Later I felt a bit '
+                         "better, but I still remember how stuck I was. That's how I felt about "
+                         'it.'}],
   'gainEn': '',
   'feelIds': ['spirit-4'],
   'cueSteps': [{'cue': 'What you lost',
@@ -527,7 +566,15 @@ QUESTIONS = [{'id': 1,
                             "thinking I would have to buy a new one, and I didn't like that "
                             'feeling. So when I got it back at the service desk, I felt really '
                             'relieved',
-                    'cue': 'And explain how you felt about it'}]},
+                    'cue': 'And explain how you felt about it'}],
+  'spiritEnSteps': ['At the time I felt quite frustrated, and a bit helpless.',
+                    "I kept thinking I should be able to handle it, but I just couldn't, and that "
+                    'made me more anxious. The more I tried, the more nervous I became.',
+                    "I didn't know how long it would take, so I just wanted the situation to be "
+                    'over. It was hard to focus on anything else at that point.',
+                    "Later I felt a bit better, but I still remember how stuck I was. That's how I "
+                    'felt about it.'],
+  'spiritVariant': ''},
  {'id': 4,
   'title': '有创造力的朋友',
   'q': 'Describe a creative person you know',
@@ -555,14 +602,16 @@ QUESTIONS = [{'id': 1,
               "one-off thing; she does this all the time. So for me, that's what makes her "
               'creative. I think so because this is how he/she usually is, not just once. You can '
               "see it in the way he/she does things, and it doesn't feel like a show for other "
-              "people. Over time, that same quality keeps showing up, so it isn't a lucky moment. "
-              "I didn't come to this idea after only one day. That's why I think he/she is a "
-              'creative person.',
+              'people. It comes across as something completely natural, even in small everyday '
+              "situations. Over time, that same quality keeps showing up, so it isn't a lucky "
+              "moment. I didn't come to this idea after only one day. Other people who know "
+              "him/her would probably say the same. That's why I think he/she is a creative "
+              'person.',
   'sampleZh': '会做手工的朋友：彩纸、边角布做卡片和纸花；Who he/she is（正面回答 → 来源或举例）；How you met him/her（正面回答 → '
               '来源或举例）；What materials he/she uses when making things by hand（正面回答 → 来源或举例）；And '
               'explain why you think he/she is a creative person（正面回答 → '
-              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她是有创造力的人',
-  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她是有创造力的人',
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得她是有创造力的人',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得她是有创造力的人',
   'materialHint': '',
   'directionId': 'group-A',
   'directionName': '会做手工的朋友：彩纸、边角布做卡片和纸花',
@@ -574,24 +623,28 @@ QUESTIONS = [{'id': 1,
   'spiritName': '为什么觉得是这样（判断，不是心情）',
   'spiritNote': '第7类',
   'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                    '从他做事的方式能看出来，不像做给别人看',
-                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                     '所以我才觉得她是有创造力的人'],
   'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
-              "the way he/she does things, and it doesn't feel like a show for other people. Over "
-              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
-              "to this idea after only one day. That's why I think he/she is a creative person.",
-  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她是有创造力的人',
+              "the way he/she does things, and it doesn't feel like a show for other people. It "
+              'comes across as something completely natural, even in small everyday situations. '
+              "Over time, that same quality keeps showing up, so it isn't a lucky moment. I didn't "
+              'come to this idea after only one day. Other people who know him/her would probably '
+              "say the same. That's why I think he/she is a creative person.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得她是有创造力的人',
   'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说', 'en': ''},
                   {'id': 'spirit-7', 'zh': '所以我才觉得她是有创造力的人', 'en': ''},
                   {'id': 'spirit-7-en',
                    'zh': '口说英文',
                    'en': 'I think so because this is how he/she usually is, not just once. You can '
                          "see it in the way he/she does things, and it doesn't feel like a show "
-                         'for other people. Over time, that same quality keeps showing up, so it '
-                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         'for other people. It comes across as something completely natural, even '
+                         'in small everyday situations. Over time, that same quality keeps showing '
+                         "up, so it isn't a lucky moment. I didn't come to this idea after only "
+                         'one day. Other people who know him/her would probably say the same. '
                          "That's why I think he/she is a creative person."}],
   'gainEn': '',
   'feelIds': ['spirit-7'],
@@ -723,7 +776,16 @@ QUESTIONS = [{'id': 1,
                             'into cards, paper flowers, or simple fabric bags, and she adds her '
                             "own small details → 原因：It's not a one-off thing; she does this all "
                             "the time. So for me, that's what makes her creative",
-                    'cue': 'And explain why you think he/she is a creative person'}]},
+                    'cue': 'And explain why you think he/she is a creative person'}],
+  'spiritEnSteps': ['I think so because this is how he/she usually is, not just once.',
+                    "You can see it in the way he/she does things, and it doesn't feel like a show "
+                    'for other people. It comes across as something completely natural, even in '
+                    'small everyday situations.',
+                    "Over time, that same quality keeps showing up, so it isn't a lucky moment. I "
+                    "didn't come to this idea after only one day. Other people who know him/her "
+                    'would probably say the same.',
+                    "That's why I think he/she is a creative person."],
+  'spiritVariant': ''},
  {'id': 5,
   'title': '一见且想继续了解的人',
   'q': 'Describe a person you only met once recently and want to know more about',
@@ -750,14 +812,15 @@ QUESTIONS = [{'id': 1,
               "impression, but it was only one meeting. So I'm curious to see if he's like that in "
               "a longer conversation. I really admire him/her, and I'm grateful for what he/she "
               'did for me. When I think about this person, I feel I was lucky to meet him/her, not '
-              'just because of one moment, but because of the way he/she treats people. I still '
-              'look up to him/her, and I often remember the things I learned from this person. '
-              "That's how I feel about him/her.",
+              'just because of one moment, but because of the way he/she treats people. He/she is '
+              'always patient and kind, even when things get difficult. I still look up to '
+              'him/her, and I often remember the things I learned from this person. Sometimes I '
+              "try to follow that example in my own life. That's how I feel about him/her.",
   'sampleZh': '讲座/活动/课上只见过一面的人；Who he/she is（正面回答 → 来源或举例）；When you met him/her（正面回答 → 来源或举例）；Why '
               'you want to know more about him/her（正面回答 → 原因）；And explain how you feel about '
               'him/her（正面回答 → '
-              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
-  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'materialHint': '',
   'directionId': 'group-G',
   'directionName': '讲座/活动/课上只见过一面的人',
@@ -769,26 +832,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '佩服、感激、有好感',
   'spiritNote': '第2类',
   'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                    '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                     '这就是我对他的感觉'],
   'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
               'about this person, I feel I was lucky to meet him/her, not just because of one '
-              'moment, but because of the way he/she treats people. I still look up to him/her, '
-              "and I often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
-  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              'moment, but because of the way he/she treats people. He/she is always patient and '
+              'kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her.",
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做', 'en': ''},
                   {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
                   {'id': 'spirit-2-en',
                    'zh': '口说英文',
                    'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
                          'When I think about this person, I feel I was lucky to meet him/her, not '
                          'just because of one moment, but because of the way he/she treats people. '
-                         'I still look up to him/her, and I often remember the things I learned '
-                         "from this person. That's how I feel about him/her."}],
+                         'He/she is always patient and kind, even when things get difficult. I '
+                         'still look up to him/her, and I often remember the things I learned from '
+                         'this person. Sometimes I try to follow that example in my own life. '
+                         "That's how I feel about him/her."}],
   'gainEn': '',
   'feelIds': ['spirit-2'],
   'cueSteps': [{'cue': 'Who he/she is',
@@ -910,7 +976,15 @@ QUESTIONS = [{'id': 1,
                    {'label': '喜好',
                     'line': '正面回答：I have a good first impression, but it was only one meeting → '
                             "原因：So I'm curious to see if he's like that in a longer conversation",
-                    'cue': 'And explain how you feel about him/her'}]},
+                    'cue': 'And explain how you feel about him/her'}],
+  'spiritEnSteps': ["I really admire him/her, and I'm grateful for what he/she did for me.",
+                    'When I think about this person, I feel I was lucky to meet him/her, not just '
+                    'because of one moment, but because of the way he/she treats people. He/she is '
+                    'always patient and kind, even when things get difficult.',
+                    'I still look up to him/her, and I often remember the things I learned from '
+                    'this person. Sometimes I try to follow that example in my own life.',
+                    "That's how I feel about him/her."],
+  'spiritVariant': ''},
  {'id': 6,
   'title': '帮助他人',
   'q': 'Describe a time when you helped someone',
@@ -933,16 +1007,17 @@ QUESTIONS = [{'id': 1,
               'with him up the stairs. I carried one end, we walked up, put it down, and he said '
               "thanks. I was glad I could help, and it didn't take long, but it was useful. It "
               "felt good to make his day a bit easier. I'm happy with the result. It felt worth "
-              "it, because I used to worry about it a lot, and I wasn't sure it would work out. "
-              "Now I feel more settled, and I don't regret the time I spent on it. When I look "
-              "back, I can see it was the right thing to do. That's how I feel about it. After "
-              'that, I felt I could handle this kind of thing a bit better. I became more careful, '
-              "and I also learned to deal with it instead of just getting stuck. That's what I got "
-              'from this experience.',
+              "it. I used to worry about it a lot, and I wasn't sure it would work out. There were "
+              'times when I wondered if I should just give up. Now I feel more settled, and I '
+              "don't regret the time I spent on it. Looking at where things are today, I can "
+              'finally relax and enjoy the outcome. When I look back, I can see it was the right '
+              "thing to do. That's how I feel about it. After that, I felt I could handle this "
+              'kind of thing a bit better. I became more careful, and I also learned to deal with '
+              "it instead of just getting stuck. That's what I got from this experience.",
   'sampleZh': '在校园帮同学搬东西或指路；Where you helped him/her（正面回答 → 来源或举例）；Why you helped（正面回答 → 原因）；How '
               'you helped（正面回答 → 时间线+行为描述）；And explain how you felt about it（正面回答 → '
-              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
-  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'materialHint': '',
   'directionId': 'group-H',
   'directionName': '在校园帮同学搬东西或指路',
@@ -953,22 +1028,28 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 3,
   'spiritName': '满意、放心、觉得值得',
   'spiritNote': '第3类',
-  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
-              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
-              'regret the time I spent on it. When I look back, I can see it was the right thing '
-              "to do. That's how I feel about it.",
-  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritZhSteps': ['对结果满意，觉得值得',
+                    '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                    '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                    '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a lot, and I "
+              "wasn't sure it would work out. There were times when I wondered if I should just "
+              "give up. Now I feel more settled, and I don't regret the time I spent on it. "
+              'Looking at where things are today, I can finally relax and enjoy the outcome. When '
+              "I look back, I can see it was the right thing to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成；有时甚至想过要不要放弃', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果', 'en': ''},
                   {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
                   {'id': 'spirit-3-en',
                    'zh': '口说英文',
-                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
-                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                         "settled, and I don't regret the time I spent on it. When I look back, I "
-                         "can see it was the right thing to do. That's how I feel about it."}],
+                   'en': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                         "lot, and I wasn't sure it would work out. There were times when I "
+                         "wondered if I should just give up. Now I feel more settled, and I don't "
+                         'regret the time I spent on it. Looking at where things are today, I can '
+                         'finally relax and enjoy the outcome. When I look back, I can see it was '
+                         "the right thing to do. That's how I feel about it."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -1081,7 +1162,15 @@ QUESTIONS = [{'id': 1,
                    {'label': '喜好',
                     'line': "正面回答：I was glad I could help, and it didn't take long, but it was "
                             'useful → 原因：It felt good to make his day a bit easier',
-                    'cue': 'And explain how you felt about it'}]},
+                    'cue': 'And explain how you felt about it'}],
+  'spiritEnSteps': ["I'm happy with the result. It felt worth it.",
+                    "I used to worry about it a lot, and I wasn't sure it would work out. There "
+                    'were times when I wondered if I should just give up.',
+                    "Now I feel more settled, and I don't regret the time I spent on it. Looking "
+                    'at where things are today, I can finally relax and enjoy the outcome.',
+                    "When I look back, I can see it was the right thing to do. That's how I feel "
+                    'about it.'],
+  'spiritVariant': ''},
  {'id': 7,
   'title': '印象深刻的课程',
   'q': 'Describe a course that impressed you a lot',
@@ -1108,15 +1197,16 @@ QUESTIONS = [{'id': 1,
               "class. I really like it. Whenever I'm there, I feel relaxed, and I can forget about "
               "my usual stress for a while. I don't have to rush, and my mind feels clearer than "
               'it does on a normal day. When I leave, I already want to go again, because that '
-              "easy feeling stays with me for a bit. That's why it impressed me. After that, I "
-              'felt I could handle this kind of thing a bit better. I became more careful, and I '
-              "also learned to deal with it instead of just getting stuck. That's what I got from "
-              'this experience.',
+              'easy feeling stays with me for a bit. Even on a busy day, just thinking about it '
+              "can put me in a better mood and make me smile. That's why it impressed me. After "
+              'that, I felt I could handle this kind of thing a bit better. I became more careful, '
+              "and I also learned to deal with it instead of just getting stuck. That's what I got "
+              'from this experience.',
   'sampleZh': '一门练习多、有小组展示的课；What the course was about（正面回答 → 来源或举例）；Where you took the '
               'course（正面回答 → 来源或举例）；What you did during the course（正面回答 → 时间线+行为描述）；And explain '
               'why it impressed you a lot（正面回答 → '
-              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻；可选收获一句',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻',
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以这件事才让我印象深刻；可选收获一句',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以这件事才让我印象深刻',
   'materialHint': '',
   'directionId': 'group-C',
   'directionName': '一门练习多、有小组展示的课',
@@ -1127,23 +1217,28 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以这件事才让我印象深刻'],
+  'spiritZhSteps': ['喜欢这里',
+                    '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                    '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                    '所以这件事才让我印象深刻'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why it impressed me.",
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why it impressed me.",
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以这件事才让我印象深刻',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以这件事才让我印象深刻', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         'why it impressed me.'}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why it impressed me."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -1266,7 +1361,16 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：It impressed me a lot because I could actually practise, and the '
                             'group work made me stay with the course, not just listen → 原因：I felt '
                             'really involved in every class',
-                    'cue': 'And explain why it impressed you a lot'}]},
+                    'cue': 'And explain why it impressed you a lot'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why it impressed me."],
+  'spiritVariant': ''},
  {'id': 8,
   'title': '有健康习惯和作息的人',
   'q': 'Describe a person you know who has good habits and a healthy routine',
@@ -1294,14 +1398,15 @@ QUESTIONS = [{'id': 1,
               'feel she takes good care of herself, and that makes me want to keep a regular '
               "schedule too. I really admire him/her, and I'm grateful for what he/she did for me. "
               'When I think about this person, I feel I was lucky to meet him/her, not just '
-              'because of one moment, but because of the way he/she treats people. I still look up '
-              "to him/her, and I often remember the things I learned from this person. That's how "
-              'I feel about him/her.',
+              'because of one moment, but because of the way he/she treats people. He/she is '
+              'always patient and kind, even when things get difficult. I still look up to '
+              'him/her, and I often remember the things I learned from this person. Sometimes I '
+              "try to follow that example in my own life. That's how I feel about him/her.",
   'sampleZh': '奶奶：早睡早起、走路、按时吃饭；Who this person is（正面回答 → 来源或举例）；How you got to know each '
               'other（正面回答 → 来源或举例）；What he/she does to keep this lifestyle（正面回答 → 时间线+行为描述）；And '
               'explain how you feel about him/her（正面回答 → '
-              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
-  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'materialHint': '',
   'directionId': 'group-B',
   'directionName': '奶奶：早睡早起、走路、按时吃饭',
@@ -1313,26 +1418,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '佩服、感激、有好感',
   'spiritNote': '第2类',
   'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                    '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                     '这就是我对他的感觉'],
   'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
               'about this person, I feel I was lucky to meet him/her, not just because of one '
-              'moment, but because of the way he/she treats people. I still look up to him/her, '
-              "and I often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
-  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              'moment, but because of the way he/she treats people. He/she is always patient and '
+              'kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her.",
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做', 'en': ''},
                   {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
                   {'id': 'spirit-2-en',
                    'zh': '口说英文',
                    'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
                          'When I think about this person, I feel I was lucky to meet him/her, not '
                          'just because of one moment, but because of the way he/she treats people. '
-                         'I still look up to him/her, and I often remember the things I learned '
-                         "from this person. That's how I feel about him/her."}],
+                         'He/she is always patient and kind, even when things get difficult. I '
+                         'still look up to him/her, and I often remember the things I learned from '
+                         'this person. Sometimes I try to follow that example in my own life. '
+                         "That's how I feel about him/her."}],
   'gainEn': '',
   'feelIds': ['spirit-2'],
   'cueSteps': [{'cue': 'Who this person is',
@@ -1460,7 +1568,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I really respect her routine and I look up to her → 原因：I feel '
                             'she takes good care of herself, and that makes me want to keep a '
                             'regular schedule too',
-                    'cue': 'And explain how you feel about him/her'}]},
+                    'cue': 'And explain how you feel about him/her'}],
+  'spiritEnSteps': ["I really admire him/her, and I'm grateful for what he/she did for me.",
+                    'When I think about this person, I feel I was lucky to meet him/her, not just '
+                    'because of one moment, but because of the way he/she treats people. He/she is '
+                    'always patient and kind, even when things get difficult.',
+                    'I still look up to him/her, and I often remember the things I learned from '
+                    'this person. Sometimes I try to follow that example in my own life.',
+                    "That's how I feel about him/her."],
+  'spiritVariant': ''},
  {'id': 9,
   'title': '送朋友的礼物',
   'q': 'Describe a gift you would like to buy for a friend',
@@ -1488,13 +1604,15 @@ QUESTIONS = [{'id': 1,
               'use out of it every week. So the gift would fit what she already does. I would go '
               'with this because it actually fits the situation, and it would be useful, not just '
               'something that looks good at first. I also think it matters in the long run, so it '
-              "wouldn't be forgotten after a short time. When I compare it with other options, "
-              "this one still makes more sense to me. That's why I would choose it.",
+              "wouldn't be forgotten after a short time. The value should still be there months or "
+              'even years later. When I compare it with other options, this one still makes more '
+              'sense to me. Other choices have good points, but none of them feels as right as '
+              "this one. That's why I would choose it.",
   'sampleZh': '给会做手工的朋友送纸、布或小工具；How you knew your friend（正面回答 → 来源或举例）；How long you have known '
               'him/her（正面回答）；How you would choose a gift for him/her（正面回答 → 时间线+行为描述）；And explain '
               'why you would choose that gift for him/her（正面回答 → '
-              '原因）；精神：我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我会这样选',
-  'endingTip': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我会这样选',
+              '原因）；精神：我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以我会这样选',
+  'endingTip': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以我会这样选',
   'materialHint': '',
   'directionId': 'group-A',
   'directionName': '给会做手工的朋友送纸、布或小工具',
@@ -1505,23 +1623,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 8,
   'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
   'spiritNote': '8A',
-  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用', '不是只图一时好看', '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', '所以我会这样选'],
+  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用，不是只图一时好看',
+                    '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在',
+                    '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适',
+                    '所以我会这样选'],
   'spiritEn': 'I would go with this because it actually fits the situation, and it would be '
               'useful, not just something that looks good at first. I also think it matters in the '
-              "long run, so it wouldn't be forgotten after a short time. When I compare it with "
-              "other options, this one still makes more sense to me. That's why I would choose it.",
-  'spiritZh': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我会这样选',
-  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '不是只图一时好看', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', 'en': ''},
+              "long run, so it wouldn't be forgotten after a short time. The value should still be "
+              'there months or even years later. When I compare it with other options, this one '
+              'still makes more sense to me. Other choices have good points, but none of them '
+              "feels as right as this one. That's why I would choose it.",
+  'spiritZh': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以我会这样选',
+  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适', 'en': ''},
                   {'id': 'spirit-8', 'zh': '所以我会这样选', 'en': ''},
                   {'id': 'spirit-8-en',
                    'zh': '口说英文',
                    'en': 'I would go with this because it actually fits the situation, and it '
                          'would be useful, not just something that looks good at first. I also '
                          "think it matters in the long run, so it wouldn't be forgotten after a "
-                         'short time. When I compare it with other options, this one still makes '
-                         "more sense to me. That's why I would choose it."}],
+                         'short time. The value should still be there months or even years later. '
+                         'When I compare it with other options, this one still makes more sense to '
+                         'me. Other choices have good points, but none of them feels as right as '
+                         "this one. That's why I would choose it."}],
   'gainEn': '',
   'feelIds': ['spirit-8'],
   'cueSteps': [{'cue': 'How you knew your friend',
@@ -1645,7 +1770,15 @@ QUESTIONS = [{'id': 1,
                             'cards, paper flowers, or simple bags → 原因：It would not just sit in a '
                             'drawer, and she would get good use out of it every week. So the gift '
                             'would fit what she already does',
-                    'cue': 'And explain why you would choose that gift for him/her'}]},
+                    'cue': 'And explain why you would choose that gift for him/her'}],
+  'spiritEnSteps': ['I would go with this because it actually fits the situation, and it would be '
+                    'useful, not just something that looks good at first.',
+                    "I also think it matters in the long run, so it wouldn't be forgotten after a "
+                    'short time. The value should still be there months or even years later.',
+                    'When I compare it with other options, this one still makes more sense to me. '
+                    'Other choices have good points, but none of them feels as right as this one.',
+                    "That's why I would choose it."],
+  'spiritVariant': ''},
  {'id': 10,
   'title': '印象深刻的聚会',
   'q': 'Describe a party for a special event that impressed you',
@@ -1673,12 +1806,14 @@ QUESTIONS = [{'id': 1,
               "like a big formal party. I really like it. Whenever I'm there, I feel relaxed, and "
               "I can forget about my usual stress for a while. I don't have to rush, and my mind "
               'feels clearer than it does on a normal day. When I leave, I already want to go '
-              "again, because that easy feeling stays with me for a bit. That's why it impressed "
-              'me.',
+              'again, because that easy feeling stays with me for a bit. Even on a busy day, just '
+              "thinking about it can put me in a better mood and make me smile. That's why it "
+              'impressed me.',
   'sampleZh': '朋友家的小型生日聚会；When and where it was held（正面回答 → 来源或举例）；What the party was held '
               'for（正面回答 → 来源或举例）；How many people attended it（正面回答）；And explain why it impressed '
-              'you a lot（正面回答 → 原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻',
+              'you a lot（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以这件事才让我印象深刻',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以这件事才让我印象深刻',
   'materialHint': '',
   'directionId': 'group-A',
   'directionName': '朋友家的小型生日聚会',
@@ -1689,23 +1824,28 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以这件事才让我印象深刻'],
+  'spiritZhSteps': ['喜欢这里',
+                    '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                    '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                    '所以这件事才让我印象深刻'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why it impressed me.",
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以这件事才让我印象深刻',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why it impressed me.",
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以这件事才让我印象深刻',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以这件事才让我印象深刻', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         'why it impressed me.'}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why it impressed me."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'When and where it was held',
@@ -1826,7 +1966,16 @@ QUESTIONS = [{'id': 1,
                             '→ 原因：She had made a small paper decoration for the table, and we all '
                             'sat around and chatted. Nobody was on their phone much, so the whole '
                             'evening felt personal and calm, not like a big formal party',
-                    'cue': 'And explain why it impressed you a lot'}]},
+                    'cue': 'And explain why it impressed you a lot'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why it impressed me."],
+  'spiritVariant': ''},
  {'id': 11,
   'title': '喜欢的公共建筑',
   'q': 'Describe a public building you enjoy visiting',
@@ -1854,11 +2003,13 @@ QUESTIONS = [{'id': 1,
               "really like it. Whenever I'm there, I feel relaxed, and I can forget about my usual "
               "stress for a while. I don't have to rush, and my mind feels clearer than it does on "
               'a normal day. When I leave, I already want to go again, because that easy feeling '
-              "stays with me for a bit. That's why I enjoy it, and that's why I'd like to go back.",
+              'stays with me for a bit. Even on a busy day, just thinking about it can put me in a '
+              "better mood and make me smile. That's why I enjoy it, and that's why I'd like to go "
+              'back.',
   'sampleZh': '市中心公共图书馆；Where it is（正面回答 → 来源或举例）；How you knew it（正面回答 → 来源或举例）；What it looks '
               'like（正面回答 → 来源或举例）；And explain why you enjoy visiting it（正面回答 → '
-              '原因）；精神：喜欢这里（这座市中心公共图书馆）；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
-  'endingTip': '喜欢这里（这座市中心公共图书馆）；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              '原因）；精神：喜欢这里（这座市中心公共图书馆）；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里（这座市中心公共图书馆）；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'materialHint': '',
   'directionId': 'group-D',
   'directionName': '市中心公共图书馆',
@@ -1869,24 +2020,29 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里（这座市中心公共图书馆）', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritZhSteps': ['喜欢这里（这座市中心公共图书馆）',
+                    '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                    '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                    '所以我喜欢，还想再去'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
-              'go back.',
-  'spiritZh': '喜欢这里（这座市中心公共图书馆）；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why I enjoy it, and that's why I'd "
+              'like to go back.',
+  'spiritZh': '喜欢这里（这座市中心公共图书馆）；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里（这座市中心公共图书馆）', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         "why I enjoy it, and that's why I'd like to go back."}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why I enjoy it, and that's why I'd like to go back."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'Where it is',
@@ -2015,7 +2171,16 @@ QUESTIONS = [{'id': 1,
                             "books, and it's quieter than my room → 原因：At home there's always "
                             'noise from the street or my neighbours, but in the library everyone '
                             'is quiet, so I can focus for hours',
-                    'cue': 'And explain why you enjoy visiting it'}]},
+                    'cue': 'And explain why you enjoy visiting it'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why I enjoy it, and that's why I'd like to go back."],
+  'spiritVariant': ''},
  {'id': 12,
   'title': '受欢迎的人',
   'q': 'Describe a popular person you know',
@@ -2043,14 +2208,15 @@ QUESTIONS = [{'id': 1,
               "over time, not just once. She's reliable, so more and more people trust her and "
               'enjoy being around her. I think so because this is how he/she usually is, not just '
               "once. You can see it in the way he/she does things, and it doesn't feel like a show "
-              "for other people. Over time, that same quality keeps showing up, so it isn't a "
-              "lucky moment. I didn't come to this idea after only one day. That's why I think "
-              'this person is popular.',
+              'for other people. It comes across as something completely natural, even in small '
+              "everyday situations. Over time, that same quality keeps showing up, so it isn't a "
+              "lucky moment. I didn't come to this idea after only one day. Other people who know "
+              "him/her would probably say the same. That's why I think this person is popular.",
   'sampleZh': '人缘好、常被同学找的人；Who this person is（正面回答 → 来源或举例）；What kind of person he or she is（正面回答 '
               '→ 来源或举例）；When you see him/her normally（正面回答 → 来源或举例）；And explain why you think this '
               'person is popular（正面回答 → '
-              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这个人受欢迎',
-  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这个人受欢迎',
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得这个人受欢迎',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得这个人受欢迎',
   'materialHint': '',
   'directionId': 'group-G',
   'directionName': '人缘好、常被同学找的人',
@@ -2062,24 +2228,28 @@ QUESTIONS = [{'id': 1,
   'spiritName': '为什么觉得是这样（判断，不是心情）',
   'spiritNote': '第7类',
   'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                    '从他做事的方式能看出来，不像做给别人看',
-                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                     '所以我才觉得这个人受欢迎'],
   'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
-              "the way he/she does things, and it doesn't feel like a show for other people. Over "
-              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
-              "to this idea after only one day. That's why I think this person is popular.",
-  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这个人受欢迎',
+              "the way he/she does things, and it doesn't feel like a show for other people. It "
+              'comes across as something completely natural, even in small everyday situations. '
+              "Over time, that same quality keeps showing up, so it isn't a lucky moment. I didn't "
+              'come to this idea after only one day. Other people who know him/her would probably '
+              "say the same. That's why I think this person is popular.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得这个人受欢迎',
   'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说', 'en': ''},
                   {'id': 'spirit-7', 'zh': '所以我才觉得这个人受欢迎', 'en': ''},
                   {'id': 'spirit-7-en',
                    'zh': '口说英文',
                    'en': 'I think so because this is how he/she usually is, not just once. You can '
                          "see it in the way he/she does things, and it doesn't feel like a show "
-                         'for other people. Over time, that same quality keeps showing up, so it '
-                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         'for other people. It comes across as something completely natural, even '
+                         'in small everyday situations. Over time, that same quality keeps showing '
+                         "up, so it isn't a lucky moment. I didn't come to this idea after only "
+                         'one day. Other people who know him/her would probably say the same. '
                          "That's why I think this person is popular."}],
   'gainEn': '',
   'feelIds': ['spirit-7'],
@@ -2213,7 +2383,16 @@ QUESTIONS = [{'id': 1,
                             "just to chat, and this happens over time, not just once → 原因：She's "
                             'reliable, so more and more people trust her and enjoy being around '
                             'her',
-                    'cue': 'And explain why you think this person is popular'}]},
+                    'cue': 'And explain why you think this person is popular'}],
+  'spiritEnSteps': ['I think so because this is how he/she usually is, not just once.',
+                    "You can see it in the way he/she does things, and it doesn't feel like a show "
+                    'for other people. It comes across as something completely natural, even in '
+                    'small everyday situations.',
+                    "Over time, that same quality keeps showing up, so it isn't a lucky moment. I "
+                    "didn't come to this idea after only one day. Other people who know him/her "
+                    'would probably say the same.',
+                    "That's why I think this person is popular."],
+  'spiritVariant': ''},
  {'id': 13,
   'title': '不喜欢的短途旅行',
   'q': 'Describe a short trip you often take but do not like',
@@ -2240,13 +2419,14 @@ QUESTIONS = [{'id': 1,
               "really long because there's nothing to look at. I just feel tired by the time I get "
               "there. I'm often bored, and I wouldn't really want to do this again. I keep looking "
               "at the time, and it feels like it's going on forever, even when it isn't actually "
-              "that long. I start thinking about other things I'd rather do, and I just want it to "
-              "be over. Afterwards I usually feel it wasn't worth my time. That's why I don't "
-              'really like it.',
+              'that long. Nothing really holds my attention, so my mind keeps wandering. I start '
+              "thinking about other things I'd rather do, and I just want it to be over. I'd much "
+              'rather be somewhere I can actually enjoy myself. Afterwards I usually feel it '
+              "wasn't worth my time. That's why I don't really like it.",
   'sampleZh': '周六坐火车约两小时去看爷爷奶奶；Where you go（正面回答 → 来源或举例）；When you go there（正面回答 → 来源或举例）；Why you '
               'go there（正面回答 → 原因）；And explain why you do not like the trip（正面回答 → '
-              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
-  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
+  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
   'materialHint': '',
   'directionId': 'group-D',
   'directionName': '周六坐火车约两小时去看爷爷奶奶',
@@ -2257,24 +2437,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 5,
   'spiritName': '无聊、失望、不想再来',
   'spiritNote': '第5类',
-  'spiritZhSteps': ['觉得无聊，不想再来一次', '老看时间，感觉没完没了，其实时间并没有那么长', '满脑子想做别的，只想快点结束', '事后也觉得不值，所以不喜欢'],
+  'spiritZhSteps': ['觉得无聊，不想再来一次',
+                    '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉',
+                    '满脑子想做别的，只想快点结束；更想待在能真正享受的地方',
+                    '事后也觉得不值，所以不喜欢'],
   'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep looking at the "
               "time, and it feels like it's going on forever, even when it isn't actually that "
-              "long. I start thinking about other things I'd rather do, and I just want it to be "
-              "over. Afterwards I usually feel it wasn't worth my time. That's why I don't really "
-              'like it.',
-  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+              'long. Nothing really holds my attention, so my mind keeps wandering. I start '
+              "thinking about other things I'd rather do, and I just want it to be over. I'd much "
+              'rather be somewhere I can actually enjoy myself. Afterwards I usually feel it '
+              "wasn't worth my time. That's why I don't really like it.",
+  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
   'spiritItems': [{'id': 'spirit-5', 'zh': '觉得无聊，不想再来一次', 'en': ''},
-                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长', 'en': ''},
-                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束；更想待在能真正享受的地方', 'en': ''},
                   {'id': 'spirit-5', 'zh': '事后也觉得不值，所以不喜欢', 'en': ''},
                   {'id': 'spirit-5-en',
                    'zh': '口说英文',
                    'en': "I'm often bored, and I wouldn't really want to do this again. I keep "
                          "looking at the time, and it feels like it's going on forever, even when "
-                         "it isn't actually that long. I start thinking about other things I'd "
-                         'rather do, and I just want it to be over. Afterwards I usually feel it '
-                         "wasn't worth my time. That's why I don't really like it."}],
+                         "it isn't actually that long. Nothing really holds my attention, so my "
+                         "mind keeps wandering. I start thinking about other things I'd rather do, "
+                         "and I just want it to be over. I'd much rather be somewhere I can "
+                         "actually enjoy myself. Afterwards I usually feel it wasn't worth my "
+                         "time. That's why I don't really like it."}],
   'gainEn': '',
   'feelIds': ['spirit-5'],
   'cueSteps': [{'cue': 'Where you go',
@@ -2400,7 +2586,16 @@ QUESTIONS = [{'id': 1,
                             'boring → 原因：I often have to stand, and the ride feels really long '
                             "because there's nothing to look at. I just feel tired by the time I "
                             'get there',
-                    'cue': 'And explain why you do not like the trip'}]},
+                    'cue': 'And explain why you do not like the trip'}],
+  'spiritEnSteps': ["I'm often bored, and I wouldn't really want to do this again.",
+                    "I keep looking at the time, and it feels like it's going on forever, even "
+                    "when it isn't actually that long. Nothing really holds my attention, so my "
+                    'mind keeps wandering.',
+                    "I start thinking about other things I'd rather do, and I just want it to be "
+                    "over. I'd much rather be somewhere I can actually enjoy myself.",
+                    "Afterwards I usually feel it wasn't worth my time. That's why I don't really "
+                    'like it.'],
+  'spiritVariant': ''},
  {'id': 14,
   'title': '表现出色的运动员',
   'q': 'Describe a successful sportsperson you admire',
@@ -2430,14 +2625,15 @@ QUESTIONS = [{'id': 1,
               "calm even when things go wrong, and that's something I find really impressive. I "
               "really admire him/her, and I'm grateful for what he/she did for me. When I think "
               'about this person, I feel I was lucky to meet him/her, not just because of one '
-              'moment, but because of the way he/she treats people. I still look up to him/her, '
-              "and I often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
+              'moment, but because of the way he/she treats people. He/she is always patient and '
+              'kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her.",
   'sampleZh': '自己真正了解的一位运动员；Who he/she is（正面回答 → 来源或举例）；What you know about him/her（正面回答 → '
               '来源或举例）；What he/she is like in real life（正面回答 → 来源或举例）；What achievement he/she has '
               'made（正面回答 → 来源或举例）；And explain why you admire him/her（正面回答 → '
-              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
-  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'materialHint': '',
   'directionId': 'group-G',
   'directionName': '自己真正了解的一位运动员',
@@ -2449,26 +2645,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '佩服、感激、有好感',
   'spiritNote': '第2类',
   'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                    '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                     '这就是我对他的感觉'],
   'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
               'about this person, I feel I was lucky to meet him/her, not just because of one '
-              'moment, but because of the way he/she treats people. I still look up to him/her, '
-              "and I often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
-  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              'moment, but because of the way he/she treats people. He/she is always patient and '
+              'kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her.",
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做', 'en': ''},
                   {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
                   {'id': 'spirit-2-en',
                    'zh': '口说英文',
                    'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
                          'When I think about this person, I feel I was lucky to meet him/her, not '
                          'just because of one moment, but because of the way he/she treats people. '
-                         'I still look up to him/her, and I often remember the things I learned '
-                         "from this person. That's how I feel about him/her."}],
+                         'He/she is always patient and kind, even when things get difficult. I '
+                         'still look up to him/her, and I often remember the things I learned from '
+                         'this person. Sometimes I try to follow that example in my own life. '
+                         "That's how I feel about him/her."}],
   'gainEn': '',
   'feelIds': ['spirit-2'],
   'cueSteps': [{'cue': 'Who he/she is',
@@ -2628,7 +2827,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I admire him because of the training he puts in and the way he '
                             'deals with pressure → 原因：He stays calm even when things go wrong, and '
                             "that's something I find really impressive",
-                    'cue': 'And explain why you admire him/her'}]},
+                    'cue': 'And explain why you admire him/her'}],
+  'spiritEnSteps': ["I really admire him/her, and I'm grateful for what he/she did for me.",
+                    'When I think about this person, I feel I was lucky to meet him/her, not just '
+                    'because of one moment, but because of the way he/she treats people. He/she is '
+                    'always patient and kind, even when things get difficult.',
+                    'I still look up to him/her, and I often remember the things I learned from '
+                    'this person. Sometimes I try to follow that example in my own life.',
+                    "That's how I feel about him/her."],
+  'spiritVariant': ''},
  {'id': 15,
   'title': '不喜欢的电影',
   'q': 'Describe a movie you did not enjoy',
@@ -2655,13 +2862,14 @@ QUESTIONS = [{'id': 1,
               "watch it again, and by the end I felt it wasn't worth the time. I was just glad "
               "when it finished. I'm often bored, and I wouldn't really want to do this again. I "
               "keep looking at the time, and it feels like it's going on forever, even when it "
-              "isn't actually that long. I start thinking about other things I'd rather do, and I "
-              "just want it to be over. Afterwards I usually feel it wasn't worth my time. That's "
-              "why I don't really like it.",
+              "isn't actually that long. Nothing really holds my attention, so my mind keeps "
+              "wandering. I start thinking about other things I'd rather do, and I just want it to "
+              "be over. I'd much rather be somewhere I can actually enjoy myself. Afterwards I "
+              "usually feel it wasn't worth my time. That's why I don't really like it.",
   'sampleZh': '节奏慢、情节跟不上的电影；When you watched it（正面回答 → 来源或举例）；Where you watched it（正面回答 → '
               '来源或举例）；What it was about（正面回答 → 来源或举例）；And explain why don’t like it（正面回答 → '
-              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
-  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
+  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
   'materialHint': '',
   'directionId': 'group-I',
   'directionName': '节奏慢、情节跟不上的电影',
@@ -2672,24 +2880,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 5,
   'spiritName': '无聊、失望、不想再来',
   'spiritNote': '第5类',
-  'spiritZhSteps': ['觉得无聊，不想再来一次', '老看时间，感觉没完没了，其实时间并没有那么长', '满脑子想做别的，只想快点结束', '事后也觉得不值，所以不喜欢'],
+  'spiritZhSteps': ['觉得无聊，不想再来一次',
+                    '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉',
+                    '满脑子想做别的，只想快点结束；更想待在能真正享受的地方',
+                    '事后也觉得不值，所以不喜欢'],
   'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep looking at the "
               "time, and it feels like it's going on forever, even when it isn't actually that "
-              "long. I start thinking about other things I'd rather do, and I just want it to be "
-              "over. Afterwards I usually feel it wasn't worth my time. That's why I don't really "
-              'like it.',
-  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+              'long. Nothing really holds my attention, so my mind keeps wandering. I start '
+              "thinking about other things I'd rather do, and I just want it to be over. I'd much "
+              'rather be somewhere I can actually enjoy myself. Afterwards I usually feel it '
+              "wasn't worth my time. That's why I don't really like it.",
+  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
   'spiritItems': [{'id': 'spirit-5', 'zh': '觉得无聊，不想再来一次', 'en': ''},
-                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长', 'en': ''},
-                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束；更想待在能真正享受的地方', 'en': ''},
                   {'id': 'spirit-5', 'zh': '事后也觉得不值，所以不喜欢', 'en': ''},
                   {'id': 'spirit-5-en',
                    'zh': '口说英文',
                    'en': "I'm often bored, and I wouldn't really want to do this again. I keep "
                          "looking at the time, and it feels like it's going on forever, even when "
-                         "it isn't actually that long. I start thinking about other things I'd "
-                         'rather do, and I just want it to be over. Afterwards I usually feel it '
-                         "wasn't worth my time. That's why I don't really like it."}],
+                         "it isn't actually that long. Nothing really holds my attention, so my "
+                         "mind keeps wandering. I start thinking about other things I'd rather do, "
+                         "and I just want it to be over. I'd much rather be somewhere I can "
+                         "actually enjoy myself. Afterwards I usually feel it wasn't worth my "
+                         "time. That's why I don't really like it."}],
   'gainEn': '',
   'feelIds': ['spirit-5'],
   'cueSteps': [{'cue': 'When you watched it',
@@ -2815,7 +3029,16 @@ QUESTIONS = [{'id': 1,
                             "looking at the time → 原因：I wouldn't want to watch it again, and by "
                             "the end I felt it wasn't worth the time. I was just glad when it "
                             'finished',
-                    'cue': 'And explain why don’t like it'}]},
+                    'cue': 'And explain why don’t like it'}],
+  'spiritEnSteps': ["I'm often bored, and I wouldn't really want to do this again.",
+                    "I keep looking at the time, and it feels like it's going on forever, even "
+                    "when it isn't actually that long. Nothing really holds my attention, so my "
+                    'mind keeps wandering.',
+                    "I start thinking about other things I'd rather do, and I just want it to be "
+                    "over. I'd much rather be somewhere I can actually enjoy myself.",
+                    "Afterwards I usually feel it wasn't worth my time. That's why I don't really "
+                    'like it.'],
+  'spiritVariant': ''},
  {'id': 16,
   'title': '教你技能的人',
   'q': 'Describe a person who taught you a skill',
@@ -2840,16 +3063,18 @@ QUESTIONS = [{'id': 1,
               "things clearly. I'm thankful she went step by step, and I still use that layout "
               "now. I really admire him/her, and I'm grateful for what he/she did for me. When I "
               'think about this person, I feel I was lucky to meet him/her, not just because of '
-              'one moment, but because of the way he/she treats people. I still look up to '
-              "him/her, and I often remember the things I learned from this person. That's how I "
-              'feel about him/her. After that, I felt I could handle this kind of thing a bit '
-              'better. I became more careful, and I also learned to deal with it instead of just '
-              "getting stuck. That's what I got from this experience.",
+              'one moment, but because of the way he/she treats people. He/she is always patient '
+              'and kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her. After that, I felt I could "
+              'handle this kind of thing a bit better. I became more careful, and I also learned '
+              "to deal with it instead of just getting stuck. That's what I got from this "
+              'experience.',
   'sampleZh': '课上的老师：先示范，再带练；Who this person was（正面回答 → 来源或举例）；What the skill was（正面回答 → '
               '来源或举例）；How you learned it（正面回答 → 时间线+行为描述）；And explain how you felt about this '
               'person（正面回答 → '
-              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉；可选收获一句',
-  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉；可选收获一句',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'materialHint': '',
   'directionId': 'group-C',
   'directionName': '课上的老师：先示范，再带练',
@@ -2861,26 +3086,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '佩服、感激、有好感',
   'spiritNote': '第2类',
   'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                    '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                     '这就是我对他的感觉'],
   'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
               'about this person, I feel I was lucky to meet him/her, not just because of one '
-              'moment, but because of the way he/she treats people. I still look up to him/her, '
-              "and I often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
-  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              'moment, but because of the way he/she treats people. He/she is always patient and '
+              'kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her.",
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做', 'en': ''},
                   {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
                   {'id': 'spirit-2-en',
                    'zh': '口说英文',
                    'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
                          'When I think about this person, I feel I was lucky to meet him/her, not '
                          'just because of one moment, but because of the way he/she treats people. '
-                         'I still look up to him/her, and I often remember the things I learned '
-                         "from this person. That's how I feel about him/her."}],
+                         'He/she is always patient and kind, even when things get difficult. I '
+                         'still look up to him/her, and I often remember the things I learned from '
+                         'this person. Sometimes I try to follow that example in my own life. '
+                         "That's how I feel about him/her."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -2999,7 +3227,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I felt a lot of respect for her because she was patient and '
                             "explained things clearly → 原因：I'm thankful she went step by step, and "
                             'I still use that layout now',
-                    'cue': 'And explain how you felt about this person'}]},
+                    'cue': 'And explain how you felt about this person'}],
+  'spiritEnSteps': ["I really admire him/her, and I'm grateful for what he/she did for me.",
+                    'When I think about this person, I feel I was lucky to meet him/her, not just '
+                    'because of one moment, but because of the way he/she treats people. He/she is '
+                    'always patient and kind, even when things get difficult.',
+                    'I still look up to him/her, and I often remember the things I learned from '
+                    'this person. Sometimes I try to follow that example in my own life.',
+                    "That's how I feel about him/her."],
+  'spiritVariant': ''},
  {'id': 17,
   'title': '学习并喜欢历史的人',
   'q': 'Describe a person who studies history and loves it',
@@ -3028,14 +3264,15 @@ QUESTIONS = [{'id': 1,
               "real effort to study history this way. He doesn't just repeat facts; he tries to "
               "understand them. I really admire him/her, and I'm grateful for what he/she did for "
               'me. When I think about this person, I feel I was lucky to meet him/her, not just '
-              'because of one moment, but because of the way he/she treats people. I still look up '
-              "to him/her, and I often remember the things I learned from this person. That's how "
-              'I feel about him/her.',
+              'because of one moment, but because of the way he/she treats people. He/she is '
+              'always patient and kind, even when things get difficult. I still look up to '
+              'him/her, and I often remember the things I learned from this person. Sometimes I '
+              "try to follow that example in my own life. That's how I feel about him/her.",
   'sampleZh': '真正在学、也喜欢历史的同学；Who this person is（正面回答 → 来源或举例）；How he/she learns history（正面回答 → '
               '时间线+行为描述）；Why he/she loves history（正面回答 → 原因）；And explain how you feel about '
               'him/her（正面回答 → '
-              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
-  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'materialHint': '',
   'directionId': 'group-G',
   'directionName': '真正在学、也喜欢历史的同学',
@@ -3047,26 +3284,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '佩服、感激、有好感',
   'spiritNote': '第2类',
   'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                    '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                     '这就是我对他的感觉'],
   'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
               'about this person, I feel I was lucky to meet him/her, not just because of one '
-              'moment, but because of the way he/she treats people. I still look up to him/her, '
-              "and I often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
-  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              'moment, but because of the way he/she treats people. He/she is always patient and '
+              'kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her.",
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做', 'en': ''},
                   {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
                   {'id': 'spirit-2-en',
                    'zh': '口说英文',
                    'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
                          'When I think about this person, I feel I was lucky to meet him/her, not '
                          'just because of one moment, but because of the way he/she treats people. '
-                         'I still look up to him/her, and I often remember the things I learned '
-                         "from this person. That's how I feel about him/her."}],
+                         'He/she is always patient and kind, even when things get difficult. I '
+                         'still look up to him/her, and I often remember the things I learned from '
+                         'this person. Sometimes I try to follow that example in my own life. '
+                         "That's how I feel about him/her."}],
   'gainEn': '',
   'feelIds': ['spirit-2'],
   'cueSteps': [{'cue': 'Who this person is',
@@ -3205,7 +3445,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I respect this interest because it takes real effort to study '
                             "history this way → 原因：He doesn't just repeat facts; he tries to "
                             'understand them',
-                    'cue': 'And explain how you feel about him/her'}]},
+                    'cue': 'And explain how you feel about him/her'}],
+  'spiritEnSteps': ["I really admire him/her, and I'm grateful for what he/she did for me.",
+                    'When I think about this person, I feel I was lucky to meet him/her, not just '
+                    'because of one moment, but because of the way he/she treats people. He/she is '
+                    'always patient and kind, even when things get difficult.',
+                    'I still look up to him/her, and I often remember the things I learned from '
+                    'this person. Sometimes I try to follow that example in my own life.',
+                    "That's how I feel about him/her."],
+  'spiritVariant': ''},
  {'id': 18,
   'title': '拥挤地方',
   'q': 'Describe a crowded place you have visited',
@@ -3233,14 +3481,16 @@ QUESTIONS = [{'id': 1,
               "just wanted to get out. The crowd moved so slowly that I couldn't walk at my own "
               'pace. I kept checking the time and looking for the quickest exit. At the time I '
               'felt quite frustrated, and a bit helpless. I kept thinking I should be able to '
-              "handle it, but I just couldn't, and that made me more anxious. I didn't know how "
-              'long it would take, so I just wanted the situation to be over. Later I felt a bit '
-              "better, but I still remember how stuck I was. That's how I felt about it.",
+              "handle it, but I just couldn't, and that made me more anxious. The more I tried, "
+              "the more nervous I became. I didn't know how long it would take, so I just wanted "
+              'the situation to be over. It was hard to focus on anything else at that point. '
+              "Later I felt a bit better, but I still remember how stuck I was. That's how I felt "
+              'about it.',
   'sampleZh': '热闹商圈或地铁站附近；Where it was（正面回答 → 来源或举例）；When you went there（正面回答 → 来源或举例）；Who you '
               'went there with（正面回答 → 来源或举例）；What you did there（正面回答 → 时间线+行为描述）；And how you felt '
               'about it（正面回答 → '
-              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
-  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'materialHint': '',
   'directionId': 'group-D',
   'directionName': '热闹商圈或地铁站附近',
@@ -3251,24 +3501,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 4,
   'spiritName': '着急、卡住、无奈',
   'spiritNote': '第4类',
-  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritZhSteps': ['当时又着急又无奈',
+                    '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                    '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
+                    '后来好一点，但还记得当时有多卡住'],
   'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
-              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
-              'know how long it would take, so I just wanted the situation to be over. Later I '
-              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
-              'it.',
-  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              "be able to handle it, but I just couldn't, and that made me more anxious. The more "
+              "I tried, the more nervous I became. I didn't know how long it would take, so I just "
+              'wanted the situation to be over. It was hard to focus on anything else at that '
+              "point. Later I felt a bit better, but I still remember how stuck I was. That's how "
+              'I felt about it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束；那时很难专心做别的事', 'en': ''},
                   {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
                   {'id': 'spirit-4-en',
                    'zh': '口说英文',
                    'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
                          "I should be able to handle it, but I just couldn't, and that made me "
-                         "more anxious. I didn't know how long it would take, so I just wanted the "
-                         'situation to be over. Later I felt a bit better, but I still remember '
-                         "how stuck I was. That's how I felt about it."}],
+                         "more anxious. The more I tried, the more nervous I became. I didn't know "
+                         'how long it would take, so I just wanted the situation to be over. It '
+                         'was hard to focus on anything else at that point. Later I felt a bit '
+                         "better, but I still remember how stuck I was. That's how I felt about "
+                         'it.'}],
   'gainEn': '',
   'feelIds': ['spirit-4'],
   'cueSteps': [{'cue': 'Where it was',
@@ -3410,7 +3666,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I felt stuck and a bit tired, and I just wanted to get out → '
                             "原因：The crowd moved so slowly that I couldn't walk at my own pace. I "
                             'kept checking the time and looking for the quickest exit',
-                    'cue': 'And how you felt about it'}]},
+                    'cue': 'And how you felt about it'}],
+  'spiritEnSteps': ['At the time I felt quite frustrated, and a bit helpless.',
+                    "I kept thinking I should be able to handle it, but I just couldn't, and that "
+                    'made me more anxious. The more I tried, the more nervous I became.',
+                    "I didn't know how long it would take, so I just wanted the situation to be "
+                    'over. It was hard to focus on anything else at that point.',
+                    "Later I felt a bit better, but I still remember how stuck I was. That's how I "
+                    'felt about it.'],
+  'spiritVariant': ''},
  {'id': 19,
   'title': '浪费时间的活动',
   'q': 'Describe something you do regularly that you think is a waste of time',
@@ -3436,13 +3700,15 @@ QUESTIONS = [{'id': 1,
               "time goes by, and I often feel it wasn't worth it. So I stop and think, why did I "
               "do that? It's just a waste of time. I'm often bored, and I wouldn't really want to "
               "do this again. I keep looking at the time, and it feels like it's going on forever, "
-              "even when it isn't actually that long. I start thinking about other things I'd "
-              "rather do, and I just want it to be over. Afterwards I usually feel it wasn't worth "
-              "my time. That's why I don't really like it.",
+              "even when it isn't actually that long. Nothing really holds my attention, so my "
+              "mind keeps wandering. I start thinking about other things I'd rather do, and I just "
+              "want it to be over. I'd much rather be somewhere I can actually enjoy myself. "
+              "Afterwards I usually feel it wasn't worth my time. That's why I don't really like "
+              'it.',
   'sampleZh': '累了还会刷一会儿短视频；What it is（正面回答 → 来源或举例）；When you usually do it（正面回答 → 来源或举例）；Why you '
               'do it（正面回答 → 原因）；And explain why you think it is a waste of time（正面回答 → '
-              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
-  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
+  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
   'materialHint': '',
   'directionId': 'group-D',
   'directionName': '累了还会刷一会儿短视频',
@@ -3453,24 +3719,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 5,
   'spiritName': '无聊、失望、不想再来',
   'spiritNote': '第5类',
-  'spiritZhSteps': ['觉得无聊，不想再来一次', '老看时间，感觉没完没了，其实时间并没有那么长', '满脑子想做别的，只想快点结束', '事后也觉得不值，所以不喜欢'],
+  'spiritZhSteps': ['觉得无聊，不想再来一次',
+                    '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉',
+                    '满脑子想做别的，只想快点结束；更想待在能真正享受的地方',
+                    '事后也觉得不值，所以不喜欢'],
   'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep looking at the "
               "time, and it feels like it's going on forever, even when it isn't actually that "
-              "long. I start thinking about other things I'd rather do, and I just want it to be "
-              "over. Afterwards I usually feel it wasn't worth my time. That's why I don't really "
-              'like it.',
-  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+              'long. Nothing really holds my attention, so my mind keeps wandering. I start '
+              "thinking about other things I'd rather do, and I just want it to be over. I'd much "
+              'rather be somewhere I can actually enjoy myself. Afterwards I usually feel it '
+              "wasn't worth my time. That's why I don't really like it.",
+  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
   'spiritItems': [{'id': 'spirit-5', 'zh': '觉得无聊，不想再来一次', 'en': ''},
-                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长', 'en': ''},
-                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束；更想待在能真正享受的地方', 'en': ''},
                   {'id': 'spirit-5', 'zh': '事后也觉得不值，所以不喜欢', 'en': ''},
                   {'id': 'spirit-5-en',
                    'zh': '口说英文',
                    'en': "I'm often bored, and I wouldn't really want to do this again. I keep "
                          "looking at the time, and it feels like it's going on forever, even when "
-                         "it isn't actually that long. I start thinking about other things I'd "
-                         'rather do, and I just want it to be over. Afterwards I usually feel it '
-                         "wasn't worth my time. That's why I don't really like it."}],
+                         "it isn't actually that long. Nothing really holds my attention, so my "
+                         "mind keeps wandering. I start thinking about other things I'd rather do, "
+                         "and I just want it to be over. I'd much rather be somewhere I can "
+                         "actually enjoy myself. Afterwards I usually feel it wasn't worth my "
+                         "time. That's why I don't really like it."}],
   'gainEn': '',
   'feelIds': ['spirit-5'],
   'cueSteps': [{'cue': 'What it is',
@@ -3596,7 +3868,16 @@ QUESTIONS = [{'id': 1,
                     'line': "正面回答：I'm not really learning or relaxing well, and time goes by, and "
                             "I often feel it wasn't worth it → 原因：So I stop and think, why did I "
                             "do that? It's just a waste of time",
-                    'cue': 'And explain why you think it is a waste of time'}]},
+                    'cue': 'And explain why you think it is a waste of time'}],
+  'spiritEnSteps': ["I'm often bored, and I wouldn't really want to do this again.",
+                    "I keep looking at the time, and it feels like it's going on forever, even "
+                    "when it isn't actually that long. Nothing really holds my attention, so my "
+                    'mind keeps wandering.',
+                    "I start thinking about other things I'd rather do, and I just want it to be "
+                    "over. I'd much rather be somewhere I can actually enjoy myself.",
+                    "Afterwards I usually feel it wasn't worth my time. That's why I don't really "
+                    'like it.'],
+  'spiritVariant': ''},
  {'id': 20,
   'title': '读起来开心的书',
   'q': 'Describe a book that you enjoyed reading',
@@ -3625,12 +3906,13 @@ QUESTIONS = [{'id': 1,
               "what I needed. I really like it. Whenever I'm there, I feel relaxed, and I can "
               "forget about my usual stress for a while. I don't have to rush, and my mind feels "
               'clearer than it does on a normal day. When I leave, I already want to go again, '
-              "because that easy feeling stays with me for a bit. That's why I enjoy it, and "
-              "that's why I'd like to go back.",
+              'because that easy feeling stays with me for a bit. Even on a busy day, just '
+              "thinking about it can put me in a better mood and make me smile. That's why I enjoy "
+              "it, and that's why I'd like to go back.",
   'sampleZh': '一本校园/日常生活故事书；What kind of book it was（正面回答 → 来源或举例）；What it was about（正面回答 → '
               '来源或举例）；Why you read it（正面回答 → 原因）；And explain why it made you happy（正面回答 → '
-              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'materialHint': '',
   'directionId': 'group-I',
   'directionName': '一本校园/日常生活故事书',
@@ -3641,24 +3923,26 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', '所以我喜欢，还想再去'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
-              'go back.',
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why I enjoy it, and that's why I'd "
+              'like to go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         "why I enjoy it, and that's why I'd like to go back."}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why I enjoy it, and that's why I'd like to go back."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'What kind of book it was',
@@ -3793,7 +4077,16 @@ QUESTIONS = [{'id': 1,
                             'not heavy → 原因：I could read a few pages and feel calm, and the simple '
                             "style kept me smiling. I didn't have to think too hard, and that was "
                             'exactly what I needed',
-                    'cue': 'And explain why it made you happy'}]},
+                    'cue': 'And explain why it made you happy'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why I enjoy it, and that's why I'd like to go back."],
+  'spiritVariant': ''},
  {'id': 21,
   'title': '听不感兴趣的话',
   'q': 'Describe a time when someone talked about something you were not interested in but you '
@@ -3821,14 +4114,15 @@ QUESTIONS = [{'id': 1,
               'and I just wanted it to be over. I kept checking the time on my phone and counting '
               'the minutes. I was glad when it finally ended. At the time I felt quite frustrated, '
               'and a bit helpless. I kept thinking I should be able to handle it, but I just '
-              "couldn't, and that made me more anxious. I didn't know how long it would take, so I "
-              'just wanted the situation to be over. Later I felt a bit better, but I still '
-              "remember how stuck I was. That's how I felt about it.",
+              "couldn't, and that made me more anxious. The more I tried, the more nervous I "
+              "became. I didn't know how long it would take, so I just wanted the situation to be "
+              'over. It was hard to focus on anything else at that point. Later I felt a bit '
+              "better, but I still remember how stuck I was. That's how I felt about it.",
   'sampleZh': '一次偏长、和自己关系不大的讲座说明；Who the person was（正面回答 → 来源或举例）；What he/she talked about（正面回答 → '
               '来源或举例）；Why you kept listening（正面回答 → 原因）；And explain how you felt about the '
               'experience（正面回答 → '
-              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
-  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'materialHint': '',
   'directionId': 'group-H',
   'directionName': '一次偏长、和自己关系不大的讲座说明',
@@ -3839,24 +4133,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 4,
   'spiritName': '着急、卡住、无奈',
   'spiritNote': '第4类',
-  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritZhSteps': ['当时又着急又无奈',
+                    '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                    '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
+                    '后来好一点，但还记得当时有多卡住'],
   'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
-              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
-              'know how long it would take, so I just wanted the situation to be over. Later I '
-              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
-              'it.',
-  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              "be able to handle it, but I just couldn't, and that made me more anxious. The more "
+              "I tried, the more nervous I became. I didn't know how long it would take, so I just "
+              'wanted the situation to be over. It was hard to focus on anything else at that '
+              "point. Later I felt a bit better, but I still remember how stuck I was. That's how "
+              'I felt about it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束；那时很难专心做别的事', 'en': ''},
                   {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
                   {'id': 'spirit-4-en',
                    'zh': '口说英文',
                    'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
                          "I should be able to handle it, but I just couldn't, and that made me "
-                         "more anxious. I didn't know how long it would take, so I just wanted the "
-                         'situation to be over. Later I felt a bit better, but I still remember '
-                         "how stuck I was. That's how I felt about it."}],
+                         "more anxious. The more I tried, the more nervous I became. I didn't know "
+                         'how long it would take, so I just wanted the situation to be over. It '
+                         'was hard to focus on anything else at that point. Later I felt a bit '
+                         "better, but I still remember how stuck I was. That's how I felt about "
+                         'it.'}],
   'gainEn': '',
   'feelIds': ['spirit-4'],
   'cueSteps': [{'cue': 'Who the person was',
@@ -3982,7 +4282,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I felt stuck and a bit bored, and I just wanted it to be over → '
                             '原因：I kept checking the time on my phone and counting the minutes. I '
                             'was glad when it finally ended',
-                    'cue': 'And explain how you felt about the experience'}]},
+                    'cue': 'And explain how you felt about the experience'}],
+  'spiritEnSteps': ['At the time I felt quite frustrated, and a bit helpless.',
+                    "I kept thinking I should be able to handle it, but I just couldn't, and that "
+                    'made me more anxious. The more I tried, the more nervous I became.',
+                    "I didn't know how long it would take, so I just wanted the situation to be "
+                    'over. It was hard to focus on anything else at that point.',
+                    "Later I felt a bit better, but I still remember how stuck I was. That's how I "
+                    'felt about it.'],
+  'spiritVariant': ''},
  {'id': 22,
   'title': '好的购物服务',
   'q': 'Describe a time when you received good service in a shop',
@@ -4007,15 +4315,16 @@ QUESTIONS = [{'id': 1,
               'then they opened and closed the zipper a few times to check it. I felt the service '
               'was careful and useful, and I left with the right bag. I liked that they took time '
               "to explain things, so I didn't feel pushed to buy quickly. I'm happy with the "
-              "result. It felt worth it, because I used to worry about it a lot, and I wasn't sure "
-              "it would work out. Now I feel more settled, and I don't regret the time I spent on "
-              "it. When I look back, I can see it was the right thing to do. That's how I feel "
-              'about it.',
+              "result. It felt worth it. I used to worry about it a lot, and I wasn't sure it "
+              'would work out. There were times when I wondered if I should just give up. Now I '
+              "feel more settled, and I don't regret the time I spent on it. Looking at where "
+              'things are today, I can finally relax and enjoy the outcome. When I look back, I '
+              "can see it was the right thing to do. That's how I feel about it.",
   'sampleZh': '同一家店买书包：店员耐心比较尺寸；Where the shop/store/company is（正面回答 → 来源或举例）；When you went to the '
               'shop/store/company（正面回答 → 来源或举例）；What service you received from the staff（正面回答 → '
               '来源或举例）；And explain how you felt about the service（正面回答 → '
-              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
-  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'materialHint': '',
   'directionId': 'group-H',
   'directionName': '同一家店买书包：店员耐心比较尺寸',
@@ -4026,22 +4335,28 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 3,
   'spiritName': '满意、放心、觉得值得',
   'spiritNote': '第3类',
-  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
-              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
-              'regret the time I spent on it. When I look back, I can see it was the right thing '
-              "to do. That's how I feel about it.",
-  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritZhSteps': ['对结果满意，觉得值得',
+                    '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                    '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                    '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a lot, and I "
+              "wasn't sure it would work out. There were times when I wondered if I should just "
+              "give up. Now I feel more settled, and I don't regret the time I spent on it. "
+              'Looking at where things are today, I can finally relax and enjoy the outcome. When '
+              "I look back, I can see it was the right thing to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成；有时甚至想过要不要放弃', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果', 'en': ''},
                   {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
                   {'id': 'spirit-3-en',
                    'zh': '口说英文',
-                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
-                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                         "settled, and I don't regret the time I spent on it. When I look back, I "
-                         "can see it was the right thing to do. That's how I feel about it."}],
+                   'en': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                         "lot, and I wasn't sure it would work out. There were times when I "
+                         "wondered if I should just give up. Now I feel more settled, and I don't "
+                         'regret the time I spent on it. Looking at where things are today, I can '
+                         'finally relax and enjoy the outcome. When I look back, I can see it was '
+                         "the right thing to do. That's how I feel about it."}],
   'gainEn': '',
   'feelIds': ['spirit-3'],
   'cueSteps': [{'cue': 'Where the shop/store/company is',
@@ -4169,7 +4484,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I felt the service was careful and useful, and I left with the '
                             'right bag → 原因：I liked that they took time to explain things, so I '
                             "didn't feel pushed to buy quickly",
-                    'cue': 'And explain how you felt about the service'}]},
+                    'cue': 'And explain how you felt about the service'}],
+  'spiritEnSteps': ["I'm happy with the result. It felt worth it.",
+                    "I used to worry about it a lot, and I wasn't sure it would work out. There "
+                    'were times when I wondered if I should just give up.',
+                    "Now I feel more settled, and I don't regret the time I spent on it. Looking "
+                    'at where things are today, I can finally relax and enjoy the outcome.',
+                    "When I look back, I can see it was the right thing to do. That's how I feel "
+                    'about it.'],
+  'spiritVariant': ''},
  {'id': 23,
   'title': '喜欢拍照的人',
   'q': 'Describe a person who likes taking photos',
@@ -4197,13 +4520,15 @@ QUESTIONS = [{'id': 1,
               "It makes me slow down and look around more when I'm with him. I really admire "
               "him/her, and I'm grateful for what he/she did for me. When I think about this "
               'person, I feel I was lucky to meet him/her, not just because of one moment, but '
-              'because of the way he/she treats people. I still look up to him/her, and I often '
-              "remember the things I learned from this person. That's how I feel about him/her.",
+              'because of the way he/she treats people. He/she is always patient and kind, even '
+              'when things get difficult. I still look up to him/her, and I often remember the '
+              'things I learned from this person. Sometimes I try to follow that example in my own '
+              "life. That's how I feel about him/her.",
   'sampleZh': '爱拍校园和街道的同学；Who the person is（正面回答 → 来源或举例）；When and how you got to know '
               'him/her（正面回答 → 来源或举例）；Where he/she takes photos（正面回答 → 来源或举例）；And explain how you '
               'feel about him/her（正面回答 → '
-              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
-  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'materialHint': '',
   'directionId': 'group-G',
   'directionName': '爱拍校园和街道的同学',
@@ -4215,26 +4540,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '佩服、感激、有好感',
   'spiritNote': '第2类',
   'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                    '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                     '这就是我对他的感觉'],
   'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
               'about this person, I feel I was lucky to meet him/her, not just because of one '
-              'moment, but because of the way he/she treats people. I still look up to him/her, '
-              "and I often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
-  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              'moment, but because of the way he/she treats people. He/she is always patient and '
+              'kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her.",
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做', 'en': ''},
                   {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
                   {'id': 'spirit-2-en',
                    'zh': '口说英文',
                    'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
                          'When I think about this person, I feel I was lucky to meet him/her, not '
                          'just because of one moment, but because of the way he/she treats people. '
-                         'I still look up to him/her, and I often remember the things I learned '
-                         "from this person. That's how I feel about him/her."}],
+                         'He/she is always patient and kind, even when things get difficult. I '
+                         'still look up to him/her, and I often remember the things I learned from '
+                         'this person. Sometimes I try to follow that example in my own life. '
+                         "That's how I feel about him/her."}],
   'gainEn': '',
   'feelIds': ['spirit-2'],
   'cueSteps': [{'cue': 'Who the person is',
@@ -4366,7 +4694,15 @@ QUESTIONS = [{'id': 1,
                    {'label': '喜好',
                     'line': '正面回答：I like the way this person notices small things → 原因：It makes me '
                             "slow down and look around more when I'm with him",
-                    'cue': 'And explain how you feel about him/her'}]},
+                    'cue': 'And explain how you feel about him/her'}],
+  'spiritEnSteps': ["I really admire him/her, and I'm grateful for what he/she did for me.",
+                    'When I think about this person, I feel I was lucky to meet him/her, not just '
+                    'because of one moment, but because of the way he/she treats people. He/she is '
+                    'always patient and kind, even when things get difficult.',
+                    'I still look up to him/her, and I often remember the things I learned from '
+                    'this person. Sometimes I try to follow that example in my own life.',
+                    "That's how I feel about him/her."],
+  'spiritVariant': ''},
  {'id': 24,
   'title': '喜欢的城市自然之地',
   'q': 'Describe a natural place in a city you enjoy visiting',
@@ -4395,12 +4731,14 @@ QUESTIONS = [{'id': 1,
               "that it's simple and close to home. I really like it. Whenever I'm there, I feel "
               "relaxed, and I can forget about my usual stress for a while. I don't have to rush, "
               'and my mind feels clearer than it does on a normal day. When I leave, I already '
-              "want to go again, because that easy feeling stays with me for a bit. That's why I "
-              "enjoy it, and that's why I'd like to go back.",
+              'want to go again, because that easy feeling stays with me for a bit. Even on a busy '
+              "day, just thinking about it can put me in a better mood and make me smile. That's "
+              "why I enjoy it, and that's why I'd like to go back.",
   'sampleZh': '常去的城市公园；Where it is（正面回答 → 来源或举例）；What it is like（正面回答 → 来源或举例）；How often you go '
               'there（正面回答）；Who you often go there with（正面回答 → 来源或举例）；And explain why you enjoy '
-              'visiting there（正面回答 → 原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'visiting there（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'materialHint': '',
   'directionId': 'group-F',
   'directionName': '常去的城市公园',
@@ -4411,24 +4749,26 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', '所以我喜欢，还想再去'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
-              'go back.',
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why I enjoy it, and that's why I'd "
+              'like to go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         "why I enjoy it, and that's why I'd like to go back."}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why I enjoy it, and that's why I'd like to go back."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'Where it is',
@@ -4567,7 +4907,16 @@ QUESTIONS = [{'id': 1,
                             'quieter than the street → 原因：The trees block a lot of the traffic '
                             "noise, so it's a good place to relax. I like that it's simple and "
                             'close to home',
-                    'cue': 'And explain why you enjoy visiting there'}]},
+                    'cue': 'And explain why you enjoy visiting there'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why I enjoy it, and that's why I'd like to go back."],
+  'spiritVariant': ''},
  {'id': 25,
   'title': '尊敬的年长的人',
   'q': 'Describe someone older than you that you admire',
@@ -4594,14 +4943,15 @@ QUESTIONS = [{'id': 1,
               "family. She always puts others first, and that's why I look up to her. I really "
               "admire him/her, and I'm grateful for what he/she did for me. When I think about "
               'this person, I feel I was lucky to meet him/her, not just because of one moment, '
-              'but because of the way he/she treats people. I still look up to him/her, and I '
-              "often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
+              'but because of the way he/she treats people. He/she is always patient and kind, '
+              'even when things get difficult. I still look up to him/her, and I often remember '
+              'the things I learned from this person. Sometimes I try to follow that example in my '
+              "own life. That's how I feel about him/her.",
   'sampleZh': '奶奶：一起吃饭、散步、打理植物；Who this person is（正面回答 → 来源或举例）；How you knew this person（正面回答 → '
               '来源或举例）；What kinds of things you like to do together（正面回答 → 时间线+行为描述）；and explain '
               'how you feel about this person（正面回答 → '
-              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
-  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'materialHint': '',
   'directionId': 'group-B',
   'directionName': '奶奶：一起吃饭、散步、打理植物',
@@ -4613,26 +4963,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '佩服、感激、有好感',
   'spiritNote': '第2类',
   'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                    '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                     '这就是我对他的感觉'],
   'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
               'about this person, I feel I was lucky to meet him/her, not just because of one '
-              'moment, but because of the way he/she treats people. I still look up to him/her, '
-              "and I often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
-  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              'moment, but because of the way he/she treats people. He/she is always patient and '
+              'kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her.",
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做', 'en': ''},
                   {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
                   {'id': 'spirit-2-en',
                    'zh': '口说英文',
                    'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
                          'When I think about this person, I feel I was lucky to meet him/her, not '
                          'just because of one moment, but because of the way he/she treats people. '
-                         'I still look up to him/her, and I often remember the things I learned '
-                         "from this person. That's how I feel about him/her."}],
+                         'He/she is always patient and kind, even when things get difficult. I '
+                         'still look up to him/her, and I often remember the things I learned from '
+                         'this person. Sometimes I try to follow that example in my own life. '
+                         "That's how I feel about him/her."}],
   'gainEn': '',
   'feelIds': ['spirit-2'],
   'cueSteps': [{'cue': 'Who this person is',
@@ -4753,7 +5106,15 @@ QUESTIONS = [{'id': 1,
                     'line': "正面回答：I really respect her → 原因：She's patient and kind, and she never "
                             'complains, so I feel lucky to have her in my family. She always puts '
                             "others first, and that's why I look up to her",
-                    'cue': 'and explain how you feel about this person'}]},
+                    'cue': 'and explain how you feel about this person'}],
+  'spiritEnSteps': ["I really admire him/her, and I'm grateful for what he/she did for me.",
+                    'When I think about this person, I feel I was lucky to meet him/her, not just '
+                    'because of one moment, but because of the way he/she treats people. He/she is '
+                    'always patient and kind, even when things get difficult.',
+                    'I still look up to him/her, and I often remember the things I learned from '
+                    'this person. Sometimes I try to follow that example in my own life.',
+                    "That's how I feel about him/her."],
+  'spiritVariant': ''},
  {'id': 26,
   'title': '和朋友度过的美好夜晚',
   'q': 'Describe an enjoyable evening you spent with your friends',
@@ -4782,11 +5143,14 @@ QUESTIONS = [{'id': 1,
               "really like it. Whenever I'm there, I feel relaxed, and I can forget about my usual "
               "stress for a while. I don't have to rush, and my mind feels clearer than it does on "
               'a normal day. When I leave, I already want to go again, because that easy feeling '
-              "stays with me for a bit. That's why I enjoy it, and that's why I'd like to go back.",
+              'stays with me for a bit. Even on a busy day, just thinking about it can put me in a '
+              "better mood and make me smile. That's why I enjoy it, and that's why I'd like to go "
+              'back.',
   'sampleZh': '朋友家的生日夜：吃饭、小手工、聊天；When and where it was（正面回答 → 来源或举例）；What you did（正面回答 → '
               '时间线+行为描述）；Who you spent the evening with（正面回答 → 来源或举例）；And explain why it was '
-              'enjoyable（正面回答 → 原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'enjoyable（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'materialHint': '',
   'directionId': 'group-A',
   'directionName': '朋友家的生日夜：吃饭、小手工、聊天',
@@ -4797,24 +5161,26 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', '所以我喜欢，还想再去'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
-              'go back.',
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why I enjoy it, and that's why I'd "
+              'like to go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         "why I enjoy it, and that's why I'd like to go back."}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why I enjoy it, and that's why I'd like to go back."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'When and where it was',
@@ -4944,7 +5310,16 @@ QUESTIONS = [{'id': 1,
                             "could talk and see her making something → 原因：I liked that we weren't "
                             'in a hurry and could just watch her hands move. It was warm and '
                             'unhurried, not a big formal party',
-                    'cue': 'And explain why it was enjoyable'}]},
+                    'cue': 'And explain why it was enjoyable'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why I enjoy it, and that's why I'd like to go back."],
+  'spiritVariant': ''},
  {'id': 27,
   'title': '有条理的人',
   'q': 'Describe a person who is very organised',
@@ -4972,14 +5347,16 @@ QUESTIONS = [{'id': 1,
               "doesn't like wasting time looking for things. So for her, it's just a practical way "
               'to make life easier. She says it saves her a lot of trouble. I think so because '
               'this is how he/she usually is, not just once. You can see it in the way he/she does '
-              "things, and it doesn't feel like a show for other people. Over time, that same "
-              "quality keeps showing up, so it isn't a lucky moment. I didn't come to this idea "
-              "after only one day. That's why I think being organized is important to him/her.",
+              "things, and it doesn't feel like a show for other people. It comes across as "
+              'something completely natural, even in small everyday situations. Over time, that '
+              "same quality keeps showing up, so it isn't a lucky moment. I didn't come to this "
+              'idea after only one day. Other people who know him/her would probably say the same. '
+              "That's why I think being organized is important to him/her.",
   'sampleZh': '奶奶：东西放固定位置；Who this person is（正面回答 → 来源或举例）；What this person usually does to stay '
               'organized（正面回答 → 时间线+行为描述）；In what situations you have noticed this quality（正面回答 → '
               '来源或举例）；And explain why you think being organized is important to him/her（正面回答 → '
-              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得条理对她很重要',
-  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得条理对她很重要',
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得条理对她很重要',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得条理对她很重要',
   'materialHint': '',
   'directionId': 'group-B',
   'directionName': '奶奶：东西放固定位置',
@@ -4991,25 +5368,28 @@ QUESTIONS = [{'id': 1,
   'spiritName': '为什么觉得是这样（判断，不是心情）',
   'spiritNote': '第7类',
   'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                    '从他做事的方式能看出来，不像做给别人看',
-                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                     '所以我才觉得条理对她很重要'],
   'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
-              "the way he/she does things, and it doesn't feel like a show for other people. Over "
-              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
-              "to this idea after only one day. That's why I think being organized is important to "
-              'him/her.',
-  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得条理对她很重要',
+              "the way he/she does things, and it doesn't feel like a show for other people. It "
+              'comes across as something completely natural, even in small everyday situations. '
+              "Over time, that same quality keeps showing up, so it isn't a lucky moment. I didn't "
+              'come to this idea after only one day. Other people who know him/her would probably '
+              "say the same. That's why I think being organized is important to him/her.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得条理对她很重要',
   'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说', 'en': ''},
                   {'id': 'spirit-7', 'zh': '所以我才觉得条理对她很重要', 'en': ''},
                   {'id': 'spirit-7-en',
                    'zh': '口说英文',
                    'en': 'I think so because this is how he/she usually is, not just once. You can '
                          "see it in the way he/she does things, and it doesn't feel like a show "
-                         'for other people. Over time, that same quality keeps showing up, so it '
-                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         'for other people. It comes across as something completely natural, even '
+                         'in small everyday situations. Over time, that same quality keeps showing '
+                         "up, so it isn't a lucky moment. I didn't come to this idea after only "
+                         'one day. Other people who know him/her would probably say the same. '
                          "That's why I think being organized is important to him/her."}],
   'gainEn': '',
   'feelIds': ['spirit-7'],
@@ -5147,7 +5527,16 @@ QUESTIONS = [{'id': 1,
                             "her routine and look after her plants, and she doesn't like wasting "
                             "time looking for things → 原因：So for her, it's just a practical way to "
                             'make life easier. She says it saves her a lot of trouble',
-                    'cue': 'And explain why you think being organized is important to him/her'}]},
+                    'cue': 'And explain why you think being organized is important to him/her'}],
+  'spiritEnSteps': ['I think so because this is how he/she usually is, not just once.',
+                    "You can see it in the way he/she does things, and it doesn't feel like a show "
+                    'for other people. It comes across as something completely natural, even in '
+                    'small everyday situations.',
+                    "Over time, that same quality keeps showing up, so it isn't a lucky moment. I "
+                    "didn't come to this idea after only one day. Other people who know him/her "
+                    'would probably say the same.',
+                    "That's why I think being organized is important to him/her."],
+  'spiritVariant': ''},
  {'id': 28,
   'title': '攒钱买特别东西',
   'q': 'Describe a time when you saved money to buy something special',
@@ -5170,16 +5559,19 @@ QUESTIONS = [{'id': 1,
               'snacks for a period, and I put that money aside until I had enough. I kept skipping '
               'small drinks and setting the money aside. I felt it was worth it, because I use it '
               "almost every day. It still looks good and holds everything I need. I'm happy with "
-              "the result. It felt worth it, because I used to worry about it a lot, and I wasn't "
-              "sure it would work out. Now I feel more settled, and I don't regret the time I "
-              "spent on it. When I look back, I can see it was the right thing to do. That's how I "
-              'feel about it. After that, I felt I could handle this kind of thing a bit better. I '
-              'became more careful, and I also learned to deal with it instead of just getting '
-              "stuck. That's what I got from this experience.",
+              "the result. It felt worth it. I used to worry about it a lot, and I wasn't sure it "
+              'would work out. There were times when I wondered if I should just give up. Now I '
+              "feel more settled, and I don't regret the time I spent on it. Looking at where "
+              'things are today, I can finally relax and enjoy the outcome. When I look back, I '
+              "can see it was the right thing to do. That's how I feel about it. After that, I "
+              'felt I could handle this kind of thing a bit better. I became more careful, and I '
+              "also learned to deal with it instead of just getting stuck. That's what I got from "
+              'this experience.',
   'sampleZh': '攒钱买结实的书包；What the special thing was（正面回答 → 来源或举例）；Why you wanted to buy it（正面回答 → '
               '原因）；How you saved money for it（正面回答 → 时间线+行为描述）；And explain how you felt after '
-              'buying it（正面回答 → 原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
-  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+              'buying it（正面回答 → '
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'materialHint': '',
   'directionId': 'group-H',
   'directionName': '攒钱买结实的书包',
@@ -5190,22 +5582,28 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 3,
   'spiritName': '满意、放心、觉得值得',
   'spiritNote': '第3类',
-  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
-              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
-              'regret the time I spent on it. When I look back, I can see it was the right thing '
-              "to do. That's how I feel about it.",
-  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritZhSteps': ['对结果满意，觉得值得',
+                    '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                    '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                    '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a lot, and I "
+              "wasn't sure it would work out. There were times when I wondered if I should just "
+              "give up. Now I feel more settled, and I don't regret the time I spent on it. "
+              'Looking at where things are today, I can finally relax and enjoy the outcome. When '
+              "I look back, I can see it was the right thing to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成；有时甚至想过要不要放弃', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果', 'en': ''},
                   {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
                   {'id': 'spirit-3-en',
                    'zh': '口说英文',
-                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
-                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                         "settled, and I don't regret the time I spent on it. When I look back, I "
-                         "can see it was the right thing to do. That's how I feel about it."}],
+                   'en': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                         "lot, and I wasn't sure it would work out. There were times when I "
+                         "wondered if I should just give up. Now I feel more settled, and I don't "
+                         'regret the time I spent on it. Looking at where things are today, I can '
+                         'finally relax and enjoy the outcome. When I look back, I can see it was '
+                         "the right thing to do. That's how I feel about it."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -5316,7 +5714,15 @@ QUESTIONS = [{'id': 1,
                    {'label': '喜好',
                     'line': '正面回答：I felt it was worth it, because I use it almost every day → '
                             '原因：It still looks good and holds everything I need',
-                    'cue': 'And explain how you felt after buying it'}]},
+                    'cue': 'And explain how you felt after buying it'}],
+  'spiritEnSteps': ["I'm happy with the result. It felt worth it.",
+                    "I used to worry about it a lot, and I wasn't sure it would work out. There "
+                    'were times when I wondered if I should just give up.',
+                    "Now I feel more settled, and I don't regret the time I spent on it. Looking "
+                    'at where things are today, I can finally relax and enjoy the outcome.',
+                    "When I look back, I can see it was the right thing to do. That's how I feel "
+                    'about it.'],
+  'spiritVariant': ''},
  {'id': 29,
   'title': '小时候学习的技能',
   'q': 'Describe a skill you learned as a child',
@@ -5339,16 +5745,19 @@ QUESTIONS = [{'id': 1,
               'it. Then I tried pedalling while my dad held on, and after a few weeks I could go a '
               'short way alone. At first I was nervous, but later I felt pleased I could do it. I '
               'was scared of falling, so I went slowly. Once I could ride on my own, I felt really '
-              "happy. I'm happy with the result. It felt worth it, because I used to worry about "
-              "it a lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
-              'regret the time I spent on it. When I look back, I can see it was the right thing '
-              "to do. That's how I feel about it. After that, I felt I could handle this kind of "
-              'thing a bit better. I became more careful, and I also learned to deal with it '
-              "instead of just getting stuck. That's what I got from this experience.",
+              "happy. I'm happy with the result. It felt worth it. I used to worry about it a lot, "
+              "and I wasn't sure it would work out. There were times when I wondered if I should "
+              "just give up. Now I feel more settled, and I don't regret the time I spent on it. "
+              'Looking at where things are today, I can finally relax and enjoy the outcome. When '
+              "I look back, I can see it was the right thing to do. That's how I feel about it. "
+              'After that, I felt I could handle this kind of thing a bit better. I became more '
+              "careful, and I also learned to deal with it instead of just getting stuck. That's "
+              'what I got from this experience.',
   'sampleZh': '小时候学会骑自行车；What the skill was（正面回答 → 来源或举例）；Who taught you this skill（正面回答 → '
               '来源或举例）；How you learned it（正面回答 → 时间线+行为描述）；And explain how you felt about learning '
-              'the skill（正面回答 → 原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
-  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+              'the skill（正面回答 → '
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'materialHint': '',
   'directionId': 'group-F',
   'directionName': '小时候学会骑自行车',
@@ -5359,22 +5768,28 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 3,
   'spiritName': '满意、放心、觉得值得',
   'spiritNote': '第3类',
-  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
-              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
-              'regret the time I spent on it. When I look back, I can see it was the right thing '
-              "to do. That's how I feel about it.",
-  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritZhSteps': ['对结果满意，觉得值得',
+                    '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                    '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                    '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a lot, and I "
+              "wasn't sure it would work out. There were times when I wondered if I should just "
+              "give up. Now I feel more settled, and I don't regret the time I spent on it. "
+              'Looking at where things are today, I can finally relax and enjoy the outcome. When '
+              "I look back, I can see it was the right thing to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成；有时甚至想过要不要放弃', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果', 'en': ''},
                   {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
                   {'id': 'spirit-3-en',
                    'zh': '口说英文',
-                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
-                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                         "settled, and I don't regret the time I spent on it. When I look back, I "
-                         "can see it was the right thing to do. That's how I feel about it."}],
+                   'en': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                         "lot, and I wasn't sure it would work out. There were times when I "
+                         "wondered if I should just give up. Now I feel more settled, and I don't "
+                         'regret the time I spent on it. Looking at where things are today, I can '
+                         'finally relax and enjoy the outcome. When I look back, I can see it was '
+                         "the right thing to do. That's how I feel about it."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -5485,7 +5900,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：At first I was nervous, but later I felt pleased I could do it → '
                             '原因：I was scared of falling, so I went slowly. Once I could ride on my '
                             'own, I felt really happy',
-                    'cue': 'And explain how you felt about learning the skill'}]},
+                    'cue': 'And explain how you felt about learning the skill'}],
+  'spiritEnSteps': ["I'm happy with the result. It felt worth it.",
+                    "I used to worry about it a lot, and I wasn't sure it would work out. There "
+                    'were times when I wondered if I should just give up.',
+                    "Now I feel more settled, and I don't regret the time I spent on it. Looking "
+                    'at where things are today, I can finally relax and enjoy the outcome.',
+                    "When I look back, I can see it was the right thing to do. That's how I feel "
+                    'about it.'],
+  'spiritVariant': ''},
  {'id': 30,
   'title': '看过的名人采访',
   'q': 'Describe a time when you watched an interview with a famous person',
@@ -5514,13 +5937,14 @@ QUESTIONS = [{'id': 1,
               "happily watch another one like that. I really like it. Whenever I'm there, I feel "
               "relaxed, and I can forget about my usual stress for a while. I don't have to rush, "
               'and my mind feels clearer than it does on a normal day. When I leave, I already '
-              "want to go again, because that easy feeling stays with me for a bit. That's why I "
-              "enjoy it, and that's why I'd like to go back.",
+              'want to go again, because that easy feeling stays with me for a bit. Even on a busy '
+              "day, just thinking about it can put me in a better mood and make me smile. That's "
+              "why I enjoy it, and that's why I'd like to go back.",
   'sampleZh': '运动员谈训练或日常的采访；Who the famous person was（正面回答 → 来源或举例）；What the interview was '
               'about（正面回答 → 来源或举例）；When and where you watched the interview（正面回答 → 来源或举例）；And '
               'explain how you felt about the interview（正面回答 → '
-              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'materialHint': '',
   'directionId': 'group-I',
   'directionName': '运动员谈训练或日常的采访',
@@ -5531,24 +5955,26 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', '所以我喜欢，还想再去'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
-              'go back.',
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why I enjoy it, and that's why I'd "
+              'like to go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         "why I enjoy it, and that's why I'd like to go back."}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why I enjoy it, and that's why I'd like to go back."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'Who the famous person was',
@@ -5679,7 +6105,16 @@ QUESTIONS = [{'id': 1,
                             "the person talk in a more ordinary way → 原因：It didn't feel like a big "
                             'performance, just someone explaining their day, so I stayed until the '
                             "end. I'd happily watch another one like that",
-                    'cue': 'And explain how you felt about the interview'}]},
+                    'cue': 'And explain how you felt about the interview'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why I enjoy it, and that's why I'd like to go back."],
+  'spiritVariant': ''},
  {'id': 31,
   'title': '嘈杂地',
   'q': 'Describe a noisy place you have been to',
@@ -5706,13 +6141,14 @@ QUESTIONS = [{'id': 1,
               "burst of sound; it goes on and on. So it's really hard to ignore, even if you're "
               "just passing through. I think it's noisy because the sound is almost always there, "
               "not just for a moment. You can hear people and traffic, and it's hard to ignore, "
-              "even if you try to focus on something else. The noise doesn't really stop, so the "
-              "place never feels quiet. After a while, that is the first thing you notice. That's "
-              "why I feel it's a noisy place.",
+              'even if you try to focus on something else. Sometimes I have to raise my voice to '
+              "talk to someone. The noise doesn't really stop, so the place never feels quiet. "
+              'After a while, that is the first thing you notice. Staying too long can make me '
+              "feel tired. That's why I feel it's a noisy place.",
   'sampleZh': '热闹商圈或地铁站附近（觉得吵）；Where it is（正面回答 → 来源或举例）；When you went there（正面回答 → 来源或举例）；What '
               'you did there（正面回答 → 时间线+行为描述）；And explain why you feel it’s a noisy place（正面回答 → '
-              '原因）；精神：我觉得吵，是因为声音几乎一直有，不是一下子；人声车声都在，想专心做别的也难忽略；声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；所以我觉得这里吵',
-  'endingTip': '我觉得吵，是因为声音几乎一直有，不是一下子；人声车声都在，想专心做别的也难忽略；声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；所以我觉得这里吵',
+              '原因）；精神：我觉得吵，是因为声音几乎一直有，不是一下子；人声车声都在，想专心做别的也难忽略；有时得提高嗓门才能和人说话；声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；待久了会有点累；所以我觉得这里吵',
+  'endingTip': '我觉得吵，是因为声音几乎一直有，不是一下子；人声车声都在，想专心做别的也难忽略；有时得提高嗓门才能和人说话；声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；待久了会有点累；所以我觉得这里吵',
   'materialHint': '',
   'directionId': 'group-D',
   'directionName': '热闹商圈或地铁站附近（觉得吵）',
@@ -5724,26 +6160,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '为什么觉得是这样（判断，不是心情）',
   'spiritNote': '第7类',
   'spiritZhSteps': ['我觉得吵，是因为声音几乎一直有，不是一下子',
-                    '人声车声都在，想专心做别的也难忽略',
-                    '声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵',
+                    '人声车声都在，想专心做别的也难忽略；有时得提高嗓门才能和人说话',
+                    '声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；待久了会有点累',
                     '所以我觉得这里吵'],
   'spiritEn': "I think it's noisy because the sound is almost always there, not just for a moment. "
               "You can hear people and traffic, and it's hard to ignore, even if you try to focus "
-              "on something else. The noise doesn't really stop, so the place never feels quiet. "
-              "After a while, that is the first thing you notice. That's why I feel it's a noisy "
-              'place.',
-  'spiritZh': '我觉得吵，是因为声音几乎一直有，不是一下子；人声车声都在，想专心做别的也难忽略；声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；所以我觉得这里吵',
+              'on something else. Sometimes I have to raise my voice to talk to someone. The noise '
+              "doesn't really stop, so the place never feels quiet. After a while, that is the "
+              "first thing you notice. Staying too long can make me feel tired. That's why I feel "
+              "it's a noisy place.",
+  'spiritZh': '我觉得吵，是因为声音几乎一直有，不是一下子；人声车声都在，想专心做别的也难忽略；有时得提高嗓门才能和人说话；声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；待久了会有点累；所以我觉得这里吵',
   'spiritItems': [{'id': 'spirit-7', 'zh': '我觉得吵，是因为声音几乎一直有，不是一下子', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '人声车声都在，想专心做别的也难忽略', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '人声车声都在，想专心做别的也难忽略；有时得提高嗓门才能和人说话', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '声音停不下来，这个地方静不下来，过一会儿最先注意到的就是吵；待久了会有点累', 'en': ''},
                   {'id': 'spirit-7', 'zh': '所以我觉得这里吵', 'en': ''},
                   {'id': 'spirit-7-en',
                    'zh': '口说英文',
                    'en': "I think it's noisy because the sound is almost always there, not just "
                          "for a moment. You can hear people and traffic, and it's hard to ignore, "
-                         "even if you try to focus on something else. The noise doesn't really "
-                         'stop, so the place never feels quiet. After a while, that is the first '
-                         "thing you notice. That's why I feel it's a noisy place."}],
+                         'even if you try to focus on something else. Sometimes I have to raise my '
+                         "voice to talk to someone. The noise doesn't really stop, so the place "
+                         'never feels quiet. After a while, that is the first thing you notice. '
+                         "Staying too long can make me feel tired. That's why I feel it's a noisy "
+                         'place.'}],
   'gainEn': '',
   'feelIds': ['spirit-7'],
   'cueSteps': [{'cue': 'Where it is',
@@ -5874,7 +6313,16 @@ QUESTIONS = [{'id': 1,
                             "traffic and station broadcasts almost all the time → 原因：It's not just "
                             "a short burst of sound; it goes on and on. So it's really hard to "
                             "ignore, even if you're just passing through",
-                    'cue': 'And explain why you feel it’s a noisy place'}]},
+                    'cue': 'And explain why you feel it’s a noisy place'}],
+  'spiritEnSteps': ["I think it's noisy because the sound is almost always there, not just for a "
+                    'moment.',
+                    "You can hear people and traffic, and it's hard to ignore, even if you try to "
+                    'focus on something else. Sometimes I have to raise my voice to talk to '
+                    'someone.',
+                    "The noise doesn't really stop, so the place never feels quiet. After a while, "
+                    'that is the first thing you notice. Staying too long can make me feel tired.',
+                    "That's why I feel it's a noisy place."],
+  'spiritVariant': 'v1'},
  {'id': 32,
   'title': '擅长做手工的人',
   'q': 'Describe a person who is good at making things by hand',
@@ -5901,15 +6349,16 @@ QUESTIONS = [{'id': 1,
               'practises often and can finish a small piece neatly. She also knows how to use '
               'simple materials well, and this is usual for her, not just a one-time thing. I '
               'think so because this is how he/she usually is, not just once. You can see it in '
-              "the way he/she does things, and it doesn't feel like a show for other people. Over "
-              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
-              "to this idea after only one day. That's why I think he/she is good at making things "
-              'by hand.',
+              "the way he/she does things, and it doesn't feel like a show for other people. It "
+              'comes across as something completely natural, even in small everyday situations. '
+              "Over time, that same quality keeps showing up, so it isn't a lucky moment. I didn't "
+              'come to this idea after only one day. Other people who know him/her would probably '
+              "say the same. That's why I think he/she is good at making things by hand.",
   'sampleZh': '会做手工的朋友：卡片、纸花、简单布袋；Who this person is（正面回答 → 来源或举例）；What he/she makes（正面回答 → '
               '来源或举例）；What materials or technologies he/she uses（正面回答 → 来源或举例）；And why you think '
               'this person is good at making things by hand（正面回答 → '
-              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她擅长做手工',
-  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她擅长做手工',
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得她擅长做手工',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得她擅长做手工',
   'materialHint': '',
   'directionId': 'group-A',
   'directionName': '会做手工的朋友：卡片、纸花、简单布袋',
@@ -5921,25 +6370,28 @@ QUESTIONS = [{'id': 1,
   'spiritName': '为什么觉得是这样（判断，不是心情）',
   'spiritNote': '第7类',
   'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                    '从他做事的方式能看出来，不像做给别人看',
-                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                     '所以我才觉得她擅长做手工'],
   'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
-              "the way he/she does things, and it doesn't feel like a show for other people. Over "
-              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
-              "to this idea after only one day. That's why I think he/she is good at making things "
-              'by hand.',
-  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她擅长做手工',
+              "the way he/she does things, and it doesn't feel like a show for other people. It "
+              'comes across as something completely natural, even in small everyday situations. '
+              "Over time, that same quality keeps showing up, so it isn't a lucky moment. I didn't "
+              'come to this idea after only one day. Other people who know him/her would probably '
+              "say the same. That's why I think he/she is good at making things by hand.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得她擅长做手工',
   'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说', 'en': ''},
                   {'id': 'spirit-7', 'zh': '所以我才觉得她擅长做手工', 'en': ''},
                   {'id': 'spirit-7-en',
                    'zh': '口说英文',
                    'en': 'I think so because this is how he/she usually is, not just once. You can '
                          "see it in the way he/she does things, and it doesn't feel like a show "
-                         'for other people. Over time, that same quality keeps showing up, so it '
-                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         'for other people. It comes across as something completely natural, even '
+                         'in small everyday situations. Over time, that same quality keeps showing '
+                         "up, so it isn't a lucky moment. I didn't come to this idea after only "
+                         'one day. Other people who know him/her would probably say the same. '
                          "That's why I think he/she is good at making things by hand."}],
   'gainEn': '',
   'feelIds': ['spirit-7'],
@@ -6070,7 +6522,16 @@ QUESTIONS = [{'id': 1,
                             'practises often and can finish a small piece neatly → 原因：She also '
                             'knows how to use simple materials well, and this is usual for her, '
                             'not just a one-time thing',
-                    'cue': 'And why you think this person is good at making things by hand'}]},
+                    'cue': 'And why you think this person is good at making things by hand'}],
+  'spiritEnSteps': ['I think so because this is how he/she usually is, not just once.',
+                    "You can see it in the way he/she does things, and it doesn't feel like a show "
+                    'for other people. It comes across as something completely natural, even in '
+                    'small everyday situations.',
+                    "Over time, that same quality keeps showing up, so it isn't a lucky moment. I "
+                    "didn't come to this idea after only one day. Other people who know him/her "
+                    'would probably say the same.',
+                    "That's why I think he/she is good at making things by hand."],
+  'spiritVariant': ''},
  {'id': 33,
   'title': '想再去一次的城市',
   'q': 'Describe a city you would like to visit again',
@@ -6098,11 +6559,14 @@ QUESTIONS = [{'id': 1,
               "really like it. Whenever I'm there, I feel relaxed, and I can forget about my usual "
               "stress for a while. I don't have to rush, and my mind feels clearer than it does on "
               'a normal day. When I leave, I already want to go again, because that easy feeling '
-              "stays with me for a bit. That's why I enjoy it, and that's why I'd like to go back.",
+              'stays with me for a bit. Even on a busy day, just thinking about it can put me in a '
+              "better mood and make me smile. That's why I enjoy it, and that's why I'd like to go "
+              'back.',
   'sampleZh': '去过一次、还想再去的城市；When you visited it（正面回答 → 来源或举例）；What you did there（正面回答 → '
               '时间线+行为描述）；What it was like（正面回答 → 来源或举例）；And explain why you would like to visit it '
-              'again（正面回答 → 原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'again（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'materialHint': '',
   'directionId': 'group-E',
   'directionName': '去过一次、还想再去的城市',
@@ -6113,24 +6577,26 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', '所以我喜欢，还想再去'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
-              'go back.',
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why I enjoy it, and that's why I'd "
+              'like to go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         "why I enjoy it, and that's why I'd like to go back."}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why I enjoy it, and that's why I'd like to go back."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'When you visited it',
@@ -6257,7 +6723,16 @@ QUESTIONS = [{'id': 1,
                     'line': "正面回答：I'd like to visit it again because I didn't see everything → "
                             "原因：And I liked the easy feeling of being there, so I'd love to go "
                             "back and explore more. It's a place I'd happily return to",
-                    'cue': 'And explain why you would like to visit it again'}]},
+                    'cue': 'And explain why you would like to visit it again'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why I enjoy it, and that's why I'd like to go back."],
+  'spiritVariant': ''},
  {'id': 34,
   'title': '快乐人士',
   'q': 'Describe a happy person you know',
@@ -6284,14 +6759,16 @@ QUESTIONS = [{'id': 1,
               "is, not only at a party or a special event. He's like that on normal days too, even "
               'when he has a lot of work. So it feels like his natural way of being. I think so '
               'because this is how he/she usually is, not just once. You can see it in the way '
-              "he/she does things, and it doesn't feel like a show for other people. Over time, "
-              "that same quality keeps showing up, so it isn't a lucky moment. I didn't come to "
-              "this idea after only one day. That's why I think he/she is a happy person.",
+              "he/she does things, and it doesn't feel like a show for other people. It comes "
+              'across as something completely natural, even in small everyday situations. Over '
+              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
+              'to this idea after only one day. Other people who know him/her would probably say '
+              "the same. That's why I think he/she is a happy person.",
   'sampleZh': '平时比较开朗的同学或室友；Who this person is（正面回答 → 来源或举例）；What he/she is like（正面回答 → 来源或举例）；How '
               'he/she shows happiness（正面回答 → 时间线+行为描述）；And explain why you think he/she is a happy '
               'person（正面回答 → '
-              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得他是个快乐的人',
-  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得他是个快乐的人',
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得他是个快乐的人',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得他是个快乐的人',
   'materialHint': '',
   'directionId': 'group-G',
   'directionName': '平时比较开朗的同学或室友',
@@ -6303,24 +6780,28 @@ QUESTIONS = [{'id': 1,
   'spiritName': '为什么觉得是这样（判断，不是心情）',
   'spiritNote': '第7类',
   'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                    '从他做事的方式能看出来，不像做给别人看',
-                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                     '所以我才觉得他是个快乐的人'],
   'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
-              "the way he/she does things, and it doesn't feel like a show for other people. Over "
-              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
-              "to this idea after only one day. That's why I think he/she is a happy person.",
-  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得他是个快乐的人',
+              "the way he/she does things, and it doesn't feel like a show for other people. It "
+              'comes across as something completely natural, even in small everyday situations. '
+              "Over time, that same quality keeps showing up, so it isn't a lucky moment. I didn't "
+              'come to this idea after only one day. Other people who know him/her would probably '
+              "say the same. That's why I think he/she is a happy person.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得他是个快乐的人',
   'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说', 'en': ''},
                   {'id': 'spirit-7', 'zh': '所以我才觉得他是个快乐的人', 'en': ''},
                   {'id': 'spirit-7-en',
                    'zh': '口说英文',
                    'en': 'I think so because this is how he/she usually is, not just once. You can '
                          "see it in the way he/she does things, and it doesn't feel like a show "
-                         'for other people. Over time, that same quality keeps showing up, so it '
-                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         'for other people. It comes across as something completely natural, even '
+                         'in small everyday situations. Over time, that same quality keeps showing '
+                         "up, so it isn't a lucky moment. I didn't come to this idea after only "
+                         'one day. Other people who know him/her would probably say the same. '
                          "That's why I think he/she is a happy person."}],
   'gainEn': '',
   'feelIds': ['spirit-7'],
@@ -6455,7 +6936,16 @@ QUESTIONS = [{'id': 1,
                             "is, not only at a party or a special event → 原因：He's like that on "
                             'normal days too, even when he has a lot of work. So it feels like his '
                             'natural way of being',
-                    'cue': 'And explain why you think he/she is a happy person'}]},
+                    'cue': 'And explain why you think he/she is a happy person'}],
+  'spiritEnSteps': ['I think so because this is how he/she usually is, not just once.',
+                    "You can see it in the way he/she does things, and it doesn't feel like a show "
+                    'for other people. It comes across as something completely natural, even in '
+                    'small everyday situations.',
+                    "Over time, that same quality keeps showing up, so it isn't a lucky moment. I "
+                    "didn't come to this idea after only one day. Other people who know him/her "
+                    'would probably say the same.',
+                    "That's why I think he/she is a happy person."],
+  'spiritVariant': ''},
  {'id': 35,
   'title': '对结果开心的重要决定',
   'q': 'Describe an important decision you made and were happy with the result',
@@ -6479,17 +6969,19 @@ QUESTIONS = [{'id': 1,
               'and talked with my parents and a teacher. They helped me see it was worth it. I was '
               'happy with the result because I could see I was learning in a more useful way, and '
               "I didn't regret the time. I felt proud that I kept going even when it was hard. I'm "
-              'happy with the result. It felt worth it, because I used to worry about it a lot, '
-              "and I wasn't sure it would work out. Now I feel more settled, and I don't regret "
-              'the time I spent on it. When I look back, I can see it was the right thing to do. '
-              "That's how I feel about it. After that, I felt I could handle this kind of thing a "
-              'bit better. I became more careful, and I also learned to deal with it instead of '
-              "just getting stuck. That's what I got from this experience.",
+              'happy with the result. It felt worth it. I used to worry about it a lot, and I '
+              "wasn't sure it would work out. There were times when I wondered if I should just "
+              "give up. Now I feel more settled, and I don't regret the time I spent on it. "
+              'Looking at where things are today, I can finally relax and enjoy the outcome. When '
+              "I look back, I can see it was the right thing to do. That's how I feel about it. "
+              'After that, I felt I could handle this kind of thing a bit better. I became more '
+              "careful, and I also learned to deal with it instead of just getting stuck. That's "
+              'what I got from this experience.',
   'sampleZh': '认真学课、不只为考试，结果满意；What the decision was（正面回答 → 来源或举例）；Why you made the decision（正面回答 '
               '→ 原因）；How easy it was for you to make the decision（正面回答 → 原因或特点）；And explain why '
               'you were happy with the result（正面回答 → '
-              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
-  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'materialHint': '',
   'directionId': 'group-C',
   'directionName': '认真学课、不只为考试，结果满意',
@@ -6500,22 +6992,28 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 3,
   'spiritName': '满意、放心、觉得值得',
   'spiritNote': '第3类',
-  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
-              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
-              'regret the time I spent on it. When I look back, I can see it was the right thing '
-              "to do. That's how I feel about it.",
-  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritZhSteps': ['对结果满意，觉得值得',
+                    '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                    '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                    '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a lot, and I "
+              "wasn't sure it would work out. There were times when I wondered if I should just "
+              "give up. Now I feel more settled, and I don't regret the time I spent on it. "
+              'Looking at where things are today, I can finally relax and enjoy the outcome. When '
+              "I look back, I can see it was the right thing to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成；有时甚至想过要不要放弃', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果', 'en': ''},
                   {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
                   {'id': 'spirit-3-en',
                    'zh': '口说英文',
-                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
-                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                         "settled, and I don't regret the time I spent on it. When I look back, I "
-                         "can see it was the right thing to do. That's how I feel about it."}],
+                   'en': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                         "lot, and I wasn't sure it would work out. There were times when I "
+                         "wondered if I should just give up. Now I feel more settled, and I don't "
+                         'regret the time I spent on it. Looking at where things are today, I can '
+                         'finally relax and enjoy the outcome. When I look back, I can see it was '
+                         "the right thing to do. That's how I feel about it."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -6636,7 +7134,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I was happy with the result because I could see I was learning '
                             "in a more useful way, and I didn't regret the time → 原因：I felt proud "
                             'that I kept going even when it was hard',
-                    'cue': 'And explain why you were happy with the result'}]},
+                    'cue': 'And explain why you were happy with the result'}],
+  'spiritEnSteps': ["I'm happy with the result. It felt worth it.",
+                    "I used to worry about it a lot, and I wasn't sure it would work out. There "
+                    'were times when I wondered if I should just give up.',
+                    "Now I feel more settled, and I don't regret the time I spent on it. Looking "
+                    'at where things are today, I can finally relax and enjoy the outcome.',
+                    "When I look back, I can see it was the right thing to do. That's how I feel "
+                    'about it.'],
+  'spiritVariant': ''},
  {'id': 36,
   'title': '做困难事情并成功的人',
   'q': 'Describe a person you know who did something difficult and was successful',
@@ -6664,14 +7170,15 @@ QUESTIONS = [{'id': 1,
               "something difficult is worth it. It's inspiring to see someone turn a failure into "
               "a success like that. I really admire him/her, and I'm grateful for what he/she did "
               'for me. When I think about this person, I feel I was lucky to meet him/her, not '
-              'just because of one moment, but because of the way he/she treats people. I still '
-              'look up to him/her, and I often remember the things I learned from this person. '
-              "That's how I feel about him/her.",
+              'just because of one moment, but because of the way he/she treats people. He/she is '
+              'always patient and kind, even when things get difficult. I still look up to '
+              'him/her, and I often remember the things I learned from this person. Sometimes I '
+              "try to follow that example in my own life. That's how I feel about him/her.",
   'sampleZh': '做成一件难事的人（如补考过关、跑完校园跑）；Who this person is（正面回答 → 来源或举例）；What difficult thing this '
               'person did（正面回答 → 来源或举例）；Why this person was successful（正面回答 → 原因）；And explain how '
               'you feel about this person（正面回答 → '
-              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
-  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'materialHint': '',
   'directionId': 'group-G',
   'directionName': '做成一件难事的人（如补考过关、跑完校园跑）',
@@ -6683,26 +7190,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '佩服、感激、有好感',
   'spiritNote': '第2类',
   'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                    '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                     '这就是我对他的感觉'],
   'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
               'about this person, I feel I was lucky to meet him/her, not just because of one '
-              'moment, but because of the way he/she treats people. I still look up to him/her, '
-              "and I often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
-  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              'moment, but because of the way he/she treats people. He/she is always patient and '
+              'kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her.",
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做', 'en': ''},
                   {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
                   {'id': 'spirit-2-en',
                    'zh': '口说英文',
                    'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
                          'When I think about this person, I feel I was lucky to meet him/her, not '
                          'just because of one moment, but because of the way he/she treats people. '
-                         'I still look up to him/her, and I often remember the things I learned '
-                         "from this person. That's how I feel about him/her."}],
+                         'He/she is always patient and kind, even when things get difficult. I '
+                         'still look up to him/her, and I often remember the things I learned from '
+                         'this person. Sometimes I try to follow that example in my own life. '
+                         "That's how I feel about him/her."}],
   'gainEn': '',
   'feelIds': ['spirit-2'],
   'cueSteps': [{'cue': 'Who this person is',
@@ -6835,7 +7345,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I really respect him for not giving up, and it makes me feel '
                             "that sticking with something difficult is worth it → 原因：It's "
                             'inspiring to see someone turn a failure into a success like that',
-                    'cue': 'And explain how you feel about this person'}]},
+                    'cue': 'And explain how you feel about this person'}],
+  'spiritEnSteps': ["I really admire him/her, and I'm grateful for what he/she did for me.",
+                    'When I think about this person, I feel I was lucky to meet him/her, not just '
+                    'because of one moment, but because of the way he/she treats people. He/she is '
+                    'always patient and kind, even when things get difficult.',
+                    'I still look up to him/her, and I often remember the things I learned from '
+                    'this person. Sometimes I try to follow that example in my own life.',
+                    "That's how I feel about him/her."],
+  'spiritVariant': ''},
  {'id': 37,
   'title': '近期改变',
   'q': 'Describe a change that you made recently',
@@ -6858,17 +7376,19 @@ QUESTIONS = [{'id': 1,
               'dinner, on a path near where I live, a few times a week. At first I only went twice '
               'a week, then after a couple of weeks I started going more often. It is a small '
               'change, but I feel better and I want to keep it. I sleep a bit better, and I like '
-              "that it doesn't take much time. I'm happy with the result. It felt worth it, "
-              "because I used to worry about it a lot, and I wasn't sure it would work out. Now I "
-              "feel more settled, and I don't regret the time I spent on it. When I look back, I "
-              "can see it was the right thing to do. That's how I feel about it. After that, I "
-              'felt I could handle this kind of thing a bit better. I became more careful, and I '
-              "also learned to deal with it instead of just getting stuck. That's what I got from "
-              'this experience.',
+              "that it doesn't take much time. I'm happy with the result. It felt worth it. I used "
+              "to worry about it a lot, and I wasn't sure it would work out. There were times when "
+              "I wondered if I should just give up. Now I feel more settled, and I don't regret "
+              'the time I spent on it. Looking at where things are today, I can finally relax and '
+              "enjoy the outcome. When I look back, I can see it was the right thing to do. That's "
+              'how I feel about it. After that, I felt I could handle this kind of thing a bit '
+              'better. I became more careful, and I also learned to deal with it instead of just '
+              "getting stuck. That's what I got from this experience.",
   'sampleZh': '晚饭后开始走一小段路；What the change was（正面回答 → 来源或举例）；What caused the change（正面回答 → 原因）；What '
               'you did for the change（正面回答 → 时间线+行为描述）；And explain how you feel about the '
-              'change（正面回答 → 原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
-  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+              'change（正面回答 → '
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'materialHint': '',
   'directionId': 'group-H',
   'directionName': '晚饭后开始走一小段路',
@@ -6879,22 +7399,28 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 3,
   'spiritName': '满意、放心、觉得值得',
   'spiritNote': '第3类',
-  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
-              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
-              'regret the time I spent on it. When I look back, I can see it was the right thing '
-              "to do. That's how I feel about it.",
-  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritZhSteps': ['对结果满意，觉得值得',
+                    '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                    '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                    '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a lot, and I "
+              "wasn't sure it would work out. There were times when I wondered if I should just "
+              "give up. Now I feel more settled, and I don't regret the time I spent on it. "
+              'Looking at where things are today, I can finally relax and enjoy the outcome. When '
+              "I look back, I can see it was the right thing to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成；有时甚至想过要不要放弃', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果', 'en': ''},
                   {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
                   {'id': 'spirit-3-en',
                    'zh': '口说英文',
-                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
-                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                         "settled, and I don't regret the time I spent on it. When I look back, I "
-                         "can see it was the right thing to do. That's how I feel about it."}],
+                   'en': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                         "lot, and I wasn't sure it would work out. There were times when I "
+                         "wondered if I should just give up. Now I feel more settled, and I don't "
+                         'regret the time I spent on it. Looking at where things are today, I can '
+                         'finally relax and enjoy the outcome. When I look back, I can see it was '
+                         "the right thing to do. That's how I feel about it."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -7010,7 +7536,15 @@ QUESTIONS = [{'id': 1,
                    {'label': '喜好',
                     'line': '正面回答：It is a small change, but I feel better and I want to keep it → '
                             "原因：I sleep a bit better, and I like that it doesn't take much time",
-                    'cue': 'And explain how you feel about the change'}]},
+                    'cue': 'And explain how you feel about the change'}],
+  'spiritEnSteps': ["I'm happy with the result. It felt worth it.",
+                    "I used to worry about it a lot, and I wasn't sure it would work out. There "
+                    'were times when I wondered if I should just give up.',
+                    "Now I feel more settled, and I don't regret the time I spent on it. Looking "
+                    'at where things are today, I can finally relax and enjoy the outcome.',
+                    "When I look back, I can see it was the right thing to do. That's how I feel "
+                    'about it.'],
+  'spiritVariant': ''},
  {'id': 38,
   'title': '改变重要想法',
   'q': 'Describe a time when you changed an important opinion of yours',
@@ -7033,17 +7567,19 @@ QUESTIONS = [{'id': 1,
               'less tired, so my old idea was too narrow. It fit into my day and I could stick '
               'with it. I was glad I changed my mind, and I did not feel I had wasted the time. It '
               "was a small change, but it made my evenings feel better. I'm happy with the result. "
-              "It felt worth it, because I used to worry about it a lot, and I wasn't sure it "
-              "would work out. Now I feel more settled, and I don't regret the time I spent on it. "
-              "When I look back, I can see it was the right thing to do. That's how I feel about "
-              'it. After that, I felt I could handle this kind of thing a bit better. I became '
-              'more careful, and I also learned to deal with it instead of just getting stuck. '
-              "That's what I got from this experience.",
+              "It felt worth it. I used to worry about it a lot, and I wasn't sure it would work "
+              'out. There were times when I wondered if I should just give up. Now I feel more '
+              "settled, and I don't regret the time I spent on it. Looking at where things are "
+              'today, I can finally relax and enjoy the outcome. When I look back, I can see it '
+              "was the right thing to do. That's how I feel about it. After that, I felt I could "
+              'handle this kind of thing a bit better. I became more careful, and I also learned '
+              "to deal with it instead of just getting stuck. That's what I got from this "
+              'experience.',
   'sampleZh': '以前觉得短走不算锻炼，后来改了看法；When you changed your opinion（正面回答 → 来源或举例）；What the original '
               'opinion was（正面回答 → 来源或举例）；Why you changed it（正面回答 → 原因）；And explain how you felt '
               'about the experience（正面回答 → '
-              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了；可选收获一句',
-  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+              '原因）；精神：对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了；可选收获一句',
+  'endingTip': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'materialHint': '',
   'directionId': 'group-H',
   'directionName': '以前觉得短走不算锻炼，后来改了看法',
@@ -7054,22 +7590,28 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 3,
   'spiritName': '满意、放心、觉得值得',
   'spiritNote': '第3类',
-  'spiritZhSteps': ['对结果满意，觉得值得', '以前挺担心，不确定能不能成', '现在踏实了，不后悔花的时间', '回看也觉得这件事做对了'],
-  'spiritEn': "I'm happy with the result. It felt worth it, because I used to worry about it a "
-              "lot, and I wasn't sure it would work out. Now I feel more settled, and I don't "
-              'regret the time I spent on it. When I look back, I can see it was the right thing '
-              "to do. That's how I feel about it.",
-  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；现在踏实了，不后悔花的时间；回看也觉得这件事做对了',
+  'spiritZhSteps': ['对结果满意，觉得值得',
+                    '以前挺担心，不确定能不能成；有时甚至想过要不要放弃',
+                    '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果',
+                    '回看也觉得这件事做对了'],
+  'spiritEn': "I'm happy with the result. It felt worth it. I used to worry about it a lot, and I "
+              "wasn't sure it would work out. There were times when I wondered if I should just "
+              "give up. Now I feel more settled, and I don't regret the time I spent on it. "
+              'Looking at where things are today, I can finally relax and enjoy the outcome. When '
+              "I look back, I can see it was the right thing to do. That's how I feel about it.",
+  'spiritZh': '对结果满意，觉得值得；以前挺担心，不确定能不能成；有时甚至想过要不要放弃；现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果；回看也觉得这件事做对了',
   'spiritItems': [{'id': 'spirit-3', 'zh': '对结果满意，觉得值得', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成', 'en': ''},
-                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '以前挺担心，不确定能不能成；有时甚至想过要不要放弃', 'en': ''},
+                  {'id': 'spirit-3', 'zh': '现在踏实了，不后悔花的时间；看到现在的样子，终于能放松下来享受结果', 'en': ''},
                   {'id': 'spirit-3', 'zh': '回看也觉得这件事做对了', 'en': ''},
                   {'id': 'spirit-3-en',
                    'zh': '口说英文',
-                   'en': "I'm happy with the result. It felt worth it, because I used to worry "
-                         "about it a lot, and I wasn't sure it would work out. Now I feel more "
-                         "settled, and I don't regret the time I spent on it. When I look back, I "
-                         "can see it was the right thing to do. That's how I feel about it."}],
+                   'en': "I'm happy with the result. It felt worth it. I used to worry about it a "
+                         "lot, and I wasn't sure it would work out. There were times when I "
+                         "wondered if I should just give up. Now I feel more settled, and I don't "
+                         'regret the time I spent on it. Looking at where things are today, I can '
+                         'finally relax and enjoy the outcome. When I look back, I can see it was '
+                         "the right thing to do. That's how I feel about it."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -7185,7 +7727,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I was glad I changed my mind, and I did not feel I had wasted '
                             'the time → 原因：It was a small change, but it made my evenings feel '
                             'better',
-                    'cue': 'And explain how you felt about the experience'}]},
+                    'cue': 'And explain how you felt about the experience'}],
+  'spiritEnSteps': ["I'm happy with the result. It felt worth it.",
+                    "I used to worry about it a lot, and I wasn't sure it would work out. There "
+                    'were times when I wondered if I should just give up.',
+                    "Now I feel more settled, and I don't regret the time I spent on it. Looking "
+                    'at where things are today, I can finally relax and enjoy the outcome.',
+                    "When I look back, I can see it was the right thing to do. That's how I feel "
+                    'about it.'],
+  'spiritVariant': ''},
  {'id': 39,
   'title': '保护环境的法律',
   'q': 'Describe a law on environmental protection',
@@ -7212,14 +7762,15 @@ QUESTIONS = [{'id': 1,
               "rule is useful and necessary, even if it's not always convenient. Sometimes I'm in "
               "a hurry and it takes a few extra seconds to sort things, but I still think it's "
               "worth it. I think this law is useful. It's not always convenient, and some people "
-              'may find it hard at first, but I still think it matters. If more people followed '
-              "it, things could be a bit better organised, though I don't think it would solve "
-              "everything overnight. Even so, I still think we need this kind of rule. That's how "
-              'I feel about this law.',
+              'may find it hard at first, but I still think it matters. Without a clear rule, many '
+              "people simply wouldn't change their habits. If more people followed it, things "
+              "could be a bit better organised, though I don't think it would solve everything "
+              'overnight. Over time, small changes could add up to something useful. Even so, I '
+              "still think we need this kind of rule. That's how I feel about this law.",
   'sampleZh': '已有的垃圾分类规定；What it is（正面回答 → 来源或举例）；How you first learned about it（正面回答 → 来源或举例）；Who '
               'benefits from it（正面回答 → 来源或举例）；And explain how you feel about this law（正面回答 → '
-              '原因）；精神：觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
-  'endingTip': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+              '原因）；精神：觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯；不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果；即便如此，还是需要这样的规定',
+  'endingTip': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯；不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果；即便如此，还是需要这样的规定',
   'materialHint': '',
   'directionId': 'group-J',
   'directionName': '已有的垃圾分类规定',
@@ -7231,26 +7782,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '支持、觉得有必要（只用于法律题）',
   'spiritNote': '第6类',
   'spiritZhSteps': ['觉得这条法有用，有必要',
-                    '不是处处方便，开始也可能不习惯，但我仍觉得重要',
-                    '不说能立刻解决所有问题，但会好一点',
+                    '不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯',
+                    '不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果',
                     '即便如此，还是需要这样的规定'],
   'spiritEn': "I think this law is useful. It's not always convenient, and some people may find it "
-              'hard at first, but I still think it matters. If more people followed it, things '
-              "could be a bit better organised, though I don't think it would solve everything "
-              "overnight. Even so, I still think we need this kind of rule. That's how I feel "
-              'about this law.',
-  'spiritZh': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+              'hard at first, but I still think it matters. Without a clear rule, many people '
+              "simply wouldn't change their habits. If more people followed it, things could be a "
+              "bit better organised, though I don't think it would solve everything overnight. "
+              'Over time, small changes could add up to something useful. Even so, I still think '
+              "we need this kind of rule. That's how I feel about this law.",
+  'spiritZh': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯；不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果；即便如此，还是需要这样的规定',
   'spiritItems': [{'id': 'spirit-6', 'zh': '觉得这条法有用，有必要', 'en': ''},
-                  {'id': 'spirit-6', 'zh': '不是处处方便，开始也可能不习惯，但我仍觉得重要', 'en': ''},
-                  {'id': 'spirit-6', 'zh': '不说能立刻解决所有问题，但会好一点', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果', 'en': ''},
                   {'id': 'spirit-6', 'zh': '即便如此，还是需要这样的规定', 'en': ''},
                   {'id': 'spirit-6-en',
                    'zh': '口说英文',
                    'en': "I think this law is useful. It's not always convenient, and some people "
-                         'may find it hard at first, but I still think it matters. If more people '
+                         'may find it hard at first, but I still think it matters. Without a clear '
+                         "rule, many people simply wouldn't change their habits. If more people "
                          "followed it, things could be a bit better organised, though I don't "
-                         'think it would solve everything overnight. Even so, I still think we '
-                         "need this kind of rule. That's how I feel about this law."}],
+                         'think it would solve everything overnight. Over time, small changes '
+                         'could add up to something useful. Even so, I still think we need this '
+                         "kind of rule. That's how I feel about this law."}],
   'gainEn': '',
   'feelIds': ['spirit-6'],
   'cueSteps': [{'cue': 'What it is',
@@ -7386,7 +7940,17 @@ QUESTIONS = [{'id': 1,
                     'line': "正面回答：I think the rule is useful and necessary, even if it's not "
                             "always convenient → 原因：Sometimes I'm in a hurry and it takes a few "
                             "extra seconds to sort things, but I still think it's worth it",
-                    'cue': 'And explain how you feel about this law'}]},
+                    'cue': 'And explain how you feel about this law'}],
+  'spiritEnSteps': ['I think this law is useful.',
+                    "It's not always convenient, and some people may find it hard at first, but I "
+                    "still think it matters. Without a clear rule, many people simply wouldn't "
+                    'change their habits.',
+                    'If more people followed it, things could be a bit better organised, though I '
+                    "don't think it would solve everything overnight. Over time, small changes "
+                    'could add up to something useful.',
+                    "Even so, I still think we need this kind of rule. That's how I feel about "
+                    'this law.'],
+  'spiritVariant': ''},
  {'id': 40,
   'title': '想颁布的环保法律',
   'q': 'Describe an environmental law you would like your country to introduce',
@@ -7414,14 +7978,16 @@ QUESTIONS = [{'id': 1,
               "kind of rule, even though it wouldn't solve everything overnight. It's a simple "
               "step that's easy to follow, and I'd be glad to see it happen. I think this law is "
               "useful. It's not always convenient, and some people may find it hard at first, but "
-              'I still think it matters. If more people followed it, things could be a bit better '
-              "organised, though I don't think it would solve everything overnight. Even so, I "
-              "still think we need this kind of rule. That's how I feel about this law.",
+              "I still think it matters. Without a clear rule, many people simply wouldn't change "
+              'their habits. If more people followed it, things could be a bit better organised, '
+              "though I don't think it would solve everything overnight. Over time, small changes "
+              'could add up to something useful. Even so, I still think we need this kind of rule. '
+              "That's how I feel about this law.",
   'sampleZh': '希望超市不再免费提供很薄塑料袋；What law it should be（正面回答 → 来源或举例）；Why people should follow the '
               'law（正面回答 → 原因）；Whether the law will be popular（正面回答 → 原因或特点）；And explain how you '
               'feel about this law（正面回答 → '
-              '原因）；精神：觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
-  'endingTip': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+              '原因）；精神：觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯；不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果；即便如此，还是需要这样的规定',
+  'endingTip': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯；不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果；即便如此，还是需要这样的规定',
   'materialHint': '',
   'directionId': 'group-J',
   'directionName': '希望超市不再免费提供很薄塑料袋',
@@ -7433,26 +7999,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '支持、觉得有必要（只用于法律题）',
   'spiritNote': '第6类',
   'spiritZhSteps': ['觉得这条法有用，有必要',
-                    '不是处处方便，开始也可能不习惯，但我仍觉得重要',
-                    '不说能立刻解决所有问题，但会好一点',
+                    '不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯',
+                    '不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果',
                     '即便如此，还是需要这样的规定'],
   'spiritEn': "I think this law is useful. It's not always convenient, and some people may find it "
-              'hard at first, but I still think it matters. If more people followed it, things '
-              "could be a bit better organised, though I don't think it would solve everything "
-              "overnight. Even so, I still think we need this kind of rule. That's how I feel "
-              'about this law.',
-  'spiritZh': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+              'hard at first, but I still think it matters. Without a clear rule, many people '
+              "simply wouldn't change their habits. If more people followed it, things could be a "
+              "bit better organised, though I don't think it would solve everything overnight. "
+              'Over time, small changes could add up to something useful. Even so, I still think '
+              "we need this kind of rule. That's how I feel about this law.",
+  'spiritZh': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯；不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果；即便如此，还是需要这样的规定',
   'spiritItems': [{'id': 'spirit-6', 'zh': '觉得这条法有用，有必要', 'en': ''},
-                  {'id': 'spirit-6', 'zh': '不是处处方便，开始也可能不习惯，但我仍觉得重要', 'en': ''},
-                  {'id': 'spirit-6', 'zh': '不说能立刻解决所有问题，但会好一点', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果', 'en': ''},
                   {'id': 'spirit-6', 'zh': '即便如此，还是需要这样的规定', 'en': ''},
                   {'id': 'spirit-6-en',
                    'zh': '口说英文',
                    'en': "I think this law is useful. It's not always convenient, and some people "
-                         'may find it hard at first, but I still think it matters. If more people '
+                         'may find it hard at first, but I still think it matters. Without a clear '
+                         "rule, many people simply wouldn't change their habits. If more people "
                          "followed it, things could be a bit better organised, though I don't "
-                         'think it would solve everything overnight. Even so, I still think we '
-                         "need this kind of rule. That's how I feel about this law."}],
+                         'think it would solve everything overnight. Over time, small changes '
+                         'could add up to something useful. Even so, I still think we need this '
+                         "kind of rule. That's how I feel about this law."}],
   'gainEn': '',
   'feelIds': ['spirit-6'],
   'cueSteps': [{'cue': 'What law it should be',
@@ -7593,7 +8162,17 @@ QUESTIONS = [{'id': 1,
                     'line': "正面回答：I think we need this kind of rule, even though it wouldn't solve "
                             "everything overnight → 原因：It's a simple step that's easy to follow, "
                             "and I'd be glad to see it happen",
-                    'cue': 'And explain how you feel about this law'}]},
+                    'cue': 'And explain how you feel about this law'}],
+  'spiritEnSteps': ['I think this law is useful.',
+                    "It's not always convenient, and some people may find it hard at first, but I "
+                    "still think it matters. Without a clear rule, many people simply wouldn't "
+                    'change their habits.',
+                    'If more people followed it, things could be a bit better organised, though I '
+                    "don't think it would solve everything overnight. Over time, small changes "
+                    'could add up to something useful.',
+                    "Even so, I still think we need this kind of rule. That's how I feel about "
+                    'this law.'],
+  'spiritVariant': ''},
  {'id': 41,
   'title': '包含动物的故事或书',
   'q': 'Describe a story/book with animals in it',
@@ -7621,13 +8200,14 @@ QUESTIONS = [{'id': 1,
               "read it before bed and feel relaxed. I really like it. Whenever I'm there, I feel "
               "relaxed, and I can forget about my usual stress for a while. I don't have to rush, "
               'and my mind feels clearer than it does on a normal day. When I leave, I already '
-              "want to go again, because that easy feeling stays with me for a bit. That's why I "
-              "enjoy it, and that's why I'd like to go back.",
+              'want to go again, because that easy feeling stays with me for a bit. Even on a busy '
+              "day, just thinking about it can put me in a better mood and make me smile. That's "
+              "why I enjoy it, and that's why I'd like to go back.",
   'sampleZh': '一本关于狗或猫和主人的故事；What animals are in it（正面回答 → 来源或举例）；What the story/book is '
               'about（正面回答 → 来源或举例）；Why you read the story/book（正面回答 → 原因）；And explain what you '
               'think of this story/book（正面回答 → '
-              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'materialHint': '',
   'directionId': 'group-I',
   'directionName': '一本关于狗或猫和主人的故事',
@@ -7638,24 +8218,26 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', '所以我喜欢，还想再去'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
-              'go back.',
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why I enjoy it, and that's why I'd "
+              'like to go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         "why I enjoy it, and that's why I'd like to go back."}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why I enjoy it, and that's why I'd like to go back."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'What animals are in it',
@@ -7785,7 +8367,16 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I enjoy it because it is warm and easy to follow → 原因：The '
                             'language is simple, and the story moves at a gentle pace. I can read '
                             'it before bed and feel relaxed',
-                    'cue': 'And explain what you think of this story/book'}]},
+                    'cue': 'And explain what you think of this story/book'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why I enjoy it, and that's why I'd like to go back."],
+  'spiritVariant': ''},
  {'id': 42,
   'title': '喜欢拜访但不想住的家',
   'q': 'Describe a home that you like to visit but do not want to live in',
@@ -7813,12 +8404,14 @@ QUESTIONS = [{'id': 1,
               "neighbours keep me awake, and the long trip would make daily study hard. I wouldn't "
               "like to live there because it doesn't feel comfortable for daily life. A short "
               "visit is fine, but if I stayed there, I don't think I could really relax or get "
-              "things done in my own way. I'd keep feeling it wasn't quite right for me, even "
-              "after a few days. That's why I like to visit, but I wouldn't like to live there.",
+              "things done in my own way. I'd probably miss my usual routine quite quickly. I'd "
+              "keep feeling it wasn't quite right for me, even after a few days. Small things that "
+              "seem fine at first would start to bother me. That's why I like to visit, but I "
+              "wouldn't like to live there.",
   'sampleZh': '朋友的家：暖和好去，但地方小、离课远；Where it is（正面回答 → 来源或举例）；What it is like（正面回答 → 来源或举例）；Why you '
               'like to visit it（正面回答 → 原因）；And explain why you would not like to live there（正面回答 → '
-              '原因）；精神：不想住，因为不适合日常；短住可以，长住就放松不了，也难按自己的方式做事；住几天也会一直觉得不对劲；所以我喜欢去，但不想住',
-  'endingTip': '不想住，因为不适合日常；短住可以，长住就放松不了，也难按自己的方式做事；住几天也会一直觉得不对劲；所以我喜欢去，但不想住',
+              '原因）；精神：不想住，因为不适合日常；短住可以，长住就放松不了，也难按自己的方式做事；大概很快就会想念平时的生活节奏；住几天也会一直觉得不对劲；一开始无所谓的小事也会开始让我难受；所以我喜欢去，但不想住',
+  'endingTip': '不想住，因为不适合日常；短住可以，长住就放松不了，也难按自己的方式做事；大概很快就会想念平时的生活节奏；住几天也会一直觉得不对劲；一开始无所谓的小事也会开始让我难受；所以我喜欢去，但不想住',
   'materialHint': '',
   'directionId': 'group-A',
   'directionName': '朋友的家：暖和好去，但地方小、离课远',
@@ -7829,23 +8422,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 4,
   'spiritName': '着急、卡住、无奈',
   'spiritNote': '第4类',
-  'spiritZhSteps': ['不想住，因为不适合日常', '短住可以，长住就放松不了，也难按自己的方式做事', '住几天也会一直觉得不对劲', '所以我喜欢去，但不想住'],
+  'spiritZhSteps': ['不想住，因为不适合日常',
+                    '短住可以，长住就放松不了，也难按自己的方式做事；大概很快就会想念平时的生活节奏',
+                    '住几天也会一直觉得不对劲；一开始无所谓的小事也会开始让我难受',
+                    '所以我喜欢去，但不想住'],
   'spiritEn': "I wouldn't like to live there because it doesn't feel comfortable for daily life. A "
               "short visit is fine, but if I stayed there, I don't think I could really relax or "
-              "get things done in my own way. I'd keep feeling it wasn't quite right for me, even "
-              "after a few days. That's why I like to visit, but I wouldn't like to live there.",
-  'spiritZh': '不想住，因为不适合日常；短住可以，长住就放松不了，也难按自己的方式做事；住几天也会一直觉得不对劲；所以我喜欢去，但不想住',
+              "get things done in my own way. I'd probably miss my usual routine quite quickly. "
+              "I'd keep feeling it wasn't quite right for me, even after a few days. Small things "
+              "that seem fine at first would start to bother me. That's why I like to visit, but I "
+              "wouldn't like to live there.",
+  'spiritZh': '不想住，因为不适合日常；短住可以，长住就放松不了，也难按自己的方式做事；大概很快就会想念平时的生活节奏；住几天也会一直觉得不对劲；一开始无所谓的小事也会开始让我难受；所以我喜欢去，但不想住',
   'spiritItems': [{'id': 'spirit-4', 'zh': '不想住，因为不适合日常', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '短住可以，长住就放松不了，也难按自己的方式做事', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '住几天也会一直觉得不对劲', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '短住可以，长住就放松不了，也难按自己的方式做事；大概很快就会想念平时的生活节奏', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '住几天也会一直觉得不对劲；一开始无所谓的小事也会开始让我难受', 'en': ''},
                   {'id': 'spirit-4', 'zh': '所以我喜欢去，但不想住', 'en': ''},
                   {'id': 'spirit-4-en',
                    'zh': '口说英文',
                    'en': "I wouldn't like to live there because it doesn't feel comfortable for "
                          "daily life. A short visit is fine, but if I stayed there, I don't think "
-                         "I could really relax or get things done in my own way. I'd keep feeling "
-                         "it wasn't quite right for me, even after a few days. That's why I like "
-                         "to visit, but I wouldn't like to live there."}],
+                         "I could really relax or get things done in my own way. I'd probably miss "
+                         "my usual routine quite quickly. I'd keep feeling it wasn't quite right "
+                         'for me, even after a few days. Small things that seem fine at first '
+                         "would start to bother me. That's why I like to visit, but I wouldn't "
+                         'like to live there.'}],
   'gainEn': '',
   'feelIds': ['spirit-4'],
   'cueSteps': [{'cue': 'Where it is',
@@ -7974,7 +8574,16 @@ QUESTIONS = [{'id': 1,
                             'night, and far from my classes → 原因：The flat is too cramped for daily '
                             'life, traffic and neighbours keep me awake, and the long trip would '
                             'make daily study hard',
-                    'cue': 'And explain why you would not like to live there'}]},
+                    'cue': 'And explain why you would not like to live there'}],
+  'spiritEnSteps': ["I wouldn't like to live there because it doesn't feel comfortable for daily "
+                    'life.',
+                    "A short visit is fine, but if I stayed there, I don't think I could really "
+                    "relax or get things done in my own way. I'd probably miss my usual routine "
+                    'quite quickly.',
+                    "I'd keep feeling it wasn't quite right for me, even after a few days. Small "
+                    'things that seem fine at first would start to bother me.',
+                    "That's why I like to visit, but I wouldn't like to live there."],
+  'spiritVariant': 'v1'},
  {'id': 43,
   'title': '推荐旅行过的地方',
   'q': 'Describe a place you have travelled to that you would like to recommend to others',
@@ -8002,11 +8611,13 @@ QUESTIONS = [{'id': 1,
               "really like it. Whenever I'm there, I feel relaxed, and I can forget about my usual "
               "stress for a while. I don't have to rush, and my mind feels clearer than it does on "
               'a normal day. When I leave, I already want to go again, because that easy feeling '
-              "stays with me for a bit. That's why I would recommend it to others.",
+              'stays with me for a bit. Even on a busy day, just thinking about it can put me in a '
+              "better mood and make me smile. That's why I would recommend it to others.",
   'sampleZh': '同一次出行，愿意推荐给别人；What it is（正面回答 → 来源或举例）；Where it is（正面回答 → 来源或举例）；What you saw and '
               'did there（正面回答 → 时间线+行为描述）；And explain why you would like to recommend it to '
-              'others（正面回答 → 原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我愿意把它推荐给别人',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我愿意把它推荐给别人',
+              'others（正面回答 → '
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我愿意把它推荐给别人',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我愿意把它推荐给别人',
   'materialHint': '',
   'directionId': 'group-E',
   'directionName': '同一次出行，愿意推荐给别人',
@@ -8017,23 +8628,28 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我愿意把它推荐给别人'],
+  'spiritZhSteps': ['喜欢这里',
+                    '一到就放松，能暂时忘掉平时的压力，也不用赶',
+                    '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好',
+                    '所以我愿意把它推荐给别人'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why I would recommend it to others.",
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我愿意把它推荐给别人',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why I would recommend it to others.",
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我愿意把它推荐给别人',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以我愿意把它推荐给别人', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         'why I would recommend it to others.'}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why I would recommend it to others."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'What it is',
@@ -8156,7 +8772,16 @@ QUESTIONS = [{'id': 1,
                             "short trip there feels worthwhile → 原因：You don't need to plan too "
                             "much, and you can see the main things in a day or two. That's why I "
                             'would recommend it to others',
-                    'cue': 'And explain why you would like to recommend it to others'}]},
+                    'cue': 'And explain why you would like to recommend it to others'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why I would recommend it to others."],
+  'spiritVariant': ''},
  {'id': 44,
   'title': '遇到的科技问题',
   'q': 'Describe a challenging technological problem you faced',
@@ -8180,16 +8805,18 @@ QUESTIONS = [{'id': 1,
               'first, but it still did not work. So I asked a group member, used the backup in the '
               'group folder, then could go on. At the time I felt quite frustrated, and a bit '
               "helpless. I kept thinking I should be able to handle it, but I just couldn't, and "
-              "that made me more anxious. I didn't know how long it would take, so I just wanted "
-              'the situation to be over. Later I felt a bit better, but I still remember how stuck '
-              "I was. That's how I felt about it. After that, I felt I could handle this kind of "
-              'thing a bit better. I became more careful, and I also learned to deal with it '
-              "instead of just getting stuck. That's what I got from this experience.",
+              "that made me more anxious. The more I tried, the more nervous I became. I didn't "
+              'know how long it would take, so I just wanted the situation to be over. It was hard '
+              'to focus on anything else at that point. Later I felt a bit better, but I still '
+              "remember how stuck I was. That's how I felt about it. After that, I felt I could "
+              'handle this kind of thing a bit better. I became more careful, and I also learned '
+              "to deal with it instead of just getting stuck. That's what I got from this "
+              'experience.',
   'sampleZh': '课程文件打不开，后来用小组备份解决；What the problem was（正面回答 → 来源或举例）；When and where you faced '
               'it（正面回答 → 来源或举例）；How challenging it was（正面回答 → 原因或特点）；And explain how you solved '
               'it（正面回答 → '
-              '时间线+行为描述）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住；可选收获一句',
-  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              '时间线+行为描述）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住；可选收获一句',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'materialHint': '',
   'directionId': 'group-C',
   'directionName': '课程文件打不开，后来用小组备份解决',
@@ -8200,24 +8827,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 4,
   'spiritName': '着急、卡住、无奈',
   'spiritNote': '第4类',
-  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritZhSteps': ['当时又着急又无奈',
+                    '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                    '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
+                    '后来好一点，但还记得当时有多卡住'],
   'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
-              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
-              'know how long it would take, so I just wanted the situation to be over. Later I '
-              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
-              'it.',
-  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              "be able to handle it, but I just couldn't, and that made me more anxious. The more "
+              "I tried, the more nervous I became. I didn't know how long it would take, so I just "
+              'wanted the situation to be over. It was hard to focus on anything else at that '
+              "point. Later I felt a bit better, but I still remember how stuck I was. That's how "
+              'I felt about it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束；那时很难专心做别的事', 'en': ''},
                   {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
                   {'id': 'spirit-4-en',
                    'zh': '口说英文',
                    'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
                          "I should be able to handle it, but I just couldn't, and that made me "
-                         "more anxious. I didn't know how long it would take, so I just wanted the "
-                         'situation to be over. Later I felt a bit better, but I still remember '
-                         "how stuck I was. That's how I felt about it."}],
+                         "more anxious. The more I tried, the more nervous I became. I didn't know "
+                         'how long it would take, so I just wanted the situation to be over. It '
+                         'was hard to focus on anything else at that point. Later I felt a bit '
+                         "better, but I still remember how stuck I was. That's how I felt about "
+                         'it.'}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -8328,7 +8961,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I restarted first, but it still did not work → 时间线+行为描述：So I '
                             'asked a group member, used the backup in the group folder, then could '
                             'go on',
-                    'cue': 'And explain how you solved it'}]},
+                    'cue': 'And explain how you solved it'}],
+  'spiritEnSteps': ['At the time I felt quite frustrated, and a bit helpless.',
+                    "I kept thinking I should be able to handle it, but I just couldn't, and that "
+                    'made me more anxious. The more I tried, the more nervous I became.',
+                    "I didn't know how long it would take, so I just wanted the situation to be "
+                    'over. It was hard to focus on anything else at that point.',
+                    "Later I felt a bit better, but I still remember how stuck I was. That's how I "
+                    'felt about it.'],
+  'spiritVariant': ''},
  {'id': 45,
   'title': '长时间未收到回复',
   'q': 'Describe a time when you sent a message or an email to someone but received no reply for a '
@@ -8356,14 +8997,15 @@ QUESTIONS = [{'id': 1,
               "needed the reply to go on with the work, and I didn't want to keep asking. So I "
               'just kept checking my phone and hoping he would answer. At the time I felt quite '
               'frustrated, and a bit helpless. I kept thinking I should be able to handle it, but '
-              "I just couldn't, and that made me more anxious. I didn't know how long it would "
-              'take, so I just wanted the situation to be over. Later I felt a bit better, but I '
-              "still remember how stuck I was. That's how I felt about it.",
+              "I just couldn't, and that made me more anxious. The more I tried, the more nervous "
+              "I became. I didn't know how long it would take, so I just wanted the situation to "
+              'be over. It was hard to focus on anything else at that point. Later I felt a bit '
+              "better, but I still remember how stuck I was. That's how I felt about it.",
   'sampleZh': '问小组进度，等了约一周才收到短回复；Who you sent it to（正面回答 → 来源或举例）；What the message/email was '
               'about（正面回答 → 来源或举例）；Whether you finally received the reply（正面回答 → 原因或特点）；And '
               'explain how you felt about the experience（正面回答 → '
-              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
-  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'materialHint': '',
   'directionId': 'group-H',
   'directionName': '问小组进度，等了约一周才收到短回复',
@@ -8374,24 +9016,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 4,
   'spiritName': '着急、卡住、无奈',
   'spiritNote': '第4类',
-  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritZhSteps': ['当时又着急又无奈',
+                    '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                    '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
+                    '后来好一点，但还记得当时有多卡住'],
   'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
-              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
-              'know how long it would take, so I just wanted the situation to be over. Later I '
-              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
-              'it.',
-  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              "be able to handle it, but I just couldn't, and that made me more anxious. The more "
+              "I tried, the more nervous I became. I didn't know how long it would take, so I just "
+              'wanted the situation to be over. It was hard to focus on anything else at that '
+              "point. Later I felt a bit better, but I still remember how stuck I was. That's how "
+              'I felt about it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束；那时很难专心做别的事', 'en': ''},
                   {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
                   {'id': 'spirit-4-en',
                    'zh': '口说英文',
                    'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
                          "I should be able to handle it, but I just couldn't, and that made me "
-                         "more anxious. I didn't know how long it would take, so I just wanted the "
-                         'situation to be over. Later I felt a bit better, but I still remember '
-                         "how stuck I was. That's how I felt about it."}],
+                         "more anxious. The more I tried, the more nervous I became. I didn't know "
+                         'how long it would take, so I just wanted the situation to be over. It '
+                         'was hard to focus on anything else at that point. Later I felt a bit '
+                         "better, but I still remember how stuck I was. That's how I felt about "
+                         'it.'}],
   'gainEn': '',
   'feelIds': ['spirit-4'],
   'cueSteps': [{'cue': 'Who you sent it to',
@@ -8510,7 +9158,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：While I was waiting, I felt anxious and a bit helpless → 原因：I '
                             "needed the reply to go on with the work, and I didn't want to keep "
                             'asking. So I just kept checking my phone and hoping he would answer',
-                    'cue': 'And explain how you felt about the experience'}]},
+                    'cue': 'And explain how you felt about the experience'}],
+  'spiritEnSteps': ['At the time I felt quite frustrated, and a bit helpless.',
+                    "I kept thinking I should be able to handle it, but I just couldn't, and that "
+                    'made me more anxious. The more I tried, the more nervous I became.',
+                    "I didn't know how long it would take, so I just wanted the situation to be "
+                    'over. It was hard to focus on anything else at that point.',
+                    "Later I felt a bit better, but I still remember how stuck I was. That's how I "
+                    'felt about it.'],
+  'spiritVariant': ''},
  {'id': 46,
   'title': '擅长学习和说语言的人',
   'q': 'Describe a person who is good at learning and speaking new languages',
@@ -8539,14 +9195,15 @@ QUESTIONS = [{'id': 1,
               "cramming everything at once. That's something I'd like to copy, because it looks "
               "easy to start. I really admire him/her, and I'm grateful for what he/she did for "
               'me. When I think about this person, I feel I was lucky to meet him/her, not just '
-              'because of one moment, but because of the way he/she treats people. I still look up '
-              "to him/her, and I often remember the things I learned from this person. That's how "
-              'I feel about him/her.',
+              'because of one moment, but because of the way he/she treats people. He/she is '
+              'always patient and kind, even when things get difficult. I still look up to '
+              'him/her, and I often remember the things I learned from this person. Sometimes I '
+              "try to follow that example in my own life. That's how I feel about him/her.",
   'sampleZh': '会两三种语言、每天短练的人；How you got to know him/her（正面回答 → 来源或举例）；How he/she learns a new '
               'language（正面回答 → 时间线+行为描述）；What languages he/she can speak（正面回答 → 来源或举例）；And explain '
               'how you feel about him/her（正面回答 → '
-              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
-  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'materialHint': '',
   'directionId': 'group-G',
   'directionName': '会两三种语言、每天短练的人',
@@ -8558,26 +9215,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '佩服、感激、有好感',
   'spiritNote': '第2类',
   'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                    '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                     '这就是我对他的感觉'],
   'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
               'about this person, I feel I was lucky to meet him/her, not just because of one '
-              'moment, but because of the way he/she treats people. I still look up to him/her, '
-              "and I often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
-  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              'moment, but because of the way he/she treats people. He/she is always patient and '
+              'kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her.",
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做', 'en': ''},
                   {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
                   {'id': 'spirit-2-en',
                    'zh': '口说英文',
                    'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
                          'When I think about this person, I feel I was lucky to meet him/her, not '
                          'just because of one moment, but because of the way he/she treats people. '
-                         'I still look up to him/her, and I often remember the things I learned '
-                         "from this person. That's how I feel about him/her."}],
+                         'He/she is always patient and kind, even when things get difficult. I '
+                         'still look up to him/her, and I often remember the things I learned from '
+                         'this person. Sometimes I try to follow that example in my own life. '
+                         "That's how I feel about him/her."}],
   'gainEn': '',
   'feelIds': ['spirit-2'],
   'cueSteps': [{'cue': 'How you got to know him/her',
@@ -8709,7 +9369,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I look up to this habit → 原因：I like how he keeps it small and '
                             "steady instead of cramming everything at once. That's something I'd "
                             'like to copy, because it looks easy to start',
-                    'cue': 'And explain how you feel about him/her'}]},
+                    'cue': 'And explain how you feel about him/her'}],
+  'spiritEnSteps': ["I really admire him/her, and I'm grateful for what he/she did for me.",
+                    'When I think about this person, I feel I was lucky to meet him/her, not just '
+                    'because of one moment, but because of the way he/she treats people. He/she is '
+                    'always patient and kind, even when things get difficult.',
+                    'I still look up to him/her, and I often remember the things I learned from '
+                    'this person. Sometimes I try to follow that example in my own life.',
+                    "That's how I feel about him/her."],
+  'spiritVariant': ''},
  {'id': 47,
   'title': '重要决定',
   'q': 'Describe an important decision that you made',
@@ -8735,15 +9403,17 @@ QUESTIONS = [{'id': 1,
               'tests, but now I plan my time around learning. I would go with this because it '
               'actually fits the situation, and it would be useful, not just something that looks '
               "good at first. I also think it matters in the long run, so it wouldn't be forgotten "
-              'after a short time. When I compare it with other options, this one still makes more '
-              "sense to me. That's why it was important. After that, I felt I could handle this "
-              'kind of thing a bit better. I became more careful, and I also learned to deal with '
-              "it instead of just getting stuck. That's what I got from this experience.",
+              'after a short time. The value should still be there months or even years later. '
+              'When I compare it with other options, this one still makes more sense to me. Other '
+              "choices have good points, but none of them feels as right as this one. That's why "
+              'it was important. After that, I felt I could handle this kind of thing a bit '
+              'better. I became more careful, and I also learned to deal with it instead of just '
+              "getting stuck. That's what I got from this experience.",
   'sampleZh': '决定认真学这门课，不只为考试；What the decision was（正面回答 → 来源或举例）；How you made your decision（正面回答 '
               '→ 时间线+行为描述）；What the results of the decision were（正面回答 → 来源或举例）；And explain why it '
               'was important（正面回答 → '
-              '原因）；精神：我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以这件事才重要；可选收获一句',
-  'endingTip': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以这件事才重要',
+              '原因）；精神：我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以这件事才重要；可选收获一句',
+  'endingTip': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以这件事才重要',
   'materialHint': '',
   'directionId': 'group-C',
   'directionName': '决定认真学这门课，不只为考试',
@@ -8754,23 +9424,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 8,
   'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
   'spiritNote': '8A',
-  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用', '不是只图一时好看', '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', '所以这件事才重要'],
+  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用，不是只图一时好看',
+                    '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在',
+                    '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适',
+                    '所以这件事才重要'],
   'spiritEn': 'I would go with this because it actually fits the situation, and it would be '
               'useful, not just something that looks good at first. I also think it matters in the '
-              "long run, so it wouldn't be forgotten after a short time. When I compare it with "
-              "other options, this one still makes more sense to me. That's why it was important.",
-  'spiritZh': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以这件事才重要',
-  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '不是只图一时好看', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', 'en': ''},
+              "long run, so it wouldn't be forgotten after a short time. The value should still be "
+              'there months or even years later. When I compare it with other options, this one '
+              'still makes more sense to me. Other choices have good points, but none of them '
+              "feels as right as this one. That's why it was important.",
+  'spiritZh': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以这件事才重要',
+  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适', 'en': ''},
                   {'id': 'spirit-8', 'zh': '所以这件事才重要', 'en': ''},
                   {'id': 'spirit-8-en',
                    'zh': '口说英文',
                    'en': 'I would go with this because it actually fits the situation, and it '
                          'would be useful, not just something that looks good at first. I also '
                          "think it matters in the long run, so it wouldn't be forgotten after a "
-                         'short time. When I compare it with other options, this one still makes '
-                         "more sense to me. That's why it was important."}],
+                         'short time. The value should still be there months or even years later. '
+                         'When I compare it with other options, this one still makes more sense to '
+                         'me. Other choices have good points, but none of them feels as right as '
+                         "this one. That's why it was important."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -8895,7 +9572,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：It was important because it changed how I used my study time, '
                             'and it is also linked to my longer goal → 原因：Before, I studied only '
                             'for tests, but now I plan my time around learning',
-                    'cue': 'And explain why it was important'}]},
+                    'cue': 'And explain why it was important'}],
+  'spiritEnSteps': ['I would go with this because it actually fits the situation, and it would be '
+                    'useful, not just something that looks good at first.',
+                    "I also think it matters in the long run, so it wouldn't be forgotten after a "
+                    'short time. The value should still be there months or even years later.',
+                    'When I compare it with other options, this one still makes more sense to me. '
+                    'Other choices have good points, but none of them feels as right as this one.',
+                    "That's why it was important."],
+  'spiritVariant': ''},
  {'id': 48,
   'title': '当地新闻',
   'q': 'Describe a piece of local news that people are interested in',
@@ -8923,13 +9608,16 @@ QUESTIONS = [{'id': 1,
               "shorter walk to the bus stop, and for others it's about getting to work or school "
               "more easily. That's why the news spread quickly. I think they do it because it "
               "means something to them, and it fits that situation or that occasion. It isn't just "
-              'a random choice; people have a reason to care about it. When you look at it that '
-              "way, it feels natural that they would do this, and it isn't hard to understand. "
-              "That's why people care about it.",
+              'a random choice; people have a reason to care about it. There is usually something '
+              'behind it that connects with their own lives or values. When you look at it that '
+              "way, it feels natural that they would do this, and it isn't hard to understand. In "
+              "the same position, I think many people would feel the same way. That's why people "
+              'care about it.',
   'sampleZh': '附近公交线路调整的消息；What it was about（正面回答 → 来源或举例）；Where you saw/heard it（正面回答 → '
               '来源或举例）；Who was involved（正面回答 → 来源或举例）；And explain why people were interested in '
-              'it（正面回答 → 原因）；精神：他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
-  'endingTip': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+              'it（正面回答 → '
+              '原因）；精神：他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西；这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感；所以人们才会关心',
+  'endingTip': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西；这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感；所以人们才会关心',
   'materialHint': '',
   'directionId': 'group-I',
   'directionName': '附近公交线路调整的消息',
@@ -8938,25 +9626,32 @@ QUESTIONS = [{'id': 1,
   'studentTip': '',
   'anchorId': 'group-I',
   'spiritNum': 8,
-  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
+  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 别人的理由',
   'spiritNote': '8B',
-  'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合', '不是随便做的，人们有理由在意', '这么看就很自然，也不难理解', '所以人们才会关心'],
+  'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合',
+                    '不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西',
+                    '这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感',
+                    '所以人们才会关心'],
   'spiritEn': 'I think they do it because it means something to them, and it fits that situation '
               "or that occasion. It isn't just a random choice; people have a reason to care about "
-              'it. When you look at it that way, it feels natural that they would do this, and it '
-              "isn't hard to understand. That's why people care about it.",
-  'spiritZh': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+              'it. There is usually something behind it that connects with their own lives or '
+              'values. When you look at it that way, it feels natural that they would do this, and '
+              "it isn't hard to understand. In the same position, I think many people would feel "
+              "the same way. That's why people care about it.",
+  'spiritZh': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西；这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感；所以人们才会关心',
   'spiritItems': [{'id': 'spirit-8', 'zh': '他们这样做，是因为这对他们有意义，也适合那个场合', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '不是随便做的，人们有理由在意', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '这么看就很自然，也不难理解', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感', 'en': ''},
                   {'id': 'spirit-8', 'zh': '所以人们才会关心', 'en': ''},
                   {'id': 'spirit-8-en',
                    'zh': '口说英文',
                    'en': 'I think they do it because it means something to them, and it fits that '
                          "situation or that occasion. It isn't just a random choice; people have a "
-                         'reason to care about it. When you look at it that way, it feels natural '
-                         "that they would do this, and it isn't hard to understand. That's why "
-                         'people care about it.'}],
+                         'reason to care about it. There is usually something behind it that '
+                         'connects with their own lives or values. When you look at it that way, '
+                         "it feels natural that they would do this, and it isn't hard to "
+                         'understand. In the same position, I think many people would feel the '
+                         "same way. That's why people care about it."}],
   'gainEn': '',
   'feelIds': ['spirit-8'],
   'cueSteps': [{'cue': 'What it was about',
@@ -9092,7 +9787,16 @@ QUESTIONS = [{'id': 1,
                             'every day, so they had a real reason to care → 原因：For some, it means '
                             "a shorter walk to the bus stop, and for others it's about getting to "
                             "work or school more easily. That's why the news spread quickly",
-                    'cue': 'And explain why people were interested in it'}]},
+                    'cue': 'And explain why people were interested in it'}],
+  'spiritEnSteps': ['I think they do it because it means something to them, and it fits that '
+                    'situation or that occasion.',
+                    "It isn't just a random choice; people have a reason to care about it. There "
+                    'is usually something behind it that connects with their own lives or values.',
+                    'When you look at it that way, it feels natural that they would do this, and '
+                    "it isn't hard to understand. In the same position, I think many people would "
+                    'feel the same way.',
+                    "That's why people care about it."],
+  'spiritVariant': '8B'},
  {'id': 49,
   'title': '名人广告',
   'q': 'Describe an advertisement with a famous person in it',
@@ -9120,13 +9824,14 @@ QUESTIONS = [{'id': 1,
               "remote. I really like it. Whenever I'm there, I feel relaxed, and I can forget "
               "about my usual stress for a while. I don't have to rush, and my mind feels clearer "
               'than it does on a normal day. When I leave, I already want to go again, because '
-              "that easy feeling stays with me for a bit. That's why I enjoy it, and that's why "
-              "I'd like to go back.",
+              'that easy feeling stays with me for a bit. Even on a busy day, just thinking about '
+              "it can put me in a better mood and make me smile. That's why I enjoy it, and that's "
+              "why I'd like to go back.",
   'sampleZh': '演员出演的饮料/日用品广告；Who the person is（正面回答 → 来源或举例）；Where you can see it（正面回答 → '
               '来源或举例）；What the advertisement is about（正面回答 → 来源或举例）；And explain how you feel about '
               'the advertisement（正面回答 → '
-              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'materialHint': '',
   'directionId': 'group-I',
   'directionName': '演员出演的饮料/日用品广告',
@@ -9137,24 +9842,26 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', '所以我喜欢，还想再去'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
-              'go back.',
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why I enjoy it, and that's why I'd "
+              'like to go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         "why I enjoy it, and that's why I'd like to go back."}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why I enjoy it, and that's why I'd like to go back."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'Who the person is',
@@ -9273,7 +9980,16 @@ QUESTIONS = [{'id': 1,
                     'line': "正面回答：I remember the ad mainly because of the person, and I don't mind "
                             'watching it, though I know it is just an advert → 原因：The actor makes '
                             "it more fun than the usual ones, so I don't reach for the remote",
-                    'cue': 'And explain how you feel about the advertisement'}]},
+                    'cue': 'And explain how you feel about the advertisement'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why I enjoy it, and that's why I'd like to go back."],
+  'spiritVariant': ''},
  {'id': 50,
   'title': '看过的现场比赛',
   'q': 'Describe a live sports event you watched and liked',
@@ -9302,12 +10018,13 @@ QUESTIONS = [{'id': 1,
               "of the crowd. I really like it. Whenever I'm there, I feel relaxed, and I can "
               "forget about my usual stress for a while. I don't have to rush, and my mind feels "
               'clearer than it does on a normal day. When I leave, I already want to go again, '
-              "because that easy feeling stays with me for a bit. That's why I enjoy it, and "
-              "that's why I'd like to go back.",
+              'because that easy feeling stays with me for a bit. Even on a busy day, just '
+              "thinking about it can put me in a better mood and make me smile. That's why I enjoy "
+              "it, and that's why I'd like to go back.",
   'sampleZh': '看过的一场校园或本地球赛；What it was（正面回答 → 来源或举例）；When and where you watched it（正面回答 → '
               '来源或举例）；Who you watched it with（正面回答 → 来源或举例）；And explain why you liked it（正面回答 → '
-              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'materialHint': '',
   'directionId': 'group-G',
   'directionName': '看过的一场校园或本地球赛',
@@ -9318,24 +10035,26 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', '所以我喜欢，还想再去'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
-              'go back.',
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why I enjoy it, and that's why I'd "
+              'like to go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         "why I enjoy it, and that's why I'd like to go back."}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why I enjoy it, and that's why I'd like to go back."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'What it was',
@@ -9466,7 +10185,16 @@ QUESTIONS = [{'id': 1,
                             'were shouting and clapping, and every goal made the crowd go wild. It '
                             'was way more exciting than watching alone at home on my phone. I felt '
                             'really happy and caught up in the energy of the crowd',
-                    'cue': 'And explain why you liked it'}]},
+                    'cue': 'And explain why you liked it'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why I enjoy it, and that's why I'd like to go back."],
+  'spiritVariant': ''},
  {'id': 51,
   'title': '特殊场合下吃的食物',
   'q': 'Describe a food that people eat on special occasions/events',
@@ -9494,14 +10222,16 @@ QUESTIONS = [{'id': 1,
               "that time, and it means something to the family. So it's not just about the taste; "
               "it's about keeping the tradition and being together. I think they do it because it "
               "means something to them, and it fits that situation or that occasion. It isn't just "
-              'a random choice; people have a reason to care about it. When you look at it that '
-              "way, it feels natural that they would do this, and it isn't hard to understand. "
-              "That's why people care about it.",
+              'a random choice; people have a reason to care about it. There is usually something '
+              'behind it that connects with their own lives or values. When you look at it that '
+              "way, it feels natural that they would do this, and it isn't hard to understand. In "
+              "the same position, I think many people would feel the same way. That's why people "
+              'care about it.',
   'sampleZh': '过节在家包饺子；What it is（正面回答 → 来源或举例）；What the special event/occasion is（正面回答 → '
               '来源或举例）；How it is cooked/made（正面回答 → 时间线+行为描述）；And explain why people eat it on that '
               'special occasion/event（正面回答 → '
-              '原因）；精神：他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
-  'endingTip': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+              '原因）；精神：他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西；这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感；所以人们才会关心',
+  'endingTip': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西；这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感；所以人们才会关心',
   'materialHint': '',
   'directionId': 'group-B',
   'directionName': '过节在家包饺子',
@@ -9510,25 +10240,32 @@ QUESTIONS = [{'id': 1,
   'studentTip': '',
   'anchorId': 'group-B',
   'spiritNum': 8,
-  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
+  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 别人的理由',
   'spiritNote': '8B',
-  'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合', '不是随便做的，人们有理由在意', '这么看就很自然，也不难理解', '所以人们才会关心'],
+  'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合',
+                    '不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西',
+                    '这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感',
+                    '所以人们才会关心'],
   'spiritEn': 'I think they do it because it means something to them, and it fits that situation '
               "or that occasion. It isn't just a random choice; people have a reason to care about "
-              'it. When you look at it that way, it feels natural that they would do this, and it '
-              "isn't hard to understand. That's why people care about it.",
-  'spiritZh': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+              'it. There is usually something behind it that connects with their own lives or '
+              'values. When you look at it that way, it feels natural that they would do this, and '
+              "it isn't hard to understand. In the same position, I think many people would feel "
+              "the same way. That's why people care about it.",
+  'spiritZh': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西；这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感；所以人们才会关心',
   'spiritItems': [{'id': 'spirit-8', 'zh': '他们这样做，是因为这对他们有意义，也适合那个场合', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '不是随便做的，人们有理由在意', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '这么看就很自然，也不难理解', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感', 'en': ''},
                   {'id': 'spirit-8', 'zh': '所以人们才会关心', 'en': ''},
                   {'id': 'spirit-8-en',
                    'zh': '口说英文',
                    'en': 'I think they do it because it means something to them, and it fits that '
                          "situation or that occasion. It isn't just a random choice; people have a "
-                         'reason to care about it. When you look at it that way, it feels natural '
-                         "that they would do this, and it isn't hard to understand. That's why "
-                         'people care about it.'}],
+                         'reason to care about it. There is usually something behind it that '
+                         'connects with their own lives or values. When you look at it that way, '
+                         "it feels natural that they would do this, and it isn't hard to "
+                         'understand. In the same position, I think many people would feel the '
+                         "same way. That's why people care about it."}],
   'gainEn': '',
   'feelIds': ['spirit-8'],
   'cueSteps': [{'cue': 'What it is',
@@ -9666,7 +10403,16 @@ QUESTIONS = [{'id': 1,
                             "event, it's a food they always have at that time, and it means "
                             "something to the family → 原因：So it's not just about the taste; it's "
                             'about keeping the tradition and being together',
-                    'cue': 'And explain why people eat it on that special occasion/event'}]},
+                    'cue': 'And explain why people eat it on that special occasion/event'}],
+  'spiritEnSteps': ['I think they do it because it means something to them, and it fits that '
+                    'situation or that occasion.',
+                    "It isn't just a random choice; people have a reason to care about it. There "
+                    'is usually something behind it that connects with their own lives or values.',
+                    'When you look at it that way, it feels natural that they would do this, and '
+                    "it isn't hard to understand. In the same position, I think many people would "
+                    'feel the same way.',
+                    "That's why people care about it."],
+  'spiritVariant': '8B'},
  {'id': 52,
   'title': '长期追求/目标',
   'q': 'Describe a long-term goal/ambition you would like to achieve',
@@ -9692,14 +10438,16 @@ QUESTIONS = [{'id': 1,
               'I know it will help me in the future. I would go with this because it actually fits '
               'the situation, and it would be useful, not just something that looks good at first. '
               "I also think it matters in the long run, so it wouldn't be forgotten after a short "
-              'time. When I compare it with other options, this one still makes more sense to me. '
-              "That's why I set this goal. After that, I felt I could handle this kind of thing a "
-              'bit better. I became more careful, and I also learned to deal with it instead of '
-              "just getting stuck. That's what I got from this experience.",
+              'time. The value should still be there months or even years later. When I compare it '
+              'with other options, this one still makes more sense to me. Other choices have good '
+              "points, but none of them feels as right as this one. That's why I set this goal. "
+              'After that, I felt I could handle this kind of thing a bit better. I became more '
+              "careful, and I also learned to deal with it instead of just getting stuck. That's "
+              'what I got from this experience.',
   'sampleZh': '把课真正学好，不让学习停在考试；How long you have had this goal/ambition（正面回答）；What it is（正面回答 → '
               '来源或举例）；How you will achieve it（正面回答 → 时间线+行为描述）；And explain why you set it（正面回答 → '
-              '原因）；精神：我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才定了这个目标；可选收获一句',
-  'endingTip': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才定了这个目标',
+              '原因）；精神：我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以我才定了这个目标；可选收获一句',
+  'endingTip': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以我才定了这个目标',
   'materialHint': '',
   'directionId': 'group-C',
   'directionName': '把课真正学好，不让学习停在考试',
@@ -9710,23 +10458,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 8,
   'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
   'spiritNote': '8A',
-  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用', '不是只图一时好看', '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', '所以我才定了这个目标'],
+  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用，不是只图一时好看',
+                    '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在',
+                    '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适',
+                    '所以我才定了这个目标'],
   'spiritEn': 'I would go with this because it actually fits the situation, and it would be '
               'useful, not just something that looks good at first. I also think it matters in the '
-              "long run, so it wouldn't be forgotten after a short time. When I compare it with "
-              "other options, this one still makes more sense to me. That's why I set this goal.",
-  'spiritZh': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才定了这个目标',
-  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '不是只图一时好看', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', 'en': ''},
+              "long run, so it wouldn't be forgotten after a short time. The value should still be "
+              'there months or even years later. When I compare it with other options, this one '
+              'still makes more sense to me. Other choices have good points, but none of them '
+              "feels as right as this one. That's why I set this goal.",
+  'spiritZh': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以我才定了这个目标',
+  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适', 'en': ''},
                   {'id': 'spirit-8', 'zh': '所以我才定了这个目标', 'en': ''},
                   {'id': 'spirit-8-en',
                    'zh': '口说英文',
                    'en': 'I would go with this because it actually fits the situation, and it '
                          'would be useful, not just something that looks good at first. I also '
                          "think it matters in the long run, so it wouldn't be forgotten after a "
-                         'short time. When I compare it with other options, this one still makes '
-                         "more sense to me. That's why I set this goal."}],
+                         'short time. The value should still be there months or even years later. '
+                         'When I compare it with other options, this one still makes more sense to '
+                         'me. Other choices have good points, but none of them feels as right as '
+                         "this one. That's why I set this goal."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -9845,7 +10600,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I set it because it fits what I want to do now, and it will '
                             'still matter later, not just for one test → 原因：So I keep working on '
                             'it because I know it will help me in the future',
-                    'cue': 'And explain why you set it'}]},
+                    'cue': 'And explain why you set it'}],
+  'spiritEnSteps': ['I would go with this because it actually fits the situation, and it would be '
+                    'useful, not just something that looks good at first.',
+                    "I also think it matters in the long run, so it wouldn't be forgotten after a "
+                    'short time. The value should still be there months or even years later.',
+                    'When I compare it with other options, this one still makes more sense to me. '
+                    'Other choices have good points, but none of them feels as right as this one.',
+                    "That's why I set this goal."],
+  'spiritVariant': ''},
  {'id': 53,
   'title': '在团队中工作',
   'q': 'Describe a time when you worked in a group',
@@ -9870,15 +10633,16 @@ QUESTIONS = [{'id': 1,
               'the task, because the teacher wanted us to show we could work as a team. I would go '
               'with this because it actually fits the situation, and it would be useful, not just '
               'something that looks good at first. I also think it matters in the long run, so it '
-              "wouldn't be forgotten after a short time. When I compare it with other options, "
-              "this one still makes more sense to me. That's why I worked in the group. After "
-              'that, I felt I could handle this kind of thing a bit better. I became more careful, '
-              "and I also learned to deal with it instead of just getting stuck. That's what I got "
-              'from this experience.',
+              "wouldn't be forgotten after a short time. The value should still be there months or "
+              'even years later. When I compare it with other options, this one still makes more '
+              'sense to me. Other choices have good points, but none of them feels as right as '
+              "this one. That's why I worked in the group. After that, I felt I could handle this "
+              'kind of thing a bit better. I became more careful, and I also learned to deal with '
+              "it instead of just getting stuck. That's what I got from this experience.",
   'sampleZh': '小组作业：选题不统一、有人交得晚；What you did（正面回答 → 来源或举例）；Who you worked with（正面回答 → 来源或举例）；What '
               'problems you faced（正面回答 → 来源或举例）；And explain why you worked in the group（正面回答 → '
-              '原因）；精神：我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才会在这个小组里做；可选收获一句',
-  'endingTip': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才会在这个小组里做',
+              '原因）；精神：我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以我才会在这个小组里做；可选收获一句',
+  'endingTip': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以我才会在这个小组里做',
   'materialHint': '',
   'directionId': 'group-C',
   'directionName': '小组作业：选题不统一、有人交得晚',
@@ -9889,27 +10653,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 8,
   'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
   'spiritNote': '8A',
-  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用',
-                    '不是只图一时好看',
-                    '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通',
+  'spiritZhSteps': ['我选这个，是因为它真的适合，也真的有用，不是只图一时好看',
+                    '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在',
+                    '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适',
                     '所以我才会在这个小组里做'],
   'spiritEn': 'I would go with this because it actually fits the situation, and it would be '
               'useful, not just something that looks good at first. I also think it matters in the '
-              "long run, so it wouldn't be forgotten after a short time. When I compare it with "
-              "other options, this one still makes more sense to me. That's why I worked in the "
-              'group.',
-  'spiritZh': '我选这个，是因为它真的适合，也真的有用；不是只图一时好看；长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通；所以我才会在这个小组里做',
-  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '不是只图一时好看', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；跟别的比，还是这个更说得通', 'en': ''},
+              "long run, so it wouldn't be forgotten after a short time. The value should still be "
+              'there months or even years later. When I compare it with other options, this one '
+              'still makes more sense to me. Other choices have good points, but none of them '
+              "feels as right as this one. That's why I worked in the group.",
+  'spiritZh': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看；长期也重要，不会很快被忘掉；几个月甚至几年后价值还在；跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适；所以我才会在这个小组里做',
+  'spiritItems': [{'id': 'spirit-8', 'zh': '我选这个，是因为它真的适合，也真的有用，不是只图一时好看', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '长期也重要，不会很快被忘掉；几个月甚至几年后价值还在', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '跟别的比，还是这个更说得通；别的选择也有优点，但都没有这个合适', 'en': ''},
                   {'id': 'spirit-8', 'zh': '所以我才会在这个小组里做', 'en': ''},
                   {'id': 'spirit-8-en',
                    'zh': '口说英文',
                    'en': 'I would go with this because it actually fits the situation, and it '
                          'would be useful, not just something that looks good at first. I also '
                          "think it matters in the long run, so it wouldn't be forgotten after a "
-                         'short time. When I compare it with other options, this one still makes '
-                         "more sense to me. That's why I worked in the group."}],
+                         'short time. The value should still be there months or even years later. '
+                         'When I compare it with other options, this one still makes more sense to '
+                         'me. Other choices have good points, but none of them feels as right as '
+                         "this one. That's why I worked in the group."}],
   'gainEn': 'After that, I felt I could handle this kind of thing a bit better. I became more '
             "careful, and I also learned to deal with it instead of just getting stuck. That's "
             'what I got from this experience.',
@@ -10021,7 +10788,15 @@ QUESTIONS = [{'id': 1,
                             'needed different people to finish different parts → 原因：Working alone '
                             "wouldn't have met the task, because the teacher wanted us to show we "
                             'could work as a team',
-                    'cue': 'And explain why you worked in the group'}]},
+                    'cue': 'And explain why you worked in the group'}],
+  'spiritEnSteps': ['I would go with this because it actually fits the situation, and it would be '
+                    'useful, not just something that looks good at first.',
+                    "I also think it matters in the long run, so it wouldn't be forgotten after a "
+                    'short time. The value should still be there months or even years later.',
+                    'When I compare it with other options, this one still makes more sense to me. '
+                    'Other choices have good points, but none of them feels as right as this one.',
+                    "That's why I worked in the group."],
+  'spiritVariant': ''},
  {'id': 54,
   'title': '近期改变的计划',
   'q': 'Describe a plan that you had to change recently',
@@ -10049,13 +10824,14 @@ QUESTIONS = [{'id': 1,
               'whole day, so it was hard to drop it. I knew staying home was right, but I still '
               'felt a bit stuck. At the time I felt quite frustrated, and a bit helpless. I kept '
               "thinking I should be able to handle it, but I just couldn't, and that made me more "
-              "anxious. I didn't know how long it would take, so I just wanted the situation to be "
-              "over. Later I felt a bit better, but I still remember how stuck I was. That's how I "
-              'felt about it.',
+              "anxious. The more I tried, the more nervous I became. I didn't know how long it "
+              'would take, so I just wanted the situation to be over. It was hard to focus on '
+              'anything else at that point. Later I felt a bit better, but I still remember how '
+              "stuck I was. That's how I felt about it.",
   'sampleZh': '本想周日看展，家里临时需要留下；When this happened（正面回答 → 来源或举例）；What made you change the plan（正面回答 '
               '→ 原因）；What the new plan was（正面回答 → 来源或举例）；And how you felt about the change（正面回答 → '
-              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
-  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'materialHint': '',
   'directionId': 'group-H',
   'directionName': '本想周日看展，家里临时需要留下',
@@ -10066,24 +10842,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 4,
   'spiritName': '着急、卡住、无奈',
   'spiritNote': '第4类',
-  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritZhSteps': ['当时又着急又无奈',
+                    '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                    '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
+                    '后来好一点，但还记得当时有多卡住'],
   'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
-              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
-              'know how long it would take, so I just wanted the situation to be over. Later I '
-              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
-              'it.',
-  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              "be able to handle it, but I just couldn't, and that made me more anxious. The more "
+              "I tried, the more nervous I became. I didn't know how long it would take, so I just "
+              'wanted the situation to be over. It was hard to focus on anything else at that '
+              "point. Later I felt a bit better, but I still remember how stuck I was. That's how "
+              'I felt about it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束；那时很难专心做别的事', 'en': ''},
                   {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
                   {'id': 'spirit-4-en',
                    'zh': '口说英文',
                    'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
                          "I should be able to handle it, but I just couldn't, and that made me "
-                         "more anxious. I didn't know how long it would take, so I just wanted the "
-                         'situation to be over. Later I felt a bit better, but I still remember '
-                         "how stuck I was. That's how I felt about it."}],
+                         "more anxious. The more I tried, the more nervous I became. I didn't know "
+                         'how long it would take, so I just wanted the situation to be over. It '
+                         'was hard to focus on anything else at that point. Later I felt a bit '
+                         "better, but I still remember how stuck I was. That's how I felt about "
+                         'it.'}],
   'gainEn': '',
   'feelIds': ['spirit-4'],
   'cueSteps': [{'cue': 'When this happened',
@@ -10213,7 +10995,15 @@ QUESTIONS = [{'id': 1,
                     'line': "正面回答：At the time I felt frustrated and a bit helpless → 原因：I'd "
                             'already planned the whole day, so it was hard to drop it. I knew '
                             'staying home was right, but I still felt a bit stuck',
-                    'cue': 'And how you felt about the change'}]},
+                    'cue': 'And how you felt about the change'}],
+  'spiritEnSteps': ['At the time I felt quite frustrated, and a bit helpless.',
+                    "I kept thinking I should be able to handle it, but I just couldn't, and that "
+                    'made me more anxious. The more I tried, the more nervous I became.',
+                    "I didn't know how long it would take, so I just wanted the situation to be "
+                    'over. It was hard to focus on anything else at that point.',
+                    "Later I felt a bit better, but I still remember how stuck I was. That's how I "
+                    'felt about it.'],
+  'spiritVariant': ''},
  {'id': 55,
   'title': '商业上很成功的人',
   'q': 'Describe a person you know who has a successful business',
@@ -10242,15 +11032,17 @@ QUESTIONS = [{'id': 1,
               "because he has regular customers and he's careful about quality and opening hours. "
               'People trust him, so they keep coming back, and for now it works well. I think so '
               'because this is how he/she usually is, not just once. You can see it in the way '
-              "he/she does things, and it doesn't feel like a show for other people. Over time, "
-              "that same quality keeps showing up, so it isn't a lucky moment. I didn't come to "
-              "this idea after only one day. That's why I think the business is successful.",
+              "he/she does things, and it doesn't feel like a show for other people. It comes "
+              'across as something completely natural, even in small everyday situations. Over '
+              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
+              'to this idea after only one day. Other people who know him/her would probably say '
+              "the same. That's why I think the business is successful.",
   'sampleZh': '经营小店的熟人；Who this person is（正面回答 → 来源或举例）；How you got to know him/her（正面回答 → '
               '来源或举例）；Why and how he/she started the business（正面回答 → 时间线+行为描述）；What business '
               'he/she does（正面回答 → 来源或举例）；And explain why you think the business is successful（正面回答 '
               '→ '
-              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这门生意是成功的',
-  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这门生意是成功的',
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得这门生意是成功的',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得这门生意是成功的',
   'materialHint': '',
   'directionId': 'group-G',
   'directionName': '经营小店的熟人',
@@ -10262,24 +11054,28 @@ QUESTIONS = [{'id': 1,
   'spiritName': '为什么觉得是这样（判断，不是心情）',
   'spiritNote': '第7类',
   'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                    '从他做事的方式能看出来，不像做给别人看',
-                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                     '所以我才觉得这门生意是成功的'],
   'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
-              "the way he/she does things, and it doesn't feel like a show for other people. Over "
-              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
-              "to this idea after only one day. That's why I think the business is successful.",
-  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得这门生意是成功的',
+              "the way he/she does things, and it doesn't feel like a show for other people. It "
+              'comes across as something completely natural, even in small everyday situations. '
+              "Over time, that same quality keeps showing up, so it isn't a lucky moment. I didn't "
+              'come to this idea after only one day. Other people who know him/her would probably '
+              "say the same. That's why I think the business is successful.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得这门生意是成功的',
   'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说', 'en': ''},
                   {'id': 'spirit-7', 'zh': '所以我才觉得这门生意是成功的', 'en': ''},
                   {'id': 'spirit-7-en',
                    'zh': '口说英文',
                    'en': 'I think so because this is how he/she usually is, not just once. You can '
                          "see it in the way he/she does things, and it doesn't feel like a show "
-                         'for other people. Over time, that same quality keeps showing up, so it '
-                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         'for other people. It comes across as something completely natural, even '
+                         'in small everyday situations. Over time, that same quality keeps showing '
+                         "up, so it isn't a lucky moment. I didn't come to this idea after only "
+                         'one day. Other people who know him/her would probably say the same. '
                          "That's why I think the business is successful."}],
   'gainEn': '',
   'feelIds': ['spirit-7'],
@@ -10435,7 +11231,16 @@ QUESTIONS = [{'id': 1,
                     'line': "正面回答：I think it's successful because he has regular customers and "
                             "he's careful about quality and opening hours → 原因：People trust him, "
                             'so they keep coming back, and for now it works well',
-                    'cue': 'And explain why you think the business is successful'}]},
+                    'cue': 'And explain why you think the business is successful'}],
+  'spiritEnSteps': ['I think so because this is how he/she usually is, not just once.',
+                    "You can see it in the way he/she does things, and it doesn't feel like a show "
+                    'for other people. It comes across as something completely natural, even in '
+                    'small everyday situations.',
+                    "Over time, that same quality keeps showing up, so it isn't a lucky moment. I "
+                    "didn't come to this idea after only one day. Other people who know him/her "
+                    'would probably say the same.',
+                    "That's why I think the business is successful."],
+  'spiritVariant': ''},
  {'id': 56,
   'title': '想从事医疗行业的人',
   'q': 'Describe a person you know who would like to choose a career in the medical field (e.g. a '
@@ -10465,13 +11270,15 @@ QUESTIONS = [{'id': 1,
               "it's not just a job; it's a way to do something useful every day. That's why she's "
               'set on this career. I think they do it because it means something to them, and it '
               "fits that situation or that occasion. It isn't just a random choice; people have a "
-              'reason to care about it. When you look at it that way, it feels natural that they '
-              "would do this, and it isn't hard to understand. That's why people care about it.",
+              'reason to care about it. There is usually something behind it that connects with '
+              'their own lives or values. When you look at it that way, it feels natural that they '
+              "would do this, and it isn't hard to understand. In the same position, I think many "
+              "people would feel the same way. That's why people care about it.",
   'sampleZh': '想走医疗方向的同学或亲友；When you knew him/her（正面回答 → 来源或举例）；When he/she started to think about '
               'that（正面回答 → 来源或举例）；What he/she would like to do（正面回答 → 来源或举例）；And explain why '
               'he/she would like to choose this career（正面回答 → '
-              '原因）；精神：他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
-  'endingTip': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+              '原因）；精神：他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西；这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感；所以人们才会关心',
+  'endingTip': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西；这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感；所以人们才会关心',
   'materialHint': '',
   'directionId': 'group-G',
   'directionName': '想走医疗方向的同学或亲友',
@@ -10480,25 +11287,32 @@ QUESTIONS = [{'id': 1,
   'studentTip': '',
   'anchorId': 'group-G',
   'spiritNum': 8,
-  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 我自己的理由',
+  'spiritName': '为什么这样选 / 为什么这样做（理由，不是心情） · 别人的理由',
   'spiritNote': '8B',
-  'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合', '不是随便做的，人们有理由在意', '这么看就很自然，也不难理解', '所以人们才会关心'],
+  'spiritZhSteps': ['他们这样做，是因为这对他们有意义，也适合那个场合',
+                    '不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西',
+                    '这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感',
+                    '所以人们才会关心'],
   'spiritEn': 'I think they do it because it means something to them, and it fits that situation '
               "or that occasion. It isn't just a random choice; people have a reason to care about "
-              'it. When you look at it that way, it feels natural that they would do this, and it '
-              "isn't hard to understand. That's why people care about it.",
-  'spiritZh': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；这么看就很自然，也不难理解；所以人们才会关心',
+              'it. There is usually something behind it that connects with their own lives or '
+              'values. When you look at it that way, it feels natural that they would do this, and '
+              "it isn't hard to understand. In the same position, I think many people would feel "
+              "the same way. That's why people care about it.",
+  'spiritZh': '他们这样做，是因为这对他们有意义，也适合那个场合；不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西；这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感；所以人们才会关心',
   'spiritItems': [{'id': 'spirit-8', 'zh': '他们这样做，是因为这对他们有意义，也适合那个场合', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '不是随便做的，人们有理由在意', 'en': ''},
-                  {'id': 'spirit-8', 'zh': '这么看就很自然，也不难理解', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '不是随便做的，人们有理由在意；背后往往有和他们生活或价值观相关的东西', 'en': ''},
+                  {'id': 'spirit-8', 'zh': '这么看就很自然，也不难理解；换作同样的处境，很多人也会有同感', 'en': ''},
                   {'id': 'spirit-8', 'zh': '所以人们才会关心', 'en': ''},
                   {'id': 'spirit-8-en',
                    'zh': '口说英文',
                    'en': 'I think they do it because it means something to them, and it fits that '
                          "situation or that occasion. It isn't just a random choice; people have a "
-                         'reason to care about it. When you look at it that way, it feels natural '
-                         "that they would do this, and it isn't hard to understand. That's why "
-                         'people care about it.'}],
+                         'reason to care about it. There is usually something behind it that '
+                         'connects with their own lives or values. When you look at it that way, '
+                         "it feels natural that they would do this, and it isn't hard to "
+                         'understand. In the same position, I think many people would feel the '
+                         "same way. That's why people care about it."}],
   'gainEn': '',
   'feelIds': ['spirit-8'],
   'cueSteps': [{'cue': 'When you knew him/her',
@@ -10635,7 +11449,16 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：She wants to help people who are ill, and she feels the work is '
                             "meaningful → 原因：For her, it's not just a job; it's a way to do "
                             "something useful every day. That's why she's set on this career",
-                    'cue': 'And explain why he/she would like to choose this career'}]},
+                    'cue': 'And explain why he/she would like to choose this career'}],
+  'spiritEnSteps': ['I think they do it because it means something to them, and it fits that '
+                    'situation or that occasion.',
+                    "It isn't just a random choice; people have a reason to care about it. There "
+                    'is usually something behind it that connects with their own lives or values.',
+                    'When you look at it that way, it feels natural that they would do this, and '
+                    "it isn't hard to understand. In the same position, I think many people would "
+                    'feel the same way.',
+                    "That's why people care about it."],
+  'spiritVariant': '8B'},
  {'id': 57,
   'title': '想颁布的新法律',
   'q': 'Describe a new law you would like to introduce in your country',
@@ -10663,14 +11486,16 @@ QUESTIONS = [{'id': 1,
               "of rule is useful, even if it's not always convenient. I'd support it, though it "
               "might be a hassle sometimes. I think this law is useful. It's not always "
               'convenient, and some people may find it hard at first, but I still think it '
-              'matters. If more people followed it, things could be a bit better organised, though '
-              "I don't think it would solve everything overnight. Even so, I still think we need "
-              "this kind of rule. That's how I feel about this law.",
+              "matters. Without a clear rule, many people simply wouldn't change their habits. If "
+              "more people followed it, things could be a bit better organised, though I don't "
+              'think it would solve everything overnight. Over time, small changes could add up to '
+              "something useful. Even so, I still think we need this kind of rule. That's how I "
+              'feel about this law.',
   'sampleZh': '希望限制外卖一次性包装；What law it is（正面回答 → 来源或举例）；What changes this law brings（正面回答 → '
               '来源或举例）；Whether this new law will be popular（正面回答 → 原因或特点）；How you came up with the '
               'new law（正面回答 → 来源或举例）；And explain how you feel about this new law（正面回答 → '
-              '原因）；精神：觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
-  'endingTip': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+              '原因）；精神：觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯；不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果；即便如此，还是需要这样的规定',
+  'endingTip': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯；不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果；即便如此，还是需要这样的规定',
   'materialHint': '',
   'directionId': 'group-J',
   'directionName': '希望限制外卖一次性包装',
@@ -10682,26 +11507,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '支持、觉得有必要（只用于法律题）',
   'spiritNote': '第6类',
   'spiritZhSteps': ['觉得这条法有用，有必要',
-                    '不是处处方便，开始也可能不习惯，但我仍觉得重要',
-                    '不说能立刻解决所有问题，但会好一点',
+                    '不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯',
+                    '不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果',
                     '即便如此，还是需要这样的规定'],
   'spiritEn': "I think this law is useful. It's not always convenient, and some people may find it "
-              'hard at first, but I still think it matters. If more people followed it, things '
-              "could be a bit better organised, though I don't think it would solve everything "
-              "overnight. Even so, I still think we need this kind of rule. That's how I feel "
-              'about this law.',
-  'spiritZh': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；不说能立刻解决所有问题，但会好一点；即便如此，还是需要这样的规定',
+              'hard at first, but I still think it matters. Without a clear rule, many people '
+              "simply wouldn't change their habits. If more people followed it, things could be a "
+              "bit better organised, though I don't think it would solve everything overnight. "
+              'Over time, small changes could add up to something useful. Even so, I still think '
+              "we need this kind of rule. That's how I feel about this law.",
+  'spiritZh': '觉得这条法有用，有必要；不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯；不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果；即便如此，还是需要这样的规定',
   'spiritItems': [{'id': 'spirit-6', 'zh': '觉得这条法有用，有必要', 'en': ''},
-                  {'id': 'spirit-6', 'zh': '不是处处方便，开始也可能不习惯，但我仍觉得重要', 'en': ''},
-                  {'id': 'spirit-6', 'zh': '不说能立刻解决所有问题，但会好一点', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不是处处方便，开始也可能不习惯，但我仍觉得重要；没有明确规定，很多人不会改变习惯', 'en': ''},
+                  {'id': 'spirit-6', 'zh': '不说能立刻解决所有问题，但会好一点；时间长了，小改变也能积累出有用的效果', 'en': ''},
                   {'id': 'spirit-6', 'zh': '即便如此，还是需要这样的规定', 'en': ''},
                   {'id': 'spirit-6-en',
                    'zh': '口说英文',
                    'en': "I think this law is useful. It's not always convenient, and some people "
-                         'may find it hard at first, but I still think it matters. If more people '
+                         'may find it hard at first, but I still think it matters. Without a clear '
+                         "rule, many people simply wouldn't change their habits. If more people "
                          "followed it, things could be a bit better organised, though I don't "
-                         'think it would solve everything overnight. Even so, I still think we '
-                         "need this kind of rule. That's how I feel about this law."}],
+                         'think it would solve everything overnight. Over time, small changes '
+                         'could add up to something useful. Even so, I still think we need this '
+                         "kind of rule. That's how I feel about this law."}],
   'gainEn': '',
   'feelIds': ['spirit-6'],
   'cueSteps': [{'cue': 'What law it is',
@@ -10846,7 +11674,17 @@ QUESTIONS = [{'id': 1,
                    {'label': '观点',
                     'line': "正面回答：I think this kind of rule is useful, even if it's not always "
                             "convenient → 原因：I'd support it, though it might be a hassle sometimes",
-                    'cue': 'And explain how you feel about this new law'}]},
+                    'cue': 'And explain how you feel about this new law'}],
+  'spiritEnSteps': ['I think this law is useful.',
+                    "It's not always convenient, and some people may find it hard at first, but I "
+                    "still think it matters. Without a clear rule, many people simply wouldn't "
+                    'change their habits.',
+                    'If more people followed it, things could be a bit better organised, though I '
+                    "don't think it would solve everything overnight. Over time, small changes "
+                    'could add up to something useful.',
+                    "Even so, I still think we need this kind of rule. That's how I feel about "
+                    'this law.'],
+  'spiritVariant': ''},
  {'id': 58,
   'title': '喜欢在家/花园种菜的人',
   'q': 'Describe a person who loves to grow plants (e.g. vegetables, flowers) at home or in the '
@@ -10873,14 +11711,16 @@ QUESTIONS = [{'id': 1,
               'plants because it gives her something regular to do, and she likes seeing them '
               'grow. It also fits her quiet daily routine, so she can enjoy it without any stress. '
               'I think so because this is how he/she usually is, not just once. You can see it in '
-              "the way he/she does things, and it doesn't feel like a show for other people. Over "
-              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
-              "to this idea after only one day. That's why I think he/she loves growing plants.",
+              "the way he/she does things, and it doesn't feel like a show for other people. It "
+              'comes across as something completely natural, even in small everyday situations. '
+              "Over time, that same quality keeps showing up, so it isn't a lucky moment. I didn't "
+              'come to this idea after only one day. Other people who know him/her would probably '
+              "say the same. That's why I think he/she loves growing plants.",
   'sampleZh': '奶奶在家或院子里种花种菜；Who this person is（正面回答 → 来源或举例）；What plants he/she grows（正面回答 → '
               '来源或举例）；How he/she grows the plants（正面回答 → 时间线+行为描述）；And explain why he/she loves '
               'growing plants（正面回答 → '
-              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她爱种植物',
-  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她爱种植物',
+              '原因）；精神：我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得她爱种植物',
+  'endingTip': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得她爱种植物',
   'materialHint': '',
   'directionId': 'group-B',
   'directionName': '奶奶在家或院子里种花种菜',
@@ -10892,24 +11732,28 @@ QUESTIONS = [{'id': 1,
   'spiritName': '为什么觉得是这样（判断，不是心情）',
   'spiritNote': '第7类',
   'spiritZhSteps': ['我这样看，是因为他平时就是这样，不是只有一次',
-                    '从他做事的方式能看出来，不像做给别人看',
-                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断',
+                    '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然',
+                    '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说',
                     '所以我才觉得她爱种植物'],
   'spiritEn': 'I think so because this is how he/she usually is, not just once. You can see it in '
-              "the way he/she does things, and it doesn't feel like a show for other people. Over "
-              "time, that same quality keeps showing up, so it isn't a lucky moment. I didn't come "
-              "to this idea after only one day. That's why I think he/she loves growing plants.",
-  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；所以我才觉得她爱种植物',
+              "the way he/she does things, and it doesn't feel like a show for other people. It "
+              'comes across as something completely natural, even in small everyday situations. '
+              "Over time, that same quality keeps showing up, so it isn't a lucky moment. I didn't "
+              'come to this idea after only one day. Other people who know him/her would probably '
+              "say the same. That's why I think he/she loves growing plants.",
+  'spiritZh': '我这样看，是因为他平时就是这样，不是只有一次；从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然；时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说；所以我才觉得她爱种植物',
   'spiritItems': [{'id': 'spirit-7', 'zh': '我这样看，是因为他平时就是这样，不是只有一次', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看', 'en': ''},
-                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '从他做事的方式能看出来，不像做给别人看；在日常小事里也显得很自然', 'en': ''},
+                  {'id': 'spirit-7', 'zh': '时间久了这点一直在，不是碰运气，也不是看了一天就下的判断；认识他的人多半也会这么说', 'en': ''},
                   {'id': 'spirit-7', 'zh': '所以我才觉得她爱种植物', 'en': ''},
                   {'id': 'spirit-7-en',
                    'zh': '口说英文',
                    'en': 'I think so because this is how he/she usually is, not just once. You can '
                          "see it in the way he/she does things, and it doesn't feel like a show "
-                         'for other people. Over time, that same quality keeps showing up, so it '
-                         "isn't a lucky moment. I didn't come to this idea after only one day. "
+                         'for other people. It comes across as something completely natural, even '
+                         'in small everyday situations. Over time, that same quality keeps showing '
+                         "up, so it isn't a lucky moment. I didn't come to this idea after only "
+                         'one day. Other people who know him/her would probably say the same. '
                          "That's why I think he/she loves growing plants."}],
   'gainEn': '',
   'feelIds': ['spirit-7'],
@@ -11035,7 +11879,16 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：She loves growing plants because it gives her something regular '
                             'to do, and she likes seeing them grow → 原因：It also fits her quiet '
                             'daily routine, so she can enjoy it without any stress',
-                    'cue': 'And explain why he/she loves growing plants'}]},
+                    'cue': 'And explain why he/she loves growing plants'}],
+  'spiritEnSteps': ['I think so because this is how he/she usually is, not just once.',
+                    "You can see it in the way he/she does things, and it doesn't feel like a show "
+                    'for other people. It comes across as something completely natural, even in '
+                    'small everyday situations.',
+                    "Over time, that same quality keeps showing up, so it isn't a lucky moment. I "
+                    "didn't come to this idea after only one day. Other people who know him/her "
+                    'would probably say the same.',
+                    "That's why I think he/she loves growing plants."],
+  'spiritVariant': ''},
  {'id': 59,
   'title': '发小',
   'q': 'Describe a friend from your childhood',
@@ -11064,13 +11917,15 @@ QUESTIONS = [{'id': 1,
               "It feels comfortable to have a friend like that. I really admire him/her, and I'm "
               'grateful for what he/she did for me. When I think about this person, I feel I was '
               'lucky to meet him/her, not just because of one moment, but because of the way '
-              'he/she treats people. I still look up to him/her, and I often remember the things I '
-              "learned from this person. That's how I feel about him/her.",
+              'he/she treats people. He/she is always patient and kind, even when things get '
+              'difficult. I still look up to him/her, and I often remember the things I learned '
+              "from this person. Sometimes I try to follow that example in my own life. That's how "
+              'I feel about him/her.',
   'sampleZh': '发小：从小一起在公园或小区骑车、玩耍；Who he/she is（正面回答 → 来源或举例）；Where and how you met each '
               'other（正面回答 → 来源或举例）；What you often did together（正面回答 → 时间线+行为描述）；And explain what '
               'made you like him/her（正面回答 → '
-              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
-  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              '原因）；精神：佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
+  'endingTip': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'materialHint': '',
   'directionId': 'group-F',
   'directionName': '发小：从小一起在公园或小区骑车、玩耍',
@@ -11082,26 +11937,29 @@ QUESTIONS = [{'id': 1,
   'spiritName': '佩服、感激、有好感',
   'spiritNote': '第2类',
   'spiritZhSteps': ['佩服他，也感激他对我的帮助',
-                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式',
-                    '现在还记得从他那儿学到的，仍然看得上他',
+                    '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善',
+                    '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做',
                     '这就是我对他的感觉'],
   'spiritEn': "I really admire him/her, and I'm grateful for what he/she did for me. When I think "
               'about this person, I feel I was lucky to meet him/her, not just because of one '
-              'moment, but because of the way he/she treats people. I still look up to him/her, '
-              "and I often remember the things I learned from this person. That's how I feel about "
-              'him/her.',
-  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；现在还记得从他那儿学到的，仍然看得上他；这就是我对他的感觉',
+              'moment, but because of the way he/she treats people. He/she is always patient and '
+              'kind, even when things get difficult. I still look up to him/her, and I often '
+              'remember the things I learned from this person. Sometimes I try to follow that '
+              "example in my own life. That's how I feel about him/her.",
+  'spiritZh': '佩服他，也感激他对我的帮助；觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善；现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做；这就是我对他的感觉',
   'spiritItems': [{'id': 'spirit-2', 'zh': '佩服他，也感激他对我的帮助', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式', 'en': ''},
-                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '觉得能认识他很幸运，不只是某一刻，而是他待人的方式；遇到难处时他也总是耐心、和善', 'en': ''},
+                  {'id': 'spirit-2', 'zh': '现在还记得从他那儿学到的，仍然看得上他；有时我也会试着学他那样做', 'en': ''},
                   {'id': 'spirit-2', 'zh': '这就是我对他的感觉', 'en': ''},
                   {'id': 'spirit-2-en',
                    'zh': '口说英文',
                    'en': "I really admire him/her, and I'm grateful for what he/she did for me. "
                          'When I think about this person, I feel I was lucky to meet him/her, not '
                          'just because of one moment, but because of the way he/she treats people. '
-                         'I still look up to him/her, and I often remember the things I learned '
-                         "from this person. That's how I feel about him/her."}],
+                         'He/she is always patient and kind, even when things get difficult. I '
+                         'still look up to him/her, and I often remember the things I learned from '
+                         'this person. Sometimes I try to follow that example in my own life. '
+                         "That's how I feel about him/her."}],
   'gainEn': '',
   'feelIds': ['spirit-2'],
   'cueSteps': [{'cue': 'Who he/she is',
@@ -11236,7 +12094,15 @@ QUESTIONS = [{'id': 1,
                             "it's easy to spend time together → 原因：We don't need to plan much, and "
                             'we can just meet and talk. It feels comfortable to have a friend like '
                             'that',
-                    'cue': 'And explain what made you like him/her'}]},
+                    'cue': 'And explain what made you like him/her'}],
+  'spiritEnSteps': ["I really admire him/her, and I'm grateful for what he/she did for me.",
+                    'When I think about this person, I feel I was lucky to meet him/her, not just '
+                    'because of one moment, but because of the way he/she treats people. He/she is '
+                    'always patient and kind, even when things get difficult.',
+                    'I still look up to him/her, and I often remember the things I learned from '
+                    'this person. Sometimes I try to follow that example in my own life.',
+                    "That's how I feel about him/her."],
+  'spiritVariant': ''},
  {'id': 60,
   'title': '无聊的地方',
   'q': 'Describe a boring place',
@@ -11263,13 +12129,15 @@ QUESTIONS = [{'id': 1,
               'because there was little for me to do, and time felt slow. I would not really want '
               "to go again. It was just not interesting for me. I'm often bored, and I wouldn't "
               "really want to do this again. I keep looking at the time, and it feels like it's "
-              "going on forever, even when it isn't actually that long. I start thinking about "
-              "other things I'd rather do, and I just want it to be over. Afterwards I usually "
-              "feel it wasn't worth my time. That's why I don't really like it.",
+              "going on forever, even when it isn't actually that long. Nothing really holds my "
+              "attention, so my mind keeps wandering. I start thinking about other things I'd "
+              "rather do, and I just want it to be over. I'd much rather be somewhere I can "
+              "actually enjoy myself. Afterwards I usually feel it wasn't worth my time. That's "
+              "why I don't really like it.",
   'sampleZh': '和家人逛大型家具市场；Where it is（正面回答 → 来源或举例）；Who you went there with（正面回答 → 来源或举例）；What you '
               'did there（正面回答 → 时间线+行为描述）；And explain why you think it is a boring place（正面回答 → '
-              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
-  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
+  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
   'materialHint': '',
   'directionId': 'group-H',
   'directionName': '和家人逛大型家具市场',
@@ -11280,24 +12148,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 5,
   'spiritName': '无聊、失望、不想再来',
   'spiritNote': '第5类',
-  'spiritZhSteps': ['觉得无聊，不想再来一次', '老看时间，感觉没完没了，其实时间并没有那么长', '满脑子想做别的，只想快点结束', '事后也觉得不值，所以不喜欢'],
+  'spiritZhSteps': ['觉得无聊，不想再来一次',
+                    '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉',
+                    '满脑子想做别的，只想快点结束；更想待在能真正享受的地方',
+                    '事后也觉得不值，所以不喜欢'],
   'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep looking at the "
               "time, and it feels like it's going on forever, even when it isn't actually that "
-              "long. I start thinking about other things I'd rather do, and I just want it to be "
-              "over. Afterwards I usually feel it wasn't worth my time. That's why I don't really "
-              'like it.',
-  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+              'long. Nothing really holds my attention, so my mind keeps wandering. I start '
+              "thinking about other things I'd rather do, and I just want it to be over. I'd much "
+              'rather be somewhere I can actually enjoy myself. Afterwards I usually feel it '
+              "wasn't worth my time. That's why I don't really like it.",
+  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
   'spiritItems': [{'id': 'spirit-5', 'zh': '觉得无聊，不想再来一次', 'en': ''},
-                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长', 'en': ''},
-                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束；更想待在能真正享受的地方', 'en': ''},
                   {'id': 'spirit-5', 'zh': '事后也觉得不值，所以不喜欢', 'en': ''},
                   {'id': 'spirit-5-en',
                    'zh': '口说英文',
                    'en': "I'm often bored, and I wouldn't really want to do this again. I keep "
                          "looking at the time, and it feels like it's going on forever, even when "
-                         "it isn't actually that long. I start thinking about other things I'd "
-                         'rather do, and I just want it to be over. Afterwards I usually feel it '
-                         "wasn't worth my time. That's why I don't really like it."}],
+                         "it isn't actually that long. Nothing really holds my attention, so my "
+                         "mind keeps wandering. I start thinking about other things I'd rather do, "
+                         "and I just want it to be over. I'd much rather be somewhere I can "
+                         "actually enjoy myself. Afterwards I usually feel it wasn't worth my "
+                         "time. That's why I don't really like it."}],
   'gainEn': '',
   'feelIds': ['spirit-5'],
   'cueSteps': [{'cue': 'Where it is',
@@ -11427,7 +12301,16 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I think it is boring because there was little for me to do, and '
                             'time felt slow → 原因：I would not really want to go again. It was just '
                             'not interesting for me',
-                    'cue': 'And explain why you think it is a boring place'}]},
+                    'cue': 'And explain why you think it is a boring place'}],
+  'spiritEnSteps': ["I'm often bored, and I wouldn't really want to do this again.",
+                    "I keep looking at the time, and it feels like it's going on forever, even "
+                    "when it isn't actually that long. Nothing really holds my attention, so my "
+                    'mind keeps wandering.',
+                    "I start thinking about other things I'd rather do, and I just want it to be "
+                    "over. I'd much rather be somewhere I can actually enjoy myself.",
+                    "Afterwards I usually feel it wasn't worth my time. That's why I don't really "
+                    'like it.'],
+  'spiritVariant': ''},
  {'id': 61,
   'title': '早起经历',
   'q': 'Describe a time when you got up early',
@@ -11450,13 +12333,14 @@ QUESTIONS = [{'id': 1,
               'tired and a bit helpless. Because it was so early and I would rather have stayed in '
               "bed. I just wanted to sleep more, but I couldn't. At the time I felt quite "
               'frustrated, and a bit helpless. I kept thinking I should be able to handle it, but '
-              "I just couldn't, and that made me more anxious. I didn't know how long it would "
-              'take, so I just wanted the situation to be over. Later I felt a bit better, but I '
-              "still remember how stuck I was. That's how I felt about it.",
+              "I just couldn't, and that made me more anxious. The more I tried, the more nervous "
+              "I became. I didn't know how long it would take, so I just wanted the situation to "
+              'be over. It was hard to focus on anything else at that point. Later I felt a bit '
+              "better, but I still remember how stuck I was. That's how I felt about it.",
   'sampleZh': '周六早起赶火车去看家人；When it was（正面回答 → 来源或举例）；What you did（正面回答 → 时间线+行为描述）；Why you got up '
               'early（正面回答 → 原因）；And how you felt about it（正面回答 → '
-              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
-  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              '原因）；精神：当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
+  'endingTip': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'materialHint': '',
   'directionId': 'group-H',
   'directionName': '周六早起赶火车去看家人',
@@ -11467,24 +12351,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 4,
   'spiritName': '着急、卡住、无奈',
   'spiritNote': '第4类',
-  'spiritZhSteps': ['当时又着急又无奈', '觉得自己该能处理好，可就是做不到，反而更急', '不知道还要卡多久，只想快点结束', '后来好一点，但还记得当时有多卡住'],
+  'spiritZhSteps': ['当时又着急又无奈',
+                    '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张',
+                    '不知道还要卡多久，只想快点结束；那时很难专心做别的事',
+                    '后来好一点，但还记得当时有多卡住'],
   'spiritEn': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking I should '
-              "be able to handle it, but I just couldn't, and that made me more anxious. I didn't "
-              'know how long it would take, so I just wanted the situation to be over. Later I '
-              "felt a bit better, but I still remember how stuck I was. That's how I felt about "
-              'it.',
-  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；不知道还要卡多久，只想快点结束；后来好一点，但还记得当时有多卡住',
+              "be able to handle it, but I just couldn't, and that made me more anxious. The more "
+              "I tried, the more nervous I became. I didn't know how long it would take, so I just "
+              'wanted the situation to be over. It was hard to focus on anything else at that '
+              "point. Later I felt a bit better, but I still remember how stuck I was. That's how "
+              'I felt about it.',
+  'spiritZh': '当时又着急又无奈；觉得自己该能处理好，可就是做不到，反而更急；越试越紧张；不知道还要卡多久，只想快点结束；那时很难专心做别的事；后来好一点，但还记得当时有多卡住',
   'spiritItems': [{'id': 'spirit-4', 'zh': '当时又着急又无奈', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急', 'en': ''},
-                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '觉得自己该能处理好，可就是做不到，反而更急；越试越紧张', 'en': ''},
+                  {'id': 'spirit-4', 'zh': '不知道还要卡多久，只想快点结束；那时很难专心做别的事', 'en': ''},
                   {'id': 'spirit-4', 'zh': '后来好一点，但还记得当时有多卡住', 'en': ''},
                   {'id': 'spirit-4-en',
                    'zh': '口说英文',
                    'en': 'At the time I felt quite frustrated, and a bit helpless. I kept thinking '
                          "I should be able to handle it, but I just couldn't, and that made me "
-                         "more anxious. I didn't know how long it would take, so I just wanted the "
-                         'situation to be over. Later I felt a bit better, but I still remember '
-                         "how stuck I was. That's how I felt about it."}],
+                         "more anxious. The more I tried, the more nervous I became. I didn't know "
+                         'how long it would take, so I just wanted the situation to be over. It '
+                         'was hard to focus on anything else at that point. Later I felt a bit '
+                         "better, but I still remember how stuck I was. That's how I felt about "
+                         'it.'}],
   'gainEn': '',
   'feelIds': ['spirit-4'],
   'cueSteps': [{'cue': 'When it was',
@@ -11606,7 +12496,15 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I felt tired and a bit helpless → 原因：Because it was so early and '
                             'I would rather have stayed in bed. I just wanted to sleep more, but I '
                             "couldn't",
-                    'cue': 'And how you felt about it'}]},
+                    'cue': 'And how you felt about it'}],
+  'spiritEnSteps': ['At the time I felt quite frustrated, and a bit helpless.',
+                    "I kept thinking I should be able to handle it, but I just couldn't, and that "
+                    'made me more anxious. The more I tried, the more nervous I became.',
+                    "I didn't know how long it would take, so I just wanted the situation to be "
+                    'over. It was hard to focus on anything else at that point.',
+                    "Later I felt a bit better, but I still remember how stuck I was. That's how I "
+                    'felt about it.'],
+  'spiritVariant': ''},
  {'id': 62,
   'title': '有趣视频',
   'q': 'Describe an interesting video',
@@ -11635,11 +12533,12 @@ QUESTIONS = [{'id': 1,
               "Whenever I'm there, I feel relaxed, and I can forget about my usual stress for a "
               "while. I don't have to rush, and my mind feels clearer than it does on a normal "
               'day. When I leave, I already want to go again, because that easy feeling stays with '
-              "me for a bit. That's why I enjoy it, and that's why I'd like to go back.",
+              'me for a bit. Even on a busy day, just thinking about it can put me in a better '
+              "mood and make me smile. That's why I enjoy it, and that's why I'd like to go back.",
   'sampleZh': '同学推荐的一条家常菜短视频；When and where you watched it（正面回答 → 来源或举例）；What it is about（正面回答 → '
               '来源或举例）；Why you watched it（正面回答 → 原因）；And explain how you feel about it（正面回答 → '
-              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
-  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              '原因）；精神：喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
+  'endingTip': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'materialHint': '',
   'directionId': 'group-I',
   'directionName': '同学推荐的一条家常菜短视频',
@@ -11650,24 +12549,26 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 1,
   'spiritName': '喜欢、放松、还想再来',
   'spiritNote': '第1类',
-  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来', '所以我喜欢，还想再去'],
+  'spiritZhSteps': ['喜欢这里', '一到就放松，能暂时忘掉平时的压力，也不用赶', '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', '所以我喜欢，还想再去'],
   'spiritEn': "I really like it. Whenever I'm there, I feel relaxed, and I can forget about my "
               "usual stress for a while. I don't have to rush, and my mind feels clearer than it "
               'does on a normal day. When I leave, I already want to go again, because that easy '
-              "feeling stays with me for a bit. That's why I enjoy it, and that's why I'd like to "
-              'go back.',
-  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；所以我喜欢，还想再去',
+              'feeling stays with me for a bit. Even on a busy day, just thinking about it can put '
+              "me in a better mood and make me smile. That's why I enjoy it, and that's why I'd "
+              'like to go back.',
+  'spiritZh': '喜欢这里；一到就放松，能暂时忘掉平时的压力，也不用赶；离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好；所以我喜欢，还想再去',
   'spiritItems': [{'id': 'spirit-1', 'zh': '喜欢这里', 'en': ''},
                   {'id': 'spirit-1', 'zh': '一到就放松，能暂时忘掉平时的压力，也不用赶', 'en': ''},
-                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来', 'en': ''},
+                  {'id': 'spirit-1', 'zh': '离开时这感觉还在，已经想再来；忙的时候想起来也会心情变好', 'en': ''},
                   {'id': 'spirit-1', 'zh': '所以我喜欢，还想再去', 'en': ''},
                   {'id': 'spirit-1-en',
                    'zh': '口说英文',
                    'en': "I really like it. Whenever I'm there, I feel relaxed, and I can forget "
                          "about my usual stress for a while. I don't have to rush, and my mind "
                          'feels clearer than it does on a normal day. When I leave, I already want '
-                         "to go again, because that easy feeling stays with me for a bit. That's "
-                         "why I enjoy it, and that's why I'd like to go back."}],
+                         'to go again, because that easy feeling stays with me for a bit. Even on '
+                         'a busy day, just thinking about it can put me in a better mood and make '
+                         "me smile. That's why I enjoy it, and that's why I'd like to go back."}],
   'gainEn': '',
   'feelIds': ['spirit-1'],
   'cueSteps': [{'cue': 'When and where you watched it',
@@ -11799,7 +12700,16 @@ QUESTIONS = [{'id': 1,
                     'line': '正面回答：I found it clear and interesting, and I would watch this kind of '
                             'video again → 原因：It was useful, so I saved it to watch later. I even '
                             'tried the dish myself the next weekend, and it turned out pretty well',
-                    'cue': 'And explain how you feel about it'}]},
+                    'cue': 'And explain how you feel about it'}],
+  'spiritEnSteps': ['I really like it.',
+                    "Whenever I'm there, I feel relaxed, and I can forget about my usual stress "
+                    "for a while. I don't have to rush, and my mind feels clearer than it does on "
+                    'a normal day.',
+                    'When I leave, I already want to go again, because that easy feeling stays '
+                    'with me for a bit. Even on a busy day, just thinking about it can put me in a '
+                    'better mood and make me smile.',
+                    "That's why I enjoy it, and that's why I'd like to go back."],
+  'spiritVariant': ''},
  {'id': 63,
   'title': '喜欢或不喜欢的高建筑',
   'q': 'Describe a tall building you like or dislike',
@@ -11826,13 +12736,15 @@ QUESTIONS = [{'id': 1,
               "heavy and not friendly. I wouldn't go there unless I had to. It just makes me feel "
               "a bit small and uncomfortable. I'm often bored, and I wouldn't really want to do "
               "this again. I keep looking at the time, and it feels like it's going on forever, "
-              "even when it isn't actually that long. I start thinking about other things I'd "
-              "rather do, and I just want it to be over. Afterwards I usually feel it wasn't worth "
-              "my time. That's why I don't really like it.",
+              "even when it isn't actually that long. Nothing really holds my attention, so my "
+              "mind keeps wandering. I start thinking about other things I'd rather do, and I just "
+              "want it to be over. I'd much rather be somewhere I can actually enjoy myself. "
+              "Afterwards I usually feel it wasn't worth my time. That's why I don't really like "
+              'it.',
   'sampleZh': '不太喜欢的高办公楼；What it is used for（正面回答 → 来源或举例）；Where it is（正面回答 → 来源或举例）；What it looks '
               'like（正面回答 → 来源或举例）；And explain why you like/dislike it（正面回答 → '
-              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
-  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+              '原因）；精神：觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
+  'endingTip': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
   'materialHint': '',
   'directionId': 'group-D',
   'directionName': '不太喜欢的高办公楼',
@@ -11843,24 +12755,30 @@ QUESTIONS = [{'id': 1,
   'spiritNum': 5,
   'spiritName': '无聊、失望、不想再来',
   'spiritNote': '第5类',
-  'spiritZhSteps': ['觉得无聊，不想再来一次', '老看时间，感觉没完没了，其实时间并没有那么长', '满脑子想做别的，只想快点结束', '事后也觉得不值，所以不喜欢'],
+  'spiritZhSteps': ['觉得无聊，不想再来一次',
+                    '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉',
+                    '满脑子想做别的，只想快点结束；更想待在能真正享受的地方',
+                    '事后也觉得不值，所以不喜欢'],
   'spiritEn': "I'm often bored, and I wouldn't really want to do this again. I keep looking at the "
               "time, and it feels like it's going on forever, even when it isn't actually that "
-              "long. I start thinking about other things I'd rather do, and I just want it to be "
-              "over. Afterwards I usually feel it wasn't worth my time. That's why I don't really "
-              'like it.',
-  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；满脑子想做别的，只想快点结束；事后也觉得不值，所以不喜欢',
+              'long. Nothing really holds my attention, so my mind keeps wandering. I start '
+              "thinking about other things I'd rather do, and I just want it to be over. I'd much "
+              'rather be somewhere I can actually enjoy myself. Afterwards I usually feel it '
+              "wasn't worth my time. That's why I don't really like it.",
+  'spiritZh': '觉得无聊，不想再来一次；老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉；满脑子想做别的，只想快点结束；更想待在能真正享受的地方；事后也觉得不值，所以不喜欢',
   'spiritItems': [{'id': 'spirit-5', 'zh': '觉得无聊，不想再来一次', 'en': ''},
-                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长', 'en': ''},
-                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '老看时间，感觉没完没了，其实时间并没有那么长；没什么能吸引我，注意力老是跑掉', 'en': ''},
+                  {'id': 'spirit-5', 'zh': '满脑子想做别的，只想快点结束；更想待在能真正享受的地方', 'en': ''},
                   {'id': 'spirit-5', 'zh': '事后也觉得不值，所以不喜欢', 'en': ''},
                   {'id': 'spirit-5-en',
                    'zh': '口说英文',
                    'en': "I'm often bored, and I wouldn't really want to do this again. I keep "
                          "looking at the time, and it feels like it's going on forever, even when "
-                         "it isn't actually that long. I start thinking about other things I'd "
-                         'rather do, and I just want it to be over. Afterwards I usually feel it '
-                         "wasn't worth my time. That's why I don't really like it."}],
+                         "it isn't actually that long. Nothing really holds my attention, so my "
+                         "mind keeps wandering. I start thinking about other things I'd rather do, "
+                         "and I just want it to be over. I'd much rather be somewhere I can "
+                         "actually enjoy myself. Afterwards I usually feel it wasn't worth my "
+                         "time. That's why I don't really like it."}],
   'gainEn': '',
   'feelIds': ['spirit-5'],
   'cueSteps': [{'cue': 'What it is used for',
@@ -11992,4 +12910,13 @@ QUESTIONS = [{'id': 1,
                     'line': "正面回答：I don't really like standing under it because it feels heavy and "
                             "not friendly → 原因：I wouldn't go there unless I had to. It just makes "
                             'me feel a bit small and uncomfortable',
-                    'cue': 'And explain why you like/dislike it'}]}]
+                    'cue': 'And explain why you like/dislike it'}],
+  'spiritEnSteps': ["I'm often bored, and I wouldn't really want to do this again.",
+                    "I keep looking at the time, and it feels like it's going on forever, even "
+                    "when it isn't actually that long. Nothing really holds my attention, so my "
+                    'mind keeps wandering.',
+                    "I start thinking about other things I'd rather do, and I just want it to be "
+                    "over. I'd much rather be somewhere I can actually enjoy myself.",
+                    "Afterwards I usually feel it wasn't worth my time. That's why I don't really "
+                    'like it.'],
+  'spiritVariant': ''}]

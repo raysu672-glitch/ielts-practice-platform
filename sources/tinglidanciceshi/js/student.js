@@ -230,8 +230,12 @@ function renderJianyaHomeworkBanner(pending) {
         if (code) {
             html += ' <span style="color:#b0b7c3;font-weight:500;">' + escapeHtml(code) + '</span>';
         }
+        var dueMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(a.dueAt || ''));
+        var dueText = dueMatch
+            ? ' · 截止 ' + new Date(Number(dueMatch[1]), Number(dueMatch[2]) - 1, Number(dueMatch[3])).toLocaleDateString('zh-CN')
+            : '';
         html += '<div style="color:#9a3412;font-size:0.9rem;margin-top:2px;">' +
-            subj + ' · 已交 ' + done + '/' + total + ' ' + unit + '</div></div>';
+            subj + ' · 已交 ' + done + '/' + total + ' ' + unit + dueText + '</div></div>';
         html += '<button class="btn btn-primary" type="button" onclick="openJianyaHomework(\'' +
             aid + '\')">去完成</button></div>';
     });
@@ -543,7 +547,7 @@ function inferContentRefFromUnitId(unitId, moduleType) {
     }
     if (rawMt === 'speaking_p2_apply' || /^speaking_p2_apply_u\d+$/i.test(String(unitId || ''))) {
         const from = idx * 5;
-        const to = Math.min(55, from + 4);
+        const to = Math.min(62, from + 4);
         const indexes = [];
         for (let i = from; i <= to; i++) indexes.push(i);
         return { questionIndexes: indexes, from: from, to: to, scope_total: indexes.length };
@@ -599,21 +603,24 @@ function speakingUnitTestUrl(moduleType, contentRef, unitId) {
     const mt = String(moduleType || '');
     const ref = contentRef || {};
     if (mt === 'speaking_p1' || /^speaking_p1_/.test(String(unitId || ''))) {
-        return '/kouyulianxi/index.html?build=20260827d&part=p1&mode=test';
+        return '/kouyulianxi/index.html?build=20261228p1test&part=p1&p1test=1';
     }
     if (mt === 'speaking_complex' || /^speaking_complex_/.test(String(unitId || ''))) {
-        let url = '/kouyulianxi/index.html?part=p1&p1=complex';
+        let url = '/kouyulianxi/complex-sentences.html?complextest=1&cv=20261228complex';
         if (ref.kind) url += '&kind=' + encodeURIComponent(ref.kind);
         if (ref.id) url += '&id=' + encodeURIComponent(ref.id);
         return url;
     }
     if (mt === 'speaking_p2_material' || /^speaking_p2_mat_/.test(String(unitId || ''))) {
-        let url = '/kouyulianxi/index.html?part=p2&mode=memorize';
-        if (ref.materialId) url += '&material=' + encodeURIComponent(ref.materialId);
+        let url = '/kouyulianxi/index.html?part=p2&mode=memorize&p2test=1';
+        const mid = ref.materialId || String(unitId || '').replace(/^speaking_p2_mat_/, '');
+        if (mid && (ref.materialId || /^speaking_p2_mat_/.test(String(unitId || '')))) {
+            url += '&material=' + encodeURIComponent(mid);
+        }
         return url;
     }
     if (mt === 'speaking_p2_apply' || /^speaking_p2_apply_/.test(String(unitId || ''))) {
-        return '/kouyulianxi/index.html?part=p2&mode=apply';
+        return '/kouyulianxi/index.html?part=p2&mode=apply&p2applytest=1';
     }
     return '';
 }
@@ -705,7 +712,35 @@ async function openStageTest(it) {
         await startTest(hasGroup ? 'unit' : 'random', modId, { content_ref: contentRef });
         return;
     }
-    const speakingUrl = speakingUnitTestUrl(rawModuleType, contentRef, unitFromTest);
+    let speakingUrl = speakingUnitTestUrl(rawModuleType, contentRef, unitFromTest);
+    if (rawModuleType === 'speaking_p2_material' && covered.length > 1) {
+        const mats = covered.map(function(id) { return String(id).replace(/^speaking_p2_mat_/, ''); });
+        speakingUrl = '/kouyulianxi/index.html?part=p2&mode=memorize&p2test=1&materials=' + encodeURIComponent(mats.join(','));
+        contentRef = null;
+        window._currentTaskContext.content_ref = null;
+    }
+    if (rawModuleType === 'speaking_p1' && covered.length > 1) {
+        speakingUrl = '/kouyulianxi/index.html?build=20261228p1test&part=p1&p1test=1&units=' + encodeURIComponent(covered.join(','));
+        contentRef = null;
+        window._currentTaskContext.content_ref = null;
+    }
+    if (rawModuleType === 'speaking_complex' && covered.length > 1) {
+        speakingUrl = '/kouyulianxi/complex-sentences.html?complextest=1&cv=20261228complex&units=' + encodeURIComponent(covered.join(','));
+        contentRef = null;
+        window._currentTaskContext.content_ref = null;
+    }
+    if (rawModuleType === 'speaking_p2_apply' && covered.length > 1) {
+        speakingUrl = '/kouyulianxi/index.html?part=p2&mode=apply&p2applytest=1&units=' + encodeURIComponent(covered.join(','));
+        contentRef = null;
+        window._currentTaskContext.content_ref = null;
+    }
+    if (rawModuleType === 'listening_p4_speed' && mod && mod.test_url && contentRef && contentRef.lessonId) {
+        // 跟读按单元练习，达标后由跟读页自己记过关
+        clearPendingStageTest();
+        window._currentTaskContext = { unit_id: unitFromTest || '', content_ref: contentRef };
+        await openGenericIframe(modId, modName, appendModuleParams(mod.test_url, contentRefToQueryParams(contentRef)), 'study');
+        return;
+    }
     const testUrl = speakingUrl || ((mod && mod.test_url) || '');
     if (!testUrl) {
         window._currentTaskContext = null;
@@ -998,7 +1033,7 @@ function loadChallengeMapFrame() {
     if (!frame) return;
     // 学生已在主站登录，地图用同一会话读取本人计划与错题本，不走演示数据
     var sid = (currentStudent && currentStudent.student_id) ? encodeURIComponent(currentStudent.student_id) : '';
-    var next = '/v2-progress/?embed=1&v=20261224p1unit' + (sid ? ('&student=' + sid) : '');
+    var next = '/v2-progress/?embed=1&v=20261229pct' + (sid ? ('&student=' + sid) : '');
     if (frame.getAttribute('data-src') !== next) {
         frame.src = next;
         frame.setAttribute('data-src', next);
@@ -1306,67 +1341,6 @@ function toggleHistoryDetail(index) {
 function wrongBookButtonLabel(moduleId) {
     const n = Number((window._wrongBookCounts || {})[moduleId] || 0);
     return n > 0 ? ('错题本 · ' + n) : '错题本';
-}
-
-function extractWrongItemResults(moduleType, details) {
-    const list = Array.isArray(details) ? details : [];
-    const out = [];
-    for (let i = 0; i < list.length; i++) {
-        const item = list[i] || {};
-        if (moduleType === 'reading_synonym') {
-            const key = String(item.item_key != null ? item.item_key : (item.srcIndex != null ? item.srcIndex : ''));
-            if (!key) continue;
-            out.push({
-                item_key: key,
-                title: item.title || ((item.words && item.words[0]) || key),
-                payload: { words: item.words || [], marked: item.marked || item.wrongClicks || [] },
-                is_correct: !!item.is_correct,
-                skipped: !!item.skipped
-            });
-        } else if (moduleType === 'sentence') {
-            const key = String(item.item_key != null ? item.item_key : (item.num != null ? item.num : ''));
-            if (!key) continue;
-            out.push({
-                item_key: key,
-                title: item.title || item.original || key,
-                payload: { num: item.num, original: item.original || '', pattern: item.pattern || '' },
-                is_correct: !!item.is_correct,
-                skipped: !!item.skipped
-            });
-        } else if (moduleType === 'listening_synonym') {
-            const key = String(item.item_key != null ? item.item_key : (item.id != null ? item.id : ''));
-            if (!key) continue;
-            const ok = item.is_correct != null ? !!item.is_correct : !!item.isCorrect;
-            out.push({
-                item_key: key,
-                title: item.title || item.original || key,
-                payload: { id: item.id || Number(key), original: item.original || item.title || '' },
-                is_correct: ok,
-                skipped: !!item.skipped
-            });
-        } else if (moduleType === 'writing_phrase') {
-            const key = String(item.item_key || item.en || '');
-            if (!key) continue;
-            out.push({
-                item_key: key,
-                title: item.title || item.zh || key,
-                payload: { zh: item.zh || item.title || '', en: item.en || key },
-                is_correct: !!item.correct || !!item.is_correct,
-                skipped: !!item.skipped
-            });
-        } else if (moduleType === 'writing_translate') {
-            const key = String(item.item_key != null ? item.item_key : (item.id != null ? item.id : ''));
-            if (!key) continue;
-            out.push({
-                item_key: key,
-                title: item.title || item.en || key,
-                payload: { id: item.id || Number(key), zh: item.zh || '', en: item.en || item.title || '' },
-                is_correct: !!item.correct || !!item.is_correct,
-                skipped: !!item.skipped
-            });
-        }
-    }
-    return out;
 }
 
 function ensureWrongBookScreen() {
@@ -1687,6 +1661,9 @@ function wordsFromWrongBookCache() {
     }).filter(Boolean);
 }
 
+// 闯关地图直接打开、且没有计划单测条目的听写单元
+var currentV2UnitId = '';
+
 async function startTest(mode, moduleId, opts) {
     // 用户点击了开始测试，解锁音频
     unlockAudio();
@@ -1701,6 +1678,8 @@ async function startTest(mode, moduleId, opts) {
         parseContentRef(window._currentTaskContext && window._currentTaskContext.content_ref);
 
     currentTestMode = mode;
+    currentV2UnitId = mode === 'unit' && contentRef && contentRef.groupIndex != null && contentRef.groupIndex !== ''
+        ? String(options.v2_unit_id || '') : '';
     const isUnitMode = mode === 'unit' || (mode === 'random' && contentRef && contentRef.groupIndex != null);
     document.getElementById('testModeLabel').textContent =
         isUnitMode ? '本单元测试' : (mode === 'random' ? '随机测试' : '错题测试');
@@ -1955,7 +1934,18 @@ async function finishTest() {
     const durationSeconds = practiceElapsedSeconds(testStartTime);
     // 阶段测的明细由 maybeSubmitStageTest 写成一条 stage_test 记录，这里不再重复写
     const isStageTest = !!(window._pendingStageTest && window._pendingStageTest.plan_item_id);
-    const insertResult = isStageTest ? { skipped: true, error: null } : await saveModuleTestRecord({
+    const v2UnitId = isStageTest ? '' : currentV2UnitId;
+    const insertResult = v2UnitId ? await apiFetch('/api/v2/unit-test', {
+        method: 'POST',
+        body: JSON.stringify({
+            unit_id: v2UnitId,
+            score: score,
+            correct_count: correctCount,
+            total_count: testResults.length,
+            duration_seconds: durationSeconds,
+            details: testResults
+        })
+    }) : isStageTest ? { skipped: true, error: null } : await saveModuleTestRecord({
         student_id: currentStudent.student_id,
         module_type: dictation.id,
         module_name: dictation.name,
@@ -1982,7 +1972,7 @@ async function finishTest() {
     stopPracticeClock();
 
     // 阶段测回写会清掉任务上下文，先记下本关，错题才能进对应小关错题本
-    const wrongBookUnitId = (window._currentTaskContext && window._currentTaskContext.unit_id) || '';
+    const wrongBookUnitId = v2UnitId || (window._currentTaskContext && window._currentTaskContext.unit_id) || '';
     // 阶段测：听写走内置随机测（无独立测试页），同样用真实得分与题数回写计划条目
     await maybeSubmitStageTest({
         score: score,
@@ -2113,6 +2103,7 @@ function peekV2OpenRequest() {
         planItemId: Number(params.get('plan_item_id') || 0) || 0,
         moduleType: (params.get('module_type') || '').trim(),
         studyUrl: params.get('study_url') || '',
+        v2demo: params.get('v2demo') === '1',
         contentRef: contentRef
     };
 }
@@ -2120,7 +2111,7 @@ function peekV2OpenRequest() {
 function clearV2OpenFromUrl() {
     try {
         const url = new URL(window.location.href);
-        ['v2_action', 'unit_id', 'plan_item_id', 'module_type', 'study_url', 'content_ref',
+        ['v2_action', 'v2demo', 'unit_id', 'plan_item_id', 'module_type', 'study_url', 'content_ref',
             'group', 'startId', 'endId', 'questionIds', 'unit', 'from', 'to', 'categoryId', 'ids',
             'category', 'lessonId', 'part', 'kind', 'id', 'keys', 'material'].forEach(function(k) {
             url.searchParams.delete(k);
@@ -2184,11 +2175,14 @@ async function consumeV2OpenRequest() {
             });
             return;
         }
-        // 无计划条目时仍打开该科真实测试页（按本单元范围），不回写过关
+        // 无计划条目时仍打开该科真实测试页（按本单元范围），成绩记到该单元
         if (typeof isBuiltinDictationModule === 'function' && isBuiltinDictationModule(mod.id) &&
             typeof startTest === 'function') {
             clearPendingStageTest();
-            await startTest(contentRef ? 'unit' : 'random', mod.id, { content_ref: contentRef });
+            await startTest(contentRef ? 'unit' : 'random', mod.id, {
+                content_ref: contentRef,
+                v2_unit_id: req.v2demo ? '' : req.unitId
+            });
             return;
         }
         const speakingUrl = speakingUnitTestUrl(rawModuleType, contentRef, req.unitId);
@@ -2198,7 +2192,7 @@ async function consumeV2OpenRequest() {
                 { unit_id: req.unitId || '' },
                 contentRefToQueryParams(contentRef)
             ));
-            await openGenericIframe(mod.id, mod.name || moduleType, url, 'test');
+            await openGenericIframe(mod.id, mod.name || moduleType, url, mod.id === 'listening_p4_speed' ? 'study' : 'test');
             return;
         }
         showToast('该科目暂无测试页', 'info');

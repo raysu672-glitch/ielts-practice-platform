@@ -362,6 +362,7 @@ function planStatus(student_id, parent_module):
 - 计数按**自然日跨课文累加**：若当天因达标换了篇，前后的练习次数合并计算（避免断成 `1/3` + `1/3` 而永远显示未完成）
 - **换篇**：任一有效跟读识别率 **≥70%** 后，从**次日**起自动切到下一篇；过关当天不换篇（含回填「昨日」时也不得触发换篇）；最后一篇过关后窗口内仍可日练该篇
 - 学习页：任务模式打开 `P4genduceshi`，每次出分上报 `genduPractice` → `/api/task/me/gendu-practice`
+- 闯关地图：不单独设测试。用 1 倍速及以上跟读整篇、识别率 ≥70% 时，跟读页调用 `/api/v2/unit-test` 记为本单元过关
 - `est_minutes`：**15**
 - `completion_rule`：`asr_ge_70`（换篇门槛）；当日完成靠练习次数，不靠单次 `complete-study` 直接过关
 
@@ -374,11 +375,14 @@ function planStatus(student_id, parent_module):
 - 数量：**17**  
 - `content_ref`：`{ "kind": "pattern"|"adv", "id": "p1"|"a1"|... }`  
 - 学习页：`/kouyulianxi/` → P1 复合句闯关深链  
+- 单元标题：`复合句 · ` + 句型或词组名称  
+- 过关测试：`/kouyulianxi/complex-sentences.html?complextest=1`，本单元随机抽 5 句，只给中文，按句长限时 12–30 秒说英文，每句一次。骨架必须说对，其余内容大体一致即算该句通过；通过 4 句过关，未过则重新抽题  
 - `est_minutes`：**25**
 
 #### 5.9.2 P1 题型 `speaking_p1`
 
-- 全库题目 **跨类连续** 排序，**每 10 题 = 1 单元**（约 235 题 → 约 24）  
+- 全库题目 **跨类连续** 排序，**每 10 题 = 1 单元**（174 题 → **18**；最后一单元 4 题）  
+- 过关：本单元随机抽 5 题，通过 4 题过关（最后一单元 4 题全考，通过 3 题）；未过则重新抽题。每题只给题目和四步名称，最多 1 分钟、只答一次，须扣题、四步都答到且至少 30 个英文单词；雅思分只展示  
 - 顺序：按 `p1-data.js` 中 categories 数组顺序，类内 questions 顺序拼接后切片  
 - `content_ref`：`{ "questionKeys": ["catId:qid", ...] }`（10 个）  
 - 打勾：10 题均至少 1 次有效练习（有录音/识别结果，空点不算）  
@@ -386,14 +390,15 @@ function planStatus(student_id, parent_module):
 
 #### 5.9.3 P2 素材 `speaking_p2_material`
 
-- `P2_DATA.materials` 每个素材 = 1 单元（现 **8**）  
-- `content_ref`：`{ "materialId": "yumeng"|... }`  
+- `P2_ANCHOR_BANK.packs`（背素材页现行素材）每个素材 = 1 单元（现 **9**）  
+- `content_ref`：`{ "materialId": "spirit-1"|... }`  
 - 打勾：该素材背诵/学习流程完成（与现「素材」模式完成标准对齐；实现时对齐现 UI 完成标记）  
 - `est_minutes`：**20**
 
 #### 5.9.4 P2 套题 `speaking_p2_apply`
 
-- `P2_DATA.questions` **每 5 题 = 1 单元**（54 题 → **11**；最后一单元可不足 5）  
+- `P2_DATA.questions` **每 5 题 = 1 单元**（63 题 → **13**；最后一单元可不足 5）  
+- 过关：本单元随机抽 2 题，两题都通过；每题须说满 1 分钟且扣题、答全题卡小问、用上合适素材并接回本题。已通过的一题保留，只补考未过的一题
 - `content_ref`：`{ "questionIndexes": [0,1,2,3,4] }`（0-based）  
 - 打勾：该 5 题套题练习完成一遍  
 - `est_minutes`：**25**
@@ -805,7 +810,7 @@ else:
 | `listening_p4_speed` | 多篇课文 | 1 篇 | 跟读识别率 | ≥70% 且流程完成；**任务模式禁下一篇**（D25） |
 | `speaking_complex` | 句型/词组各 10 句 | 1 句型或词组 | 拼装+跟读+脱口而出三轨 | 三轨均完成 |
 | `speaking_p1` | **235 题**全库 | **10 题/单元** | **7/10 题**；**不**显示 80/235 | 10 题各至少 1 次有效练习 |
-| `speaking_p2_material` | 8 素材 | 1 素材 | 素材内步骤 | 与现 P2 素材完成标准对齐 |
+| `speaking_p2_material` | 9 素材 | 1 素材 | 素材内步骤 | 与现 P2 素材完成标准对齐 |
 | `speaking_p2_apply` | 54 题 | 5 题/单元 | **3/5 题** | 5 题套题完成一遍 |
 
 **听力同义**（`listening_synonym`）：首页文案「每组 10 题」在任务模式下 **必须** 改为「本单元 5 题」或子模式入口；不可仍展示 12 组全选网格。

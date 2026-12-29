@@ -26,9 +26,9 @@
         { mt: 'writing_phrase', name: '写作词伙', units: ["基础必背 · 1-10", "基础必背 · 11-20", "小作文词伙一 · 1-10", "小作文词伙一 · 11-20", "小作文词伙二 · 1-10", "小作文词伙二 · 11-20", "小作文词伙三 · 1-10", "小作文词伙三 · 11-20", "暴力犯罪类 · 1-10", "暴力犯罪类 · 11-20", "家庭旅游类 · 1-10", "家庭旅游类 · 11-20", "健康饮食类 · 1-10", "健康饮食类 · 11-20", "媒体广告类 · 1-10", "媒体广告类 · 11-20", "能源环保类 · 1-10", "能源环保类 · 11-20", "品格教育类 · 1-10", "品格教育类 · 11-20", "人文历史类 · 1-10", "人文历史类 · 11-20", "商业职场类 · 1-10", "商业职场类 · 11-20", "网络科技类 · 1-10", "网络科技类 · 11-20", "政府社会类 · 1-10", "政府社会类 · 11-18"] },
         { mt: 'writing_translate', name: '写作句子翻译', units: ["网络科技类 · 5句 · #1", "网络科技类 · 5句 · #2", "网络科技类 · 5句 · #3", "健康饮食类 · 4句", "媒体商业类 · 5句", "文史音艺类 · 6句", "体育奥运类 · 7句", "政府社会类 · 5句 · #8", "政府社会类 · 5句 · #9", "政府社会类 · 5句 · #10", "政府社会类 · 5句 · #11", "政府社会类 · 5句 · #12", "政府社会类 · 5句 · #13", "政府社会类 · 5句 · #14", "政府社会类 · 5句 · #15", "政府社会类 · 3句", "城市交通类 · 7句", "教育学习类 · 5句 · #18", "教育学习类 · 5句 · #19", "教育学习类 · 5句 · #20", "教育学习类 · 5句 · #21", "教育学习类 · 5句 · #22", "教育学习类 · 2句"] },
         { mt: 'speaking_p1', name: '口语P1', units: ["P1 第1单元 · 10题", "P1 第2单元 · 10题", "P1 第3单元 · 10题", "P1 第4单元 · 10题", "P1 第5单元 · 10题", "P1 第6单元 · 10题", "P1 第7单元 · 10题", "P1 第8单元 · 10题", "P1 第9单元 · 10题", "P1 第10单元 · 10题", "P1 第11单元 · 10题", "P1 第12单元 · 10题", "P1 第13单元 · 10题", "P1 第14单元 · 10题", "P1 第15单元 · 10题", "P1 第16单元 · 10题", "P1 第17单元 · 10题", "P1 第18单元 · 4题"] },
-        { mt: 'speaking_complex', name: '口语复合句', units: ["复合句 · 句型p1", "复合句 · 句型p2", "复合句 · 句型p3", "复合句 · 句型p4", "复合句 · 句型p5", "复合句 · 句型p6", "复合句 · 句型p7", "复合句 · 词组a1", "复合句 · 词组a2", "复合句 · 词组a3", "复合句 · 词组a4", "复合句 · 词组a5", "复合句 · 词组a6", "复合句 · 词组a7", "复合句 · 词组a8", "复合句 · 词组a9", "复合句 · 词组a10"] },
-        { mt: 'speaking_p2_material', name: '口语P2素材', units: ["朋友·雨萌", "明星·孙颖莎", "影视·夏洛特烦恼", "运动·羽毛球", "动物·熊", "运动·篮球", "地点·天池", "科技·机器人"] },
-        { mt: 'speaking_p2_apply', name: '口语P2套题', units: ["P2套题 第1单元 · 5题", "P2套题 第2单元 · 5题", "P2套题 第3单元 · 5题", "P2套题 第4单元 · 5题", "P2套题 第5单元 · 5题", "P2套题 第6单元 · 5题", "P2套题 第7单元 · 5题", "P2套题 第8单元 · 5题", "P2套题 第9单元 · 5题", "P2套题 第10单元 · 5题", "P2套题 第11单元 · 5题", "P2套题 第12单元 · 1题"] },
+        { mt: 'speaking_complex', name: '口语复合句', units: ["复合句 · 形式主语", "复合句 · 形式宾语", "复合句 · 主谓宾宾补", "复合句 · 高级原因", "复合句 · 非限定从句", "复合句 · 目的状语", "复合句 · 被动语态", "复合句 · I am a big fan of", "复合句 · I am crazy about", "复合句 · I am fond of", "复合句 · I am keen on", "复合句 · for the reason that", "复合句 · Since（既然）", "复合句 · Whenever（每当）", "复合句 · As long as（只要）", "复合句 · can be seen as", "复合句 · is regarded as"] },
+        { mt: 'speaking_p2_material', name: '口语P2素材', units: ["喜欢、放松、还想再来", "佩服、感激、有好感", "满意、放心、觉得值得", "着急、卡住、无奈", "无聊、失望、不想再来", "支持、觉得有必要（只用于法律题）", "为什么觉得是这样（判断，不是心情）", "为什么这样选 / 为什么这样做（理由）", "可选：一句能力收获"] },
+        { mt: 'speaking_p2_apply', name: '口语P2套题', units: ["P2套题 第1单元 · 5题", "P2套题 第2单元 · 5题", "P2套题 第3单元 · 5题", "P2套题 第4单元 · 5题", "P2套题 第5单元 · 5题", "P2套题 第6单元 · 5题", "P2套题 第7单元 · 5题", "P2套题 第8单元 · 5题", "P2套题 第9单元 · 5题", "P2套题 第10单元 · 5题", "P2套题 第11单元 · 5题", "P2套题 第12单元 · 5题", "P2套题 第13单元 · 3题"] },
     ];
 
     // 每科每段 3 个单元；阅读同义替换第 1 段保留旧式「一次测 3 单元」阶段测。
@@ -44,10 +44,10 @@
         writing_phrase: '/xiezuocihuoceshi/index.html?v=20260920phrasealt',
         writing_translate: '/juzifanyixinceshi/index.html?v=20260920grade',
         listening_p4_speed: '/P4genduceshi/index.html',
-        speaking_p1: '/kouyulianxi/index.html?build=20260827d&part=p1',
-        speaking_complex: '/kouyulianxi/index.html?part=p1&p1=complex',
-        speaking_p2_material: '/kouyulianxi/index.html?part=p2&mode=memorize',
-        speaking_p2_apply: '/kouyulianxi/index.html?part=p2&mode=apply'
+        speaking_p1: '/kouyulianxi/index.html?build=20261228p1test&part=p1&p1test=1',
+        speaking_complex: '/kouyulianxi/complex-sentences.html?complextest=1&cv=20261228complex',
+        speaking_p2_material: '/kouyulianxi/index.html?part=p2&mode=memorize&p2test=1',
+        speaking_p2_apply: '/kouyulianxi/index.html?part=p2&mode=apply&p2applytest=1'
     };
 
     /** 按科目与单元序号生成真实学习页 URL（相对 tinglidanciceshi/ 或站点根） */
@@ -87,8 +87,7 @@
                 : '/kouyulianxi/index.html?part=p1&p1=complex&kind=adv&id=a' + (unitIndex - 6);
         }
         if (mt === 'speaking_p2_material') {
-            var mats = ['yumeng', 'sun', 'movie', 'badminton', 'bear', 'basketball', 'tianchi', 'robot'];
-            return '/kouyulianxi/index.html?part=p2&mode=memorize&material=' + (mats[unitIndex] || mats[0]);
+            return '/kouyulianxi/index.html?part=p2&mode=memorize&material=' + speakingP2MaterialId(unitIndex);
         }
         if (mt === 'speaking_p2_apply') {
             var apply = speakingP2ApplyScope(unitIndex);
@@ -121,8 +120,7 @@
                 : { kind: 'adv', id: 'a' + (unitIndex - 6), scope_total: 10 };
         }
         if (mt === 'speaking_p2_material') {
-            var matIds = ['yumeng', 'sun', 'movie', 'badminton', 'bear', 'basketball', 'tianchi', 'robot'];
-            return { materialId: matIds[unitIndex] || matIds[0], scope_total: 1 };
+            return { materialId: speakingP2MaterialId(unitIndex), scope_total: 1 };
         }
         if (mt === 'speaking_p2_apply') return speakingP2ApplyScope(unitIndex);
         if (mt === 'writing_phrase') return writingPhraseScope(unitIndex);
@@ -141,9 +139,14 @@
         return { questionKeys: chunk, scope_total: chunk.length };
     }
 
+    /** 与 p2-anchors-data.js 现行背素材一致 */
+    function speakingP2MaterialId(unitIndex) {
+        return unitIndex < 8 ? 'spirit-' + (unitIndex + 1) : 'spirit-gain';
+    }
+
     function speakingP2ApplyScope(unitIndex) {
         var from = unitIndex * 5;
-        var to = Math.min(55, from + 4);
+        var to = Math.min(62, from + 4);
         var indexes = [];
         for (var i = from; i <= to; i++) indexes.push(i);
         return { questionIndexes: indexes, from: from, to: to, scope_total: indexes.length };
@@ -228,21 +231,22 @@
         var attemptId = 1;
         var sort = 0;
 
-        // 每科已过关单元数与距今天数（越早过关越可能在褪色）
+        // 分散在各科的 37 个已过关单元（单元序号从 1 起）
         var history = {
-            dictation: [16, 12, 9, 6, 4, 2],
-            listening_basic: [14, 10, 5],
-            listening_synonym: [20, 8, 5],
-            listening_p4_speed: [],
-            reading_synonym: [3, 2],
-            sentence: [],
-            writing_phrase: [1],
-            writing_translate: [],
-            speaking_p1: [],
-            speaking_complex: [7],
-            speaking_p2_material: [],
-            speaking_p2_apply: []
+            dictation: [1, 2, 3, 8, 15],
+            listening_basic: [1, 4, 9, 20],
+            listening_synonym: [1, 2, 3],
+            listening_p4_speed: [2, 7, 14],
+            reading_synonym: [4, 8, 12],
+            sentence: [1, 5, 9],
+            writing_phrase: [2, 6, 11],
+            writing_translate: [1, 4, 10],
+            speaking_p1: [1, 3, 7],
+            speaking_complex: [2, 5, 8],
+            speaking_p2_material: [1, 4],
+            speaking_p2_apply: [1, 3]
         };
+        var passedSoFar = 0;
 
         SUBJECTS.forEach(function (s) {
             names[s.mt] = s.name;
@@ -256,7 +260,8 @@
                         id: id++, sort_order: sort++, item_type: 'study', unit_id: uid,
                         unit_title: s.units[unitIndex], unit_no: unitIndex + 1, module_type: s.mt,
                         test_unit_ids: [], test_title: '', status: 'pending',
-                        study_completed: unitIndex < (history[s.mt].length + 1), test_passed: false,
+                        study_completed: history[s.mt].indexOf(unitIndex + 1) >= 0 ||
+                            history[s.mt].indexOf(unitIndex) >= 0, test_passed: false,
                         study_url: demoStudyUrl(s.mt, unitIndex),
                         content_ref: demoContentRef(s.mt, unitIndex)
                     });
@@ -282,14 +287,18 @@
                     });
                 }
             }
-            history[s.mt].forEach(function (daysAgo, i) {
-                var legacyUnit = s.mt === LEGACY_STAGE.mt && i < 3;
-                var title = legacyUnit
-                    ? s.name + ' U1–U3 阶段测'
-                    : s.name + ' U' + (i + 1) + ' 单元测试';
-                if (legacyUnit && i > 0) return;
+            if (s.mt === LEGACY_STAGE.mt) {
                 attempts.push({
-                    id: attemptId++, module_type: s.mt, test_title: title,
+                    id: attemptId++, module_type: s.mt, test_title: s.name + ' U1–U3 阶段测',
+                    score: 84, threshold: 80, passed: true, at: iso(now - 3 * DAY)
+                });
+            }
+            history[s.mt].forEach(function (no, i) {
+                // 越早过关越可能在褪色
+                var daysAgo = (passedSoFar++ * 5) % 9 + .3;
+                if (s.mt === 'listening_synonym' && no === 3) daysAgo = 5;
+                attempts.push({
+                    id: attemptId++, module_type: s.mt, test_title: s.name + ' U' + no + ' 单元测试',
                     score: 84 + (i % 3) * 4, threshold: 80, passed: true, at: iso(now - daysAgo * DAY)
                 });
             });
@@ -306,7 +315,7 @@
             dictation: 80,
             listening_basic: 80,
             listening_synonym: 80,
-            listening_p4_speed: 80,
+            listening_p4_speed: 70,
             reading_synonym: 80,
             sentence: 80,
             writing_phrase: 70,

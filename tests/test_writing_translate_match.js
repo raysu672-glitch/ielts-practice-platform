@@ -79,4 +79,43 @@ assert.equal(match.gradeChinese('例如学生可以与家人保持日常联系',
 assert.equal(match.isChineseMatch(REF, REF), true);
 assert.equal(match.isChineseMatch('互联网最大优势在于它极大地简化了人与人之间的沟通。', REF), false);
 
+// ── 中译英 ────────────────────────────────────────────────
+const EN = 'The greatest advantage of the internet is that it makes communication much easier between people.';
+assert.equal(match.gradeEnglish(EN, EN).ok, true);
+assert.equal(match.gradeEnglish('the greatest advantage of internet is that it makes communication much easier between people', EN).ok, true);
+assert.equal(match.gradeEnglish('The greatest advantage of the internet', EN).ok, false, '半句应判错');
+assert.equal(match.gradeEnglish('between people much easier communication it makes is that of the internet greatest advantage', EN).ok, false, '语序颠倒应判错');
+assert.equal(match.gradeEnglish(REF, EN).ok, false, '中文作答应判错');
+assert.equal(match.gradeEnglish('', EN).ok, false);
+const EN_CAUSE = 'Students learn faster because they can ask questions at any time.';
+assert.equal(match.gradeEnglish('Students learn faster since they can ask questions at any time.', EN_CAUSE).ok, true);
+assert.equal(match.gradeEnglish('Students learn faster they can ask questions at any time.', EN_CAUSE).ok, false);
+const EN_NAME = 'For example, students can use FaceTime to talk with their families on a daily basis.';
+assert.equal(match.gradeEnglish('For example, students can use phones to talk with their families on a daily basis.', EN_NAME).ok, false);
+
+const fs = require('node:fs');
+const path = require('node:path');
+const practice = fs.readFileSync(path.join(__dirname, '../sources/juzifanyixin/index.html'), 'utf8');
+const ds = practice.indexOf('[', practice.indexOf('const translationData'));
+const de = practice.indexOf('// Group sentences by category', ds);
+JSON.parse(practice.slice(ds, de).trim().replace(/;$/, '')).forEach(function (s) {
+  assert.equal(match.gradeEnglish(s.finalEnglish.toLowerCase(), s.finalEnglish).ok, true, '#' + s.id);
+});
+const testPage = fs.readFileSync(path.join(__dirname, '../sources/juzifanyixinceshi/index.html'), 'utf8');
+assert.match(testPage, /gradeEnglish\(val, q\.en\)/);
+assert.match(testPage, /看中文，写英文/);
+
+// 开始页显示的句数要和实际测试一致
+function startSubtitleFor(search) {
+  const src = testPage.slice(testPage.indexOf('var TOTAL = 10;'), testPage.indexOf('function startTest()'));
+  const ctx = { URLSearchParams, window: { location: { search }, addEventListener() {} } };
+  require('node:vm').runInNewContext(src, ctx);
+  ctx.allSentences = Array.from({ length: 20 }, (_, i) => ({ id: i + 1, category: 'a' }));
+  return ctx.startSubtitle();
+}
+assert.equal(startSubtitleFor('?ids=1,2,3,4,5'), '本次测试共 5 句');
+assert.equal(startSubtitleFor('?content_ref=' + encodeURIComponent(JSON.stringify({ itemIds: [1, 2, 3, 4, 5] }))), '本次测试共 5 句');
+assert.equal(startSubtitleFor('?wrongbook=1'), '从错题中随机抽最多 5 句');
+assert.equal(startSubtitleFor(''), '从 20 句中随机抽 10 句');
+
 console.log('test_writing_translate_match.js ok');

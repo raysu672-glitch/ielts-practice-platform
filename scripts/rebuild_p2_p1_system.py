@@ -147,6 +147,23 @@ def _spirit_pair_steps(cat_id: str, zh_steps: list, en_steps: list, frame: list)
     return out
 
 
+# 每个素材按各自英文内容给的简短步骤提示
+SPIRIT_CUES = {
+    "spirit-1": ["直接说喜欢", "在那里的放松感", "离开后还想去，想起也开心", "总结为什么喜欢"],
+    "spirit-2": ["佩服和感激", "庆幸认识他，他待人好", "至今敬重他，也想学他", "收住对他的感觉"],
+    "spirit-3": ["对结果满意", "以前担心，甚至想放弃", "现在踏实了，享受结果", "回头看做对了"],
+    "spirit-4": ["当时的烦躁", "处理不了，越试越紧张", "只盼结束，无心做别的", "后来仍记得那种卡住"],
+    "spirit-4-v1": ["不想住的原因", "长住放松不了，会想平时的生活", "越住越不对劲", "愿意去但不想住"],
+    "spirit-5": ["觉得无聊", "时间难熬，注意力跑掉", "想去做别的，换个地方", "事后觉得不值"],
+    "spirit-6": ["肯定这条法律", "有不便但重要，能改习惯", "改善有限，但能慢慢积累", "仍然需要这条规定"],
+    "spirit-7": ["他平时就这样", "做事和日常都很自然", "长期如此，别人也会这么说", "所以这样看他"],
+    "spirit-7-v1": ["吵的原因", "人声车声，说话要提高嗓门", "一直静不下来，待久了累", "所以觉得这里吵"],
+    "spirit-8": ["适合又实用", "长远价值，多年后还在", "和其他选择比较，这个最合适", "所以选这个"],
+    "spirit-8-8B": ["对他们有意义", "不是随便选的，背后有原因", "这样看很自然，换谁都会有同感", "所以人们在意"],
+    "spirit-gain": ["更能应付了", "学会了怎么做", "收住这份收获"],
+}
+
+
 def rewrite_spirit_js() -> None:
     packs = []
     frame = SPIRIT_BANK.get("frame") or [
@@ -163,7 +180,7 @@ def rewrite_spirit_js() -> None:
             # fallback: keep full paragraph on last step only (should not happen after fix)
             en_steps = [""] * max(0, len(zh_steps) - 1) + [cat["en"]]
         use_frame = gain_frame if cat["id"] == "spirit-gain" else frame
-        steps = _spirit_pair_steps(cat["id"], zh_steps, en_steps, use_frame)
+        steps = _spirit_pair_steps(cat["id"], zh_steps, en_steps, SPIRIT_CUES.get(cat["id"], use_frame))
 
         pack_variants = []
         for vi, var in enumerate(cat.get("variants") or []):
@@ -179,7 +196,9 @@ def rewrite_spirit_js() -> None:
                 {
                     "id": vid,
                     "label": vlabel,
-                    "steps": _spirit_pair_steps(f"{cat['id']}-{vid}", vzh, ven, use_frame),
+                    "steps": _spirit_pair_steps(
+                        f"{cat['id']}-{vid}", vzh, ven, SPIRIT_CUES.get(f"{cat['id']}-{vid}", use_frame)
+                    ),
                 }
             )
 
@@ -281,13 +300,26 @@ CUE_MATERIALS = '''
 
 
 def bump_index_cache() -> None:
-    ver = "20261204slim"
+    ver = "20261228spirit30b"
     t = INDEX.read_text(encoding="utf-8")
     t = re.sub(r"p2-anchors-data\.js\?v=[^\"]+", f"p2-anchors-data.js?v={ver}", t)
     t = re.sub(r"p2-data\.js\?v=[^\"]+", f"p2-data.js?v={ver}", t)
-    t = re.sub(r"p2-app\.js\?v=[^\"]+", f"p2-app.js?v={ver}", t)
-    t = re.sub(r"style\.css\?v=[^\"]+", f"style.css?v={ver}", t)
     INDEX.write_text(t, encoding="utf-8")
+
+
+def split_spirit_en(cat: dict | None, spirit_en: str) -> tuple[list[str], str]:
+    """按素材库把本题精神段拆成四步，保留本题自己的收尾句；返回 (步骤, 换词版 id)。"""
+    if not cat or not spirit_en:
+        return [], ""
+    options = [("", cat.get("enSteps") or [])]
+    for vi, var in enumerate(cat.get("variants") or []):
+        if var.get("id") != "8A":
+            options.append((var.get("id") or f"v{vi + 1}", var.get("enSteps") or []))
+    for vid, steps in options:
+        head = " ".join(steps[:-1])
+        if steps and spirit_en.startswith(head + " "):
+            return list(steps[:-1]) + [spirit_en[len(head) + 1 :]], vid
+    raise ValueError(f"spiritEn 与素材库不一致：{spirit_en[:60]}")
 
 
 def main() -> None:
@@ -323,6 +355,9 @@ def main() -> None:
         q["spiritNote"] = (mnote.group(1).replace(" ", "") if mnote else "")
         q["spiritZhSteps"] = spirit_zh
         q["spiritEn"] = spirit_en
+        q["spiritEnSteps"], q["spiritVariant"] = split_spirit_en(spirit_cat, spirit_en)
+        if q["spiritVariant"] == "8B":
+            q["spiritName"] = q["spiritName"].replace("我自己的理由", "别人的理由")
         q["spiritZh"] = "；".join(spirit_zh) if spirit_zh else ""
         q["spiritItems"] = [
             {"id": f"spirit-{spirit_num}", "zh": z, "en": ""} for z in spirit_zh
