@@ -14,7 +14,7 @@ try {
     ts = require('../sources/jianyazhenti/node_modules/typescript')
   } catch {
     console.log('test_jianya_assignment_filter.js skip (no typescript)')
-    process.exit(0)
+    return
   }
 }
 
